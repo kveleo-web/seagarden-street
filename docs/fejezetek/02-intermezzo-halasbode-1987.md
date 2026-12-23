@@ -8,7 +8,7 @@ Választás és feloldás nélküli, szép, animált emlékkép az 1. fejezet ut
 
 ## A jelen
 
-Egy másik őszi hétfő (Virág: másik nap, de ugyanúgy hétfő). Egy túlzsúfolt lift, ahol valaki dobozban rántott húst hozott.
+Egy másik őszi hétfő (Virág: másik nap, de ugyanúgy hétfő). Napkezdet: Bluem kivételesen időben ér az irodába. Egy túlzsúfolt lift, ahol valaki dobozban rántott húst hozott (ebédre).
 
 ## Az átcsúszás
 

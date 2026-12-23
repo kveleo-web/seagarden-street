@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: az intermezzo napkezdetkor
+
+- **Mit:** az intermezzo jelene napkezdetkor van, Bluem kivételesen időben ér az irodába.
+- **Miért:** Virág ebben a chatben: „napkezdetkor van lift, Bluem kivételesen időben ér az irodába”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a „rántott hús ebédre” értelmezés kiegészítés, Virág javíthatja.
+
 ## 2026-12-23: az intermezzo napja
 
 - **Mit:** az intermezzo jelene egy másik őszi hétfő. A kérdés lezárult.
