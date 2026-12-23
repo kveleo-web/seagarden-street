@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: előnézet artifactként
+
+- **Mit:** a `docs/PROJEKT.md` Előnézet pontja pontosítva: a böngészős export artifactként jelenik meg, a chatben nézhetően.
+- **Miért:** Virág ebben a chatben: „annyi a kérésem, hogy itt nézhessem artifactként, mert a privát oldal nem tuti, hogy működni fog”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** csak ez a mondat változott.
+
 ## 2026-12-23: előnézet böngészős exporttal
 
 - **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült, hogy az előnézet a Godot-projekt böngészős exportja lesz, privát webes oldalként, és csak a projekt indulása után.
