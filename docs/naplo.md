@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: az 1. fejezet átcsúszása
+
+- **Mit:** az 1. fejezet lapjára bekerült, mi indítja az átcsúszást (stressz, az uborkasaláta íze és harsanása a multis étkezőben), és javaslatként, hogyan látszik: hang és palettaváltás, monológ nélkül, és a rövidlátás látványként (a távoli dolgok elmosódnak). Két új nyitott kérdés került a lapra.
+- **Miért:** Virág ebben a chatben leírta az átcsúszást. A krindzs-szűrő ítélete: „Mehet, de így”. Az „egy íz visszarepít” elcsépelt lehet, ezt a konkrétság és a stressz menti meg. Monológ nincs, a rövidlátás csak látványban jelenik meg.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a nagyi főztje, anyu salátamániája és a balatoni zöldségek Virág szavai. Új életrajzi részlet nem került be.
+
 ## 2026-12-23: az 1. fejezet jelenkori napja
 
 - **Mit:** az 1. fejezet jelenkori napja egy véletlenszerű őszi hétfő. A nyitott kérdés helyett új került be: mi indítja az átcsúszást.
