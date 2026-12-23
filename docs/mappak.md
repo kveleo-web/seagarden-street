@@ -16,4 +16,5 @@
   - `game/art/`: a játékba került képek (Virág rajzai az `art/referencia/`-ból másolva).
   - `game/scenes/`, `game/scripts/`, `game/shaders/`: jelenetek, scriptek, shaderek.
   - `game/tools/export_web.sh`: böngészős export artifacthoz.
+  - `game/tools/rajzolasi_sorrend.py`: egy rajzból elkészíti az átcsúszás segédképeit (`*_sorrend.png`, `*_folt.png`), ezek a rajz mellett vannak a `game/art/`-ban.
   - A `game/.godot/` (Godot gyorsítótára) és az exportok nem kerülnek a repóba. Az exportok a scratchpadbe mennek.

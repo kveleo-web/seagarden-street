@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: az átmenetek a formák mentén rajzolódnak át
+
+- **Mit:** az átcsúszásban a következő rajz a formái mentén rajzolódik ki. Előbb a körvonalak, aztán a foltok laposan, végül a részletek. Az elbóbiskolásnál a szélvédő előbb foltokká egyszerűsödik, aztán foltonként sötétül el. Új eszköz: `game/tools/rajzolasi_sorrend.py`, ez minden rajzhoz előre kiszámolja a sorrendet és a folt-képet. A shader (`shaders/atcsuszas.gdshader`) és a jelenet scriptje ezt használja. Az átmenetek hosszabbak lettek (4 s). Az artifact frissítve.
+- **Miért:** Virág ebben a chatben: „Az átmenetek olyanok legyenek, hogy a rajzok egymásba rajzolódnak át a formák mentén”. A krindzs-szűrő ítélete: „Mehet”.
+- **Nyom:** a segédképek: `game/art/atcsuszas/*_sorrend.png` és `*_folt.png`. A rajzok változatlanok.
+- **Ellenőrzés:** böngészőben fél másodpercenként vett képkockákkal ellenőrizve. A körvonalak az előző képre rajzolódnak, a foltok utána töltődnek ki.
+
 ## 2026-12-23: a Godot-projekt indul, az első átcsúszás
 
 - **Mit:** elindult a `game/` Godot 4.8-projekt (480×270, egész számú nagyítás, Compatibility renderer, nincs Godot-logós betöltőkép). Az első jelenet (`scenes/atcsuszas_01.tscn`) az 1. fejezet átcsúszása: uborkasaláta, tavacska, szélvédő, elbóbiskolás, ismétlődve. Az átmenetek egy shaderben vannak (`shaders/atcsuszas.gdshader`), rendezett ditherrel: a tálból körkörösen, hullámzó vízzel, aztán fentről csorogva, mint az eső, végül egyenletes elsötétedés. Böngészős export: `tools/export_web.sh`. Előnézet artifactként: https://claude.ai/artifact/3QDuxAraezcAvh6zptaEVb

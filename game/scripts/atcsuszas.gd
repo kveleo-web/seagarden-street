@@ -1,17 +1,24 @@
 extends ColorRect
 # Az 1. fejezet átcsúszása: uborkasaláta -> tavacska -> esőáztatta szélvédő -> elbóbiskolás.
-# Szöveg nincs. Csendes, dithereses átmenetek (krindzs-szűrő: nincs villanás, nincs csillogás hozzáadva).
+# Szöveg nincs. A rajzok a formáik mentén rajzolódnak egymásba (krindzs-szűrő: nincs villanás, nincs csillogás hozzáadva).
 # A végén kis szünet, aztán elölről (előnézethez).
 
 const UBORKA := preload("res://art/atcsuszas/uborka.png")
 const TAVACSKA := preload("res://art/atcsuszas/tavacska.png")
 const SZELVEDO := preload("res://art/atcsuszas/szelvedo.png")
+# a rajzolási sorrend és a folt-kép (tools/rajzolasi_sorrend.py)
+const TAVACSKA_FOLT := preload("res://art/atcsuszas/tavacska_folt.png")
+const TAVACSKA_SORREND := preload("res://art/atcsuszas/tavacska_sorrend.png")
+const SZELVEDO_FOLT := preload("res://art/atcsuszas/szelvedo_folt.png")
+const SZELVEDO_SORREND := preload("res://art/atcsuszas/szelvedo_sorrend.png")
+const SZELVEDO_SZET_FOLT := preload("res://art/atcsuszas/szelvedo_szet_folt.png")
+const SZELVEDO_SZET_SORREND := preload("res://art/atcsuszas/szelvedo_szet_sorrend.png")
 
-# [kép A, kép B, mód, kitartás A-n (s), átmenet (s)]
+# [kép A, kép B, mód, kitartás A-n (s), átmenet (s), folt-kép, sorrend]
 const STEPS := [
-	[UBORKA, TAVACSKA, 0, 2.5, 2.8],
-	[TAVACSKA, SZELVEDO, 1, 2.2, 3.0],
-	[SZELVEDO, SZELVEDO, 2, 3.5, 2.6],
+	[UBORKA, TAVACSKA, 0, 2.5, 4.0, TAVACSKA_FOLT, TAVACSKA_SORREND],
+	[TAVACSKA, SZELVEDO, 1, 2.2, 4.0, SZELVEDO_FOLT, SZELVEDO_SORREND],
+	[SZELVEDO, SZELVEDO, 2, 3.5, 3.5, SZELVEDO_SZET_FOLT, SZELVEDO_SZET_SORREND],
 ]
 const END_PAUSE := 2.0
 
@@ -33,6 +40,8 @@ func _run() -> void:
 		for s in STEPS:
 			var hold_wobble := 1.0 if s[0] == TAVACSKA else 0.0
 			_apply(s[0], s[1], s[2], 0.0, hold_wobble)
+			_mat.set_shader_parameter("flat_tex", s[5])
+			_mat.set_shader_parameter("order_tex", s[6])
 			await get_tree().create_timer(s[3]).timeout
 			var tw := create_tween()
 			tw.tween_method(func(v: float): _mat.set_shader_parameter("progress", v), 0.0, 1.0, s[4]).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
