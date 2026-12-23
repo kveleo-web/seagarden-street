@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: az intermezzo visszaútja
+
+- **Mit:** az intermezzo lapjára bekerült a visszaút: a lift ajtajának hangja, a lábak gépiesen viszik a folyosón, a belépőkártya csippanása hozza vissza. Javaslatként: a folyosón nincs irányítás, és a paletta lassan fordul vissza. A kérdés lezárult.
+- **Miért:** Virág ebben a chatben leírta. A krindzs-szűrő ítélete: „Mehet”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** az intermezzo lapján nem maradt nyitott kérdés.
+
 ## 2026-12-23: a cím háttere
 
 - **Mit:** a `docs/PROJEKT.md` Cím pontja kiegészült: sok víz, uborka, kék és zöld színek lesznek benne, de nem vezérmotívumként.

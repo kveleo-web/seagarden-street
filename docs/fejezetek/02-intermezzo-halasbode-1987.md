@@ -14,6 +14,12 @@ Egy másik őszi hétfő (Virág: másik nap, de ugyanúgy hétfő). Napkezdet: 
 
 A rántott hús szaga a badacsonyi halasbódéhoz repít: egy új ovis kori jelenet.
 
+## A visszaút (Virág)
+
+A lift ajtajának nyílása hallatszik. Bluem lábai automatikusan viszik a saját folyosója felé. A belépőkártya csippanása az ajtónál hozza vissza teljesen.
+
+Javaslat: a folyosón a játékos még nem irányít, és a paletta lassan fordul vissza a jelenbe. A teljes váltás a csippanásnál van.
+
 ## A jelenet (Virág)
 
 A festői stílus marad. A meghittség itt nem édes, hanem meleg, és alatta feszültség van.
@@ -32,4 +38,3 @@ A festői stílus marad. A meghittség itt nem édes, hanem meleg, és alatta fe
 
 ## Nyitott
 
-- Hogyan jut vissza a játékos a liftbe, és mit lát a jelenben utána?
