@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: minden jelenkori nap hétfő
+
+- **Mit:** a `docs/PROJEKT.md` fejezetszerkezetébe szabályként bekerült, hogy minden jelenkori nap hétfő.
+- **Miért:** Virág ebben a chatben: „legyen ja, legyen mindig hétfő”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** az eddigi két lap (1. fejezet, intermezzo) már hétfőn játszódik.
+
 ## 2026-12-23: az intermezzo napkezdetkor
 
 - **Mit:** az intermezzo jelene napkezdetkor van, Bluem kivételesen időben ér az irodába.
