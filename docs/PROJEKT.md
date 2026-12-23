@@ -20,7 +20,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 - **Játékmenet-alap (kiindulás, 2026-12-23):**
   - *Szerkezet* a Night in the Woods mintájára: oldalnézet, kevés helyszín, fejezetek napokra bontva. Minden nap mások érhetők el, mindenkivel nem lehet találkozni.
   - *Párbeszéd* az Oxenfree mintájára: séta közben beszélgetsz, a válaszok időre jelennek meg. Ha nem választasz, lenyelted. A játék csendben gyűjti, nem számol látványosan és nem ítél (a Plum Street „kimondod vagy lenyeled” logikája).
-  - *Mágikus realizmus*: a korok egymásba csúsznak. Ugyanaz a helyszín 1987-ben és a jelenben is létezik, más palettával. Rádió nincs (az az Oxenfree saját eszköze), glitch-effekt sincs.
+  - *Mágikus realizmus*: a korok egymásba csúsznak. Ugyanaz a helyszín 1988-ban és a jelenben is létezik, más palettával. Rádió nincs (az az Oxenfree saját eszköze), glitch-effekt sincs.
   - *Mozgás*: könnyű platformozás (háztetők, vezetékek), nem metroidvania.
   - *Kimarad*: gyűjtögetés a gyűjtés kedvéért, pontszám, öncélú minijáték.
 - **Fejezetszerkezet (2026-12-23):** a jelen a keret: Bluem 42 évesen, a Bence-szál napjai. Minden fejezet egy jelenkori nap, és ezen belül egy visszaemlékezés egy korábbi korba. A fejezet választásokkal oldódik fel. Ezek határozzák meg, mi lehetséges a következő jelenkori napon és a következő visszaemlékezés feloldásában.
