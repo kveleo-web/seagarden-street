@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: az 1. fejezet szerkezete jóváhagyva, FLIDA
+
+- **Mit:** az 1. fejezet két pillanatos szerkezete (ovi, otthon, kimondod vagy lenyeled) jóváhagyott lett. A valódi drogérialánc neve helyett mindenhol FLIDA áll (PROJEKT.md, sztori-dokumentum, fejezetlap). A két parfümlánc neve kikerült a fejezetlapról és a naplóból.
+- **Miért:** Virág: „Mehet így”, és „BIPA - FLIDA”. A `CLAUDE.md` szerint cégnév nem kerülhet a repóba.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a szó szerinti jegyzetben (`docs/jegyzetek/2026-12-23-virag-2.md`) a valódi nevek még benne vannak, erről Virág dönt.
+
 ## 2026-12-23: megmutatjuk, nem meséljük el
 
 - **Mit:** általános szabály lett a `docs/PROJEKT.md` fejezetszerkezetében és a `CLAUDE.md` krindzs-szabályai között: a következmények és az érzések mindig cselekvésben látszanak, kiírt szövegben soha.
@@ -12,7 +19,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 ## 2026-12-23: az 1. fejezet lapja
 
 - **Mit:** elkészült a `docs/fejezetek/01-ovi-1988.md`: a visszaemlékezés, Virág három feloldása, a két pillanatos szerkezet (javaslatként, még nincs jóváhagyva), a jelenkori következmény és a nyitott kérdések. A `docs/mappak.md` kiegészült a `docs/fejezetek/` mappával.
-- **Miért:** Virág ebben a chatben megadta az első feloldás jelenkori következményét: „ha Bluem jól kijön a dologból kiskorában a visszaemlékezésben, akkor Bluem nem fogja magát bűnözőnek érezni a Notino-, Douglas- stb.-szerű boltokban többé, meg úgy általában sehol”. A krindzs-szűrő ítélete: „Mehet, de így” (a következmény a viselkedésen látszik, nem kiírt szövegen).
+- **Miért:** Virág ebben a chatben megadta az első feloldás jelenkori következményét: „ha Bluem jól kijön a dologból kiskorában a visszaemlékezésben, akkor Bluem nem fogja magát bűnözőnek érezni a [két valódi parfümlánc neve, kivéve]-szerű boltokban többé, meg úgy általában sehol”. A krindzs-szűrő ítélete: „Mehet, de így” (a következmény a viselkedésen látszik, nem kiírt szövegen).
 - **Nyom:** Virág jegyzete és üzenetei ebben a chatben.
 - **Ellenőrzés:** új életrajzi részlet nem került be. A boltnevekről nyitott kérdés került a lapra, mert a `CLAUDE.md` szerint cégnév nem kerülhet a repóba.
 
@@ -25,7 +32,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 
 ## 2026-12-23: az 1. fejezet anyaga, a jelenkori vonal kérdése
 
-- **Mit:** Virág jegyzete szó szerint bekerült ide: `docs/jegyzetek/2026-12-23-virag-2.md` (az 1. fejezet: ovis Bluem, 1988, BIPA, Oberpullendorf, három lehetséges feloldással). A `docs/PROJEKT.md`-ben a hiányzó anyag listájáról lekerült az ovi, és új nyitott kérdés lett a jelenkori vonal átgondolása (az AI és a munka).
+- **Mit:** Virág jegyzete szó szerint bekerült ide: `docs/jegyzetek/2026-12-23-virag-2.md` (az 1. fejezet: ovis Bluem, 1988, drogéria, Oberpullendorf, három lehetséges feloldással). A `docs/PROJEKT.md`-ben a hiányzó anyag listájáról lekerült az ovi, és új nyitott kérdés lett a jelenkori vonal átgondolása (az AI és a munka).
 - **Miért:** Virág ebben a chatben megírta az 1. fejezetet, és felvetette, hogy a jelenkori vonalon dolgozni kell.
 - **Nyom:** Virág üzenete ebben a chatben.
 - **Ellenőrzés:** a jegyzet szövege egyezik az üzenettel. Fejezetterv még nem készült, előbb Virág dönt a feloldások tálalásáról.

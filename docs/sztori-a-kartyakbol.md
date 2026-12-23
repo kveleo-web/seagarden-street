@@ -14,7 +14,7 @@ Minden kártyán két gomb van: kimondod, vagy lenyeled. A játék nem ítél, c
 
 **A tehetség mint szerep.** Vendégek előtt karikatúrát kell rajzolnia, mert „milyen tehetséges a gyerek”. A festő nagyapa el nem ért sikerét ráaggatják a rajztudására.
 
-**A Nyugat ablaka.** A szülők német barátai a nyaralóban: Birkenstock, Ravensburger, punkos pólók. Egy német karácsonyi szakácskönyv, egy BIPA-s jelenet Burgenlandban. Ez a vágy világa. Otthon viszont azt tanulja, hogy „nem kérünk idegenektől”, és hogy „érdekelne ez téged egyáltalán?” Ez a mondat azt jelenti: úgysem kaphatod meg.
+**A Nyugat ablaka.** A szülők német barátai a nyaralóban: Birkenstock, Ravensburger, punkos pólók. Egy német karácsonyi szakácskönyv, egy FLIDA-s jelenet Burgenlandban (a FLIDA kitalált boltnév). Ez a vágy világa. Otthon viszont azt tanulja, hogy „nem kérünk idegenektől”, és hogy „érdekelne ez téged egyáltalán?” Ez a mondat azt jelenti: úgysem kaphatod meg.
 
 **A tiltott szavak.** Otthon a cigányozás és a leszbikus szomszédpár megbélyegzése megy. Ő közben csak egy kisfiút lát (Dezsőke), és két szomszédot, akik nem bántanak senkit. A „homokos” szót úgy fejti meg, hogy homok ment a fürdőbugyijukba.
 
