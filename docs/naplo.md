@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: FranChia
+
+- **Mit:** a család régi autójának kitalált márkaneve FranChia. Bekerült a `docs/PROJEKT.md` kitalált nevei közé (a „Kitalált boltnevek” sor neve „Kitalált nevek” lett) és az 1. fejezet lapjára. Az autómárkáról szóló nyitott kérdés lezárult.
+- **Miért:** Virág ebben a chatben megadta a nevet.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a valódi márkanév nem került a repóba.
+
 ## 2026-12-23: az 1. fejezet átcsúszásának képei
 
 - **Mit:** az 1. fejezet lapjára bekerült az átcsúszás képsora: villa és uborkasaláta, tavacska, esőáztatta szélvédő, a régi autó a határátkelőnél, elbóbiskolás, aztán a FLIDA, ahol Bluem négyéves marad. Pontosítva: a család öttagú (papa is ott van), és ősz van. A „hol ér földet” kérdés lezárult, helyette új került be az autó márkájáról.
