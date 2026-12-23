@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: Poggel Bluem barátjának ismerőse
+
+- **Mit:** a `docs/PROJEKT.md`-ben pontosítva: Poggel, a streamer, Bluem barátjának ismerőse.
+- **Miért:** Virág ebben a chatben: „nem Bluem barátja, hanem Bluem barátjának ismerőse”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** csak ez a mondat került be.
+
 ## 2026-12-23: Poggel a streamer
 
 - **Mit:** a `docs/PROJEKT.md`-ben javítva: Poggel nem Bluem barátja, hanem a streamer, akinek a mörcs készült. A mörcs a grafikus éveket idézi vissza.
