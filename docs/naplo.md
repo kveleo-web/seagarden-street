@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: az első rajz, az uborkasaláta
+
+- **Mit:** Virág első rajza bekerült ide: `art/referencia/2026-12-23-uborka.png` (480×270, az uborkasaláta tálban, felülnézetből). Az 1. fejezet lapja hivatkozik rá. A `docs/mappak.md` kiegészült az `art/referencia/` mappával.
+- **Miért:** Virág ebben a chatben elküldte a rajzot.
+- **Nyom:** a chatbe feltöltött fájl („Uborkq.png”), változatlanul átmásolva.
+- **Ellenőrzés:** a méret pontosan 480×270, a fájl nincs átméretezve vagy átszínezve.
+
 ## 2026-12-23: a magyar cím is Sea Garden
 
 - **Mit:** a `docs/PROJEKT.md` Cím pontja: a magyar változat címe is Sea Garden.

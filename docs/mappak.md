@@ -9,6 +9,7 @@
 - `docs/szereplok.md`: a szereplők Virág anyagából (név, szerep, mit csinál). Munkajegyzet, nem játékszöveg.
 - `docs/naplo.md`: minden változás egy bejegyzéssel (mit, miért, nyom, ellenőrzés).
 - `docs/mappak.md`: ez a fájl. Új mappánál frissül.
+- `art/referencia/`: Virág rajzai, dátummal a fájlnévben (`ÉÉÉÉ-HH-NN-tárgy.png`). Változatlanul tároljuk őket. Ami játékba kerül, annak a Godot-projektben lesz a helye.
 - `.claude/skills/`: projekt-skillek (például a `krindzs-kritikus`).
 
 Kód még nincs. A Godot-projekt helye akkor kerül ide, amikor elindul.
