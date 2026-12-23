@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: az intermezzo napja
+
+- **Mit:** az intermezzo jelene egy másik őszi hétfő. A kérdés lezárult.
+- **Miért:** Virág ebben a chatben: „lehet ez egy másik napon, legyen ugyanúgy hétfő”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** csak az intermezzo lapja változott.
+
 ## 2026-12-23: Bluem a halasbódénál
 
 - **Mit:** az intermezzo lapjára bekerült, mit csinál Bluem: a nagyi halgerezdeket ad neki, kovászos uborkát eszik, maszatos, és talán megkóstolja a sörhabot. Az uborka visszatérő motívumként jelölve. A „mit csinál Bluem” kérdés lezárult.

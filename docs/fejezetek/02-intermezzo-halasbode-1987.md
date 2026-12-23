@@ -8,7 +8,7 @@ Választás és feloldás nélküli, szép, animált emlékkép az 1. fejezet ut
 
 ## A jelen
 
-Ősz, a jelenkori vonal. Egy túlzsúfolt lift, ahol valaki dobozban rántott húst hozott.
+Egy másik őszi hétfő (Virág: másik nap, de ugyanúgy hétfő). Egy túlzsúfolt lift, ahol valaki dobozban rántott húst hozott.
 
 ## Az átcsúszás
 
@@ -32,5 +32,4 @@ A festői stílus marad. A meghittség itt nem édes, hanem meleg, és alatta fe
 
 ## Nyitott
 
-- Ugyanazon az őszi hétfőn van a lift, vagy egy másik napon?
 - Hogyan jut vissza a játékos a liftbe, és mit lát a jelenben utána?
