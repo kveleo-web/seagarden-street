@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: az első intermezzo
+
+- **Mit:** új lap, `docs/fejezetek/02-intermezzo-halasbode-1987.md`: túlzsúfolt lift és rántott hús, a badacsonyi halasbódé, 1987, választás nélkül. A `docs/PROJEKT.md` fejezetszerkezete kiegészült az intermezzókkal. A `docs/mappak.md` leírja a számozást.
+- **Miért:** Virág ebben a chatben leírta a második jelenkori pillanatot és az intermezzót. A krindzs-szűrő ítélete: „Mehet, de így” (a meghittség konkrét dolgokból jön, nincs „cozy” máz).
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a halasbódénál mi történik, nincs kitalálva, nyitott kérdésként áll a lapon.
+
 ## 2026-12-23: a Mounjaro kimarad
 
 - **Mit:** a `docs/szereplok.md`-ből kikerült a Mounjaro-részlet. Edit lényege: hízelgő motivátorként használja az AI-toolokat. A `CLAUDE.md`-ben a nyitott Mounjaro-döntés lezárult: kimarad.
