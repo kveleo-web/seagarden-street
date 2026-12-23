@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a cím háttere
+
+- **Mit:** a `docs/PROJEKT.md` Cím pontja kiegészült: sok víz, uborka, kék és zöld színek lesznek benne, de nem vezérmotívumként.
+- **Miért:** Virág ebben a chatben: „lesz benne sok víz és uborka, meg ezek a kék és zöld színek, de nem ez lesz a vezérmotívum, csak szeretem a tengert”. A krindzs-szűrő ítélete: „Mehet” (nincs szimbólumvadászat).
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** csak a Cím pont változott.
+
 ## 2026-12-23: a cím Sea Garden
 
 - **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült a játék címe: Sea Garden. A címről szóló nyitott kérdés lezárult. A README első sora is a címmel kezdődik. A repó neve nem változik.
