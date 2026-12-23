@@ -35,7 +35,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 - **Nyelv:** két teljes értékű változat, angol (hiteles észak-amerikai angol) és magyar (élő, kortárs magyar). Mindkettőn végig lehet játszani. A magyar nem fordítás, hanem eleve így megírt szöveg.
 - **Képernyő (Virág, 2026-12-23):** teljes, normál asztali képernyő, 16:9.
 - **Alapfelbontás (Virág, 2026-12-23):** 480×270, egész számú nagyítással (1080p-n 4x, 1440p-n 6x, 4K-n 8x). Figuramagasság nagyjából: felnőtt Bluem 50–60 px, ovis Bluem 30–36 px. Az érzés a testtartásban és a mozdulatban látszik, nem az arcon. A kulcspillanatokban lehetnek egész képernyős közeli képek ugyanebben a rácsban. A Plum Street felnőtt Bluemje (277×562) referencia, a Seagardenben kisebbre kell újrarajzolni.
-- **Motor:** Godot.
+- **Motor (Virág, 2026-12-23):** Godot 4.8 (stabil: 2026-12-10), Compatibility rendererrel, mert ez a legkönnyebb, és a pixelartos 2D-hez elég. Ha kijön a 4.8.1, átállunk rá. A Plum Street 4.7.2-es kódja és eszközei átvehetők, kisebb igazítással.
 - **Látvány, rövidlátás (Virág, 2026-12-23):** Bluem rövidlátó, és ezt nem mondjuk ki, hanem látszik: a távoli dolgok elmosódnak, kevesebb rajtuk a részlet és a szín, pixelartosan, blur-szűrő nélkül. Ez felnőttkorig megmarad, és ez adja a játék festőiségét. A jelenben is így van: Virág lézeres szemműtétje (2003 körül, kb. 19 évesen) óta a szeme megint romlott. Nyitott: legyen-e a játékban éles látású szakasz a műtét után.
 - **Kitalált nevek:** FLIDA (drogérialánc), BOMIDO, Möblus és AMPHLEURA (parfüm- és kozmetikumboltok), FranChia (autómárka, a család régi autója). Valódi cégnév nem kerül a repóba.
 - **Krindzs-mérce:** Virág döntései a `CLAUDE.md`-ben (színek, humor, mágikus jelenségek, nyelv).
@@ -49,7 +49,6 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 2. **[Virág]** Hiányzó anyag a fejezetekhez: a Pestre költözés és a germanisztika évei, a grafika öt éve. (Az 1. fejezethez van anyag: `docs/jegyzetek/2026-12-23-virag-2.md`.)
 3. **[Közös]** A jelenkori vonal átgondolása. Virág felvetése: lehet, hogy az AI mindenki munkáját veszélyezteti, nem a „Bencék” és a „vak menedzserek” miatt, hanem mert a fejlődést nem lehet megállítani, és senki nem akar visszamenni a startmezőre. Ettől a Bence-szál keretezése is változhat.
 4. **[Közös]** Cím. A „Seagarden Street” a repó neve, lehet a játéké is.
-5. **[Közös]** Godot-verzió: a Plum Street 4.7.2-je, vagy újabb.
 
 ## Kapcsolódó projektek
 

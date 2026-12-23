@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: Godot 4.8
+
+- **Mit:** a `docs/PROJEKT.md`-ben a Motor pont: Godot 4.8, Compatibility renderer. A Godot-verzióról szóló nyitott kérdés lezárult.
+- **Miért:** Virág választása ebben a chatben: „Godot 4.8”. Új projekt, kód még nincs, és a 4.8 a legújabb stabil (2026-12-10). A Compatibility renderer illik a kis erőforrásigényhez.
+- **Nyom:** Virág üzenete. A verzió forrása: godotengine.org/download/archive (4.8-stable, 2026-12-10). A Plum Street beállításai: `kveleo-web/PaprikaCombat-Repo`, `godot-port/huntazia/project.godot` (4.7, gl_compatibility), csak olvasva.
+- **Ellenőrzés:** a nyitott kérdések listáján nem maradt Godot-verzió.
+
 ## 2026-12-23: alapfelbontás 480×270
 
 - **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült az alapfelbontás (480×270) és a nagyjából vett figuramagasságok. Az alapfelbontásról szóló nyitott kérdés lezárult.
