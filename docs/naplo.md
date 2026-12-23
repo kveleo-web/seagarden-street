@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a szemműtét ideje
+
+- **Mit:** a `docs/PROJEKT.md` látványról szóló pontja kiegészült: a szemműtét 2003 körül volt. Nyitott kérdésként bekerült, legyen-e éles látású szakasz utána.
+- **Miért:** Virág ebben a chatben: „2003 körül lehetett a műtét, 23 éve kb.”
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a kb. 19 éves kor a sztori-dokumentum időrendjéből számolva (42 éves 2026-ban). Ha nem stimmel, javítandó.
+
 ## 2026-12-23: a rajzok és Claude feladata a látványban
 
 - **Mit:** a `docs/PROJEKT.md` Rajzok pontja kiegészült: ha egy rajz megfelelő minőségű, egyből bekerül a játékba. Új pont lett Claude feladatáról: Virág rajzai köré átlagos játékosnak is érthető, festői, nem erőforrásigényes környezetet építeni. Új nyitott kérdés: alapfelbontás és figuramagasság.
