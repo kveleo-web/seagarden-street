@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: Jöttment valódi neve Terrence
+
+- **Mit:** a `docs/szereplok.md`-ben Jöttment játékbeli valódi neve Terrence.
+- **Miért:** Virág választása ebben a chatben: „Terrence”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a valódi ember neve nem került a repóba.
+
 ## 2026-12-23: Edit reakciója
 
 - **Mit:** a `docs/szereplok.md`-be bekerült Edit AI-reakciója (napi generált profilkép, ebből merít motivációt a fogyásra), a krindzs-szűrő megjegyzésével.

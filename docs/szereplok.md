@@ -8,7 +8,7 @@ A főhős. 1988-ban ovis, a jelenben 42 éves. Rövidlátó (lásd `docs/PROJEKT
 
 ## Jöttment
 
-Bluem barátja. A „Jöttment” a saját maga választotta grafikusi márkaneve. Virág szerint talán a saját traumája miatt választotta, és talán Bluem traumatizálta. A valódi neve a játékban még nincs eldöntve (Virág ötletei: Terrence vagy François). A valódi ember neve nem kerül a repóba.
+Bluem barátja. A „Jöttment” a saját maga választotta grafikusi márkaneve. Virág szerint talán a saját traumája miatt választotta, és talán Bluem traumatizálta. A valódi neve a játékban Terrence (Virág, 2026-12-23). A valódi ember neve nem kerül a repóba.
 
 ## Poggel
 
