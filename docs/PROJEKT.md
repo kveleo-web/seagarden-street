@@ -57,7 +57,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 
 1. **[Virág]** Mi csúszik át a korok között, és hol: melyik helyszín, mondat, illat, tárgy. Ezt nem találjuk ki helyetted. (Az 1. fejezetnél megvan: stressz, uborkasaláta, lásd `docs/fejezetek/01-ovi-1988.md`.)
 2. **[Virág]** Hiányzó anyag a fejezetekhez: a Pestre költözés és a germanisztika évei, a grafika öt éve. (Az 1. fejezethez van anyag: `docs/jegyzetek/2026-12-23-virag-2.md`.)
-3. **[Virág]** A jelenkori vonal anyaga: a kolléga-figurák (kik, hogyan reagálnak), a jelenkori napok, és az új befejezések.
+3. **[Virág]** A jelenkori vonal anyaga: a többi hétfő és az új befejezések. (A kolléga-figurák megvannak: `docs/szereplok.md`.)
 
 ## Kapcsolódó projektek
 
