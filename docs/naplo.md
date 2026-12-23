@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: az 1. fejezet 2. és 3. feloldásának következménye
+
+- **Mit:** az 1. fejezet lapján mindhárom feloldásnak megvan a jelenkori következménye, egy táblázatban arról, hogyan látszik cselekvésben. A nyitott kérdés lezárult.
+- **Miért:** Virág ebben a chatben: „Ha Bluem csak a szülők előtt tudja kimagyarázni, akkor majd túl gyors döntéseket hoz boltokban, hogy látszódjék: meg tudja venni. Ha a szülei is butának/autisztikusnak gondolják: inkább nem megy be ezekbe a boltokba, csak olyanokkal, akik jobban öltözöttek v idősebbek nála, vagy a pasijával”. A krindzs-szűrő ítélete: „Mehet”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a táblázat csak cselekvést ír le, kiírt játékszöveget nem.
+
 ## 2026-12-23: AMPHLEURA
 
 - **Mit:** új kitalált boltnév, AMPHLEURA (egy harmadik valódi parfümlánc megfelelője). Bekerült a `docs/PROJEKT.md` kitalált boltnevei közé és az 1. fejezet lapjára.
