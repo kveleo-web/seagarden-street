@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: az 1. fejezet lapja
+
+- **Mit:** elkészült a `docs/fejezetek/01-ovi-1988.md`: a visszaemlékezés, Virág három feloldása, a két pillanatos szerkezet (javaslatként, még nincs jóváhagyva), a jelenkori következmény és a nyitott kérdések. A `docs/mappak.md` kiegészült a `docs/fejezetek/` mappával.
+- **Miért:** Virág ebben a chatben megadta az első feloldás jelenkori következményét: „ha Bluem jól kijön a dologból kiskorában a visszaemlékezésben, akkor Bluem nem fogja magát bűnözőnek érezni a Notino-, Douglas- stb.-szerű boltokban többé, meg úgy általában sehol”. A krindzs-szűrő ítélete: „Mehet, de így” (a következmény a viselkedésen látszik, nem kiírt szövegen).
+- **Nyom:** Virág jegyzete és üzenetei ebben a chatben.
+- **Ellenőrzés:** új életrajzi részlet nem került be. A boltnevekről nyitott kérdés került a lapra, mert a `CLAUDE.md` szerint cégnév nem kerülhet a repóba.
+
 ## 2026-12-23: a játék 1988-ban indul
 
 - **Mit:** a `docs/PROJEKT.md`-ben az időkeret és az első fejezet 1987-ről 1988-ra változott.
