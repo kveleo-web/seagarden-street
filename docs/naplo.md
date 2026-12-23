@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a rajzok és Claude feladata a látványban
+
+- **Mit:** a `docs/PROJEKT.md` Rajzok pontja kiegészült: ha egy rajz megfelelő minőségű, egyből bekerül a játékba. Új pont lett Claude feladatáról: Virág rajzai köré átlagos játékosnak is érthető, festői, nem erőforrásigényes környezetet építeni. Új nyitott kérdés: alapfelbontás és figuramagasság.
+- **Miért:** Virág ebben a chatben: „referencia legyen, ha sikerül olyan minőségben rajzolnom, akkor kerüljenek be, de a te dolgod az lesz, hogy ezek köré megteremtsd egy random gamer számára is élvezhető, értelmezhető, mégis művészi és festői, de nem rettenetesen erőforrásigényes környezetet”. A krindzs-szűrő ítélete: „Mehet” (a közel olvasható, a festőiség a távolban él).
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a nyitott kérdések számozása rendben van.
+
 ## 2026-12-23: a rövidlátás a jelenben
 
 - **Mit:** a `docs/PROJEKT.md` látványról szóló pontja kiegészült: a rövidlátás a jelenben is megvan, mert a lézeres szemműtét óta Virág szeme megint romlott.
