@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a rövidlátás a jelenben
+
+- **Mit:** a `docs/PROJEKT.md` látványról szóló pontja kiegészült: a rövidlátás a jelenben is megvan, mert a lézeres szemműtét óta Virág szeme megint romlott.
+- **Miért:** Virág ebben a chatben: „még most is, azaz most már megint, mert romlott a szemem a lézeres szemműtétem óta”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** csak ez a mondat került be. Hogy a műtét mikor volt, és van-e éles időszak utána, az nincs leírva.
+
 ## 2026-12-23: a rövidlátás mint festőiség
 
 - **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült, hogy Bluem rövidlátása látványként felnőttkorig megmarad (a távoli dolgok elmosódnak, pixelartosan), és ez adja a játék festőiségét. Az 1. fejezet lapján a nyitott kérdés lezárult.
