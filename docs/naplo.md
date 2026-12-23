@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a jelenkori vonal AI-kerete
+
+- **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült a jelenkori vonal: AI-keret, egy ellenfél helyett több kolléga-figura, Bluem maga is használja az AI-t, és a Plum Street befejezései helyett Virág újakat ír. A fejezetszerkezetben a „Bence-szál” helyére a jelenkori vonal került. A nyitott kérdés helyett új került be: a jelenkori vonal anyaga (Virágtól).
+- **Miért:** Virág korábbi felvetése (`docs/jegyzetek/2026-12-23-virag-2.md`), és a válaszai ebben a chatben: „Több ilyen figura”, „Igen, ő is”, „Újakat írok”. A krindzs-szűrő ítélete: „Mehet, de így” (nincs kiselőadás, nincs gonosz AI vagy cég, Bluem benne van, és ez cselekvésben látszik).
+- **Nyom:** Virág válaszai ebben a chatben.
+- **Ellenőrzés:** a `docs/sztori-a-kartyakbol.md` Bence-szál része változatlan, az a Plum Street összefoglalója.
+
 ## 2026-12-23: előnézet artifactként
 
 - **Mit:** a `docs/PROJEKT.md` Előnézet pontja pontosítva: a böngészős export artifactként jelenik meg, a chatben nézhetően.

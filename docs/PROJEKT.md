@@ -23,12 +23,17 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
   - *Mágikus realizmus*: a korok egymásba csúsznak. Ugyanaz a helyszín 1988-ban és a jelenben is létezik, más palettával. Rádió nincs (az az Oxenfree saját eszköze), glitch-effekt sincs.
   - *Mozgás*: könnyű platformozás (háztetők, vezetékek), nem metroidvania.
   - *Kimarad*: gyűjtögetés a gyűjtés kedvéért, pontszám, öncélú minijáték.
-- **Fejezetszerkezet (2026-12-23):** a jelen a keret: Bluem 42 évesen, a Bence-szál napjai. Minden fejezet egy jelenkori nap, és ezen belül egy visszaemlékezés egy korábbi korba. A fejezet választásokkal oldódik fel. Ezek határozzák meg, mi lehetséges a következő jelenkori napon és a következő visszaemlékezés feloldásában.
-  - Fejezetek (kb. időrendben): 1988, ovi (FLIDA, Oberpullendorf) → gyerekkor a rendszerváltás körül → kamaszkor → a tánc és vége, aztán a grafika → jelen, a Bence-szál végével és a három befejezéssel.
+- **Fejezetszerkezet (2026-12-23):** a jelen a keret: Bluem 42 évesen, a munka napjai (lásd: Jelenkori vonal). Minden fejezet egy jelenkori nap, és ezen belül egy visszaemlékezés egy korábbi korba. A fejezet választásokkal oldódik fel. Ezek határozzák meg, mi lehetséges a következő jelenkori napon és a következő visszaemlékezés feloldásában.
+  - Fejezetek (kb. időrendben): 1988, ovi (FLIDA, Oberpullendorf) → gyerekkor a rendszerváltás körül → kamaszkor → a tánc és vége, aztán a grafika → jelen, a jelenkori vonal végével és Virág új befejezéseivel.
   - A választások hatása abban látszik, mi lehetséges (ki van ott, melyik válasz érhető el), nem pontszámban vagy kimondott tanulságban. A jelenkori Bluem nem kommentálja a múltat.
   - A múlt változhat (Virág, 2026-12-23): ha egy visszaemlékezésben kimondod, amit akkor lenyeltél, attól másképp alakul a jelen. A változás nem javít meg mindent, ára van, és az eredeti változat (Virág saját története) is ott marad lejátszható útként.
   - **Megmutatjuk, nem meséljük el (Virág, 2026-12-23):** a választások következménye mindig a szereplők cselekvésében látszik, soha nem kiírt szövegben. Például az 1. fejezet után a jelenkori drogériában Bluem vagy nyugodtan kipróbálja a tesztert, vagy hozzá sem nyúl, és gyorsan kimegy.
   - A fejezetek nem ágaznak szét teljesen. A választások állapotként mennek tovább, hogy a munka kezelhető maradjon.
+- **Jelenkori vonal (Virág, 2026-12-23):** a keret az AI, nem a kollégák. Az AI mindenki munkáját veszélyezteti, nem a „Bencék” és a „vak menedzserek” miatt, hanem mert a fejlődést nem lehet megállítani, és senki nem akar visszamenni a startmezőre.
+  - Nincs egy ellenfél. Több kolléga-figura van (átnevezve, felismerhetetlenül), mindegyik máshogy reagál a változásra.
+  - Bluem maga is használja az AI-t. Ez nem tanulság, csak látszik, mit csinál.
+  - A Plum Street három befejezése (Partner, Kilépés, Pszichiátria) nem jön át. Virág újakat ír.
+  - Kiselőadás az AI-ról, „gonosz AI” vagy „gonosz cég” nincs (krindzs-szűrő).
 - **Hatások:** Oxenfree (a misztikuma), Twin Peaks, Gilmore Girls.
 - **Főhős:** Bluem. A felnőtt Bluem már szerepel a Plum Street Elevenben, ő a referencia.
 - **Időkeret:** 1988-ban indul, ovis korban, és a jelenig tart. (Virág eredeti jegyzetében 1987 állt. 2026-12-23-án úgy döntött, hogy 1988, mert akkor már jobban a tudatánál volt.) Vannak jelenkori jelenetek is. Lehet fejezetekre bontani.
@@ -48,7 +53,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 
 1. **[Virág]** Mi csúszik át a korok között, és hol: melyik helyszín, mondat, illat, tárgy. Ezt nem találjuk ki helyetted. (Az 1. fejezetnél megvan: stressz, uborkasaláta, lásd `docs/fejezetek/01-ovi-1988.md`.)
 2. **[Virág]** Hiányzó anyag a fejezetekhez: a Pestre költözés és a germanisztika évei, a grafika öt éve. (Az 1. fejezethez van anyag: `docs/jegyzetek/2026-12-23-virag-2.md`.)
-3. **[Közös]** A jelenkori vonal átgondolása. Virág felvetése: lehet, hogy az AI mindenki munkáját veszélyezteti, nem a „Bencék” és a „vak menedzserek” miatt, hanem mert a fejlődést nem lehet megállítani, és senki nem akar visszamenni a startmezőre. Ettől a Bence-szál keretezése is változhat.
+3. **[Virág]** A jelenkori vonal anyaga: a kolléga-figurák (kik, hogyan reagálnak), a jelenkori napok, és az új befejezések.
 4. **[Közös]** Cím. A „Seagarden Street” a repó neve, lehet a játéké is.
 
 ## Kapcsolódó projektek
