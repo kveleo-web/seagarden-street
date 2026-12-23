@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a múlt változhat
+
+- **Mit:** a `docs/PROJEKT.md` fejezetszerkezetébe bekerült, hogy egy visszaemlékezésbeli választás megváltoztathatja a múltat, és ezzel a jelent. A nyitott kérdés lezárult.
+- **Miért:** Virág ebben a chatben: „A múlt változhat”. A krindzs-szűrő ítélete: „Mehet, de így”. A változás nem lehet mindent megjavító vágyteljesítés, ára van, és az eredeti változat is lejátszható út marad.
+- **Nyom:** a beszélgetés ebben a chatben.
+- **Ellenőrzés:** új életrajzi részlet nem került be.
+
 ## 2026-12-23: fejezetszerkezet
 
 - **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült a fejezetszerkezet. A jelen a keret, minden fejezet egy jelenkori nap és egy visszaemlékezés, amely választásokkal oldódik fel. Ezek határozzák meg a következő nap és a következő visszaemlékezés lehetőségeit. Két új nyitott kérdés: hiányzó anyag (ovi, pesti évek, grafika), és hogy egy választás megváltoztatja-e a múltat.
