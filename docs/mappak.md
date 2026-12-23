@@ -1,0 +1,12 @@
+# Mapparend
+
+- `CLAUDE.md`: munkaszabályok.
+- `README.md`: rövid belépő.
+- `docs/PROJEKT.md`: leírás, állapot, döntések, nyitott kérdések.
+- `docs/sztori-a-kartyakbol.md`: a sztori alapanyaga a Plum Street kártyáiból.
+- `docs/jegyzetek/`: Virág jegyzetei szó szerint, dátummal a fájlnévben (`ÉÉÉÉ-HH-NN-virag.md`). Ezekhez utólag nem nyúlunk, legfeljebb kiegészítés kerül a tetejükre.
+- `docs/naplo.md`: minden változás egy bejegyzéssel (mit, miért, nyom, ellenőrzés).
+- `docs/mappak.md`: ez a fájl. Új mappánál frissül.
+- `.claude/skills/`: projekt-skillek (például a `krindzs-kritikus`).
+
+Kód még nincs. A Godot-projekt helye akkor kerül ide, amikor elindul.

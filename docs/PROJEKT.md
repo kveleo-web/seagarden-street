@@ -1,6 +1,6 @@
 # Seagarden Street — projektleírás
 
-**Állapot (2026-12-23):** induló. Kód még nincs, csak a sztori alapanyaga.
+**Állapot (2026-12-23):** induló. Kód még nincs. Megvan a sztori alapanyaga, és Virág jegyzete alapján eldőlt a műfaj, a keret és a motor (lásd: Döntések).
 
 ## Honnan jön
 
@@ -11,13 +11,27 @@ Virág ugyanebből a sztoriból akar egy másik játékot csinálni, olyan ját�
 - A sztori a kártyák alapján: `docs/sztori-a-kartyakbol.md`. Ebben szakaszonként vannak a jelenetek, a Bence-szál, a befejezések és a visszatérő motívumok, valamint az, hogy melyik kártya nem Virág saját története.
 - A forrás: `kveleo-web/PaprikaCombat-Repo`, ág `main-m4dcec`. A kártyák a `godot-port/huntazia/data/cards.json` fájlban vannak, a Plum Street leírása a `docs/PROJEKT.md`-ben.
 
-## Első lépések (nyitott)
+## Döntések
 
-1. **[Virág]** Mely játékmenet-irányok „feszítenek”? Milyen játékokat játszol gyakran? Nevezz meg pár konkrét címet és azt, mit szeretsz bennük.
-2. **[Közös]** Ebből egy-két irány kiválasztása, és hogy a sztori mely része hordozza (például a teljes életút, csak egy szakasz, csak a Bence-szál, vagy a motívumok).
-3. **[Közös]** Motor: maradjon-e Godot 4.7.2 (a Plum Streetből átvehető a tudás és néhány eszköz), vagy más.
-4. **[Virág]** Mi érvényes a krindzs-mércéből erre a projektre (lásd `CLAUDE.md`).
-5. **[Közös]** Cím. A „Seagarden Street” a repó neve, lehet a játéké is.
+Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
+
+- **Műfaj:** sétálós-nyomozós pixelart játék, jó adag mágikus realizmussal és festőiséggel.
+- **Haladás:** a szabad haladás érzetét adja, de nem lehet nagyon hely- és erőforrásigényes. Lehet platformer jellegű (mint a Magical Delicacy), vagy csak platformer-szerű (mint a Night in the Woods vagy a Janitor Bleeds). Semmit nem másolunk.
+- **Hatások:** Oxenfree (a misztikuma), Twin Peaks, Gilmore Girls.
+- **Főhős:** Bluem. A felnőtt Bluem már szerepel a Plum Street Elevenben, ő a referencia.
+- **Időkeret:** 1987-ben indul, amikor Bluem kb. 3 éves és kiscsoportos az oviban, és a jelenig tart. Vannak jelenkori jelenetek is. Lehet fejezetekre bontani.
+- **Nyelv:** két teljes értékű változat, angol (hiteles észak-amerikai angol) és magyar (élő, kortárs magyar). Mindkettőn végig lehet játszani. A magyar nem fordítás, hanem eleve így megírt szöveg.
+- **Motor:** Godot.
+- **Rajzok:** Virág rajzolja őket Asepriteban vagy REXPaintben, vegyes tempóban. Ezek alapján bővül a világ. A felnőtt Bluem referenciája a Plum Street repóban van: `godot-port/huntazia/assets/art/` (csak olvasható).
+
+## Nyitott kérdések
+
+1. **[Közös]** Melyik haladás legyen: platformer jellegű, vagy csak oldalnézetes séta?
+2. **[Közös]** A sztori mely része hordozza a játékot, és hogyan oszlik fejezetekre 1987-től a jelenig.
+3. **[Virág]** Mi érvényes a krindzs-mércéből erre a projektre (lásd `CLAUDE.md`). A mágikus realizmus és a misztikum miatt most fontosabb, mint eddig.
+4. **[Közös]** Cím. A „Seagarden Street” a repó neve, lehet a játéké is.
+5. **[Virág]** A nem saját kártyák sorsa: maradnak-e díszletnek, vagy elég a saját anyag (lásd `docs/sztori-a-kartyakbol.md`).
+6. **[Közös]** Godot-verzió: a Plum Street 4.7.2-je, vagy újabb.
 
 ## Kapcsolódó projektek
 
