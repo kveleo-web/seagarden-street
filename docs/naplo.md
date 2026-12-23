@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: Poggel a streamer
+
+- **Mit:** a `docs/PROJEKT.md`-ben javítva: Poggel nem Bluem barátja, hanem a streamer, akinek a mörcs készült. A mörcs a grafikus éveket idézi vissza.
+- **Miért:** Virág ebben a chatben: „Poggel a streamersrác, akinek készült egy, a grafikázós éveket visszaidéző mörcs”.
+- **Nyom:** Virág üzenete ebben a chatben. Az előző bejegyzés kérdése ezzel lezárult.
+- **Ellenőrzés:** a megbízást szerző barát neve a Seagardenben még nincs eldöntve.
+
 ## 2026-12-23: Poggel, és a kolléga-figurák kiindulása
 
 - **Mit:** a `docs/PROJEKT.md` jelenkori vonalában rögzítve: a figurák a Plum Street alakjaiból indulnak, a felismerhető részleteik átírva. Gogu/Gogger neve a Seagardenben Poggel.
