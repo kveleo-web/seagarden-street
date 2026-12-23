@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a jegyzetek szerepe
+
+- **Mit:** a `CLAUDE.md` Tartalom részébe bekerült, hogy a `docs/` lapjai munkajegyzetek Claude-nak, a vizuál pontos kialakításához (cégér, keret stb.), nem játékszöveg.
+- **Miért:** Virág ebben a chatben: „többnyire mindezt megmutatni fogjuk, és csak neked kell majd a jegyzet a vizuál megfelelő kialakításához, pl. ha egy cégért kell csinálnod egy rajzon”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** csak ez az egy bekezdés változott.
+
 ## 2026-12-23: BOMIDO és Möblus
 
 - **Mit:** a két valódi parfümlánc helyett BOMIDO és Möblus áll az 1. fejezet lapján és a naplóban. A `docs/PROJEKT.md` Döntések részébe bekerült a kitalált boltnevek listája.

@@ -21,6 +21,8 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - A felismerhető kollégák (Bence, Viki, Dóra, Edit, Asztrid, Gogger/Gogu) azonosító részleteit nyilvánosság előtt át kell írni. A Mounjaro-részletről külön döntés kell. Addig a repó privát.
 - A Plum Street Eleven külön, élő projekt (`kveleo-web/PaprikaCombat-Repo`). Ehhez a repóhoz nem nyúlsz, csak olvashatod.
 
+- A `docs/` lapjai (fejezetlapok, jegyzetek) munkajegyzetek Claude-nak, nem játékszöveg. A játékban a legtöbb dolog látványban és cselekvésben jelenik meg. A jegyzet abban segít, hogy a vizuál pontos legyen (például milyen cégér kerüljön egy boltra, mi legyen a keretben).
+
 ## Egyéb
 
 - Nincs cégnév, ügyfélnév, és nincs személyes adat (e-mail, teljes név) a repóban.
