@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: szereplőlap, kollégák, Jöttment, Wuggle
+
+- **Mit:** új lap, `docs/szereplok.md`: Bluem, Jöttment, Poggel, a kollégák AI-reakciói (Viki, Asztrid, Bence) és egy családi részlet. A `docs/PROJEKT.md`-ben Jöttment pontosítva (a saját grafikusi márkaneve), és a kitalált nevek közé bekerült a Wuggle (keresőmotor). A `docs/mappak.md` kiegészült.
+- **Miért:** Virág ebben a chatben leírta, hogyan reagálnak a kollégák, kicsoda Jöttment, és mi lehet a valódi neve a játékban. A krindzs-szűrő ítélete: „Mehet” (a humor a szereplőkből jön, és cselekvésben látszik).
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** Jöttment valódi neve nem került a repóba, csak Virág játékbeli ötletei (Terrence, François). A valódi emberekre utaló részletek átírandók nyilvánosság előtt, ez a lap tetején jelölve.
+
 ## 2026-12-23: Jöttment
 
 - **Mit:** a `docs/PROJEKT.md`-be bekerült, hogy Bluem barátja a Seagardenben Jöttment. Két nyitott kérdéssel: ez a neve, vagy a család szava rá, és mi legyen az angol változatban.

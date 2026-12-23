@@ -31,7 +31,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
   - A fejezetek nem ágaznak szét teljesen. A választások állapotként mennek tovább, hogy a munka kezelhető maradjon.
 - **Jelenkori vonal (Virág, 2026-12-23):** a keret az AI, nem a kollégák. Az AI mindenki munkáját veszélyezteti, nem a „Bencék” és a „vak menedzserek” miatt, hanem mert a fejlődést nem lehet megállítani, és senki nem akar visszamenni a startmezőre.
   - Nincs egy ellenfél. Több kolléga-figura van (átnevezve, felismerhetetlenül), mindegyik máshogy reagál a változásra.
-  - Kiindulás (Virág, 2026-12-23): a Plum Street figurái (Viki, Dóra, Asztrid, Edit és a többiek), a felismerhető részleteik átírva. A streamer neve a Seagardenben Poggel. Bluem barátjának ismerőse. Bluem barátja a Seagardenben Jöttment (nyitott: ez a neve, vagy a család szava rá; és mi legyen az angol változatban). Neki készült a középkori macskás mörcs, ami a grafikus éveket idézi vissza.
+  - Kiindulás (Virág, 2026-12-23): a Plum Street figurái (Viki, Dóra, Asztrid, Edit és a többiek), a felismerhető részleteik átírva. A streamer neve a Seagardenben Poggel. Bluem barátjának ismerőse. Bluem barátja Jöttment (a saját grafikusi márkaneve). A figurák részletei: `docs/szereplok.md`. Neki készült a középkori macskás mörcs, ami a grafikus éveket idézi vissza.
   - Bluem maga is használja az AI-t. Ez nem tanulság, csak látszik, mit csinál.
   - A Plum Street három befejezése (Partner, Kilépés, Pszichiátria) nem jön át. Virág újakat ír.
   - Kiselőadás az AI-ról, „gonosz AI” vagy „gonosz cég” nincs (krindzs-szűrő).
@@ -44,7 +44,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 - **Motor (Virág, 2026-12-23):** Godot 4.8 (stabil: 2026-12-10), Compatibility rendererrel, mert ez a legkönnyebb, és a pixelartos 2D-hez elég. Ha kijön a 4.8.1, átállunk rá. A Plum Street 4.7.2-es kódja és eszközei átvehetők, kisebb igazítással.
 - **Látvány, rövidlátás (Virág, 2026-12-23):** Bluem rövidlátó, és ezt nem mondjuk ki, hanem látszik: a távoli dolgok elmosódnak, kevesebb rajtuk a részlet és a szín, pixelartosan, blur-szűrő nélkül. Ez felnőttkorig megmarad, és ez adja a játék festőiségét. A jelenben is így van: Virág lézeres szemműtétje (2003 körül, kb. 19 évesen) óta a szeme megint romlott. Nyitott: legyen-e a játékban éles látású szakasz a műtét után.
 - **Előnézet (Virág, 2026-12-23):** a Godot-projekt elindulása után Claude böngészős exportot készít, és artifactként teszi ki, hogy Virág itt, a chatben nézhesse. Előtte külön webes előnézet nem készül, és párhuzamos webes változat sem.
-- **Kitalált nevek:** FLIDA (drogérialánc), BOMIDO, Möblus és AMPHLEURA (parfüm- és kozmetikumboltok), FranChia (autómárka, a család régi autója). Valódi cégnév nem kerül a repóba.
+- **Kitalált nevek:** FLIDA (drogérialánc), BOMIDO, Möblus és AMPHLEURA (parfüm- és kozmetikumboltok), FranChia (autómárka, a család régi autója), Wuggle (keresőmotor). Valódi cégnév nem kerül a repóba.
 - **Krindzs-mérce:** Virág döntései a `CLAUDE.md`-ben (színek, humor, mágikus jelenségek, nyelv).
 - **Nem saját kártyák:** kimaradnak (Virág, 2026-12-23). A saját anyag a gerinc, és Virág még ír hozzá.
 - **Rajzok:** Virág nem minden rajzot ad, hanem erős referenciát az egészhez (Asepriteban vagy REXPaintben, vegyes tempóban). Ha egy rajz megfelelő minőségű, egyből bekerül a játékba. A világ ezek alapján bővül, a többi grafika ehhez igazodik.
