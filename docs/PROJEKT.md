@@ -31,7 +31,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
   - A fejezetek nem ágaznak szét teljesen. A választások állapotként mennek tovább, hogy a munka kezelhető maradjon.
 - **Jelenkori vonal (Virág, 2026-12-23):** a keret az AI, nem a kollégák. Az AI mindenki munkáját veszélyezteti, nem a „Bencék” és a „vak menedzserek” miatt, hanem mert a fejlődést nem lehet megállítani, és senki nem akar visszamenni a startmezőre.
   - Nincs egy ellenfél. Több kolléga-figura van (átnevezve, felismerhetetlenül), mindegyik máshogy reagál a változásra.
-  - Kiindulás (Virág, 2026-12-23): a Plum Street figurái (Viki, Asztrid, Edit és a többiek; a Plum Street Dórája és Editje egy személy), a felismerhető részleteik átírva. A streamer neve a Seagardenben Poggel. Bluem barátjának ismerőse. Bluem barátja Jöttment (a saját grafikusi márkaneve). A figurák részletei: `docs/szereplok.md`. Neki készült a középkori macskás mörcs, ami a grafikus éveket idézi vissza.
+  - Kiindulás (Virág, 2026-12-23): a Plum Street figurái (Viki, Asztrid, Edit és a többiek; a Plum Street Dórája és Editje egy személy), a felismerhető részleteik átírva. Bluem barátja Jöttment (a saját grafikusi márkaneve). Poggel, a streamer, Jöttment ismerőse. Neki készült a középkori macskás mörcs, ami a grafikus éveket idézi vissza. A figurák részletei: `docs/szereplok.md`.
   - Bluem maga is használja az AI-t. Ez nem tanulság, csak látszik, mit csinál.
   - A Plum Street három befejezése (Partner, Kilépés, Pszichiátria) nem jön át. Virág újakat ír.
   - Kiselőadás az AI-ról, „gonosz AI” vagy „gonosz cég” nincs (krindzs-szűrő).
