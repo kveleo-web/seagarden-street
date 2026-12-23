@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a második rajz, a tavacska
+
+- **Mit:** Virág tavacska-rajza bekerült ide: `art/referencia/2026-12-23-tavacska.png`. Az 1. fejezet lapja hivatkozik rá.
+- **Miért:** Virág ebben a chatben elküldte a rajzot, az átcsúszás középső képét.
+- **Nyom:** a chatbe feltöltött fájl („Tavi.png”), 2400×1350-es volt, vagyis a 480×270-es rajz pontosan 5x nagyítva. Legközelebbi szomszéd módszerrel kicsinyítettem vissza 480×270-re.
+- **Ellenőrzés:** a visszanagyított kép pixelre egyezik a feltöltöttel, vagyis a kicsinyítés veszteségmentes.
+
 ## 2026-12-23: az első rajz, az uborkasaláta
 
 - **Mit:** Virág első rajza bekerült ide: `art/referencia/2026-12-23-uborka.png` (480×270, az uborkasaláta tálban, felülnézetből). Az 1. fejezet lapja hivatkozik rá. A `docs/mappak.md` kiegészült az `art/referencia/` mappával.
