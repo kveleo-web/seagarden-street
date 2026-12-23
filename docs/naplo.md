@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: fejezetszerkezet
+
+- **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült a fejezetszerkezet. A jelen a keret, minden fejezet egy jelenkori nap és egy visszaemlékezés, amely választásokkal oldódik fel. Ezek határozzák meg a következő nap és a következő visszaemlékezés lehetőségeit. Két új nyitott kérdés: hiányzó anyag (ovi, pesti évek, grafika), és hogy egy választás megváltoztatja-e a múltat.
+- **Miért:** Virág ebben a chatben: „ezek jó fejezetek, viszont minden legyen egyfajta visszaemlékezés és a fejezet feloldása valamilyen választásokkal, amitől majd a következő jelenkori nap és a következő visszaemlékezős fejezet megoldási lehetőségei függeni fognak”. A krindzs-szűrő ítélete: „Mehet, de így” (a hatás a lehetőségekben látszik, nem pontszámban vagy tanulságban).
+- **Nyom:** a beszélgetés ebben a chatben.
+- **Ellenőrzés:** új életrajzi részlet nem került be.
+
 ## 2026-12-23: játékmenet-alap
 
 - **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült a játékmenet kiindulása: NITW-szerkezet, Oxenfree-párbeszéd időzített hallgatással, a korok egymásba csúszása mint mágikus realizmus, könnyű platformozás. A „platformer vagy séta” kérdés lezárult, helyette új kérdés került be: mi csúszik át a korok között.
