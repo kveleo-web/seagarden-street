@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a magyar cím is Sea Garden
+
+- **Mit:** a `docs/PROJEKT.md` Cím pontja: a magyar változat címe is Sea Garden.
+- **Miért:** Virág ebben a chatben: „Maradjon Sea Garden”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** csak ez a pont változott.
+
 ## 2026-12-23: az intermezzo visszaútja
 
 - **Mit:** az intermezzo lapjára bekerült a visszaút: a lift ajtajának hangja, a lábak gépiesen viszik a folyosón, a belépőkártya csippanása hozza vissza. Javaslatként: a folyosón nincs irányítás, és a paletta lassan fordul vissza. A kérdés lezárult.
