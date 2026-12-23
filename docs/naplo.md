@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a harmadik rajz, a szélvédő
+
+- **Mit:** Virág szélvédő-rajza bekerült ide: `art/referencia/2026-12-23-szelvedo.png`. Az 1. fejezet lapján ott van mindhárom átcsúszás-kép, a villámról szóló krindzs-megjegyzéssel.
+- **Miért:** Virág ebben a chatben elküldte a rajzot, az átcsúszás harmadik képét.
+- **Nyom:** a chatbe feltöltött fájl („eso.png”), 2400×1350-es, vagyis 5x nagyítás. Legközelebbi szomszéd módszerrel kicsinyítettem vissza 480×270-re.
+- **Ellenőrzés:** a visszanagyított kép pixelre egyezik a feltöltöttel. A krindzs-szűrő ítélete: „Mehet, de így” (a villám távoli, és nincs képernyővillanás).
+
 ## 2026-12-23: a második rajz, a tavacska
 
 - **Mit:** Virág tavacska-rajza bekerült ide: `art/referencia/2026-12-23-tavacska.png`. Az 1. fejezet lapja hivatkozik rá.
