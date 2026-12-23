@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: Jöttment
+
+- **Mit:** a `docs/PROJEKT.md`-be bekerült, hogy Bluem barátja a Seagardenben Jöttment. Két nyitott kérdéssel: ez a neve, vagy a család szava rá, és mi legyen az angol változatban.
+- **Miért:** Virág ebben a chatben: „Bluem barátja Jöttment”. A krindzs-szűrő ítélete: „Mehet, de így”. Ha a család szava, erős. Ha a játék maga nevezi így, gúnynévnek hathat.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** csak ez a mondat került be.
+
 ## 2026-12-23: Poggel Bluem barátjának ismerőse
 
 - **Mit:** a `docs/PROJEKT.md`-ben pontosítva: Poggel, a streamer, Bluem barátjának ismerőse.
