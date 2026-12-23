@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: AMPHLEURA
+
+- **Mit:** új kitalált boltnév, AMPHLEURA (egy harmadik valódi parfümlánc megfelelője). Bekerült a `docs/PROJEKT.md` kitalált boltnevei közé és az 1. fejezet lapjára.
+- **Miért:** Virág ebben a chatben kérte.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a valódi név nem került a repóba.
+
 ## 2026-12-23: a jegyzetek szerepe
 
 - **Mit:** a `CLAUDE.md` Tartalom részébe bekerült, hogy a `docs/` lapjai munkajegyzetek Claude-nak, a vizuál pontos kialakításához (cégér, keret stb.), nem játékszöveg.

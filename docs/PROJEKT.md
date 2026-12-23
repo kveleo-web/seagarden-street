@@ -34,7 +34,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 - **Időkeret:** 1988-ban indul, ovis korban, és a jelenig tart. (Virág eredeti jegyzetében 1987 állt. 2026-12-23-án úgy döntött, hogy 1988, mert akkor már jobban a tudatánál volt.) Vannak jelenkori jelenetek is. Lehet fejezetekre bontani.
 - **Nyelv:** két teljes értékű változat, angol (hiteles észak-amerikai angol) és magyar (élő, kortárs magyar). Mindkettőn végig lehet játszani. A magyar nem fordítás, hanem eleve így megírt szöveg.
 - **Motor:** Godot.
-- **Kitalált boltnevek:** FLIDA (drogérialánc), BOMIDO és Möblus (parfüm- és kozmetikumboltok). Valódi cégnév nem kerül a repóba.
+- **Kitalált boltnevek:** FLIDA (drogérialánc), BOMIDO, Möblus és AMPHLEURA (parfüm- és kozmetikumboltok). Valódi cégnév nem kerül a repóba.
 - **Krindzs-mérce:** Virág döntései a `CLAUDE.md`-ben (színek, humor, mágikus jelenségek, nyelv).
 - **Nem saját kártyák:** kimaradnak (Virág, 2026-12-23). A saját anyag a gerinc, és Virág még ír hozzá.
 - **Rajzok:** Virág nem minden rajzot ad, hanem erős referenciát az egészhez (Asepriteban vagy REXPaintben, vegyes tempóban). A világ ezek alapján bővül, a többi grafika ehhez igazodik. A felnőtt Bluem referenciája a Plum Street repóban van: `godot-port/huntazia/assets/art/` (csak olvasható).
