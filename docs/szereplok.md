@@ -21,7 +21,7 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 - **Viki:** AI-jal keresi meg végre azokat az infókat a nagyvilágról és a felnőtt ügyek intézéséről, amiket anno egy Wuggle-kereséssel is megtalálhatott volna.
 - **Asztrid:** minden percét AI-jal tervezi meg, és nagyon produktívnak érzi magát. Félig ironikusan csinálja, nehogy mások azt higgyék, hogy teljes AI-pszichózisban van.
 - **Bence:** a régi kódolós tudását apró, kicsit krindzs biztonsági trükkökben próbálja megtartani. Például a nevével ellátott footert tesz a HTML-appokba, és ha valaki módosítja a footert, lekapcsol az app („tampered with”).
-- **Edit** (a Plum Street Dórája is ő, Virág, 2026-12-23): a Plum Streetben rövidet iszik a hideg repülőn, és Mounjaro mellett nyomja a hambit (a Mounjaro-részletről külön döntés kell, lásd `CLAUDE.md`). Minden nap magabiztosan generál magának egy új profilképet, amin nem lehet ráismerni, és végül ebből merít motivációt a fogyásra. (Krindzs-szűrő: a kép és Edit közötti távolság a lényeg, nem Edit teste, vizuálisan sincs testpoén. Lehetséges tükör: Bluem két mérettel kisebb nadrágja „nyárra”, a sztori-dokumentumból.)
+- **Edit** (a Plum Street Dórája is ő, Virág, 2026-12-23): a lényeg, hogy hízelgő motivátorként használja az AI-toolokat (Virág). Minden nap magabiztosan generál magának egy új profilképet, amin nem lehet ráismerni, és végül ebből merít motivációt a fogyásra. (Krindzs-szűrő: a kép és Edit közötti távolság a lényeg, nem Edit teste, vizuálisan sincs testpoén. Lehetséges tükör: Bluem két mérettel kisebb nadrágja „nyárra”, a sztori-dokumentumból.)
 
 ## Család
 

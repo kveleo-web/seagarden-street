@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a Mounjaro kimarad
+
+- **Mit:** a `docs/szereplok.md`-ből kikerült a Mounjaro-részlet. Edit lényege: hízelgő motivátorként használja az AI-toolokat. A `CLAUDE.md`-ben a nyitott Mounjaro-döntés lezárult: kimarad.
+- **Miért:** Virág ebben a chatben: „a mounjaro-t hagyjuk is ki, lényeg, hogy ő hízelgő motivátorként használja az AI-toolokat”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a Mounjaro csak a sztori-dokumentumban maradt, a Plum Street összefoglalójában.
+
 ## 2026-12-23: Dóra és Edit egy személy
 
 - **Mit:** a `docs/szereplok.md`-ben Dóra és Edit egy figura lett, Edit néven, a Plum Street Dóra-részletével (rövid ital a repülőn, Mounjaro és hambi). A `docs/PROJEKT.md` figuralistája is így módosult.
