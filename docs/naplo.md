@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: Poggel, és a kolléga-figurák kiindulása
+
+- **Mit:** a `docs/PROJEKT.md` jelenkori vonalában rögzítve: a figurák a Plum Street alakjaiból indulnak, a felismerhető részleteik átírva. Gogu/Gogger neve a Seagardenben Poggel.
+- **Miért:** Virág ebben a chatben: „igen, és Gogu legyen Poggel”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a sztori-dokumentum (a Plum Street összefoglalója) változatlan. Hogy Poggel kolléga vagy Bluem barátja/pasija, az még kérdés (a sztori-dokumentum szerint „a barátja”).
+
 ## 2026-12-23: a jelenkori vonal AI-kerete
 
 - **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült a jelenkori vonal: AI-keret, egy ellenfél helyett több kolléga-figura, Bluem maga is használja az AI-t, és a Plum Street befejezései helyett Virág újakat ír. A fejezetszerkezetben a „Bence-szál” helyére a jelenkori vonal került. A nyitott kérdés helyett új került be: a jelenkori vonal anyaga (Virágtól).

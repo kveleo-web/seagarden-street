@@ -31,6 +31,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
   - A fejezetek nem ágaznak szét teljesen. A választások állapotként mennek tovább, hogy a munka kezelhető maradjon.
 - **Jelenkori vonal (Virág, 2026-12-23):** a keret az AI, nem a kollégák. Az AI mindenki munkáját veszélyezteti, nem a „Bencék” és a „vak menedzserek” miatt, hanem mert a fejlődést nem lehet megállítani, és senki nem akar visszamenni a startmezőre.
   - Nincs egy ellenfél. Több kolléga-figura van (átnevezve, felismerhetetlenül), mindegyik máshogy reagál a változásra.
+  - Kiindulás (Virág, 2026-12-23): a Plum Street figurái (Viki, Dóra, Asztrid, Edit és a többiek), a felismerhető részleteik átírva. Gogu/Gogger neve a Seagardenben Poggel.
   - Bluem maga is használja az AI-t. Ez nem tanulság, csak látszik, mit csinál.
   - A Plum Street három befejezése (Partner, Kilépés, Pszichiátria) nem jön át. Virág újakat ír.
   - Kiselőadás az AI-ról, „gonosz AI” vagy „gonosz cég” nincs (krindzs-szűrő).
