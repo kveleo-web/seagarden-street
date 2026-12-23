@@ -7,7 +7,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 - **Mit:** az 1. fejezet két pillanatos szerkezete (ovi, otthon, kimondod vagy lenyeled) jóváhagyott lett. A valódi drogérialánc neve helyett mindenhol FLIDA áll (PROJEKT.md, sztori-dokumentum, fejezetlap). A két parfümlánc neve kikerült a fejezetlapról és a naplóból.
 - **Miért:** Virág: „Mehet így”, és hogy a valódi drogérialánc neve helyett FLIDA legyen. A `CLAUDE.md` szerint cégnév nem kerülhet a repóba.
 - **Nyom:** Virág üzenete ebben a chatben.
-- **Ellenőrzés:** a szó szerinti jegyzetben (`docs/jegyzetek/2026-12-23-virag-2.md`) a valódi nevek még benne vannak, erről Virág dönt.
+- **Ellenőrzés:** Virág kérésére a szó szerinti jegyzetben (`docs/jegyzetek/2026-12-23-virag-2.md`) is FLIDA lett, a fejlécben jelölve. A repóban nem maradt valódi boltnév.
 
 ## 2026-12-23: megmutatjuk, nem meséljük el
 
