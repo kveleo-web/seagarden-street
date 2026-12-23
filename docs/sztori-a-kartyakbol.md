@@ -72,6 +72,8 @@ Minden szakasz végén egy rajz áll, cím és értékelés nélkül. A Kamaszko
 
 Van kb. 40 általánosabb, második személyben írt kártya, amelyek nem Virág saját történetei: demens szülő, idősotthon, a terápia ára, a nagyi sütije, a padláson talált kazetták, terhesség 22 évesen, a rákbeteg barátnő, a „hat név a temetési listán”. Egy részük következménykártyát is kap. Ezek a sztori díszletei, nem a gerince. Egy új projektben dönteni kell róluk: maradnak-e, vagy a saját anyag elég.
 
+**Döntés (2026-12-23):** a Seagarden Streetből kimaradnak. Virág még ír a saját anyaghoz.
+
 ## Visszatérő motívumok (új játékmenethez hasznosak)
 
 - **Kimondani vagy lenyelni:** a teljes döntési logika.

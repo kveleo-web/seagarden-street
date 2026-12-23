@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a nem saját kártyák kimaradnak
+
+- **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült, hogy a nem saját (második személyű, általános) kártyák kimaradnak. A nyitott kérdések közül ez törlődött. A `docs/sztori-a-kartyakbol.md` megfelelő részéhez a döntés is bekerült.
+- **Miért:** Virág ebben a chatben: „a nem sajátnak minősülő részei a sztorinak mehetnek, még írni fogok úgyis hozzá”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a saját anyagból semmi nem került ki, csak a döntés rögzült.
+
 ## 2026-12-23: Virág jegyzete, döntések, napló
 
 - **Mit:** a jegyzet szó szerint bekerült ide: `docs/jegyzetek/2026-12-23-virag.md`, a nyelvi kiegészítéssel együtt (EN/HU, mindkét változaton végig lehet játszani). A `docs/PROJEKT.md` kapott egy Döntések részt (műfaj, haladás, hatások, főhős, időkeret, nyelv, motor, rajzok), az Első lépések helyett pedig egy új Nyitott kérdések listát. Létrejött a `docs/naplo.md` és a `docs/mappak.md`, a README hivatkozik rájuk.

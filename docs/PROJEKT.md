@@ -22,6 +22,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 - **Időkeret:** 1987-ben indul, amikor Bluem kb. 3 éves és kiscsoportos az oviban, és a jelenig tart. Vannak jelenkori jelenetek is. Lehet fejezetekre bontani.
 - **Nyelv:** két teljes értékű változat, angol (hiteles észak-amerikai angol) és magyar (élő, kortárs magyar). Mindkettőn végig lehet játszani. A magyar nem fordítás, hanem eleve így megírt szöveg.
 - **Motor:** Godot.
+- **Nem saját kártyák:** kimaradnak (Virág, 2026-12-23). A saját anyag a gerinc, és Virág még ír hozzá.
 - **Rajzok:** Virág rajzolja őket Asepriteban vagy REXPaintben, vegyes tempóban. Ezek alapján bővül a világ. A felnőtt Bluem referenciája a Plum Street repóban van: `godot-port/huntazia/assets/art/` (csak olvasható).
 
 ## Nyitott kérdések
@@ -30,8 +31,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 2. **[Közös]** A sztori mely része hordozza a játékot, és hogyan oszlik fejezetekre 1987-től a jelenig.
 3. **[Virág]** Mi érvényes a krindzs-mércéből erre a projektre (lásd `CLAUDE.md`). A mágikus realizmus és a misztikum miatt most fontosabb, mint eddig.
 4. **[Közös]** Cím. A „Seagarden Street” a repó neve, lehet a játéké is.
-5. **[Virág]** A nem saját kártyák sorsa: maradnak-e díszletnek, vagy elég a saját anyag (lásd `docs/sztori-a-kartyakbol.md`).
-6. **[Közös]** Godot-verzió: a Plum Street 4.7.2-je, vagy újabb.
+5. **[Közös]** Godot-verzió: a Plum Street 4.7.2-je, vagy újabb.
 
 ## Kapcsolódó projektek
 
