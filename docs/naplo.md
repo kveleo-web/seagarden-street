@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: Dóra és Edit egy személy
+
+- **Mit:** a `docs/szereplok.md`-ben Dóra és Edit egy figura lett, Edit néven, a Plum Street Dóra-részletével (rövid ital a repülőn, Mounjaro és hambi). A `docs/PROJEKT.md` figuralistája is így módosult.
+- **Miért:** Virág ebben a chatben: „akkor Dóra=Edit”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a Mounjaro-részletről a külön döntés továbbra is nyitott. A sztori-dokumentum változatlan.
+
 ## 2026-12-23: Jöttment valódi neve Terrence
 
 - **Mit:** a `docs/szereplok.md`-ben Jöttment játékbeli valódi neve Terrence.
