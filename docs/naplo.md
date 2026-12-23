@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: BOMIDO és Möblus
+
+- **Mit:** a két valódi parfümlánc helyett BOMIDO és Möblus áll az 1. fejezet lapján és a naplóban. A `docs/PROJEKT.md` Döntések részébe bekerült a kitalált boltnevek listája.
+- **Miért:** Virág megadta a kitalált neveket. A `CLAUDE.md` szerint cégnév nem kerülhet a repóba.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a repóban nincs valódi boltnév, és a valódi és kitalált nevek párosítása sincs leírva.
+
 ## 2026-12-23: az 1. fejezet szerkezete jóváhagyva, FLIDA
 
 - **Mit:** az 1. fejezet két pillanatos szerkezete (ovi, otthon, kimondod vagy lenyeled) jóváhagyott lett. A valódi drogérialánc neve helyett mindenhol FLIDA áll (PROJEKT.md, sztori-dokumentum, fejezetlap). A két parfümlánc neve kikerült a fejezetlapról és a naplóból.
@@ -19,7 +26,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 ## 2026-12-23: az 1. fejezet lapja
 
 - **Mit:** elkészült a `docs/fejezetek/01-ovi-1988.md`: a visszaemlékezés, Virág három feloldása, a két pillanatos szerkezet (javaslatként, még nincs jóváhagyva), a jelenkori következmény és a nyitott kérdések. A `docs/mappak.md` kiegészült a `docs/fejezetek/` mappával.
-- **Miért:** Virág ebben a chatben megadta az első feloldás jelenkori következményét: „ha Bluem jól kijön a dologból kiskorában a visszaemlékezésben, akkor Bluem nem fogja magát bűnözőnek érezni a [két valódi parfümlánc neve, kivéve]-szerű boltokban többé, meg úgy általában sehol”. A krindzs-szűrő ítélete: „Mehet, de így” (a következmény a viselkedésen látszik, nem kiírt szövegen).
+- **Miért:** Virág ebben a chatben megadta az első feloldás jelenkori következményét: „ha Bluem jól kijön a dologból kiskorában a visszaemlékezésben, akkor Bluem nem fogja magát bűnözőnek érezni a BOMIDO-, Möblus- stb.-szerű boltokban többé, meg úgy általában sehol”. A krindzs-szűrő ítélete: „Mehet, de így” (a következmény a viselkedésen látszik, nem kiírt szövegen).
 - **Nyom:** Virág jegyzete és üzenetei ebben a chatben.
 - **Ellenőrzés:** új életrajzi részlet nem került be. A boltnevekről nyitott kérdés került a lapra, mert a `CLAUDE.md` szerint cégnév nem kerülhet a repóba.
 
