@@ -43,7 +43,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 
 ## Nyitott kérdések
 
-1. **[Virág]** Mi csúszik át a korok között, és hol: melyik helyszín, mondat, illat, tárgy. Ezt nem találjuk ki helyetted.
+1. **[Virág]** Mi csúszik át a korok között, és hol: melyik helyszín, mondat, illat, tárgy. Ezt nem találjuk ki helyetted. (Az 1. fejezetnél megvan: stressz, uborkasaláta, lásd `docs/fejezetek/01-ovi-1988.md`.)
 2. **[Virág]** Hiányzó anyag a fejezetekhez: a Pestre költözés és a germanisztika évei, a grafika öt éve. (Az 1. fejezethez van anyag: `docs/jegyzetek/2026-12-23-virag-2.md`.)
 3. **[Közös]** A jelenkori vonal átgondolása. Virág felvetése: lehet, hogy az AI mindenki munkáját veszélyezteti, nem a „Bencék” és a „vak menedzserek” miatt, hanem mert a fejlődést nem lehet megállítani, és senki nem akar visszamenni a startmezőre. Ettől a Bence-szál keretezése is változhat.
 4. **[Közös]** Alapfelbontás és a figurák magassága pixelben. Ezt azelőtt el kell dönteni, hogy Virág játékba szánt minőségben rajzol.
