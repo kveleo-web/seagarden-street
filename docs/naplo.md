@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: 16:9, és a felnőtt Bluem mérete a Plum Streetben
+
+- **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült, hogy a képernyő teljes asztali, 16:9. Az alapfelbontásról szóló nyitott kérdés kiegészült a Plum Street felnőtt Bluemjének méretével.
+- **Miért:** Virág ebben a chatben: „a játék teljes normál desktopképernyős méretű lenne, 16:9”. Kérte, hogy nézzem meg a felnőtt Bluem pixelméretét.
+- **Nyom:** `kveleo-web/PaprikaCombat-Repo`, ág `main-m4dcec`, commit `55e0ba4`, `godot-port/huntazia/assets/art/char/blink_0.png` és `scripts/backdrop_character.gd`. Csak olvasva, a Plum Street repóban semmi nem változott.
+- **Ellenőrzés:** a méretet és a színszámot a PNG-ből mértem (277×562, kb. 490 pixel magas alak, 14 szín).
+
 ## 2026-12-23: a szemműtét ideje
 
 - **Mit:** a `docs/PROJEKT.md` látványról szóló pontja kiegészült: a szemműtét 2003 körül volt. Nyitott kérdésként bekerült, legyen-e éles látású szakasz utána.

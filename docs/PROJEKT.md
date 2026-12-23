@@ -33,6 +33,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 - **Főhős:** Bluem. A felnőtt Bluem már szerepel a Plum Street Elevenben, ő a referencia.
 - **Időkeret:** 1988-ban indul, ovis korban, és a jelenig tart. (Virág eredeti jegyzetében 1987 állt. 2026-12-23-án úgy döntött, hogy 1988, mert akkor már jobban a tudatánál volt.) Vannak jelenkori jelenetek is. Lehet fejezetekre bontani.
 - **Nyelv:** két teljes értékű változat, angol (hiteles észak-amerikai angol) és magyar (élő, kortárs magyar). Mindkettőn végig lehet játszani. A magyar nem fordítás, hanem eleve így megírt szöveg.
+- **Képernyő (Virág, 2026-12-23):** teljes, normál asztali képernyő, 16:9.
 - **Motor:** Godot.
 - **Látvány, rövidlátás (Virág, 2026-12-23):** Bluem rövidlátó, és ezt nem mondjuk ki, hanem látszik: a távoli dolgok elmosódnak, kevesebb rajtuk a részlet és a szín, pixelartosan, blur-szűrő nélkül. Ez felnőttkorig megmarad, és ez adja a játék festőiségét. A jelenben is így van: Virág lézeres szemműtétje (2003 körül, kb. 19 évesen) óta a szeme megint romlott. Nyitott: legyen-e a játékban éles látású szakasz a műtét után.
 - **Kitalált nevek:** FLIDA (drogérialánc), BOMIDO, Möblus és AMPHLEURA (parfüm- és kozmetikumboltok), FranChia (autómárka, a család régi autója). Valódi cégnév nem kerül a repóba.
@@ -46,7 +47,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 1. **[Virág]** Mi csúszik át a korok között, és hol: melyik helyszín, mondat, illat, tárgy. Ezt nem találjuk ki helyetted. (Az 1. fejezetnél megvan: stressz, uborkasaláta, lásd `docs/fejezetek/01-ovi-1988.md`.)
 2. **[Virág]** Hiányzó anyag a fejezetekhez: a Pestre költözés és a germanisztika évei, a grafika öt éve. (Az 1. fejezethez van anyag: `docs/jegyzetek/2026-12-23-virag-2.md`.)
 3. **[Közös]** A jelenkori vonal átgondolása. Virág felvetése: lehet, hogy az AI mindenki munkáját veszélyezteti, nem a „Bencék” és a „vak menedzserek” miatt, hanem mert a fejlődést nem lehet megállítani, és senki nem akar visszamenni a startmezőre. Ettől a Bence-szál keretezése is változhat.
-4. **[Közös]** Alapfelbontás és a figurák magassága pixelben. Ezt azelőtt el kell dönteni, hogy Virág játékba szánt minőségben rajzol.
+4. **[Közös]** Alapfelbontás (16:9) és a figurák magassága pixelben. Ezt azelőtt el kell dönteni, hogy Virág játékba szánt minőségben rajzol. Kiindulás: a Plum Street felnőtt Bluemje (`godot-port/huntazia/assets/art/char/blink_0.png`) 277×562-es vásznon kb. 490 pixel magas, 14 színnel, és 2x nagyítva fut 1920×1080-on. Egy sétálós játékhoz ez túl nagy, a Seagardenben kisebb méretre kell újrarajzolni.
 5. **[Közös]** Cím. A „Seagarden Street” a repó neve, lehet a játéké is.
 6. **[Közös]** Godot-verzió: a Plum Street 4.7.2-je, vagy újabb.
 
