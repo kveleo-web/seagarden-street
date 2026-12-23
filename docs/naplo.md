@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: játékmenet-alap
+
+- **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült a játékmenet kiindulása: NITW-szerkezet, Oxenfree-párbeszéd időzített hallgatással, a korok egymásba csúszása mint mágikus realizmus, könnyű platformozás. A „platformer vagy séta” kérdés lezárult, helyette új kérdés került be: mi csúszik át a korok között.
+- **Miért:** Claude javaslatára (a krindzs-szűrő ítélete: „Mehet, de így”, rádió és glitch nélkül) Virág azt írta: „Jó kiindulás”.
+- **Nyom:** a beszélgetés ebben a chatben.
+- **Ellenőrzés:** sztorirészlet nem került be. Hogy mi csúszik át a korok között, az Virág kérdése maradt.
+
 ## 2026-12-23: a rajzok szerepe pontosítva
 
 - **Mit:** a `docs/PROJEKT.md` Rajzok pontja: Virág nem minden rajzot ad, hanem erős referenciát az egészhez.

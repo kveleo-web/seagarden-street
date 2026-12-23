@@ -17,6 +17,12 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 
 - **Műfaj:** sétálós-nyomozós pixelart játék, jó adag mágikus realizmussal és festőiséggel.
 - **Haladás:** a szabad haladás érzetét adja, de nem lehet nagyon hely- és erőforrásigényes. Lehet platformer jellegű (mint a Magical Delicacy), vagy csak platformer-szerű (mint a Night in the Woods vagy a Janitor Bleeds). Semmit nem másolunk.
+- **Játékmenet-alap (kiindulás, 2026-12-23):**
+  - *Szerkezet* a Night in the Woods mintájára: oldalnézet, kevés helyszín, fejezetek napokra bontva. Minden nap mások érhetők el, mindenkivel nem lehet találkozni.
+  - *Párbeszéd* az Oxenfree mintájára: séta közben beszélgetsz, a válaszok időre jelennek meg. Ha nem választasz, lenyelted. A játék csendben gyűjti, nem számol látványosan és nem ítél (a Plum Street „kimondod vagy lenyeled” logikája).
+  - *Mágikus realizmus*: a korok egymásba csúsznak. Ugyanaz a helyszín 1987-ben és a jelenben is létezik, más palettával. Rádió nincs (az az Oxenfree saját eszköze), glitch-effekt sincs.
+  - *Mozgás*: könnyű platformozás (háztetők, vezetékek), nem metroidvania.
+  - *Kimarad*: gyűjtögetés a gyűjtés kedvéért, pontszám, öncélú minijáték.
 - **Hatások:** Oxenfree (a misztikuma), Twin Peaks, Gilmore Girls.
 - **Főhős:** Bluem. A felnőtt Bluem már szerepel a Plum Street Elevenben, ő a referencia.
 - **Időkeret:** 1987-ben indul, amikor Bluem kb. 3 éves és kiscsoportos az oviban, és a jelenig tart. Vannak jelenkori jelenetek is. Lehet fejezetekre bontani.
@@ -27,7 +33,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 
 ## Nyitott kérdések
 
-1. **[Közös]** Melyik haladás legyen: platformer jellegű, vagy csak oldalnézetes séta?
+1. **[Virág]** Mi csúszik át a korok között, és hol: melyik helyszín, mondat, illat, tárgy. Ezt nem találjuk ki helyetted.
 2. **[Közös]** A sztori mely része hordozza a játékot, és hogyan oszlik fejezetekre 1987-től a jelenig.
 3. **[Virág]** Mi érvényes a krindzs-mércéből erre a projektre (lásd `CLAUDE.md`). A mágikus realizmus és a misztikum miatt most fontosabb, mint eddig.
 4. **[Közös]** Cím. A „Seagarden Street” a repó neve, lehet a játéké is.
