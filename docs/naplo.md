@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a cím Sea Garden
+
+- **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült a játék címe: Sea Garden. A címről szóló nyitott kérdés lezárult. A README első sora is a címmel kezdődik. A repó neve nem változik.
+- **Miért:** Virág ebben a chatben: „Sea Garden legyen a neve”, és pontosította: „A játék címe”. A krindzs-szűrő ítélete: „Mehet”.
+- **Nyom:** Virág üzenetei ebben a chatben.
+- **Ellenőrzés:** a nyitott kérdések listáján nem maradt cím.
+
 ## 2026-12-23: minden jelenkori nap hétfő
 
 - **Mit:** a `docs/PROJEKT.md` fejezetszerkezetébe szabályként bekerült, hogy minden jelenkori nap hétfő.

@@ -41,6 +41,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 - **Főhős:** Bluem. A felnőtt Bluem már szerepel a Plum Street Elevenben, ő a referencia.
 - **Időkeret:** 1988-ban indul, ovis korban, és a jelenig tart. (Virág eredeti jegyzetében 1987 állt. 2026-12-23-án úgy döntött, hogy 1988, mert akkor már jobban a tudatánál volt.) Vannak jelenkori jelenetek is. Lehet fejezetekre bontani.
 - **Nyelv:** két teljes értékű változat, angol (hiteles észak-amerikai angol) és magyar (élő, kortárs magyar). Mindkettőn végig lehet játszani. A magyar nem fordítás, hanem eleve így megírt szöveg.
+- **Cím (Virág, 2026-12-23):** Sea Garden. A repó neve marad `seagarden-street`.
 - **Képernyő (Virág, 2026-12-23):** teljes, normál asztali képernyő, 16:9.
 - **Alapfelbontás (Virág, 2026-12-23):** 480×270, egész számú nagyítással (1080p-n 4x, 1440p-n 6x, 4K-n 8x). Figuramagasság nagyjából: felnőtt Bluem 50–60 px, ovis Bluem 30–36 px. Az érzés a testtartásban és a mozdulatban látszik, nem az arcon. A kulcspillanatokban lehetnek egész képernyős közeli képek ugyanebben a rácsban. A Plum Street felnőtt Bluemje (277×562) referencia, a Seagardenben kisebbre kell újrarajzolni.
 - **Motor (Virág, 2026-12-23):** Godot 4.8 (stabil: 2026-12-10), Compatibility rendererrel, mert ez a legkönnyebb, és a pixelartos 2D-hez elég. Ha kijön a 4.8.1, átállunk rá. A Plum Street 4.7.2-es kódja és eszközei átvehetők, kisebb igazítással.
@@ -57,7 +58,6 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 1. **[Virág]** Mi csúszik át a korok között, és hol: melyik helyszín, mondat, illat, tárgy. Ezt nem találjuk ki helyetted. (Az 1. fejezetnél megvan: stressz, uborkasaláta, lásd `docs/fejezetek/01-ovi-1988.md`.)
 2. **[Virág]** Hiányzó anyag a fejezetekhez: a Pestre költözés és a germanisztika évei, a grafika öt éve. (Az 1. fejezethez van anyag: `docs/jegyzetek/2026-12-23-virag-2.md`.)
 3. **[Virág]** A jelenkori vonal anyaga: a kolléga-figurák (kik, hogyan reagálnak), a jelenkori napok, és az új befejezések.
-4. **[Közös]** Cím. A „Seagarden Street” a repó neve, lehet a játéké is.
 
 ## Kapcsolódó projektek
 
