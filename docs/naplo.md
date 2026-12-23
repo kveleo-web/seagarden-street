@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: előnézet böngészős exporttal
+
+- **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült, hogy az előnézet a Godot-projekt böngészős exportja lesz, privát webes oldalként, és csak a projekt indulása után.
+- **Miért:** Virág ebben a chatben: „nekem akkor elég a godot projekt tényleges elkezdése után, ha exportálsz böngészős változatot”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** csak ez a pont került be.
+
 ## 2026-12-23: Godot 4.8
 
 - **Mit:** a `docs/PROJEKT.md`-ben a Motor pont: Godot 4.8, Compatibility renderer. A Godot-verzióról szóló nyitott kérdés lezárult.
