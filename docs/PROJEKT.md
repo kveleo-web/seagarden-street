@@ -40,9 +40,10 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 ## Nyitott kérdések
 
 1. **[Virág]** Mi csúszik át a korok között, és hol: melyik helyszín, mondat, illat, tárgy. Ezt nem találjuk ki helyetted.
-2. **[Virág]** Hiányzó anyag a fejezetekhez: az 1987-es ovi, a Pestre költözés és a germanisztika évei, a grafika öt éve.
-3. **[Közös]** Cím. A „Seagarden Street” a repó neve, lehet a játéké is.
-4. **[Közös]** Godot-verzió: a Plum Street 4.7.2-je, vagy újabb.
+2. **[Virág]** Hiányzó anyag a fejezetekhez: a Pestre költözés és a germanisztika évei, a grafika öt éve. (Az 1. fejezethez van anyag: `docs/jegyzetek/2026-12-23-virag-2.md`.)
+3. **[Közös]** A jelenkori vonal átgondolása. Virág felvetése: lehet, hogy az AI mindenki munkáját veszélyezteti, nem a „Bencék” és a „vak menedzserek” miatt, hanem mert a fejlődést nem lehet megállítani, és senki nem akar visszamenni a startmezőre. Ettől a Bence-szál keretezése is változhat.
+4. **[Közös]** Cím. A „Seagarden Street” a repó neve, lehet a játéké is.
+5. **[Közös]** Godot-verzió: a Plum Street 4.7.2-je, vagy újabb.
 
 ## Kapcsolódó projektek
 

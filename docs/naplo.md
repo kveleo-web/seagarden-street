@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: az 1. fejezet anyaga, a jelenkori vonal kérdése
+
+- **Mit:** Virág jegyzete szó szerint bekerült ide: `docs/jegyzetek/2026-12-23-virag-2.md` (az 1. fejezet: ovis Bluem, 1988, BIPA, Oberpullendorf, három lehetséges feloldással). A `docs/PROJEKT.md`-ben a hiányzó anyag listájáról lekerült az ovi, és új nyitott kérdés lett a jelenkori vonal átgondolása (az AI és a munka).
+- **Miért:** Virág ebben a chatben megírta az 1. fejezetet, és felvetette, hogy a jelenkori vonalon dolgozni kell.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a jegyzet szövege egyezik az üzenettel. Fejezetterv még nem készült, előbb Virág dönt a feloldások tálalásáról.
+
 ## 2026-12-23: krindzs-mérce a Seagarden Streethez
 
 - **Mit:** a `CLAUDE.md`-be bekerült, mi érvényes a Plum Street krindzs-mércéjéből. Bátrabb, festőibb színek. Humor, ha szereplőből jön. Csendes átmenetek, a fordulópontokon néhány látványos pillanattal. Nyelvenként külön szűrés. A többi pont változatlan. A `docs/PROJEKT.md` nyitott kérdései közül ez lezárult.
