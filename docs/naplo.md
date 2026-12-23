@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: az 1. fejezet átcsúszásának képei
+
+- **Mit:** az 1. fejezet lapjára bekerült az átcsúszás képsora: villa és uborkasaláta, tavacska, esőáztatta szélvédő, a régi autó a határátkelőnél, elbóbiskolás, aztán a FLIDA, ahol Bluem négyéves marad. Pontosítva: a család öttagú (papa is ott van), és ősz van. A „hol ér földet” kérdés lezárult, helyette új került be az autó márkájáról.
+- **Miért:** Virág ebben a chatben leírta a képsort. A krindzs-szűrő ítélete: „Mehet” (látványos pillanat a fordulóponton, monológ nélkül).
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a lapra nem került valódi autómárka. Új életrajzi részlet nem került be.
+
 ## 2026-12-23: az 1. fejezet átcsúszása
 
 - **Mit:** az 1. fejezet lapjára bekerült, mi indítja az átcsúszást (stressz, az uborkasaláta íze és harsanása a multis étkezőben), és javaslatként, hogyan látszik: hang és palettaváltás, monológ nélkül, és a rövidlátás látványként (a távoli dolgok elmosódnak). Két új nyitott kérdés került a lapra.
