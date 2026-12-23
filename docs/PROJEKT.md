@@ -27,6 +27,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
   - Fejezetek (kb. időrendben): 1988, ovi (BIPA, Oberpullendorf) → gyerekkor a rendszerváltás körül → kamaszkor → a tánc és vége, aztán a grafika → jelen, a Bence-szál végével és a három befejezéssel.
   - A választások hatása abban látszik, mi lehetséges (ki van ott, melyik válasz érhető el), nem pontszámban vagy kimondott tanulságban. A jelenkori Bluem nem kommentálja a múltat.
   - A múlt változhat (Virág, 2026-12-23): ha egy visszaemlékezésben kimondod, amit akkor lenyeltél, attól másképp alakul a jelen. A változás nem javít meg mindent, ára van, és az eredeti változat (Virág saját története) is ott marad lejátszható útként.
+  - **Megmutatjuk, nem meséljük el (Virág, 2026-12-23):** a választások következménye mindig a szereplők cselekvésében látszik, soha nem kiírt szövegben. Például az 1. fejezet után a jelenkori drogériában Bluem vagy nyugodtan kipróbálja a tesztert, vagy hozzá sem nyúl, és gyorsan kimegy.
   - A fejezetek nem ágaznak szét teljesen. A választások állapotként mennek tovább, hogy a munka kezelhető maradjon.
 - **Hatások:** Oxenfree (a misztikuma), Twin Peaks, Gilmore Girls.
 - **Főhős:** Bluem. A felnőtt Bluem már szerepel a Plum Street Elevenben, ő a referencia.

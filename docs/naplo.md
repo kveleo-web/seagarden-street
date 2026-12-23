@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: megmutatjuk, nem meséljük el
+
+- **Mit:** általános szabály lett a `docs/PROJEKT.md` fejezetszerkezetében és a `CLAUDE.md` krindzs-szabályai között: a következmények és az érzések mindig cselekvésben látszanak, kiírt szövegben soha.
+- **Miért:** Virág ebben a chatben: „nem írunk ki ilyeneket, minden akciókban lesz látható, nem meséljük el, megmutatjuk”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** az 1. fejezet lapja (`docs/fejezetek/01-ovi-1988.md`) már e szerint készült.
+
 ## 2026-12-23: az 1. fejezet lapja
 
 - **Mit:** elkészült a `docs/fejezetek/01-ovi-1988.md`: a visszaemlékezés, Virág három feloldása, a két pillanatos szerkezet (javaslatként, még nincs jóváhagyva), a jelenkori következmény és a nyitott kérdések. A `docs/mappak.md` kiegészült a `docs/fejezetek/` mappával.
