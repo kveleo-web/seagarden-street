@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: Edit reakciója
+
+- **Mit:** a `docs/szereplok.md`-be bekerült Edit AI-reakciója (napi generált profilkép, ebből merít motivációt a fogyásra), a krindzs-szűrő megjegyzésével.
+- **Miért:** Virág ebben a chatben leírta. A krindzs-szűrő ítélete: „Mehet, de így” (nincs testpoén, a kép és Edit közötti távolság a lényeg).
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** csak az Edit-sor került be. Dóráról még nincs anyag.
+
 ## 2026-12-23: szereplőlap, kollégák, Jöttment, Wuggle
 
 - **Mit:** új lap, `docs/szereplok.md`: Bluem, Jöttment, Poggel, a kollégák AI-reakciói (Viki, Asztrid, Bence) és egy családi részlet. A `docs/PROJEKT.md`-ben Jöttment pontosítva (a saját grafikusi márkaneve), és a kitalált nevek közé bekerült a Wuggle (keresőmotor). A `docs/mappak.md` kiegészült.
