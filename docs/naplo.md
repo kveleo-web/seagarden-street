@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a játék 1988-ban indul
+
+- **Mit:** a `docs/PROJEKT.md`-ben az időkeret és az első fejezet 1987-ről 1988-ra változott.
+- **Miért:** Virág ebben a chatben: „induljon 88-ban. akkor már jobban tudatomnál voltam”.
+- **Nyom:** Virág üzenete ebben a chatben. Az eredeti jegyzet (`docs/jegyzetek/2026-12-23-virag.md`) változatlan, abban 1987 marad.
+- **Ellenőrzés:** a PROJEKT.md-ben nem maradt 1987-es kezdés.
+
 ## 2026-12-23: az 1. fejezet anyaga, a jelenkori vonal kérdése
 
 - **Mit:** Virág jegyzete szó szerint bekerült ide: `docs/jegyzetek/2026-12-23-virag-2.md` (az 1. fejezet: ovis Bluem, 1988, BIPA, Oberpullendorf, három lehetséges feloldással). A `docs/PROJEKT.md`-ben a hiányzó anyag listájáról lekerült az ovi, és új nyitott kérdés lett a jelenkori vonal átgondolása (az AI és a munka).

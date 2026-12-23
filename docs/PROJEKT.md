@@ -24,13 +24,13 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
   - *Mozgás*: könnyű platformozás (háztetők, vezetékek), nem metroidvania.
   - *Kimarad*: gyűjtögetés a gyűjtés kedvéért, pontszám, öncélú minijáték.
 - **Fejezetszerkezet (2026-12-23):** a jelen a keret: Bluem 42 évesen, a Bence-szál napjai. Minden fejezet egy jelenkori nap, és ezen belül egy visszaemlékezés egy korábbi korba. A fejezet választásokkal oldódik fel. Ezek határozzák meg, mi lehetséges a következő jelenkori napon és a következő visszaemlékezés feloldásában.
-  - Fejezetek (kb. időrendben): 1987, ovi, kiscsoport → gyerekkor a rendszerváltás körül → kamaszkor → a tánc és vége, aztán a grafika → jelen, a Bence-szál végével és a három befejezéssel.
+  - Fejezetek (kb. időrendben): 1988, ovi (BIPA, Oberpullendorf) → gyerekkor a rendszerváltás körül → kamaszkor → a tánc és vége, aztán a grafika → jelen, a Bence-szál végével és a három befejezéssel.
   - A választások hatása abban látszik, mi lehetséges (ki van ott, melyik válasz érhető el), nem pontszámban vagy kimondott tanulságban. A jelenkori Bluem nem kommentálja a múltat.
   - A múlt változhat (Virág, 2026-12-23): ha egy visszaemlékezésben kimondod, amit akkor lenyeltél, attól másképp alakul a jelen. A változás nem javít meg mindent, ára van, és az eredeti változat (Virág saját története) is ott marad lejátszható útként.
   - A fejezetek nem ágaznak szét teljesen. A választások állapotként mennek tovább, hogy a munka kezelhető maradjon.
 - **Hatások:** Oxenfree (a misztikuma), Twin Peaks, Gilmore Girls.
 - **Főhős:** Bluem. A felnőtt Bluem már szerepel a Plum Street Elevenben, ő a referencia.
-- **Időkeret:** 1987-ben indul, amikor Bluem kb. 3 éves és kiscsoportos az oviban, és a jelenig tart. Vannak jelenkori jelenetek is. Lehet fejezetekre bontani.
+- **Időkeret:** 1988-ban indul, ovis korban, és a jelenig tart. (Virág eredeti jegyzetében 1987 állt. 2026-12-23-án úgy döntött, hogy 1988, mert akkor már jobban a tudatánál volt.) Vannak jelenkori jelenetek is. Lehet fejezetekre bontani.
 - **Nyelv:** két teljes értékű változat, angol (hiteles észak-amerikai angol) és magyar (élő, kortárs magyar). Mindkettőn végig lehet játszani. A magyar nem fordítás, hanem eleve így megírt szöveg.
 - **Motor:** Godot.
 - **Krindzs-mérce:** Virág döntései a `CLAUDE.md`-ben (színek, humor, mágikus jelenségek, nyelv).
