@@ -4,7 +4,7 @@ Forrás: Virág üzenete ebben a chatben (2026-12-23). A halasbódé a sztori-do
 
 ## Mi ez
 
-Választás és feloldás nélküli, szép, animált emlékkép az 1. fejezet után. A cél a meghittség és a játékos „bealtatása”, intermezzoként. Még korábbra regresszál, mint az 1. fejezet: 1987 (Virág: „ez lehet 1987”).
+Választás és feloldás nélküli, szép, animált emlékkép az 1. fejezet után. A cél a meghittség és a játékos „bealtatása”, intermezzoként. A meghittség nem édes: meleg, de alatta feszültség van. Még korábbra regresszál, mint az 1. fejezet: 1987 (Virág: „ez lehet 1987”).
 
 ## A jelen
 
@@ -14,13 +14,21 @@ Választás és feloldás nélküli, szép, animált emlékkép az 1. fejezet ut
 
 A rántott hús szaga a badacsonyi halasbódéhoz repít: egy új ovis kori jelenet.
 
-## Hogyan látszik (krindzs-szűrő)
+## A jelenet (Virág)
 
-- A meghittség konkrét dolgokból jön (a bódé, a sült hal szaga, a Balaton), nem rátett „cozy” hangulatból: nincsenek puha fények, csillogás, lebegő porszemek.
+A festői stílus marad. A meghittség itt nem édes, hanem meleg, és alatta feszültség van.
+
+- A nagypapa sziluettje a szemből sütő napban.
+- A nagyi nagyon túlméretes melle, ahogy látszik a nyári, otthonkaszerű vászonruhában.
+- Anya és apa egyre sűrűsödő vitája. Bluem nem érti, miről beszélnek: valami munkahelyi dolog, egy ismerős, vagy valami program. Például apa vissza akarna érni a nyaralóba forma-1-et nézni, és elege van mára anya szüleiből. (Virág: „nem tudom”. A bizonytalanság maga a lényeg, Bluem sem tudja.)
+
+## Hogyan látszik (javaslat)
+
+- A vitát hallani, de érteni nem. A felnőtt beszéd tompa mormogás, ahogy egy négyéves hallja, és csak egy-egy szó üt át rajta (például „forma-1”).
 - Nincs kiírt szöveg és nincs belső monológ.
 
 ## Nyitott
 
 - Ugyanazon az őszi hétfőn van a lift, vagy egy másik napon?
-- Mi történik a halasbódénál: kik vannak ott, mit csinál a négyéves Bluem? (Virág anyaga kell.)
+- Mit csinál maga Bluem a jelenetben (eszik, nézi a napot, a nagyi mellett ül)?
 - Hogyan jut vissza a játékos a liftbe, és mit lát a jelenben utána?

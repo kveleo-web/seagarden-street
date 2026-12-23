@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a halasbódés intermezzo jelenete
+
+- **Mit:** az intermezzo lapjára bekerült a jelenet: a nagypapa sziluettje a napban, a nagyi a nyári vászonruhában, anya és apa sűrűsödő vitája, amit Bluem nem ért. Javaslatként: a vita hallható, de érthetetlen mormogás. A korábbi „cozy máz” megjegyzés helyére a pontos értelmezés került (meleg, alatta feszültség).
+- **Miért:** Virág ebben a chatben pontosította, hogyan érti a cozyt, és leírta a jelenetet. A krindzs-szűrő ítélete: „Mehet”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a vita tárgyát nem döntöttem el, Virág bizonytalanságát meghagytam („nem tudom”).
+
 ## 2026-12-23: az első intermezzo
 
 - **Mit:** új lap, `docs/fejezetek/02-intermezzo-halasbode-1987.md`: túlzsúfolt lift és rántott hús, a badacsonyi halasbódé, 1987, választás nélkül. A `docs/PROJEKT.md` fejezetszerkezete kiegészült az intermezzókkal. A `docs/mappak.md` leírja a számozást.
