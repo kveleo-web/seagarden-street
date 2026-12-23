@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: az 1. fejezet jelenkori napja
+
+- **Mit:** az 1. fejezet jelenkori napja egy véletlenszerű őszi hétfő. A nyitott kérdés helyett új került be: mi indítja az átcsúszást.
+- **Miért:** Virág ebben a chatben: „legyen egy random őszi hétfő”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** csak az 1. fejezet lapja változott.
+
 ## 2026-12-23: „párja” helyett „pasija”
 
 - **Mit:** az 1. fejezet lapján a „párja” „pasija” lett. A `CLAUDE.md` krindzs-szabályai közé bekerült, hogy a „pár”, „párja” helyett pasi, faszi vagy barát áll.
