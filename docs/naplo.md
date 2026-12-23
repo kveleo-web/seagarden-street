@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a rajzok szerepe pontosítva
+
+- **Mit:** a `docs/PROJEKT.md` Rajzok pontja: Virág nem minden rajzot ad, hanem erős referenciát az egészhez.
+- **Miért:** Virág ebben a chatben: „nem minden rajzot fogok én adni, csak erős referenciát az egészhez”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** csak ez a pont változott.
+
 ## 2026-12-23: a nem saját kártyák kimaradnak
 
 - **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült, hogy a nem saját (második személyű, általános) kártyák kimaradnak. A nyitott kérdések közül ez törlődött. A `docs/sztori-a-kartyakbol.md` megfelelő részéhez a döntés is bekerült.

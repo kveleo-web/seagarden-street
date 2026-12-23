@@ -23,7 +23,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 - **Nyelv:** két teljes értékű változat, angol (hiteles észak-amerikai angol) és magyar (élő, kortárs magyar). Mindkettőn végig lehet játszani. A magyar nem fordítás, hanem eleve így megírt szöveg.
 - **Motor:** Godot.
 - **Nem saját kártyák:** kimaradnak (Virág, 2026-12-23). A saját anyag a gerinc, és Virág még ír hozzá.
-- **Rajzok:** Virág rajzolja őket Asepriteban vagy REXPaintben, vegyes tempóban. Ezek alapján bővül a világ. A felnőtt Bluem referenciája a Plum Street repóban van: `godot-port/huntazia/assets/art/` (csak olvasható).
+- **Rajzok:** Virág nem minden rajzot ad, hanem erős referenciát az egészhez (Asepriteban vagy REXPaintben, vegyes tempóban). A világ ezek alapján bővül, a többi grafika ehhez igazodik. A felnőtt Bluem referenciája a Plum Street repóban van: `godot-port/huntazia/assets/art/` (csak olvasható).
 
 ## Nyitott kérdések
 
