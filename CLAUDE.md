@@ -13,6 +13,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - **Mágikus jelenségek:** alapból csendes átmenet (paletta, fény, áttűnés, hang). A legfontosabb fordulópontokon lehet néhány látványosabb pillanat. Öncélú villogás, glitch, remegő felirat nincs.
 - **Nyelv:** nyelvenként külön szűrünk. Az angolban mehet a természetes észak-amerikai fordulat, a magyarban nem lehet tükörfordítás. Mindkettőben tilos az általános, bárkire illő, AI-szagú mondat.
 - **Megmutatjuk, nem meséljük el:** a következményeket és az érzéseket nem írjuk ki („Bluem már nem érzi magát…”). Mindig cselekvésben látszanak.
+- **Szóhasználat:** a „pár”, „párja” Virágnak ick-szó. Helyette: pasi, faszi, barát (lazább, modernebb).
 - **Változatlanul érvényes:** nincs terapeuta-hang, nincs munkafüzet-döntés, nincs játékgépes csecsebecse és pontszám, nincs funkció a funkció kedvéért, és a felismerhető valódi embereket át kell írni.
 
 ## Tartalom

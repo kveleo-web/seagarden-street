@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: „párja” helyett „pasija”
+
+- **Mit:** az 1. fejezet lapján a „párja” „pasija” lett. A `CLAUDE.md` krindzs-szabályai közé bekerült, hogy a „pár”, „párja” helyett pasi, faszi vagy barát áll.
+- **Miért:** Virág ebben a chatben: „nekem a párja egy olyan ick-szó, pasija, faszija, barátja mind jobbak és modernebbek és lazábbak és nem cringe-ek”.
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a jegyzeteken kívül egyik `docs/`-lapon sincs már „párja”.
+
 ## 2026-12-23: az 1. fejezet 2. és 3. feloldásának következménye
 
 - **Mit:** az 1. fejezet lapján mindhárom feloldásnak megvan a jelenkori következménye, egy táblázatban arról, hogyan látszik cselekvésben. A nyitott kérdés lezárult.
