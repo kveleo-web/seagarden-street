@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: alapfelbontás 480×270
+
+- **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült az alapfelbontás (480×270) és a nagyjából vett figuramagasságok. Az alapfelbontásról szóló nyitott kérdés lezárult.
+- **Miért:** Virág választása ebben a chatben: „480 x 270”. A krindzs-szűrő ítélete: „Mehet” (az érzést a testtartás viszi, a kulcspillanatokban lehet közeli kép).
+- **Nyom:** Virág üzenete ebben a chatben. A Plum Street-mérés az előző bejegyzésben.
+- **Ellenőrzés:** a nyitott kérdések számozása rendben van.
+
 ## 2026-12-23: 16:9, és a felnőtt Bluem mérete a Plum Streetben
 
 - **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült, hogy a képernyő teljes asztali, 16:9. Az alapfelbontásról szóló nyitott kérdés kiegészült a Plum Street felnőtt Bluemjének méretével.
