@@ -6,7 +6,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 
 - **Mit:** a `docs/PROJEKT.md` fejezetszerkezetébe bekerült, hogy egy visszaemlékezésbeli választás megváltoztathatja a múltat, és ezzel a jelent. A nyitott kérdés lezárult.
 - **Miért:** Virág ebben a chatben: „A múlt változhat”. A krindzs-szűrő ítélete: „Mehet, de így”. A változás nem lehet mindent megjavító vágyteljesítés, ára van, és az eredeti változat is lejátszható út marad.
-- **Nyom:** a beszélgetés ebben a chatben.
+- **Nyom:** a beszélgetés ebben a chatben. Hogy az eredeti változat lejátszható út maradjon, azt Virág külön megerősítette („Maradjon meg”).
 - **Ellenőrzés:** új életrajzi részlet nem került be.
 
 ## 2026-12-23: fejezetszerkezet
