@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: Bluem a halasbódénál
+
+- **Mit:** az intermezzo lapjára bekerült, mit csinál Bluem: a nagyi halgerezdeket ad neki, kovászos uborkát eszik, maszatos, és talán megkóstolja a sörhabot. Az uborka visszatérő motívumként jelölve. A „mit csinál Bluem” kérdés lezárult.
+- **Miért:** Virág ebben a chatben leírta. A krindzs-szűrő ítélete: „Mehet” (a sörhab kommentár nélkül).
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** nyitva maradt: a lift napja és a visszaút a jelenbe.
+
 ## 2026-12-23: a halasbódés intermezzo jelenete
 
 - **Mit:** az intermezzo lapjára bekerült a jelenet: a nagypapa sziluettje a napban, a nagyi a nyári vászonruhában, anya és apa sűrűsödő vitája, amit Bluem nem ért. Javaslatként: a vita hallható, de érthetetlen mormogás. A korábbi „cozy máz” megjegyzés helyére a pontos értelmezés került (meleg, alatta feszültség).

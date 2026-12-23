@@ -22,13 +22,15 @@ A festői stílus marad. A meghittség itt nem édes, hanem meleg, és alatta fe
 - A nagyi nagyon túlméretes melle, ahogy látszik a nyári, otthonkaszerű vászonruhában.
 - Anya és apa egyre sűrűsödő vitája. Bluem nem érti, miről beszélnek: valami munkahelyi dolog, egy ismerős, vagy valami program. Például apa vissza akarna érni a nyaralóba forma-1-et nézni, és elege van mára anya szüleiből. (Virág: „nem tudom”. A bizonytalanság maga a lényeg, Bluem sem tudja.)
 
+- Bluem: a nagyi a frissen sült, jó sós halból kis gerezdeket ad neki, hogy a torkán ne akadjon szálka. Mellé kovászos uborkát eszik, és maszatos az arca. A nagyi és a papi sört iszik, és talán Bluem is megkóstolhatja a habját.
+
 ## Hogyan látszik (javaslat)
 
 - A vitát hallani, de érteni nem. A felnőtt beszéd tompa mormogás, ahogy egy négyéves hallja, és csak egy-egy szó üt át rajta (például „forma-1”).
-- Nincs kiírt szöveg és nincs belső monológ.
+- Nincs kiírt szöveg és nincs belső monológ. A sörhab kommentár nélkül, úgy, ahogy volt.
+- Az uborka visszatér (az 1. fejezet átcsúszásában ecetes saláta, itt kovászos): ugyanaz a harsanás, ez a motívum köti össze a jelent és az emlékeket.
 
 ## Nyitott
 
 - Ugyanazon az őszi hétfőn van a lift, vagy egy másik napon?
-- Mit csinál maga Bluem a jelenetben (eszik, nézi a napot, a nagyi mellett ül)?
 - Hogyan jut vissza a játékos a liftbe, és mit lát a jelenben utána?
