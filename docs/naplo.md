@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a rövidlátás mint festőiség
+
+- **Mit:** a `docs/PROJEKT.md` Döntések részébe bekerült, hogy Bluem rövidlátása látványként felnőttkorig megmarad (a távoli dolgok elmosódnak, pixelartosan), és ez adja a játék festőiségét. Az 1. fejezet lapján a nyitott kérdés lezárult.
+- **Miért:** Virág ebben a chatben: „igen, abszolút, sőt felnőttkorig, ez adja a festőiséget”. A krindzs-szűrő ítélete: „Mehet” (a stílusnak oka van, nem díszítés).
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** új életrajzi részlet nem került be.
+
 ## 2026-12-23: FranChia
 
 - **Mit:** a család régi autójának kitalált márkaneve FranChia. Bekerült a `docs/PROJEKT.md` kitalált nevei közé (a „Kitalált boltnevek” sor neve „Kitalált nevek” lett) és az 1. fejezet lapjára. Az autómárkáról szóló nyitott kérdés lezárult.
