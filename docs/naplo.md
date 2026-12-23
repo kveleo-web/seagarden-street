@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: krindzs-mérce a Seagarden Streethez
+
+- **Mit:** a `CLAUDE.md`-be bekerült, mi érvényes a Plum Street krindzs-mércéjéből. Bátrabb, festőibb színek. Humor, ha szereplőből jön. Csendes átmenetek, a fordulópontokon néhány látványos pillanattal. Nyelvenként külön szűrés. A többi pont változatlan. A `docs/PROJEKT.md` nyitott kérdései közül ez lezárult.
+- **Miért:** a `CLAUDE.md` szerint ezt Virág dönti el. Négy kérdésre válaszolt ebben a chatben.
+- **Nyom:** Virág válaszai: „Bátrabb, festőibb színek”, „Szereplőkből jövő humor”, „Néhány látványos pillanat”, „Nyelvenként külön”.
+- **Ellenőrzés:** a `krindzs-kritikus` skill szövege nem változott. A projektre vonatkozó eltérések a `CLAUDE.md`-ben vannak.
+
 ## 2026-12-23: a múlt változhat
 
 - **Mit:** a `docs/PROJEKT.md` fejezetszerkezetébe bekerült, hogy egy visszaemlékezésbeli választás megváltoztathatja a múltat, és ezzel a jelent. A nyitott kérdés lezárult.
