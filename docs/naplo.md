@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-23: a Godot-projekt indul, az első átcsúszás
+
+- **Mit:** elindult a `game/` Godot 4.8-projekt (480×270, egész számú nagyítás, Compatibility renderer, nincs Godot-logós betöltőkép). Az első jelenet (`scenes/atcsuszas_01.tscn`) az 1. fejezet átcsúszása: uborkasaláta, tavacska, szélvédő, elbóbiskolás, ismétlődve. Az átmenetek egy shaderben vannak (`shaders/atcsuszas.gdshader`), rendezett ditherrel: a tálból körkörösen, hullámzó vízzel, aztán fentről csorogva, mint az eső, végül egyenletes elsötétedés. Böngészős export: `tools/export_web.sh`. Előnézet artifactként: https://claude.ai/artifact/3QDuxAraezcAvh6zptaEVb
+- **Miért:** Virág ebben a chatben: „Indítsd el”. A krindzs-szűrő ítélete: „Mehet” (csendes átmenetek, nincs villanás, a rajzokhoz nincs hozzáadva csillogás vagy szöveg).
+- **Nyom:** Virág három rajza (`art/referencia/2026-12-23-*.png`). Godot 4.8-stable (6b1d9928d), a web_nothreads_release sablon. Az artifact szervere nem szolgálja ki a `.pck` fájlt, ezért az export `data.pck.wasm` néven viszi ki, változatlan tartalommal.
+- **Ellenőrzés:** a fej nélküli import és export hiba nélkül lefutott. Böngészőben képernyőképekkel ellenőrizve (a 4., 7., 11., 16. és 20. másodpercnél), és az artifact megtekintőjében is elindul, hibaüzenet nélkül.
+
 ## 2026-12-23: a harmadik rajz, a szélvédő
 
 - **Mit:** Virág szélvédő-rajza bekerült ide: `art/referencia/2026-12-23-szelvedo.png`. Az 1. fejezet lapján ott van mindhárom átcsúszás-kép, a villámról szóló krindzs-megjegyzéssel.

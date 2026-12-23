@@ -1,6 +1,6 @@
 # Seagarden Street — projektleírás
 
-**Állapot (2026-12-23):** induló. Kód még nincs. Megvan a sztori alapanyaga, és Virág jegyzete alapján eldőlt a műfaj, a keret és a motor (lásd: Döntések).
+**Állapot (2026-12-23):** a Godot 4.8-projekt elindult (`game/`). Az első darab az 1. fejezet átcsúszása (uborka, tavacska, szélvédő, elbóbiskolás) Virág három rajzából. Előnézet artifactként: https://claude.ai/artifact/3QDuxAraezcAvh6zptaEVb
 
 ## Honnan jön
 

@@ -12,4 +12,8 @@
 - `art/referencia/`: Virág rajzai, dátummal a fájlnévben (`ÉÉÉÉ-HH-NN-tárgy.png`). Változatlanul tároljuk őket. Ami játékba kerül, annak a Godot-projektben lesz a helye.
 - `.claude/skills/`: projekt-skillek (például a `krindzs-kritikus`).
 
-Kód még nincs. A Godot-projekt helye akkor kerül ide, amikor elindul.
+- `game/`: a Godot 4.8-projekt (`project.godot`, 480×270, Compatibility renderer).
+  - `game/art/`: a játékba került képek (Virág rajzai az `art/referencia/`-ból másolva).
+  - `game/scenes/`, `game/scripts/`, `game/shaders/`: jelenetek, scriptek, shaderek.
+  - `game/tools/export_web.sh`: böngészős export artifacthoz.
+  - A `game/.godot/` (Godot gyorsítótára) és az exportok nem kerülnek a repóba. Az exportok a scratchpadbe mennek.
