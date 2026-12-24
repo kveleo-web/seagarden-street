@@ -176,23 +176,54 @@ def retek(cx, cy, r):
             img[int(cy + np.sin(a) * r * t), int(cx + np.cos(a) * r * t)] = C("f4a8b2")
     csillan(cx - r * 0.5, cy - r * 0.55, r > 12)
 
-def hagyma(cx, cy, r, ang):
-    for a in np.linspace(-1.0, 1.0, int(r * 3)):
-        x, y = cx + np.cos(ang + a) * r, cy + np.sin(ang + a) * r * 0.85
-        for w_, col in ((-1, "6a2450"), (0, "9a4a7a"), (1, "d098c0"), (2, "7a3060")):
-            qx, qy = int(x + np.cos(ang + a) * w_), int(y + np.sin(ang + a) * w_)
-            img[qy, qx] = C(col)
+def hagyma(cx, cy, r, ang, ivhossz=1.3):
+    """lilahagyma-karika darabja: vastag, áttetsző ív; kint bíbor héjszél, bent halványlila hús, fényes csík"""
+    x, y = xx - cx, yy - cy
+    d = np.hypot(x, y / 0.85)
+    t = np.arctan2(y / 0.85, x)
+    dt = np.angle(np.exp(1j * (t - ang)))
+    vas = 5.5 + 0.8 * np.cos(dt * 2)                     # középen vastagabb, a végeken vékonyodik
+    m = (np.abs(dt) < ivhossz / 2) & (d > r - vas * (1 - 0.6 * (np.abs(dt) / (ivhossz / 2)) ** 2)) & (d < r)
+    if not m.any():
+        return
+    arnyek(m, 0.55, 2)
+    tonus(m, ["c890b8", "dcb0d0", "eed6e6"], np.clip((r - d) / 5.5, 0, 1) * 0.6 + fenyv(cx, cy, r) * 0.4)
+    kint = m & ~tol(m, 1, 0) | (m & (d > r - 1.3))
+    img[kint] = C("8a2a66")                              # bíbor héjszél kívül
+    img[m & (d > r - 2.3) & (d <= r - 1.3)] = C("b04a88")
+    belso_el = ndimage.binary_dilation(m) & ~m & (d < r - 2)
+    img[belso_el] = (img[belso_el].astype(int) * 4 // 5).astype(np.uint8)
+    for k in (-0.25, 0.0, 0.2):                          # fényes csík a hús közepén
+        a2 = ang + k * ivhossz
+        qx, qy = int(round(cx + np.cos(a2) * (r - 3))), int(round(cy + np.sin(a2) * (r - 3) * 0.85))
+        if m[qy, qx]:
+            img[qy, qx] = C("ffffff")
 
 def kapor(x, y, hossz, ang):
+    """kaporág: vékony szár, kétoldalt villásan elágazó, tűszerű levélkék; a hegyek világosabbak, alattuk árnyék"""
+    pont = []
+    def tu(px, py, a, n):
+        for s_ in range(1, n + 1):
+            qx, qy = int(round(px + np.cos(a) * s_)), int(round(py + np.sin(a) * s_))
+            pont.append((qx, qy, "3e8e2e" if s_ < n else "8ed05a"))
     for i in range(hossz):
-        ang += rng.uniform(-0.15, 0.15)
+        ang += rng.uniform(-0.12, 0.12)
         x += np.cos(ang); y += np.sin(ang)
-        img[int(y), int(x)] = C("1f5a1c")
-        if i % 3 == 1:
+        pont.append((int(round(x)), int(round(y)), "1f5a1c"))
+        if i % 4 == 2 and i < hossz - 2:                 # oldalág, rajta 2-3 tű
             for sgn in (1, -1):
-                a2 = ang + sgn * 1.0
-                img[int(y + np.sin(a2) * 1.5), int(x + np.cos(a2) * 1.5)] = C("2e7a26")
-                img[int(y + np.sin(a2) * 2.6), int(x + np.cos(a2) * 2.6)] = C("5aa83a")
+                a2 = ang + sgn * 0.75
+                bx, by = x + np.cos(a2) * 3, y + np.sin(a2) * 3
+                tu(x, y, a2, 3)
+                tu(bx, by, a2 + sgn * 0.5, 2)
+                tu(bx, by, a2 - sgn * 0.4, 2)
+    tu(x, y, ang + 0.4, 3); tu(x, y, ang - 0.4, 3)       # villás hegy
+    for qx, qy, _ in pont:                               # vetett árnyék
+        if 0 <= qy + 1 < H and 0 <= qx + 1 < W:
+            img[qy + 1, qx + 1] = (img[qy + 1, qx + 1].astype(int) * 3 // 4).astype(np.uint8)
+    for qx, qy, col in pont:
+        if 0 <= qy < H and 0 <= qx < W:
+            img[qy, qx] = C(col)
 
 # halom, mint Virág rajzán: alul sűrű, esetleges réteg kisebb-közepes szeletekből (láncokban egymásra tapadva,
 # néhány ferdén, retek is közte, véletlen sorrendben), rajta pár nagy, hangsúlyos szelet középtájt,
@@ -243,11 +274,12 @@ for (dx, dy, r, a) in NAGYOK:                           # szélükre csúszó ki
                 uborka(BX + x, BY0 + y, rng.uniform(15, 22), rng.uniform(0, np.pi), 1.0 if rng.random() < 0.6 else 0.55)
 for (dx, dy, r) in [(-12, -58, 17), (60, -40, 15), (-92, 4, 15), (20, 62, 16), (-6, 104, 14)]:
     retek(BX + dx, BY0 + dy, r)                         # retek a felső rétegben, jól látszik
-for (dx, dy, r, a) in [(-10, 20, 9, 0.5), (70, -20, 8, 2.4), (-80, -36, 8, 4.0), (20, 80, 9, 1.4)]:
-    hagyma(BX + dx, BY0 + dy, r, a)
-for _ in range(9):
-    a = rng.uniform(0, 2 * np.pi); d = rng.uniform(0, 100)
-    kapor(BX + np.cos(a) * d, BY0 + np.sin(a) * d, int(rng.integers(12, 22)), rng.uniform(0, 2 * np.pi))
+for (dx, dy, r, a, iv) in [(-14, 22, 19, 0.5, 2.0), (78, -14, 16, 2.4, 1.7), (-84, -30, 17, 4.0, 1.9),
+                           (24, 84, 17, 1.4, 1.6), (-40, 96, 15, 5.2, 1.8)]:
+    hagyma(BX + dx, BY0 + dy, r, a, iv)
+for (dx, dy, n, a) in [(-30, -20, 26, 0.3), (40, 20, 24, 2.6), (-70, 40, 20, 5.6), (30, -60, 22, 1.9),
+                       (-10, 70, 20, 4.4), (80, 40, 18, 3.6)]:
+    kapor(BX + dx, BY0 + dy, n, a)
 for _ in range(9):
     a = rng.uniform(0, 2 * np.pi); d = rng.uniform(0, 100)
     x, y = int(BX + np.cos(a) * d), int(BY0 + np.sin(a) * d)

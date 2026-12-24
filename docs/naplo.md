@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: uborka-közeli, új kapor és lilahagyma
+
+- **Mit:**
+  - **Kapor:** hat kaporág került a képre. Mindegyiknek vékony, sötét szára van, kétoldalt villásan elágazó, tűszerű levélkékkel, világos hegyekkel és alattuk kis vetett árnyékkal. Eddig szétszórt firkák voltak.
+  - **Lilahagyma:** öt hagymakarika-darab került a képre. Vastag, áttetsző ívek, kívül bíbor héjszéllel, belül halványlila hússal és fényes csíkkal, a végükön elvékonyodnak. Eddig lila kukacnak látszottak.
+  - Az artifact frissítve.
+- **Miért:** Virág a kérdésemre ezt választotta: „Kapor és hagyma”. Én jeleztem előtte, hogy firkának és lila kukacnak látszanak. A krindzs-szűrő ítélete: „Mehet.”
+- **Nyom:** Virág válasza ebben a chatben.
+- **Ellenőrzés:** böngészőben, képkockán ellenőrizve, közelítve is.
+
 ## 2026-12-24: uborka-közeli, rétegzett halom és változatosabb szeletek
 
 - **Mit:**
