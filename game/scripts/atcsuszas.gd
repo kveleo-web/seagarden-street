@@ -5,14 +5,14 @@ extends ColorRect
 
 const UBORKA := preload("res://art/atcsuszas_pa/uborka.png")   # pixelartként újraépítve (tools/kep_uborka.py)
 const TAVACSKA := preload("res://art/atcsuszas_pa/tavacska.png")
-const SZELVEDO := preload("res://art/atcsuszas/szelvedo.png")
+const SZELVEDO := preload("res://art/atcsuszas_pa/szelvedo.png")
 # a rajzolási sorrend és a folt-kép (tools/rajzolasi_sorrend.py)
 const TAVACSKA_FOLT := preload("res://art/atcsuszas_pa/tavacska_folt.png")
 const TAVACSKA_SORREND := preload("res://art/atcsuszas_pa/tavacska_sorrend.png")
-const SZELVEDO_FOLT := preload("res://art/atcsuszas/szelvedo_folt.png")
-const SZELVEDO_SORREND := preload("res://art/atcsuszas/szelvedo_sorrend.png")
-const SZELVEDO_SZET_FOLT := preload("res://art/atcsuszas/szelvedo_szet_folt.png")
-const SZELVEDO_SZET_SORREND := preload("res://art/atcsuszas/szelvedo_szet_sorrend.png")
+const SZELVEDO_FOLT := preload("res://art/atcsuszas_pa/szelvedo_folt.png")
+const SZELVEDO_SORREND := preload("res://art/atcsuszas_pa/szelvedo_sorrend.png")
+const SZELVEDO_SZET_FOLT := preload("res://art/atcsuszas_pa/szelvedo_szet_folt.png")
+const SZELVEDO_SZET_SORREND := preload("res://art/atcsuszas_pa/szelvedo_szet_sorrend.png")
 
 # [kép A, kép B, mód, kitartás A-n (s), átmenet (s), folt-kép, sorrend]
 const STEPS := [

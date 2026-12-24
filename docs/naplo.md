@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: tavacska és szélvédő Pixelwrightban
+
+- **Mit:** A tavacska és a szélvédő képe a Pixelwright stúdióban készült el újra, rétegenként: a „Sea Garden” projekt `tavacska` és `szelvedo` sprite-ja. A tavacska rétegei: meder, kavicsok, halak, fényháló, nap, nád. A szélvédő rétegei: égbolt, kint, autó, eső, belső. Mindkét kép a `game/art/atcsuszas_pa/` mappába került, a rajzolási sorrend- és folttérképeikkel együtt. Az `atcsuszas.gd` már ezeket tölti be. Törölve: `tools/kep_tavacska.py`, `tools/pa_kozos.py`, `tools/pixelart_tisztito.py`, `tools/pixelart_forma.py`.
+- **Miért:** Virág: „pixelwright legyen ofkorsz”, „a mostaniakat is építsd át azzal”. A tavacskához: a levelek és a halak legyenek „változatosabb formájúak és diszkrétebbek és misztikusabbak”, a kavicsok „vegyenek fel egy vízbeli színt”, „kevesebb kontúr, több lágyság”. A szélvédőhöz: a felhők legyenek „cool retro pixelart vibeúak”, ne „virág alakú vattacukorra” emlékeztessenek, illeszkedjenek „seamlessly”, „mindennek legyen gloomy hatása”, „ne maradjanak el az esőcseppek”, „sokkal inkább vesszen homályba minden”. Az utolsó változatra azt mondta: „az utolsó már szuper”.
+- **Nyom:** A felhők zajból épülő, lapos rétegfelhők, ditheres átmenettel. A köd áttérképezéssel készült (`kodlomb` és `felho` rámpa), nem rácsmintával. A féklámpák a ködön át is élesek maradnak.
+- **Ellenőrzés:** Pixelwright-előnézetek 2–4× nagyításon. A webes exportban, böngészőben (Playwright, 90 kocka) a tavacskából a szélvédőbe vezető átcsúszás a formák mentén rajzolódik át.
+
 ## 2026-12-24: uborka-közeli, új kapor és lilahagyma
 
 - **Mit:**
