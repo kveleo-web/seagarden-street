@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: méretezési lap artifactként
+
+- **Mit:** új artifact, „Sea Garden – méretek”: https://claude.ai/artifact/8LJvQoYE2EjHmUZv1frxF2. Benne az alapfelbontás, egy méretarányos ábra (felnőtt és ovis Bluem, cégér), a képek, a figurák és az apró dolgok vászonmérete, és a rajzolás és az export szabályai. A `docs/PROJEKT.md` Alapfelbontás pontja hivatkozik rá.
+- **Miért:** Virág ebben a chatben: „csinálsz nekem egy artifactet csak méretezési kritériumokkal?”
+- **Nyom:** az artifact forrása egyetlen HTML-fájl, a tartalma a `docs/PROJEKT.md` döntéseiből jön.
+- **Ellenőrzés:** az artifact megtekintőjében megnézve, hibaüzenet nélkül tölt be.
+
 ## 2026-12-24: új tavacska
 
 - **Mit:** Virág új tavacska-rajza bekerült ide: `art/referencia/2026-12-24-tavacska-2.png`. Az első változat megmaradt. A játékban (`game/art/atcsuszas/tavacska.png`) az új van, a segédképei újragenerálva. Az artifact frissítve, az 1. fejezet lapja az új rajzra hivatkozik.
