@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: a fák nem esnek szét
+
+- **Mit:** a kantin ablaka mögött minden fa egy darab: a korona egyetlen összefüggő forma, és ráül a törzsre. Ablakonként egy fa áll, így egyik se lóg át a másikon vagy a keret mögé. A `tools/kantin_festo.py` ellenőrzi, és megáll, ha egy korona szétesik, vagy nem ér a törzshöz. Az artifact frissítve.
+- **Miért:** Virág ebben a chatben: „ne essenek szét a fák”, egy kivágott képpel, amin a koronák a törzs fölött lebegtek és egymásba vágtak.
+- **Nyom:** Virág képe ebben a chatben.
+- **Ellenőrzés:** a script lefut, az összefüggőség-ellenőrzés minden fán átmegy. A kivágott ablaksort nagyítva megnéztem.
+
 ## 2026-12-24: a kantinjelenet, Bluem átrajzolva, Bluem-minőség mindenre
 
 - **Mit:** elkészült az 1. fejezet nyitánya (`game/scenes/nyitany_01.tscn`): a kantin (`kantin_01.tscn`, `scripts/kantin.gd`), aztán vágás az uborka-közelire, aztán az átcsúszás. Bluem egyedül eszik, a falatok egyre gyorsabban jönnek, szöveg nincs. A felnőtt Bluem átrajzolva normális arányokkal (`bluem_felnott_2.png`, `tools/bluem_rajz.py`). Az ülő változat három képkocka, mindegyik egy egész figura, a kar a vállból nő ki. A kantin minden tárgya és vendége pixelenként rajzolt, körvonallal és árnyalatokkal (`tools/kantin_festo.py`, `tools/kantin_alakok.py`). A tálca és a tál az asztallap perspektívájában ül. A `CLAUDE.md` új szabálya: Rajzminőség. Az artifact frissítve, új címe „Sea Garden – nyitány”.

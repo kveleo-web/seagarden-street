@@ -66,25 +66,32 @@ img[:] = C("dfe6e1")
 img[box(0, 40, W, 70)] = C("e7ece8")                    # az ég felül világosabb
 targy(img, box(0, 120, W, 140), "9aa88a", light="b2bf9f")
 img[box(0, 120, W, 121)] = C("7f8f6f")
-FAK = [(12, 112, "b8643a"), (58, 110, "d9a35a"), (100, 114, "c98a3c"), (150, 108, "8a8f58"), (176, 112, "d9a35a"),
-       (226, 110, "b8643a"), (262, 113, "c98a3c"), (300, 109, "d9a35a"), (338, 112, "8a8f58"), (370, 110, "c98a3c"),
-       (418, 111, "b8643a"), (452, 113, "d9a35a")]
 TONUS = {"b8643a": ("d08050", "b8643a", "8e4a2a", "5e3020"), "d9a35a": ("ecc27a", "d9a35a", "b07e3c", "6e4c26"),
          "c98a3c": ("e0a65a", "c98a3c", "9c6a2a", "5e3e1c"), "8a8f58": ("a6ab70", "8a8f58", "6a6e42", "40442a")}
-for tx, ty, col in FAK:
-    targy(img, box(tx - 1, ty, tx + 3, 132), "6b4a35", outline="3f2b20", light="8a6448")   # törzs
-    lmp = TONUS[col]
-    crown = np.zeros((H, W), bool)
-    parts = [(tx + 1 + rng.integers(-9, 10), ty - rng.integers(6, 18), rng.integers(6, 10)) for _ in range(4)]
-    for (cx, cy, r) in parts:
+SZINEK = ["c98a3c", "b8643a", "d9a35a", "8a8f58", "c98a3c", "d9a35a", "b8643a", "c98a3c"]
+# Ablakonként egy fa, az ablakosztások közé, hogy egyik se lógjon át a másikon vagy a keret mögé.
+# A korona egyetlen összefüggő forma, és ráül a törzsre (Virág: ne essenek szét a fák).
+PANES = [(-40, 28)] + [(32 + 70 * k, 98 + 70 * k) for k in range(7)]
+for i, (p0, p1) in enumerate(PANES):
+    tx = int((max(p0, 0) + min(p1, W)) / 2) + int(rng.integers(-4, 5)) if p0 >= 0 else 12
+    ty = int(rng.integers(106, 114))
+    lmp = TONUS[SZINEK[i]]
+    crown = kor(tx + 1, ty - 4, 9, 7)                     # alapforma a törzs tetején
+    for _ in range(3):                                     # hozzánövő dudorok, mindig átfedéssel
+        cx, cy, r = tx + 1 + int(rng.integers(-8, 9)), ty - int(rng.integers(8, 15)), int(rng.integers(6, 9))
         crown |= kor(cx, cy, r)
-    ccx, ccy = np.mean([p[0] for p in parts]), np.mean([p[1] for p in parts])
-    arnyalt(img, crown, ccx, ccy, 14, lmp[0], lmp[1], lmp[2], lmp[3])
-    for (cx, cy, r) in parts:                               # levélcsomók: apró fénypontok
-        for _ in range(3):
-            px, py = int(cx + rng.integers(-r // 2, r // 2 + 1)), int(cy + rng.integers(-r // 2, 1))
-            if crown[py, px] and crown[py + 1, px]:
-                img[py, px] = C(lmp[0]); img[py + 1, px] = C(lmp[2])
+    crown &= (xx > p0 + 3) & (xx < p1 - 3)
+    trunk = box(tx - 1, ty - 4, tx + 3, 132)
+    assert ndimage.label(crown)[1] == 1, "szétesett lombkorona"
+    assert (crown & trunk).any(), "a korona nem ül a törzsön"
+    targy(img, trunk, "6b4a35", outline="3f2b20", light="8a6448")
+    ys, xs = np.nonzero(crown)
+    arnyalt(img, crown, xs.mean(), ys.mean(), 13, lmp[0], lmp[1], lmp[2], lmp[3])
+    for _ in range(8):                                     # levélcsomók: apró fény-árnyék párok a koronán belül
+        k = int(rng.integers(len(xs)))
+        px, py = xs[k], ys[k]
+        if crown[py - 1:py + 3, px - 1:px + 2].all():
+            img[py, px] = C(lmp[0]); img[py + 1, px] = C(lmp[2])
 
 # --- terem: mennyezet, lámpák, ablakkeret, parapet, padló
 img[box(0, 0, W, 36)] = C("d3d9d2")
