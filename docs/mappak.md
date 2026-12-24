@@ -14,6 +14,7 @@
 
 - `game/`: a Godot 4.8-projekt (`project.godot`, 480×270, Compatibility renderer).
   - `game/art/`: a játékba került képek (Virág rajzai az `art/referencia/`-ból másolva).
+  - `game/art/szereplok/`: a figurák (első: `bluem_felnott.png`, 32×64).
   - `game/scenes/`, `game/scripts/`, `game/shaders/`: jelenetek, scriptek, shaderek.
   - `game/tools/export_web.sh`: böngészős export artifacthoz.
   - `game/tools/rajzolasi_sorrend.py`: egy rajzból elkészíti az átcsúszás segédképeit (`*_sorrend.png`, `*_folt.png`), ezek a rajz mellett vannak a `game/art/`-ban.

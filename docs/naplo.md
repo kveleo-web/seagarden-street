@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: a felnőtt Bluem
+
+- **Mit:** Virág felnőtt Bluem-rajza bekerült ide: `art/referencia/2026-12-24-bluem-felnott.png`, és a játékba: `game/art/szereplok/bluem_felnott.png`. 32×64-es vászon, az alak 62 px magas (a 2. sortól a 63.-ig), a talp a vászon alján, 12 szín, átlátszó háttér. Lila oversized pulóver, vörös haj, kockás ditherrel árnyalt nadrág, fekete cipő. Ez a stílusreferencia a többi figurához.
+- **Miért:** Virág ebben a chatben elküldte („bluemnagy.png”). Az öt stílusreferencia egyike.
+- **Nyom:** a feltöltött fájl, változatlanul.
+- **Ellenőrzés:** a mérete megfelel a méretezési lapnak (32×64). A lila alak jól elválik a türkiz háttértől (próbaképen a tavacskán és a szélvédőn). A jelenetbe még nincs betéve.
+
 ## 2026-12-24: új szélvédő
 
 - **Mit:** Virág új szélvédő-rajza bekerült ide: `art/referencia/2026-12-24-szelvedo-2.png`. Az első változat megmaradt. A játékban (`game/art/atcsuszas/szelvedo.png`) az új van, a segédképei újragenerálva. Az artifact frissítve, az 1. fejezet lapja az új rajzra hivatkozik. Ezzel az átcsúszás mindhárom képe Virág végleges stílusreferenciája.
