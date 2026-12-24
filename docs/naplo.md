@@ -4,8 +4,8 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 
 ## 2026-12-24: Bluem ülve Pixelwrightban
 
-- **Mit:** Az ülő Bluem három képe (`game/art/kantin/bluem_ul_0..2.png`: tálnál, félúton, szájnál) Pixelwrightban újrarajzolva, a `bluem_ul` sprite három kockája. Marad a vörös hosszú haj, a lila kabát és a sötétkék felső, de tompább színekkel, a teremhez hangolva. Ellenfény esik rá az ablak felől: halk, hideg fény csillan a haja peremén és a vállán, az arca enyhén árnyékos. A villás kar minden kockán egy darabban nő ki a vállból. A `tools/bluem_rajz.py` már csak az álló képet rajzolja.
-- **Miért:** Virág választása: „Bluem újrarajzolása”. Az első változatra: „ne tűnjön úgy, mintha szakállas lenne”, „kicsit mintha szakálla lenne”. Ezért az arc alja világos lett, árnyék csak oldalt van, a nyak vékony, és a haj nem zárul az álla alá.
+- **Mit:** Az ülő Bluem három képe (`game/art/kantin/bluem_ul_0..2.png`: tálnál, félúton, szájnál) Pixelwrightban újrarajzolva, a `bluem_ul` sprite három kockája. Marad a vörös hosszú haj, a lila kabát és a sötétkék felső, de tompább színekkel, a teremhez hangolva. Ellenfény esik rá az ablak felől: halk, hideg fény csillan a haja peremén és a vállán, az arca enyhén árnyékos. A villás kar minden kockán egy darabban nő ki a vállból. A teste az asztallap vonalánál (a figura 27. sora) véget ér, mert a figura az asztal fölé kerül a jelenetben. A `tools/bluem_rajz.py` már csak az álló képet rajzolja.
+- **Miért:** Virág választása: „Bluem újrarajzolása”. Az első változatra: „ne tűnjön úgy, mintha szakállas lenne”, „kicsit mintha szakálla lenne”, „miért van a torzója az asztalon rajta?”. Ezért az arc alja világos lett, árnyék csak oldalt van, a nyak vékony, és a haj nem zárul az álla alá.
 - **Nyom:** Virág üzenetei ebben a chatben, a referenciája: `art/referencia/2026-12-24-bluem-felnott.png`.
 - **Ellenőrzés:** Pixelwright-előnézet 8–10× nagyításon, mindhárom kockán. Webes exportban, böngészőben is ellenőrizve: a három mozdulat váltakozik az asztalnál.
 
