@@ -10,24 +10,25 @@ from PIL import Image
 from scipy import ndimage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-P = {
+P = {                          # komorabb, ellenfényes változat (Virág, 2026-12-24: „komorabb, indie gamebb”)
     ".": (0, 0, 0, 0),
-    "O": (56, 42, 101, 255),   # körvonal (Virág színe)
-    "P": (74, 59, 121, 255),   # kabát árnyék
-    "L": (120, 104, 172, 255), # kabát
-    "l": (150, 136, 200, 255), # kabát fény
-    "N": (58, 68, 102, 255),   # sötétkék felső
-    "H": (155, 54, 31, 255),   # haj
-    "h": (118, 40, 28, 255),   # haj árnyék
-    "S": (228, 166, 114, 255), # bőr
-    "s": (220, 105, 117, 255), # pír
-    "m": (162, 38, 51, 255),   # száj
-    "E": (24, 20, 37, 255),    # szem
-    "J": (90, 105, 136, 255),  # farmer
-    "j": (66, 78, 108, 255),   # farmer árnyék
-    "K": (24, 20, 37, 255),    # bakancs
-    "k": (52, 46, 66, 255),    # bakancs fény
+    "O": (34, 26, 58, 255),    # körvonal
+    "P": (58, 46, 96, 255),    # kabát árnyék
+    "L": (92, 78, 140, 255),   # kabát
+    "l": (150, 128, 150, 255), # kabát fénykontúr (meleg, az ablak felől)
+    "N": (40, 46, 70, 255),    # sötétkék felső
+    "H": (128, 44, 30, 255),   # haj
+    "h": (92, 32, 24, 255),    # haj árnyék
+    "S": (190, 132, 100, 255), # bőr, árnyékban
+    "s": (190, 132, 100, 255), # (pír nincs)
+    "m": (130, 70, 66, 255),   # száj
+    "E": (20, 16, 28, 255),    # szem
+    "J": (66, 78, 104, 255),   # farmer
+    "j": (48, 56, 80, 255),    # farmer árnyék
+    "K": (20, 16, 28, 255),    # bakancs
+    "k": (44, 40, 56, 255),    # bakancs fény
 }
+RIM = (164, 66, 40, 255)       # visszafogott meleg fény a haj tetején
 ALLO = """
 ................................
 ................................
@@ -101,7 +102,14 @@ def grid(txt):
     return [list(r) for r in rows]
 
 def img(g):
-    return np.array([[P[c] for c in r] for r in g], np.uint8)
+    a = np.array([[P[c] for c in r] for r in g], np.uint8)
+    for x in range(len(g[0])):                 # a haj tetején meleg fénykontúr
+        for y in range(len(g)):
+            if g[y][x] != "." and g[y][x] != "O":
+                if g[y][x] in "Hh":
+                    a[y, x] = RIM
+                break
+    return a
 
 def egyben(a, nev):
     n = ndimage.label(a[..., 3] > 0)[1]

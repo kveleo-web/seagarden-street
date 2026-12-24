@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: valószerű fák, dúsabb és komorabb kantin; a teljes képernyős képek szűrése elvetve
+
+- **Mit:** a fák törzzsel, elágazó ágakkal és sok kisebb levélcsomóval készülnek, köztük átlátszik az ég. Minden fa egy darab, ezt a script ellenőrzi. Kint egy távoli fasor és két halvány irodaház áll. Bent cserepes növények vannak az ablak előtt, kávégép és tálcatorony a pultnál, három ember áll sorban, és két asztallal több van. A figurák ellenfényben ülnek: árnyékos arc, pír nincs, meleg fénykontúr a fej és a vállak tetején, mélyebb színek. Bluem palettája is ilyen lett (`tools/bluem_rajz.py`). Kipróbáltam két automatikus eszközt a teljes képernyős képekre (palettaszűkítés, majd foltokra bontás), de egyik sem került be, és mindkettőt töröltem. Az artifact frissítve.
+- **Miért:** Virág ebben a chatben: „fák lehetnek realisztikusabbak, környezet lehet sűrűbb, dúsabb, másik karakterek és Bluem is lehet komorabb, indie gamebb”. A teljes képernyős képekről: „ne a színeket fogd vissza, hanem a formák feleljenek meg jobban a pixelart szabályainak”. Az automatikus foltosítás posztereffektet adott, nem pixelartot: csíkos árnyékokat és elveszett vonalakat. Ezért elvetettem. A krindzs-szűrő ítélete a komorabb hangra: „Mehet”, öncélú sötétkedés nélkül.
+- **Nyom:** Virág üzenetei ebben a chatben. A rajzai az `art/referencia/`-ban és a `game/art/atcsuszas/`-ban változatlanok.
+- **Ellenőrzés:** böngészőben képkockákkal ellenőrizve. A szűrők eredményét egymás mellé tett képeken néztem meg.
+
 ## 2026-12-24: a kantin részletei, a pohár víz
 
 - **Mit:** Bluem tálcája mellé, a fénycsíkba egy pohár víz került. A vízfény ebből indul, a pohár körül sűrűbb. A padló halványan tükrözi az ablakokat. A fák lombja dithereses árnyalást kapott, mint Virág rajzain, és lehullott levelek kerültek a fűre. Kint négy levél lassan hullik (`scripts/levelek.gd`), csak az üvegtáblák közepén. A többi asztalon tányérok és poharak vannak. A sarkok lépcsőzetes ditherrel sötétebbek. A terem színe falatonként egy árnyalatnyit a tenger felé fordul (CanvasModulate a `kantin.gd`-ben). Az artifact frissítve.

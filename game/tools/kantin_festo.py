@@ -87,37 +87,87 @@ atmenet(img, box(0, 0, W, 140), ["b9cdd0", "d3e0dc", "e9eadc", "f3e6c4"], (yy - 
 atmenet(img, box(0, 120, W, 140), ["b2bf9f", "9aa88a", "7f8f6f"], (yy - 120) / 20.0)
 img[box(0, 120, W, 121)] = C("7f8f6f")
 TONUS = {"b8643a": ("d08050", "b8643a", "8e4a2a", "5e3020"), "d9a35a": ("ecc27a", "d9a35a", "b07e3c", "6e4c26"),
-         "c98a3c": ("e0a65a", "c98a3c", "9c6a2a", "5e3e1c"), "8a8f58": ("a6ab70", "8a8f58", "6a6e42", "40442a")}
-SZINEK = ["c98a3c", "b8643a", "d9a35a", "8a8f58", "c98a3c", "d9a35a", "b8643a", "c98a3c"]
-# Ablakonként egy fa, az ablakosztások közé, hogy egyik se lógjon át a másikon vagy a keret mögé.
-# A korona egyetlen összefüggő forma, és ráül a törzsre (Virág: ne essenek szét a fák).
+         "c98a3c": ("e0a65a", "c98a3c", "9c6a2a", "5e3e1c"), "8a8f58": ("a6ab70", "8a8f58", "6a6e42", "40442a"),
+         "a8502c": ("c46a40", "a8502c", "7e3a20", "4e2416")}
+
+# távoli réteg: irodaház és fasor a láthatáron (halványabb, kékesebb: messze van)
+for (x0, x1, y0) in [(150, 214, 74), (330, 372, 88)]:
+    targy(img, box(x0, y0, x1, 118), "aebcc0", outline="98a8ad", light="c2cfd1")
+    for wy in range(y0 + 4, 116, 6):
+        for wx in range(x0 + 4, x1 - 3, 6):
+            img[wy:wy + 3, wx:wx + 3] = C("9fb0b6")
+fasor = np.zeros((H, W), bool)
+for x in range(0, W, 5):
+    fasor |= kor(x + rng.uniform(-2, 2), 118 + rng.uniform(-2, 2), rng.uniform(5, 9), rng.uniform(4, 8))
+fasor &= yy < 122
+atmenet(img, fasor, ["8f9a7c", "a8a882", "b9b08a", "c9b896"], 1 - (yy - 108) / 14.0)
+
+def ag(m, x, y, szog, hossz, vast, melyseg, vegek):
+    """Egy ág és a mellékágai; a végpontokra kerülnek a levélcsomók."""
+    x2, y2 = x + np.cos(szog) * hossz, y - np.sin(szog) * hossz
+    n = int(hossz * 2) + 1
+    for t in np.linspace(0, 1, n):
+        px, py = x + (x2 - x) * t, y + (y2 - y) * t
+        m |= (xx - px) ** 2 + (yy - py) ** 2 <= vast ** 2 * 0.6
+    if melyseg == 0:
+        vegek.append((x2, y2))
+        return
+    for d in (-1, 1):
+        ag(m, x2, y2, szog + d * rng.uniform(0.35, 0.75), hossz * rng.uniform(0.6, 0.75), max(vast * 0.7, 0.8), melyseg - 1, vegek)
+    if rng.random() < 0.5:
+        vegek.append((x2, y2))
+
+# Valószerűbb fák: törzs, ágak, sok kisebb levélcsomó, köztük az ég.
+# Ablakonként egy fa, a koronája nem nyúlik a keret mögé. Egy darab: a csomók az ágakon ülnek (Virág: ne essenek szét).
+SZINEK = ["c98a3c", "a8502c", "d9a35a", "8a8f58", "c98a3c", "b8643a", "d9a35a", "a8502c"]
 PANES = [(-40, 28)] + [(32 + 70 * k, 98 + 70 * k) for k in range(7)]
 for i, (p0, p1) in enumerate(PANES):
     tx = int((max(p0, 0) + min(p1, W)) / 2) + int(rng.integers(-4, 5)) if p0 >= 0 else 12
-    ty = int(rng.integers(106, 114))
     lmp = TONUS[SZINEK[i]]
-    crown = kor(tx + 1, ty - 4, 9, 7)                     # alapforma a törzs tetején
-    for _ in range(3):                                     # hozzánövő dudorok, mindig átfedéssel
-        cx, cy, r = tx + 1 + int(rng.integers(-8, 9)), ty - int(rng.integers(8, 15)), int(rng.integers(6, 9))
-        crown |= kor(cx, cy, r)
-    crown &= (xx > p0 + 3) & (xx < p1 - 3)
-    trunk = box(tx - 1, ty - 4, tx + 3, 132)
-    assert ndimage.label(crown)[1] == 1, "szétesett lombkorona"
-    assert (crown & trunk).any(), "a korona nem ül a törzsön"
-    targy(img, trunk, "6b4a35", outline="3f2b20", light="8a6448")
-    ys, xs = np.nonzero(crown)
-    v = (-(xx - xs.mean()) * 0.6 - (yy - ys.mean()) * 0.8) / 13.0
-    atmenet(img, crown, [lmp[2], lmp[1], lmp[1], lmp[0]], (v + 0.9) / 1.8)   # dither-árnyalás, mint Virágnál
-    img[ndimage.binary_dilation(crown) & ~crown] = C(lmp[3])
-    for _ in range(5):                                     # lehullott levelek a fűben
-        lx, ly = tx + int(rng.integers(-14, 15)), int(rng.integers(124, 137))
-        if p0 + 3 < lx < p1 - 3:
+    fa = np.zeros((H, W), bool)
+    vegek = []
+    ty = int(rng.integers(96, 104))
+    ag(fa, tx, 134, np.pi / 2 + rng.uniform(-0.08, 0.08), 134 - ty, 2.2, 0, [])        # törzs
+    for k in range(3):
+        ag(fa, tx + rng.uniform(-0.5, 0.5), ty + k * 3, np.pi / 2 + rng.uniform(-0.9, 0.9), rng.uniform(9, 13), 1.4, 2, vegek)
+    lomb = np.zeros((H, W), bool)
+    csomok = []
+    for (vx_, vy_) in vegek:
+        for _ in range(2):
+            cx, cy = vx_ + rng.uniform(-2, 2), vy_ + rng.uniform(-2, 1)
+            r = rng.uniform(3.0, 5.0)
+            lomb |= kor(cx, cy, r, r * 0.8)
+            csomok.append((cx, cy, r))
+    keret = (xx > p0 + 3) & (xx < p1 - 3)
+    lomb &= keret
+    fa &= keret
+    # kisebb rések: ahol a csomók csak érintik egymást, átlátszik az ég
+    egesz = fa | lomb
+    lab, n = ndimage.label(egesz)
+    if n > 1:                                              # ami mégis leválna, azt hozzákötjük a törzshöz
+        fo = lab[133, tx]
+        for j in range(1, n + 1):
+            if j != fo:
+                egesz &= lab != j
+                lomb &= lab != j
+    assert ndimage.label(egesz)[1] == 1, "szétesett fa"
+    # rajz: ágak, aztán a lomb csomónként árnyalva, végül néhány ág a lombon át
+    img[ndimage.binary_dilation(fa) & ~fa & ~lomb & (yy < 134)] = C("3f2b20")
+    img[fa] = C("5a3e2c")
+    img[fa & np.roll(~fa, 1, 1)] = C("7a5a40")
+    tonus = np.zeros((H, W))
+    for (cx, cy, r) in csomok:
+        k_ = kor(cx, cy, r, r * 0.8) & lomb
+        tonus[k_] = np.maximum(tonus[k_], (-(xx[k_] - cx) * 0.6 - (yy[k_] - cy) * 0.8) / r * 0.5 + 0.5)
+    ys, xs = np.nonzero(lomb)
+    mely = np.clip((yy - ys.min()) / max(ys.max() - ys.min(), 1), 0, 1)        # a korona alja árnyékosabb
+    atmenet(img, lomb, [lmp[3], lmp[2], lmp[1], lmp[0]], tonus * 0.8 + 0.35 - mely * 0.35)
+    also = lomb & ~np.roll(lomb, -1, 0)
+    img[also] = C(lmp[3])                                  # körvonal csak alul (valószerűbb)
+    for _ in range(int(rng.integers(6, 11))):              # lehullott levelek a fűben
+        lx, ly = tx + int(rng.integers(-18, 19)), int(rng.integers(124, 137))
+        if p0 + 3 < lx < min(p1 - 3, W):
             img[ly, lx] = C(lmp[int(rng.integers(0, 3))])
-    for _ in range(8):                                     # levélcsomók: apró fény-árnyék párok a koronán belül
-        k = int(rng.integers(len(xs)))
-        px, py = xs[k], ys[k]
-        if crown[py - 1:py + 3, px - 1:px + 2].all():
-            img[py, px] = C(lmp[0]); img[py + 1, px] = C(lmp[2])
 
 # --- terem: mennyezet, lámpák, ablakkeret, parapet, padló
 atmenet(img, box(0, 0, W, 36), ["3f5a5e", "567273", "7a908c"], yy / 36.0)
@@ -161,6 +211,31 @@ for x0 in range(400, W, 6):
 for x0, col in zip(range(404, W, 22), ["c79a4a", "9ccb52", "b8643a", "e3d39a"]):
     targy(img, box(x0, 111, x0 + 14, 116), "aab5b0", outline="5f7774")   # GN-edény
     img[box(x0 + 1, 111, x0 + 13, 113)] = C(col)
+
+targy(img, box(458, 92, 474, 116), "2f3a40", outline="1a2226", light="4a5a60")   # kávégép
+img[box(462, 98, 470, 104)] = C("1a2226"); img[100, 468] = C("c98a3c")
+for k in range(5):                                          # tálcatorony a pult elején
+    targy(img, box(380, 128 - k * 2, 392, 130 - k * 2), "e8734a" if k % 2 else "d0603c", outline="6a2e1c")
+targy(img, box(378, 130, 394, 150), "8d9a96", outline="3f5050", light="aab5b0")
+
+# --- cserepes növények az ablak előtt, ellenfényben (sziluettszerűek)
+def noveny(cx, base, mag):
+    cs = box(cx - 5, base - 8, cx + 5, base)
+    targy(img, cs, "3a3430", outline="1e1a18", light="5a4e44")
+    lev = np.zeros((H, W), bool)
+    for _ in range(9):
+        a_ = rng.uniform(0.25, np.pi - 0.25)
+        L = rng.uniform(mag * 0.5, mag)
+        for t in np.linspace(0, 1, int(L) * 2):
+            px, py = cx + np.cos(a_) * L * t * 0.7, base - 8 - np.sin(a_) * L * t
+            lev |= (xx - px) ** 2 / 4.0 + (yy - py) ** 2 / 1.5 <= 1 + 1.5 * np.sin(np.pi * t)
+    lev |= box(cx - 1, base - 10, cx + 1, base - 7)
+    assert ndimage.label(lev)[1] == 1, "szétesett növény"
+    atmenet(img, lev, ["1f3326", "2f4a34", "4a6a44"], 1 - (yy - (base - 8 - mag)) / (mag + 2.0))
+    img[ndimage.binary_dilation(lev) & ~lev & ~cs] = C("16241a")
+    img[lev & ~np.roll(lev, 1, 0)] = C("8a9a5a")           # fénykontúr a levelek tetején
+for cx in (8, 126, 286, 352):
+    noveny(cx, 152, int(rng.integers(16, 24)))
 
 # --- középtávon asztalok, rajtuk tálcák; vendégek (kantin_alakok.py)
 HAJ = ["3a2a22", "6b4a2e", "c9b07a", "1f1f24", "8a5a3c", "b8643a", "9a9a92"]
@@ -213,6 +288,8 @@ def asztal(gx, ty, n, sc, ulok):
 asztal(60, 160, 3, 0.75, [1, 1, 0, 1, 0, 1])
 asztal(190, 158, 2, 0.75, [1, 0, 1, 1])
 asztal(320, 160, 3, 0.75, [1, 1, 1, 0, 1, 1])
+asztal(110, 174, 2, 0.75, [1, 1, 1, 0])
+asztal(372, 176, 2, 0.75, [0, 1, 1, 1])
 asztal(30, 188, 2, 1.0, [1, 1, 0, 1])
 asztal(448, 188, 2, 1.0, [1, 0, 1, 1])
 # ellenfény: a belső tér sötét és hűvös, csak az ablak és a fénycsíkok világítanak
@@ -228,6 +305,10 @@ feny(img, FENY & (yy >= 146) & ~fm & (BY < fade + 0.25), 0.45)
 d = np.hypot((xx - W / 2) / (W / 2), (yy - H * 0.55) / (H * 0.62))
 for lim, a in ((0.95, 0.14), (1.12, 0.14), (1.3, 0.16)):
     keverd(img, (d > lim) & (BY < 0.5 + (d - lim) * 2), "14262a", a)
+for qx in (402, 418, 436):
+    f = figura("kis_allo", False, rng.choice(HAJ), rng.choice(BOR), rng.choice(FELSO), rng.random() < 0.4,
+               nadrag=rng.choice(["3a4250", "2f2f36", "5a4a3a"]))
+    ra(f, qx, 128)
 Image.fromarray(img).save(os.path.join(OUT, "hatter.png"))
 np.save(os.path.join(OUT, "_feny.npy"), FENY)
 
