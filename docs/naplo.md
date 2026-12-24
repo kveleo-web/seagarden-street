@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: új tavacska
+
+- **Mit:** Virág új tavacska-rajza bekerült ide: `art/referencia/2026-12-24-tavacska-2.png`. Az első változat megmaradt. A játékban (`game/art/atcsuszas/tavacska.png`) az új van, a segédképei újragenerálva. Az artifact frissítve, az 1. fejezet lapja az új rajzra hivatkozik.
+- **Miért:** Virág ebben a chatben: „még az utolsó két képet az ubisali szintjére hozom”, és elküldte az új tavacskát.
+- **Nyom:** a chatbe feltöltött fájl („IMG_1211.png”), 480×270, változatlanul.
+- **Ellenőrzés:** böngészőben képkockákkal ellenőrizve, az átrajzolódás az új rajzzal is működik.
+
 ## 2026-12-23: az átmenetek a formák mentén rajzolódnak át
 
 - **Mit:** az átcsúszásban a következő rajz a formái mentén rajzolódik ki. Előbb a körvonalak, aztán a foltok laposan, végül a részletek. Az elbóbiskolásnál a szélvédő előbb foltokká egyszerűsödik, aztán foltonként sötétül el. Új eszköz: `game/tools/rajzolasi_sorrend.py`, ez minden rajzhoz előre kiszámolja a sorrendet és a folt-képet. A shader (`shaders/atcsuszas.gdshader`) és a jelenet scriptje ezt használja. Az átmenetek hosszabbak lettek (4 s). Az artifact frissítve.
