@@ -50,7 +50,7 @@ Forrás: Virág jegyzete, `docs/jegyzetek/2026-12-23-virag.md`.
 - **Kitalált nevek:** FLIDA (drogérialánc), BOMIDO, Möblus és AMPHLEURA (parfüm- és kozmetikumboltok), FranChia (autómárka, a család régi autója), Wuggle (keresőmotor). Valódi cégnév nem kerül a repóba.
 - **Krindzs-mérce:** Virág döntései a `CLAUDE.md`-ben (színek, humor, mágikus jelenségek, nyelv).
 - **Nem saját kártyák:** kimaradnak (Virág, 2026-12-23). A saját anyag a gerinc, és Virág még ír hozzá.
-- **Rajzok:** Virág nem minden rajzot ad, hanem erős referenciát az egészhez (Asepriteban vagy REXPaintben, vegyes tempóban). Ha egy rajz megfelelő minőségű, egyből bekerül a játékba. A világ ezek alapján bővül, a többi grafika ehhez igazodik.
+- **Rajzok (Virág, 2026-12-24):** Virág csak stílusreferenciát ad: a felnőtt és az ovis Bluemet, meg az átcsúszás három képét (uborka, tavacska, szélvédő). Ezek a játékba is bekerülnek. Minden más grafikát Claude készít ebben a stílusban, Virág legfeljebb később belenyúl. Virág nem akar elakadni a rajzolásban.
 - **Claude feladata a látványban (Virág, 2026-12-23):** Virág rajzai köré olyan környezetet építeni, amely egy átlagos játékosnak is élvezhető és érthető, mégis művészi és festői, és nem nagyon erőforrásigényes. Ehhez: a közel mindig olvasható (tiszta sziluett, egyértelmű, mivel lehet kezdeni valamit), a festőiség a távolban és a hangulatban él (lásd rövidlátás), UI-villogás és felugró ablak nélkül. A felnőtt Bluem referenciája a Plum Street repóban van: `godot-port/huntazia/assets/art/` (csak olvasható).
 
 ## Nyitott kérdések

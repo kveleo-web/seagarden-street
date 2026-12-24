@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: Virág csak stílusreferenciát rajzol
+
+- **Mit:** a `docs/PROJEKT.md` Rajzok pontja: Virág öt rajzot ad stílusreferenciának (felnőtt és ovis Bluem, uborka, tavacska, szélvédő). Minden más grafikát Claude készít ebben a stílusban.
+- **Miért:** Virág ebben a chatben: „csak az első két Bluemet és ezt a három képet fogom adni stílusreferenciának, és max később belenyúlok. Nem akarok megposhadni az artkészítésben.”
+- **Nyom:** Virág üzenete ebben a chatben.
+- **Ellenőrzés:** a „Claude feladata a látványban” pont változatlan, ez most a teljes grafikára vonatkozik.
+
 ## 2026-12-24: méretezési lap artifactként
 
 - **Mit:** új artifact, „Sea Garden – méretek”: https://claude.ai/artifact/8LJvQoYE2EjHmUZv1frxF2. Benne az alapfelbontás, egy méretarányos ábra (felnőtt és ovis Bluem, cégér), a képek, a figurák és az apró dolgok vászonmérete, és a rajzolás és az export szabályai. A `docs/PROJEKT.md` Alapfelbontás pontja hivatkozik rá.
