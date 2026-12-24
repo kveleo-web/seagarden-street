@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: uborka-közeli, rétegzett halom és változatosabb szeletek
+
+- **Mit:**
+  - A tálban két réteg van. Az alsó réteg sűrű, esetleges: kisebb és közepes szeletek láncokban tapadnak egymásra, néhány ferdén áll, köztük retek. A sorrendjük véletlen, és ez a réteg egy fokkal sötétebb, mert mélyebben fekszik.
+  - Felül négy nagy, hangsúlyos szelet ül középtájt. Mindegyik szélére rácsúszik egy kisebb, és öt retek is a felső rétegben van, így jól látszik.
+  - A szeletek változatosabbak: két héjszín és három hússzín van. A nagy szeleteken áttetsző, csepp alakú magcikkek látszanak magsorral, a kicsiken csak néhány mag. A retek is szabálytalan formájú.
+  - Az artifact frissítve.
+- **Miért:** Virág a kérdésemre, hogy mit igazítsak az uborkán, ezt választotta: „Elrendezés és szeletek”. Az eredeti rajzán is van pár nagy szelet középen, és körülöttük sűrűsödik a többi. A krindzs-szűrő ítélete: „Mehet.”
+- **Nyom:** Virág válasza ebben a chatben, az eredeti rajz: `art/referencia/2026-12-23-uborka.png`.
+- **Ellenőrzés:** böngészőben, közelített képkockán ellenőrizve.
+
 ## 2026-12-24: szabálytalan, egymásra csúszó uborkaszeletek; diszkrétebb kontúr mindenhol
 
 - **Mit:**

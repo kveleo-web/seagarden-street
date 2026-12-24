@@ -120,42 +120,61 @@ for _ in range(40):                                      # olajcseppek
     x, y = int(BX + np.cos(a) * d), int(BY0 + np.sin(a) * d)
     img[y, x] = C("c8e070")
 
+# héj- és hússzínek: frissebb, sötétebb és sápadtabb szeletek is (mint Virágnál)
+HEJ = [["2e6e22", "3a8228", "4a9830", "64b03c"], ["285e1e", "327424", "3e8a2a", "56a034"]]
+HUS = [["9ccc50", "b4dc64", "cce97e", "e2f5a8"], ["a8d060", "c0e078", "d6ee98", "eaf8c0"],
+       ["8cc044", "a4d256", "bee470", "d8f09a"]]
+
+def mutat(cx, cy, ang, lapit, u, v):
+    return (cx + u * np.cos(ang) - v * lapit * np.sin(ang), cy + u * np.sin(ang) + v * lapit * np.cos(ang))
+
 def uborka(cx, cy, r, ang, lapit=1.0):
     fz = rng.uniform(0, 2 * np.pi, 3)
     m = forma(cx, cy, r, ang, lapit, fz)
-    fedes[m] = True
     arnyek(m, 0.5, 3)
     kontur2(m, cx, cy, "2a6420", None)
-    tonus(m, ["2e6e22", "3a8228", "4a9830", "64b03c"], fenyv(cx, cy, r))           # vastag héj
-    hej = 5 if lapit > 0.75 else 3.5
+    tonus(m, HEJ[int(rng.integers(2))], fenyv(cx, cy, r))                          # vastag héj
+    hej = max(3, r * 0.13) if lapit > 0.75 else 3
     hus = forma(cx, cy - (1 if lapit < 0.75 else 0), r, ang, lapit, fz, (r - hej) / r)
-    tonus(hus, ["9ccc50", "b4dc64", "cce97e", "e2f5a8"], fenyv(cx, cy, r) * 0.9 + 0.08)
+    tonus(hus, HUS[int(rng.integers(3))], fenyv(cx, cy, r) * 0.9 + 0.08)
     img[ndimage.binary_dilation(hus) & ~hus & m] = C("d8f094")                     # lédús perem a héj alatt
-    mag = forma(cx, cy, r, ang, lapit, fz, 0.5)
-    tonus(mag & hus, ["c0e084", "e6f6bc", "f4fcd8"], fenyv(cx, cy, r))
+    if lapit < 0.75:                                                               # ferde szelet: csak egy fénycsík
+        csillan(cx - r * 0.4, cy - r * 0.3 * lapit, False)
+        return
+    # magház: három áttetsző, csepp alakú cikk, bennük magsor (nagy szeleten jól látszik)
     for k in range(3):
-        a = ang + k * 2 * np.pi / 3 + 0.4
-        for t in (0.18, 0.34):
-            u, v = np.cos(a) * r * t, np.sin(a) * r * t * lapit
-            sx = int(round(cx + u * np.cos(ang) - v * np.sin(ang)))
-            sy = int(round(cy + u * np.sin(ang) + v * np.cos(ang)))
-            if hus[sy, sx]:
-                img[sy:sy + 2, sx:sx + 2] = C("fafee8"); img[sy + 2, sx] = C("8ab048")
+        a = ang + k * 2 * np.pi / 3 + rng.uniform(0.2, 0.6)
+        ux, uy = np.cos(a), np.sin(a)
+        mx, my = mutat(cx, cy, 0, lapit, ux * r * 0.3, uy * r * 0.3)
+        cikk = ell(mx, my, r * 0.24, r * 0.12, a) & hus
+        if r < 26:
+            cikk[:] = False
+        img[cikk] = (img[cikk].astype(int) * 3 // 4 + C("f4fcd8").astype(int) // 4).astype(np.uint8)
+        img[ndimage.binary_dilation(cikk) & ~cikk & hus & tol(cikk, -1, -1)] = C("b8dc7a")
+        for t in (0.16, 0.3, 0.44):
+            sx, sy = mutat(cx, cy, 0, lapit, ux * r * t, uy * r * t)
+            sx, sy = int(round(sx)), int(round(sy))
+            if hus[sy, sx] and (r >= 26 or t < 0.3):
+                img[sy, sx] = C("fafee8"); img[sy + 1, sx] = C("98bc58")
+                if r > 30:
+                    img[sy, sx + 1] = C("fafee8")
     csillan(cx - r * 0.55, cy - r * 0.58 * lapit)
     csillan(cx + r * 0.2, cy - r * 0.7 * lapit, False)
 
 def retek(cx, cy, r):
-    m = ell(cx, cy, r, r * 0.93)
+    fz = rng.uniform(0, 2 * np.pi, 3)
+    ang = rng.uniform(0, np.pi)
+    m = forma(cx, cy, r, ang, 0.92, fz)
     arnyek(m, 0.5, 3)
     kontur2(m, cx, cy, "a01e32", None)
     tonus(m, ["a82034", "c82e42", "e04858", "f2707e"], fenyv(cx, cy, r))
-    hus = ell(cx, cy, r - 3.5, r * 0.93 - 3.5)
+    hus = forma(cx, cy, r, ang, 0.92, fz, (r - 3) / r)
     tonus(hus, ["f4b8c0", "fad6da", "fff4f4"], 1 - np.hypot(xx - cx, yy - cy) / r)
     for k in range(6):
         a = k * np.pi / 3 + 0.3
         for t in (0.35, 0.55):
             img[int(cy + np.sin(a) * r * t), int(cx + np.cos(a) * r * t)] = C("f4a8b2")
-    csillan(cx - r * 0.5, cy - r * 0.55)
+    csillan(cx - r * 0.5, cy - r * 0.55, r > 12)
 
 def hagyma(cx, cy, r, ang):
     for a in np.linspace(-1.0, 1.0, int(r * 3)):
@@ -175,36 +194,55 @@ def kapor(x, y, hossz, ang):
                 img[int(y + np.sin(a2) * 1.5), int(x + np.cos(a2) * 1.5)] = C("2e7a26")
                 img[int(y + np.sin(a2) * 2.6), int(x + np.cos(a2) * 2.6)] = C("5aa83a")
 
-# halom: nagy, lédús szeletek, egymásra csúszva
-# halom: esetlegesen, egymásra tapadva és csúszva, mint Virág rajzán: láncokban, egymás szélére fekve,
-# néhány ferdén áll (lapított), a sorrend nem rendezett, így van, ami alá csúszik
-lanc = []
+# halom, mint Virág rajzán: alul sűrű, esetleges réteg kisebb-közepes szeletekből (láncokban egymásra tapadva,
+# néhány ferdén, retek is közte, véletlen sorrendben), rajta pár nagy, hangsúlyos szelet középtájt,
+# és ezek szélére még rácsúszik néhány kisebb, hogy a nagyok se üljenek tisztán felül
+belul = ell(BX, BY0, BR - 22, BR - 22)
 fedes = np.zeros((H, W), bool)
-belul = ell(BX, BY0, BR - 24, BR - 24)
+also_reteg = []
 proba = 0
-while proba < 400:                                     # addig rak, amíg a tál jó része tele nincs
+while proba < 600:
     proba += 1
     szabad = belul & ~fedes
-    if szabad.sum() < belul.sum() * 0.1:
+    if szabad.sum() < belul.sum() * 0.3:
         break
     ys, xs = np.nonzero(szabad)
     k = int(rng.integers(len(ys)))
     x, y = xs[k] - BX, ys[k] - BY0
     irany = rng.uniform(0, 2 * np.pi)
-    for _ in range(int(rng.integers(2, 5))):           # egymásra tapadó lánc
-        r = rng.uniform(22, 36)
-        if np.hypot(x, y) + r * 0.6 < BR - 20:
-            lanc.append((x, y, r, rng.uniform(0, np.pi), 1.0 if rng.random() < 0.6 else rng.uniform(0.45, 0.7)))
-            fedes |= ell(BX + x, BY0 + y, r * 0.8, r * 0.8)
-        irany += rng.uniform(-1.0, 1.0)
-        x, y = x + np.cos(irany) * r * 0.7, y + np.sin(irany) * r * 0.7
-fedes[:] = False
-idx = rng.permutation(len(lanc))
-for j in idx:
-    dx, dy, r, a, lap = lanc[j]
-    uborka(BX + dx, BY0 + dy, r, a, lap)
-for (dx, dy, r) in [(-20, -44, 17), (58, -16, 16), (-80, 56, 15), (10, 110, 14), (-6, 40, 15)]:
-    retek(BX + dx, BY0 + dy, r)
+    for _ in range(int(rng.integers(2, 5))):
+        r = rng.uniform(16, 28)
+        if np.hypot(x, y) + r * 0.55 < BR - 18:
+            fajta = "retek" if rng.random() < 0.1 else "uborka"
+            if fajta == "retek":
+                r = rng.uniform(11, 15)
+            also_reteg.append((fajta, x, y, r, rng.uniform(0, np.pi), 1.0 if rng.random() < 0.7 else rng.uniform(0.45, 0.65)))
+            fedes |= ell(BX + x, BY0 + y, r * 0.75, r * 0.75)
+        irany += rng.uniform(-1.1, 1.1)
+        x, y = x + np.cos(irany) * r * 0.65, y + np.sin(irany) * r * 0.65
+for j in rng.permutation(len(also_reteg)):
+    fajta, dx, dy, r, a, lap = also_reteg[j]
+    if fajta == "retek":
+        retek(BX + dx, BY0 + dy, r)
+    else:
+        uborka(BX + dx, BY0 + dy, r, a, lap)
+# az alsó réteg mélyebben van: egy fokkal sötétebb, így a felső szeletek kiemelkednek
+mely = belul | ell(BX, BY0, BR - 17, BR - 17)
+img[mely] = (img[mely].astype(float) * 0.84).astype(np.uint8)
+NAGYOK = [(16, -8, 52, 0.5), (-54, 50, 40, 1.9), (-50, -52, 36, 2.7), (70, 62, 30, 0.2)]
+for (dx, dy, r, a) in NAGYOK:
+    uborka(BX + dx, BY0 + dy, r, a)
+for (dx, dy, r, a) in NAGYOK:                           # szélükre csúszó kisebbek
+    for _ in range(1):
+        t = rng.uniform(0, 2 * np.pi)
+        x, y = dx + np.cos(t) * r * 1.1, dy + np.sin(t) * r * 1.1
+        if np.hypot(x, y) + 14 < BR - 18:
+            if rng.random() < 0.3:
+                retek(BX + x, BY0 + y, rng.uniform(11, 14))
+            else:
+                uborka(BX + x, BY0 + y, rng.uniform(15, 22), rng.uniform(0, np.pi), 1.0 if rng.random() < 0.6 else 0.55)
+for (dx, dy, r) in [(-12, -58, 17), (60, -40, 15), (-92, 4, 15), (20, 62, 16), (-6, 104, 14)]:
+    retek(BX + dx, BY0 + dy, r)                         # retek a felső rétegben, jól látszik
 for (dx, dy, r, a) in [(-10, 20, 9, 0.5), (70, -20, 8, 2.4), (-80, -36, 8, 4.0), (20, 80, 9, 1.4)]:
     hagyma(BX + dx, BY0 + dy, r, a)
 for _ in range(9):
