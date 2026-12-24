@@ -19,5 +19,6 @@
   - `game/scenes/`, `game/scripts/`, `game/shaders/`: jelenetek, scriptek, shaderek. A fő jelenet a `nyitany_01.tscn`: kantin, aztán átcsúszás.
   - `game/tools/export_web.sh`: böngészős export artifacthoz.
   - `game/tools/kantin_festo.py`, `kantin_alakok.py`, `bluem_rajz.py`: a kantin háttere és tárgyai, a vendégek és Bluem, pixelenként és újragenerálhatóan rajzolva.
-  - `game/tools/rajzolasi_sorrend.py`, `kep_uborka.py` (az uborka-közeli pixelartként, kimenet: `art/atcsuszas_pa/)`: egy rajzból elkészíti az átcsúszás segédképeit (`*_sorrend.png`, `*_folt.png`), ezek a rajz mellett vannak a `game/art/`-ban.
+  - `game/tools/kep_uborka.py`: az uborka-közelit rajzolja pixelartként, a kimenete a `game/art/atcsuszas_pa/uborka.png`.
+  - `game/tools/rajzolasi_sorrend.py`: egy rajzból elkészíti az átcsúszás segédképeit (`*_sorrend.png`, `*_folt.png`), ezek a rajz mellett vannak a `game/art/`-ban.
   - A `game/.godot/` (Godot gyorsítótára) és az exportok nem kerülnek a repóba. Az exportok a scratchpadbe mennek.
