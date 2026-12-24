@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: átcsúszás ködön át
+
+- **Mit:** Az uborkáról a tavacskára és a tavacskáról a szélvédőre vezető átmenet új módot kapott (`atcsuszas.gdshader`, mode 3). A régi kép ködbe süllyed: a sötétjei oldódnak fel előbb, a legvilágosabb fény marad meg utoljára. Egy pillanatig szinte csak homály látszik, a köd színe közben lassan a következő kép felé fordul. Aztán az új kép a mélyéből bukkan elő: előbb a sötét foltok, utoljára a fény. Rendezett ditherrel készül, négy lépcsőben, elmosás nélkül. Az átmenet 5,5 mp. Az elbóbiskolás a régi marad.
+- **Miért:** Virág: a teljes képernyős, formák mentén átrajzolódó átmenet „így nem túl misztikus”. A javaslatomra azt választotta: „Ködön át”. A krindzs-szűrő ítélete: „Mehet”, az átmenet csendes, és a hangulat-mércét követi.
+- **Nyom:** Virág üzenetei ebben a chatben.
+- **Ellenőrzés:** A webes exportban, böngészőben (Playwright, 100 kocka) az uborka ködbe süllyed, és előbukkan belőle a tavacska.
+
 ## 2026-12-24: Bluem ülve Pixelwrightban
 
 - **Mit:** Az ülő Bluem három képe (`game/art/kantin/bluem_ul_0..2.png`: tálnál, félúton, szájnál) Pixelwrightban újrarajzolva, a `bluem_ul` sprite három kockája. Marad a vörös hosszú haj, a lila kabát és a sötétkék felső, de tompább színekkel, a teremhez hangolva. Ellenfény esik rá az ablak felől: halk, hideg fény csillan a haja peremén és a vállán, az arca enyhén árnyékos. A villás kar minden kockán egy darabban nő ki a vállból. A teste az asztallap vonalánál (a figura 27. sora) véget ér, mert a figura az asztal fölé kerül a jelenetben. A `tools/bluem_rajz.py` már csak az álló képet rajzolja.
