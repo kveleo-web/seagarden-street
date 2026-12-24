@@ -68,3 +68,9 @@ gyerekek = {
 for n, (haj, kabat) in gyerekek.items():
     szinez(ovis, map_(OVIS_HAJ, haj) | map_(OVIS_KABAT, kabat)).save('art/fejezet1/%s.png' % n)
 print('kész')
+
+# FLIDA-vásárlók (2026-12-24): ősz hajú néni teveszőr kabátban, és egy sötét hajú nő zöld kabátban
+m = map_(HAJ_A, ['6e6a66', '8e8a84', 'aeaaa2', 'c8c4bc']) | map_(KABAT_A, ['5a4430', '7a5c3e', '9a7a52', 'b4966a']) | map_(NADRAG_A, ['2a2622', '3a342e', '4a433a', '5a5248']) | map_(CIPO_A, ['1e1a18', '2a2420', '2a2420', '362e28', '362e28'])
+szinez(anyu, m).save('art/fejezet1/vevo_a.png')
+m = map_(HAJ_A, ['1c1614', '2c221c', '3c2e24', '4c3a2e']) | map_(KABAT_A, ['233a2e', '2e4c3a', '3e624a', '527a5c']) | map_(NADRAG_A, ['2a2430', '38303e', '463c4e', '564a5e']) | map_(CIPO_A, ['3a2a20', '4a3628', '4a3628', '5a4434', '5a4434'])
+szinez(anyu, m).save('art/fejezet1/vevo_b.png')

@@ -2,6 +2,25 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24 — Újra: a teszterkeresés és a mondat kiferdülése lett a játék
+
+- **Mit:**
+  - **FLIDA:** közeli, Bluemmel együtt mozgó kamera (gyerekszemmagasság). Két vásárló jár a polcok közt, az őr az ajtónál áll és körbenéz. A krémes vitrinnél Bluem közelről látja a hat tégelyt, kézbe veheti őket (német címke, egy mondata), visszateheti, vagy egyet odaad anyának. Egyik sincs teszternek jelölve, kettő majdnem egyforma, csak egy pötty a különbség. Amelyiket odaadja, azt csavarja le anyu. Az őr érkezésekor a kamera vele megy.
+  - **Ovi:** a „nyomd meg a szünetben” helyett mondat-összerakás. Bluem szavai cetliken vannak a kép tetején, a mondat Bluem alatt áll össze, a pont mondatja ki. Három mondat:
+    - mi volt a hétvégén;
+    - miért jött az őr: itt csak a hallott szavak vannak meg, ezért ferdül ki;
+    - a pillanat: megvannak a saját szavai, de a többi gyerek beszéde egyre sűrűbben jön, és az ő szavaik kiszorítják Bluemét.
+    - Ha ezekből nem kerül bele semmi, és van benne legalább két saját szó, az az 1. feloldás. Ha kifut az időből, azt mondja, ami összeállt. Közeli kamera a körre.
+  - **Otthon:** ugyanez, anyu közbeszólásai keverednek bele. Közeli kamera.
+  - Az időzítő (`idozites.gd`) már nincs használatban.
+  - Irányítás: Esc / Start a szünet, Backspace / X / B a hátra, illetve a törlés.
+- **Miért:** Virág: „ez így gagyi, próbáld újra, nincs játékélményem”. Megbeszéltük, hogy a fejezet két fájdalma legyen maga a játék: nem lehet tudni, melyik a teszter, és a gyerek szájából kiferdül a mondat. Virág: „Igen, ezt csináld”. Krindzs-szűrő: „Mehet, de így”: a cetlik csendesek, egyik szó sincs „helyesként” kiemelve, nincs számláló és pontszám.
+- **Nyom:**
+  - Kód: `game/scripts/mondat.gd`, `game/scripts/vitrin.gd`, `flida.gd`, `ovi.gd`, `otthon.gd`, `jelenet.gd` (kamera, képernyő-koordináták), `szovegek.gd` (szócetlik `w_*`, tégelyek `f_t*`, címkék `f_c_t*`).
+  - Képek: `game/art/fejezet1/flida_vitrin.png`, `flida_tegelyek.png` (Pixelwright `spr_76f62c50`, `spr_9b07f73a`), a vásárlók: `vevo_a`, `vevo_b` (`tools/atszinez.py`).
+  - Minden szó és mondat vázlat.
+- **Ellenőrzés:** webes export, Playwright: a FLIDA a vitrinnel (kézbe vesz, visszatesz, odaad) és az őrrel, az ovi mindhárom mondattal, az otthon a kudarc-ággal. Konzolhiba nem volt. Kontrollerrel és angolul nem játszottam végig.
+
 ## 2026-12-24 — Az 1. fejezet játszható demója
 
 - **Mit:** az első fejezet végigjátszható a böngészőben (artifact: „Sea Garden – 1. fejezet, demó”). A sorrend: címkép → kantin → átcsúszás → az autó kívülről → FLIDA → ovi → (otthon) → ma, a plázában → vége, aztán vissza a címképhez.

@@ -17,6 +17,8 @@ const ALAK := {
 	"ovono": ["res://art/fejezet1/ovono.tres", FELNOTT],
 	"or": ["res://art/fejezet1/or.tres", FELNOTT],
 	"felnott": ["res://art/fejezet1/bluem_felnott.tres", FELNOTT],
+	"vevo_a": ["res://art/fejezet1/vevo_a.tres", FELNOTT],
+	"vevo_b": ["res://art/fejezet1/vevo_b.tres", FELNOTT],
 }
 
 var ui: CanvasLayer
@@ -68,15 +70,48 @@ func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprit
 	add_child(f)
 	return f
 
+# A feje fölötti pont képernyő-koordinátában (kamerával is).
 func fej(f: Node2D) -> Vector2:
-	return f.position + Vector2(0, -float(f.get_meta("mag")) - 3)
+	var v := get_viewport().get_canvas_transform() * (f.position + Vector2(0, -float(f.get_meta("mag"))))
+	return v + Vector2(0, -3)
+
+func kepernyo(v: Vector2) -> Vector2:
+	return get_viewport().get_canvas_transform() * v
+
+func vilag(v: Vector2) -> Vector2:
+	return get_viewport().get_canvas_transform().affine_inverse() * v
+
+# --- kamera: közelebb, a követett figurával együtt mozog ---
+var kamera: Camera2D
+var kovet: Node2D
+var _kam_y := 135.0
+func kamerat(zoom: float, y: float, kit: Node2D, w := 480) -> void:
+	kamera = Camera2D.new()
+	kamera.zoom = Vector2(zoom, zoom)
+	kamera.limit_left = 0
+	kamera.limit_right = w
+	kamera.limit_top = 0
+	kamera.limit_bottom = 270
+	kamera.position_smoothing_enabled = true
+	kamera.position_smoothing_speed = 4.0
+	_kam_y = y
+	kovet = kit
+	kamera.position = Vector2(kit.position.x, y)
+	add_child(kamera)
+	kamera.make_current()
+	kamera.reset_smoothing()
+
+func mond_szoveg(f: Node2D, szoveg: String, opt := {}) -> void:
+	var b := Buborek.new()
+	ui.add_child(b)
+	await b.mond(szoveg, fej(f) if f else opt.get("hol", Vector2(240, 60)), opt)
 
 func mond(f: Node2D, kulcs: String, opt := {}) -> void:
 	var b := Buborek.new()
 	ui.add_child(b)
 	await b.mond(Beall.t(kulcs), fej(f) if f else opt.get("hol", Vector2(240, 60)), opt)
 
-func setal(f: AnimatedSprite2D, x: float, seb := 32.0) -> void:
+func setal(f: AnimatedSprite2D, x: float, seb := 32.0, hangos := true) -> void:
 	if abs(x - f.position.x) < 1.0:
 		return
 	f.flip_h = x < f.position.x
@@ -87,10 +122,11 @@ func setal(f: AnimatedSprite2D, x: float, seb := 32.0) -> void:
 	while tw.is_running():
 		await get_tree().process_frame
 		ido += get_process_delta_time()
-		if ido > 0.34:
+		if ido > 0.34 and hangos:
 			ido = 0.0
 			Beall.hang("lepes", -18.0, randf_range(0.9, 1.1))
-	f.play("idle")
+	if is_instance_valid(f):
+		f.play("idle")
 
 # --- súgó: halvány sor a kép alján, a saját betűkkel ---
 func sugo(kulcs: String) -> void:
@@ -120,6 +156,8 @@ func elenged() -> void:
 	jatekos = null
 
 func _process(delta: float) -> void:
+	if kamera and kovet:
+		kamera.position = Vector2(round(kovet.position.x), _kam_y)
 	if jatekos == null or _foglalt:
 		return
 	var irany := Input.get_axis("balra", "jobbra")
@@ -155,7 +193,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if jatekos == null or _foglalt:
 		return
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-		var x: float = e.position.x
+		var x: float = vilag(e.position).x
 		# kattintás egy helyre: odasétál és megnézi
 		for h in helyek:
 			if not h.erint and not (h.egyszer and h.volt) and x >= h.x0 and x <= h.x1 and abs(jatekos.position.x - x) < 30:

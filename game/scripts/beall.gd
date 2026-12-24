@@ -52,6 +52,8 @@ func _akciok() -> void:
 		"le": [KEY_DOWN, KEY_S, [JOY_BUTTON_DPAD_DOWN], [JOY_AXIS_LEFT_Y, 1.0]],
 		"ok": [KEY_SPACE, KEY_ENTER, KEY_E, KEY_KP_ENTER, [JOY_BUTTON_A]],
 		"vissza": [KEY_ESCAPE, KEY_BACKSPACE, [JOY_BUTTON_B], [JOY_BUTTON_START]],
+		"szunet": [KEY_ESCAPE, [JOY_BUTTON_START]],
+		"megse": [KEY_BACKSPACE, KEY_X, [JOY_BUTTON_B]],
 	}
 	for a in def:
 		if not InputMap.has_action(a):

@@ -55,7 +55,7 @@ func _cimkep() -> void:
 	await _vilagosit(1.2)
 
 func _unhandled_input(e: InputEvent) -> void:
-	if _fut and e.is_action_pressed("vissza") and not get_tree().paused:
+	if _fut and e.is_action_pressed("szunet") and not get_tree().paused:
 		get_tree().paused = true
 		_menu.nyit("szunet")
 		get_viewport().set_input_as_handled()
