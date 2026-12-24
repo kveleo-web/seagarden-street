@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24 — Autóbelső: kidolgozott család, hiteles ülések, határ a ködben
+
+- **Mit:** a `game/art/fejezet1/auto_belso.png` újrarajzolva. Az első ülések magas, ívelt támlát kaptak kerek vállal, peremmel, bordás betéttel és rudas fejtámlával; apu és anyu testét eltakarják, csak a fej, a tarkó és a nyakból lejtő váll látszik. A fej, a fül és a nyak egy formában van, fénnyel és árnyékkal. Nagyi hátulról, az ablak felé fordulva látszik, szabálytalan dauerrel, lejtős vállal, karral és visszafogott mintájú otthonkával. Papa profilból látszik horgas orral, puhakalapban és kötött pulóverben. A távolban a ködben egy határátkelő lapos teteje, fülkék és egy zöld útirányjelző tábla látszik, felirat nélkül.
+- **Miért:** Virág: „sokkal kidolgozottabbak legyenek a szereplők”, „ne az ülések mögött legyenek a torzóik”, „az autóüléseknek legyen hiteles formájuk”, „a fülek egyben legyenek a fejekkel”, „ne legyen a válluk egy vállfa”, „nagyi haja nem egy marshmallow-virág”, „legyen minden sokkal életszerűbb”. A határ és a tábla Virág referenciaképeiből jön. Új állandó szabály a PROJEKT.md-ben: „Testek a nagy képeken”.
+- **Nyom:** Pixelwright `spr_9a25787d` v183; `docs/PROJEKT.md`.
+- **Ellenőrzés:** a Pixelwright előnézete 2×-es nagyításban, a PNG 480×270-es. A játékban még nem futott, mert a fejezet kódja hiányzik.
+
 ## 2026-12-24: átcsúszás ködön át
 
 - **Mit:** Az uborkáról a tavacskára és a tavacskáról a szélvédőre vezető átmenet új módot kapott (`atcsuszas.gdshader`, mode 3). A régi kép ködbe süllyed: a sötétjei oldódnak fel előbb, a legvilágosabb fény marad meg utoljára. Egy pillanatig szinte csak homály látszik, a köd színe közben lassan a következő kép felé fordul. Aztán az új kép a mélyéből bukkan elő: előbb a sötét foltok, utoljára a fény. Rendezett ditherrel készül, négy lépcsőben, elmosás nélkül. Az átmenet 5,5 mp. Az elbóbiskolás a régi marad.
