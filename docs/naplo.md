@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: az uborka-közeli pixelartként újraépítve
+
+- **Mit:** az uborkasaláta-közeli új képet kapott, `game/art/atcsuszas_pa/uborka.png` néven. A `game/tools/kep_uborka.py` rajzolja tárgyanként, úgy, ahogy a fákat: terrazzo asztal, narancs tálca a két kis csillanással, bézs tál, mélyzöld öntet. Benne kilenc nagy, vaskos uborkaszelet van vastag héjjal, lédús peremmel, kerek magokkal és fényes ecetcsillanásokkal, mellettük retek, lilahagyma, kapor és bors. A körvonal puha: az árnyékos oldalon a forma saját, egy fokkal sötétebb színe, a fényes oldalon egy világosabb. A fény balról felülről jön, a tárgyaknak vetett árnyékuk van, a sarkok sötétebbek. Az átcsúszás most ebből a képből indul. Virág rajza az `art/referencia/`-ban és a `game/art/atcsuszas/`-ban változatlan. Az artifact frissítve.
+- **Miért:** Virág ebben a chatben: „tartsd meg a témát, de építs úgy pixelartot, ahogy a kis fáknál, de egyből abban és annál jobb minőségben”. Az első változatra: „túl gagyi, legyen guszta, cuki, de sötét cute pixelart”. A másodikra: „még túl éles a sötét kontúr, finomítsd, lehet juicybb, vaskosabb hatású az egész”. A krindzs-szűrő ítélete: „Mehet”, a két csillanás Virág rajzából jön, nem díszítés.
+- **Nyom:** Virág üzenetei ebben a chatben, a rajza: `art/referencia/2026-12-23-uborka.png`.
+- **Ellenőrzés:** böngészőben képkockákkal ellenőrizve: kantin, vágás az uborkára, majd a tavacska belerajzolódása.
+
 ## 2026-12-24: valószerű fák, dúsabb és komorabb kantin; a teljes képernyős képek szűrése elvetve
 
 - **Mit:** a fák törzzsel, elágazó ágakkal és sok kisebb levélcsomóval készülnek, köztük átlátszik az ég. Minden fa egy darab, ezt a script ellenőrzi. Kint egy távoli fasor és két halvány irodaház áll. Bent cserepes növények vannak az ablak előtt, kávégép és tálcatorony a pultnál, három ember áll sorban, és két asztallal több van. A figurák ellenfényben ülnek: árnyékos arc, pír nincs, meleg fénykontúr a fej és a vállak tetején, mélyebb színek. Bluem palettája is ilyen lett (`tools/bluem_rajz.py`). Kipróbáltam két automatikus eszközt a teljes képernyős képekre (palettaszűkítés, majd foltokra bontás), de egyik sem került be, és mindkettőt töröltem. Az artifact frissítve.

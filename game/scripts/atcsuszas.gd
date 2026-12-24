@@ -3,7 +3,7 @@ extends ColorRect
 # Szöveg nincs. A rajzok a formáik mentén rajzolódnak egymásba (krindzs-szűrő: nincs villanás, nincs csillogás hozzáadva).
 # A végén kis szünet, aztán elölről (előnézethez), vagy a nyitányban jelez, hogy vége.
 
-const UBORKA := preload("res://art/atcsuszas/uborka.png")
+const UBORKA := preload("res://art/atcsuszas_pa/uborka.png")   # pixelartként újraépítve (tools/kep_uborka.py)
 const TAVACSKA := preload("res://art/atcsuszas/tavacska.png")
 const SZELVEDO := preload("res://art/atcsuszas/szelvedo.png")
 # a rajzolási sorrend és a folt-kép (tools/rajzolasi_sorrend.py)

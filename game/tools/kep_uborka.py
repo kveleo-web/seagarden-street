@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Az uborkasaláta-közeli pixelartként (Virág kérése, 2026-12-24: „guszta, cuki, de sötét cute pixelart”).
+Virág rajzának témája és kompozíciója: felülnézet, terrazzo asztal, narancs tálca két kis csillanással (Virág: „marad”),
+bézs tál, benne uborka, retek, lilahagyma, kapor, bors.
+Stílus: kevesebb, nagyobb, lédúsabb szelet; vastag, kerek formák; telt, mély zöldek; fényes ecetcsillanások;
+sötétebb, hangulatos környezet. Fény balról felülről. Minden forma körvonalas, 3-4 tónus, kevés dither.
+Kimenet: art/atcsuszas_pa/uborka.png (480×270). Virág rajza változatlan.
+"""
+import os
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W, H = 480, 270
+rng = np.random.default_rng(11)
+yy, xx = np.mgrid[0:H, 0:W]
+BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + 0.5) / 16.0
+BY = np.tile(BAYER, (H // 4 + 1, W // 4 + 1))[:H, :W]
+img = np.zeros((H, W, 3), np.uint8)
+
+def C(h):
+    return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], np.uint8)
+
+def ell(cx, cy, rx, ry, ang=0.0):
+    c, s = np.cos(ang), np.sin(ang)
+    x, y = xx - cx, yy - cy
+    return ((x * c + y * s) / rx) ** 2 + ((-x * s + y * c) / ry) ** 2 < 1
+
+def tol(m, dy, dx):
+    o = np.zeros_like(m)
+    o[max(dy, 0):H + min(dy, 0), max(dx, 0):W + min(dx, 0)] = m[max(-dy, 0):H + min(-dy, 0), max(-dx, 0):W + min(-dx, 0)]
+    return o
+
+def tonus(m, cols, v, dith=0.0):
+    n = len(cols)
+    t = np.clip(v, 0, 0.999) * n
+    i = t.astype(int)
+    if dith:
+        f = t - i
+        up = (f > 1 - dith) & (BY < (f - (1 - dith)) / dith) & (i < n - 1)
+        i = np.where(up, i + 1, i)
+    for k, c in enumerate(cols):
+        img[m & (i == k)] = C(c)
+
+def fenyv(cx, cy, r):
+    return np.clip(0.5 + (-(xx - cx) * 0.6 - (yy - cy) * 0.8) / (1.6 * r), 0, 1)
+
+def arnyek(m, k=0.6, d=3):
+    sh = tol(m, d, d) & ~m
+    img[sh] = (img[sh].astype(float) * k).astype(np.uint8)
+
+def kontur(m, col):
+    img[ndimage.binary_dilation(m) & ~m] = C(col)
+
+def kontur2(m, cx, cy, sotet, vilagos):
+    """puha körvonal: az árnyékos oldalon a forma saját, egy fokkal sötétebb színe, a fényes oldalon világosabb"""
+    o = ndimage.binary_dilation(m) & ~m
+    arny = ((xx - cx) * 0.6 + (yy - cy) * 0.8) > 0
+    img[o & arny] = C(sotet)
+    img[o & ~arny] = C(vilagos)
+
+def csillan(x, y, nagy=True):
+    """fényes ecet-csillanás: kerek fehér folt + kis pötty"""
+    x, y = int(x), int(y)
+    if nagy:                                             # kerek, nagy fényfolt, mint egy csepp ecet
+        img[y:y + 3, x + 1:x + 5] = C("ffffff"); img[y + 1:y + 3, x:x + 6] = C("ffffff")
+        img[y + 3, x + 1:x + 4] = C("f0fcd8")
+        img[y + 5, x + 6:x + 8] = C("ffffff")
+    else:
+        img[y, x:x + 2] = C("ffffff")
+
+# --- asztal: sötétebb terrazzo
+asz = np.ones((H, W), bool)
+tonus(asz, ["7e857d", "8a9188", "959b91"], 0.5 + 0.3 * np.sin(xx * 0.018 + yy * 0.02), 0.15)
+for _ in range(500):
+    x, y = int(rng.integers(0, W)), int(rng.integers(0, H))
+    img[y:y + int(rng.integers(1, 3)), x:x + int(rng.integers(1, 3))] = C(rng.choice(["666c64", "a8ada2", "746a60"]))
+
+# --- tálca: mély narancs, vastag peremmel
+T0, T1 = 80, 418
+talca = (xx >= T0) & (xx < T1)
+arnyek(talca, 0.55, 5)
+tonus(talca, ["a83c22", "c04a2a", "d65a34", "e26c40"], 1 - (xx - T0) / (T1 - T0) * 0.95, 0.12)
+img[(xx >= T0) & (xx < T0 + 6)] = C("e88454")
+img[(xx >= T1 - 6) & (xx < T1)] = C("8e3218")
+img[(xx == T0) | (xx == T1 - 1)] = C("4e1a0e")
+img[xx == T0 + 6] = C("b84a2a")
+def csillag(cx, cy):
+    for d in range(-3, 4):
+        k = "ffffff" if abs(d) < 2 else "f8c8a8"
+        img[cy, cx + d] = C(k); img[cy + d, cx] = C(k)
+csillag(151, 17); csillag(381, 44)
+
+# --- tál
+BX, BY0, BR = 254, 140, 138
+tal = ell(BX, BY0, BR, BR)
+arnyek(tal, 0.5, 7)
+kontur(tal, "3e2e14")
+tonus(tal, ["a08848", "bea464", "d6c080", "ead89c"], fenyv(BX, BY0, BR) * 0.95)
+belso = ell(BX, BY0, BR - 11, BR - 11)
+img[ndimage.binary_dilation(belso) & ~belso] = C("6e5a2c")
+tonus(belso, ["7e6a38", "988248", "b49c5c"], 1 - fenyv(BX, BY0, BR - 11))
+img[tal & ~belso & (fenyv(BX, BY0, BR) > 0.86) & ~ndimage.binary_erosion(tal, iterations=2)] = C("fff4d0")
+
+# --- öntet: mély, fényes zöld
+sal = ell(BX, BY0 + 2, BR - 17, BR - 17)
+tonus(sal, ["2a5a1c", "3a7424", "4a8a2e"], fenyv(BX, BY0, BR) * 0.8 + 0.1, 0.1)
+img[ndimage.binary_dilation(sal) & ~sal & belso] = C("1e3a12")
+for _ in range(40):                                      # olajcseppek
+    a = rng.uniform(0, 2 * np.pi); d = rng.uniform(0, 115)
+    x, y = int(BX + np.cos(a) * d), int(BY0 + np.sin(a) * d)
+    img[y, x] = C("c8e070")
+
+def uborka(cx, cy, r, ang):
+    m = ell(cx, cy, r, r * 0.92, ang)
+    arnyek(m, 0.5, 4)
+    kontur2(m, cx, cy, "245a1a", "3f8a2a")
+    tonus(m, ["2e6e22", "3a8228", "4a9830", "64b03c"], fenyv(cx, cy, r))           # vastag héj
+    hus = ell(cx, cy, r - 5, r * 0.92 - 5, ang)
+    tonus(hus, ["9ccc50", "b4dc64", "cce97e", "e2f5a8"], fenyv(cx, cy, r) * 0.9 + 0.08)
+    gyuru = ndimage.binary_dilation(hus, iterations=1) & ~hus & m                  # lédús, áttetsző perem a héj alatt
+    img[gyuru] = C("d8f094")
+    mag = ell(cx, cy, r * 0.52, r * 0.47, ang)
+    tonus(mag & hus, ["c0e084", "e6f6bc", "f4fcd8"], fenyv(cx, cy, r))
+    for k in range(3):                                   # három magcikk, kerek magokkal
+        a = ang + k * 2 * np.pi / 3 + 0.4
+        for t in (0.18, 0.34):
+            sx, sy = int(round(cx + np.cos(a) * r * t)), int(round(cy + np.sin(a) * r * t * 0.9))
+            img[sy:sy + 2, sx:sx + 2] = C("fafee8"); img[sy + 2, sx] = C("8ab048")
+    csillan(cx - r * 0.55, cy - r * 0.58)
+    csillan(cx + r * 0.2, cy - r * 0.7, False)
+    csillan(cx - r * 0.72, cy - r * 0.1, False)
+
+def retek(cx, cy, r):
+    m = ell(cx, cy, r, r * 0.93)
+    arnyek(m, 0.5, 3)
+    kontur2(m, cx, cy, "8e1a28", "d83a4e")
+    tonus(m, ["a82034", "c82e42", "e04858", "f2707e"], fenyv(cx, cy, r))
+    hus = ell(cx, cy, r - 3.5, r * 0.93 - 3.5)
+    tonus(hus, ["f4b8c0", "fad6da", "fff4f4"], 1 - np.hypot(xx - cx, yy - cy) / r)
+    for k in range(6):
+        a = k * np.pi / 3 + 0.3
+        for t in (0.35, 0.55):
+            img[int(cy + np.sin(a) * r * t), int(cx + np.cos(a) * r * t)] = C("f4a8b2")
+    csillan(cx - r * 0.5, cy - r * 0.55)
+
+def hagyma(cx, cy, r, ang):
+    for a in np.linspace(-1.0, 1.0, int(r * 3)):
+        x, y = cx + np.cos(ang + a) * r, cy + np.sin(ang + a) * r * 0.85
+        for w_, col in ((-1, "6a2450"), (0, "9a4a7a"), (1, "d098c0"), (2, "7a3060")):
+            qx, qy = int(x + np.cos(ang + a) * w_), int(y + np.sin(ang + a) * w_)
+            img[qy, qx] = C(col)
+
+def kapor(x, y, hossz, ang):
+    for i in range(hossz):
+        ang += rng.uniform(-0.15, 0.15)
+        x += np.cos(ang); y += np.sin(ang)
+        img[int(y), int(x)] = C("1f5a1c")
+        if i % 3 == 1:
+            for sgn in (1, -1):
+                a2 = ang + sgn * 1.0
+                img[int(y + np.sin(a2) * 1.5), int(x + np.cos(a2) * 1.5)] = C("2e7a26")
+                img[int(y + np.sin(a2) * 2.6), int(x + np.cos(a2) * 2.6)] = C("5aa83a")
+
+# halom: nagy, lédús szeletek, egymásra csúszva
+# halom: kevesebb, nagyobb, vaskos szelet, egymásra csúszva
+SZELETEK = [(-56, -58, 40), (40, -66, 38), (-86, 20, 34), (6, -6, 46), (78, 24, 38),
+            (-48, 70, 38), (32, 76, 36), (90, 86, 26), (-104, -40, 24)]
+SZELETEK.sort(key=lambda p: p[1])
+for i, (dx, dy, r) in enumerate(SZELETEK):
+    uborka(BX + dx, BY0 + dy, r, rng.uniform(0, np.pi))
+for (dx, dy, r) in [(-20, -44, 17), (58, -16, 16), (-80, 56, 15), (10, 110, 14), (-6, 40, 15)]:
+    retek(BX + dx, BY0 + dy, r)
+for (dx, dy, r, a) in [(-10, 20, 9, 0.5), (70, -20, 8, 2.4), (-80, -36, 8, 4.0), (20, 80, 9, 1.4)]:
+    hagyma(BX + dx, BY0 + dy, r, a)
+for _ in range(9):
+    a = rng.uniform(0, 2 * np.pi); d = rng.uniform(0, 100)
+    kapor(BX + np.cos(a) * d, BY0 + np.sin(a) * d, int(rng.integers(12, 22)), rng.uniform(0, 2 * np.pi))
+for _ in range(9):
+    a = rng.uniform(0, 2 * np.pi); d = rng.uniform(0, 100)
+    x, y = int(BX + np.cos(a) * d), int(BY0 + np.sin(a) * d)
+    img[y:y + 2, x:x + 2] = C("140c08"); img[y, x] = C("4a3428")
+
+# --- hangulat: sötétebb sarkok, lépcsőzetes ditherrel
+d = np.hypot((xx - BX) / (W * 0.55), (yy - BY0) / (H * 0.75))
+for lim, a in ((1.0, 0.16), (1.15, 0.18)):
+    m = (d > lim) & (BY < 0.5 + (d - lim) * 2.5)
+    img[m] = (img[m].astype(float) * (1 - a)).astype(np.uint8)
+
+os.makedirs(os.path.join(ROOT, "art", "atcsuszas_pa"), exist_ok=True)
+Image.fromarray(img).save(os.path.join(ROOT, "art", "atcsuszas_pa", "uborka.png"))
+print("kész")
