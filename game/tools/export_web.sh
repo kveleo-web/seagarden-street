@@ -16,7 +16,7 @@ p = sys.argv[1]
 s = open(p, encoding="utf-8").read()
 s = s.replace('"fileSizes":{"index.pck"', '"mainPack":"data.pck.wasm","fileSizes":{"data.pck.wasm"', 1)
 assert '"mainPack":"data.pck.wasm"' in s
-s = re.sub(r'<title>.*?</title>', '<title>Sea Garden – átcsúszás</title>\n<meta name="claude:search" content="Egy készülő pixelart játék első animált előnézete. Három festői kép alakul egymásba: egy tál uborkasaláta, egy tavacska és egy esőáztatta autószélvédő, majd a kép elsötétül. Szöveg és irányítás nincs, a sor ismétlődik.">', s, count=1)
+s = re.sub(r'<title>.*?</title>', '<title>Sea Garden – nyitány</title>\n<meta name="claude:search" content="Egy készülő pixelart játék nyitányának előnézete. Egy nő egyedül ebédel egy céges étkezőben, egyre gyorsabban eszik, aztán a kép a salátára vált, és három festői kép alakul egymásba: egy tál uborkasaláta, egy tavacska és egy esőáztatta autószélvédő, majd a kép elsötétül. Szöveg és irányítás nincs, a sor ismétlődik.">', s, count=1)
 open(p, "w", encoding="utf-8").write(s)
 PY
 ls -la "$OUT"

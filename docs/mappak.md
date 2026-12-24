@@ -14,8 +14,10 @@
 
 - `game/`: a Godot 4.8-projekt (`project.godot`, 480×270, Compatibility renderer).
   - `game/art/`: a játékba került képek (Virág rajzai az `art/referencia/`-ból másolva).
-  - `game/art/szereplok/`: a figurák (`bluem_felnott.png` 32×64, `bluem_ovis.png` 24×40).
-  - `game/scenes/`, `game/scripts/`, `game/shaders/`: jelenetek, scriptek, shaderek.
+  - `game/art/szereplok/`: a figurák (`bluem_felnott.png` 32×64 Virág rajza, `bluem_felnott_2.png` 32×64 átrajzolva, `bluem_ovis.png` 24×40)
+  - `game/art/kantin/`: a kantinjelenet (`hatter.png`, `asztal.png`, `bluem_ul_0..2.png`)..
+  - `game/scenes/`, `game/scripts/`, `game/shaders/`: jelenetek, scriptek, shaderek. A fő jelenet a `nyitany_01.tscn`: kantin, aztán átcsúszás.
   - `game/tools/export_web.sh`: böngészős export artifacthoz.
+  - `game/tools/kantin_festo.py`, `kantin_alakok.py`, `bluem_rajz.py`: a kantin háttere és tárgyai, a vendégek és Bluem, pixelenként és újragenerálhatóan rajzolva.
   - `game/tools/rajzolasi_sorrend.py`: egy rajzból elkészíti az átcsúszás segédképeit (`*_sorrend.png`, `*_folt.png`), ezek a rajz mellett vannak a `game/art/`-ban.
   - A `game/.godot/` (Godot gyorsítótára) és az exportok nem kerülnek a repóba. Az exportok a scratchpadbe mennek.

@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""A kantinjelenet (1. fejezet nyitánya) háttere és asztala, pixelenként rajzolva.
+
+Virág kérése (2026-12-24): minden tárgy és alak Bluem-minőségű legyen, vagyis éles pixelek,
+körvonal, anyagonként néhány árnyalat, elmosás és szórt dither nélkül. Fény balról felülről (az ablak felől).
+Egy normális multis étkező őszi délben: ablakfal őszi fákkal, mennyezeti lámpák, csempe, pult jobbra,
+a többi asztalnál vendégek (kantin_alakok.py). Bluem az elülső asztalnál egyedül ül, mellette egy üres szék.
+Kimenet: art/kantin/hatter.png, art/kantin/asztal.png (átlátszó, Bluem elé kerül).
+Rögzített véletlenmag: minden futás ugyanazt adja.
+"""
+import os
+import sys
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from kantin_alakok import figura
+
+OUT = os.path.join(ROOT, "art", "kantin")
+os.makedirs(OUT, exist_ok=True)
+W, H = 480, 270
+rng = np.random.default_rng(1988)
+yy, xx = np.mgrid[0:H, 0:W]
+
+def C(h):
+    return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], np.uint8)
+
+def box(x0, y0, x1, y1):
+    return (xx >= x0) & (xx < x1) & (yy >= y0) & (yy < y1)
+
+def kor(cx, cy, rx, ry=None):
+    ry = rx if ry is None else ry
+    return (xx - cx) ** 2 / rx ** 2 + (yy - cy) ** 2 / ry ** 2 < 1
+
+def targy(dst, m, fill, outline=None, light=None, dark=None, hi_top=True):
+    """Kitöltött tárgy körvonallal; a felső-bal szélén fény, az alsó-jobbon árnyék (1 pixel)."""
+    if not m.any():
+        return
+    dst[m] = C(fill)
+    if light:
+        up = m & ~np.roll(m, 1, 0) if hi_top else np.zeros_like(m)
+        lf = m & ~np.roll(m, 1, 1)
+        dst[up | lf] = C(light)
+    if dark:
+        dn = m & ~np.roll(m, -1, 0)
+        rt = m & ~np.roll(m, -1, 1)
+        dst[dn | rt] = C(dark)
+    if outline:
+        o = ndimage.binary_dilation(m) & ~m
+        dst[o] = C(outline)
+
+def arnyalt(dst, m, cx, cy, r, light, mid, dark, outline):
+    """Gömbszerű árnyalás három tónusban (lomb, tál), fény balról felülről, körvonallal."""
+    v = (-(xx - cx) * 0.6 - (yy - cy) * 0.8) / r
+    dst[m] = C(mid)
+    dst[m & (v > 0.35)] = C(light)
+    dst[m & (v < -0.35)] = C(dark)
+    dst[ndimage.binary_dilation(m) & ~m] = C(outline)
+
+img = np.zeros((H, W, 3), np.uint8)
+
+# --- kint: borús ég, fű, őszi fák
+img[:] = C("dfe6e1")
+img[box(0, 40, W, 70)] = C("e7ece8")                    # az ég felül világosabb
+targy(img, box(0, 120, W, 140), "9aa88a", light="b2bf9f")
+img[box(0, 120, W, 121)] = C("7f8f6f")
+FAK = [(12, 112, "b8643a"), (58, 110, "d9a35a"), (100, 114, "c98a3c"), (150, 108, "8a8f58"), (176, 112, "d9a35a"),
+       (226, 110, "b8643a"), (262, 113, "c98a3c"), (300, 109, "d9a35a"), (338, 112, "8a8f58"), (370, 110, "c98a3c"),
+       (418, 111, "b8643a"), (452, 113, "d9a35a")]
+TONUS = {"b8643a": ("d08050", "b8643a", "8e4a2a", "5e3020"), "d9a35a": ("ecc27a", "d9a35a", "b07e3c", "6e4c26"),
+         "c98a3c": ("e0a65a", "c98a3c", "9c6a2a", "5e3e1c"), "8a8f58": ("a6ab70", "8a8f58", "6a6e42", "40442a")}
+for tx, ty, col in FAK:
+    targy(img, box(tx - 1, ty, tx + 3, 132), "6b4a35", outline="3f2b20", light="8a6448")   # törzs
+    lmp = TONUS[col]
+    crown = np.zeros((H, W), bool)
+    parts = [(tx + 1 + rng.integers(-9, 10), ty - rng.integers(6, 18), rng.integers(6, 10)) for _ in range(4)]
+    for (cx, cy, r) in parts:
+        crown |= kor(cx, cy, r)
+    ccx, ccy = np.mean([p[0] for p in parts]), np.mean([p[1] for p in parts])
+    arnyalt(img, crown, ccx, ccy, 14, lmp[0], lmp[1], lmp[2], lmp[3])
+    for (cx, cy, r) in parts:                               # levélcsomók: apró fénypontok
+        for _ in range(3):
+            px, py = int(cx + rng.integers(-r // 2, r // 2 + 1)), int(cy + rng.integers(-r // 2, 1))
+            if crown[py, px] and crown[py + 1, px]:
+                img[py, px] = C(lmp[0]); img[py + 1, px] = C(lmp[2])
+
+# --- terem: mennyezet, lámpák, ablakkeret, parapet, padló
+img[box(0, 0, W, 36)] = C("d3d9d2")
+img[box(0, 35, W, 36)] = C("bfc8c1")
+for (y0, y1, w, step, off) in [(8, 13, 40, 96, 20), (22, 28, 50, 120, 0)]:
+    for x0 in range(off, W + 60, step):
+        targy(img, box(x0, y0, x0 + w, y1), "eef2ea", outline="aab5b0", dark="d9e0d6")
+targy(img, box(0, 36, W, 42), "6f8582", light="8d9a96", dark="4f6464")
+for x0 in range(30, W, 70):
+    targy(img, box(x0 - 2, 42, x0 + 2, 138), "6f8582", outline="3f5050", light="8d9a96", dark="4f6464")
+targy(img, box(0, 138, W, 146), "6f8582", light="8d9a96", dark="4f6464")
+img[box(0, 146, W, 150)] = C("4f6464")
+img[box(0, 150, W, H)] = C("b8c2bc")
+vx, vy = 240, 60
+for k in range(-14, 15):                                   # csempe: perspektivikus fugák
+    x_b = 240 + k * 46
+    for y in range(150, H):
+        x = int(round(vx + (x_b - vx) * (y - vy) / (H - vy)))
+        if 0 <= x < W:
+            img[y, x] = C("a9b4ae")
+for y in (156, 165, 177, 193, 214, 241):
+    img[box(0, y, W, y + 1)] = C("a9b4ae")
+
+# --- pult jobbra hátul
+targy(img, box(394, 122, W, 150), "aab5b0", outline="5f7774", dark="8d9a96")
+targy(img, box(392, 116, W, 122), "e9ece6", outline="5f7774", dark="c9d3cb")
+targy(img, box(398, 98, W, 101), "c9d3cb", outline="5f7774")           # üveg-védő
+for x0 in range(400, W, 6):
+    img[101:116, x0] = C("c9d3cb") if x0 % 36 == 4 else img[101:116, x0]
+for x0, col in zip(range(404, W, 22), ["c79a4a", "9ccb52", "b8643a", "e3d39a"]):
+    targy(img, box(x0, 111, x0 + 14, 116), "aab5b0", outline="5f7774")   # GN-edény
+    img[box(x0 + 1, 111, x0 + 13, 113)] = C(col)
+
+# --- középtávon asztalok, rajtuk tálcák; vendégek (kantin_alakok.py)
+HAJ = ["3a2a22", "6b4a2e", "c9b07a", "1f1f24", "8a5a3c", "b8643a", "9a9a92"]
+BOR = ["e0a87a", "c98b62", "8a5a3c", "f0c8a0", "6b4a35"]
+FELSO = ["3e4f6b", "7a3b3b", "c79a4a", "4b6b52", "5a4a6e", "2f3a40", "d9d4c4", "8a6a8a", "35575a"]
+
+def ra(fig, x0, y0, ymax=None):
+    h, w = fig.shape[:2]
+    for y in range(h):
+        Y = y0 + y
+        if ymax is not None and Y >= ymax:
+            break
+        for x in range(w):
+            X = x0 + x
+            if fig[y, x, 3] and 0 <= X < W and 0 <= Y < H:
+                img[Y, X] = fig[y, x, :3]
+
+def asztal(gx, ty, n, sc, ulok):
+    meret = "kis" if sc < 1 else "kozep"
+    lep, fw = (13, 12) if meret == "kis" else (17, 16)
+    hw = int(9 * n * sc + 6)
+    th = 3 if meret == "kis" else 4
+    for k in range(n):                                     # túloldalt, szemben: az asztal takarja az alját
+        if ulok[k]:
+            px = int(gx + (k - (n - 1) / 2) * lep) - fw // 2
+            f = figura(meret, True, rng.choice(HAJ), rng.choice(BOR), rng.choice(FELSO), rng.random() < 0.45)
+            ra(f, px, ty - (11 if meret == "kis" else 16), ymax=ty)
+    for lx in (gx - hw + 2, gx + hw - 4):
+        targy(img, box(lx, ty + th + 2, lx + 2, ty + int(16 * sc)), "5f7774", outline="3f5050")
+    targy(img, box(gx - hw, ty, gx + hw, ty + th), "c9d3cb", outline="5f7774", light="e9ece6")
+    targy(img, box(gx - hw, ty + th, gx + hw, ty + th + 2), "8e9a92", dark="5e6b66")
+    for k in range(n):                                     # tálcák a szemben ülők előtt
+        if ulok[k]:
+            px = int(gx + (k - (n - 1) / 2) * lep)
+            img[box(px - 4, ty + 1, px + 4, ty + th)] = C("e8734a")
+    for k in range(n):                                     # innenső oldalon, háttal, fél hellyel eltolva
+        if ulok[n + k]:
+            px = int(gx + (k - (n - 1) / 2) * lep + (lep // 2 if k < n - 1 else -lep // 2)) - fw // 2
+            f = figura(meret, False, rng.choice(HAJ), rng.choice(BOR), rng.choice(FELSO), rng.random() < 0.45)
+            y0 = ty - (2 if meret == "kis" else 3)
+            ra(f, px, y0)
+            tl = y0 + (9 if meret == "kis" else 12)        # a szék támlája
+            targy(img, box(px + 2, tl, px + fw - 2, tl + (7 if meret == "kis" else 9)), "6f8582", outline="3f5050", light="8d9a96")
+
+asztal(60, 160, 3, 0.75, [1, 1, 0, 1, 0, 1])
+asztal(190, 158, 2, 0.75, [1, 0, 1, 1])
+asztal(320, 160, 3, 0.75, [1, 1, 1, 0, 1, 1])
+asztal(30, 188, 2, 1.0, [1, 1, 0, 1])
+asztal(448, 188, 2, 1.0, [1, 0, 1, 1])
+Image.fromarray(img).save(os.path.join(OUT, "hatter.png"))
+
+# --- elöl: Bluem asztala (átlátszó réteg)
+A = np.zeros((H, W, 3), np.uint8)
+M = np.zeros((H, W), bool)
+def a_targy(m, *args, **kw):
+    global M
+    before = A.copy()
+    targy(A, m, *args, **kw)
+    M |= m | (np.any(A != before, -1))
+
+top0, top1 = 204, 232
+LEJT = 6 / (top1 - top0)
+lapm = np.zeros((H, W), bool)
+for y in range(top0, top1):
+    t = (y - top0) / (top1 - top0)
+    lapm[y, int(138 - 6 * t):int(302 + 6 * t)] = True
+for lx in (136, 300):                                      # lábak
+    a_targy(box(lx, top1 + 6, lx + 4, H), "4f5e5c", outline="2f3a3a", light="6a7a77")
+a_targy(lapm, "c3cbc1", outline="5e6b66", light="dfe4dc")
+sp = rng.random((H, W))
+A[lapm & (sp < 0.07) & ~ndimage.binary_erosion(~lapm)] = C("a6b0a7")     # terrazzo-pötty, mint az uborkaképen
+A[lapm & (sp > 0.992)] = C("8e9a92")
+a_targy(box(131, top1, 309, top1 + 5), "8e9a92", outline="5e6b66", dark="74807a")
+# üres szék Bluem mellett (az asztal mögött)
+cx = 262
+a_targy(box(cx - 7, 185, cx + 7, top0), "6f8582", outline="3f5050", light="8d9a96", dark="5f7774")
+# narancs tálca: ugyanúgy szűkül hátrafelé, mint az asztal
+bx = 213
+t0, t1 = 207, 220
+trm = np.zeros((H, W), bool)
+for y in range(t0, t1):
+    hw = 16 + LEJT * (y - t0)
+    trm[y, int(round(bx - hw)):int(round(bx + hw))] = True
+a_targy(trm, "e8734a", outline="8a3a22", light="f29a72", dark="d0603c")
+hw = 16 + LEJT * (t1 - t0)
+a_targy(box(int(round(bx - hw)), t1, int(round(bx + hw)), t1 + 2), "b3502f", outline="8a3a22")
+# a tál: lapos ellipszis perem, elülső oldalfal és talp, benne a saláta kupacban
+cy = 212.0
+wall = (kor(bx, cy + 3, 10.5, 3.4) & (yy > cy)) | kor(bx, cy + 5.5, 6.5, 1.6)
+rim = kor(bx, cy, 11.5, 3.6)
+bowl = wall | rim
+A[bowl] = C("c9b77a")
+A[wall & (xx > bx + 4)] = C("ad9c62")
+A[wall & (xx < bx - 5)] = C("ddd09a")
+A[rim] = C("e3d39a")
+A[rim & ~ndimage.binary_erosion(rim) & (yy < cy)] = C("f2e8bc")
+inner = kor(bx, cy - 0.3, 10, 2.6) | kor(bx, cy - 1.2, 7.5, 2.8)
+arnyalt(A, inner, bx - 1, cy - 2, 8, "cfe68a", "9ccb52", "6e9a3a", "4e7a2e")
+A[inner & (sp > 0.9)] = C("e6a3a0")                        # retek
+A[ndimage.binary_dilation(bowl) & ~bowl & ~inner] = C("8a7a4a")
+M |= bowl | inner | ndimage.binary_dilation(bowl)
+RGBA = np.dstack([A, (M * 255).astype(np.uint8)])
+Image.fromarray(RGBA, "RGBA").save(os.path.join(OUT, "asztal.png"))
+print("kész")

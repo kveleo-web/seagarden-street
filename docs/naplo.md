@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: a kantinjelenet, Bluem átrajzolva, Bluem-minőség mindenre
+
+- **Mit:** elkészült az 1. fejezet nyitánya (`game/scenes/nyitany_01.tscn`): a kantin (`kantin_01.tscn`, `scripts/kantin.gd`), aztán vágás az uborka-közelire, aztán az átcsúszás. Bluem egyedül eszik, a falatok egyre gyorsabban jönnek, szöveg nincs. A felnőtt Bluem átrajzolva normális arányokkal (`bluem_felnott_2.png`, `tools/bluem_rajz.py`). Az ülő változat három képkocka, mindegyik egy egész figura, a kar a vállból nő ki. A kantin minden tárgya és vendége pixelenként rajzolt, körvonallal és árnyalatokkal (`tools/kantin_festo.py`, `tools/kantin_alakok.py`). A tálca és a tál az asztallap perspektívájában ül. A `CLAUDE.md` új szabálya: Rajzminőség. Az artifact frissítve, új címe „Sea Garden – nyitány”.
+- **Miért:** Virág ebben a chatben: „Kezdd a kantinjelenettel”, utána menet közben: „a végtagok sosem válhatnak külön a testtől”, „meg Bluem válla. Nyugodtan rajzold át a figurát, a ruháját is stb.”, „normálisan nézzen ki”, „legyen normálisabb a környezet”, „a többi figura is legyen Bluem-minőségű”, „az asztalon a tál perspektivikusan helyesen helyezkedjen el”, „a fák is legyenek Bluem-minőségűek és minden objektum is”. A krindzs-szűrő ítélete: „Mehet, de így”. A stressz nem verejtékcseppekből vagy óraketyegésből látszik, hanem a tempóból.
+- **Nyom:** Virág felnőtt Bluemje (`art/referencia/2026-12-24-bluem-felnott.png`) a színekkel, a hajjal és a ruhával. Az uborka-közeli tálcája és asztala (narancs tálca, pöttyös szürke lap) a kantin asztalán.
+- **Ellenőrzés:** a festő-scriptek megállnak, ha egy figura vagy kar külön darabokra esik (összefüggőség-ellenőrzés). Böngészőben negyed másodpercenként vett képkockákkal ellenőrizve: a falatok, a vágás és az átcsúszás rendben fut.
+
 ## 2026-12-24: az ovis Bluem, a méretezési lap igazítva
 
 - **Mit:** Virág ovis Bluem-rajza bekerült ide: `art/referencia/2026-12-24-bluem-ovis.png`, és a játékba: `game/art/szereplok/bluem_ovis.png`. 24×40-es vászon, az alak 37 px magas, 10 szín, átlátszó háttér. Szőke copfok piros gumival, piros ruha, összekulcsolt kéz, sötétkék szandál. A talp a 38. sorban van, alatta egy üres sor (a felnőttnél a talp az utolsó sorban). Ezt a játékban az elhelyezésnél egy pixellel kiegyenlítem, a rajzhoz nem nyúlok. Ezzel megvan mind az öt stílusreferencia. A méretezési lap és a `docs/PROJEKT.md` figuramagasságai a két rajzhoz igazítva (felnőtt 62 px, ovis 37 px).

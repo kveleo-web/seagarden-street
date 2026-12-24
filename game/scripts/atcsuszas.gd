@@ -1,7 +1,7 @@
 extends ColorRect
 # Az 1. fejezet átcsúszása: uborkasaláta -> tavacska -> esőáztatta szélvédő -> elbóbiskolás.
 # Szöveg nincs. A rajzok a formáik mentén rajzolódnak egymásba (krindzs-szűrő: nincs villanás, nincs csillogás hozzáadva).
-# A végén kis szünet, aztán elölről (előnézethez).
+# A végén kis szünet, aztán elölről (előnézethez), vagy a nyitányban jelez, hogy vége.
 
 const UBORKA := preload("res://art/atcsuszas/uborka.png")
 const TAVACSKA := preload("res://art/atcsuszas/tavacska.png")
@@ -21,6 +21,9 @@ const STEPS := [
 	[SZELVEDO, SZELVEDO, 2, 3.5, 3.5, SZELVEDO_SZET_FOLT, SZELVEDO_SZET_SORREND],
 ]
 const END_PAUSE := 2.0
+
+signal vege
+@export var ismetel := true   # önállóan ismétlődik; a nyitányban egyszer fut le
 
 var _mat: ShaderMaterial
 
@@ -47,3 +50,6 @@ func _run() -> void:
 			tw.tween_method(func(v: float): _mat.set_shader_parameter("progress", v), 0.0, 1.0, s[4]).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 			await tw.finished
 		await get_tree().create_timer(END_PAUSE).timeout
+		if not ismetel:
+			vege.emit()
+			return
