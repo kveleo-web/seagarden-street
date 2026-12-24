@@ -24,3 +24,4 @@
   - `game/tools/kep_uborka.py`: az uborka-közelit rajzolja pixelartként, a kimenete a `game/art/atcsuszas_pa/uborka.png`.
   - `game/tools/rajzolasi_sorrend.py`: egy rajzból elkészíti az átcsúszás segédképeit (`*_sorrend.png`, `*_folt.png`), ezek a rajz mellett vannak a `game/art/`-ban.
   - A `game/.godot/` (Godot gyorsítótára) és az exportok nem kerülnek a repóba. Az exportok a scratchpadbe mennek.
+- `docs/probak/`: képi próbák nézőképei Virágnak, nem a játék assetjei.

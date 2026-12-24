@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24 — Próba: autóbelső új képi nyelven
+
+- **Mit:** az autóbelső próbaváltozata egy külön Pixelwright-képen (`spr_e62eeb78`). A régi kép érintetlen. Egy színcsaládból készült: szürkületi lilás-kék (`ap` ramp), egy tompa meleg a bőrhöz és az ülésekhez (`am`), és egy korall kiemelés, az előttünk menő kocsi féklámpája (`ak`). A felületek tiszta, éles szélű foltok, a dither csak az égbolt sávhatárain van. Az alakok ellenfényes sziluettek egy formában, fényes peremmel; nagyi és papa sziluettje az oldalablak előtt rajzolódik ki.
+- **Miért:** Virág szerint „nagyon furák még mindig a Pixelwright-képek”. Az ok a felfújt, párnaszerű árnyalás és a mindenütt használt dither volt. Virág referenciái: egyszínű, egy kiemeléses képek, rajzolt formák, tiszta foltok, kicsi sziluettek. A képeket nem másoltuk, csak a módszert vettük át.
+- **Nyom:** `docs/probak/auto_belso_proba_2x.png` (2×-es nézőkép, nem a játék asset-je).
+- **Ellenőrzés:** a Pixelwright előnézetén. Virág ítélete még hiányzik.
+
 ## 2026-12-24 — Autóbelső: kidolgozott család, hiteles ülések, határ a ködben
 
 - **Mit:** a `game/art/fejezet1/auto_belso.png` újrarajzolva. Az első ülések magas, ívelt támlát kaptak kerek vállal, peremmel, bordás betéttel és rudas fejtámlával; apu és anyu testét eltakarják, csak a fej, a tarkó és a nyakból lejtő váll látszik. A fej, a fül és a nyak egy formában van, fénnyel és árnyékkal. Nagyi hátulról, az ablak felé fordulva látszik, szabálytalan dauerrel, lejtős vállal, karral és visszafogott mintájú otthonkával. Papa profilból látszik horgas orral, puhakalapban és kötött pulóverben. A távolban a ködben egy határátkelő lapos teteje, fülkék és egy zöld útirányjelző tábla látszik, felirat nélkül.
