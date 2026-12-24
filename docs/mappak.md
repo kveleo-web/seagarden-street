@@ -18,7 +18,7 @@
   - `game/art/kantin/`: a kantinjelenet (`hatter.png`, `asztal.png`, `bluem_ul_0..2.png`)..
   - `game/scenes/`, `game/scripts/`, `game/shaders/`: jelenetek, scriptek, shaderek. A fő jelenet a `nyitany_01.tscn`: kantin, aztán átcsúszás.
   - `game/tools/export_web.sh`: böngészős export artifacthoz.
-  - `game/tools/bluem_rajz.py`: Bluem (álló és ülő képek), pixelenként és újragenerálhatóan rajzolva.
+  - `game/tools/bluem_rajz.py`: az álló Bluem (az ülő képek forrása a Pixelwright `bluem_ul` sprite-ja), pixelenként és újragenerálhatóan rajzolva.
   - `game/art/kantin/`: a kantin háttere (`hatter.png`) és Bluem asztala (`asztal.png`). A forrásuk a Pixelwright „Sea Garden” projektjének `kantin_hatter` és `kantin_asztal` sprite-ja, rétegekkel.
   - `game/art/atcsuszas_pa/`: az átcsúszás pixelart képei (uborka, tavacska, szelvedo) és a hozzájuk tartozó `*_folt.png` és `*_sorrend.png` térképek. A tavacska és a szélvédő forrása a Pixelwright „Sea Garden” projektje (sprite-ok rétegekkel), innen PNG-ként exportálva.
   - `game/tools/kep_uborka.py`: az uborka-közelit rajzolja pixelartként, a kimenete a `game/art/atcsuszas_pa/uborka.png`.

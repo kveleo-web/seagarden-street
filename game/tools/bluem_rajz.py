@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """A felnőtt Bluem újrarajzolva, normális arányokkal (Virág kérése, 2026-12-24).
 Virág rajzából marad: vörös hosszú haj, lila kabát a sötétkék felső fölött, farmer, fekete bakancs, a színei.
-Kimenet: art/szereplok/bluem_felnott_2.png (álló, 32×64), art/kantin/bluem_ul_0..2.png (ülve, a villás kéz
-három helyzetben; minden kép egy egész figura, a kar a vállból nő ki, sosem külön darab).
+Kimenet: art/szereplok/bluem_felnott_2.png (álló, 32×64), (az ülő képek már a Pixelwrightból jönnek).
 """
 import os
 import numpy as np
@@ -120,53 +119,5 @@ A = img(allo)
 egyben(A, "álló")
 Image.fromarray(A, "RGBA").save(os.path.join(ROOT, "art", "szereplok", "bluem_felnott_2.png"))
 
-# --- ülve: a felsőtest ugyanaz; a néző felőli bal kar (Bluem jobb keze) eszik
-def ulo(elbow, hand):
-    g = [r[:] for r in allo[:40]]
-    for y in range(13, 40):                 # a lógó bal kar le (a váll, 12-14. sor, marad)
-        for x in range(0, 11):
-            if y > 14:
-                g[y][x] = "."
-    for y in range(15, 32):                 # a test bal széle: körvonal ott, ahol a kar volt
-        g[y][10] = "O"
-    for y in range(32, 40):
-        g[y] = ["."] * 32
-    a = img(g)
-    sh = np.array([9.0, 14.0])
-    def seg(p, q):
-        n = int(np.abs(q - p).max()) * 2 + 1
-        return [p + (q - p) * t for t in np.linspace(0, 1, n)]
-    pts = seg(sh, np.array(elbow, float)) + seg(np.array(elbow, float), np.array(hand, float))
-    yy, xx = np.mgrid[0:40, 0:32]
-    ujj = np.zeros((40, 32), bool)
-    for p in pts:
-        ujj |= (xx - p[0]) ** 2 + (yy - p[1]) ** 2 <= 2.3
-    kont = ndimage.binary_dilation(ujj) & ~ujj
-    a[kont] = P["O"]
-    a[ujj] = P["L"]
-    # a váll felől nincs varrat: ahol a kar a vállba ér, ott kabátszín marad
-    vall = (yy <= 16) & (xx >= 8) & (xx <= 11) & (a[..., 3] > 0)
-    a[vall & (ujj | kont) & (yy >= 13)] = P["L"]
-    hx, hy = hand
-    a[hy - 1:hy + 1, hx - 1:hx + 1] = P["S"]
-    # Bluem az asztal elé kerül: a teste az asztallap vonalánál (27. sor) véget ér, csak a keze nyúl tovább
-    kez = ujj | kont
-    kez[hy - 1:hy + 3, hx - 1:hx + 3] = True
-    a[(yy >= ASZTAL_SOR) & ~kez] = 0
-    return a
-
-ASZTAL_SOR = 27   # a kantinban az asztallap teteje (y 204) a figura 27. sorában van
-POZ = [((8, 25), (12, 31)), ((8, 26), (12, 21)), ((9, 24), (14, 11))]
-FORK = (205, 214, 210, 255); SALAD = (156, 203, 82, 255)
-os.makedirs(os.path.join(ROOT, "art", "kantin"), exist_ok=True)
-for i, (el, ha) in enumerate(POZ):
-    a = ulo(el, ha)
-    hx, hy = ha
-    villa = [(hx + 1, hy - 1), (hx + 2, hy - 2)] if i == 2 else [(hx + 1, hy - 1), (hx + 2, hy - 1)] if i == 1 else [(hx + 1, hy), (hx + 2, hy + 1)]
-    for x, y in villa:
-        a[y, x] = FORK
-    if i > 0:
-        a[villa[-1][1], villa[-1][0]] = SALAD
-    egyben(a, f"ülő {i}")
-    Image.fromarray(a, "RGBA").save(os.path.join(ROOT, "art", "kantin", f"bluem_ul_{i}.png"))
+# Az ülő képek (art/kantin/bluem_ul_0..2.png) 2026-12-24 óta a Pixelwright „Sea Garden” projekt bluem_ul sprite-jából jönnek.
 print("kész")
