@@ -12,7 +12,7 @@ from scipy import ndimage
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = {                          # komorabb, ellenfényes változat (Virág, 2026-12-24: „komorabb, indie gamebb”)
     ".": (0, 0, 0, 0),
-    "O": (34, 26, 58, 255),    # körvonal
+    "O": (54, 42, 82, 255),    # körvonal
     "P": (58, 46, 96, 255),    # kabát árnyék
     "L": (92, 78, 140, 255),   # kabát
     "l": (150, 128, 150, 255), # kabát fénykontúr (meleg, az ablak felől)

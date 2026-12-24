@@ -47,9 +47,9 @@ def targy(dst, m, fill, outline=None, light=None, dark=None, hi_top=True):
         dn = m & ~np.roll(m, -1, 0)
         rt = m & ~np.roll(m, -1, 1)
         dst[dn | rt] = C(dark)
-    if outline:
-        o = ndimage.binary_dilation(m) & ~m
-        dst[o] = C(outline)
+    if outline:                                            # diszkrét kontúr (Virág): csak az árnyékos oldalon, félúton a forma színe felé
+        o = ndimage.binary_dilation(m) & ~m & (np.roll(m, 1, 0) | np.roll(m, 1, 1))
+        dst[o] = ((C(outline).astype(int) + C(fill).astype(int)) // 2).astype(np.uint8)
 
 def arnyalt(dst, m, cx, cy, r, light, mid, dark, outline):
     """Gömbszerű árnyalás három tónusban (lomb, tál), fény balról felülről, körvonallal."""
@@ -57,7 +57,8 @@ def arnyalt(dst, m, cx, cy, r, light, mid, dark, outline):
     dst[m] = C(mid)
     dst[m & (v > 0.35)] = C(light)
     dst[m & (v < -0.35)] = C(dark)
-    dst[ndimage.binary_dilation(m) & ~m] = C(outline)
+    o = ndimage.binary_dilation(m) & ~m & (np.roll(m, 1, 0) | np.roll(m, 1, 1))
+    dst[o] = ((C(outline).astype(int) + C(dark).astype(int)) // 2).astype(np.uint8)
 
 BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + 0.5) / 16.0
 BY = np.tile(BAYER, (H // 4 + 1, W // 4 + 1))[:H, :W]
@@ -152,7 +153,7 @@ for i, (p0, p1) in enumerate(PANES):
                 lomb &= lab != j
     assert ndimage.label(egesz)[1] == 1, "szétesett fa"
     # rajz: ágak, aztán a lomb csomónként árnyalva, végül néhány ág a lombon át
-    img[ndimage.binary_dilation(fa) & ~fa & ~lomb & (yy < 134)] = C("3f2b20")
+    img[ndimage.binary_dilation(fa) & ~fa & ~lomb & (yy < 134)] = C("4e3828")
     img[fa] = C("5a3e2c")
     img[fa & np.roll(~fa, 1, 1)] = C("7a5a40")
     tonus = np.zeros((H, W))
@@ -163,7 +164,7 @@ for i, (p0, p1) in enumerate(PANES):
     mely = np.clip((yy - ys.min()) / max(ys.max() - ys.min(), 1), 0, 1)        # a korona alja árnyékosabb
     atmenet(img, lomb, [lmp[3], lmp[2], lmp[1], lmp[0]], tonus * 0.8 + 0.35 - mely * 0.35)
     also = lomb & ~np.roll(lomb, -1, 0)
-    img[also] = C(lmp[3])                                  # körvonal csak alul (valószerűbb)
+    img[also] = C(lmp[2])                                  # alsó él: csak egy árnyalattal sötétebb (diszkrét kontúr)
     for _ in range(int(rng.integers(6, 11))):              # lehullott levelek a fűben
         lx, ly = tx + int(rng.integers(-18, 19)), int(rng.integers(124, 137))
         if p0 + 3 < lx < min(p1 - 3, W):

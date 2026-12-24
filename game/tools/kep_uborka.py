@@ -32,6 +32,15 @@ def tol(m, dy, dx):
     o[max(dy, 0):H + min(dy, 0), max(dx, 0):W + min(dx, 0)] = m[max(-dy, 0):H + min(-dy, 0), max(-dx, 0):W + min(-dx, 0)]
     return o
 
+def forma(cx, cy, r, ang, lapit, fazis, k=1.0):
+    """szabálytalan szelet-körvonal: kicsit csálé, nem szabályos kör; lapit < 1: ferdén áll"""
+    c, s_ = np.cos(ang), np.sin(ang)
+    x, y = xx - cx, yy - cy
+    u, v = x * c + y * s_, (-x * s_ + y * c) / lapit
+    t = np.arctan2(v, u)
+    rr = r * (1 + 0.09 * np.sin(t + fazis[0]) + 0.08 * np.sin(2 * t + fazis[1]) + 0.05 * np.sin(3 * t + fazis[2]))
+    return np.hypot(u, v) < rr * k
+
 def tonus(m, cols, v, dith=0.0):
     n = len(cols)
     t = np.clip(v, 0, 0.999) * n
@@ -57,8 +66,7 @@ def kontur2(m, cx, cy, sotet, vilagos):
     """puha körvonal: az árnyékos oldalon a forma saját, egy fokkal sötétebb színe, a fényes oldalon világosabb"""
     o = ndimage.binary_dilation(m) & ~m
     arny = ((xx - cx) * 0.6 + (yy - cy) * 0.8) > 0
-    img[o & arny] = C(sotet)
-    img[o & ~arny] = C(vilagos)
+    img[o & arny] = C(sotet)                              # a fényes oldalon nincs kontúr (Virág: diszkrétebb)
 
 def csillan(x, y, nagy=True):
     """fényes ecet-csillanás: kerek fehér folt + kis pötty"""
@@ -84,7 +92,7 @@ arnyek(talca, 0.55, 5)
 tonus(talca, ["a83c22", "c04a2a", "d65a34", "e26c40"], 1 - (xx - T0) / (T1 - T0) * 0.95, 0.12)
 img[(xx >= T0) & (xx < T0 + 6)] = C("e88454")
 img[(xx >= T1 - 6) & (xx < T1)] = C("8e3218")
-img[(xx == T0) | (xx == T1 - 1)] = C("4e1a0e")
+img[(xx == T0) | (xx == T1 - 1)] = C("8a3018")
 img[xx == T0 + 6] = C("b84a2a")
 def csillag(cx, cy):
     for d in range(-3, 4):
@@ -96,46 +104,50 @@ csillag(151, 17); csillag(381, 44)
 BX, BY0, BR = 254, 140, 138
 tal = ell(BX, BY0, BR, BR)
 arnyek(tal, 0.5, 7)
-kontur(tal, "3e2e14")
+kontur(tal, "7a6634")
 tonus(tal, ["a08848", "bea464", "d6c080", "ead89c"], fenyv(BX, BY0, BR) * 0.95)
 belso = ell(BX, BY0, BR - 11, BR - 11)
-img[ndimage.binary_dilation(belso) & ~belso] = C("6e5a2c")
+img[ndimage.binary_dilation(belso) & ~belso] = C("8a7440")
 tonus(belso, ["7e6a38", "988248", "b49c5c"], 1 - fenyv(BX, BY0, BR - 11))
 img[tal & ~belso & (fenyv(BX, BY0, BR) > 0.86) & ~ndimage.binary_erosion(tal, iterations=2)] = C("fff4d0")
 
 # --- öntet: mély, fényes zöld
 sal = ell(BX, BY0 + 2, BR - 17, BR - 17)
 tonus(sal, ["2a5a1c", "3a7424", "4a8a2e"], fenyv(BX, BY0, BR) * 0.8 + 0.1, 0.1)
-img[ndimage.binary_dilation(sal) & ~sal & belso] = C("1e3a12")
+img[ndimage.binary_dilation(sal) & ~sal & belso] = C("26501a")
 for _ in range(40):                                      # olajcseppek
     a = rng.uniform(0, 2 * np.pi); d = rng.uniform(0, 115)
     x, y = int(BX + np.cos(a) * d), int(BY0 + np.sin(a) * d)
     img[y, x] = C("c8e070")
 
-def uborka(cx, cy, r, ang):
-    m = ell(cx, cy, r, r * 0.92, ang)
-    arnyek(m, 0.5, 4)
-    kontur2(m, cx, cy, "245a1a", "3f8a2a")
+def uborka(cx, cy, r, ang, lapit=1.0):
+    fz = rng.uniform(0, 2 * np.pi, 3)
+    m = forma(cx, cy, r, ang, lapit, fz)
+    fedes[m] = True
+    arnyek(m, 0.5, 3)
+    kontur2(m, cx, cy, "2a6420", None)
     tonus(m, ["2e6e22", "3a8228", "4a9830", "64b03c"], fenyv(cx, cy, r))           # vastag héj
-    hus = ell(cx, cy, r - 5, r * 0.92 - 5, ang)
+    hej = 5 if lapit > 0.75 else 3.5
+    hus = forma(cx, cy - (1 if lapit < 0.75 else 0), r, ang, lapit, fz, (r - hej) / r)
     tonus(hus, ["9ccc50", "b4dc64", "cce97e", "e2f5a8"], fenyv(cx, cy, r) * 0.9 + 0.08)
-    gyuru = ndimage.binary_dilation(hus, iterations=1) & ~hus & m                  # lédús, áttetsző perem a héj alatt
-    img[gyuru] = C("d8f094")
-    mag = ell(cx, cy, r * 0.52, r * 0.47, ang)
+    img[ndimage.binary_dilation(hus) & ~hus & m] = C("d8f094")                     # lédús perem a héj alatt
+    mag = forma(cx, cy, r, ang, lapit, fz, 0.5)
     tonus(mag & hus, ["c0e084", "e6f6bc", "f4fcd8"], fenyv(cx, cy, r))
-    for k in range(3):                                   # három magcikk, kerek magokkal
+    for k in range(3):
         a = ang + k * 2 * np.pi / 3 + 0.4
         for t in (0.18, 0.34):
-            sx, sy = int(round(cx + np.cos(a) * r * t)), int(round(cy + np.sin(a) * r * t * 0.9))
-            img[sy:sy + 2, sx:sx + 2] = C("fafee8"); img[sy + 2, sx] = C("8ab048")
-    csillan(cx - r * 0.55, cy - r * 0.58)
-    csillan(cx + r * 0.2, cy - r * 0.7, False)
-    csillan(cx - r * 0.72, cy - r * 0.1, False)
+            u, v = np.cos(a) * r * t, np.sin(a) * r * t * lapit
+            sx = int(round(cx + u * np.cos(ang) - v * np.sin(ang)))
+            sy = int(round(cy + u * np.sin(ang) + v * np.cos(ang)))
+            if hus[sy, sx]:
+                img[sy:sy + 2, sx:sx + 2] = C("fafee8"); img[sy + 2, sx] = C("8ab048")
+    csillan(cx - r * 0.55, cy - r * 0.58 * lapit)
+    csillan(cx + r * 0.2, cy - r * 0.7 * lapit, False)
 
 def retek(cx, cy, r):
     m = ell(cx, cy, r, r * 0.93)
     arnyek(m, 0.5, 3)
-    kontur2(m, cx, cy, "8e1a28", "d83a4e")
+    kontur2(m, cx, cy, "a01e32", None)
     tonus(m, ["a82034", "c82e42", "e04858", "f2707e"], fenyv(cx, cy, r))
     hus = ell(cx, cy, r - 3.5, r * 0.93 - 3.5)
     tonus(hus, ["f4b8c0", "fad6da", "fff4f4"], 1 - np.hypot(xx - cx, yy - cy) / r)
@@ -164,12 +176,33 @@ def kapor(x, y, hossz, ang):
                 img[int(y + np.sin(a2) * 2.6), int(x + np.cos(a2) * 2.6)] = C("5aa83a")
 
 # halom: nagy, lédús szeletek, egymásra csúszva
-# halom: kevesebb, nagyobb, vaskos szelet, egymásra csúszva
-SZELETEK = [(-56, -58, 40), (40, -66, 38), (-86, 20, 34), (6, -6, 46), (78, 24, 38),
-            (-48, 70, 38), (32, 76, 36), (90, 86, 26), (-104, -40, 24)]
-SZELETEK.sort(key=lambda p: p[1])
-for i, (dx, dy, r) in enumerate(SZELETEK):
-    uborka(BX + dx, BY0 + dy, r, rng.uniform(0, np.pi))
+# halom: esetlegesen, egymásra tapadva és csúszva, mint Virág rajzán: láncokban, egymás szélére fekve,
+# néhány ferdén áll (lapított), a sorrend nem rendezett, így van, ami alá csúszik
+lanc = []
+fedes = np.zeros((H, W), bool)
+belul = ell(BX, BY0, BR - 24, BR - 24)
+proba = 0
+while proba < 400:                                     # addig rak, amíg a tál jó része tele nincs
+    proba += 1
+    szabad = belul & ~fedes
+    if szabad.sum() < belul.sum() * 0.1:
+        break
+    ys, xs = np.nonzero(szabad)
+    k = int(rng.integers(len(ys)))
+    x, y = xs[k] - BX, ys[k] - BY0
+    irany = rng.uniform(0, 2 * np.pi)
+    for _ in range(int(rng.integers(2, 5))):           # egymásra tapadó lánc
+        r = rng.uniform(22, 36)
+        if np.hypot(x, y) + r * 0.6 < BR - 20:
+            lanc.append((x, y, r, rng.uniform(0, np.pi), 1.0 if rng.random() < 0.6 else rng.uniform(0.45, 0.7)))
+            fedes |= ell(BX + x, BY0 + y, r * 0.8, r * 0.8)
+        irany += rng.uniform(-1.0, 1.0)
+        x, y = x + np.cos(irany) * r * 0.7, y + np.sin(irany) * r * 0.7
+fedes[:] = False
+idx = rng.permutation(len(lanc))
+for j in idx:
+    dx, dy, r, a, lap = lanc[j]
+    uborka(BX + dx, BY0 + dy, r, a, lap)
 for (dx, dy, r) in [(-20, -44, 17), (58, -16, 16), (-80, 56, 15), (10, 110, 14), (-6, 40, 15)]:
     retek(BX + dx, BY0 + dy, r)
 for (dx, dy, r, a) in [(-10, 20, 9, 0.5), (70, -20, 8, 2.4), (-80, -36, 8, 4.0), (20, 80, 9, 1.4)]:

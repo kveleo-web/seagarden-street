@@ -149,7 +149,7 @@ def figura(meret, szemben, haj, bor, felso, hosszu_haj=False, nadrag="3a4250"):
                 continue
             if c == "O":
                 base = H_ if y <= ny else T_
-                a[y, x, :3] = (base.astype(float) * 0.5).astype(np.uint8)
+                a[y, x, :3] = (base.astype(float) * 0.74).astype(np.uint8)
             else:
                 a[y, x, :3] = col[c]
             a[y, x, 3] = 255

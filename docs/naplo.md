@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: szabálytalan, egymásra csúszó uborkaszeletek; diszkrétebb kontúr mindenhol
+
+- **Mit:**
+  - Az uborka-közeli szeletei most szabálytalanok: kicsit csálé szélűek, és néhány ferdén áll. Láncokban, esetlegesen fekszenek, egymásra tapadva és csúszva, véletlen sorrendben, így van, ami a másik alá bújik.
+  - A kontúr mindenhol diszkrétebb lett. Az uborkán és a reteken csak az árnyékos oldalon van körvonal, a forma egy fokkal sötétebb színében. A tál és a tálca éle is lágyabb.
+  - A kantinban a tárgyak körvonala félúton van a saját színük felé, és csak az árnyékos oldalon jelenik meg. A figurák körvonala a saját színük ×0,74 (eddig ×0,5), a fatörzsek és a lombok alsó éle is halványabb, Bluem körvonala világosabb lila.
+  - Az artifact frissítve.
+- **Miért:** Virág ebben a chatben ezt kérte: „gondolj az eredeti képen látott szabálytalan szeletekre, és egy általános esetleges elhelyezkedés-egymásra tapadás látsszon”, és „általában legyen diszkrétebb mindenhol a kontúrozás”. A krindzs-szűrő ítélete: „Mehet.”
+- **Nyom:** Virág üzenetei ebben a chatben. Az uborka eredetije az `art/referencia/2026-12-23-uborka.png`.
+- **Ellenőrzés:** böngészőben, képkockákon ellenőrizve: a kantin közelről és az uborka-közeli.
+
 ## 2026-12-24: az uborka-közeli pixelartként újraépítve
 
 - **Mit:** az uborkasaláta-közeli új képet kapott, `game/art/atcsuszas_pa/uborka.png` néven. A `game/tools/kep_uborka.py` rajzolja tárgyanként, úgy, ahogy a fákat: terrazzo asztal, narancs tálca a két kis csillanással, bézs tál, mélyzöld öntet. Benne kilenc nagy, vaskos uborkaszelet van vastag héjjal, lédús peremmel, kerek magokkal és fényes ecetcsillanásokkal, mellettük retek, lilahagyma, kapor és bors. A körvonal puha: az árnyékos oldalon a forma saját, egy fokkal sötétebb színe, a fényes oldalon egy világosabb. A fény balról felülről jön, a tárgyaknak vetett árnyékuk van, a sarkok sötétebbek. Az átcsúszás most ebből a képből indul. Virág rajza az `art/referencia/`-ban és a `game/art/atcsuszas/`-ban változatlan. Az artifact frissítve.
