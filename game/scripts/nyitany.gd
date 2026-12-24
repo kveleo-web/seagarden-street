@@ -18,4 +18,4 @@ func _run() -> void:
 		add_child(a)
 		await a.vege
 		a.queue_free()
-		await get_tree().create_timer(1.0).timeout
+		await get_tree().create_timer(1.0, false).timeout

@@ -1,0 +1,201 @@
+class_name Jelenet
+extends Node2D
+# Közös alap a fejezet jeleneteihez: háttér, figurák, séta, beszédbuborék, súgó, irányítás.
+# Minden időzítés a játék szünetével együtt áll meg (create_timer(t, false)).
+
+signal vege(eredmeny)
+
+# figuralapok: [SpriteFrames, képkocka-magasság, a láb sora, a figura magassága]
+const GYEREK := 48
+const FELNOTT := 64
+const ALAK := {
+	"bluem": ["res://art/fejezet1/bluem_ovis.tres", GYEREK],
+	"ovis_a": ["res://art/fejezet1/ovis_a.tres", GYEREK],
+	"ovis_b": ["res://art/fejezet1/ovis_b.tres", GYEREK],
+	"ovis_c": ["res://art/fejezet1/ovis_c.tres", GYEREK],
+	"anyu": ["res://art/fejezet1/anyu.tres", FELNOTT],
+	"ovono": ["res://art/fejezet1/ovono.tres", FELNOTT],
+	"or": ["res://art/fejezet1/or.tres", FELNOTT],
+	"felnott": ["res://art/fejezet1/bluem_felnott.tres", FELNOTT],
+}
+
+var ui: CanvasLayer
+var _sugo: Node2D
+var _sugo_szoveg := ""
+var _sugo_a := 0.0
+
+# játékos-irányítás
+var jatekos: AnimatedSprite2D
+var _xmin := 0.0
+var _xmax := 480.0
+var _seb := 40.0
+var _cel := -1.0
+var _lepes_ido := 0.0
+var _foglalt := false
+var helyek: Array = []   # [{x0, x1, fn: Callable, erint: bool, egyszer: bool, volt: bool}]
+
+func _ready() -> void:
+	ui = CanvasLayer.new()
+	ui.layer = 10
+	add_child(ui)
+	_sugo = Node2D.new()
+	_sugo.draw.connect(_sugo_rajz)
+	ui.add_child(_sugo)
+
+func var_(t: float) -> void:
+	await get_tree().create_timer(t, false).timeout
+
+func hatter(tex: Texture2D, meret := 1, z := -10) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.centered = false
+	s.scale = Vector2(meret, meret)
+	s.z_index = z
+	add_child(s)
+	return s
+
+func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprite2D:
+	var f := AnimatedSprite2D.new()
+	f.sprite_frames = load(ALAK[nev][0])
+	var fh: int = ALAK[nev][1]
+	var talp_sor := 46 if fh == GYEREK else 61
+	f.offset = Vector2(0, fh / 2.0 - (talp_sor + 1))
+	f.position = Vector2(x, talp)
+	f.flip_h = balra
+	f.set_meta("mag", 42 if fh == GYEREK else 52)
+	f.play("idle")
+	f.frame = randi() % 2
+	add_child(f)
+	return f
+
+func fej(f: Node2D) -> Vector2:
+	return f.position + Vector2(0, -float(f.get_meta("mag")) - 3)
+
+func mond(f: Node2D, kulcs: String, opt := {}) -> void:
+	var b := Buborek.new()
+	ui.add_child(b)
+	await b.mond(Beall.t(kulcs), fej(f) if f else opt.get("hol", Vector2(240, 60)), opt)
+
+func setal(f: AnimatedSprite2D, x: float, seb := 32.0) -> void:
+	if abs(x - f.position.x) < 1.0:
+		return
+	f.flip_h = x < f.position.x
+	f.play("walk")
+	var tw := create_tween()
+	tw.tween_property(f, "position:x", x, abs(x - f.position.x) / seb)
+	var ido := 0.0
+	while tw.is_running():
+		await get_tree().process_frame
+		ido += get_process_delta_time()
+		if ido > 0.34:
+			ido = 0.0
+			Beall.hang("lepes", -18.0, randf_range(0.9, 1.1))
+	f.play("idle")
+
+# --- súgó: halvány sor a kép alján, a saját betűkkel ---
+func sugo(kulcs: String) -> void:
+	_sugo_szoveg = Beall.sugo(kulcs) if kulcs != "" else ""
+	var tw := create_tween()
+	tw.tween_method(func(a): _sugo_a = a; _sugo.queue_redraw(), _sugo_a, 1.0 if kulcs != "" else 0.0, 0.5)
+
+func _sugo_rajz() -> void:
+	if _sugo_szoveg == "" or _sugo_a <= 0.0:
+		return
+	var w := Betuk.szelesseg(_sugo_szoveg)
+	var c := Color("e8e2d4"); c.a = 0.75 * _sugo_a
+	var a := Color(0.05, 0.04, 0.06, 0.6 * _sugo_a)
+	Iras.rajzol(_sugo, _sugo_szoveg, Vector2(480 - w - 8, 256), c, 1, a)
+
+# --- játékos-irányítás ---
+func iranyit(f: AnimatedSprite2D, xmin: float, xmax: float, seb := 40.0) -> void:
+	jatekos = f
+	_xmin = xmin
+	_xmax = xmax
+	_seb = seb
+	_cel = -1.0
+
+func elenged() -> void:
+	if jatekos:
+		jatekos.play("idle")
+	jatekos = null
+
+func _process(delta: float) -> void:
+	if jatekos == null or _foglalt:
+		return
+	var irany := Input.get_axis("balra", "jobbra")
+	if abs(irany) > 0.1:
+		_cel = -1.0
+	elif _cel >= 0.0:
+		irany = sign(_cel - jatekos.position.x)
+		if abs(_cel - jatekos.position.x) < 2.0:
+			_cel = -1.0
+			irany = 0.0
+	if irany != 0.0:
+		var x: float = clamp(jatekos.position.x + irany * _seb * delta, _xmin, _xmax)
+		if x != jatekos.position.x:
+			jatekos.position.x = x
+			jatekos.flip_h = irany < 0
+			if jatekos.animation != "walk":
+				jatekos.play("walk")
+			_lepes_ido += delta
+			if _lepes_ido > 0.34:
+				_lepes_ido = 0.0
+				Beall.hang("lepes", -18.0, randf_range(0.9, 1.1))
+		else:
+			jatekos.play("idle")
+	elif jatekos.animation != "idle" and jatekos.animation != "nyul":
+		jatekos.play("idle")
+	# érintésre induló helyek
+	for h in helyek:
+		if h.erint and not h.volt and jatekos.position.x >= h.x0 and jatekos.position.x <= h.x1:
+			_hely(h)
+			return
+
+func _unhandled_input(e: InputEvent) -> void:
+	if jatekos == null or _foglalt:
+		return
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		var x: float = e.position.x
+		# kattintás egy helyre: odasétál és megnézi
+		for h in helyek:
+			if not h.erint and not (h.egyszer and h.volt) and x >= h.x0 and x <= h.x1 and abs(jatekos.position.x - x) < 30:
+				_hely(h)
+				return
+		_cel = clamp(x, _xmin, _xmax)
+		return
+	if e.is_action_pressed("ok"):
+		for h in helyek:
+			if not h.erint and not (h.egyszer and h.volt) and jatekos.position.x >= h.x0 and jatekos.position.x <= h.x1:
+				get_viewport().set_input_as_handled()
+				_hely(h)
+				return
+
+func _hely(h: Dictionary) -> void:
+	_foglalt = true
+	h.volt = true
+	jatekos.play("idle")
+	await h.fn.call()
+	_foglalt = false
+
+func hely(x0: float, x1: float, fn: Callable, erint := false, egyszer := false) -> void:
+	helyek.append({"x0": x0, "x1": x1, "fn": fn, "erint": erint, "egyszer": egyszer, "volt": false})
+
+# Várakozás egy gombnyomásra (Space / A / kattintás).
+signal _nyomas
+var _var_nyomas := false
+func var_nyomas() -> void:
+	_var_nyomas = true
+	await _nyomas
+
+var bemenet := Callable()   # az időzített pillanat figyelője
+
+func _input(e: InputEvent) -> void:
+	if bemenet.is_valid():
+		bemenet.call(e)
+		if e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed):
+			get_viewport().set_input_as_handled()
+		return
+	if _var_nyomas and (e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)):
+		_var_nyomas = false
+		get_viewport().set_input_as_handled()
+		_nyomas.emit()

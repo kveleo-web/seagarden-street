@@ -49,11 +49,11 @@ func _run() -> void:
 			if s.size() > 8:
 				_mat.set_shader_parameter("fog_a", s[7])
 				_mat.set_shader_parameter("fog_b", s[8])
-			await get_tree().create_timer(s[3]).timeout
+			await get_tree().create_timer(s[3], false).timeout
 			var tw := create_tween()
 			tw.tween_method(func(v: float): _mat.set_shader_parameter("progress", v), 0.0, 1.0, s[4]).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 			await tw.finished
-		await get_tree().create_timer(END_PAUSE).timeout
+		await get_tree().create_timer(END_PAUSE, false).timeout
 		if not ismetel:
 			vege.emit()
 			return

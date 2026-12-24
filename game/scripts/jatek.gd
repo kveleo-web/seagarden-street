@@ -1,0 +1,149 @@
+extends Node
+# A demó gyökere: címkép, menü, szünet, és az 1. fejezet sorrendje.
+# kantin -> átcsúszás -> az autó kívülről -> FLIDA -> ovi -> (otthon) -> ma, a plázában -> vége.
+# Esc / B: szünetmenü. „Vissza a címképhez”: újratölti a jelenetet.
+
+const KANTIN := preload("res://scenes/kantin_01.tscn")
+const ATCSUSZAS := preload("res://scenes/atcsuszas_01.tscn")
+
+var _szin: Node
+var _sotet: ColorRect
+var _menu: Menu
+var _cim: Node2D
+var _fut := false
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_szin = Node.new()
+	_szin.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(_szin)
+	var l := CanvasLayer.new(); l.layer = 20; add_child(l)
+	_sotet = ColorRect.new()
+	_sotet.color = Color(0.03, 0.03, 0.05)
+	_sotet.size = Vector2(480, 270)
+	_sotet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.add_child(_sotet)
+	var ml := CanvasLayer.new(); ml.layer = 30; add_child(ml)
+	_menu = Menu.new()
+	ml.add_child(_menu)
+	_menu.inditas.connect(_indit)
+	_menu.folytatas.connect(_folytat)
+	_menu.fomenu.connect(func(): get_tree().paused = false; get_tree().reload_current_scene())
+	# tesztelésre: index.html#otthon=3 közvetlenül egy jelenettel indul (a játékos nem látja)
+	if OS.has_feature("web"):
+		var h := str(JavaScriptBridge.eval("location.hash")).trim_prefix("#")
+		if h != "":
+			var p := h.split("=")
+			_fut = true
+			_menu.visible = false
+			var n = _uj(p[0])
+			if p.size() > 1:
+				n.feloldas = int(p[1])
+			await _jelenet(n)
+			get_tree().reload_current_scene()
+			return
+	_cimkep()
+
+func _cimkep() -> void:
+	_cim = Node2D.new()
+	_szin.add_child(_cim)
+	var t := Sprite2D.new(); t.texture = load("res://art/fejezet1/auto_taj.png"); t.centered = false; t.scale = Vector2(2, 2); _cim.add_child(t)
+	var k := Sprite2D.new(); k.texture = load("res://art/fejezet1/auto_kocsi.png"); k.centered = false; k.scale = Vector2(2, 2); _cim.add_child(k)
+	var r := ColorRect.new(); r.color = Color(0.03, 0.03, 0.06, 0.35); r.size = Vector2(480, 270); r.mouse_filter = Control.MOUSE_FILTER_IGNORE; _cim.add_child(r)
+	_menu.nyit("cim")
+	Beall.hatterhang("motor", -18.0)
+	await _vilagosit(1.2)
+
+func _unhandled_input(e: InputEvent) -> void:
+	if _fut and e.is_action_pressed("vissza") and not get_tree().paused:
+		get_tree().paused = true
+		_menu.nyit("szunet")
+		get_viewport().set_input_as_handled()
+
+func _folytat() -> void:
+	_menu.visible = false
+	get_tree().paused = false
+
+func _sotetit(t := 0.8) -> void:
+	var tw := create_tween()
+	tw.tween_property(_sotet, "color:a", 1.0, t)
+	await tw.finished
+
+func _vilagosit(t := 0.8) -> void:
+	var tw := create_tween()
+	tw.tween_property(_sotet, "color:a", 0.0, t)
+	await tw.finished
+
+func _indit() -> void:
+	_menu.visible = false
+	_fut = true
+	Beall.csend()
+	await _sotetit(1.0)
+	_cim.queue_free()
+	await _fejezet()
+
+func _jelenet(n: Node) -> Variant:
+	_szin.add_child(n)
+	await _vilagosit(0.9)
+	var e = await n.vege
+	await _sotetit(0.9)
+	Beall.csend()
+	n.queue_free()
+	await get_tree().create_timer(0.4, false).timeout
+	return e
+
+func _fejezet() -> void:
+	# kantin és átcsúszás
+	Beall.hatterhang("zsongas", -10.0)
+	var k := KANTIN.instantiate()
+	_szin.add_child(k)
+	await _vilagosit(1.2)
+	await k.vege
+	Beall.hang("harsanas", -2.0)
+	k.queue_free()
+	var a := ATCSUSZAS.instantiate()
+	a.ismetel = false
+	_szin.add_child(a)
+	Beall.hatterhang("", 0)
+	get_tree().create_timer(7.0, false).timeout.connect(func(): Beall.hatterhang("eso", -14.0))
+	await a.vege
+	await _sotetit(1.4)
+	a.queue_free()
+	Beall.csend()
+	await _jelenet(_uj("auto"))
+	await _jelenet(_uj("flida"))
+	var feloldas := 1
+	var ovi = await _jelenet(_uj("ovi"))
+	if ovi != "jo":
+		var otthon = await _jelenet(_uj("otthon"))
+		feloldas = 2 if otthon == "jo" else 3
+	var j = _uj("jelen")
+	j.feloldas = feloldas
+	await _jelenet(j)
+	_vege()
+
+func _uj(nev: String) -> Node:
+	var n := Node2D.new()
+	n.set_script(load("res://scripts/%s.gd" % nev))
+	return n
+
+func _vege() -> void:
+	_fut = false
+	var v := Node2D.new()
+	v.draw.connect(func():
+		v.draw_rect(Rect2(0, 0, 480, 270), Color(0.03, 0.03, 0.05))
+		var s := "Sea Garden"
+		Iras.rajzol(v, s, Vector2(240 - Iras.szeles(s, 2) / 2, 100), Color("efe6d0"), 2)
+		var s2 := Beall.t("vege1")
+		Iras.rajzol(v, s2, Vector2(240 - Iras.szeles(s2) / 2, 130), Color("a8a090"))
+		var s3 := Beall.sugo("sug_tovabb")
+		Iras.rajzol(v, s3, Vector2(240 - Iras.szeles(s3) / 2, 230), Color("6e6874")))
+	_szin.add_child(v)
+	await _vilagosit(1.2)
+	await get_tree().create_timer(1.0, false).timeout
+	while true:
+		await get_tree().process_frame
+		if Input.is_action_just_pressed("ok") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			break
+	await _sotetit(0.8)
+	get_tree().reload_current_scene()

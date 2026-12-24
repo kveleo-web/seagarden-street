@@ -21,7 +21,7 @@ func _ready() -> void:
 	_run()
 
 func _wait(t: float) -> void:
-	await get_tree().create_timer(t).timeout
+	await get_tree().create_timer(t, false).timeout
 
 func _run() -> void:
 	for i in FALATOK.size():
