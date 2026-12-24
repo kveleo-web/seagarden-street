@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: új szélvédő
+
+- **Mit:** Virág új szélvédő-rajza bekerült ide: `art/referencia/2026-12-24-szelvedo-2.png`. Az első változat megmaradt. A játékban (`game/art/atcsuszas/szelvedo.png`) az új van, a segédképei újragenerálva. Az artifact frissítve, az 1. fejezet lapja az új rajzra hivatkozik. Ezzel az átcsúszás mindhárom képe Virág végleges stílusreferenciája.
+- **Miért:** Virág ebben a chatben elküldte az új szélvédőt („még az utolsó két képet az ubisali szintjére hozom”).
+- **Nyom:** a chatbe feltöltött fájl („sze_lve_do_.png”), 480×270, változatlanul.
+- **Ellenőrzés:** böngészőben képkockákkal ellenőrizve, a tavacska → szélvédő átrajzolódás és az elbóbiskolás is működik.
+
 ## 2026-12-24: Virág csak stílusreferenciát rajzol
 
 - **Mit:** a `docs/PROJEKT.md` Rajzok pontja: Virág öt rajzot ad stílusreferenciának (felnőtt és ovis Bluem, uborka, tavacska, szélvédő). Minden más grafikát Claude készít ebben a stílusban.
