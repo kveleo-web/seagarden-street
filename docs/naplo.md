@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24 — Az autó kívülről: sárga FranChia a naplementében
+
+- **Mit:** új kép, `game/art/fejezet1/auto_kivulrol.png`, 240×135-ös, a játék 2×-re nagyítja. Oldalnézet alacsony kamerából: a sárga FranChia a vizes úton halad a ködös naplemente felé. Csomós, alulról világított felhők, nyárfasor, a távolban a határ, a nap fénye az aszfalton tükröződik. Az ablakokban a család kicsi sziluettje ül: elöl anyu és apu, hátul papa kalapban, középen az elbóbiskoló Bluem piros masnival, a túloldalon nagyi göndör feje. Előtte egy második belső próba is készült (`spr_3a034780`): a táj ott jól sikerült, a közeli figurák nem.
+- **Miért:** Virág szerint a közeli figurák merevek, „nem organikusak a formáid”. Ezért úgy döntöttünk, hogy a jelenetek kis figurásak lesznek, közelit csak a fordulópontokon használunk, és azokhoz Virág vázlata vagy fotó kell. Virág: „sárga franchiánk volt”. A tónus tompa mustár, hogy beleférjen a naplemente ellenfényébe.
+- **Nyom:** Pixelwright `spr_7c836d3f`; nézőkép: `docs/probak/auto_kivulrol_4x.png`.
+- **Ellenőrzés:** a Pixelwright előnézetén. A játékba még nincs bekötve, Virág ítélete még hiányzik.
+
 ## 2026-12-24 — Próba: autóbelső új képi nyelven
 
 - **Mit:** az autóbelső próbaváltozata egy külön Pixelwright-képen (`spr_e62eeb78`). A régi kép érintetlen. Egy színcsaládból készült: szürkületi lilás-kék (`ap` ramp), egy tompa meleg a bőrhöz és az ülésekhez (`am`), és egy korall kiemelés, az előttünk menő kocsi féklámpája (`ak`). A felületek tiszta, éles szélű foltok, a dither csak az égbolt sávhatárain van. Az alakok ellenfényes sziluettek egy formában, fényes peremmel; nagyi és papa sziluettje az oldalablak előtt rajzolódik ki.
