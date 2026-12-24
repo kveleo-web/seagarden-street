@@ -1,7 +1,7 @@
 extends Node2D
 # Pár levél lassan hullik kint, az ablakok mögött. Csak az üvegtáblák közepén, hogy ne kerüljenek a keret elé.
 
-const SZINEK := [Color("c98a3c"), Color("b8643a"), Color("d9a35a")]
+const SZINEK := [Color("9c977e"), Color("8c8872"), Color("aaa58c")]
 const TABLAK := [[34, 96], [104, 166], [174, 236], [244, 306], [314, 376]]
 var _lev: Array = []
 

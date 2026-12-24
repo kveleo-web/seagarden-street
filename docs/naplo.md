@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: hangulat-mérce, kantin Pixelwrightban
+
+- **Mit:** A `docs/PROJEKT.md` új pontja a hangulat-mérce: lépcsőzött légperspektíva, szűk értéktartomány, egy kiemelés, kicsi figura és sok csendes tér, részlet csak elöl, halk tükröződés. A kantin hátterét és Bluem asztalát Pixelwrightban újrarajzoltam: `kantin_hatter` (kint, terem, padló, emberek) és `kantin_asztal` (asztal, tárgyak). Kint köd van, lépcsőzött irodaház- és fasor-sziluettekkel, az üveg előtt négy ködös őszi fa áll. A terem félhomályos, halk fénycsövekkel, a fényes padló halkan tükrözi az üvegfalat. Kevés ember van, kicsi, ellenfényes sziluettek. Bluem asztalán a saláta zöldje az egyetlen kiemelés, a tálca tompább lett. Az ablak mögött hulló levelek ködös színt kaptak (`levelek.gd`). Törölve: `tools/kantin_festo.py`, `tools/kantin_alakok.py`. Bluem még a régi rajz (`tools/bluem_rajz.py`).
+- **Miért:** Virág: a szélvédős kép hangulata „rásülhetne az egész játékra”, „ne a színekre gondolj, de a hangulatra”. Egy másik játék koncepcióképét hozta referenciának („ilyesire gondolok”). Abból csak a módszert vettük át. A mérce beírására és a kantinra: „igen, írd be és kezdd a kantinnal”. A krindzs-szűrő ítélete: „Mehet, de így”, a hangulatot és a módszert vesszük át, a képet nem.
+- **Nyom:** Virág üzenetei ebben a chatben. A referenciakép nem került a repóba.
+- **Ellenőrzés:** Pixelwright-előnézetek. A webes exportban, böngészőben (Playwright) a kantin, a vízfény az asztalon és a vágás az uborkára működik.
+
 ## 2026-12-24: tavacska és szélvédő Pixelwrightban
 
 - **Mit:** A tavacska és a szélvédő képe a Pixelwright stúdióban készült el újra, rétegenként: a „Sea Garden” projekt `tavacska` és `szelvedo` sprite-ja. A tavacska rétegei: meder, kavicsok, halak, fényháló, nap, nád. A szélvédő rétegei: égbolt, kint, autó, eső, belső. Mindkét kép a `game/art/atcsuszas_pa/` mappába került, a rajzolási sorrend- és folttérképeikkel együtt. Az `atcsuszas.gd` már ezeket tölti be. Törölve: `tools/kep_tavacska.py`, `tools/pa_kozos.py`, `tools/pixelart_tisztito.py`, `tools/pixelart_forma.py`.
