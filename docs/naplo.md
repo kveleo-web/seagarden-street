@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: a kantin részletei, a pohár víz
+
+- **Mit:** Bluem tálcája mellé, a fénycsíkba egy pohár víz került. A vízfény ebből indul, a pohár körül sűrűbb. A padló halványan tükrözi az ablakokat. A fák lombja dithereses árnyalást kapott, mint Virág rajzain, és lehullott levelek kerültek a fűre. Kint négy levél lassan hullik (`scripts/levelek.gd`), csak az üvegtáblák közepén. A többi asztalon tányérok és poharak vannak. A sarkok lépcsőzetes ditherrel sötétebbek. A terem színe falatonként egy árnyalatnyit a tenger felé fordul (CanvasModulate a `kantin.gd`-ben). Az artifact frissítve.
+- **Miért:** Virág ebben a chatben: „ez jó irány, de még tekerhetsz tovább rajta”. A krindzs-szűrő ítélete: „Mehet”. Csendes fény- és palettaváltás, nincs csillogás. A vízfénynek a pohár ad okot.
+- **Nyom:** Virág szélvédő-rajzának dither-technikája.
+- **Ellenőrzés:** böngészőben képkockákkal ellenőrizve. A levelek nem kerülnek a keret elé, a vízfény a pohár körül indul.
+
 ## 2026-12-24: a kantin fénye és a vízfény
 
 - **Mit:** a kantin hangulata átdolgozva. Ellenfény van: a belső tér sötét és hűvös, az ablak világít. Az ég és a padló rendezett dither-átmenet, mint Virág szélvédőjén. Az ablakokból meleg fénycsíkok esnek a padlóra a keretek árnyékával, és rávetülnek az asztalokra és az emberekre is. A fény világosít, nem fakít ki. Egy fénycsík éppen Bluem asztalára esik. Ebben a csíkban egy új shader (`shaders/vizfeny.gdshader`) vízfényként hullámzik, falatonként sűrűsödik, és melegből a tenger zöldjébe fordul. Így előre jelzi a tavacskát. Az artifact frissítve.

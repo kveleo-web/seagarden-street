@@ -106,7 +106,13 @@ for i, (p0, p1) in enumerate(PANES):
     assert (crown & trunk).any(), "a korona nem ül a törzsön"
     targy(img, trunk, "6b4a35", outline="3f2b20", light="8a6448")
     ys, xs = np.nonzero(crown)
-    arnyalt(img, crown, xs.mean(), ys.mean(), 13, lmp[0], lmp[1], lmp[2], lmp[3])
+    v = (-(xx - xs.mean()) * 0.6 - (yy - ys.mean()) * 0.8) / 13.0
+    atmenet(img, crown, [lmp[2], lmp[1], lmp[1], lmp[0]], (v + 0.9) / 1.8)   # dither-árnyalás, mint Virágnál
+    img[ndimage.binary_dilation(crown) & ~crown] = C(lmp[3])
+    for _ in range(5):                                     # lehullott levelek a fűben
+        lx, ly = tx + int(rng.integers(-14, 15)), int(rng.integers(124, 137))
+        if p0 + 3 < lx < p1 - 3:
+            img[ly, lx] = C(lmp[int(rng.integers(0, 3))])
     for _ in range(8):                                     # levélcsomók: apró fény-árnyék párok a koronán belül
         k = int(rng.integers(len(xs)))
         px, py = xs[k], ys[k]
@@ -124,6 +130,9 @@ for x0 in range(30, W, 70):
 targy(img, box(0, 138, W, 146), "4f6a6a", light="a8b8a0", dark="2f4448")
 img[box(0, 146, W, 150)] = C("2f4448")
 atmenet(img, box(0, 150, W, H), ["8fa6a2", "7a9290", "647e7e", "56706f"], (yy - 150) / 120.0)
+for x0 in range(32, W, 70):                                # az ablakok tükröződése a fényes padlón
+    tuk = box(x0 + 4, 150, x0 + 64, 176)
+    keverd(img, tuk & (BY < 1 - (yy - 150) / 26.0) & (BY < 0.55), "d3e0dc", 0.25)
 FENY = np.zeros((H, W), bool)                              # az ablakok fénye a padlón (a végén vetül rá mindenre)
 for x0 in range(30, W + 70, 70):
     for y in range(150, H):
@@ -186,7 +195,12 @@ def asztal(gx, ty, n, sc, ulok):
     for k in range(n):                                     # tálcák a szemben ülők előtt
         if ulok[k]:
             px = int(gx + (k - (n - 1) / 2) * lep)
-            img[box(px - 4, ty + 1, px + 4, ty + th)] = C("e8734a")
+            img[box(px - 4, ty + 1, px + 4, ty + th)] = C(rng.choice(["e8734a", "e8734a", "5f8a8a"]))
+            img[box(px - 2, ty + 1, px + 2, ty + 2)] = C("eef2ea")             # tányér
+            if rng.random() < 0.6:                                             # pohár
+                gx2 = px + 5
+                img[box(gx2, ty - 3, gx2 + 2, ty + 1)] = C("a9c8c8")
+                img[ty - 3, gx2] = C("eef2ea")
     for k in range(n):                                     # innenső oldalon, háttal, fél hellyel eltolva
         if ulok[n + k]:
             px = int(gx + (k - (n - 1) / 2) * lep + (lep // 2 if k < n - 1 else -lep // 2)) - fw // 2
@@ -211,6 +225,9 @@ fade = np.clip(1.05 - (yy - 150) / 170.0, 0, 1)
 fm = FENY & (yy >= 146) & (BY < fade)
 feny(img, fm, 1.0)
 feny(img, FENY & (yy >= 146) & ~fm & (BY < fade + 0.25), 0.45)
+d = np.hypot((xx - W / 2) / (W / 2), (yy - H * 0.55) / (H * 0.62))
+for lim, a in ((0.95, 0.14), (1.12, 0.14), (1.3, 0.16)):
+    keverd(img, (d > lim) & (BY < 0.5 + (d - lim) * 2), "14262a", a)
 Image.fromarray(img).save(os.path.join(OUT, "hatter.png"))
 np.save(os.path.join(OUT, "_feny.npy"), FENY)
 
@@ -264,6 +281,17 @@ arnyalt(A, inner, bx - 1, cy - 2, 8, "cfe68a", "9ccb52", "6e9a3a", "4e7a2e")
 A[inner & (sp > 0.9)] = C("e6a3a0")                        # retek
 A[ndimage.binary_dilation(bowl) & ~bowl & ~inner] = C("8a7a4a")
 M |= bowl | inner | ndimage.binary_dilation(bowl)
+# pohár víz a tálca mellett
+gx0, gy0 = 236, 203
+pohar = box(gx0, gy0, gx0 + 5, gy0 + 9)
+A[pohar] = C("b9d6d6"); M |= pohar
+A[box(gx0 + 1, gy0 + 3, gx0 + 4, gy0 + 8)] = C("7fc0bc")          # a víz
+A[box(gx0 + 1, gy0 + 3, gx0 + 4, gy0 + 4)] = C("c8eee6")          # a víz felszíne
+A[box(gx0, gy0 + 1, gx0 + 1, gy0 + 8)] = C("eef6f2")              # fényél
+A[box(gx0 + 4, gy0, gx0 + 5, gy0 + 9)] = C("8aa6a8")
+o = ndimage.binary_dilation(pohar) & ~pohar
+A[o] = C("4f6a6c"); M |= o
+A[box(gx0 + 1, gy0 + 9, gx0 + 8, gy0 + 10)] = C("8e9a92")         # árnyék
 keverd(A, M, "1f3438", 0.30)
 FENY_A = np.zeros((H, W), bool)                             # egy fénycsík éppen Bluem asztalára esik
 for y in range(top0, H):

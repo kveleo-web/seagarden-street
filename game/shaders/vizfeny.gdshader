@@ -6,6 +6,7 @@ shader_type canvas_item;
 uniform float erosseg : hint_range(0.0, 1.0) = 0.0;
 uniform vec2 origin = vec2(132.0, 204.0);
 uniform vec2 meret = vec2(178.0, 30.0);
+const vec2 POHAR = vec2(238.0, 212.0);   // a pohár víz: innen indul a vízfény
 
 float bayer4(vec2 p) {
 	int x = int(mod(p.x, 4.0));
@@ -23,7 +24,8 @@ void fragment() {
 	        + sin(p.y * 0.47 - t * 0.8 + 1.4 * sin(p.x * 0.23 + t * 0.5));
 	float vonal = 1.0 - smoothstep(0.0, 0.4, abs(c));
 	// a vonalak élesek; az erősséggel a minta sűrűsödik (rendezett dither), nem fénylik
-	float mutat = bent && vonal > 0.45 && erosseg * 1.15 > bayer4(p) ? 1.0 : 0.0;
+	float kozel = 1.0 - clamp(distance(p * vec2(1.0, 2.2), POHAR * vec2(1.0, 2.2)) / 70.0, 0.0, 1.0);  // a pohár körül sűrűbb
+	float mutat = bent && vonal > 0.45 && erosseg * (0.55 + 0.9 * kozel) > bayer4(p) ? 1.0 : 0.0;
 	vec3 meleg = vec3(1.0, 0.94, 0.76);
 	vec3 tenger = vec3(0.62, 0.96, 0.86);
 	COLOR = vec4(mix(meleg, tenger, erosseg), 0.6 * mutat);
