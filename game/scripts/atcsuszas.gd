@@ -4,11 +4,11 @@ extends ColorRect
 # A végén kis szünet, aztán elölről (előnézethez), vagy a nyitányban jelez, hogy vége.
 
 const UBORKA := preload("res://art/atcsuszas_pa/uborka.png")   # pixelartként újraépítve (tools/kep_uborka.py)
-const TAVACSKA := preload("res://art/atcsuszas/tavacska.png")
+const TAVACSKA := preload("res://art/atcsuszas_pa/tavacska.png")
 const SZELVEDO := preload("res://art/atcsuszas/szelvedo.png")
 # a rajzolási sorrend és a folt-kép (tools/rajzolasi_sorrend.py)
-const TAVACSKA_FOLT := preload("res://art/atcsuszas/tavacska_folt.png")
-const TAVACSKA_SORREND := preload("res://art/atcsuszas/tavacska_sorrend.png")
+const TAVACSKA_FOLT := preload("res://art/atcsuszas_pa/tavacska_folt.png")
+const TAVACSKA_SORREND := preload("res://art/atcsuszas_pa/tavacska_sorrend.png")
 const SZELVEDO_FOLT := preload("res://art/atcsuszas/szelvedo_folt.png")
 const SZELVEDO_SORREND := preload("res://art/atcsuszas/szelvedo_sorrend.png")
 const SZELVEDO_SZET_FOLT := preload("res://art/atcsuszas/szelvedo_szet_folt.png")
