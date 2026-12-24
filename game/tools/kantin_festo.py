@@ -59,12 +59,32 @@ def arnyalt(dst, m, cx, cy, r, light, mid, dark, outline):
     dst[m & (v < -0.35)] = C(dark)
     dst[ndimage.binary_dilation(m) & ~m] = C(outline)
 
+BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + 0.5) / 16.0
+BY = np.tile(BAYER, (H // 4 + 1, W // 4 + 1))[:H, :W]
+
+def atmenet(dst, m, cols, t):
+    """Rendezett dither-átmenet több szín között (mint Virág szélvédőjén). t: 0..1 tömb."""
+    n = len(cols) - 1
+    v = np.clip(t, 0, 1) * n
+    i = np.minimum(v.astype(int), n - 1)
+    f = v - i
+    pick = np.where(f > BY, i + 1, i)
+    for k, c in enumerate(cols):
+        dst[m & (pick == k)] = C(c)
+
+def keverd(dst, m, hexcol, a):
+    dst[m] = (dst[m].astype(float) * (1 - a) + C(hexcol).astype(float) * a).astype(np.uint8)
+
+def feny(dst, m, k):
+    """Meleg napfény: világosít, de a szín telítettsége megmarad (nem fakít ki)."""
+    v = dst[m].astype(float)
+    dst[m] = np.clip(v * (1 + 0.32 * k) + np.array([34, 20, -4]) * k, 0, 255).astype(np.uint8)
+
 img = np.zeros((H, W, 3), np.uint8)
 
 # --- kint: borús ég, fű, őszi fák
-img[:] = C("dfe6e1")
-img[box(0, 40, W, 70)] = C("e7ece8")                    # az ég felül világosabb
-targy(img, box(0, 120, W, 140), "9aa88a", light="b2bf9f")
+atmenet(img, box(0, 0, W, 140), ["b9cdd0", "d3e0dc", "e9eadc", "f3e6c4"], (yy - 40) / 92.0)   # borús ég, a láthatáron megtörő nap
+atmenet(img, box(0, 120, W, 140), ["b2bf9f", "9aa88a", "7f8f6f"], (yy - 120) / 20.0)
 img[box(0, 120, W, 121)] = C("7f8f6f")
 TONUS = {"b8643a": ("d08050", "b8643a", "8e4a2a", "5e3020"), "d9a35a": ("ecc27a", "d9a35a", "b07e3c", "6e4c26"),
          "c98a3c": ("e0a65a", "c98a3c", "9c6a2a", "5e3e1c"), "8a8f58": ("a6ab70", "8a8f58", "6a6e42", "40442a")}
@@ -94,26 +114,34 @@ for i, (p0, p1) in enumerate(PANES):
             img[py, px] = C(lmp[0]); img[py + 1, px] = C(lmp[2])
 
 # --- terem: mennyezet, lámpák, ablakkeret, parapet, padló
-img[box(0, 0, W, 36)] = C("d3d9d2")
-img[box(0, 35, W, 36)] = C("bfc8c1")
+atmenet(img, box(0, 0, W, 36), ["3f5a5e", "567273", "7a908c"], yy / 36.0)
 for (y0, y1, w, step, off) in [(8, 13, 40, 96, 20), (22, 28, 50, 120, 0)]:
     for x0 in range(off, W + 60, step):
-        targy(img, box(x0, y0, x0 + w, y1), "eef2ea", outline="aab5b0", dark="d9e0d6")
-targy(img, box(0, 36, W, 42), "6f8582", light="8d9a96", dark="4f6464")
+        targy(img, box(x0, y0, x0 + w, y1), "c9d6cf", outline="2f4448", dark="a9bab4")
+targy(img, box(0, 36, W, 42), "3f5a5e", dark="2a3e42")
 for x0 in range(30, W, 70):
-    targy(img, box(x0 - 2, 42, x0 + 2, 138), "6f8582", outline="3f5050", light="8d9a96", dark="4f6464")
-targy(img, box(0, 138, W, 146), "6f8582", light="8d9a96", dark="4f6464")
-img[box(0, 146, W, 150)] = C("4f6464")
-img[box(0, 150, W, H)] = C("b8c2bc")
+    targy(img, box(x0 - 2, 42, x0 + 2, 138), "3f5a5e", outline="24363a", light="7f9a8f")
+targy(img, box(0, 138, W, 146), "4f6a6a", light="a8b8a0", dark="2f4448")
+img[box(0, 146, W, 150)] = C("2f4448")
+atmenet(img, box(0, 150, W, H), ["8fa6a2", "7a9290", "647e7e", "56706f"], (yy - 150) / 120.0)
+FENY = np.zeros((H, W), bool)                              # az ablakok fénye a padlón (a végén vetül rá mindenre)
+for x0 in range(30, W + 70, 70):
+    for y in range(150, H):
+        t = (y - 150) / 120.0
+        a = x0 + 8 + t * 50 + (y - 150) * 0.5             # a fény jobbra-előre esik, a keretek árnyékával
+        b = x0 + 58 + t * 62 + (y - 150) * 0.5
+        FENY[y, int(a):int(b)] = True
+_sp = np.random.default_rng(7).random((H, W))
+img[(yy >= 150) & (_sp < 0.035)] = (img[(yy >= 150) & (_sp < 0.035)].astype(float) * 0.86).astype(np.uint8)
 vx, vy = 240, 60
 for k in range(-14, 15):                                   # csempe: perspektivikus fugák
     x_b = 240 + k * 46
     for y in range(150, H):
         x = int(round(vx + (x_b - vx) * (y - vy) / (H - vy)))
         if 0 <= x < W:
-            img[y, x] = C("a9b4ae")
+            img[y, x] = (img[y, x].astype(float) * 0.9).astype(np.uint8)
 for y in (156, 165, 177, 193, 214, 241):
-    img[box(0, y, W, y + 1)] = C("a9b4ae")
+    img[y] = (img[y].astype(float) * 0.9).astype(np.uint8)
 
 # --- pult jobbra hátul
 targy(img, box(394, 122, W, 150), "aab5b0", outline="5f7774", dark="8d9a96")
@@ -173,7 +201,18 @@ asztal(190, 158, 2, 0.75, [1, 0, 1, 1])
 asztal(320, 160, 3, 0.75, [1, 1, 1, 0, 1, 1])
 asztal(30, 188, 2, 1.0, [1, 1, 0, 1])
 asztal(448, 188, 2, 1.0, [1, 0, 1, 1])
+# ellenfény: a belső tér sötét és hűvös, csak az ablak és a fénycsíkok világítanak
+uveg = box(0, 42, W, 138)
+for x0 in range(30, W, 70):
+    uveg &= ~box(x0 - 3, 42, x0 + 3, 138)
+uveg &= ~box(392, 96, W, 154)
+keverd(img, ~uveg, "1f3438", 0.34)
+fade = np.clip(1.05 - (yy - 150) / 170.0, 0, 1)
+fm = FENY & (yy >= 146) & (BY < fade)
+feny(img, fm, 1.0)
+feny(img, FENY & (yy >= 146) & ~fm & (BY < fade + 0.25), 0.45)
 Image.fromarray(img).save(os.path.join(OUT, "hatter.png"))
+np.save(os.path.join(OUT, "_feny.npy"), FENY)
 
 # --- elöl: Bluem asztala (átlátszó réteg)
 A = np.zeros((H, W, 3), np.uint8)
@@ -225,6 +264,13 @@ arnyalt(A, inner, bx - 1, cy - 2, 8, "cfe68a", "9ccb52", "6e9a3a", "4e7a2e")
 A[inner & (sp > 0.9)] = C("e6a3a0")                        # retek
 A[ndimage.binary_dilation(bowl) & ~bowl & ~inner] = C("8a7a4a")
 M |= bowl | inner | ndimage.binary_dilation(bowl)
+keverd(A, M, "1f3438", 0.30)
+FENY_A = np.zeros((H, W), bool)                             # egy fénycsík éppen Bluem asztalára esik
+for y in range(top0, H):
+    a = 176 + (y - top0) * 0.5
+    FENY_A[y, int(a):int(a + 66)] = True
+fm = FENY_A & M & lapm
+feny(A, FENY_A & M & (yy < top1 + 5), 0.6)
 RGBA = np.dstack([A, (M * 255).astype(np.uint8)])
 Image.fromarray(RGBA, "RGBA").save(os.path.join(OUT, "asztal.png"))
 print("kész")

@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-24: a kantin fénye és a vízfény
+
+- **Mit:** a kantin hangulata átdolgozva. Ellenfény van: a belső tér sötét és hűvös, az ablak világít. Az ég és a padló rendezett dither-átmenet, mint Virág szélvédőjén. Az ablakokból meleg fénycsíkok esnek a padlóra a keretek árnyékával, és rávetülnek az asztalokra és az emberekre is. A fény világosít, nem fakít ki. Egy fénycsík éppen Bluem asztalára esik. Ebben a csíkban egy új shader (`shaders/vizfeny.gdshader`) vízfényként hullámzik, falatonként sűrűsödik, és melegből a tenger zöldjébe fordul. Így előre jelzi a tavacskát. Az artifact frissítve.
+- **Miért:** Virág ebben a chatben: „ennél legyen sokkal jobb és misztikusabb a grafika”. A krindzs-szűrő ítélete: „Mehet, de így”. A misztikum fényből és színből jön (`CLAUDE.md`: mágikus jelenség alapból csendes átmenet). Nincs csillogás, glow, köd vagy villanás, a vízfény vonalai éles pixelek.
+- **Nyom:** Virág szélvédő- és tavacska-rajza (dither-átmenetek, a víz alatti fényháló).
+- **Ellenőrzés:** böngészőben képkockákkal ellenőrizve. A vízfény az első falatnál alig látszik, a negyediknél jól kivehető. A fénybe kerülő figurák színe megmarad.
+
 ## 2026-12-24: a fák nem esnek szét
 
 - **Mit:** a kantin ablaka mögött minden fa egy darab: a korona egyetlen összefüggő forma, és ráül a törzsre. Ablakonként egy fa áll, így egyik se lóg át a másikon vagy a keret mögé. A `tools/kantin_festo.py` ellenőrzi, és megáll, ha egy korona szétesik, vagy nem ér a törzshöz. Az artifact frissítve.
