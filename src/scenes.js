@@ -107,6 +107,7 @@ async function explore(engine, player, { minX = 24, maxX = 456, speed = 46, hots
       if (hitHot) {
         engine.input.clickTargetX = null;
         curV = 0; walking = false;
+        engine.hotspots = [];
         engine.setHint("");
         player.setAnim(idleAnim, 1.45);
         player.flip = hitHot.x < player.x;
@@ -115,6 +116,7 @@ async function explore(engine, player, { minX = 24, maxX = 456, speed = 46, hots
           engine.hotspots = [];
           return;
         }
+        engine.hotspots = hotspots;
         engine.setHint(hintKey);
         continue;
       }
@@ -125,6 +127,7 @@ async function explore(engine, player, { minX = 24, maxX = 456, speed = 46, hots
     if (acted && near) {
       engine.input.clickTargetX = null;
       curV = 0; walking = false;
+      engine.hotspots = [];
       engine.setHint("");
       player.setAnim(idleAnim, 1.45);
       player.flip = near.x < player.x;
@@ -133,6 +136,7 @@ async function explore(engine, player, { minX = 24, maxX = 456, speed = 46, hots
         engine.hotspots = [];
         return;
       }
+      engine.hotspots = hotspots;
       engine.setHint(hintKey);
     }
   }
@@ -498,7 +502,7 @@ export async function sceneIroda(engine, state) {
   zsofi.setTimeline([[12, 1.3, 0.4], [13, 0.5, 0.15], [14, 0.9, 0.25], [13, 0.45, 0.12]]);
   const bluem = engine.addActor({
     id: "bluem", sheet: "bluem_felnott", fw: 36, fh: 64,
-    x: 68, y: 254, flip: false, z: 22, blinkFrame: 10,
+    x: 68, y: 254, flip: false, z: 22, headH: 68, blinkFrame: 10,
   });
 
   let liftReadoutT = 0;
@@ -601,6 +605,9 @@ export async function sceneIroda(engine, state) {
           } else {
             await engine.say(marci, "i_marci_after_silent");
           }
+          // Unspoken thought after the exchange (cool thought bubble, turning slightly away)
+          bluem.flip = true;
+          await engine.say(bluem, "i_marci_b_thought", { thought: true, maxW: 118 });
           // Desktop praise toast to Marci for last night's 23:14 fix
           sound.play("beep");
           engine.sayHandle(null, "i_marci_praise", { plaque: true, anchor: { x: 116, y: 152 }, auto: 2.6, draft: false });

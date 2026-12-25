@@ -47,7 +47,7 @@ const FONT_BASE = {
   d: ["0001", "0111", "1001", "1001", "1001", "0111"],
   e: ["0000", "0110", "1001", "1111", "1000", "0111"],
   f: ["0011", "0100", "1110", "0100", "0100", "0100"],
-  g: ["0000", "0111", "1001", "0111", "0001", "0110"],
+  g: ["0000", "0111", "1001", "1001", "0111", "0001", "0110"],
   h: ["1000", "1110", "1001", "1001", "1001", "1001"],
   i: ["01", "00", "01", "01", "01", "01"],
   j: ["001", "000", "001", "001", "101", "010"],
@@ -842,6 +842,7 @@ export class Engine {
       foreign: !!opt.foreign,
       plaque: !!opt.plaque,
       whisper: !!opt.whisper,
+      thought: !!opt.thought,
       pitchMul: opt.pitchMul ?? (actor && actor.fh <= 46 ? 1.18 : 1.0),
       draft: opt.draft !== undefined ? opt.draft : isDraft(key),
       anchor: opt.anchor || null,
@@ -948,7 +949,7 @@ export class Engine {
       const sk = Math.min(1, b.slideT / 0.14);
       const slideOff = Math.round((1 - (1 - Math.pow(1 - sk, 3))) * 3);
       let x = Math.floor(Math.max(5, Math.min(VW - 5 - w, ax - w / 2)));
-      let y = Math.floor(Math.max(5, ay - h - (b.plaque ? 0 : 4) + slideOff));
+      let y = Math.floor(Math.max(5, ay - h - (b.plaque ? 0 : (b.thought ? 8 : 4)) + slideOff));
 
       // Anti-overlap collision resolution (up to 4 passes)
       for (let pass = 0; pass < 4; pass++) {
@@ -980,9 +981,9 @@ export class Engine {
         continue;
       }
 
-      const bg = b.plaque ? "#21262e" : (b.foreign ? "#d4d0c6" : "#f2ecdc");
-      const fg = b.plaque ? "#f2e8cf" : (b.foreign ? "#4e4a56" : "#24202c");
-      const rim = b.plaque ? "#737c86" : "#24202c";
+      const bg = b.plaque ? "#21262e" : (b.thought ? "#e4e8ee" : (b.foreign ? "#d4d0c6" : "#f2ecdc"));
+      const fg = b.plaque ? "#f2e8cf" : (b.thought ? "#3a4250" : (b.foreign ? "#4e4a56" : "#24202c"));
+      const rim = b.plaque ? "#737c86" : (b.thought ? "#5a6676" : "#24202c");
 
       ctx.fillStyle = "rgba(10,14,20,0.34)";
       ctx.fillRect(x + 1, y + 2, w, h);
@@ -994,12 +995,22 @@ export class Engine {
       ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
 
       if (!b.plaque && b.actor) {
-        ctx.fillStyle = rim;
-        ctx.fillRect(tailX - 2, y + h, 5, 1);
-        ctx.fillRect(tailX - 1, y + h + 1, 3, 2);
-        ctx.fillStyle = bg;
-        ctx.fillRect(tailX - 1, y + h - 1, 3, 2);
-        ctx.fillRect(tailX, y + h + 1, 1, 1);
+        if (b.thought) {
+          // Two tiny trailing thought-bubble dots
+          ctx.fillStyle = rim;
+          ctx.fillRect(tailX - 1, y + h + 2, 3, 3);
+          ctx.fillStyle = bg;
+          ctx.fillRect(tailX, y + h + 3, 1, 1);
+          ctx.fillStyle = rim;
+          ctx.fillRect(tailX, y + h + 6, 2, 2);
+        } else {
+          ctx.fillStyle = rim;
+          ctx.fillRect(tailX - 2, y + h, 5, 1);
+          ctx.fillRect(tailX - 1, y + h + 1, 3, 2);
+          ctx.fillStyle = bg;
+          ctx.fillRect(tailX - 1, y + h - 1, 3, 2);
+          ctx.fillRect(tailX, y + h + 1, 1, 1);
+        }
       }
 
       if (b.draft) {

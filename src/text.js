@@ -111,6 +111,7 @@ export const TEXT = {
   i_marci_reply_sharp: ["Akkor írj másikat.", "Write your own then."],
   i_marci_after_sharp: ["…Oké.", "…Okay."],
   i_marci_after_silent: ["Na jó.", "Whatever."],
+  i_marci_b_thought: ["Ilyet bárki generáltat két perc alatt…", "Anyone can generate this in two minutes…"],
   i_marci_praise: ["Köszi Marci, szuper gyors volt! — Quality", "Thanks Marci, super fast fix! — Quality"],
 
   // --- Átcsúszás · 1988 határátkelő ---
