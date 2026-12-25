@@ -78,6 +78,11 @@ További tizenöt kép (2026-12-25). Virág közben ezt írta: „legyen misztik
 - **Sárkányok a párás város fölött** (két kép): a hatalmas dolog csak egy árnyalattal sötétebb az égnél, elöl egy sötét domb és egy apró ember. Senki nem reagál rá. A néni ködalakja és a gyárkémények ezt követik.
 - **Faház színes ég alatt:** az ég négy sávja egymásra rétegzett, kerek foltok; egyetlen meleg pont, az ablak.
 - **Aggódó arc nagy szemekkel, felemás árnyékkal:** a szemöldök íve és az arcot átlósan kettévágó árnyék elég az érzéshez.
+- **Paprika a deszkán:** egy fehér fénycsík, sakktáblás átmenet a sötétbe, a deszka erezete rövid, vízszintes vonásokból. Az uborkához és a konyhai közelképekhez.
+- **Gombák sötétben:** csak a megvilágított oldal látszik, a szár elvész a feketében. Kis tárgyakhoz esti jelenetben.
+- **Ló és lovas két színből, repedt oszlop:** a mozgást a körvonal adja; a repedés a felület formáját követi, nem lóg le róla.
+- **Oszlop a lomb előtt:** a fény felőli oldal világos, a másik három lépésben sötétedik; a háttér lombja egyetlen sötét folt, csak a széle leveles.
+- Nem veszünk át: kártyakeret, sebzésszöveg.
 
 ## Emberforma, 1. rész (Virág, 2026-12-25)
 
