@@ -184,7 +184,7 @@ func _dolog(d: Dictionary, dt: float) -> void:
 			if not d.volt and x < orr - 6.0:
 				if _emel > 13.0:
 					d.volt = true
-				elif x > orr - 34.0 and _all <= 0.0 and _seb2 > 0.0:      # megtorpan, fúj egyet; onnan is át lehet ugratni
+				elif x > orr - 34.0 and _all <= 0.0 and _seb2 > 0.0 and _emel <= 0.0 and _vy == 0.0:      # megtorpan, fúj egyet; onnan is át lehet ugratni
 					_all = 0.9
 					_seb2 = 0.0
 					_ut -= 3.0

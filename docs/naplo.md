@@ -9,7 +9,9 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 - Mélység: aki lejjebb áll, közelebb van, és ő takar (`_melyseg`). A figurák útvonalat kaphatnak (`utvonal`), így a nyaralóban az asztal elé kerülnek, nem mennek bele.
 - Az étkezőben Bluem akkora, mint a többi ülő vendég (`tools/figurak.js`, `lep: .81`).
 - Az élfény a régi, eltérő hátterű figurákat is egységesebbé teszi, mert mind ugyanazt az árnyalót kapja.
-- Homokvár: az alkar a rajz három sávjával fut ki a képből, nem kiálló hegyes folttal.
+- Homokvár: a lapátot markoló kéz új, Virág fotója alapján: a hüvelykujj a nyélen fekszik, a mutatóujj a nyél alá görbül, a többi ujjnak a hegye látszik, a kézfej a csuklóba keskenyedik. Az alkar ugyanazzal a három sávval fut ki a képből.
+- Puszta: a póni ugrás közben már nem torpan meg; a bokor lombcsomókból áll, a karám kézzel ácsolt, a szürkemarhák szarva látszik.
+- Nyaraló: Uwe nem indul el, amíg Bluem egy tárggyal foglalkozik.
 - Javítva: a kirakódarabok füle kilógott a saját képéből, és ettől összeomlott a böngészős játék.
 
 **Miért:** Virág: „Legyenek ellenfényben élfények a spriteokon, fizikának megfelelően”, „a karakterek godotban a térben megfelelően tudjanak járni”, „maradjon karbantartható a kód”, „kantinban Bluem akkora legyen, mint mások”.

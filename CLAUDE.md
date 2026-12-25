@@ -37,6 +37,8 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - A felismerhető kollégák (Bence, Viki, Dóra, Edit, Asztrid, Gogger/Gogu) azonosító részleteit nyilvánosság előtt át kell írni. A Mounjaro-részlet kimarad (Virág, 2026-12-23). A repó privát.
 - **Testvér (Virág, 2026-12-25):** Bluem sosem akart testvért, és anyu sem akart neki. A „ha lenne tesód” mondatot csak papa és nagyi mondja; Bluem és anyu nem felel rá.
 - **Ingrid, Heidi, Ute, Uwe (Virág, 2026-12-25):** csak németül beszélnek, kedvesek Bluemmel, de igazán semmibe sem veszik be.
+- **A játék célja (Virág, 2026-12-25):** izgalmas point and click adventure egy egyszerű élet nehéz lelki kalandjairól (`docs/PROJEKT.md`). Lelki kórképre soha nincs szöveges utalás, az élmény viszont ott van. A sikerek is kellenek, nem csak a kudarcok.
+- **Kéz, test, tárgy fotó alapján (Virág, 2026-12-25):** Claude magától keres mintát (Virág képei, fotók, a játék saját jól sikerült tárgyai), és ahhoz igazít. Virág nem mikromenedzsel, a hibát nem neki kell megtalálnia.
 - **Folyamatos önellenőrzés (Virág, 2026-12-25):** minden szcénában sok aktiválható dolog; a saját rajzot mindig vesd össze a küldött referenciákkal (anatómia, egységes stílus, összefüggő és logikus formák), és a hibát szólás nélkül javítsd.
 - A Plum Street Eleven külön, élő projekt (`kveleo-web/PaprikaCombat-Repo`). Ehhez a repóhoz nem nyúlsz, csak olvashatod.
 

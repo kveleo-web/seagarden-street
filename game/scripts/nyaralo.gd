@@ -205,10 +205,10 @@ func _fut() -> void:
 	_fecsegnek()
 	while not (_indul and jatekos != null and not _foglalt):
 		await get_tree().process_frame
-	await var_(1.2)
-	_foglalt = true
+	_foglalt = true      # innentől nem kezdhet új dologba
 	elenged()
 	sugo("")
+	await var_(1.2)
 	await _indulas()
 
 func _volt(mit: String) -> void:

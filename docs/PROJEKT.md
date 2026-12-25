@@ -1,5 +1,7 @@
 # Seagarden Street — projektleírás
 
+**Mi ez a játék (Virág, 2026-12-25):** izgalmas point and click adventure egy egyszerű élet nehéz lelki kalandjairól. Egy egyke, vidéki, a rendszerváltás előtt született lány felnő, és Budapesten él: szerelmi, szociális és munkahelyi kudarcokkal és sikerekkel. Az élmények mögött cPTSD és autizmus áll, de a játék ezt sosem mondja ki: nincs rá szó, célzás, magyarázat. Az érzékelés és a helyzetek mondják el (mit hall, mi túl hangos vagy túl színes, mit nem ért a többiek közt, mi marad benne).
+
 **Állapot (2026-12-23):** a Godot 4.8-projekt elindult (`game/`). Az első darab az 1. fejezet átcsúszása (uborka, tavacska, szélvédő, elbóbiskolás) Virág három rajzából. Előnézet artifactként: https://claude.ai/artifact/3QDuxAraezcAvh6zptaEVb
 
 ## Honnan jön
