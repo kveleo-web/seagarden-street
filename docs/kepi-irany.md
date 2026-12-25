@@ -73,6 +73,8 @@ További tizenöt kép (2026-12-25). Virág közben ezt írta: „legyen misztik
 - **Számos tábla** („csak simplán jó”, nem követelmény): négy szín, dupla keret, pöttyös fal. Kaputelefonhoz, lifthez.
 - **Vulkán:** négy szín elég egy egész tájhoz; a kitörés csak ritkuló pöttyökből áll.
 - **Róka kabátban:** két-három lapos folt az arcon, a gallér világos széle keretezi. Közelképekhez.
+- **Arc közelről, oldalra néző szemekkel:** az érzést a tekintet iránya adja. Egy fénycsík az orron, egy árnyékfolt az arc szélén, a haj három barnából, hegyes tincsekben.
+- **Sötét alak, csak a széle világít:** az arcból semmi nem látszik. Terv: papa és nagyi közelképe a bántó mondatnál így sötétül el, és ebben a körvonalban nő szarv.
 
 ## Emberforma, 1. rész (Virág, 2026-12-25)
 
