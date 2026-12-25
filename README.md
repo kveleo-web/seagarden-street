@@ -10,16 +10,16 @@ A Plum Street Eleven sztorijából induló **Sea Garden** játék Antigravity-f�
 ## Irányítás
 
 - **Séta / elfordulás:** `←` / `→`, `A` / `D`, kattintás a képernyőn, vagy kontroller D-pad / bal kar
-- **Interakció / megszólalás / tovább:** `Space`, `Enter`, `E`, kattintás, vagy kontroller `A`
+- **Interakció / megszólalás / falat / gáz:** `Space`, `Enter`, `E`, kattintás, vagy kontroller `A`
 - **Szünet / Beállítások (HU / EN, hangerő, szövegtempó):** `Esc`, vagy kontroller `Start` / `B`
 
-A címképen a `Jelenetek` menüből bármelyik helyszínre (beleértve a esti lakást és az 1987-es badacsonyi intermezzót) közvetlenül is be lehet ugrani. A buborékok jobb felső sarkában látható apró tompa sárga pötty vázlatszöveget jelöl Virág saját átírásához.
+A címképen a `Jelenetek` menüből bármelyik helyszínre közvetlenül be lehet ugrani. A szövegbuborékok jobb felső sarkában látható apró tompa sárga pötty vázlatszöveget jelöl Virág saját átírásához.
 
 ## Mappák
 
 - `src/` — moduláris JS motor (`text.js`, `audio.js`, `engine.js`, `timing.js`, `scenes.js`, `main.js`, `index.html`)
-- `art/referencia/` — Virág 5 eredeti referenciaképe
-- `art/scenes/` — 480×270 palettázott háttér- és előtérképek (valamint a 3 átcsúszási referencia kompakt változata)
-- `art/sprites/` — pixelfigura sprite sheetek (automatikus 1-komponensű összefüggőség-ellenőrzéssel)
-- `tools/` — `pixelize_scenes.py`, `make_sprites.py`, `build_singlefile.py`, `verify_playthrough.py`
+- `art/referencia/` — Virág 5 eredeti referenciaképe (archiválva)
+- `art/scenes/` — 480×270 hangulatosított, élénk akcentusos palettázott hátterek és előtér-maszkok
+- `art/sprites/` — sweet-spot (`36×64` / `28×44`) pixelfigura sprite sheetek 6 képkockás sétaciklusokkal, pislogással és másodlagos mozgással
+- `tools/` — `pixelize_scenes.py`, `extract_sprites.py`, `build_singlefile.py`, `verify_playthrough.py`
 - `dist/index.html` — önálló, egyfájlos build (`python3 tools/build_singlefile.py`)

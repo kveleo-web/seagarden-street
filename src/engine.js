@@ -1,4 +1,4 @@
-// Sea Garden — 480x270 pixelart motor (Canvas 2D, egész pixeles rács, éles rajz)
+// Sea Garden — 480x270 organikus pixelart motor (Canvas 2D, egész pixeles rács)
 import { getText, isDraft } from "./text.js";
 import { sound } from "./audio.js";
 
@@ -90,6 +90,7 @@ const FONT_BASE = {
   "–": ["0000", "0000", "0000", "1111", "0000", "0000"],
   "—": ["00000", "00000", "00000", "11111", "00000", "00000"],
   "/": ["001", "001", "010", "010", "100", "100"],
+  "|": ["1", "1", "1", "1", "1", "1"],
   "(": ["01", "10", "10", "10", "10", "01"],
   ")": ["10", "01", "01", "01", "01", "10"],
   "'": ["1", "1", "0", "0", "0", "0"],
@@ -102,10 +103,11 @@ const FONT_BASE = {
   "…": ["00000", "00000", "00000", "00000", "00000", "10101"],
   "←": ["0000", "0010", "0100", "1111", "0100", "0010"],
   "→": ["0000", "0100", "0010", "1111", "0010", "0100"],
+  "_": ["0000", "0000", "0000", "0000", "0000", "1111"],
+  "©": ["01110", "10001", "10111", "10100", "10001", "01110"],
   " ": ["00", "00", "00", "00", "00", "00"],
 };
 
-// Diacritic map: [baseChar, accentType] ("acute", "umlaut", "dacute")
 const DIACRITICS = {
   "á": ["a", "acute"], "é": ["e", "acute"], "í": ["i", "acute"], "ó": ["o", "acute"], "ú": ["u", "acute"],
   "ö": ["o", "umlaut"], "ü": ["u", "umlaut"], "ä": ["a", "umlaut"],
@@ -120,7 +122,7 @@ function glyphInfo(ch) {
   const base = d ? d[0] : ch;
   const rows = FONT_BASE[base] || FONT_BASE["?"];
   const w = rows[0].length;
-  const isLower = base >= "a" && base <= "z" || base === "ß" || ch === "," || ch === ";" || ch === "„";
+  const isLower = (base >= "a" && base <= "z") || base === "ß" || ch === "," || ch === ";" || ch === "„";
   return { rows, w, isLower, accent: d ? d[1] : null, isUpper: !isLower };
 }
 
@@ -158,7 +160,7 @@ export function drawPixelText(ctx, str, x, y, color, scale = 1) {
     const ch = str[i];
     const { rows, w, isLower, accent } = glyphInfo(ch);
     const hasDotlessI = ch === "í";
-    const rowOff = rows.length === 5 ? 1 : 0; // align cap height smoothly with lowercase
+    const rowOff = rows.length === 5 ? 1 : 0;
     for (let ry = 0; ry < rows.length; ry++) {
       if (hasDotlessI && ry === 0) continue;
       const r = rows[ry];
@@ -169,7 +171,7 @@ export function drawPixelText(ctx, str, x, y, color, scale = 1) {
       }
     }
     if (accent) {
-      const ay = isLower ? (ch === "í" ? cy : cy) : cy - scale;
+      const ay = isLower ? cy : cy - scale;
       const mid = Math.floor(w / 2);
       if (accent === "acute") {
         ctx.fillRect(cx + mid * scale, ay + scale, scale, scale);
@@ -185,6 +187,91 @@ export function drawPixelText(ctx, str, x, y, color, scale = 1) {
       }
     }
     cx += (w + 1) * scale;
+  }
+}
+
+// --- Diegetic non-numeric memory motif icons (Pause & End screens — ZERO scores/XP!) ---
+const MOTIF_ORDER = ["piano", "perfume", "shutter", "glass_echo", "footer", "flida_jar", "cucumber_bite"];
+const MOTIF_ICONS = {
+  piano: [
+    "1111111",
+    "1010101",
+    "1010101",
+    "1111111",
+    "1111111",
+    "1000001",
+    "1111111",
+  ],
+  perfume: [
+    "0011100",
+    "0001000",
+    "0111110",
+    "1000001",
+    "1011101",
+    "1000001",
+    "0111110",
+  ],
+  shutter: [
+    "1111111",
+    "1000001",
+    "1111111",
+    "1000001",
+    "1111111",
+    "1000001",
+    "1111111",
+  ],
+  glass_echo: [
+    "1111111",
+    "1001001",
+    "1010001",
+    "1000101",
+    "1001001",
+    "1000001",
+    "1111111",
+  ],
+  footer: [
+    "1111111",
+    "1000001",
+    "1011101",
+    "1000001",
+    "1111111",
+    "1111111",
+    "1111111",
+  ],
+  flida_jar: [
+    "0111110",
+    "0101010",
+    "0111110",
+    "1000001",
+    "1010101",
+    "1000001",
+    "0111110",
+  ],
+  cucumber_bite: [
+    "0011100",
+    "0100010",
+    "1001001",
+    "1010101",
+    "1001001",
+    "0100010",
+    "0011100",
+  ],
+};
+
+export function drawMotifStrip(ctx, motifs, y) {
+  const gap = 14;
+  const totalW = MOTIF_ORDER.length * 7 + (MOTIF_ORDER.length - 1) * (gap - 7);
+  let x = Math.floor(VW / 2 - totalW / 2);
+  for (const key of MOTIF_ORDER) {
+    const lit = motifs && motifs.has(key);
+    const grid = MOTIF_ICONS[key];
+    ctx.fillStyle = lit ? "#d9b060" : "rgba(104,116,124,0.38)";
+    for (let ry = 0; ry < grid.length; ry++) {
+      for (let rx = 0; rx < grid[ry].length; rx++) {
+        if (grid[ry][rx] === "1") ctx.fillRect(x + rx, y + ry, 1, 1);
+      }
+    }
+    x += gap;
   }
 }
 
@@ -213,6 +300,7 @@ class InputManager {
   constructor(canvas) {
     this.canvas = canvas;
     this.keys = new Set();
+    this.pointerDown = false;
     this.justAction = false;
     this.justBack = false;
     this.justUp = false;
@@ -245,10 +333,14 @@ class InputManager {
     window.addEventListener("keyup", (e) => {
       this.keys.delete(e.code);
     });
-    window.addEventListener("blur", () => this.keys.clear());
+    window.addEventListener("blur", () => {
+      this.keys.clear();
+      this.pointerDown = false;
+    });
 
     canvas.addEventListener("pointerdown", (e) => {
       sound.unlock();
+      this.pointerDown = true;
       const r = canvas.getBoundingClientRect();
       const px = Math.floor(((e.clientX - r.left) / r.width) * VW);
       const py = Math.floor(((e.clientY - r.top) / r.height) * VH);
@@ -257,6 +349,9 @@ class InputManager {
       this.clickTargetX = px;
       this.clickRaw = true;
       this.justAction = true;
+    });
+    window.addEventListener("pointerup", () => {
+      this.pointerDown = false;
     });
   }
 
@@ -285,7 +380,20 @@ class InputManager {
     if (cur.right && !p.right) { this.justRight = true; this.turnTriggered = true; }
     this.padLeft = cur.left;
     this.padRight = cur.right;
+    this.padA = cur.a;
     this.padPrev = cur;
+  }
+
+  holdingDrive() {
+    return (
+      this.keys.has("ArrowRight") ||
+      this.keys.has("KeyD") ||
+      this.keys.has("Space") ||
+      this.keys.has("Enter") ||
+      this.pointerDown ||
+      !!this.padRight ||
+      !!this.padA
+    );
   }
 
   dir() {
@@ -342,7 +450,7 @@ class InputManager {
   }
 }
 
-// --- Particle effects (rain, leaves, steam) ---
+// --- Organic particle effects (rain w/ wind gusts, leaves, curling steam, puddle splashes, warm motes) ---
 class FxLayer {
   constructor(kind, rects, count, colors) {
     this.kind = kind;
@@ -355,21 +463,61 @@ class FxLayer {
     const r = this.rects[Math.floor(Math.random() * this.rects.length)];
     const col = this.colors[Math.floor(Math.random() * this.colors.length)];
     if (this.kind === "rain") {
-      return { r, x: r.x + Math.random() * r.w, y: randY ? r.y + Math.random() * r.h : r.y - 4, vx: -18 - Math.random() * 14, vy: 110 + Math.random() * 45, len: 4 + Math.floor(Math.random() * 4), col };
+      return { r, x: r.x + Math.random() * r.w, y: randY ? r.y + Math.random() * r.h : r.y - 4, vx: -18 - Math.random() * 14, vy: 112 + Math.random() * 48, len: 4 + Math.floor(Math.random() * 4), col };
     } else if (this.kind === "leaf") {
       return { r, x: r.x + Math.random() * r.w, y: randY ? r.y + Math.random() * r.h : r.y, vx: 6 + Math.random() * 8, vy: 10 + Math.random() * 8, ph: Math.random() * 6.28, col };
+    } else if (this.kind === "splash") {
+      return { r, x: r.x + Math.random() * r.w, y: r.y + Math.random() * r.h, life: randY ? Math.random() : 0, maxLife: 0.34 + Math.random() * 0.24, col };
+    } else if (this.kind === "mote") {
+      return {
+        r,
+        x: r.x + Math.random() * r.w,
+        y: r.y + Math.random() * r.h,
+        vx: (Math.random() - 0.5) * 4,
+        vy: -2.2 - Math.random() * 3.0,
+        ph: Math.random() * 6.28,
+        life: randY ? Math.random() : 0,
+        maxLife: 4.0 + Math.random() * 4.0,
+        col,
+      };
     } else {
-      return { r, x: r.x + r.w * 0.5 + (Math.random() - 0.5) * r.w * 0.6, y: r.y + r.h - Math.random() * (randY ? r.h : 2), vx: (Math.random() - 0.5) * 4, vy: -8 - Math.random() * 8, life: randY ? Math.random() : 0, col };
+      // curling steam wisp
+      return {
+        r,
+        x: r.x + r.w * 0.5 + (Math.random() - 0.5) * r.w * 0.55,
+        y: r.y + r.h - Math.random() * (randY ? r.h : 2),
+        vx: (Math.random() - 0.5) * 3,
+        vy: -7.5 - Math.random() * 6.5,
+        ph: Math.random() * 6.28,
+        life: randY ? Math.random() : 0,
+        col,
+      };
     }
   }
   update(dt, time) {
+    const gust = this.kind === "rain" ? Math.sin(time * 0.7) * 14 : 0;
     for (let i = 0; i < this.items.length; i++) {
       const p = this.items[i];
-      p.x += p.vx * dt;
+      if (this.kind === "splash") {
+        p.life += dt;
+        if (p.life >= p.maxLife) this.items[i] = this._spawn(false);
+        continue;
+      }
+      if (this.kind === "mote") {
+        p.x += (p.vx + Math.sin(time * 0.9 + p.ph) * 4.5) * dt;
+        p.y += (p.vy + Math.cos(time * 0.6 + p.ph) * 2.0) * dt;
+        p.life += dt;
+        if (p.life > p.maxLife || p.y < p.r.y - 4 || p.x < p.r.x - 4 || p.x > p.r.x + p.r.w + 4) {
+          this.items[i] = this._spawn(false);
+        }
+        continue;
+      }
+      p.x += (p.vx + gust) * dt;
       p.y += p.vy * dt;
       if (this.kind === "leaf") p.x += Math.sin(time * 2.1 + p.ph) * 8 * dt;
       if (this.kind === "steam") {
-        p.life += dt * 0.45;
+        p.x += Math.sin(time * 2.6 + p.ph + p.life * 4.2) * 5.2 * dt;
+        p.life += dt * 0.44;
         if (p.life > 1 || p.y < p.r.y) this.items[i] = this._spawn(false);
       } else {
         if (p.y > p.r.y + p.r.h) this.items[i] = this._spawn(false);
@@ -380,16 +528,36 @@ class FxLayer {
   }
   draw(ctx) {
     for (const p of this.items) {
-      ctx.fillStyle = p.col;
       const ix = Math.floor(p.x);
       const iy = Math.floor(p.y);
+      if (this.kind === "splash") {
+        const k = p.life / p.maxLife;
+        const span = 1 + Math.floor(k * 5);
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, (1 - k) * 0.72);
+        ctx.fillStyle = p.col;
+        ctx.fillRect(ix - Math.floor(span / 2), iy, span, 1);
+        ctx.restore();
+        continue;
+      }
+      if (this.kind === "mote") {
+        const k = p.life / p.maxLife;
+        const fade = Math.sin(Math.min(1, k) * Math.PI);
+        ctx.save();
+        ctx.globalAlpha = fade * 0.75;
+        ctx.fillStyle = p.col;
+        ctx.fillRect(ix, iy, 1, 1);
+        ctx.restore();
+        continue;
+      }
+      ctx.fillStyle = p.col;
       if (ix < p.r.x || ix > p.r.x + p.r.w || iy < p.r.y || iy > p.r.y + p.r.h) continue;
       if (this.kind === "rain") {
-        for (let k = 0; k < p.len; k++) ctx.fillRect(ix - Math.floor(k * 0.2), iy + k, 1, 1);
+        for (let k = 0; k < p.len; k++) ctx.fillRect(ix - Math.floor(k * 0.25), iy + k, 1, 1);
       } else if (this.kind === "leaf") {
         ctx.fillRect(ix, iy, 2, 1);
       } else {
-        if (p.life < 0.9) ctx.fillRect(ix, iy, p.life > 0.4 ? 2 : 1, 1);
+        if (p.life < 0.92) ctx.fillRect(ix, iy, p.life > 0.38 ? 2 : 1, 1);
       }
     }
   }
@@ -412,34 +580,27 @@ export class Engine {
 
     this.time = 0;
     this.lastTs = 0;
-    this.fade = 1.0;        // 0 = clear, 1 = opaque darkColor
+    this.fade = 1.0;
     this.fadeColor = "#0d1a1e";
 
     this.bg = null;
     this.fg = null;
     this.actors = [];
     this.fx = [];
-    this.overlays = [];     // custom draw(ctx, time) callbacks
+    this.overlays = [];
     this.bubbles = [];
     this.hint = "";
     this.hintKey = "";
     this.hotspots = [];
-    this.reflectY = null;   // if set, draw subtle broken horizontal scanline reflection below this Y
-    this.fogDissolve = null;// { imgA, imgB, progress, fogA, fogB }
-    this.caustics = 0;      // 0..1 water caustics on canteen table
+    this.reflectY = null;
+    this.caustics = 0;
     this.paused = false;
     this.inMenu = false;
     this.onPauseRequest = null;
+    this.motifs = new Set();
 
     this._frameResolvers = [];
     this._loop = this._loop.bind(this);
-    this._pixelCache = new Map();
-    this._dissolveCanvas = document.createElement("canvas");
-    this._dissolveCanvas.width = VW;
-    this._dissolveCanvas.height = VH;
-    this._dissolveCtx = this._dissolveCanvas.getContext("2d");
-    this._dissolveOut = this._dissolveCtx.createImageData(VW, VH);
-
     requestAnimationFrame(this._loop);
   }
 
@@ -460,7 +621,6 @@ export class Engine {
     this.bubbles = [];
     this.hotspots = [];
     this.reflectY = null;
-    this.fogDissolve = null;
     this.caustics = 0;
     this.hintKey = "";
     this.hint = "";
@@ -481,30 +641,45 @@ export class Engine {
     this.hint = key ? this.t(key) : "";
   }
 
-  addActor({ id, sheet, fw, fh, x, y, flip = false, frame = 0, frames = [0, 1], fps = 1.6, z = 10, headH = null, footOff = 2 }) {
+  addActor({ id, sheet, fw, fh, x, y, flip = false, frame = 0, frames = [0, 1], fps = 1.6, z = 10, headH = null, footOff = 2, blinkFrame = null }) {
     const a = {
       id,
       img: this.assets[sheet],
       fw, fh,
       x, y,
+      vx: 0,
       flip,
       frame,
       anim: frames,
       animIdx: 0,
-      animT: Math.random() * 0.5,
+      animT: Math.random() * 0.45,
+      timeline: null,
+      tlIdx: 0,
+      tlWait: 0,
       fps,
       z,
       footOff,
-      headH: headH ?? (fh === 40 ? 34 : 52),
+      headH: headH ?? (fh <= 46 ? 37 : 56),
+      blinkFrame,
+      blinkWait: 2.8 + Math.random() * 3.8,
+      blinkT: 0,
       visible: true,
       shadow: true,
       setAnim(list, newFps = 6) {
-        if (this.anim === list) return;
+        if (this.timeline === null && this.anim === list && this.fps === newFps) return;
+        this.timeline = null;
         this.anim = list;
         this.animIdx = 0;
         this.animT = 0;
         this.fps = newFps;
         this.frame = list[0];
+      },
+      setTimeline(steps) {
+        this.timeline = steps;
+        this.anim = null;
+        this.tlIdx = 0;
+        this.frame = steps[0][0];
+        this.tlWait = steps[0][1] + (steps[0][2] ? (Math.random() * 2 - 1) * steps[0][2] : 0);
       },
     };
     this.actors.push(a);
@@ -542,24 +717,42 @@ export class Engine {
     this.fade = target;
   }
 
-  async walkTo(actor, targetX, speed = 42, idleAnim = [0, 1], walkAnim = [2, 3, 4, 5]) {
+  async walkTo(actor, targetX, speed = 44, idleAnim = [0, 1], walkAnim = [2, 3, 4, 5, 6, 7]) {
     if (Math.abs(targetX - actor.x) < 1) return;
     actor.flip = targetX < actor.x;
-    actor.setAnim(walkAnim, 6.5);
-    let stepT = 0;
-    while (Math.abs(targetX - actor.x) > 1.2) {
+    actor.timeline = null;
+    actor.anim = null;
+    let idx = 0;
+    actor.frame = walkAnim[0];
+    let distAcc = 0;
+    let curV = 0;
+    const stepPerFrame = walkAnim.length >= 6 ? 4.6 : 6.4;
+    const contactA = 0;
+    const contactB = walkAnim.length >= 6 ? 3 : Math.floor(walkAnim.length / 2);
+
+    while (Math.abs(targetX - actor.x) > 0.8) {
       const dt = await this.nextFrame();
-      const dir = targetX > actor.x ? 1 : -1;
-      actor.x += dir * speed * dt;
-      if ((dir > 0 && actor.x > targetX) || (dir < 0 && actor.x < targetX)) actor.x = targetX;
-      stepT += dt;
-      if (stepT > 0.34) {
-        stepT = 0;
-        sound.play("step");
+      const diff = targetX - actor.x;
+      const dir = diff > 0 ? 1 : -1;
+      const dist = Math.abs(diff);
+      // Smooth ease-in acceleration & ease-out braking near destination
+      const desiredV = dist < 14 ? Math.max(12, speed * (dist / 14)) : speed;
+      const accel = desiredV > curV ? 260 : 340;
+      if (curV < desiredV) curV = Math.min(desiredV, curV + accel * dt);
+      else curV = Math.max(desiredV, curV - accel * dt);
+      const move = Math.min(dist, curV * dt);
+      actor.x += dir * move;
+      distAcc += move;
+      if (distAcc >= stepPerFrame) {
+        distAcc -= stepPerFrame;
+        idx = (idx + 1) % walkAnim.length;
+        actor.frame = walkAnim[idx];
+        if (idx === contactA || idx === contactB) sound.play("step");
       }
     }
     actor.x = targetX;
-    actor.setAnim(idleAnim, 1.8);
+    actor.vx = 0;
+    actor.setAnim(idleAnim, 1.5);
   }
 
   sayHandle(actor, key, opt = {}) {
@@ -572,12 +765,15 @@ export class Engine {
       total: text.length,
       shown: opt.instant ? text.length : 0,
       lastSfx: 0,
+      pauseT: 0,
+      slideT: 0,
       alpha: 0,
       auto: opt.auto ?? -1,
       waitTimer: 0,
       foreign: !!opt.foreign,
       plaque: !!opt.plaque,
       whisper: !!opt.whisper,
+      pitchMul: opt.pitchMul ?? (actor && actor.fh <= 46 ? 1.18 : 1.0),
       draft: opt.draft !== undefined ? opt.draft : isDraft(key),
       anchor: opt.anchor || null,
       skippable: opt.skippable !== false,
@@ -604,84 +800,26 @@ export class Engine {
     return this.sayHandle(actor, key, opt).promise;
   }
 
-  _getPixels(name) {
-    if (this._pixelCache.has(name)) return this._pixelCache.get(name);
-    const img = this.assets[name];
-    const c = document.createElement("canvas");
-    c.width = VW; c.height = VH;
-    const cx = c.getContext("2d");
-    cx.drawImage(img, 0, 0, VW, VH);
-    const data = cx.getImageData(0, 0, VW, VH).data;
-    this._pixelCache.set(name, data);
-    return data;
-  }
-
-  _renderFogDissolve(ctx, d) {
-    const a = this._getPixels(d.imgA);
-    const b = this._getPixels(d.imgB);
-    const out = this._dissolveOut.data;
-    const p = d.progress;
-    const mixK = Math.max(0, Math.min(1, (p - 0.35) / 0.3));
-    const smMix = mixK * mixK * (3 - 2 * mixK);
-    const fr = d.fogA[0] + (d.fogB[0] - d.fogA[0]) * smMix;
-    const fg = d.fogA[1] + (d.fogB[1] - d.fogA[1]) * smMix;
-    const fb = d.fogA[2] + (d.fogB[2] - d.fogA[2]) * smMix;
-
-    const qoRaw = Math.max(0, Math.min(1, p / 0.44));
-    const qo = qoRaw * qoRaw * (3 - 2 * qoRaw);
-    const qiRaw = Math.max(0, Math.min(1, (p - 0.56) / 0.44));
-    const qi = qiRaw * qiRaw * (3 - 2 * qiRaw);
-    const first = p < 0.5;
-
-    for (let y = 0; y < VH; y++) {
-      const row = (y & 3) * 4;
-      for (let x = 0; x < VW; x++) {
-        const idx = (y * VW + x) * 4;
-        const bayer = (BAYER4[row + (x & 3)] + 0.5) / 16.0;
-        if (first) {
-          const r = a[idx], g = a[idx + 1], bl = a[idx + 2];
-          const lum = (r * 0.299 + g * 0.587 + bl * 0.114) / 255.0;
-          let f = Math.max(0, Math.min(1, qo * 1.62 - lum * 0.62));
-          f = Math.max(0, Math.min(1, Math.floor(f * 4 + bayer) / 4));
-          out[idx] = r + (fr - r) * f;
-          out[idx + 1] = g + (fg - g) * f;
-          out[idx + 2] = bl + (fb - bl) * f;
-          out[idx + 3] = 255;
-        } else {
-          const r = b[idx], g = b[idx + 1], bl = b[idx + 2];
-          const lum = (r * 0.299 + g * 0.587 + bl * 0.114) / 255.0;
-          let f = 1 - Math.max(0, Math.min(1, qi * 1.62 - lum * 0.62));
-          f = Math.max(0, Math.min(1, Math.floor(f * 4 + bayer) / 4));
-          out[idx] = r + (fr - r) * f;
-          out[idx + 1] = g + (fg - g) * f;
-          out[idx + 2] = bl + (fb - bl) * f;
-          out[idx + 3] = 255;
-        }
-      }
-    }
-    this._dissolveCtx.putImageData(this._dissolveOut, 0, 0);
-    ctx.drawImage(this._dissolveCanvas, 0, 0);
-  }
-
   _drawCaustics(ctx, strength, time) {
     if (strength <= 0.01) return;
-    const x0 = 176, y0 = 204, x1 = 266, y1 = 231;
-    const t = time * 1.05;
-    const mr = Math.round(255 + (158 - 255) * strength);
-    const mg = Math.round(240 + (245 - 240) * strength);
-    const mb = Math.round(194 + (219 - 194) * strength);
-    ctx.fillStyle = `rgba(${mr},${mg},${mb},0.62)`;
+    const x0 = 152, y0 = 204, x1 = 328, y1 = 231;
+    const t = time * 1.15;
+    const mr = Math.round(210 + (116 - 210) * strength);
+    const mg = Math.round(248 + (242 - 248) * strength);
+    const mb = Math.round(230 + (226 - 230) * strength);
+    ctx.fillStyle = `rgba(${mr},${mg},${mb},${Math.min(0.82, 0.42 + strength * 0.36)})`;
+    const halfSpread = 40 + strength * 68;
     for (let y = y0; y < y1; y++) {
-      const left = 186 - (y - 204) * 0.44;
-      const right = left + 70;
+      const cx = 238 + (y - 204) * 0.4;
+      const left = Math.max(x0, Math.floor(cx - halfSpread));
+      const right = Math.min(x1, Math.ceil(cx + halfSpread));
       const row = (y & 3) * 4;
-      for (let x = Math.floor(left); x < Math.ceil(right); x++) {
-        if (x < x0 || x > x1) continue;
+      for (let x = left; x < right; x++) {
         const c = Math.sin(x * 0.30 + t + 1.6 * Math.sin(y * 0.55 - t * 0.7))
                 + Math.sin(y * 0.45 - t * 0.8 + 1.3 * Math.sin(x * 0.22 + t * 0.5));
-        const line = 1 - Math.min(1, Math.abs(c) / 0.42);
-        if (line > 0.42) {
-          const dx = (x - 274) / 86;
+        const line = 1 - Math.min(1, Math.abs(c) / 0.44);
+        if (line > 0.38) {
+          const dx = (x - 274) / (76 + strength * 40);
           const dy = (y - 214) / 38;
           const near = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy));
           const bayer = (BAYER4[row + (x & 3)] + 0.5) / 16.0;
@@ -695,7 +833,8 @@ export class Engine {
 
   _drawActor(ctx, a, alpha = 1, flipY = false) {
     if (!a.visible || !a.img) return;
-    const sx = a.frame * a.fw;
+    const renderFrame = a.blinkT > 0 && a.blinkFrame !== null ? a.blinkFrame : a.frame;
+    const sx = renderFrame * a.fw;
     const drawX = Math.floor(a.x - a.fw / 2);
     const drawY = Math.floor(a.y - (a.fh - a.footOff));
     ctx.save();
@@ -703,16 +842,17 @@ export class Engine {
     if (flipY) {
       ctx.translate(drawX + (a.flip ? a.fw : 0), Math.floor(a.y * 2 - drawY));
       ctx.scale(a.flip ? -1 : 1, -1);
-      // Simple broken scanline reflection bands
       for (let band = 0; band < a.fh; band += 2) {
         const wave = Math.round(Math.sin(this.time * 2.5 + band * 0.45) * 1.1);
         ctx.drawImage(a.img, sx, band, a.fw, 2, wave, band, a.fw, 2);
       }
     } else {
       if (a.shadow) {
-        ctx.fillStyle = "rgba(18,22,28,0.34)";
-        const sw = a.fh === 40 ? 12 : 16;
-        ctx.fillRect(Math.floor(a.x - sw / 2), Math.floor(a.y - 1), sw, 3);
+        const sw = a.fh <= 46 ? 14 : 18;
+        ctx.fillStyle = "rgba(12,16,22,0.24)";
+        ctx.fillRect(Math.floor(a.x - sw / 2) - 1, Math.floor(a.y - 1), sw + 2, 3);
+        ctx.fillStyle = "rgba(10,14,20,0.38)";
+        ctx.fillRect(Math.floor(a.x - sw / 2) + 2, Math.floor(a.y - 1), sw - 4, 2);
       }
       if (a.flip) {
         ctx.translate(drawX + a.fw, drawY);
@@ -734,37 +874,36 @@ export class Engine {
       const h = b.lines.length * lh + padY * 2 - 1;
       const ax = b.anchor ? b.anchor.x : (b.actor ? b.actor.x : VW / 2);
       const ay = b.anchor ? b.anchor.y : (b.actor ? b.actor.y - b.actor.headH - 4 : 90);
+      // Cubic ease-out vertical slide-in (+3px -> 0px)
+      const sk = Math.min(1, b.slideT / 0.14);
+      const slideOff = Math.round((1 - (1 - Math.pow(1 - sk, 3))) * 3);
       const x = Math.floor(Math.max(5, Math.min(VW - 5 - w, ax - w / 2)));
-      const y = Math.floor(Math.max(5, ay - h - (b.plaque ? 0 : 4)));
+      const y = Math.floor(Math.max(5, ay - h - (b.plaque ? 0 : 4) + slideOff));
       const tailX = Math.floor(Math.max(x + 5, Math.min(x + w - 6, ax)));
 
       ctx.save();
       ctx.globalAlpha = b.whisper ? b.alpha * 0.78 : b.alpha;
 
       if (b.whisper) {
-        // Bare atmospheric murmur text (Badacsony "…forma-1…") — no clunky box!
-        drawPixelText(ctx, b.text, x + padX + 1, y + padY + 1, "rgba(38,32,26,0.55)");
-        drawPixelText(ctx, b.text, x + padX, y + padY, "#efe6cf");
+        drawPixelText(ctx, b.text, x + padX + 1, y + padY + 1, "rgba(28,24,20,0.62)");
+        drawPixelText(ctx, b.text, x + padX, y + padY, "#f2e6c8");
         ctx.restore();
         continue;
       }
 
-      const bg = b.plaque ? "#28232e" : (b.foreign ? "#d6d2c8" : "#f2ecdc");
-      const fg = b.plaque ? "#efe6d0" : (b.foreign ? "#5c5762" : "#28232e");
-      const rim = b.plaque ? "#6d6574" : "#2a2430";
+      const bg = b.plaque ? "#21262e" : (b.foreign ? "#d4d0c6" : "#f2ecdc");
+      const fg = b.plaque ? "#f2e8cf" : (b.foreign ? "#4e4a56" : "#24202c");
+      const rim = b.plaque ? "#737c86" : "#24202c";
 
-      // Soft drop shadow
-      ctx.fillStyle = "rgba(14,18,22,0.3)";
+      ctx.fillStyle = "rgba(10,14,20,0.34)";
       ctx.fillRect(x + 1, y + 2, w, h);
 
-      // Rounded-corner 1px pixel box
       ctx.fillStyle = rim;
       ctx.fillRect(x + 1, y, w - 2, h);
       ctx.fillRect(x, y + 1, w, h - 2);
       ctx.fillStyle = bg;
       ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
 
-      // Speech tail
       if (!b.plaque && b.actor) {
         ctx.fillStyle = rim;
         ctx.fillRect(tailX - 2, y + h, 5, 1);
@@ -774,13 +913,11 @@ export class Engine {
         ctx.fillRect(tailX, y + h + 1, 1, 1);
       }
 
-      // Subtle muted gold draft dot (top-right corner) for Virag's rewrites
       if (b.draft) {
         ctx.fillStyle = "#c9a65a";
         ctx.fillRect(x + w - 4, y + 2, 2, 2);
       }
 
-      // Revealed text
       let rem = Math.floor(b.shown);
       for (let i = 0; i < b.lines.length; i++) {
         const line = b.lines[i];
@@ -802,10 +939,17 @@ export class Engine {
     this.input.pollGamepad();
     if (!this.paused) this.time += dt;
 
-    // Update actors
     if (!this.paused) {
       for (const a of this.actors) {
-        if (a.anim && a.anim.length > 1) {
+        if (a.timeline && a.timeline.length > 0) {
+          a.tlWait -= dt;
+          if (a.tlWait <= 0) {
+            a.tlIdx = (a.tlIdx + 1) % a.timeline.length;
+            const st = a.timeline[a.tlIdx];
+            a.frame = st[0];
+            a.tlWait = Math.max(0.06, st[1] + (st[2] ? (Math.random() * 2 - 1) * st[2] : 0));
+          }
+        } else if (a.anim && a.anim.length > 1) {
           a.animT += dt;
           if (a.animT >= 1 / a.fps) {
             a.animT = 0;
@@ -813,19 +957,44 @@ export class Engine {
             a.frame = a.anim[a.animIdx];
           }
         }
+        // Independent organic quiet eye-blinks while resting on idle frames 0 or 1
+        if (a.blinkFrame !== null) {
+          if (a.blinkT > 0) {
+            a.blinkT = Math.max(0, a.blinkT - dt);
+          } else if (a.frame === 0 || a.frame === 1) {
+            a.blinkWait -= dt;
+            if (a.blinkWait <= 0) {
+              a.blinkT = 0.11;
+              a.blinkWait = 3.2 + Math.random() * 3.6;
+            }
+          }
+        }
       }
       for (const f of this.fx) f.update(dt, this.time);
 
-      // Update speech bubbles
       const spd = this.textSpeed();
+      const tempoScale = 28 / spd;
       for (let i = this.bubbles.length - 1; i >= 0; i--) {
         const b = this.bubbles[i];
-        b.alpha = Math.min(1, b.alpha + dt * 7);
+        b.alpha = Math.min(1, b.alpha + dt * 8);
+        b.slideT += dt;
         if (b.shown < b.total) {
-          b.shown = Math.min(b.total, b.shown + dt * spd);
-          if (Math.floor(b.shown) - b.lastSfx >= 3 && !b.whisper) {
-            b.lastSfx = Math.floor(b.shown);
-            sound.play("letter");
+          if (b.pauseT > 0) {
+            b.pauseT -= dt;
+          } else {
+            const prevIdx = Math.floor(b.shown);
+            b.shown = Math.min(b.total, b.shown + dt * spd);
+            const curIdx = Math.floor(b.shown);
+            if (curIdx > prevIdx) {
+              const ch = b.text[curIdx - 1];
+              if (ch === ",") b.pauseT = 0.10 * tempoScale;
+              else if (ch === "." || ch === "!" || ch === "?") b.pauseT = 0.19 * tempoScale;
+              else if (ch === "…" || ch === "—") b.pauseT = 0.16 * tempoScale;
+              if (curIdx - b.lastSfx >= 3 && !b.whisper && ch !== " ") {
+                b.lastSfx = curIdx;
+                sound.play("letter", { pitchMul: b.pitchMul });
+              }
+            }
           }
         } else if (b.auto >= 0) {
           b.waitTimer += dt;
@@ -848,27 +1017,21 @@ export class Engine {
       }
     }
 
-    // Pause toggle only during gameplay (never over title/options/scene menus)
     if (!this.inMenu && this.onPauseRequest && this.input.consumeBack()) {
       this.onPauseRequest();
     }
 
-    // --- Render 480x270 frame ---
     const ctx = this.ctx;
-    ctx.fillStyle = "#0d1a1e";
+    ctx.fillStyle = "#0d161d";
     ctx.fillRect(0, 0, VW, VH);
 
-    if (this.fogDissolve) {
-      this._renderFogDissolve(ctx, this.fogDissolve);
-    } else if (this.bg && this.assets[this.bg]) {
+    if (this.bg && this.assets[this.bg]) {
       ctx.drawImage(this.assets[this.bg], 0, 0, VW, VH);
     }
 
-    // Pre-actor overlays (e.g., FLIDA glass echo, canteen water caustics)
     if (this.caustics > 0) this._drawCaustics(ctx, this.caustics, this.time);
     for (const fn of this.overlays) fn(ctx, this.time, "back");
 
-    // Subtle wet-surface broken reflections below reflectY
     const sorted = [...this.actors].sort((a, b) => a.z - b.z || a.y - b.y);
     if (this.reflectY !== null) {
       for (const a of sorted) {
@@ -876,52 +1039,51 @@ export class Engine {
       }
     }
 
-    // Draw background actors (z < 20)
     for (const a of sorted) if (a.z < 20) this._drawActor(ctx, a);
-
-    // Optional foreground mask (e.g. BOMIDO storefront glass mullions so Bluem steps inside!)
     if (this.fg && this.assets[this.fg]) {
       ctx.drawImage(this.assets[this.fg], 0, 0, VW, VH);
     }
-
-    // Draw foreground actors (z >= 20)
     for (const a of sorted) if (a.z >= 20) this._drawActor(ctx, a);
-
-    // Particle FX
     for (const f of this.fx) f.draw(ctx);
 
-    // Quiet hotspot indicator dots (zero neon/bounce!)
+    // Subtle breathing 5x5 warm-amber/ivory focus brackets on active hotspots
     for (const h of this.hotspots) {
       if (h.active && !h.done) {
         const pulse = 0.55 + 0.35 * Math.sin(this.time * 2.8);
+        const hx = Math.floor(h.x);
+        const hy = Math.floor(h.iy);
         ctx.save();
         ctx.globalAlpha = pulse;
-        ctx.fillStyle = "#2a2430";
-        ctx.fillRect(Math.floor(h.x - 2), Math.floor(h.iy - 2), 5, 5);
-        ctx.fillStyle = "#efe6d0";
-        ctx.fillRect(Math.floor(h.x - 1), Math.floor(h.iy - 1), 3, 3);
+        ctx.fillStyle = "#181c24";
+        ctx.fillRect(hx - 3, hy - 3, 7, 7);
+        ctx.fillStyle = "#f2d896";
+        ctx.fillRect(hx - 2, hy - 2, 2, 1);
+        ctx.fillRect(hx - 2, hy - 2, 1, 2);
+        ctx.fillRect(hx + 1, hy - 2, 2, 1);
+        ctx.fillRect(hx + 2, hy - 2, 1, 2);
+        ctx.fillRect(hx - 2, hy + 2, 2, 1);
+        ctx.fillRect(hx - 2, hy + 1, 1, 2);
+        ctx.fillRect(hx + 1, hy + 2, 2, 1);
+        ctx.fillRect(hx + 2, hy + 1, 1, 2);
+        ctx.fillStyle = "#f8f0dc";
+        ctx.fillRect(hx, hy, 1, 1);
         ctx.restore();
       }
     }
 
-    // Speech bubbles
     this._drawBubbles(ctx);
-
-    // Subtle top/bottom UI overlays (title/menu/end/options)
     for (const fn of this.overlays) fn(ctx, this.time, "front");
 
-    // Quiet minimal bottom-center hint bar (only when active)
     if (this.hint) {
       const tw = measureText(this.hint);
       const hx = Math.floor(VW / 2 - tw / 2);
       ctx.save();
-      ctx.fillStyle = "rgba(18,22,26,0.58)";
+      ctx.fillStyle = "rgba(12,16,22,0.68)";
       ctx.fillRect(hx - 6, VH - 16, tw + 12, 12);
-      drawPixelText(ctx, this.hint, hx, VH - 13, "#dfd7c4");
+      drawPixelText(ctx, this.hint, hx, VH - 13, "#e4dcc6");
       ctx.restore();
     }
 
-    // Fade curtain
     if (this.fade > 0.005) {
       ctx.save();
       ctx.globalAlpha = Math.min(1, this.fade);
@@ -930,11 +1092,9 @@ export class Engine {
       ctx.restore();
     }
 
-    // Blit crisp nearest-neighbor to display canvas
     this.dctx.imageSmoothingEnabled = false;
     this.dctx.drawImage(this.buf, 0, 0, this.display.width, this.display.height);
 
-    // Advance scene coroutines
     if (!this.paused) {
       const list = this._frameResolvers;
       this._frameResolvers = [];

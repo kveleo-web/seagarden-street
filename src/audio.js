@@ -1,4 +1,4 @@
-// Sea Garden — egyszerű, halk procedurális WebAudio hangtér (külső fájl nélkül)
+// Sea Garden — organikus procedurális WebAudio hangtér (külső fájl nélkül)
 
 class SoundEngine {
   constructor() {
@@ -8,6 +8,8 @@ class SoundEngine {
     this.ambientNode = null;
     this.ambientGain = null;
     this.ambientName = null;
+    this.motorOsc = null;
+    this.motorFilt = null;
     this.timerId = null;
     this.unlocked = false;
   }
@@ -65,6 +67,17 @@ class SoundEngine {
     this.ambientNode = null;
     this.ambientGain = null;
     this.ambientName = null;
+    this.motorOsc = null;
+    this.motorFilt = null;
+  }
+
+  setMotorSpeed(k) {
+    if (!this.ctx || !this.motorOsc || !this.motorFilt) return;
+    const clamped = Math.max(0.6, Math.min(2.8, k));
+    const freq = 42 + (clamped - 0.6) * 11.8;
+    const cutoff = 95 + (clamped - 0.6) * 48;
+    this.motorOsc.frequency.setTargetAtTime(freq, this.ctx.currentTime, 0.12);
+    this.motorFilt.frequency.setTargetAtTime(cutoff, this.ctx.currentTime, 0.12);
   }
 
   setAmbient(name) {
@@ -128,25 +141,26 @@ class SoundEngine {
       osc.connect(filt).connect(g).connect(out);
       osc.start();
       nodes.push(osc);
-      makeNoise(280, 0.4, 0.09);
-      out.gain.setTargetAtTime(0.6, ctx.currentTime, 0.6);
+      this.motorOsc = osc;
+      this.motorFilt = filt;
+      makeNoise(280, 0.4, 0.10);
+      out.gain.setTargetAtTime(0.62, ctx.currentTime, 0.5);
     } else if (name === "clock") {
       makeNoise(350, 0.4, 0.03);
       out.gain.setTargetAtTime(0.6, ctx.currentTime, 0.4);
       this.timerId = setInterval(() => {
         if (!this.ctx || this.ambientName !== "clock") return;
-        this._tone(2400, 0.014, 0.025, "triangle");
+        this._tone(2400 + (Math.random() - 0.5) * 90, 0.014, 0.025, "triangle");
       }, 1000);
     } else if (name === "drip") {
       makeNoise(650, 0.4, 0.05);
       out.gain.setTargetAtTime(0.6, ctx.currentTime, 0.5);
       this.timerId = setInterval(() => {
         if (!this.ctx || this.ambientName !== "drip") return;
-        this._sweep(880, 1460, 0.055, 0.045);
+        this._sweep(880 + Math.random() * 80, 1460, 0.055, 0.045);
       }, 2200);
     } else if (name === "balaton") {
       makeNoise(520, 0.35, 0.11);
-      // Warm very faint low-pass harmonic breeze
       const osc = ctx.createOscillator();
       osc.type = "sine";
       osc.frequency.value = 196;
@@ -156,7 +170,6 @@ class SoundEngine {
       osc.start();
       nodes.push(osc);
       out.gain.setTargetAtTime(0.7, ctx.currentTime, 0.8);
-      // Occasional distant muffled adult murmur
       this.timerId = setInterval(() => {
         if (!this.ctx || this.ambientName !== "balaton") return;
         this._sweep(190, 230, 0.24, 0.03);
@@ -196,20 +209,21 @@ class SoundEngine {
     osc.stop(now + dur + 0.02);
   }
 
-  play(name) {
+  play(name, opt = {}) {
     if (!this.unlocked || !this.ctx || this.volume <= 0.001) return;
     const now = this.ctx.currentTime;
     if (name === "letter") {
-      this._tone(480 + Math.random() * 80, 0.024, 0.032, "sine");
+      const mul = opt.pitchMul || 1.0;
+      this._tone((450 + Math.random() * 110) * mul, 0.022, 0.028, "sine");
     } else if (name === "step") {
       const src = this.ctx.createBufferSource();
       src.buffer = this._noiseBuffer(0.08);
       const filt = this.ctx.createBiquadFilter();
       filt.type = "lowpass";
-      filt.frequency.value = 320;
+      filt.frequency.value = 260 + Math.random() * 150;
       const g = this.ctx.createGain();
-      g.gain.setValueAtTime(0.09, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      g.gain.setValueAtTime(0.075 + Math.random() * 0.03, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.058);
       src.connect(filt).connect(g).connect(this.master);
       src.start(now);
       src.stop(now + 0.07);
@@ -230,6 +244,47 @@ class SoundEngine {
       }
     } else if (name === "click") {
       this._tone(1600, 0.035, 0.12, "square");
+    } else if (name === "clink") {
+      // Crisp glass cosmetic jar tap
+      this._sweep(2400, 1850, 0.048, 0.09);
+      this._tone(3120, 0.025, 0.035, "triangle");
+    } else if (name === "rattle") {
+      // Hollow metallic shutter rattle (two quick bursts)
+      for (let i = 0; i < 2; i++) {
+        const t = now + i * 0.075;
+        const src = this.ctx.createBufferSource();
+        src.buffer = this._noiseBuffer(0.06);
+        const filt = this.ctx.createBiquadFilter();
+        filt.type = "bandpass";
+        filt.frequency.value = 480 + i * 110;
+        filt.Q.value = 2.0;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.14, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+        src.connect(filt).connect(g).connect(this.master);
+        src.start(t);
+        src.stop(t + 0.06);
+      }
+    } else if (name === "focus") {
+      // Soft airy resonant hush when tuning myopia echo
+      this._sweep(520, 640, 0.34, 0.045);
+    } else if (name === "wiper") {
+      // Gentle rubber windshield wiper sweep
+      const src = this.ctx.createBufferSource();
+      src.buffer = this._noiseBuffer(0.28);
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.frequency.setValueAtTime(340, now);
+      filt.frequency.linearRampToValueAtTime(620, now + 0.14);
+      filt.frequency.linearRampToValueAtTime(320, now + 0.27);
+      filt.Q.value = 1.6;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.075, now + 0.06);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+      src.connect(filt).connect(g).connect(this.master);
+      src.start(now);
+      src.stop(now + 0.28);
     } else if (name === "ding") {
       this._tone(880, 0.55, 0.14, "sine");
       this._tone(1320, 0.4, 0.05, "sine");
@@ -247,6 +302,24 @@ class SoundEngine {
       src.connect(filt).connect(g).connect(this.master);
       src.start(now);
       src.stop(now + 0.15);
+    } else if (name === "knock") {
+      this._sweep(145, 72, 0.08, 0.18);
+    } else if (name === "spray") {
+      const src = this.ctx.createBufferSource();
+      src.buffer = this._noiseBuffer(0.16);
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "highpass";
+      filt.frequency.value = 3200;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.11, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      src.connect(filt).connect(g).connect(this.master);
+      src.start(now);
+      src.stop(now + 0.15);
+    } else if (name === "shutter") {
+      this._tone(2100, 0.018, 0.06, "square");
+      setTimeout(() => this._tone(1600, 0.015, 0.04, "square"), 28);
     }
   }
 }

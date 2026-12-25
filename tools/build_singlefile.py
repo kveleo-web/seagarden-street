@@ -18,7 +18,6 @@ SCENES = [
     "title_street", "lakas", "lakas_este", "utca_plaza", "utca_plaza_fg",
     "utca_flida_echo", "iroda", "kantin", "kantin_asztal", "auto_taj",
     "flida", "ovi", "konyha", "lift", "badacsony",
-    "ref_uborka", "ref_tavacska", "ref_szelvedo",
 ]
 SPRITES = [
     "bluem_felnott", "bluem_ul", "bluem_ovis", "anyu", "or",

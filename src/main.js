@@ -1,5 +1,5 @@
 // Sea Garden — belépési pont, címkép, beállítások, jelenetválasztó és játékmenet-folyam
-import { Engine, VW, VH, drawPixelText, measureText, saveSettings } from "./engine.js";
+import { Engine, VW, VH, drawPixelText, measureText, drawMotifStrip, saveSettings } from "./engine.js";
 import { sound } from "./audio.js";
 import {
   sceneLakasReggel,
@@ -19,7 +19,6 @@ const ASSET_KEYS = [
   "title_street", "lakas", "lakas_este", "utca_plaza", "utca_plaza_fg",
   "utca_flida_echo", "iroda", "kantin", "kantin_asztal", "auto_taj",
   "flida", "ovi", "konyha", "lift", "badacsony",
-  "ref_uborka", "ref_tavacska", "ref_szelvedo",
   "bluem_felnott", "bluem_ul", "bluem_ovis", "anyu", "or",
   "ovono", "ovisok", "kollegak", "terrence",
 ];
@@ -51,14 +50,15 @@ async function loadAllAssets() {
   return out;
 }
 
-function drawMenuBox(ctx, lines, sel, title, footer) {
+function drawMenuBox(ctx, lines, sel, title, footer, motifs = null) {
   const boxW = 216;
   const lineH = 14;
-  const boxH = 26 + lines.length * lineH + (footer ? 14 : 4);
+  const motifH = motifs ? 18 : 0;
+  const boxH = 26 + lines.length * lineH + motifH + (footer ? 14 : 4);
   const bx = Math.floor(VW / 2 - boxW / 2);
-  const by = Math.floor(VH / 2 - boxH / 2 + 12);
+  const by = Math.floor(VH / 2 - boxH / 2 + 10);
 
-  ctx.fillStyle = "rgba(12,18,22,0.86)";
+  ctx.fillStyle = "rgba(10,16,22,0.88)";
   ctx.fillRect(bx, by, boxW, boxH);
   ctx.strokeStyle = "#6d787a";
   ctx.lineWidth = 1;
@@ -66,17 +66,20 @@ function drawMenuBox(ctx, lines, sel, title, footer) {
 
   if (title) {
     const tw = measureText(title);
-    drawPixelText(ctx, title, Math.floor(VW / 2 - tw / 2), by + 7, "#c9a65a");
+    drawPixelText(ctx, title, Math.floor(VW / 2 - tw / 2), by + 7, "#d8b264");
   }
   for (let i = 0; i < lines.length; i++) {
     const ly = by + 22 + i * lineH;
     const isSel = i === sel;
     if (isSel) {
-      ctx.fillStyle = "rgba(164,180,178,0.18)";
+      ctx.fillStyle = "rgba(180,196,196,0.16)";
       ctx.fillRect(bx + 6, ly - 2, boxW - 12, 11);
     }
     const label = lines[i];
     drawPixelText(ctx, (isSel ? "→ " : "  ") + label, bx + 12, ly, isSel ? "#f2ecdc" : "#b2b6b0");
+  }
+  if (motifs) {
+    drawMotifStrip(ctx, motifs, by + 26 + lines.length * lineH + 2);
   }
   if (footer) {
     const fw = measureText(footer);
@@ -84,7 +87,7 @@ function drawMenuBox(ctx, lines, sel, title, footer) {
   }
 }
 
-async function runMenuList(engine, titleKey, itemKeys, allowBack = true) {
+async function runMenuList(engine, titleKey, itemKeys, allowBack = true, motifs = null) {
   const prevMenu = engine.inMenu;
   engine.inMenu = true;
   let sel = 0;
@@ -92,7 +95,7 @@ async function runMenuList(engine, titleKey, itemKeys, allowBack = true) {
   const overlay = (ctx, _t, phase) => {
     if (phase !== "front") return;
     const labels = itemKeys.map((k) => (typeof k === "function" ? k() : engine.t(k)));
-    drawMenuBox(ctx, labels, sel, titleKey ? engine.t(titleKey) : null, null);
+    drawMenuBox(ctx, labels, sel, titleKey ? engine.t(titleKey) : null, null, motifs);
   };
   engine.overlays.push(overlay);
   engine.input.clearEdges();
@@ -103,8 +106,9 @@ async function runMenuList(engine, titleKey, itemKeys, allowBack = true) {
     if (engine.input.consumeBack() && allowBack) { result = -1; break; }
     const click = engine.input.consumeClick();
     if (click) {
-      const boxH = 26 + itemKeys.length * 14 + 4;
-      const by = Math.floor(VH / 2 - boxH / 2 + 12);
+      const motifH = motifs ? 18 : 0;
+      const boxH = 26 + itemKeys.length * 14 + motifH + 4;
+      const by = Math.floor(VH / 2 - boxH / 2 + 10);
       const bx = Math.floor(VW / 2 - 108);
       if (click.x >= bx && click.x <= bx + 216) {
         const idx = Math.floor((click.y - (by + 20)) / 14);
@@ -174,47 +178,45 @@ async function runTitle(engine) {
   engine.bg = "title_street";
   engine.reflectY = 250;
   sound.setAmbient("rain");
-  engine.addFx("rain", [{ x: 0, y: 0, w: VW, h: VH }], 72, ["rgba(182,202,216,0.36)", "rgba(210,224,234,0.22)"]);
+  engine.addFx("rain", [{ x: 0, y: 0, w: VW, h: VH }], 74, ["rgba(186,210,226,0.38)", "rgba(216,230,240,0.24)"]);
+  engine.addFx("splash", [{ x: 18, y: 242, w: 444, h: 22 }], 22, ["#b8d2e2", "#f2cf84"]);
   engine.fade = 0;
 
   let sel = 0;
   const items = ["menu_start", "menu_scenes", "menu_options"];
   const overlay = (ctx, _t, phase) => {
     if (phase !== "front") return;
-    // Title banner anchored cleanly in upper foggy sky
     const title = engine.t("title");
     const tw = measureText(title, 3);
     const tx = Math.floor(VW / 2 - tw / 2);
-    drawPixelText(ctx, title, tx + 2, 34, "rgba(10,16,22,0.7)", 3);
-    drawPixelText(ctx, title, tx, 32, "#efe6d0", 3);
+    drawPixelText(ctx, title, tx + 2, 34, "rgba(8,14,20,0.75)", 3);
+    drawPixelText(ctx, title, tx, 32, "#f4ebd4", 3);
 
     const sub = engine.t("subtitle");
     const sw = measureText(sub);
-    drawPixelText(ctx, sub, Math.floor(VW / 2 - sw / 2), 62, "#b8c0bc");
+    drawPixelText(ctx, sub, Math.floor(VW / 2 - sw / 2), 62, "#bac4c4");
 
-    // Quiet minimalist vertical menu on bottom band (never obscures BOMIDO window!)
     const menuY = 234;
     const totalW = items.reduce((s, k) => s + measureText(engine.t(k)) + 26, -12);
     let mx = Math.floor(VW / 2 - totalW / 2);
-    ctx.fillStyle = "rgba(12,18,24,0.78)";
+    ctx.fillStyle = "rgba(10,16,24,0.82)";
     ctx.fillRect(mx - 10, menuY - 4, totalW + 20, 18);
-    ctx.strokeStyle = "#5d6a70";
+    ctx.strokeStyle = "#5f7078";
     ctx.strokeRect(mx - 10 + 0.5, menuY - 4 + 0.5, totalW + 19, 17);
     for (let i = 0; i < items.length; i++) {
       const label = engine.t(items[i]);
       const lw = measureText(label);
       const isSel = i === sel;
       if (isSel) {
-        ctx.fillStyle = "#c9a65a";
+        ctx.fillStyle = "#dfb864";
         ctx.fillRect(mx, menuY + 9, lw, 1);
       }
-      drawPixelText(ctx, label, mx, menuY + 1, isSel ? "#f2ecdc" : "#9ca6aa");
+      drawPixelText(ctx, label, mx, menuY + 1, isSel ? "#f8f0dc" : "#9ca6aa");
       mx += lw + 26;
     }
 
-    // Subtle HU/EN corner pill hint
     const langTag = engine.opts.lang.toUpperCase();
-    drawPixelText(ctx, langTag, VW - 20, 8, "#a6b2b6");
+    drawPixelText(ctx, langTag, VW - 20, 8, "#aebcc2");
   };
   engine.overlays.push(overlay);
   engine.input.clearEdges();
@@ -289,13 +291,13 @@ async function runEndScreen(engine) {
   const overlay = (ctx, _t, phase) => {
     if (phase !== "front") return;
     const t1 = engine.t("title");
-    drawPixelText(ctx, t1, Math.floor(VW / 2 - measureText(t1, 2) / 2), 90, "#efe6d0", 2);
+    drawPixelText(ctx, t1, Math.floor(VW / 2 - measureText(t1, 2) / 2), 88, "#f2e8cf", 2);
     const t2 = engine.t("end_line");
-    drawPixelText(ctx, t2, Math.floor(VW / 2 - measureText(t2) / 2), 118, "#b2b6b0");
-    const t3 = engine.t("end_sub");
-    drawPixelText(ctx, t3, Math.floor(VW / 2 - measureText(t3) / 2), 140, "#8f866a");
+    drawPixelText(ctx, t2, Math.floor(VW / 2 - measureText(t2) / 2), 116, "#b2b8b6");
+    // Minimal non-numeric motif strip (zero scores, zero meta text!)
+    drawMotifStrip(ctx, engine.motifs, 146);
     const t4 = engine.t("hint_next");
-    drawPixelText(ctx, t4, Math.floor(VW / 2 - measureText(t4) / 2), 218, "#6e7878");
+    drawPixelText(ctx, t4, Math.floor(VW / 2 - measureText(t4) / 2), 218, "#6e7a7e");
   };
   engine.overlays.push(overlay);
   await engine.wait(0.8);
@@ -311,7 +313,7 @@ async function main() {
   const canvas = document.getElementById("game");
   const assets = await loadAllAssets();
   const engine = new Engine(canvas, assets);
-  window.__SG_ENGINE__ = engine; // subtle debug handle for QA verification
+  window.__SG_ENGINE__ = engine;
 
   let inPauseMenu = false;
   engine.onPauseRequest = async () => {
@@ -321,11 +323,11 @@ async function main() {
     const prev = [...engine.overlays];
     const pOverlay = (ctx, _t, phase) => {
       if (phase !== "front") return;
-      ctx.fillStyle = "rgba(8,12,16,0.55)";
+      ctx.fillStyle = "rgba(8,12,18,0.58)";
       ctx.fillRect(0, 0, VW, VH);
     };
     engine.overlays.push(pOverlay);
-    const pick = await runMenuList(engine, "hint_pause", ["menu_resume", "menu_options", "menu_restart"]);
+    const pick = await runMenuList(engine, "hint_pause", ["menu_resume", "menu_options", "menu_restart"], true, engine.motifs);
     engine.overlays = prev;
     if (pick === 1) {
       await runOptionsMenu(engine);
@@ -341,6 +343,7 @@ async function main() {
   while (true) {
     const start = await runTitle(engine);
     const state = { resolution: 3, officeOutcome: "silent" };
+    engine.motifs.clear();
     const order = [
       "lakas_reggel", "utca_reggel", "iroda", "kantin", "atcsuszas",
       "flida", "ovi", "konyha", "bomido_este", "lakas_este", "intermezzo",
@@ -359,7 +362,6 @@ async function main() {
       else if (id === "ovi") {
         const solved = await sceneOvi(engine, state);
         if (solved) {
-          // Skip evening kitchen if Bluem resolved it in kindergarten
           idx = order.indexOf("bomido_este");
           continue;
         }
