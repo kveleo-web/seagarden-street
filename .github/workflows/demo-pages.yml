@@ -1,0 +1,38 @@
+name: Publish Seagarden demo
+on:
+  push:
+    branches: [demo/pixel-walk]
+    paths:
+      - demo/Seagarden-Egyetem.html
+      - demo/Seagarden-EN.html
+      - .github/workflows/demo-pages.yml
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: seagarden-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Stage only the playable demo
+        run: |
+          mkdir _site
+          cp demo/Seagarden-Egyetem.html demo/Seagarden-EN.html _site/
+          cp demo/Seagarden-Egyetem.html _site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v5
+        id: deploy
