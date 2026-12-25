@@ -36,3 +36,4 @@
   - `game/tools/rajzolasi_sorrend.py`: egy rajzból elkészíti az átcsúszás segédképeit (`*_sorrend.png`, `*_folt.png`), ezek a rajz mellett vannak a `game/art/`-ban.
   - A `game/.godot/` (Godot gyorsítótára) és az exportok nem kerülnek a repóba. Az exportok a scratchpadbe mennek.
 - `docs/probak/`: képi próbák nézőképei Virágnak, nem a játék assetjei.
+- `game/tools/talpra.py`: a figuralapok talpra állítása (minden képkocka alja egy sorba). `game/scripts/arnyek.gd`: árnyék a figurák talpa alatt.

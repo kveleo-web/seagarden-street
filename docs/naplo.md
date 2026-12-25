@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Talpon álló figurák, üveg a plázában, új FLIDA-vitrin
+
+- **Mit:** a figurák lapjai talpra állítva (`game/tools/talpra.py`: a legalsó festett sor felnőttnél a 60., gyereknél a 45.), a `jelenet.gd` ehhez igazítva, halk árnyék a talp alatt (`game/scripts/arnyek.gd`). A FLIDA-ban a figurák a padlón járnak (TALP 250, kamera 204). A plázában Bluem kint az üvegfal előtt jár, csak bent kerül mögé (`jelen.gd`). A FLIDA-vitrin háttere és a hat tégely újra, Pixelwrightban.
+- **Miért:** Virág: a figurák a levegőben sétáltak; a plázában Bluem az üveg mögé került kint is; a vitrin rajzstílusa nem illett a többihez.
+- **Nyom:** `game/art/fejezet1/*.png`, `game/scripts/{jelenet,flida,jelen,arnyek}.gd`, `game/tools/talpra.py`.
+- **Ellenőrzés:** minden képkocka alja egy sorban; képernyőképek a FLIDA-ról, az oviról és a plázáról rendben. Az új vitrin a játékban még nincs képernyőképen ellenőrizve. Az új, egyenes séta csak anyun van kész a Pixelwrightban, a játékba nem került.
+
 ## 2026-12-25 — Mind a tíz figura kézzel, a Pixelwrightban
 
 - **Mit:** anyu, az óvónő, a két vásárló, az őr, az óvodás Bluem és a három óvodás a Pixelwrightban, kézzel rajzolva, a felnőtt Bluem mintájára. Csontvázra épülnek, a séta a könyvtárból jön, az állás és a nyúlás saját. A ruhák és a színek a régiek maradtak (anyu kékeszöld kabát, óvónő világos köpenyruha, idős vásárló kalap és barna kabát, másik vásárló zöld kabát, őr szürke egyenruha és sapka, Bluem copfok és piros ruha). A `figurak.py` csak `--felulir` kapcsolóval ír.

@@ -61,7 +61,8 @@ func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprit
 	var f := AnimatedSprite2D.new()
 	f.sprite_frames = load(ALAK[nev][0])
 	var fh: int = ALAK[nev][1]
-	var talp_sor := 46 if fh == GYEREK else 61
+	# a lapok talpra vannak állítva (tools/talpra.py): a legalsó festett sor felnőttnél a 60., gyereknél a 45.
+	var talp_sor := 45 if fh == GYEREK else 60
 	f.offset = Vector2(0, fh / 2.0 - (talp_sor + 1))
 	f.position = Vector2(x, talp)
 	f.flip_h = balra
@@ -72,6 +73,7 @@ func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprit
 	f.speed_scale = f.get_meta("tempo")
 	f.play("idle")
 	f.frame = randi() % 2
+	f.add_child(Arnyek.new(fh == GYEREK))
 	add_child(f)
 	return f
 

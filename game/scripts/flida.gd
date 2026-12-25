@@ -7,7 +7,7 @@ extends Jelenet
 var anyu: AnimatedSprite2D
 var bluem: AnimatedSprite2D
 var orseg: AnimatedSprite2D
-const TALP := 236.0
+const TALP := 250.0
 var _el := true
 
 func _ready() -> void:
@@ -20,7 +20,7 @@ func _ready() -> void:
 	anyu = figura("anyu", 150, TALP)
 	bluem = figura("bluem", 128, TALP)
 	bluem.z_index = 2
-	kamerat(2.0, 198.0, bluem)
+	kamerat(2.0, 204.0, bluem)
 	Beall.hatterhang("zsongas", -8.0)
 	Beall.hatterhang("eso", -20.0, true)
 	hely(14, 112, func(): await mond(bluem, "f_ablak"))

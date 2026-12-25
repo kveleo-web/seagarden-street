@@ -21,6 +21,12 @@ func _ready() -> void:
 	hely(466, 480, func(): await _el(), true, true)
 	_indul()
 
+# Kint, a járdán Bluem az üvegfal előtt jár; csak ha belépett az ajtón, kerül az üveg és a keret mögé.
+func _process(delta: float) -> void:
+	super._process(delta)
+	if bluem:
+		bluem.z_index = 6 if bluem.position.y > BENT + 14.0 else 4
+
 func _indul() -> void:
 	await setal(bluem, 40, 40)
 	iranyit(bluem, 20, 472, 42)
