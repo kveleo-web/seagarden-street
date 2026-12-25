@@ -151,8 +151,10 @@ static func _fej(im: Image, q: Dictionary, a: Dictionary, ir: float, sz: float, 
 	elif a.haj == "bob":      # állig érő haj, a tarkót és a nyak hátulját takarja
 		_tag(im, f - elo * r * 0.45 * maxf(sz, 0.1) + fel, f - elo * r * 0.6 * maxf(sz, 0.1) - fel * (r + 2.5), 5.6, 5.0, haj)
 	if a.haj == "copf" and not szembol:
-		var veg := hat - elo * 3.0 + Vector2(0, 8.0)
-		_tag(im, hat + fel * 1.5, veg, 3.6, 1.6, haj)
+		var hossz: float = a.get("copfh", 8.0)      # Bluem haja az évekkel nő, felnőttként a háta közepéig ér
+		var kozep := hat - elo * 3.0 + Vector2(0, hossz * 0.5)
+		_tag(im, hat + fel * 1.5, kozep, 3.6, 3.4, haj)
+		_tag(im, kozep, hat - elo * 3.4 + Vector2(0, hossz), 3.4, 1.6, haj)
 	for y in range(floori(f.y - r - 1), ceili(f.y + r + 1) + 1):
 		for x in range(floori(f.x - r - 1), ceili(f.x + r + 1) + 1):
 			if x < 0 or y < 0 or x >= M or y >= M:
@@ -218,6 +220,7 @@ const KOROK := [
 	[9.0, {"szoknya": 0.0, "ruha": ["1e2224", "383f40", "5b6764"], "harisnya": ["1e1520", "2e1f2c", "45303e"], "cipo": ["9a644c", "daa07c", "e8b896"], "hajsz": ["5c2018", "802c1e", "a44228"]}]]
 static func bluem(kor: float) -> Dictionary:
 	var k: Dictionary = BLUEM.duplicate()
+	k["copfh"] = lerpf(8.0, 15.0, kor)
 	for n in FELNOTT:
 		if FELNOTT[n] is Array:
 			var l := []

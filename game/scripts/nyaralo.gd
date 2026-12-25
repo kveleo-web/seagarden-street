@@ -30,6 +30,7 @@ func _ready() -> void:
 	super._ready()
 	alak_feny = FENY
 	hatter(load("res://art/fejezet2/nyaralo.png"))
+	Ablak.uj(self, [Rect2(203, 58, 40, 114), Rect2(251, 58, 40, 114)], [{"mi": "hal", "ido": 6.0, "x": 254.0, "y": 142.0, "szunet": 8.0}, {"mi": "golya", "ido": 10.0, "y": 92.0}], -9, 6.0)
 	Rajz.uj(self, -9, _to_rajz)
 	Rajz.uj(self, -8, _elo_rajz)
 	_arny = falarnyek({"demon": 0.0})
@@ -60,7 +61,7 @@ func _ready() -> void:
 	targy(423, 437, _kifesto, Rect2(420, 150, 60, 40), Vector2(456, 150))
 	targy(84, 146, _torolkozo, Rect2(80, 58, 66, 84), Vector2(126, 76))
 	targy(196, 296, _siel, Rect2(176, 110, 138, 60), Vector2(272, 136))
-	targy(322, 337, _papucsok, Rect2(330, 206, 36, 24), Vector2(346, 211), true)
+	targy(322, 337, _papucsok, Rect2(332, 203, 44, 36), Vector2(354, 202), true)
 	targy(60, 130, _agy, Rect2(58, 146, 82, 50), Vector2(98, 166))
 	# a levegő: a lányok sarka felé minden színesebb
 	var l := ColorRect.new()
@@ -81,6 +82,10 @@ void fragment() {
 	l.material = _levego
 	add_child(l)
 	Rajz.uj(self, 2, _illat_rajz)
+	Rajz.uj(self, -1, func(r: Rajz):
+		for f in [ute, uwe, ingrid, heidi]:
+			if f:
+				Ragyogas.fenyfolt(r, f.position + Vector2(0, -42), 72, 108, Color(1.0, 0.84, 0.68, 0.17 * f.modulate.a)))
 	_fut()
 
 # --- az illatok ---
@@ -117,26 +122,15 @@ func _szagol(mi: String, hajol := true) -> void:
 func _illat_rajz(r: Rajz) -> void:
 	var kozel := clampf((bluem.position.x - 90.0) / 300.0, 0.0, 1.0)
 	_levego.set_shader_parameter("elet", lerpf(float(_levego.get_shader_parameter("elet") if _levego.get_shader_parameter("elet") != null else 0.0), kozel, minf(1.0, r.dt * 1.5)))
-	# a lányok sarkából belépés óta húznak a szoba felé
-	var sz := ["ffb49e", "6cbcb8", "f6d6a8", "b49ac8"]
-	for i in 4:
-		var pont := PackedVector2Array()
-		var szin := PackedColorArray()
-		for n in 81:
-			var q := n / 80.0
-			pont.append(Vector2(474.0 - q * 420.0, 92.0 + i * 22.0 + sin(q * 10.0 + i * 1.9 - r.t * 0.5) * (5.0 + q * 11.0) - q * 14.0).round())
-			var hull := 0.5 + 0.5 * sin(q * 15.0 + i * 2.1 - r.t * 0.7)      # szakaszokban száll, nem egy csík
-			szin.append(Color(sz[i], hull * (1.0 - q) * (0.42 + 0.3 * kozel)))
-		r.draw_polyline_colors(pont, szin, 3.0)
-	for e in _illat:      # ami már kiszabadult: lassan kígyózó szálak a tárgy fölött
-		for i in 3:
-			var pont := PackedVector2Array()
-			var szin := PackedColorArray()
-			for n in 25:
-				var q := n / 24.0
-				pont.append((e.h + Vector2((i - 1) * 11.0 + sin(q * 6.5 + i * 2.0 + float(e.f) - r.t * 0.9) * (2.0 + q * 7.0), 8.0 - q * 46.0)).round())
-				szin.append(Color(e.c[i], 0.8 * float(e.ero) * sin(q * PI)))
-			r.draw_polyline_colors(pont, szin, 2.0)
+	# a jószagú vendégek körül szirmok sodródnak, mögöttük alig látszó derengés
+	var sz := ["ffb49e", "f6d6a8", "fffbe6", "e8a8b4"]
+	var sorsz := 0
+	for f in [ute, uwe, ingrid, heidi]:
+		if f:
+			Ragyogas.szirmok(r, f.position + Vector2(0, -44), Vector2(26, 46), 7, sz, (0.85 + 0.15 * kozel) * f.modulate.a, sorsz * 0.27)
+		sorsz += 1
+	for e in _illat:      # ami már kiszabadult, az is szirom: a tárgy fölött lebeg a saját színeivel
+		Ragyogas.szirmok(r, e.h, Vector2(17, 22), 4, e.c, 0.85 * float(e.ero), float(e.f))
 	if not _szippant.is_empty():
 		_szippant.t += r.dt
 		var orr := bluem.position + Vector2(-5 if bluem.flip_h else 5, -45)
@@ -201,6 +195,7 @@ func _fut() -> void:
 	await mond(ingrid, "n_i1", {"idegen": true, "auto": 1.2})
 	await mond(heidi, "n_h1", {"idegen": true, "auto": 1.2})
 	iranyit(bluem, 14, 462, 40)
+	_anyu_nemet()
 	sugo("sug_seta")
 	_fecsegnek()
 	while not (_indul and jatekos != null and not _foglalt):
@@ -210,6 +205,10 @@ func _fut() -> void:
 	sugo("")
 	await var_(1.2)
 	await _indulas()
+
+func _anyu_nemet() -> void:      # a háttérben Utéval beszélget; Bluem közben már járkálhat
+	await mond(anyu, "n_g1", {"idegen": true, "auto": 1.0})
+	await mond(ute, "n_g1b", {"idegen": true, "auto": 0.7})
 
 func _volt(mit: String) -> void:
 	_megvolt[mit] = true
@@ -263,7 +262,7 @@ func _tok() -> void:
 func _polo() -> void:
 	await _szagol("polo")
 	await _rea(ingrid, "n_i5")
-	await mond(anyu, "n_a0", {"auto": 0.9})      # Ingrid nem érti, és odaadja
+	await mond(anyu, "n_a0", {"auto": 1.2})      # Ingrid nem érti, és odaadja
 	ingrid.play("nyul")
 	await var_(0.6)
 	bluem.sprite_frames = load(ALAK["bluem_polo"][0])
@@ -275,6 +274,7 @@ func _polo() -> void:
 		bluem.flip_h = not bluem.flip_h
 		await var_(0.28)
 	allj(ingrid)
+	await mond(anyu, "n_g2", {"idegen": true, "auto": 1.2})
 	await _rea(heidi, "n_h4")
 	await var_(0.3)
 	ingrid.flip_h = false      # egymásnak nevetnek
@@ -422,7 +422,9 @@ func _indulas() -> void:
 	await mond(ute, "n_u3", {"idegen": true, "auto": 1.3})      # anyutól kérdezi
 	anyu.flip_h = false
 	await var_(0.9)
+	await mond(anyu, "n_g3", {"idegen": true, "auto": 1.0})
 	kovetkezo_arny(1.7, 2.0)
+	await mond(anyu, "n_a5", {"auto": 1.3})
 	await mond(anyu, "n_a1")
 	Beall.hatterhang("", 0)
 	await var_(0.7)

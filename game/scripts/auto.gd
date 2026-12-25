@@ -22,6 +22,7 @@ var _sorompo := 0.0      # 0: csukva, 1: fent
 func _ready() -> void:
 	super._ready()
 	hatter(load("res://art/auto/hatar.png"))
+	Ablak.hataror(self)
 	_kocsi = Sprite2D.new()
 	_kocsi.texture = load("res://art/auto/franchia.png")
 	_kocsi.centered = false

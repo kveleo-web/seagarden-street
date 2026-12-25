@@ -21,6 +21,9 @@ var _dolgok: Array = []  # [{x, f, sav, volt, t}]
 var _por: Array = []
 var _lanyok: Array = []  # a két lány pónija, átszínezve
 var _csikos := -1.0
+var _kiser := -1.0        # rejtett: ha Bluem hiba nélkül ért végig, a csikós visszajön, és mellette lovagol egy darabon
+var _hibas := false
+var patkos := false      # próbához: rögtön a hibátlan vég
 var _megy_ := false
 var _elore := 0.0
 var _tuske: Node2D
@@ -65,6 +68,10 @@ func _fut() -> void:
 	_megy_ = true
 	sugo("sug_fogat" if fogat else "sug_poni")
 	_beszel()
+	if patkos:
+		_ut = VEG - 900.0
+		for d in _dolgok:
+			d.volt = true
 	while _ut < VEG:
 		await get_tree().process_frame
 	_megy_ = false
@@ -146,6 +153,15 @@ func _process(dt: float) -> void:
 			Beall.hang("kattan", 2.0, 1.9)
 	for d in _dolgok:
 		_dolog(d, dt)
+	if _kiser < 0.0 and not _dolgok.is_empty() and _ut > _dolgok[-1].x + 30.0:
+		_kiser = 9.0
+		if not _hibas and _dolgok.all(func(d): return d.volt or d.f not in (["tocsa"] if fogat else ["sov", "ker"])):
+			_kiser = 0.0
+			Beall.patko = true
+			Beall.ment()
+			Beall.hang("kattan", 0.0, 1.9)
+	elif _kiser >= 0.0:
+		_kiser += dt
 	for p in _por:
 		p.el += dt
 		p.p += p.v * dt - Vector2(_seb2 * dt * 0.8, 0)
@@ -186,6 +202,7 @@ func _dolog(d: Dictionary, dt: float) -> void:
 					d.volt = true
 				elif x > orr - 34.0 and _all <= 0.0 and _seb2 > 0.0 and _emel <= 0.0 and _vy == 0.0:      # megtorpan, fúj egyet; onnan is át lehet ugratni
 					_all = 0.9
+					_hibas = true
 					_seb2 = 0.0
 					_ut -= 3.0
 					Beall.hang("eso", -8.0, 2.2)
@@ -259,22 +276,27 @@ func _tavol(r: Rajz) -> void:
 		var x := fposmod(i * 330.0 - _ut * 0.55, 1320.0) - 80.0
 		r.draw_texture_rect_region(KEP, Rect2(roundf(x), 143, 62, 54), Rect2(0 if i % 2 else 64, 486, 62, 54), Color(0.93, 0.8, 0.82))
 
+func _csikos_rajz(r: Rajz, cx: float, ostor: float) -> void:
+	var f := _t * 1.5
+	_lo(r, PONI, 90.0, f + 0.1, Vector2(cx + 8, 116), Color(0.5, 0.42, 0.52))
+	_lo(r, PONI, 90.0, f, Vector2(cx, 121), Color(0.62, 0.5, 0.56))
+	var cy := 108.0 + roundf(sin(TAU * f) * 2.0)
+	r.draw_texture_rect_region(KEP, Rect2(roundf(cx + 28), cy, 42, 49), Rect2(414, 449, 42, 49))
+	var u := ostor * TAU      # ostor
+	var v0 := Vector2(cx + 67, cy + 23)
+	for i in 16:
+		var q := i / 15.0
+		v0 += Vector2(cos(-1.2 + u + q * 2.4), sin(-1.2 + u + q * 2.4)) * 3.0
+		r.p(v0.x, v0.y, 2, 1, Color("1e1520"))
+
 # lovak, fogat, bokor, karám: ezek kapnak élfényt a naptól
 func _kozel(r: Rajz) -> void:
 	# csikós: két lovon állva elvágtat mellettük
 	if _csikos >= 0.0 and _csikos < 1.4:
-		var cx := lerpf(-130.0, 520.0, _csikos / 1.4)
-		var f := _t * 1.5
-		_lo(r, PONI, 90.0, f + 0.1, Vector2(cx + 8, 116), Color(0.5, 0.42, 0.52))
-		_lo(r, PONI, 90.0, f, Vector2(cx, 121), Color(0.62, 0.5, 0.56))
-		var cy := 108.0 + roundf(sin(TAU * f) * 2.0)
-		r.draw_texture_rect_region(KEP, Rect2(roundf(cx + 28), cy, 42, 49), Rect2(414, 449, 42, 49))
-		var u := clampf((_csikos - 0.4) / 0.15, 0.0, 1.0) * TAU      # ostor
-		var v0 := Vector2(cx + 67, cy + 23)
-		for i in 16:
-			var q := i / 15.0
-			v0 += Vector2(cos(-1.2 + u + q * 2.4), sin(-1.2 + u + q * 2.4)) * 3.0
-			r.p(v0.x, v0.y, 2, 1, Color("1e1520"))
+		_csikos_rajz(r, lerpf(-130.0, 520.0, _csikos / 1.4), clampf((_csikos - 0.4) / 0.15, 0.0, 1.0))
+	if _kiser >= 0.0 and _kiser < 6.0:
+		var be := smoothstep(0.0, 1.1, _kiser) * 175.0 + smoothstep(3.0, 5.2, _kiser) * 480.0
+		_csikos_rajz(r, -130.0 + be + sin(_t * 1.3) * 3.0, clampf((_kiser - 1.6) / 0.5, 0.0, 1.0))
 	if not fogat:      # Ingrid és Heidi: mindig egy kicsivel előrébb
 		for i in 2:
 			var ki := smoothstep(VEG - 700.0, VEG, _ut) * 260.0

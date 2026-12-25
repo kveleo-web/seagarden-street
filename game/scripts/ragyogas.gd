@@ -1,0 +1,48 @@
+class_name Ragyogas
+extends RefCounted
+# Halk derengés és szirmok. A külföldiek jó szaga: néhány halvány, lassú szirom körülöttük (Virág, 2026-12-25).
+# A felnövő Bluem körül ugyanez fény: meleg, tágas, évről évre nagyobb.
+
+const BAYER := [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+static var _kepek := {}
+
+# pöttyösen elfogyó ovális, egyszer rajzoljuk meg
+static func folt(w: int, h: int) -> Texture2D:
+	var k := Vector2i(w, h)
+	if not _kepek.has(k):
+		var im := Image.create(w, h, false, Image.FORMAT_RGBA8)
+		for y in h:
+			for x in w:
+				var d := Vector2((x + 0.5) / w * 2.0 - 1.0, (y + 0.5) / h * 2.0 - 1.0).length()
+				var e := clampf(1.0 - d, 0.0, 1.0) * 3.0
+				var fok := floorf(e + (BAYER[(y % 4) * 4 + x % 4] + 0.5) / 16.0) / 3.0
+				if fok > 0.0:
+					im.set_pixel(x, y, Color(1, 1, 1, fok))
+		_kepek[k] = ImageTexture.create_from_image(im)
+	return _kepek[k]
+
+static func fenyfolt(r: Rajz, kozep: Vector2, w: int, h: int, c: Color) -> void:
+	r.draw_texture(folt(w, h), (kozep - Vector2(w, h) / 2.0).round(), c)
+
+# n szirom sodródik lefelé egy pont körül; f: eltolás, hogy ne egyszerre mozogjanak
+static func szirmok(r: Rajz, kozep: Vector2, sugar: Vector2, n: int, szinek: Array, a: float, f := 0.0) -> void:
+	for i in n:
+		var u := fposmod(r.t * (0.055 + 0.012 * (i % 3)) + i * 0.381 + f, 1.0)
+		var p := kozep + Vector2(sin(i * 2.4 + f * 9.0) * sugar.x + sin(r.t * 0.7 + i * 1.9 + f) * 7.0, (u - 0.5) * 2.0 * sugar.y)
+		var c := Color(szinek[i % szinek.size()])
+		c.a = a * sin(u * PI)
+		var fordul := int(fposmod(r.t * 0.8 + i * 0.7, 4.0))
+		var x := roundf(p.x)
+		var y := roundf(p.y)
+		match fordul:      # a szirom forog esés közben
+			0:
+				r.p(x, y, 4, 1, c)
+				r.p(x + 1, y + 1, 3, 1, c)
+			1:
+				r.p(x, y, 2, 2, c)
+				r.p(x + 1, y + 2, 2, 1, c)
+			2:
+				r.p(x, y + 1, 3, 1, c)
+			3:
+				r.p(x, y, 1, 2, c)
+				r.p(x + 1, y + 1, 1, 2, c)

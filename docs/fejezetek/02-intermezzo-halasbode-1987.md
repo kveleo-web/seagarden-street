@@ -60,3 +60,7 @@ Bluem 1987-ből jön ki a liftből: homokos lábnyomot hagy, és az ablaküvegbe
 - Apu hazamegy a forma-1-re, Bluem egyedül marad a homokkal: kislapát, vödör, apu nehéz ásója, és anyu, aki azt mondja, „Mindjárt.”
 - Nem mondja ki senki, hogy ügyetlen. A torony leomlik, az ásó eldől, a túloldalon egy másik apa a gyerekével rendes várat épít.
 - „Ha lenne tesód…”: csak papa és nagyi mondja. Bluem és anyu sem akart testvért, nem felelnek rá.
+
+## Frissítés (2026-12-25 este)
+
+Fürdőruha, tiltottabb sör, málnaszörp, hasábburgonya; a hal körvonal nélkül fogy; szervesebb aranyhíd; a puszta felhői. A liftben „BLEIBE OBEN”, a folyosón a Bleibe játéksarka.

@@ -2,6 +2,7 @@ class_name Akado
 extends Node2D
 # Elakadó mondat (Virág, 2026-12-25: „nehéz legyen összerakni, és ne legyen jó válasz”).
 # Ugyanúgy két félből áll, mint a Mondat, de a cetlikről peregnek a betűk: arról gyorsabban, amelyiken éppen rajta van.
+# Ha a cetli több változatból áll (a szövegben | választja el őket), nem betűk hullanak: minél tovább vár, annál hibásabb a nyelvtana.
 # Ami kihullott, azt ki sem tudja mondani: a mondat azokkal a betűkkel hangzik el, amik megmaradtak.
 
 signal _vege
@@ -32,14 +33,16 @@ static func fut(jel: Jelenet, bl: Node2D, elejek: Array, vegek: Array, opt := {}
 	m.kozbe = opt.get("kozbe", []).duplicate()
 	for q in 2:
 		for k in [elejek, vegek][q]:
-			var s := Beall.t(k)
+			var valt := Beall.t(k).split("|")
+			var fok := mini(int(opt.get("hiba", 0)), valt.size() - 1)
+			var s := valt[fok]
 			var meg := PackedByteArray()
 			meg.resize(s.length())
 			meg.fill(1)
 			for i in s.length():
 				if randf() < float(opt.get("hianyzik", 0.0)):
 					meg[i] = 0
-			m._lapok[q].append({"s": s, "meg": meg, "y": 0.0, "v": 0.0, "esik": false, "tar": randf_range(-1.6, -0.6)})
+			m._lapok[q].append({"s": s, "valt": valt, "fok": fok, "meg": meg, "y": 0.0, "v": 0.0, "esik": false, "tar": randf_range(-1.6, -0.6)})
 	jel.ui.add_child(m)
 	jel.bemenet = m._bem
 	await m._vege
@@ -108,6 +111,15 @@ func _process(dt: float) -> void:
 
 func _kihull(q: int, i: int) -> void:
 	var l: Dictionary = _lapok[q][i]
+	if l.valt.size() > 1:
+		if l.fok < l.valt.size() - 1:
+			l.fok += 1
+			l.s = l.valt[l.fok]
+			l.meg = PackedByteArray()
+			l.meg.resize((l.s as String).length())
+			l.meg.fill(1)
+			Beall.hang("betu", -20.0, 0.6)
+		return
 	var van: Array = []
 	for n in (l.s as String).length():
 		if l.meg[n] and l.s[n] != " ":

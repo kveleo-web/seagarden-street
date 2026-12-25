@@ -14,6 +14,7 @@ var hangero := 7        # 0..10
 var tempo := 1          # 0..2
 var valasz := 0         # 0: ráérős, 1: szoros idő a válaszokra
 var teljes := false
+var patko := false      # a pusztán szerezte; az irodában ott van az asztalán
 var pad := false        # az utolsó bemenet kontrollerről jött-e (a súgók ehhez igazodnak)
 
 var _hangok := {}
@@ -128,6 +129,7 @@ func _betolt() -> void:
 	tempo = c.get_value("b", "tempo", tempo)
 	valasz = c.get_value("b", "valasz", valasz)
 	teljes = c.get_value("b", "teljes", teljes)
+	patko = c.get_value("b", "patko", patko)
 
 func ment() -> void:
 	var c := ConfigFile.new()
@@ -136,6 +138,7 @@ func ment() -> void:
 	c.set_value("b", "tempo", tempo)
 	c.set_value("b", "valasz", valasz)
 	c.set_value("b", "teljes", teljes)
+	c.set_value("b", "patko", patko)
 	c.save(FAJL)
 
 func alkalmaz() -> void:

@@ -25,6 +25,12 @@ var _t := 0.0
 func _ready() -> void:
 	super._ready()
 	hatter(load("res://art/fejezet1/ovi_kint.png"))
+	Leng.fenyek(self, load("res://art/fejezet1/ovi_kint.png"), Rect2i(0, 60, 212, 140))
+	Ablak.uj(self, [Rect2(228, 54, 58, 32), Rect2(310, 54, 58, 32), Rect2(392, 54, 56, 32)], [{"mi": "macska", "ido": 13.0, "y": 86.0, "c": "0c0f1a"}], -9, 5.0)      # az emeleten, a sötét teremben
+	var zaszlok: Texture2D = load("res://art/fejezet1/szocreal_ovi_kint.png")
+	Leng.uj(self, zaszlok, [Rect2(168, 74, 9, 13)], "ring", 0.0)
+	Leng.uj(self, zaszlok, [Rect2(220, 110, 146, 24)], "ring", 1.0, 1.6)
+	Leng.uj(self, zaszlok, [Rect2(366, 98, 16, 36), Rect2(461, 98, 16, 36)], "log", 3.0, 1.9)
 	add_child(Hatas.uj("zapor", [Rect2(0, 0, 480, 210)], 130, [Color(0.72, 0.78, 0.9, 0.2), Color(0.82, 0.86, 0.95, 0.13)]))
 	anyu = figura("anyu", 44, TALP)
 	bluem = figura("bluem", 18, TALP)

@@ -11,6 +11,8 @@ const BLUEM_X := 118.0
 const AJTO := 431.0
 const KICSI := 5
 
+var _szinhaz: Sprite2D
+var _ajto_elol: Sprite2D
 var evek := false               # a szóló után: ugyanez a terem, évekig
 var _bl_kor := 0.55
 var _nemzedek := 0
@@ -45,7 +47,14 @@ func _ready() -> void:
 	super._ready()
 	var t: Texture2D = load("res://art/fejezet3/ora_terem.png")
 	hatter(t)
+	var tex := t
+	Leng.uj(self, tex, [Rect2(8, 30, 13, 102), Rect2(78, 30, 13, 102), Rect2(148, 30, 13, 102)], "log", 1.6, 0.6)      # függönyök
+	Leng.uj(self, tex, [Rect2(58, 143, 18, 36), Rect2(77, 143, 15, 32), Rect2(92, 143, 15, 38), Rect2(106, 143, 17, 34), Rect2(122, 143, 18, 39)], "log", 1.4, 0.8)
+	Leng.uj(self, tex, [Rect2(335, 41, 14, 71)], "log", 3.0, 0.9)      # kötél
+	Leng.uj(self, tex, [Rect2(180, 100, 64, 15), Rect2(296, 121, 33, 12)], "log", 1.6, 1.2)      # zászlócskák
 	Rajz.uj(self, -9, _hatul)
+	var uv := [Rect2(22, 31, 25, 90), Rect2(50, 31, 25, 90), Rect2(92, 31, 25, 90), Rect2(120, 31, 25, 90)]
+	Ablak.uj(self, uv, [{"mi": "vonat", "ido": 9.0, "y": 90.0, "c": "1c2436"}, {"mi": "roka", "ido": 9.0, "y": 121.0}, {"mi": "golya", "ido": 9.0, "y": 60.0}, {"mi": "macska", "ido": 12.0, "y": 121.0}], -9, 5.0)
 	_anyu_a = Tancos.ANYU
 	_arny = Sprite2D.new()
 	_arny.centered = false
@@ -66,7 +75,8 @@ func _ready() -> void:
 	var ajto := AtlasTexture.new()      # a kitámasztott ajtószárny anyu előtt van
 	ajto.atlas = t
 	ajto.region = Rect2(463, 60, 17, 157)
-	hatter(ajto, 1, -7).position = Vector2(463, 60)
+	_ajto_elol = hatter(ajto, 1, -7)
+	_ajto_elol.position = Vector2(463, 60)
 	add_child(_sotet)
 	for i in 6:
 		var l := Tancos.Alak.new(null, 0 if LANY_Y[i] < 220.0 else 2)
@@ -97,6 +107,11 @@ func _ready() -> void:
 	_zene.finished.connect(_zene.play)      # körbejár
 	bemenet = func(_e): pass
 	if evek:
+		# az évek a színházteremben kezdődnek, és tornateremben folytatódnak (Virág, 2026-12-25: a valóságban is így volt)
+		_szinhaz = hatter(load("res://art/fejezet3/tabor_terem.png"), 1, -8)
+		_szinhaz.material = ShaderMaterial.new()
+		_szinhaz.material.shader = load("res://shaders/lekopik.gdshader")
+		_ajto_elol.visible = false
 		_csuszik = 1.0
 		_fedo.visible = false
 		_bl.modulate.a = 1.0
@@ -224,6 +239,8 @@ func _evek() -> void:
 	_szabad = true
 	sugo("sug_ora")
 	for n in 4:
+		if n < 2:      # két évad alatt kopik le a színház
+			create_tween().tween_method(func(v: float): _szinhaz.material.set_shader_parameter("k", v), n * 0.5, n * 0.5 + 0.5, 7.0)
 		await _varj((n + 1) * 3, 16.0)
 		sugo("")
 		if n == 3:
@@ -232,6 +249,7 @@ func _evek() -> void:
 		Beall.hang("kattan", -10.0, 0.8)
 		await _tw(_sotet, "color:a", 0.96, 0.12)
 		_nemzedek += 1
+		_ajto_elol.visible = true
 		_bl_kor = [0.7, 0.86, 1.0][n]
 		for i in 6:
 			_lany[i].set_meta("a", _alak(i))
@@ -305,7 +323,7 @@ const UL := {"t": 18.0, "hd": 14.0, "c1": 142.0, "l1": 22.0, "c2": 134.0, "l2": 
 const ACS := {"t": -4.0, "k1": -14.0, "a1": 58.0, "k2": -10.0, "a2": 52.0, "c1": 8.0, "l1": 2.0}
 
 # mit csinál a figura, ha ennyivel van elmaradva; mer: mekkorát
-func _cel(kesik: float, mer: float) -> Dictionary:
+func _tartas(kesik: float, mer: float) -> Dictionary:
 	var alap := Tancos._teljes({"t": sin(_ido * 5.9) * 1.2})
 	if mer <= 0.0:
 		return alap
@@ -357,7 +375,7 @@ func _process(dt: float) -> void:
 
 func _rajzol(dt: float) -> void:
 	# anyu kezdi
-	var a := _cel(0.0, 1.0)
+	var a := _tartas(0.0, 1.0)
 	var megy := absf(_anyu.position.x - AJTO) > 1.0
 	a.f = 180.0
 	if megy:
@@ -377,13 +395,13 @@ func _rajzol(dt: float) -> void:
 	_arny.visible = _anyu.visible and _anyu.position.x < 470.0
 	_arny.transform = Transform2D(Vector2(0.42, 0.3), Vector2(2.3, -0.42), _anyu.position + Vector2(-3, 2))
 	# Bluem egy kicsivel utána
-	var b := _cel(0.13, 1.0)
+	var b := _tartas(0.13, 1.0)
 	b.f = _bl_f
 	if _bl_kar > 0.0:
 		b = Tancos.kever(b, Tancos._teljes({"k1": 156.0, "a1": 186.0, "k2": 20.0, "a2": 40.0, "s1": 60.0, "s2": 60.0, "hd": -10.0, "t": -3.0, "f": _bl_f}), _bl_kar)
 	_bl.rajz(_kozelit("bluem", b, dt), Tancos.bluem(_bl_kor))
 	for i in 6:
-		var l := _cel(0.42 + i * 0.07, _kedv[i] * (0.86 + 0.06 * (i % 3)))
+		var l := _tartas(0.42 + i * 0.07, _kedv[i] * (0.86 + 0.06 * (i % 3)))
 		if _mit[i] == "ul":
 			l = Tancos._teljes(UL)
 			l.hd += sin(_ido * 1.1 + i) * 5.0
@@ -430,6 +448,17 @@ func _hatul(r: Rajz) -> void:
 					for q in 9:
 						var h := Vector2(fposmod(q * 17.0 + sin(r.t + q) * 3.0, tab.size.x), fposmod(q * 23.0 + r.t * (9.0 + q % 3 * 3.0), tab.size.y))
 						r.p(tab.position.x + floorf(h.x), tab.position.y + floorf(h.y), 1, 1, Color(0.95, 0.97, 1.0))
+	# Bluem körül fény: a gimi, a szabadság reménye. Évről évre tágasabb, és fölfelé szállnak benne a porszemek.
+	if _bl:
+		var no := 0.35 if not evek else 0.55 + 0.15 * _nemzedek
+		no = (no + 0.35 * _bl_kar) * _bl.modulate.a
+		var ko := _bl.position + Vector2(0, -34)
+		Ragyogas.fenyfolt(r, ko, 150, 150, Color(1.0, 0.86, 0.55, 0.34 * no))
+		Ragyogas.fenyfolt(r, ko, 84, 104, Color(1.0, 0.93, 0.7, 0.42 * no))
+		Ragyogas.fenyfolt(r, _bl.position, 120, 22, Color(1.0, 0.9, 0.6, 0.55 * no))
+		for i in 12:
+			var u := fposmod(r.t * (0.07 + 0.01 * (i % 4)) + i * 0.29, 1.0)
+			r.p(ko.x + sin(i * 2.7) * 38.0 + sin(r.t * 0.6 + i) * 5.0, ko.y + 40.0 - u * 100.0, 1, 1 + i % 2, Color(1.0, 0.95, 0.75, no * sin(u * PI)))
 	# a folyosó fénye a padlón
 	for y in range(207, 262):
 		var u := (y - 207) / 55.0

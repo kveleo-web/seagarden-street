@@ -28,7 +28,7 @@ A játékban: a balettiskola városa nem hangzik el. Filmcím, filmkép és az e
 4. **A tábor délutánjai.** Az ég dönt, nem a játékos: strand, számháború (szám a homlokon) vagy videó. Esőben ugyanaz a kazetta megy újra; a gyerekek a szereplőkkel együtt mozgatják a szájukat.
 5. **Az ügyesek koreográfiája.** Bluem nyújt: az ujja mindig egy tenyérnyivel a lábujja előtt áll meg, akárhogy nyomja a játékos. Közben a többieket a lány mellé állítják.
 6. **A szóló (KÉSZ, `game/scripts/szolo.gd`).** Elsötétül a terem, egyetlen fény marad, a széle Bluem cipője előtt van. Nincs súgó; ha a játékos mégis nyom valamit, Bluem lába a fénybe csúszik, a karja a lányét követi, és a mellette ülő gyerek odanéz. Amikor mindenki elment, Bluem beáll a fénybe. A falon az árnyéka átvált a lányéra. Bluem utánozza, késve és kisebben, és közben felnő: másfél évtized egyetlen szóló alatt. Az árnyék végig ugyanaz. Ha a lámpa elalszik, a lány árnyéka még egy pillanatig ott marad.
-7. **Vissza az órára, évekig.** Ugyanaz a sor, Bluem egyre idősebb, huszonhatig. Egyszer anyu kint van, és Bluem a szóló egyik karmozdulatát csinálja. A sor vele mozdul. Ő háttal áll, nem látja; a játékos a tükörben igen. Ez a fejezet sikere.
+7. **Vissza az órára, évekig. (KÉSZ)** Ugyanaz a sor, Bluem egyre idősebb, huszonhatig. Egyszer anyu kint van, és Bluem a szóló egyik karmozdulatát csinálja. A sor vele mozdul. Ő háttal áll, nem látja; a játékos a tükörben igen. Ez a fejezet sikere.
 8. **Vissza a mailhez.** Válasz jön, vagy nem.
 9. **Bluem saját árnyéka (nyitott).** Egyszer valamiben, ami tényleg az övé, a saját árnyéka jelenik meg a falon, nem a lányé. Hogy mi ez, azt Virág mondja meg.
 
@@ -42,5 +42,11 @@ A játékban: a balettiskola városa nem hangzik el. Filmcím, filmkép és az e
 
 1. Miben lebegett Bluem először a saját csillogásában? Mit csinált épp?
 2. Mi volt a rossz a mailben? (A félbemaradt mondat és a hiányzó melléklet Claude vázlata.)
-3. Anyu tényleg ott volt Bluem óráin, vagy a háttérből szervezte? (A jelenet most arra épül, hogy az ajtóban áll.)
+3. ~~Anyu tényleg ott volt Bluem óráin?~~ Igen, ott volt (Virág, 2026-12-25).
 4. Bluem felvette valaha a spicc-cipőt, vagy csak nézte?
+
+## Frissítés (2026-12-25 este)
+
+- A tábor kisvárosi színházteremben volt, fekete linóval. A teremből a valóságban is tornaterem lett; az évek jelenete két évad alatt kopik át, három színházi szék marad.
+- Az iskolás Bluem idején már nincs szocializmus: angol és német hirdetés, szótárak, sötét őrbódé fölhúzott sorompóval az ablakban.
+- A levelet kétszer szakítja félbe a Bleibe kötelező oktatása.

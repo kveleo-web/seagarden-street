@@ -343,7 +343,7 @@ func _draw() -> void:
 	for i in 26:
 		var y := 42.0 + (i * 17) % 38
 		if fposmod(_t * 0.5 + i * 0.37, 1.0) < 0.4:
-			draw_rect(Rect2(roundf(150.0 + sin(i * 9.1) * (14.0 + (y - 40.0) * 0.7)), y, 6 + i % 7, 1), Color("fffbe6"))
+			draw_rect(Rect2(roundf(150.0 + sin(i * 9.1) * (14.0 + (y - 40.0) * 0.7)), y, 2 + (i * 5) % 6, 1), Color("fffbe6"))
 	for q in 7:      # a tárgyak árnyéka jobbra, felénk esik
 		draw_rect(Rect2(_vodor.x + 24 + q * 3, 199 + q, 44 - q * 2, 1), Color(0.36, 0.26, 0.24, 0.4 if _vodor.y > 100.0 else 0.0))
 	_homok()

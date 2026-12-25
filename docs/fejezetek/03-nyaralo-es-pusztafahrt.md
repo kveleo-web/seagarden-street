@@ -24,3 +24,7 @@ Folyosó (kolléga telefonál) → nyaraló → anyu kérdése → póni, fogat 
 - A német mondatok, anyu válaszai és a hívás szövege vázlat, Virág átírhatja.
 - Ingrid, Heidi, Ute, Uwe: ha ezek valódi nevek, nyilvánosság előtt át kell írni őket.
 - A karikatúrás kártya későbbre marad.
+
+## Frissítés (2026-12-25 este)
+
+Szirmok a német család körül, anyu hibás német mondatai, pólós szidás, felismerhető papucs. Hibátlan lovaglás után csikós kíséri Bluemet, a patkó a 3. fejezet irodai asztalán marad; szöveg nem említi. A hívásban egyre több a nyelvtani hiba.

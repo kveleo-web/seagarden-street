@@ -425,37 +425,46 @@ static func otthon(j: Jelenet, lk: ShaderMaterial) -> void:
 
 # --- ma, a plázában ---
 static func plaza(j: Jelenet) -> void:
-	# mozgólépcső: elindul, felviszi Bluemet, aztán irányt vált, és visszahozza
-	var lep := {"v": 0.0, "u": 0.0}
+	# két mozgólépcső, mint egy igazi plázában: az elülső visz föl, a mögötte lévő hoz le. Mindkettő egyfolytában megy.
+	var lep := {"u": 0.0, "le": false}
 	Rajz.uj(j, -8, func(n: Rajz):
-		n.d.u += n.d.v * n.dt
-		if absf(n.d.v) < 0.5:
-			return
+		n.d.u += n.dt * 34.0
 		for i in 9:
 			var q := fposmod(n.d.u + i * 13.0, 117.0)
 			n.p(100.0 - q * 0.84, 201.0 - q * 0.84 * 0.98, 7, 1, Color("7d8fa6"))
 			n.p(100.0 - q * 0.84, 202.0 - q * 0.84 * 0.98, 1, 5, Color("5d6c88"))
-		for i in 6:
-			var q := fposmod(n.d.u + i * 20.0, 117.0)
-			n.p(102.0 - q * 0.86, 181.0 - q * 0.86 * 0.79, 5, 1, Color("bdb2c4")), lep)
+		for i in 7:      # a lefelé menő korlátja: a túloldalon ellenkező irányba fut
+			var x := 108.0 - fposmod(n.d.u + i * 18.0, 126.0)
+			var y := 55.0 + 0.833 * (110.0 - x) - 26.0
+			if y > 54.0 and x >= 0.0 and y < 98.0 + 0.833 * x:
+				n.p(x, y, 5, 1, Color("7d8fa6")), lep)
+	# amíg Bluem lefelé jön, a karzat és az elülső lépcső takarja
+	var plaza_kep: Texture2D = load("res://art/fejezet1/plaza_este.png")
+	Rajz.uj(j, 5, func(n: Rajz):
+		if not n.d.le:
+			return
+		n.draw_texture_rect_region(plaza_kep, Rect2(0, 0, 150, 54), Rect2(0, 0, 150, 54))
+		for x in 104:
+			var y := roundf(99.0 + 0.833 * x)
+			n.draw_texture_rect_region(plaza_kep, Rect2(x, y, 1, 206.0 - y), Rect2(x, y, 1, 206.0 - y)), lep)
 	j.targy(86, 116, func():
-		await j.setal(j.bluem, 98, 40)
+		await j.setal(j.bluem, 98, 60)
 		j.bluem.flip_h = true
-		Beall.hang("kattan", -10.0, 0.5)
-		lep.v = 34.0
 		var tw := j.create_tween()
-		tw.tween_property(j.bluem, "position", Vector2(34, 148), 3.2)
+		tw.tween_property(j.bluem, "position", Vector2(-30, 212 - 128 * 0.833), 2.6)
 		await tw.finished
-		lep.v = 0.0
-		Beall.hang("kattan", -6.0, 0.4)
-		await j.var_(0.9)
-		j.bluem.flip_h = false
-		await j.var_(0.4)
-		lep.v = -52.0
+		for i in 3:      # fent átsétál a másikhoz
+			Beall.hang("lepes", -16.0, 0.9)
+			await j.var_(0.24)
+		lep.le = true
+		j.bluem.position = Vector2(106, 58)
 		var tw2 := j.create_tween()
-		tw2.tween_property(j.bluem, "position", Vector2(98, j.KINT), 2.1)
+		tw2.tween_property(j.bluem, "position", Vector2(-24, 58 + 130 * 0.833), 2.6)
 		await tw2.finished
-		lep.v = 0.0, Rect2(0, 96, 106, 112), Vector2(92, 184))
+		lep.le = false
+		j.bluem.position = Vector2(-20, j.KINT)
+		j.bluem.flip_h = false
+		await j.setal(j.bluem, 40, 60), Rect2(0, 96, 106, 112), Vector2(92, 184))
 	# a sötét kirakat: ha elalszik a lámpa, Bluem a saját tükörképét látja benne
 	var ki := {"a": 0.0, "cel": 0.0}
 	Rajz.uj(j, -8, func(n: Rajz):

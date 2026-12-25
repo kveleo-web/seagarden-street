@@ -119,16 +119,17 @@ static func betu(ch: String) -> Array:
 				pts.append(Vector2i(x, y))
 	if jel != "":
 		var nagy := alap == alap.to_upper() and alap != "ı"
+		# az ékezet és a betű között mindig marad egy üres sor, különben az ü tompa u-nak látszik
 		var y0 := -2 if nagy else 0
 		var c := int(w / 2)
 		match jel:
 			"eles":
-				pts.append(Vector2i(c + 1, y0)); pts.append(Vector2i(c, y0 + 1))
+				pts.append(Vector2i(c + 1, y0 - 1)); pts.append(Vector2i(c, y0))
 			"pont":
-				pts.append(Vector2i(max(c - 1, 0) if w > 4 else 0, y0 + 1)); pts.append(Vector2i(c + 1 if w > 4 else w - 1, y0 + 1))
+				pts.append(Vector2i(1 if nagy else 0, y0)); pts.append(Vector2i(3, y0))
 			"dupla":
-				pts.append(Vector2i(c, y0)); pts.append(Vector2i(c - 1, y0 + 1))
-				pts.append(Vector2i(c + 2, y0)); pts.append(Vector2i(c + 1, y0 + 1))
+				for x in ([1, 4] if nagy else [1, 3]):
+					pts.append(Vector2i(x, y0 - 1)); pts.append(Vector2i(x - 1, y0))
 	var r := [pts, w]
 	_cache[ch] = r
 	return r

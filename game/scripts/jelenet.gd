@@ -25,6 +25,11 @@ const ALAK := {
 	"papa_nyar": ["res://art/fejezet1/papa_nyar.tres", FELNOTT],
 	"nagyi_nyar": ["res://art/fejezet1/nagyi_nyar.tres", FELNOTT],
 	"anyu_nyar": ["res://art/fejezet1/anyu_nyar.tres", FELNOTT],
+	"bluem_strand": ["res://art/fejezet1/bluem_strand.tres", GYEREK],
+	"apu_strand": ["res://art/fejezet1/apu_strand.tres", FELNOTT],
+	"papa_strand": ["res://art/fejezet1/papa_strand.tres", FELNOTT],
+	"nagyi_strand": ["res://art/fejezet1/nagyi_strand.tres", FELNOTT],
+	"anyu_strand": ["res://art/fejezet1/anyu_strand.tres", FELNOTT],
 	"kollega": ["res://art/fejezet1/kollega.tres", FELNOTT],
 	"elado": ["res://art/fejezet1/elado.tres", FELNOTT],
 	"or_arny": ["res://art/fejezet1/or_arny.tres", 160, 130, 48.0 * 1.36],
@@ -70,7 +75,10 @@ func _ready() -> void:
 	ui.add_child(jz)
 	Beall.eszkoz.connect(_ujra_sugo)
 
+# a hosszabb szüneteket egységesen rövidebbre fogja: a csend megmarad, de nem ül le (a háttérben futó időzítők 5 mp fölött vannak)
 func var_(t: float) -> void:
+	if t > 0.7 and t < 5.0:
+		t = 0.7 + (t - 0.7) * 0.65
 	await get_tree().create_timer(t, false).timeout
 
 func hatter(tex: Texture2D, meret := 1, z := -10) -> Sprite2D:
@@ -393,7 +401,7 @@ func iranyit(f: AnimatedSprite2D, xmin: float, xmax: float, seb := 40.0) -> void
 	jatekos = f
 	_xmin = xmin
 	_xmax = xmax
-	_seb = seb * 1.2
+	_seb = seb * 1.35
 	_cel = -1.0
 
 func elenged() -> void:

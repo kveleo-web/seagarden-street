@@ -28,16 +28,21 @@ const NAP_X := 168.0
 
 func _ready() -> void:
 	super._ready()
-	hatter(load("res://art/intermezzo/halasbode.png"))
+	var bode: Texture2D = load("res://art/intermezzo/halasbode.png")
+	hatter(bode)
+	Leng.uj(self, bode, [Rect2(203, 174, 30, 23), Rect2(263, 151, 45, 22)], "log", 2.6, 1.3)      # törölköző, háló
+	Leng.uj(self, bode, [Rect2(50, 131, 28, 23), Rect2(81, 145, 11, 12), Rect2(100, 143, 9, 13), Rect2(91, 141, 8, 8)], "ring", 1.0, 1.2)      # vitorlás, fürdőzők, labda
+	Leng.uj(self, bode, [Rect2(0, 69, 73, 6)], "lobog", 1.0, 1.8)
+	Rajz.uj(self, -8, func(r: Rajz): r.draw_texture_rect_region(Etel.LAP, Rect2(110, 158, 8, 13), Rect2(231, 84, 8, 13)))
 	_viz = Node2D.new()
 	_viz.z_index = -9
 	_viz.draw.connect(_viz_rajz)
 	add_child(_viz)
-	papa = figura("papa_nyar", 158, 210)
-	nagyi = figura("nagyi_nyar", 194, 211)
-	bluem = figura("bluem", 226, 213, true)
-	apu = figura("apu_nyar", 296, 209)
-	anyu = figura("anyu_nyar", 324, 209, true)
+	papa = figura("papa_strand", 158, 210)
+	nagyi = figura("nagyi_strand", 194, 211)
+	bluem = figura("bluem_strand", 226, 213, true)
+	apu = figura("apu_strand", 296, 209)
+	anyu = figura("anyu_strand", 324, 209, true)
 	for f in [papa, nagyi, bluem, apu, anyu]:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://shaders/ellenfeny.gdshader")
@@ -62,6 +67,7 @@ func _process(dt: float) -> void:
 	for f in _ellenfeny:
 		f.material.set_shader_parameter("jobbrol", 1.0 if f.position.x < NAP_X else -1.0)
 		f.material.set_shader_parameter("ero", _este.color.g)
+	_papa_figyel(dt)
 	if _nagyhal >= 0.0:
 		_nagyhal += dt * 7.0
 	if _arny and apu:
@@ -91,14 +97,62 @@ func _viz_rajz() -> void:
 			_viz.draw_rect(Rect2(roundf(x), y, 3 + i % 5, 1), Color("ffffff" if i % 3 else "f8d88a"))
 
 # --- az asztal: hal, kovászos uborka, sör; Bluem maga választ, bármilyen sorrendben ---
-const IZ := {"hal": Vector2(331, 119), "uborka": Vector2(276, 187), "sor": Vector2(432, 92)}      # a kis nyilak helye
-const TER := {"hal": Rect2(100, 58, 270, 110), "uborka": Rect2(230, 172, 120, 54), "sor": Rect2(376, 0, 104, 96)}
-const SORREND := ["hal", "uborka", "sor"]
+const IZ := {"szorp": Vector2(36, 176), "hal": Vector2(331, 119), "uborka": Vector2(276, 187), "sor": Vector2(432, 92)}      # a kis nyilak helye
+const TER := {"szorp": Rect2(0, 178, 74, 92), "hal": Rect2(100, 58, 270, 110), "uborka": Rect2(230, 172, 120, 54), "sor": Rect2(376, 0, 104, 96)}
+const SORREND := ["szorp", "hal", "uborka", "sor"]      # a málnaszörp Bluemé
 var _uborkak: Texture2D = load("res://art/intermezzo/kovaszos.png")
 var _korso: Texture2D = load("res://art/intermezzo/korso_felulrol.png")
-var _ettek := {"hal": 0, "uborka": 0, "sor": 0}
-const VAN := {"hal": 5, "uborka": 3, "sor": 3}
-var _hol := 0
+var _ettek := {"szorp": 0, "hal": 0, "uborka": 0, "sor": 0}
+const VAN := {"szorp": 2, "hal": 5, "uborka": 3, "sor": 3}
+var _hol := 1
+var _szorp_hol := Vector2(36, 218)
+func _mind() -> bool:      # a hal, az uborka és a sör is megvolt
+	return mini(_ettek.hal, mini(_ettek.uborka, _ettek.sor)) > 0
+# A sör tiltott: papa rajta tartja a szemét, az árnyéka ott van a korsón. Csak akkor lehet belekortyolni, amikor elfordul,
+# és le kell tenni, mielőtt visszanéz. Ha rajtakapja, elhúzza a korsót.
+var _papa_a := 1.0         # 1 a korsót nézi, 0 elfordult
+var _papa_t := 0.0
+var _papa_ido := 2.4
+var _elhuzva := 0.0
+var _iszik := false
+func _papa_figyel(dt: float) -> void:
+	if _elhuzva > 0.0:
+		_elhuzva -= dt
+		if _elhuzva <= 0.0:
+			create_tween().set_trans(Tween.TRANS_SINE).tween_property(self, "_korso_hol", Vector2(432, 40), 0.6)
+	if not (_valaszt or _iszik):
+		return
+	_papa_t += dt
+	var nez := _papa_t < _papa_ido
+	_papa_a = move_toward(_papa_a, 1.0 if nez else 0.0, dt * 4.5)
+	if _papa_t > _papa_ido + 1.9 - _ettek.sor * 0.25:
+		_papa_t = 0.0
+		_papa_ido = randf_range(1.7, 3.2)
+
+func _papa_rajz() -> void:
+	if _papa_a <= 0.02:
+		return
+	# kalapos fej és váll árnyéka jobbról, a korsó fölött; elfordulva kicsúszik a képből
+	var o := Vector2(roundf(446.0 + 70.0 * (1.0 - _papa_a)), 62)
+	var c := Color(0.12, 0.04, 0.12, 0.5)
+	for y in range(-58, 90):
+		var w := 0.0
+		if y < -30:
+			w = 25.0 - maxf(0.0, -48.0 - y) * 1.2
+		elif y < -24:
+			w = 45.0 - absf(y + 27.0) * 2.0
+		elif y < 14:
+			w = 23.0 * sqrt(maxf(0.0, 1.0 - pow((y + 8.0) / 24.0, 2.0))) + 4.0
+		else:
+			w = minf(66.0, 15.0 + (y - 14) * 2.6)
+		var x0 := roundf(o.x - w)
+		if x0 < 480.0:
+			_kozel.draw_rect(Rect2(x0, o.y + y, minf(480.0 - x0, w * 2.0), 1), c)
+
+func _rajtakap() -> void:
+	Beall.hang("kattan", -5.0, 0.55)
+	_elhuzva = 2.2
+	create_tween().set_trans(Tween.TRANS_BACK).tween_property(self, "_korso_hol", Vector2(520, -70), 0.35)
 var _valaszt := false
 var _korso_hol := Vector2(432, 40)
 signal _kostol(mit)
@@ -111,10 +165,12 @@ func _kozel_rajz() -> void:
 	if _van:
 		_darab(_falat + Vector2(1, 2), Color("b8a172"), Color("b8a172"))
 		_darab(_falat, Color("ffffff"), Color("d8c596"))
+	_kozel.draw_texture_rect_region(Etel.LAP, Rect2((_szorp_hol - Vector2(32, 32)).round(), Vector2(64, 64)), Rect2(192 if _ettek.szorp < 2 else 256, 0, 64, 64))
 	_korso_rajz()
+	_papa_rajz()
 	if not _valaszt:
 		return
-	for i in 3:
+	for i in SORREND.size():
 		var k: String = SORREND[i]
 		if _ettek[k] >= VAN[k]:
 			continue
@@ -135,15 +191,16 @@ func _harapas_kepek() -> void:
 				var p := Vector2i(f) + Vector2i(x, y) - Vector2i(HARAP) - Vector2i(4, 4)
 				var c := kep.get_pixelv(p)
 				var d := Vector2(p - Vector2i(f)) / HARAP
-				var e := d.length() / (1.0 - 0.13 * (1.0 - absf(sin(d.angle() * 4.0 + 0.6))))
+				var z := fposmod(sin(floorf(p.x / 2.0) * 127.1 + floorf(p.y / 2.0) * 311.7) * 43758.5, 1.0)
+				var e := d.length() / (1.0 - 0.13 * (1.0 - absf(sin(d.angle() * 4.0 + 0.6))) + 0.08 * (z - 0.5))
 				var hal := c.r - c.b > 0.25 or (c.r > 0.9 and p.x > 148 and p.x < 262 and p.y > 92 and p.y < 145)
 				if not hal or e > 1.1:
 					continue
-				if e > 1.0:
-					if c.r - c.b > 0.25:
-						ki.set_pixel(x, y, Color("8a5632"))
+				if e > 1.0:      # nincs körvonal: a bunda letörik, itt-ott morzsa
+					if z < 0.3 and c.r - c.b > 0.25:
+						ki.set_pixel(x, y, Color("f6b85a"))
 					continue
-				var t := Color("fffbe6") if e < 0.86 else Color("ecdeb8")
+				var t := Color("fffbe6") if e < 0.78 else Color("fff4c4") if e < 0.92 else Color("ecdeb8") if d.y > 0.0 else Color("d8c596")
 				var gy := 119 + int((p.x - 210) * 0.02)
 				if absi(p.y - gy) < 1 or p.y == gy + 1:
 					t = Color("b8a172")
@@ -195,8 +252,8 @@ func _korso_rajz() -> void:
 				_kozel.draw_rect(Rect2(k.x - w if ir < 0 else k.x + ki, k.y + y, w - ki, 1), Color("ecdeb8") if ir < 0 else Color("fffbe6"))
 
 func _lep(ir: int) -> void:
-	for i in 3:
-		_hol = posmod(_hol + ir, 3)
+	for i in SORREND.size():
+		_hol = posmod(_hol + ir, SORREND.size())
 		if _ettek[SORREND[_hol]] < VAN[SORREND[_hol]]:
 			return
 
@@ -206,7 +263,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if e is InputEventMouse:
 		var rajta := -1
-		for i in [2, 1, 0]:      # az uborka a hal előtt van
+		for i in [3, 2, 1, 0]:      # az uborka a hal előtt van
 			if TER[SORREND[i]].has_point(e.position) and _ettek[SORREND[i]] < VAN[SORREND[i]]:
 				rajta = i
 				break
@@ -227,7 +284,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	_kostol.emit(SORREND[_hol])
 
-func _eszik(mit: String) -> void:
+func _eszik(mit: String) -> bool:
 	match mit:
 		"hal":
 			# nagyi kiszed egy szálkátlan falatot, és odaadja
@@ -243,17 +300,38 @@ func _eszik(mit: String) -> void:
 			for i in 3:      # rág
 				Beall.hang("harsanas", -13.0 - i * 3.0, 0.75 - i * 0.05)
 				await var_(0.22)
+		"szorp":
+			var tw := create_tween().set_trans(Tween.TRANS_SINE)
+			tw.tween_property(self, "_szorp_hol", Vector2(210, 244), 0.35)
+			await tw.finished
+			for i in 3:
+				Beall.hang("csepp", -5.0, 0.8 + i * 0.07)
+				if i == 1:
+					_ettek.szorp += 1
+				await var_(0.26)
+			var tw2 := create_tween().set_trans(Tween.TRANS_SINE)
+			tw2.tween_property(self, "_szorp_hol", Vector2(36, 218), 0.4)
+			await tw2.finished
 		"uborka":
 			_ettek.uborka += 1
 			Beall.hang("harsanas", -4.0, 1.0 + _ettek.uborka * 0.05)
 			await var_(0.6)
 		"sor":
 			var tw := create_tween().set_trans(Tween.TRANS_SINE)
-			tw.tween_property(self, "_korso_hol", Vector2(236, 218), 0.8)
+			if _papa_a > 0.35 or _elhuzva > 0.0:
+				tw.tween_property(self, "_korso_hol", _korso_hol + Vector2(-12, 10), 0.12)
+				await tw.finished
+				_rajtakap()
+				await mond(null, "i_s%d" % (1 + _tilt % 3), {"hol": Vector2(330 if _tilt % 3 == 1 else 120, 214), "auto": 1.1})
+				_tilt += 1
+				return false
+			_iszik = true
+			tw.tween_property(self, "_korso_hol", Vector2(236, 218), 0.3)
 			await tw.finished
-			await var_(0.25)
 			_ettek.sor += 1
-			for i in 3:      # három korty, mindegyiknél látszik, hogy fogy
+			for i in 3:      # legfeljebb három korty, amíg nyomva tartja; mindegyiknél látszik, hogy fogy
+				if i > 0 and (_papa_a > 0.5 or not (Input.is_action_pressed("ok") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))):
+					break
 				Beall.hang("csepp", -3.0, 0.55 + i * 0.06)
 				var k := create_tween().set_trans(Tween.TRANS_SINE)
 				k.tween_property(self, "_loty", 1.0, 0.14)
@@ -262,10 +340,17 @@ func _eszik(mit: String) -> void:
 				k.tween_property(self, "_loty", 0.0, 0.2)
 				k.parallel().tween_property(self, "_korso_hol", Vector2(236, 218), 0.2)
 				await k.finished
-			await var_(0.4)
-			var tw2 := create_tween().set_trans(Tween.TRANS_SINE)
-			tw2.tween_property(self, "_korso_hol", Vector2(432, 40), 0.7)
-			await tw2.finished
+			_iszik = false
+			if _papa_a > 0.5:      # visszanézett, és még a szájánál volt
+				_rajtakap()
+				await var_(0.5)
+			else:
+				var tw2 := create_tween().set_trans(Tween.TRANS_SINE)
+				tw2.tween_property(self, "_korso_hol", Vector2(432, 40), 0.35)
+				await tw2.finished
+	return true
+
+var _tilt := 0
 
 # apu árnyéka az asztalon: minden mondattal nagyobb és démonibb, minden falat visszaszorítja
 var _arny: Sprite2D
@@ -305,14 +390,15 @@ func _fut() -> void:
 	create_tween().tween_property(_kozel, "modulate:a", 1.0, 0.6)
 	await var_(0.9)
 	var n := 0
-	while n < 8:
-		sugo("sug_izek" if n < 3 else "")
+	while n < 10:
+		sugo("sug_sor" if _tilt > 0 and _ettek.sor == 0 else "sug_izek" if n < 3 else "")
 		_valaszt = true
 		var mit: String = await _kostol
 		sugo("")
 		_arny_tart(maxf(0.0, n * 0.1 - 0.12), 0.7)
 		create_tween().tween_property(_kozel, "self_modulate", Color(1.0 + n * 0.012, 1.0 - n * 0.006, 1.0 - n * 0.03), 0.8)
-		await _eszik(mit)
+		if not await _eszik(mit):
+			continue
 		for sor in KOMMENT[mit].get(_ettek[mit], []):
 			await mond(null, sor[0], {"hol": Vector2(sor[1], 214), "auto": 1.5})
 		n += 1
@@ -320,10 +406,10 @@ func _fut() -> void:
 			_arny_tart(n / float(VITA.size()), 1.6)
 			await mond(null, VITA[n - 1][0], {"hol": Vector2(VITA[n - 1][1], 34), "auto": 1.5})
 		_lep(1)
-		if n >= 6 and _ettek.values().min() > 0:
+		if n >= 6 and _mind():
 			break
 	await var_(0.4)
-	if _ettek.values().min() > 0:
+	if _mind():
 		# a három íz összeér: az árnyék eltűnik, és egy pillanatra csak a napfény van
 		_arny_tart(0.0, 1.2)
 		Beall.hang("harsanas", -3.0)
@@ -331,7 +417,7 @@ func _fut() -> void:
 		tw.tween_method(func(v): _arany.material.set_shader_parameter("k", v), 0.0, 0.6, 2.6)
 		await tw.finished
 		await var_(0.7)
-	_kozel.modulate.a = 0.0 if _ettek.values().min() > 0 else 1.0
+	_kozel.modulate.a = 0.0 if _mind() else 1.0
 	# a nagyképen most apu maga is démon, a nap előtt
 	_nagyhal = 0.0
 	_para.set_shader_parameter("kod_ero", 1.0)
@@ -348,7 +434,7 @@ func _fut() -> void:
 	anyu.set_meta("hol", anyu.position)
 	var tw4 := create_tween().set_parallel()
 	tw4.tween_property(_kozel, "modulate:a", 0.0, 0.8)
-	tw4.tween_method(func(v): _arany.material.set_shader_parameter("k", v), _arany.material.get_shader_parameter("k") if _ettek.values().min() > 0 else 0.0, 0.0, 2.2)
+	tw4.tween_method(func(v): _arany.material.set_shader_parameter("k", v), _arany.material.get_shader_parameter("k") if _mind() else 0.0, 0.0, 2.2)
 	await tw4.finished
 	await var_(1.2)
 	dem.set_meta("mag", 136)
@@ -386,6 +472,7 @@ func _fut() -> void:
 const KOMMENT := {
 	"hal": {1: [["i_n1", 330]]},
 	"uborka": {},
+	"szorp": {},
 	"sor": {1: [["i_p1", 120], ["i_n2", 330]], 2: [["i_p2", 120]], 3: [["i_n3", 330]]},
 }
 const VITA := [["i_v3", 150], ["i_v4", 150], ["i_v8", 150], ["i_v9", 300], ["i_v5", 150], ["i_v6", 300]]

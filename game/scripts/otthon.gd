@@ -20,6 +20,10 @@ const JO := ["v_melyik", "v_nyitva", "v_egyforma", "v_sokbetu", "v_nemtudod"]
 func _ready() -> void:
 	super._ready()
 	hatter(load("res://art/fejezet1/konyha_lampa.png"))
+	Ablak.uj(self, [Rect2(105, 66, 7, 62)], [{"mi": "szem", "ido": 9.0, "x": 107.0, "y": 113.0, "szunet": 11.0}, {"mi": "zseblampa", "ido": 8.0, "y": 104.0, "szunet": 12.0}], -9, 8.0)      # a függöny résében
+	var kony: Texture2D = load("res://art/fejezet1/szocreal_konyha.png")
+	Leng.uj(self, kony, [Rect2(342, 50, 60, 30)], "ring", 0.0)
+	Leng.uj(self, kony, [Rect2(416, 111, 26, 37)], "log", 2.2, 0.9)      # a necc szatyor
 	add_child(Hatas.uj("eso", [Rect2(107, 64, 9, 44)], 5, [Color(0.6, 0.68, 0.85, 0.35)]))
 	add_child(Hatas.uj("goz", [Rect2(172, 112, 16, 14)], 9, [Color(0.95, 0.88, 0.8, 0.25)]))
 	_falarnyek()
@@ -96,10 +100,17 @@ func _indul() -> void:
 # A hűtőn a Pusztafahrt prospektusa: Bluem szívesen menne a német ismerősökkel. Anyu visszakérdez, és ennyi.
 # (Virág, 2026-12-25: az „érdekelne ez téged egyáltalán?” a Pusztafahrtra vonatkozik.) Másodszorra a saját rajza.
 var _volt_puszta := false
+var _volt_salata := false
 func _huto() -> void:
 	sugo("")
 	_kiirt = ""
 	if _volt_puszta:
+		if not _volt_salata:      # a hűtőben az ünnepi tál
+			_volt_salata = true
+			elenged()
+			await Etel.nyit(self, "salata")
+			iranyit(bluem, 184, 432, 50)
+			return
 		await mond(bluem, "h_rajz")
 		return
 	_volt_puszta = true

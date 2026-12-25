@@ -21,6 +21,8 @@ var _lk: ShaderMaterial
 func _ready() -> void:
 	super._ready()
 	hatter(load("res://art/intermezzo/folyoso.png"))
+	Leng.fenyek(self, load("res://art/intermezzo/folyoso.png"), Rect2i(140, 95, 136, 66))
+	Ablak.uj(self, [Rect2(217, 96, 29, 64), Rect2(253, 96, 24, 64)], [{"mi": "pok", "ido": 9.0, "x": 232.0, "h": 40.0, "c": "1e2224"}, {"mi": "lufi", "ido": 12.0, "x": 224.0}, {"mi": "golya", "ido": 9.0, "y": 118.0}], -9, 6.0)
 	add_child(Hatas.uj("zapor", [Rect2(140, 95, 60, 66), Rect2(216, 95, 60, 66)], 16, [Color(0.75, 0.83, 0.92, 0.32), Color(0.85, 0.9, 0.97, 0.22)]))
 	Rajz.uj(self, -8, _rajz)
 	kol = figura("kollega_de", 330, 205, true)
@@ -98,18 +100,18 @@ func _hivas() -> void:
 	allj(bluem)
 	_csus = true
 	var hol := Vector2(kepernyo(bluem.position).x + 34, 128)
-	# három kör: minden körben kevesebb jut eszébe
+	# három kör: minden körben hibásabb a nyelvtana (Virág, 2026-12-25)
 	var korok := [
-		["d_h1", ["de_e1", "de_e2", "de_e3"], ["de_v1", "de_v2", "de_v3"], 0.16, 1.3, 15.0, "d_h1b"],
-		["d_h2", ["de_e2", "de_e4", "de_e1"], ["de_v4", "de_v5", "de_v2"], 0.42, 1.5, 12.0, "d_h2b"],
-		["d_h3", ["de_e4", "de_e3", "de_e1"], ["de_v5", "de_v1", "de_v4"], 0.68, 1.6, 10.0, "d_h3b"],
+		["d_h1", ["de_e1", "de_e2", "de_e3"], ["de_v1", "de_v2", "de_v3"], 0, 0.13, 15.0, "d_h1b"],
+		["d_h2", ["de_e2", "de_e4", "de_e1"], ["de_v4", "de_v5", "de_v2"], 1, 0.17, 12.0, "d_h2b"],
+		["d_h3", ["de_e4", "de_e3", "de_e1"], ["de_v5", "de_v1", "de_v4"], 2, 0.22, 10.0, "d_h3b"],
 	]
 	for k in korok:
 		if k == korok[1]:
 			_cso.indul()      # a fénycső akadozni kezd, ahogy a szavak is
 		await mond(null, k[0], {"hol": hol, "idegen": true, "auto": 1.4})
 		var siet: String = k[6]
-		var v: Array = await Akado.fut(self, bluem, k[1], k[2], {"hossz": k[5], "hianyzik": k[3], "rag": k[4],
+		var v: Array = await Akado.fut(self, bluem, k[1], k[2], {"hossz": k[5], "hiba": k[3], "rag": k[4],
 			"kozbe": [[float(k[5]) * 0.55, func(): mond(null, siet, {"hol": hol, "idegen": true, "auto": 0.9})]]})
 		await mond_szoveg(bluem, v[2], {"auto": 1.1})
 		await var_(0.5)

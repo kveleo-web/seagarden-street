@@ -2,7 +2,7 @@
 // Minden méret a felnőtt 84 egységes magasságához van megadva; kicsiben (64-es cella) 2/3, nagyban (96-os cella) 1/1 a lépték.
 // 0-15 séta (a talpon lévő láb áll), 16-17 áll, 18-23 nyúl, 24-27 mosogat (anyu_nagy). Az „ul” alak három képe a kantiné.
 // Futtatás a game/ mappából: node tools/figurak.js /tmp/f.json && python3 tools/figura_lapok.py /tmp/f.json
-const PAL = {'viz.2': '286e82', 'viz.3': '358a98', 'viz.4': '4aa4aa', 'viz.5': '6cbcb8', 'lomb.0': '2c4a3c', 'lomb.1': '3e5e44', 'lomb.2': '56744c', 'lomb.3': '7a8c5a', 'eg.0': '7a9c9a', 'eg.1': '93b2ae', 'eg.2': 'aec6c0', 'eg.3': 'c8dad2', 'ut.0': '2e4a4e', 'ut.1': '3c5c5e', 'ut.2': '4c6e6e', 'sovany.1': '1c3832', 'sovany.2': '26483e', 'sovany.3': '34584a', 'sovany.4': '4a6c5a', 'fek.1': 'a8202e', 'belso.0': '141618', 'belso.1': '1e2224', 'belso.2': '2a3032', 'belso.3': '383f40', 'kod.0': '8e9c98', 'kod.1': 'a1ada6', 'kod.2': 'b2bcb3', 'kod.4': 'd2d7cc', 'osz.0': '6e6450', 'osz.1': '86775a', 'osz.2': '9c8962', 'osz.3': 'b09c70', 'terem.0': '1c2224', 'terem.5': '5b6764', 'bkabat.0': '221e30', 'bkabat.1': '302a44', 'bkabat.2': '403858', 'bkabat.3': '52486c', 'kruha.0': '6e1a2c', 'kruha.1': '9c2438', 'kruha.2': 'c23446', 'kruha.3': 'dc5660', 'khaj.0': '8c7a52', 'khaj.1': 'b8a172', 'khaj.2': 'd8c596', 'khaj.3': 'ecdeb8', 'kbor.0': '9a644c', 'kbor.1': 'c08666', 'kbor.2': 'daa07c', 'kbor.3': 'e8b896', 'kcipo.0': '22283e', 'kcipo.1': '363f60', 'adzs.0': '2e4452', 'adzs.1': '3e5a6a', 'adzs.2': '527484', 'adzs.3': '6c8e9a', 'farmer.0': '222a3e', 'farmer.1': '2e3a54', 'farmer.2': '3e4c6a', 'farmer.3': '52628a', 'orz.0': '2a2a2c', 'orz.1': '3a3a3c', 'orz.2': '4c4b4a', 'orz.3': '625f5a', 'ohaj.0': '2c241e', 'ohaj.1': '43362a', 'ohaj.2': '5a4938', 'ules.0': '2e1e16', 'ules.1': '4a2e1e', 'ules.2': '6a4026', 'ules.3': '8a5632', 'ules.4': 'a46c3e', 'ap.0': '0d0b17', 'ap.1': '161328', 'am.0': '1e1520', 'am.1': '2e1f2c', 'am.2': '45303e', 'am.3': '644656', 'lsky.0': '1f3a5a', 'lsky.1': '2f5677', 'lsky.2': '4c7490', 'lsky.3': '7d8fa6', 'lbor.1': '4e3440', 'pg.0': '4a4e62', 'pg.1': '7c8094', 'pg.2': 'b2b2bc', 'pp.0': '2a2a30', 'pp.1': '3e3c40', 'pp.2': '58524e', 'sarga.0': '3a2e26', 'sarga.1': '5e4a36', 'sarga.2': '82684a', 'okabat.1': '33382a', 'okabat.2': '474e3a', 'okabat.3': '5e664c', 'okabat.4': '78805e', 'vhaj.0': '3a1610', 'vhaj.1': '5c2018', 'vhaj.2': '802c1e', 'vhaj.3': 'a44228', 'csizma.0': '16121a', 'csizma.1': '26222e', 'csizma.2': '38333f'};
+const PAL = {'rozsa.0': '4a1a34', 'rozsa.1': '7a2652', 'rozsa.2': 'a8386e', 'rozsa.3': 'c85690', 'viz.2': '286e82', 'viz.3': '358a98', 'viz.4': '4aa4aa', 'viz.5': '6cbcb8', 'lomb.0': '2c4a3c', 'lomb.1': '3e5e44', 'lomb.2': '56744c', 'lomb.3': '7a8c5a', 'eg.0': '7a9c9a', 'eg.1': '93b2ae', 'eg.2': 'aec6c0', 'eg.3': 'c8dad2', 'ut.0': '2e4a4e', 'ut.1': '3c5c5e', 'ut.2': '4c6e6e', 'sovany.1': '1c3832', 'sovany.2': '26483e', 'sovany.3': '34584a', 'sovany.4': '4a6c5a', 'fek.1': 'a8202e', 'belso.0': '141618', 'belso.1': '1e2224', 'belso.2': '2a3032', 'belso.3': '383f40', 'kod.0': '8e9c98', 'kod.1': 'a1ada6', 'kod.2': 'b2bcb3', 'kod.4': 'd2d7cc', 'osz.0': '6e6450', 'osz.1': '86775a', 'osz.2': '9c8962', 'osz.3': 'b09c70', 'terem.0': '1c2224', 'terem.5': '5b6764', 'bkabat.0': '221e30', 'bkabat.1': '302a44', 'bkabat.2': '403858', 'bkabat.3': '52486c', 'kruha.0': '6e1a2c', 'kruha.1': '9c2438', 'kruha.2': 'c23446', 'kruha.3': 'dc5660', 'khaj.0': '8c7a52', 'khaj.1': 'b8a172', 'khaj.2': 'd8c596', 'khaj.3': 'ecdeb8', 'kbor.0': '9a644c', 'kbor.1': 'c08666', 'kbor.2': 'daa07c', 'kbor.3': 'e8b896', 'kcipo.0': '22283e', 'kcipo.1': '363f60', 'adzs.0': '2e4452', 'adzs.1': '3e5a6a', 'adzs.2': '527484', 'adzs.3': '6c8e9a', 'farmer.0': '222a3e', 'farmer.1': '2e3a54', 'farmer.2': '3e4c6a', 'farmer.3': '52628a', 'orz.0': '2a2a2c', 'orz.1': '3a3a3c', 'orz.2': '4c4b4a', 'orz.3': '625f5a', 'ohaj.0': '2c241e', 'ohaj.1': '43362a', 'ohaj.2': '5a4938', 'ules.0': '2e1e16', 'ules.1': '4a2e1e', 'ules.2': '6a4026', 'ules.3': '8a5632', 'ules.4': 'a46c3e', 'ap.0': '0d0b17', 'ap.1': '161328', 'am.0': '1e1520', 'am.1': '2e1f2c', 'am.2': '45303e', 'am.3': '644656', 'lsky.0': '1f3a5a', 'lsky.1': '2f5677', 'lsky.2': '4c7490', 'lsky.3': '7d8fa6', 'lbor.1': '4e3440', 'pg.0': '4a4e62', 'pg.1': '7c8094', 'pg.2': 'b2b2bc', 'pp.0': '2a2a30', 'pp.1': '3e3c40', 'pp.2': '58524e', 'sarga.0': '3a2e26', 'sarga.1': '5e4a36', 'sarga.2': '82684a', 'okabat.1': '33382a', 'okabat.2': '474e3a', 'okabat.3': '5e664c', 'okabat.4': '78805e', 'vhaj.0': '3a1610', 'vhaj.1': '5c2018', 'vhaj.2': '802c1e', 'vhaj.3': 'a44228', 'csizma.0': '16121a', 'csizma.1': '26222e', 'csizma.2': '38333f'};
 const PI = Math.PI, mix = (a, b, t) => a + (b - a) * t, cl = (v, a, b) => Math.max(a, Math.min(b, v));
 const R = (n, ...i) => i.map(k => { const c = PAL[n + '.' + k]; if (!c) throw Error(n + '.' + k); return c; });
 const BOR = R('kbor', 0, 1, 2, 3), SOT = '7a4a3c';
@@ -14,7 +14,7 @@ const ALAK = {
   anyu:   { haj: 'bob', h: SZOKE, k: R('adzs', 0, 1, 2, 3), n: FARMER, c: R('kod', 0, 2, 4), v: 11.6, d: 9.6, c_: 12, alja: 37, cipzar: 1 },
   ovono:  { haj: 'konty', h: BARNA, k: R('kod', 0, 1, 2, 4), n: R('am', 0, 1, 2, 3), c: R('belso', 0, 2, 3), v: 11.8, d: 9.8, c_: 12.6, alja: 26, bo: 1, gomb: 1, mag: 1.02 },
   or:     { haj: 'sapka', h: BARNA, sap: R('orz', 0, 1, 2, 3), k: R('orz', 0, 1, 2, 3), n: R('belso', 0, 1, 2, 3), c: R('belso', 0, 0, 2), v: 15, d: 14, c_: 13, t: 1.16, has: 3, alja: 41, ov: 1, bajusz: 1, mag: 1.02, terpesz: 1.2 },
-  bluem_felnott: { haj: 'hossz', h: VOROS, k: R('okabat', 1, 2, 3, 4), n: FARMER, c: R('csizma', 0, 1, 2), v: 11.4, d: 9.6, c_: 12.4, alja: 33, bo: .8, cipzar: 1, lepes: .8 },
+  bluem_felnott: { haj: 'derekig', h: VOROS, k: R('okabat', 1, 2, 3, 4), n: FARMER, c: R('csizma', 0, 1, 2), v: 11.4, d: 9.6, c_: 12.4, alja: 33, bo: .8, cipzar: 1, lepes: .8 },
   vevo_a: { haj: 'kalap', h: SZURKE, sap: R('ules', 0, 1, 2, 3), k: R('ules', 1, 2, 3, 4), n: R('orz', 0, 1, 2, 3), c: R('ules', 0, 1, 2), v: 13.6, d: 12.4, c_: 12.6, alja: 28, gomb: 1, gorny: 2.4, has: 1, mag: .98 },
   vevo_b: { haj: 'bob', h: LILA, k: R('sovany', 1, 2, 3, 4), n: R('am', 0, 1, 2, 3), c: R('ules', 0, 2, 3), v: 11, d: 9, c_: 11.4, alja: 35, cipzar: 1, t: .93, mag: .96 },
   neni:   { haj: 'goendor', h: SZURKE, k: R('bkabat', 0, 1, 2, 3), n: R('am', 0, 1, 2, 3), c: R('ules', 0, 1, 2), v: 12.6, d: 13, c_: 14.4, alja: 24, bo: 1.2, gomb: 1, gorny: 6.5, mag: .92, rogy: 1.6, lepes: .6 },
@@ -29,6 +29,13 @@ const ALAK = {
   ovis_b: { kid: 1, haj: 'copf', h: BARNA, k: R('farmer', 0, 1, 2, 3), n: R('ules', 0, 1, 2, 3), c: ['1e2224', '383f40', '5b6764'], v: 8.2, d: 8, c_: 8.4, t: .93, mag: .97 },
   ovis_c: { kid: 1, haj: 'bozont', h: OSZT, k: R('osz', 0, 1, 2, 3), n: R('bkabat', 0, 1, 2, 3), c: R('ules', 0, 1, 3), v: 8.8, d: 9, c_: 8.8, mag: 1.06 },
 };
+// a strandon mindenki fürdőruhában van, a halasbódénál is (Virág, 2026-12-25). gatya: rövidnadrág; dressz: egyrészes; csupasz kar, láb, talp
+const BR = [SOT, ...R('kbor', 0, 1, 2)], TALPA = R('kbor', 0, 1, 2), CS = { rov: 1, csupa: 1, gomb: 0, cipzar: 0, bo: 0, n: BR, c: TALPA };
+ALAK.apu_strand = { ...ALAK.apu_nyar, ...CS, k: BR, gatya: R('lsky', 0, 1, 2), alja: 41 };
+ALAK.papa_strand = { ...ALAK.papa_nyar, ...CS, k: BR, gatya: R('ules', 0, 2, 4), alja: 41 };
+ALAK.nagyi_strand = { ...ALAK.nagyi_nyar, ...CS, k: R('rozsa', 0, 1, 2, 3), dressz: 1, alja: 37 };
+ALAK.anyu_strand = { ...ALAK.anyu_nyar, ...CS, k: R('viz', 2, 3, 4, 5), dressz: 1, alja: 40 };
+ALAK.bluem_strand = { ...ALAK.bluem_ovis, ...CS, maszik: 0, k: R('kruha', 0, 1, 2, 3), dressz: 1, alja: 21.5 };
 ALAK.anyu_nagy = { ...ALAK.anyu, nagy: 1, k: ['26384a', ...R('adzs', 0, 1, 2)], cipzar: 0, pulover: 1 };
 ALAK.bluem_nagy = { ...ALAK.bluem_ovis, nagy: 1, maszik: 0 };
 // 2. fejezet, a nyaraló: a német család és Bluem nyári ruhában, illetve a hosszú fehér pólóban
@@ -124,7 +131,7 @@ function kep(A, F) {
     // cipő: sarok, orr, talp; a nadrág szára ráül
     const el = (kid ? 5.6 : 7.8) * s * Math.sqrt(th), ha = (kid ? 2.6 : 3.2) * s, bo = bk * s;
     for (let y = -14; y < 14; y++) for (let x = -14; x < 16; x++) { const u = x * c + y * z, v = -x * z + y * c, top = u < 1.5 * s ? -1.6 * s : mix(-1 * s, bo - 2.4 * s, cl((u - 1.5 * s) / (el - 3 * s), 0, 1)); if (u >= -ha && u <= el && v >= top && v <= bo + .1) put(ax + x, ay + y, v > bo - (kis ? .75 : 1.3) ? B[0] : u > 1 && v < top + 1.1 ? B[2] : B[1]); }
-    if (skin) { tag(Q, lw, C); return; }
+    if (skin) { tag(Q, lw, C); if (A.gatya) { const g = A.gatya; tag([Q[0], [mix(Q[0][0], Q[1][0], .8), mix(Q[0][1], Q[1][1], .8)]], [lw[0] + 2, lw[1] + 3.4], far ? [g[0], g[0], g[1]] : g); } return; }
     tag([Q[0], Q[1], [Q[2][0], Q[2][1] - .8 * s]], lw, C);
     if (!kis && !kid) { const [kx, ky] = Q[1]; if (get(kx - 1, ky + 1) === C[1]) for (let i = 0; i < 3; i++) if ([C[1]].includes(get(kx - 2 + i, ky + 2 - i * .4))) put(kx - 2 + i, ky + 2 - i * .4, C[0]); }
   };
@@ -141,7 +148,8 @@ function kep(A, F) {
     // a kéz a kar vége: csukló, tenyér, hüvelykujj egy foltban
     tag([[w[0] - u[0] * 2 * s, w[1] - u[1] * 2 * s], [w[0] + u[0] * hz, w[1] + u[1] * hz]], kid ? [3, 3.6] : [3.6, 4.6], B);
     if (!kis) tag([[w[0] + u[0] * hz * .3, w[1] + u[1] * hz * .3], [w[0] + u[0] * hz * .85 + u[1] * 2, w[1] + u[1] * hz * .85 - u[0] * 2]], [1.9, 1.5], B);
-    if (A.rov) { tag([E, w], [kw[1] * .8, kw[2] * .82], B); tag([S, [mix(S[0], E[0], .95), mix(S[1], E[1], .95)]], [kw[0], kw[1] * 1.12], C); }
+    if (A.csupa) tag([S, E, w], kw.map(q => q * .84), B);
+    else if (A.rov) { tag([E, w], [kw[1] * .8, kw[2] * .82], B); tag([S, [mix(S[0], E[0], .95), mix(S[1], E[1], .95)]], [kw[0], kw[1] * 1.12], C); }
     else { tag([S, E, w], kw, C); if (!kis) { const h = [w[0] - u[0] * 1.2, w[1] - u[1] * 1.2]; tag([h, w], [kw[2] + .4, kw[2] + .2], [C[0], C[0], C[1]], C); } }
   };
   const lend = (A.lepes || 1) * .46, sw = walk ? -Math.cos(2 * PI * (p - .02)) * lend : 0;
@@ -167,7 +175,9 @@ function kep(A, F) {
   if (A.ul) { bal = -c; jobb = c + 2; }
   const tor = kid ? [[-nw - .4, a0 - 2], [nw, a0 - 2.2], [v - 1, sh], [v, sh - 3.4], [d, dr], [c, hp], [c, al], [-c, al], [-c, hp], [-d - .2, dr], [-v - .2, sh - 3.4], [-v + .8, sh]]
     : [[-nw - .6, a0 - 1.8], [nw, a0 - 2.4], [v - 1.6, sh + .4], [v + .2, sh - 4], [v - .3 + has * .5, mix(sh, dr, .6)], [d + has, dr - 1], [Math.max(c, d + has * .7), hp + 1], [mix(c, jobb, .6), mix(hp, al, .5)], [jobb, al], [bal, al], [mix(-c, bal, .6), mix(hp, al, .5)], [-c, hp + 1], [-d, dr], [-v + .6, mix(sh, dr, .6)], [-v - .2, sh - 4], [-v + 1.4, sh + .5]];
-  folt(tor.map(P), ru);
+  const torzs = new Set(); folt(tor.map(P), (x, y, a, b) => { torzs.add(x + ',' + y); return ru(x, y, a, b); });
+  // rövidnadrág dereka, illetve az egyrészes fürdőruha pántja: fölötte bőr van
+  if (A.gatya || A.dressz) { const yd = P([0, 47])[1], ym = P([0, sh - (kid ? 4 : 7)])[1], g = A.gatya, pant = CX + (dol(sh) + (kid ? .6 : 1)) * s; for (const [q, c0] of [...px]) { const [x, y] = q.split(',').map(Number), i = k.indexOf(c0); if (i < 1 || !torzs.has(q)) continue; if (g && y > yd) px.set(q, g[Math.min(2, i - 1)]); if (A.dressz && y < ym && Math.round(x) !== Math.round(pant)) px.set(q, BOR[i]); } }
   // a ruha alja (szegély) és a nagy ráncok: a ruhán belül maradnak
   const ks = [k[1], k[2], k[3]], sor = (h, col, x0 = -99, x1 = 99) => { const y = Math.round(P([0, h])[1]), cs = CX + (dol(h) + SX) * s; for (let x = 0; x < W; x++) if (x >= cs + x0 * s && x <= cs + x1 * s && ks.includes(get(x, y))) put(x, y, typeof col === 'function' ? col(x) : col); };
   const vonal = (a, b, col) => { const A1 = P(a), B1 = P(b), n = Math.ceil(Math.hypot(B1[0] - A1[0], B1[1] - A1[1])) || 1; for (let i = 0; i <= n; i++) { const x = mix(A1[0], B1[0], i / n), y = mix(A1[1], B1[1], i / n); if (ks.includes(get(x, y))) put(x, y, col); } };
@@ -187,7 +197,7 @@ function kep(A, F) {
     if (A.minta === 'smiley') { const r = kid ? 3.4 : 4.4; for (let y = -5; y <= 5; y++) for (let x = -5; x <= 5; x++) if (Math.hypot(x, y) <= r) f(x, y, x > 1.5 && y > 0 ? 'e08a2a' : 'f2c14e'); f(-1, -1, '2a2a30'); f(-1, -2, '2a2a30'); f(2, -1, '2a2a30'); f(2, -2, '2a2a30'); for (const [x, y] of [[-2, 1], [-1, 2], [0, 2], [1, 2], [2, 2], [3, 1]]) f(x, y, '2a2a30'); f(-2, 5, 'f2c14e'); f(-2, 6, 'f2c14e'); f(1, 5, 'e08a2a'); }
     else { for (const [x, y, w] of [[0, -4, 1], [-1, -3, 3], [-4, -2, 9], [-3, -1, 7], [-2, 0, 5], [-2, 1, 5], [-3, 2, 2], [2, 2, 2]]) for (let i = 0; i < w; i++) f(x + i, y, PAL['kruha.2']); for (const [x, y] of [[-3, 5], [-2, 5], [-1, 6], [0, 5], [1, 5], [2, 6], [3, 5]]) f(x, y, PAL['viz.4']); } }
   // gallér
-  if (!A.hajtoka) folt((kid ? [[-nw - 1, a0 - 1.4], [0, a0 - 2.6], [nw + .8, a0 - 2], [nw + .6, a0 - 4], [0, a0 - 4.6], [-nw - 1, a0 - 3.6]] : [[-nw - 1.2, a0 - .6], [0, a0 - 2.8], [nw + 1, a0 - 2], [nw + 1, a0 - 4.6], [0, a0 - 5.4], [-nw - 1.6, a0 - 3.6]]).map(P), A.dem ? k[1] : A.rov && !kid ? k[1] : k[3]);
+  if (!A.hajtoka && !A.csupa) folt((kid ? [[-nw - 1, a0 - 1.4], [0, a0 - 2.6], [nw + .8, a0 - 2], [nw + .6, a0 - 4], [0, a0 - 4.6], [-nw - 1, a0 - 3.6]] : [[-nw - 1.2, a0 - .6], [0, a0 - 2.8], [nw + 1, a0 - 2], [nw + 1, a0 - 4.6], [0, a0 - 5.4], [-nw - 1.6, a0 - 3.6]]).map(P), A.dem ? k[1] : A.rov && !kid ? k[1] : k[3]);
 
   // fej: egy tömör folt, elöl fény; a haj ráfekszik. A fej egysége: áll = 0, fejtető kb. 12,4
   const q = (kid ? .88 : 1) / (kis ? 1 : 1), hx = dol(a0 + 3) + (kid ? .3 : .4), fj = Q => Q.map(([a, b]) => { const [x, y] = P([0, a0]); return [x + (a * q + hx - dol(a0)) * s, y - b * q * s]; });
@@ -198,6 +208,8 @@ function kep(A, F) {
   const feny = () => haj([[.6, 12.8], [3.2, 11.4], [1.6, 10.2], [-1.6, 10.6], [-2.8, 11.8]], Z[3], Z);
   if (fh === 'bob') { haj([[4.4, 9.4], [3.4, 12.2], [0, 13.4], [-4, 12.2], [-6, 8.4], [-6.4, 3.4], [-6 + lib * .4, -.6], [-3.8, -2], [-2.2, -.4], [-2, 4], [-1.2, 8], [2, 10]], Z[2]); haj([[-3.4, 12], [-6.2, 8], [-6.6, 3], [-6, -1], [-4.4, -1.4], [-4.6, 5]], Z[1], Z); feny(); }
   if (fh === 'hossz') { haj([[4.4, 9.4], [3.4, 12.4], [0, 13.6], [-4, 12.4], [-6.2, 8], [-7, 1], [-7.6 + lib * .6, -8], [-6.4 + lib, -13.4], [-4 + lib, -11], [-2.6, -5], [-2.2, 2], [-1.2, 8], [2, 10]], Z[2]); haj([[-3.4, 12], [-6.4, 7], [-7.2, -1], [-7.4 + lib, -10], [-6 + lib, -12.6], [-5.2, -4], [-4.8, 5]], Z[1], Z); haj([[-3.6, 3], [-3, 0], [-3.4, -6], [-4.2 + lib, -9], [-4.4, -2]], Z[3], Z); feny(); }
+  // Bluem haja: a derekáig ér, a hátán fekszik, a vége lépésenként egy kicsit leng
+  if (fh === 'derekig') { const l = lib * 1.3; haj([[4.4, 9.4], [3.4, 12.4], [0, 13.6], [-4, 12.4], [-6.4, 8], [-7.4, 1], [-8.6, -8], [-9 + lib, -16], [-8 + l, -22.5], [-6.4 + l, -20.5], [-4.8 + l, -22], [-3.6 + lib, -14], [-2.8, -5], [-2.2, 2], [-1.2, 8], [2, 10]], Z[2]); haj([[-3.4, 12], [-6.6, 7], [-7.6, -1], [-9 + lib * .5, -11], [-8.4 + l, -21], [-7 + l, -20], [-6.4, -8], [-5, 5]], Z[1], Z); haj([[-3.6, 3], [-3, 0], [-3.6, -8], [-4.6 + lib, -17], [-5 + lib, -10], [-4.4, -2]], Z[3], Z); feny(); }
   if (fh === 'fiu') { haj(alap, Z[2]); haj([[-3.4, 12], [-5.6, 8.6], [-5.2, 4.8], [-3.8, 3.4], [-4, 8]], Z[1], Z); feny(); }
   if (fh === 'bozont') { haj([[4.8, 9], [4.6, 12.4], [1.6, 13.4], [.2, 14.4], [-2.6, 13.4], [-5.4, 12.4], [-6.6, 8.6], [-6.2, 4.6], [-4.4, 2.4], [-2.6, 4], [-2, 7], [-.2, 9], [2.6, 9.2]], Z[2]); haj([[-3.8, 12.6], [-6.4, 8.8], [-6, 4.4], [-4.4, 2.6], [-4.4, 8]], Z[1], Z); feny(); }
   if (fh === 'konty') { haj([[-5, 11.4], [-7.4, 11.8], [-9, 9.6], [-8, 7.2], [-5.4, 7.2]], Z[1]); haj([[-6, 11], [-7.6, 10.8], [-8, 9.4], [-6.4, 9]], Z[2], Z); haj(alap, Z[2]); haj([[-3.4, 12], [-5.6, 8.6], [-5.2, 4.8], [-3.8, 3.4], [-4, 8]], Z[1], Z); feny(); }
@@ -220,6 +232,7 @@ function kep(A, F) {
   }
   if (A.bajusz) haj([[2.4, 4.2], [4.9, 4.2], [4.9, 3.5], [2.4, 3.5]], BARNA[2], BOR);
   arm(sw, 0, po);
+  if (fh === 'derekig') { const l = lib * 1.3; haj([[-5.4, 4], [-7.4, 1], [-9, -7], [-9.8 + lib, -14], [-8.8 + l, -19], [-7.4 + l, -17.4], [-6 + l, -18.6], [-5, -11], [-4.4, -3]], Z[1]); haj([[-5.2, 2], [-6.6, -5], [-7.2 + lib, -13], [-6.2 + l, -16], [-5.2, -9], [-4.6, -2]], Z[2], Z); }
   if (A.telefon && F < 18) { const [x, y] = P([5.4, a0 + 3]); for (let j = -2; j < 3; j++) put(x, y + j, '161328'); put(x, y - 2, '7c8094'); }
   if (A.dem) {      // a széteső ujjhegyek magányos képpontjai nem maradhatnak a levegőben
     const mar = new Set(), reszek = []; for (const q of px.keys()) { if (mar.has(q)) continue; const r = [q]; mar.add(q); for (let i = 0; i < r.length; i++) { const [x, y] = r[i].split(',').map(Number); for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const e = (x + a) + ',' + (y + b); if (px.has(e) && !mar.has(e)) { mar.add(e); r.push(e); } } } reszek.push(r); }

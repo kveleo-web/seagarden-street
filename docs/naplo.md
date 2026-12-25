@@ -2,6 +2,27 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 · A Bleibe és a kötelező oktatás
+
+- **Mit:** Bluem munkahelye nevet kapott: Bleibe, kitalált telco. Logó és szlogen a folyosón, a liftben, a kantinpulton, az irodai plakáton, a bögrén. Játéksarok az üvegfal mögött: ha Bluem elmegy mellette, fölkapcsol a lámpa, és a csocsó egyedül játszik. A levélírást kétszer szakítja félbe kötelező oktatás (Compli Andi és Sonka Ottó; Lángos Lajos), nem tekerhető videóval, egykérdéses kvízzel, oklevéllel; közben a levél órája 9:41-ről 10:27-re ugrik.
+- **Miért:** Virág kérte: brandingelt játéksarok, fiktív telco, „bleibe verbunden”, „beliBE”, kínos compliance- és tűzvédelmi teszt.
+- **Nyom:** `oktatas.gd`, `csocso.gd`, `level.gd`, `folyoso.gd`, `iroda_*.png`, `folyoso.png`, `lift.png`, `kantin_uj.png`.
+- **Ellenőrzés:** mindkét oktatás végigjátszva böngészőben. Webes keresés: nem találtunk Bleibe nevű telcót (cégjegyzékben nem néztük). Az oktatás szövegei Claude mondatai. Nem próbált: angolul, kontrollerrel.
+
+## 2026-12-25 · Közös felhőrajz, fenyőminőségű növények, könyöklő határőr
+
+- **Mit:** a puszta egének rajzolata a HAL, a határ, az óvoda, a kantin, a folyosó, az iroda és a tornaterem egén is, borult és esti színekkel. Csipkés jegenyék és bokor a pusztán, fenyők a tornaterem ablakában, új szobanövények. A határőr a címképen könyököl, lélegzik, néha fölnéz. A nyaraló papucsa kétpántos, parafatalpú.
+- **Miért:** Virág: „ez a fajta felhősség követendő mindvégig”, „ezek a fenyők is szépek”, „ne legyen ilyen merev tartása a határőrnek”.
+- **Nyom:** Pixelwright-sprite-ok, `hatar_or.png`, `ablak.gd` (`hataror`).
+- **Ellenőrzés:** képernyőképeken. A nyaraló, az autós táj és a pláza ege a régi maradt.
+
+## 2026-12-25 · Folyamatos javítás: ételek, ablakok, színházterem, rejtett csikós
+
+- **Mit:** új ételek (franciasaláta töltött tojással, banános és epres tej, málnaszörp, hasábburgonya); a hal körvonal nélkül fogy. Fürdőruhás figurák, tiltottabb sör. Szocreál részletek az óvodáskorban, utána nyelvőrület (angol és német hirdetés). A tábor színházterme két évad alatt tornateremmé kopik. Meglepetések az ablakokban, mozgó háttérrészek, szirmok a német család körül, fény a felnövő Bluem körül. A pusztán hibátlan lovaglás után egy csikós kíséri Bluemet, és patkó kerül az irodai asztalra. Természetesebb magyar, hibás német, külön lefelé mozgólépcső, hátközépig érő haj.
+- **Miért:** Virág üzenetei egész nap; „folyamatos improvement az eddigi részeknek is”.
+- **Nyom:** `etel.gd`, `leng.gd`, `ablak.gd`, `ragyogas.gd`, `lekopik.gdshader`, `puszta.gd`, `halasbode.gd`, `ora.gd`, `szocreal_*.png`, `tabor_terem.png`.
+- **Ellenőrzés:** minden jelenet hiba nélkül indul; képernyőképek a legtöbb jelenetről; a hibátlan lovaglást script játszotta végig. Nem látott: a lefelé mozgólépcső, a csikós kísérő, a sörnél a sikeres lopott korty. Nem próbált: hangok füllel, kontroller, angolul végig.
+
 ## 2026-12-25 · A levél és az óra, jegyzet minden fejezethez
 
 - **Mit:** a 3. fejezet eleje játszható: a levél, a kollégák fejéből lányok sora, az óra anyuval az ajtóban, onnan a szóló. Új apróságok a korábbi jelenetekben: a kombi az étkező ablaka előtt, a kislány és a homokos lábnyom a folyosón. Áttekintő lap (`docs/fejezetek/00-attekintes.md`), és minden fejezetlapon külön rész az apróságoknak.

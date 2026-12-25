@@ -72,3 +72,8 @@
 - `game/shaders/elfeny.gdshader`: élfény a fényforrás felőli szélen; a jelenetek a `fenyforras()` hívással adják meg a fényeket (`jelenet.gd`).
 - `docs/fejezetek/04-otletek-kirakat.md`: közös ötletelés a 3. fejezethez.
 - `docs/fejezetek/05-tancora.md`: a tánccsoport fejezete, ötletlap kérdésekkel.
+- `game/scripts/oktatas.gd`: a Bleibe kötelező oktatása (compliance, tűzvédelem). `csocso.gd`: a játéksarok a folyosón.
+- `game/scripts/ablak.gd`: meglepetések az ablakokban és a könyöklő határőr (`game/art/auto/hatar_or.png`). `leng.gd`: mozgó háttérrészek, ablakfények. `ragyogas.gd`: szirmok, reményfény.
+- `game/scripts/etel.gd` + `game/art/etelek.png`, `game/art/fejezet1/franciasalata.png`: étel-közelképek. `game/tools/hal_foltok.py`: a fogyó hal; egyszer futott, ne futtasd újra.
+- `game/art/fejezet1/szocreal_*.png`: az óvodáskor szocreál részletei. `*_strand.png`: fürdőruhás figurák.
+- `game/shaders/lekopik.gdshader`: a színházterem átkopik tornateremmé (`ora.gd`).

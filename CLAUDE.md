@@ -41,6 +41,18 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - **Apróságok (Virág, 2026-12-25):** kedves és nyomasztó, megpiszkálható részletek bőven mehetnek minden jelenetbe, kérdés nélkül. Szöveg nem magyarázza őket, és a továbbjutáshoz nem kellenek. A furcsaságokat is kérdés nélkül javítsd.
 - **Kéz, test, tárgy fotó alapján (Virág, 2026-12-25):** Claude magától keres mintát (Virág képei, fotók, a játék saját jól sikerült tárgyai), és ahhoz igazít. Virág nem mikromenedzsel, a hibát nem neki kell megtalálnia.
 - **Folyamatos önellenőrzés (Virág, 2026-12-25):** minden szcénában sok aktiválható dolog; a saját rajzot mindig vesd össze a küldött referenciákkal (anatómia, egységes stílus, összefüggő és logikus formák), és a hibát szólás nélkül javítsd.
+- **Döntések (Virág, 2026-12-25 este):**
+  - Bluem haja mindenütt a háta közepéig ér. Anyu ott volt az óráin.
+  - HAL: mindenki fürdőruhában; a sör tiltottabb, Bluem csak lopva kortyol. A hal körvonal nélkül fogy, mellette hasábburgonya.
+  - Az alkotótábor kisvárosi színházteremben volt (fekete linópadló), és a valóságban is ebből lett tornaterem.
+  - Szocreál csak az óvodáskori jelenetekben. Mire Bluem iskolás, nincs szocializmus és nincs határőr; mindenki németül és angolul akar tudni. A szülők a németet erőltetik, az angolt mindenki jobban viszi.
+  - A felnövő Bluemet a felnövés, a gimi és a szabadság reménye ragyogja körül. A jószagú külföldiek jele szirom és enyhe aura, nem csík.
+  - Anyu jobban tud németül, de nyelvtani hibákkal. Az irodai német hívásban egyre több a nyelvtani hiba, nem betűk hullanak ki.
+  - A magyar szöveg természetes legyen, élő fordulatokkal.
+  - **Ég:** a puszta felhőrajza (nagy, lapos, szabálytalan szélű foltok) a minta minden jelenethez, borult és éjszakai időhöz is.
+  - **Növények:** a határ fenyői a mérce: csipkés szél, több réteg, mögötte halványabb sor.
+  - Ablakokban mindenütt legyenek meglepetések, és ami tud, mozogjon. Rejtett jutalom lehet, felirat és jelvény nélkül.
+  - **Bleibe:** Bluem munkahelye kitalált telco. Szlogen: „Bleibe verbunden.”, változatai (KIND, OBEN, SATT), itt-ott ferdeangol „beliBE”. A tárgyak maradásra biztatnak. Időről időre kínos kötelező oktatás jön kitalált szereplőkkel; a pont, a konfetti és a kabala csak a cég tananyagáé, a játéké nem.
 - A Plum Street Eleven külön, élő projekt (`kveleo-web/PaprikaCombat-Repo`). Ehhez a repóhoz nem nyúlsz, csak olvashatod.
 
 - A `docs/` lapjai (fejezetlapok, jegyzetek) munkajegyzetek Claude-nak, nem játékszöveg. A játékban a legtöbb dolog látványban és cselekvésben jelenik meg. A jegyzet abban segít, hogy a vizuál pontos legyen (például milyen cégér kerüljön egy boltra, mi legyen a keretben).

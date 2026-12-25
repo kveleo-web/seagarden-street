@@ -22,6 +22,8 @@ var _olvasta := 0
 var _gyors := false
 var _csend := false
 var _elmdb := 0
+var _okt: Oktatas             # a kötelező oktatás, ha épp fut
+var _oktdb := 0
 var _sotet: ColorRect
 var _hatso: ColorRect
 var _also: ColorRect
@@ -48,6 +50,8 @@ func _ready() -> void:
 	_tenger.modulate.a = 0.0
 	var eso: Node2D = Hatas.uj("zapor", [Rect2(8, 38, 116, 114)], 18, [Color(0.75, 0.83, 0.92, 0.32), Color(0.85, 0.9, 0.97, 0.22)])
 	eso.z_index = -11
+	Leng.fenyek(self, load("res://art/fejezet3/iroda_hatter.png"), Rect2i(8, 38, 116, 114), -11)
+	Ablak.uj(self, [Rect2(8, 38, 56, 58), Rect2(68, 38, 56, 58), Rect2(8, 98, 56, 54), Rect2(68, 98, 56, 54)], [{"mi": "lufi", "ido": 15.0, "x": 84.0}, {"mi": "pok", "ido": 10.0, "x": 100.0, "h": 46.0, "c": "1e2224"}, {"mi": "golya", "ido": 11.0, "y": 78.0}], -11, 7.0)
 	add_child(eso)
 	_eso = eso
 	Rajz.uj(self, -10, _ablakkeret)
@@ -62,6 +66,10 @@ func _ready() -> void:
 		_fej.append(a)
 	_elol = hatter(load("res://art/fejezet3/iroda_elol.png"), 1, -8)
 	Rajz.uj(self, -7, _kepernyo)
+	if patkos:
+		Beall.patko = true
+	if Beall.patko:      # aki a pusztán minden akadályt átugratott, annak itt a nyoma; senki nem szól róla
+		_targyak.append([Rect2(372, 236, 22, 24), _patko_szol])
 	Rajz.uj(self, 3, _aprosag)
 	_sotet = ColorRect.new()
 	_sotet.color = Color(0.03, 0.03, 0.05, 0.0)
@@ -87,6 +95,11 @@ func _ready() -> void:
 	Beall.hatterhang("eso", -26.0, true)
 	bemenet = _bem
 	sugo("sug_level")
+	if tuzes:
+		_oktdb = 1
+		_elmdb = 2
+		_irt = int(_szoveg.length() * 0.88)
+		_oktat()
 
 static func kollega(i: int) -> Dictionary:
 	var a: Dictionary = Tancos.bluem(1.0)
@@ -95,7 +108,23 @@ static func kollega(i: int) -> Dictionary:
 	a.ruha = [["2e3a54", "3e4c6a", "52628a"], ["b2b2bc", "d2d7cc", "fffbe6"], ["26483e", "34584a", "4a6c5a"], ["57534e", "78716a", "9a928a"], ["5c2034", "9c2438", "b8434e"], ["2e4452", "3e5a6a", "527484"]][i]
 	return a
 
+# a levél kétszer szakad félbe egy kötelező oktatás miatt; közben megy az idő
+func _oktat() -> void:
+	_allapot = "okt"
+	_fok = 0
+	sugo("sug_okt")
+	_okt = Oktatas.nyit(self, ["meg", "tuz"][_oktdb])
+	_oktdb += 1
+	await _okt.kesz
+	_okt = null
+	_allapot = "ir"
+	_villan = 0.0
+	sugo("sug_level")
+
 func _bem(e: InputEvent) -> void:
+	if _okt:
+		_okt.bem(e)
+		return
 	var kat: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
 	if kat:
 		for i in _targyak.size():
@@ -136,6 +165,8 @@ func _bem(e: InputEvent) -> void:
 				_elmdb += 1
 				_allapot = "elm"
 				Beall.hang("ding", -9.0, 1.3)
+			elif _oktdb < 2 and _irt >= int(_szoveg.length() * [0.5, 0.88][_oktdb]):
+				_oktat()
 			elif _irt >= _szoveg.length():
 				_allapot = "kuld"
 		"elm":
@@ -223,14 +254,14 @@ func _process(dt: float) -> void:
 # --- a képernyő ---
 func _kepernyo(r: Rajz) -> void:
 	var o := KEPER
-	var a := AKT if _allapot in ["ir", "elm", "kuld"] else HAT
+	var a := AKT if _allapot in ["ir", "elm", "kuld", "okt"] else HAT
 	if _allapot == "vege":
 		return
 	r.p(o.x, o.y, 246, 114, Color("30354c"))
 	r.p(o.x + 6, o.y + 4, 234, 106, LAP)
 	r.p(o.x + 6, o.y + 4, 234, 12, Color("3e5a6a"))
 	Iras.rajzol(r, Beall.t("lv_uj" if a == AKT else "lv_elkuldve"), o + Vector2(11, 6), LAP)
-	var ido := Beall.t("lv_ido")
+	var ido := Beall.t(["lv_ido", "lv_ido2", "lv_ido3"][_oktdb if _okt == null else _oktdb - 1])
 	Iras.rajzol(r, ido, o + Vector2(235 - Iras.szeles(ido), 6), Color("a1ada6"))
 	var x := o.x + 11
 	Iras.rajzol(r, Beall.t("lv_cim"), Vector2(x, o.y + 20), Color("78716a"))
@@ -300,6 +331,16 @@ func _noveny() -> void:
 		_level.append([Vector2([14, 45, 22, 38, 33, 19, 30][_level.size()], [124, 126, 114, 116, 122, 132, 110][_level.size()]), 0.0])
 	Beall.hang("betu", -20.0, 0.5)
 
+var _patko_t := 9.0
+var patkos := false      # próbához
+var tuzes := false       # próbához: rögtön a tűzvédelmi oktatás
+func _patko_szol() -> void:
+	_patko_t = 0.0
+	Beall.hang("ding", -12.0, 1.7)
+	for i in 9:      # vágta, messziről
+		await get_tree().create_timer(0.24 if i % 3 == 2 else 0.12).timeout
+		Beall.hang("lepes", -10.0 - i * 1.6, [0.62, 0.7, 0.56][i % 3])
+
 func _bogre() -> void:
 	Beall.hang("csepp", -14.0, 0.8)
 	for i in 5:
@@ -331,6 +372,11 @@ func _ablakkeret(r: Rajz) -> void:
 func _aprosag(r: Rajz) -> void:
 	if _allapot == "vege":
 		return
+	if Beall.patko:
+		_patko_t += r.dt
+		var b := roundf(sin(_patko_t * 14.0) * 2.5 * maxf(0.0, 1.0 - _patko_t))
+		r.p(374, 256, 18, 2, Color(0.1, 0.05, 0.05, 0.45))
+		r.draw_texture_rect_region(Etel.LAP, Rect2(374 + b, 237, 18, 20), Rect2(0, 52, 18, 20))
 	for l in _level:
 		l[1] += r.dt
 		var t: float = minf(l[1], 2.0)

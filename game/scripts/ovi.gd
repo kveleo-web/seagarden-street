@@ -23,6 +23,12 @@ const JO := ["v_nyitva", "v_egyforma", "v_sokbetu", "v_kiprobalo"]
 func _ready() -> void:
 	super._ready()
 	hatter(load("res://art/fejezet1/ovi_panel.png"))
+	var kor: Texture2D = load("res://art/fejezet1/szocreal_ovi_bent.png")
+	Rajz.uj(self, -9, func(r: Rajz):
+		r.draw_texture_rect_region(kor, Rect2(390, 101, 34, 32), Rect2(390, 36, 34, 32))      # papírzászlók a polc tetején
+		r.draw_texture_rect_region(kor, Rect2(4, 113, 22, 32), Rect2(4, 66, 22, 32)))
+	Leng.fenyek(self, load("res://art/fejezet1/ovi_panel.png"), Rect2i(52, 70, 224, 85))
+	Ablak.uj(self, [Rect2(52, 121, 66, 42), Rect2(126, 121, 76, 42), Rect2(210, 121, 64, 42)], [{"mi": "sarkany", "ido": 13.0, "y": 140.0}, {"mi": "macska", "ido": 12.0, "y": 163.0}], -9, 9.0)
 	hatter(load("res://art/fejezet1/ovi_eloter.png"), 1, 8)
 	add_child(Hatas.uj("zapor", [Rect2(52, 121, 64, 43), Rect2(126, 121, 74, 43), Rect2(210, 121, 64, 43)], 26, [Color(0.85, 0.9, 0.97, 0.22)]))
 	_cso = Villodzas.uj([Rect2(220, 90, 61, 8)], Rect2(0, 64, 480, 206))
@@ -69,6 +75,16 @@ func _mondja(m: Array) -> void:
 func _fut() -> void:
 	await var_(0.6)
 	Mutatvany.ovi(self)      # amíg be nem ül a körbe, a polcnál és a játékoknál nézelődhet
+	# tízórai a padon: banános vagy epres tej, egy jut
+	var tej := {"van": true}
+	Rajz.uj(self, -8, func(r: Rajz):
+		if r.d.van:
+			r.draw_texture_rect_region(Etel.LAP, Rect2(352, 182, 24, 15), Rect2(204, 84, 24, 15)), tej)
+	targy(373, 383, func():
+		elenged()
+		tej.van = false
+		await Etel.nyit(self, "tej")
+		iranyit(bluem, 300, 452, 40), Rect2(350, 178, 28, 20), Vector2(364, 178), true)
 	hely(296, 303, func(): _bent.emit(), true, true, Vector2(303, 172))
 	iranyit(bluem, 300, 452, 40)
 	sugo("sug_jar")

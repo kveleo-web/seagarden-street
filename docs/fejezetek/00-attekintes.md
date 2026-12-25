@@ -19,6 +19,8 @@ Minden fejezetnek van saját lapja. Új fejezet lapja a rajz előtt készül el,
 - **Hétfő.** A naptárban minden lap alatt ugyanaz a hétfő van.
 - **Papírrepülő:** a levél az irodából repül ki, és a tornateremben ér földet.
 
+- **Bleibe:** a munkahely mindenütt maradásra biztat; a „BLEIBE KIND” a játéksarokban, a gyülekezési pont Bluem íróasztala.
+
 ## Következő lépések
 
 1. A 3. fejezet hiányzó részei (a lap 3., 4., 5., 7–9. pontja).

@@ -54,7 +54,7 @@ func _ready() -> void:
 					n.csendes = true
 				elif p[1] == "nemkoszont":
 					n.koszont = false
-				elif p[1] in ["fogat", "vissza", "gyorsan", "evek"]:
+				elif p[1] in ["fogat", "vissza", "gyorsan", "evek", "patkos", "tuzes"]:
 					n.set(p[1], true)
 				elif p[1] == "homok":
 					n.csak_homok = true
@@ -73,6 +73,7 @@ func _cimkep() -> void:
 	_cim = Node2D.new()
 	_szin.add_child(_cim)
 	var t := Sprite2D.new(); t.texture = load("res://art/auto/hatar.png"); t.centered = false; _cim.add_child(t)
+	Ablak.hataror(_cim, 0)
 	var k := Sprite2D.new(); k.texture = load("res://art/auto/franchia.png"); k.centered = false; k.position = Vector2(168, 156); k.modulate = Color(0.86, 0.84, 0.94); _cim.add_child(k)
 	var r := ColorRect.new(); r.color = Color(0.03, 0.03, 0.06, 0.35); r.size = Vector2(480, 270); r.mouse_filter = Control.MOUSE_FILTER_IGNORE; _cim.add_child(r)
 	_menu.nyit("cim")
