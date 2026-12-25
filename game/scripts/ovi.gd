@@ -31,7 +31,7 @@ func _ready() -> void:
 	ovono = figura("ovono", 128, 214)
 	a = figura("ovis_a", 192, 218, true)
 	b = figura("ovis_b", 240, 212, true)
-	bluem = figura("bluem", 303, 217, true)
+	bluem = figura("bluem", 446, 217, true)
 	c = figura("ovis_c", 350, 213, true)
 	legkor({"feny": Vector2(245, 165), "sugar": Vector2(260, 150), "sotet": 0.5, "por": 0.4, "por_szin": Color(0.8, 0.9, 1.0)})
 	_arny = falarnyek({"szin": Color(0.05, 0.06, 0.12), "ero": 0.7, "suru": 0.8, "demon": 0.0, "fogy": Vector2(130, 206)})
@@ -61,11 +61,22 @@ func _vadolnak(be: bool) -> void:
 	for i in 2:
 		demon(_gyerek_arny[i][0], 5.0 + i * 3.0 if be else 0.1, -1.0 if be else 0.0, 2.0)
 
+signal _bent
 func _mondja(m: Array) -> void:
 	await mond_szoveg(bluem, Mondat.szoveg(m))
 
 func _fut() -> void:
-	await var_(1.0)
+	await var_(0.6)
+	Mutatvany.ovi(self)      # amíg be nem ül a körbe, a polcnál és a játékoknál nézelődhet
+	hely(296, 303, func(): _bent.emit(), true, true, Vector2(303, 172))
+	iranyit(bluem, 300, 452, 40)
+	sugo("sug_jar")
+	await _bent
+	elenged()
+	sugo("")
+	await setal(bluem, 303.5, 30)
+	bluem.flip_h = true
+	await var_(0.6)
 	await mond(ovono, "o_1")
 	await mond(a, "o_2")
 	await mond(ovono, "o_3")

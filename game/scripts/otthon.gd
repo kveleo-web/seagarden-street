@@ -29,7 +29,7 @@ func _ready() -> void:
 	bluem = figura("bluem_nagy", 430, 230, true)
 	_mosogat()
 	hatter(load("res://art/fejezet1/konyha_elol.png"), 1, 8)
-	legkor({"feny": Vector2(282, 150), "sugar": Vector2(250, 150), "sotet": 0.45, "por": 0.7}, 480.0, 7)
+	var lk := legkor({"feny": Vector2(282, 150), "sugar": Vector2(250, 150), "sotet": 0.45, "por": 0.7}, 480.0, 7)
 	kamerat(1.0, 135.0, bluem)
 	Beall.hatterhang("csepp", -8.0)
 	Beall.hatterhang("eso", -22.0, true)
@@ -49,6 +49,7 @@ func _ready() -> void:
 		sz.position = Vector2(227, 179)
 		sz.modulate = Color(0.95, 0.88, 0.8)
 	hely(180, 195, _beszelget, true, true, Vector2(124, 114))
+	Mutatvany.otthon(self, lk)
 	_indul()
 
 # a lámpa alatt világosabbak, a sarkokban sötétebbek

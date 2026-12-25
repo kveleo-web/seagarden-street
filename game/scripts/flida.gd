@@ -51,6 +51,7 @@ func _ready() -> void:
 	hely(358, 428, func(): await _polc(392, "f_c2", "f_polc2", "w_virag"), false, true, Vector2(392, 112))
 	hely(454, 524, func(): await _polc(488, "f_c3", "f_polc3", "w_csillog"), false, true, Vector2(488, 112))
 	hely(545, 695, _vitrin, false, false, Vector2(632, 132))
+	Mutatvany.flida(self)
 	_vasarlo(va, 270, 380)
 	_vasarlo(vb, 400, 530)
 	_or_all()
@@ -94,7 +95,7 @@ func _megnez() -> void:
 		return
 	var k := "sug_seta" if bluem.position.x < 90 else ""
 	for h in helyek:
-		if not (h.egyszer and h.volt) and bluem.position.x >= h.x0 and bluem.position.x <= h.x1:
+		if not (h.egyszer and h.volt) and not (h.apro and h.x0 < 0.0) and bluem.position.x >= h.x0 and bluem.position.x <= h.x1:
 			k = "sug_megnez"
 	if k != _kiirt:
 		_kiirt = k

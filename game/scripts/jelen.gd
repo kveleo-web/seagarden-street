@@ -26,6 +26,7 @@ func _ready() -> void:
 		hely(330, 480, _megtorpan, true, true)
 	hely(340, 470, _bejarat, false, false, Vector2(405, 84))
 	hely(690, 720, func(): await _el(), true, true)
+	Mutatvany.plaza(self)
 	_jarokelok()
 	_indul()
 

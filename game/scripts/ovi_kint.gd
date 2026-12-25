@@ -45,6 +45,7 @@ func _ready() -> void:
 	rejtett(138, 168, _maszik, Rect2(136, 82, 34, 124))
 	rejtett(74, 108, _homok, Rect2(74, 192, 40, 14))
 	hely(AJTO - 8.0, 480, _be, true, false, Vector2(452, 128))
+	Mutatvany.ovi_kint(self)
 	_indul()
 
 func _process(delta: float) -> void:

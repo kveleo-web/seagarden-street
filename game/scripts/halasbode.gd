@@ -122,12 +122,7 @@ func _kozel_rajz() -> void:
 		var k: String = SORREND[i]
 		if _ettek[k] >= VAN[k]:
 			continue
-		var p: Vector2 = IZ[k] + Vector2(0, roundf(sin(_t * 2.6 + i) * 1.4))
-		var n := 6 if i == _hol else 4
-		for q in n + 1:
-			_kozel.draw_rect(Rect2(p + Vector2(-(n - q) - 1, q - n - 1), Vector2((n - q) * 2 + 3, 2)), Color(0.1, 0.05, 0.08, 0.8))
-		for q in n:
-			_kozel.draw_rect(Rect2(p + Vector2(-(n - 1 - q), q - n), Vector2((n - 1 - q) * 2 + 1, 1)), Color("f0a03c") if i == _hol else Color("f2ecdc"))
+		Jelzo.pont(_kozel, IZ[k], i == _hol, 1.0, _t)
 
 func _folt(p: Vector2, rx: float, ry: float, c: Color) -> void:
 	for y in range(-int(ry), int(ry) + 1):

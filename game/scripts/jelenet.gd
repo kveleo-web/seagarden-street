@@ -411,7 +411,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		# kattintás egy helyre: odasétál, és ott magától megnézi; lenyomva tartva követi az egeret
 		var x: float = vilag(e.position).x
 		_celhely = hely_itt(vilag(e.position))
-		if not _celhely.is_empty() and _celhely.ter.has_area():
+		if not _celhely.is_empty() and (_celhely.apro or _celhely.ter.has_area()):
 			x = clampf(x, _celhely.x0 + 3.0, _celhely.x1 - 3.0)
 		_nyomva = 0.0
 		_nyomas_hely = e.position
@@ -421,11 +421,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		_cel = clamp(x, _xmin, _xmax)
 		return
 	if e.is_action_pressed("ok"):
-		for h in helyek:
-			if not h.erint and not (h.egyszer and h.volt) and jatekos.position.x >= h.x0 and jatekos.position.x <= h.x1:
-				get_viewport().set_input_as_handled()
-				_hely(h)
-				return
+		var h := hely_kozel()
+		if not h.is_empty():
+			get_viewport().set_input_as_handled()
+			_hely(h)
 
 var _celhely := {}
 var _nyomva := -1.0
@@ -435,7 +434,10 @@ func hely_itt(v: Vector2) -> Dictionary:
 		if h.ter.has_area() and not h.erint and not (h.egyszer and h.volt) and h.ter.has_point(v):
 			return h
 	for h in helyek:
-		if not h.ter.has_area() and not h.erint and not (h.egyszer and h.volt) and v.x >= h.x0 and v.x <= h.x1:
+		if h.apro and not (h.egyszer and h.volt) and h.klikk.has_point(v):
+			return h
+	for h in helyek:
+		if not h.apro and not h.ter.has_area() and not h.erint and not (h.egyszer and h.volt) and v.x >= h.x0 and v.x <= h.x1:
 			return h
 	return {}
 
@@ -449,10 +451,32 @@ func _hely(h: Dictionary) -> void:
 	await h.fn.call()
 	_foglalt = false
 
-# jel: e fölé a pont fölé kerül a kis nyíl (világkoordináta)
+# jel: erre a pontra kerül a fénypont (világkoordináta)
 var jelek: Array = []      # nyilak olyan jelenetben, ahol Bluem nem sétál (képernyő-koordináta)
 func hely(x0: float, x1: float, fn: Callable, erint := false, egyszer := false, jel := Vector2.ZERO) -> void:
-	helyek.append({"jel": jel if jel != Vector2.ZERO else Vector2((x0 + x1) / 2.0, 140.0), "x0": x0, "x1": x1, "fn": fn, "erint": erint, "egyszer": egyszer, "volt": false, "ter": Rect2()})
+	helyek.append({"jel": jel if jel != Vector2.ZERO else Vector2((x0 + x1) / 2.0, 140.0), "x0": x0, "x1": x1, "fn": fn, "erint": erint, "egyszer": egyszer, "volt": false, "ter": Rect2(), "klikk": Rect2(), "apro": false})
+
+# Megpiszkálható apróság (Mutatvany): közelről csillan meg rajta a fénypont; egérrel a klikk területre kell kattintani.
+func targy(x0: float, x1: float, fn: Callable, klikk: Rect2, jel := Vector2.ZERO, egyszer := false) -> void:
+	hely(x0, x1, fn, false, egyszer, jel if jel != Vector2.ZERO else klikk.get_center())
+	helyek[-1].klikk = klikk
+	helyek[-1].apro = true
+
+# amit a Space most megfogna: a legközelebbi közepű hely, amelyikben Bluem áll (a rejtettek is, de azokat semmi nem jelzi)
+func hely_kozel() -> Dictionary:
+	var jo := {}
+	var d := 999.0
+	if jatekos == null:
+		return jo
+	var x := jatekos.position.x
+	for h in helyek:
+		if h.erint or (h.egyszer and h.volt) or x < h.x0 or x > h.x1:
+			continue
+		var q := absf(x - (h.x0 + h.x1) / 2.0)
+		if q < d:
+			d = q
+			jo = h
+	return jo
 
 # Rejtett lehetőség: nincs nyíl, nincs súgó, nincs gomb Bluem feje fölött (Virág, 2026-12-25: „csomó minden ne legyen obvious”).
 # ter: a tárgy helye a képen; fölötte az egér kézre vált, billentyűvel ott állva a Space működik.

@@ -1,0 +1,490 @@
+class_name Mutatvany
+# A megpiszkálható apróságok jelenetenként. Semmi nem magyarázza őket, és egyik sem kell a továbbjutáshoz.
+# Mindegyik a háttérkép egy darabját mozgatja (Targy), vagy egy kis réteget rajzol (Rajz).
+
+# Bluem kinyúl, és a mozdulat közepén történik meg a dolog
+static func _nyul(j: Jelenet, fn: Callable) -> void:
+	j.jatekos.play("nyul")
+	await j.var_(0.4)
+	fn.call()
+	await j.var_(0.45)
+	if j.jatekos:
+		j.allj(j.jatekos)
+
+# szétszóródó képpontok: levél, por, víz
+static func szor(j: Node, z: int, db: int, honnan: Rect2, vx: Vector2, vy: Vector2, g: float, ido: float, szinek: Array, padlo := 999.0, hossz := 1.0) -> void:
+	var r: Array = []
+	for i in db:
+		r.append({"p": Vector2(randf_range(honnan.position.x, honnan.end.x), randf_range(honnan.position.y, honnan.end.y)), "v": Vector2(randf_range(vx.x, vx.y), randf_range(vy.x, vy.y)), "c": szinek.pick_random(), "f": randf() * TAU, "i": ido * randf_range(0.6, 1.0)})
+	var n := Rajz.uj(j, z, func(n: Rajz):
+		for a in r:
+			if a.p.y < padlo:
+				a.v.y += g * n.dt
+				a.p += (a.v + Vector2(sin(n.t * 3.0 + a.f) * 9.0, 0)) * n.dt
+			var c: Color = a.c
+			c.a *= 1.0 - smoothstep(a.i * 0.7, a.i, n.t)
+			n.p(a.p.x, a.p.y, hossz if sin(n.t * 5.0 + a.f) > 0.0 else 1.0, 1, c))
+	j.get_tree().create_timer(ido, false).timeout.connect(func(): if is_instance_valid(n): n.queue_free())
+
+# --- FLIDA ---
+const CICA := [["..........a.a", "a.........aaa", ".a........aaa", ".aaaaaaaaaaa.", "..aaaaaaaaa..", "..a.a...a.a..", ".a...a.a...a."],
+	["..........a.a", "a.........aaa", ".a........aaa", ".aaaaaaaaaaa.", "..aaaaaaaaa..", "...aa....aa..", "...aa....aa.."]]
+
+static func flida(j: Jelenet) -> void:
+	# a sövényben két szem; ha valaki megrázza a fát, egy macska elszalad
+	var cica := {"x": 92.0, "fut": false}
+	Rajz.uj(j, -8, func(n: Rajz):
+		if not n.d.fut:
+			var kozel: float = absf((j as Node).bluem.position.x - 92.0) if j.bluem else 99.0
+			if kozel < 60.0 and fposmod(n.t, 3.4) > 0.16:
+				n.p(90, 199, 1, 1, Color("d8e8c4"))
+				n.p(93, 199, 1, 1, Color("d8e8c4"))
+		elif n.d.x > -20.0:
+			n.d.x -= 74.0 * n.dt
+			n.minta(CICA[int(n.d.x / 5.0) % 2], Vector2(n.d.x, 203), {"a": Color("0a0c15")}, true), cica)
+	j.targy(28, 62, func(): await _nyul(j, func():
+		Beall.hang("lepes", -8.0, 0.6)
+		szor(j, 1, 46, Rect2(8, 84, 74, 60), Vector2(-12, 14), Vector2(6, 26), 16.0, 5.0, [Color("c25e36"), Color("a44228"), Color("e08a2a")], 206.0, 2.0)
+		cica.fut = true), Rect2(8, 78, 76, 74), Vector2(44, 128))
+	# bicikli: csenget, és a lámpája felvillan
+	var bici := {"i": 9.0}
+	Rajz.uj(j, -8, func(n: Rajz):
+		n.d.i += n.dt
+		if n.d.i > 1.7:
+			return
+		for x in 34:
+			for y in range(-int(x * 0.3) - 1, int(x * 0.3) + 2):
+				if (x + y) % 2 == 0 and x < 34.0 * (1.0 - n.d.i / 1.7) + 6.0:
+					n.p(137 - x, 194 + y, 1, 1, Color(1.0, 0.92, 0.66, 0.42 * (1.0 - x / 40.0))), bici)
+	j.targy(138, 162, func(): await _nyul(j, func():
+		bici.i = 0.0
+		Beall.hang("ding", -9.0, 1.9)
+		await j.var_(0.16)
+		Beall.hang("ding", -11.0, 1.9)), Rect2(134, 184, 32, 24), Vector2(143, 189))
+	# a lámpaoszlop: belerúg, és az egész utca elsötétül; az ablakok egyenként jönnek vissza
+	var utca := {"i": 99.0}
+	var fenyek := [[10, 168, 7, 5], [52, 171, 4, 5], [96, 159, 4, 5], [96, 171, 4, 5], [104, 171, 4, 5], [108, 136, 4, 4], [142, 173, 4, 5], [113, 112, 10, 5]]
+	Rajz.uj(j, -8, func(n: Rajz):
+		n.d.i += n.dt
+		for i in fenyek.size():
+			if n.d.i > 0.05 + i * 0.03 and n.d.i < 1.5 + i * 0.42 and not (n.d.i > 1.3 + i * 0.42 and fposmod(n.d.i, 0.12) < 0.06):
+				n.p(fenyek[i][0], fenyek[i][1], fenyek[i][2], fenyek[i][3], Color("161328")), utca)
+	j.targy(106, 125, func(): await _nyul(j, func():
+		Beall.hang("kattan", -4.0, 0.5)
+		utca.i = 0.0
+		j._neon.visible = false
+		await j.var_(4.6)
+		if is_instance_valid(j._neon):
+			j._neon.visible = true), Rect2(108, 108, 30, 98), Vector2(118, 115))
+	# a pult képernyője: a boltban mindenkit néznek; Bluem saját magát látja, és mögötte az őrt
+	Rajz.uj(j, -8, func(n: Rajz):
+		n.p(204, 165, 9, 7, Color("1f566c"))
+		if j.bluem and j.orseg:
+			n.p(204 + clampf(j.bluem.position.x / 720.0, 0, 1) * 8, 168, 1, 3, Color("c4e8dc"))
+			n.p(204 + clampf(j.orseg.position.x / 720.0, 0, 1) * 8, 167, 1, 4, Color("16303e"))
+		if fposmod(n.t, 2.0) < 1.0:
+			n.p(212, 165, 1, 1, Color("ff6a62")))
+	j.targy(196, 220, func(): await _tevé(j), Rect2(200, 160, 18, 17), Vector2(208, 160))
+
+static func _tevé(j: Jelenet) -> void:
+	j.jatekos.flip_h = false
+	var sv := SubViewport.new()
+	sv.size = Vector2i(120, 84)
+	sv.world_2d = j.get_viewport().world_2d
+	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	j.add_child(sv)
+	var k := Camera2D.new()
+	k.position = Vector2(228, 184)
+	sv.add_child(k)
+	k.make_current()
+	var keret := Rajz.uj(j.ui, 0, func(n: Rajz):
+		n.p(292, 30, 136, 104, Color("1d1922"))
+		n.p(294, 32, 132, 100, Color("304248"))
+		n.p(294, 32, 132, 2, Color("52666c"))
+		n.p(298, 36, 124, 88, Color("0d0b17"))
+		n.p(414, 127, 3, 2, Color("ff6a62") if fposmod(n.t, 1.0) < 0.5 else Color("6a1a26")))
+	var kep := TextureRect.new()
+	kep.texture = sv.get_texture()
+	kep.position = Vector2(300, 38)
+	kep.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = Shader.new()
+	m.shader.code = """shader_type canvas_item;
+void fragment() {
+	vec3 c = texture(TEXTURE, UV).rgb;
+	float y = dot(c, vec3(0.3, 0.55, 0.15)) * 1.7;
+	float s = floor(UV.y * 84.0);
+	float b = mod(s + floor(UV.x * 120.0), 2.0) * 0.12;
+	y = floor((y + b) * 4.0) / 4.0;
+	COLOR = vec4(mix(vec3(0.05, 0.1, 0.14), vec3(0.72, 0.95, 0.88), clamp(y, 0.0, 1.0)) * (mod(s + floor(TIME * 14.0), 14.0) < 1.0 ? 1.25 : 1.0), 1.0);
+}"""
+	kep.material = m
+	keret.add_child(kep)
+	Beall.hang("kattan", -12.0, 1.4)
+	await j.var_(1.0)
+	j.jatekos.play("nyul")            # integet magának
+	await j.var_(1.1)
+	j.allj(j.jatekos)
+	if j.orseg:
+		j.orseg.flip_h = j.bluem.position.x < j.orseg.position.x
+	j.sugo("sug_tovabb")
+	await j.var_nyomas()
+	j.sugo("")
+	keret.queue_free()
+	sv.queue_free()
+
+# --- az ovi előtt ---
+static func ovi_kint(j: Jelenet) -> void:
+	# varjak a fán: felrebbennek, körbeszállnak, és visszaülnek
+	var v := {"i": 99.0}
+	var agak := [[8, 124], [22, 116], [35, 112], [50, 110], [62, 118], [72, 128], [28, 131]]
+	Rajz.uj(j, -8, func(n: Rajz):
+		n.d.i += n.dt
+		for i in agak.size():
+			var h := Vector2(agak[i][0], agak[i][1])
+			var c := Color("0a0c15")
+			var u: float = clampf((n.d.i - i * 0.09) / (6.0 + i * 0.25), 0.0, 1.0)
+			if n.d.i > 90.0 or u <= 0.0 or u >= 1.0:
+				n.p(h.x, h.y, 4, 2, c)
+				n.p(h.x + (3 if fposmod(n.t + i * 1.7, 5.0) < 3.6 else 0), h.y - 1, 2, 2, c)
+				n.p(h.x - 1, h.y + 1, 1, 1, c)
+				continue
+			var a := u * TAU
+			var q := h + Vector2(sin(a) * (60.0 + i * 9.0) + sin(a * 2.0) * 20.0, -(1.0 - cos(a)) * (30.0 + i * 3.0))
+			var f := int(n.t * 9.0 + i) % 3
+			n.p(q.x, q.y, 3, 1, c)
+			n.p(q.x - 2, q.y - [2, 0, -1][f], 2, 1, c)
+			n.p(q.x + 3, q.y - [2, 0, -1][f], 2, 1, c), v)
+	j.targy(22, 56, func(): await _nyul(j, func():
+		if v.i > 8.0:
+			v.i = 0.0
+		for i in 5:
+			Beall.hang("lepes", -16.0, 1.9 + i * 0.1)
+			await j.var_(0.07)), Rect2(0, 96, 84, 108), Vector2(34, 150))
+	# az ablakon belül gyerekek bukkannak fel, és integetnek
+	var ab := {"i": 99.0}
+	Rajz.uj(j, -8, func(n: Rajz):
+		n.d.i += n.dt
+		for i in 4:
+			var u: float = smoothstep(0.2 + i * 0.35, 0.6 + i * 0.35, n.d.i) * (1.0 - smoothstep(4.6 + i * 0.2, 5.0 + i * 0.2, n.d.i))
+			var x := 318.0 + i * 13.0
+			var y := 173.0 - roundf(u * (13.0 + i % 2 * 3))
+			if u <= 0.02:
+				continue
+			for q in int(173.0 - y):
+				var w: float = [3, 5, 7, 7, 7, 5, 4, 8, 10][mini(q, 8)]
+				n.p(x - floorf(w / 2.0), y + q, w, 1, Color("4e3440"))
+			var k := sin(n.t * 9.0 + i) * 2.0
+			if u > 0.9:
+				n.p(x + 6 + k, y - 1, 2, 3, Color("4e3440"))
+				n.p(x + 5 + k * 0.5, y + 2, 1, 7, Color("4e3440")), ab)
+	j.targy(318, 352, func(): await _nyul(j, func():
+		Beall.hang("kattan", -10.0, 1.3)
+		if ab.i > 5.5:
+			ab.i = 0.0), Rect2(306, 138, 66, 52), Vector2(338, 146))
+
+# --- az oviban, a kör előtt ---
+static func ovi(j: Jelenet) -> void:
+	const P := "res://art/fejezet1/ovi_panel.png"
+	# pöttyös labda: elgurul, visszapattan a faltól
+	var l := {"x": 330.5, "y": 243.0, "v": 0.0, "f": 0.0, "h": 0.0, "vh": 0.0}
+	var kep: Texture2D = load(P)
+	Rajz.uj(j, 3, func(n: Rajz):
+		n.draw_texture_rect_region(kep, Rect2(320, 233, 22, 22), Rect2(298, 233, 22, 22))
+		var b: Dictionary = n.d
+		b.v = move_toward(b.v, 0.0, 16.0 * n.dt)
+		b.x += b.v * n.dt
+		b.f += b.v * n.dt / 10.0
+		b.vh -= 260.0 * n.dt
+		b.h = maxf(0.0, b.h + b.vh * n.dt)
+		if b.h == 0.0 and b.vh < -30.0:
+			b.vh *= -0.55
+			Beall.hang("lepes", -16.0, 1.4)
+		if b.x > 468.0 or b.x < 292.0:
+			b.x = clampf(b.x, 292.0, 468.0)
+			b.v *= -0.8
+			Beall.hang("lepes", -10.0, 1.2)
+		n.p(b.x - 8, b.y + 9, 17, 2, Color(0.05, 0.03, 0.08, 0.5))
+		for y in range(-9, 10):
+			var w := roundf(sqrt(90.0 - y * y))
+			n.p(b.x - w, b.y - b.h + y, w * 2 + 1, 1, Color("2f5677"))
+			if y < 3:
+				n.p(b.x - w, b.y - b.h + y, w * (1.3 if y < -2 else 0.9), 1, Color("4c7490"))
+		for i in 6:
+			var a: float = b.f + i * TAU / 6.0
+			var r := 6.0 if i % 2 else 5.0
+			var q := Vector2(cos(a), sin(a)) * r
+			n.p(b.x + q.x - 1, b.y - b.h + q.y - 1, 3, 2, Color("dfe9e2")), l)
+	j.targy(322, 346, func(): await _nyul(j, func():
+		l.v = 118.0 if j.bluem.position.x < l.x + 4.0 else -96.0
+		l.vh = 90.0
+		Beall.hang("lepes", -4.0, 0.9)), Rect2(318, 231, 26, 26), Vector2(330, 236))
+	# építőkocka: a zöld lezuhan, aztán vissza lehet tenni
+	var z := Targy.uj(j, P, Rect2(357, 231, 12, 14), [[Rect2(378, 231, 12, 13), Vector2(357, 231)]], PackedVector2Array(), 3)
+	j.targy(350, 372, func(): await _nyul(j, func():
+		z.aktiv = true
+		var le := z.elt == Vector2.ZERO
+		var tw := z.create_tween()
+		if le:
+			tw.tween_property(z, "elt", Vector2(9, -5), 0.12)
+			tw.tween_property(z, "elt", Vector2(20, 9), 0.2).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+			tw.tween_property(z, "elt", Vector2(24, 6), 0.08)
+			tw.tween_property(z, "elt", Vector2(27, 9), 0.08)
+			tw.tween_callback(func(): Beall.hang("kattan", -6.0, 0.8))
+		else:
+			tw.tween_property(z, "elt", Vector2(12, -8), 0.3)
+			tw.tween_property(z, "elt", Vector2.ZERO, 0.2)
+			tw.tween_callback(func(): Beall.hang("kattan", -10.0, 1.2))), Rect2(350, 230, 26, 26), Vector2(363, 233))
+	# búgócsiga a polcon: a padlón pörög tovább
+	var cs := {"i": 99.0}
+	Rajz.uj(j, 1, func(n: Rajz):
+		n.d.i += n.dt
+		if n.d.i > 7.0:
+			return
+		var u: float = n.d.i / 7.0
+		var x := 404.0 + sin(u * 11.0) * 20.0 * (1.0 - u)
+		var y := 222.0 + cos(u * 11.0) * 4.0
+		var d := roundf(sin(n.d.i * 24.0) * (0.5 + 3.0 * u * u))
+		var c := [Color("e0303c"), Color("f6b85a"), Color("358a98"), Color("62a052")]
+		n.p(x - 5, y + 1, 11, 1, Color(0.05, 0.03, 0.08, 0.5))
+		for q in 9:
+			var w: float = [1, 1, 3, 9, 13, 11, 7, 3, 1][q]
+			n.p(x - floorf(w / 2.0) + roundf(d * (8 - q) / 8.0), y - 9 + q, w, 1, c[(int(n.d.i * 20.0) + q) % 4] if q > 2 else Color("ecdeb8")), cs)
+	j.targy(400, 430, func(): await _nyul(j, func():
+		cs.i = 0.0
+		Beall.hang("harsanas", -20.0, 2.4)), Rect2(404, 132, 24, 22), Vector2(416, 137))
+	# a gurulós kacsa leugrik a polcról, és végigsétál a padlón
+	var k := {"i": 99.0}
+	var kr := kep.get_image().get_region(Rect2i(388, 153, 17, 17))
+	kr.convert(Image.FORMAT_RGBA8)
+	for y in 17:
+		for x in 17:
+			if kr.get_pixel(x, y).v < 0.35:
+				kr.set_pixel(x, y, Color(0, 0, 0, 0))
+	var kt := ImageTexture.create_from_image(kr)
+	Rajz.uj(j, 2, func(n: Rajz):
+		n.d.i += n.dt
+		if n.d.i > 9.0:
+			return
+		n.p(387, 152, 17, 17, Color("161328"))
+		var u: float = n.d.i
+		var hol := Vector2(388, 153)
+		if u < 0.5:
+			hol += Vector2(-u * 16.0, -sin(u * 6.0) * 6.0 + u * u * 240.0)
+		else:
+			hol = Vector2(380.0 - (u - 0.5) * 19.0, 213.0 - absf(sin(u * 8.0)) * 2.0)
+		n.draw_texture(kt, hol.round()), k)
+	j.targy(384, 399, func(): await _nyul(j, func():
+		k.i = 0.0
+		for i in 3:
+			Beall.hang("csippan", -20.0, 0.45 + i * 0.03)
+			await j.var_(0.22)), Rect2(386, 151, 20, 20), Vector2(396, 154))
+	# a papírmadarak körberepülnek a terem fölött
+	var m := {"i": 99.0}
+	Rajz.uj(j, 1, func(n: Rajz):
+		n.d.i += n.dt
+		var u: float = n.d.i / 7.5
+		if u > 1.0:
+			return
+		for i in 3:
+			var a := u * TAU + i * 0.5
+			var q := Vector2(338.0 - sin(a) * 150.0 - (1.0 - cos(a)) * 40.0 + i * 16.0, 119.0 + sin(a * 3.0) * 12.0 - i * 5)
+			var f := int(n.t * 7.0 + i) % 2
+			var c: Color = [Color("eef2ee"), Color("ff6a62"), Color("f6b85a")][i]
+			n.p(q.x - 5, q.y - (3 if f else 0), 4, 2, c)
+			n.p(q.x + 2, q.y - (3 if f else 0), 4, 2, c.darkened(0.2))
+			n.p(q.x - 2, q.y, 5, 1, c), m)
+	j.targy(304, 321, func(): await _nyul(j, func():
+		m.i = 0.0
+		Beall.hang("lepes", -14.0, 1.8)), Rect2(312, 110, 52, 24), Vector2(332, 118))
+
+# --- otthon, a konyha ---
+static func otthon(j: Jelenet, lk: ShaderMaterial) -> void:
+	const P := "res://art/fejezet1/konyha_lampa.png"
+	var lampa := Targy.uj(j, P, Rect2(256, 80, 54, 28), [[Rect2(180, 84, 1, 1), Vector2(-9, -9)], [Rect2(312, 76, 54, 26), Vector2(256, 80)]], PackedVector2Array([Vector2(278, 80), Vector2(287, 80), Vector2(291, 86), Vector2(308, 100), Vector2(308, 108), Vector2(257, 108), Vector2(257, 100), Vector2(273, 86)]))
+	lampa.alul_all = false
+	Rajz.uj(j, -9, func(n: Rajz):      # a zsinór és a fény együtt leng a lámpával
+		if not lampa.aktiv:
+			return
+		lampa.elt.x = lampa.leng * 1.6
+		n.p(281, 14, 3, 67, Color("142a28"))
+		for y in 66:
+			n.p(282 + lampa.elt.x * y / 66.0, 14 + y, 1, 1, Color("1d1922"))
+		lk.set_shader_parameter("feny", Vector2(282.0 + lampa.elt.x * 5.0, 150)))
+	j.targy(291, 299, func(): await _nyul(j, func():
+		lampa.lok(9.0, 2.6)
+		Beall.hang("kattan", -14.0, 0.7)), Rect2(256, 78, 54, 30), Vector2(268, 104))
+	var paprika := Targy.uj(j, P, Rect2(238, 73, 14, 50), [])
+	j.targy(238, 249, func(): await _nyul(j, func():
+		paprika.lok(6.0, 6.0)
+		Beall.hang("harsanas", -22.0, 1.8)), Rect2(236, 72, 18, 52), Vector2(245, 76))
+	# az óra: a mutatók visszafelé szaladnak, aztán minden megy tovább
+	var o := {"i": 99.0}
+	Rajz.uj(j, -9, func(n: Rajz):
+		n.d.i += n.dt
+		if n.d.i > 5.2:
+			return
+		for y in range(-8, 9):
+			var w := roundf(sqrt(70.0 - y * y))
+			n.p(306 - w, 61 + y, w * 2 + 1, 1, Color("7c8094"))
+		for i in 12:
+			n.p(306 + sin(i * TAU / 12.0) * 7.0, 61 - cos(i * TAU / 12.0) * 7.0, 1, 1, Color("30354c"))
+		var e: float = -30.0 * smoothstep(0.0, 1.0, n.d.i / 4.0)
+		for i in 7:
+			n.p(306 + sin(e) * i, 61 - cos(e) * i, 1, 1, Color("131624"))
+		for i in 5:
+			n.p(306 + sin(e / 12.0 + 4.2) * i, 61 - cos(e / 12.0 + 4.2) * i, 1, 1, Color("131624")), o)
+	j.targy(300, 314, func(): await _nyul(j, func():
+		o.i = 0.0
+		for i in 14:
+			Beall.hang("kattan", -20.0, 2.0 - i * 0.05)
+			await j.var_(0.05 + absf(i - 7) * 0.03)), Rect2(292, 48, 28, 28), Vector2(306, 52))
+	# pirospaprika a polcon: felszáll, és Bluem tüsszent
+	var uveg := Targy.uj(j, P, Rect2(341, 103, 6, 12), [[Rect2(333, 96, 1, 1), Vector2(-9, -9)]])
+	j.targy(328, 346, func(): await _nyul(j, func():
+		uveg.lok(4.0, 16.0)
+		Beall.hang("kattan", -12.0, 1.7)
+		szor(j, 9, 40, Rect2(338, 100, 12, 6), Vector2(-16, 12), Vector2(-6, 14), 12.0, 3.2, [Color("e0303c"), Color("c23446"), Color("e08a2a")])
+		await j.var_(0.9)
+		if j.bluem:
+			var y: float = j.bluem.position.y
+			var tw := j.create_tween()
+			tw.tween_property(j.bluem, "position:y", y - 5.0, 0.08)
+			tw.tween_property(j.bluem, "position:y", y, 0.12)
+			Beall.hang("betu", -4.0, 0.35)), Rect2(326, 98, 38, 20), Vector2(344, 101))
+	# szódásszifon a hűtő tetején
+	j.targy(400, 418, func(): await _nyul(j, func():
+		Beall.hang("eso", -6.0, 2.4)
+		for i in 5:
+			szor(j, 9, 12, Rect2(396, 109, 1, 1), Vector2(-86, -50), Vector2(-26, 4), 150.0, 1.1, [Color("c4e8dc"), Color("eef2ee"), Color("6cbcb8")], 229.0, 2.0)
+			await j.var_(0.1)), Rect2(395, 104, 14, 24), Vector2(400, 107))
+
+# --- ma, a plázában ---
+static func plaza(j: Jelenet) -> void:
+	# mozgólépcső: elindul, felviszi Bluemet, aztán irányt vált, és visszahozza
+	var lep := {"v": 0.0, "u": 0.0}
+	Rajz.uj(j, -8, func(n: Rajz):
+		n.d.u += n.d.v * n.dt
+		if absf(n.d.v) < 0.5:
+			return
+		for i in 9:
+			var q := fposmod(n.d.u + i * 13.0, 117.0)
+			n.p(100.0 - q * 0.84, 201.0 - q * 0.84 * 0.98, 7, 1, Color("7d8fa6"))
+			n.p(100.0 - q * 0.84, 202.0 - q * 0.84 * 0.98, 1, 5, Color("5d6c88"))
+		for i in 6:
+			var q := fposmod(n.d.u + i * 20.0, 117.0)
+			n.p(102.0 - q * 0.86, 181.0 - q * 0.86 * 0.79, 5, 1, Color("bdb2c4")), lep)
+	j.targy(86, 116, func():
+		await j.setal(j.bluem, 98, 40)
+		j.bluem.flip_h = true
+		Beall.hang("kattan", -10.0, 0.5)
+		lep.v = 34.0
+		var tw := j.create_tween()
+		tw.tween_property(j.bluem, "position", Vector2(34, 148), 3.2)
+		await tw.finished
+		lep.v = 0.0
+		Beall.hang("kattan", -6.0, 0.4)
+		await j.var_(0.9)
+		j.bluem.flip_h = false
+		await j.var_(0.4)
+		lep.v = -52.0
+		var tw2 := j.create_tween()
+		tw2.tween_property(j.bluem, "position", Vector2(98, j.KINT), 2.1)
+		await tw2.finished
+		lep.v = 0.0, Rect2(0, 96, 106, 112), Vector2(92, 184))
+	# a sötét kirakat: ha elalszik a lámpa, Bluem a saját tükörképét látja benne
+	var ki := {"a": 0.0, "cel": 0.0}
+	Rajz.uj(j, -8, func(n: Rajz):
+		n.d.a = move_toward(n.d.a, n.d.cel, n.dt * 3.0)
+		if n.d.a <= 0.0 or j.bluem == null:
+			return
+		n.p(124, 92, 103, 105, Color(0.03, 0.04, 0.09, 0.86 * n.d.a))
+		var f: AnimatedSprite2D = j.bluem
+		if f.position.x > 118 and f.position.x < 234:
+			var at: AtlasTexture = f.sprite_frames.get_frame_texture(f.animation, f.frame)
+			var r := at.region
+			for s in int(r.size.x):
+				var x := roundf(f.position.x - 32.0 + (r.size.x - 1 - s if f.flip_h else s))
+				if x > 125 and x < 226:
+					n.draw_texture_rect_region(at.atlas, Rect2(x, 133, 1, 64), Rect2(r.position + Vector2(s, 0), Vector2(1, 64)), Color(0.55, 0.62, 0.85, 0.62 * n.d.a)), ki)
+	j.targy(150, 214, func(): await _nyul(j, func():
+		ki.cel = 1.0 - ki.cel
+		Beall.hang("kattan", -8.0)), Rect2(122, 90, 107, 108), Vector2(196, 114))
+	# takarítórobot: megáll Bluem előtt, vár; ha meglökik, sértetlenül megfordul, és megy tovább
+	var ro := {"x": 520.0, "ir": -1.0, "all": 0.0}
+	Rajz.uj(j, 6, func(n: Rajz):
+		var b: Dictionary = n.d
+		var elol: bool = j.bluem != null and signf(j.bluem.position.x - b.x) == b.ir and absf(j.bluem.position.x - b.x) < 24.0
+		b.all = b.all + n.dt if elol else 0.0
+		if not elol:
+			b.x += b.ir * 17.0 * n.dt
+			if b.x < 250.0 or b.x > 620.0:
+				b.ir *= -1.0
+				b.x = clampf(b.x, 250.0, 620.0)
+		var x: float = b.x
+		n.p(x - 10, 217, 21, 1, Color(0.02, 0.03, 0.08, 0.5))
+		n.p(x - 9, 206, 19, 9, Color("5d6c88"))
+		n.p(x - 8, 204, 17, 2, Color("7d8fa6"))
+		n.p(x - 9, 213, 19, 2, Color("30354c"))
+		n.p(x - 7, 215, 4, 2, Color("131624"))
+		n.p(x + 4, 215, 4, 2, Color("131624"))
+		for i in 3:
+			n.p(x - b.ir * 11 - 1, 212 + i * 2, 3, 1, Color("c8dad2") if int(n.t * 8.0 + i) % 2 else Color("93b2ae"))
+		var sz: float = x + b.ir * 5.0
+		var pislog: bool = fposmod(n.t, 3.1) < 0.14
+		for e in [-2, 2]:
+			n.p(sz + e, 208 if not elol or b.all < 1.2 else 207, 2, 1 if pislog else 3, Color("94d2c8")), ro)
+	var h: Callable = func(): await _nyul(j, func():
+		ro.ir = signf(ro.x - j.bluem.position.x)
+		Beall.hang("csippan", -14.0, 1.5))
+	j.targy(-9, -8, h, Rect2(0, 0, 0, 0))
+	var bejegyzes: Dictionary = j.helyek[-1]
+	Rajz.uj(j, 0, func(_n: Rajz):      # a hely a robottal együtt mozog
+		bejegyzes.x0 = ro.x - 26.0
+		bejegyzes.x1 = ro.x + 26.0
+		bejegyzes.klikk = Rect2(ro.x - 13, 200, 27, 18)
+		bejegyzes.jel = Vector2(ro.x - ro.ir * 5.0, 205))
+	# veréb a padon: elrebben, ha odaérnek, később visszajön
+	var ve := {"p": Vector2(600, 186), "cel": Vector2(600, 186)}
+	Rajz.uj(j, -8, func(n: Rajz):
+		var kozel: bool = j.bluem != null and absf(j.bluem.position.x - 604.0) < 34.0
+		n.d.cel = Vector2(566, 74) if kozel else Vector2(600, 186)
+		var tav: float = n.d.p.distance_to(n.d.cel)
+		n.d.p = n.d.p.move_toward(n.d.cel, n.dt * (90.0 if kozel else 30.0))
+		var q: Vector2 = n.d.p + (Vector2(roundf(sin(n.t * 0.9) * 3.0), -1.0 if fposmod(n.t, 1.7) < 0.12 else 0.0) if tav < 1.0 else Vector2.ZERO)
+		var c := Color("82684a")
+		n.p(q.x, q.y, 5, 3, c)
+		n.p(q.x + 4, q.y - 2, 3, 3, c.lightened(0.15))
+		n.p(q.x + 7, q.y - 1, 1, 1, Color("1d1922"))
+		n.p(q.x - 2, q.y, 2, 1, c.darkened(0.3))
+		if tav > 1.0:
+			n.p(q.x + 1, q.y - (3 if int(n.t * 14.0) % 2 else -2), 3, 3, c.darkened(0.2)), ve)
+
+# --- BOMIDO: parfüm; a permet egy pillanatra alakot vesz fel ---
+const ALAKOK := [
+	["....#......#....", "...##.....##....", "..##.....##.....", ".####...####....", "...#######......", "....####........", ".....##.........", "....#..#........"],
+	[".....######.....", "...##..#..##....", "..#..#.#.#..#...", ".#....###....#..", ".#######.#####..", ".#....###....#..", "..#..#.#.#..#...", "...##..#..##....", ".....######.....", "......#.#.......", ".....#...#......", "....#.....#....."],
+	["...........#....", "..........##....", ".........###....", "........####....", ".......#####....", "......######....", ".....#######....", "...........#....", "..###########...", "...#########....", "~~~~~~~~~~~~~~~~"]]
+static func bolt(j: Jelenet) -> void:
+	var sz := {"db": 0}
+	j.targy(100, 172, func(): await _nyul(j, func():
+		var kep: Array = ALAKOK[sz.db % 3]
+		var c: Color = [Color("ffb4a0"), Color("f6b85a"), Color("94d2c8")][sz.db % 3]
+		sz.db += 1
+		Beall.hang("eso", -4.0, 2.8)
+		var kezdet: Vector2 = j.bluem.position + Vector2(-12.0 if j.bluem.flip_h else 12.0, -38.0)
+		var pontok: Array = []
+		for y in kep.size():
+			for x in kep[y].length():
+				if kep[y][x] != ".":
+					for i in 3:
+						pontok.append({"h": kezdet + Vector2((x - 8) * 3 + randf_range(0, 3), -62 + (y - 6) * 3 + randf_range(0, 3)), "s": kezdet + Vector2(randf_range(-26, 26), randf_range(-44, 6)), "f": randf() * TAU})
+		var n := Rajz.uj(j, 3, func(n: Rajz):
+			var ossze := smoothstep(0.5, 1.7, n.t) * (1.0 - smoothstep(3.0, 4.6, n.t))
+			var ki := smoothstep(0.0, 0.4, n.t)
+			for a in pontok:
+				var q: Vector2 = kezdet.lerp(a.s, ki).lerp(a.h, ossze) + Vector2(sin(n.t * 1.7 + a.f) * 2.0, cos(n.t * 1.3 + a.f) * 2.0 - maxf(0.0, n.t - 3.0) * 7.0)
+				var e: Color = c
+				e.a = 0.85 * (1.0 - smoothstep(3.4, 4.8, n.t))
+				n.p(q.x, q.y, 1, 1, e))
+		j.get_tree().create_timer(5.0, false).timeout.connect(func(): if is_instance_valid(n): n.queue_free())), Rect2(90, 96, 90, 108), Vector2(134, 112))

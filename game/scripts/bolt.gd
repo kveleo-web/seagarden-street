@@ -39,6 +39,7 @@ func _ready() -> void:
 	Beall.hatterhang("plaza", -12.0)
 	hely(186, 288, _asztal, false, true, Vector2(237, 142))
 	hely(0, 18, _ki, true, true)
+	Mutatvany.bolt(self)
 	_nezelodo(v)
 	_indul()
 
