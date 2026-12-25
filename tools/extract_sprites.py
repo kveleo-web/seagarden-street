@@ -668,6 +668,39 @@ def make_derived_kid(base_kid: Image.Image, hair_col, outfit_col, leg_col, trim_
     return [f0, f1]
 
 
+def make_colleague_zsofi(teacher_base: Image.Image) -> list[Image.Image]:
+    """Derive 4th colleague Zsófi: warm chestnut bob, vivid teal-petrol cardigan, cream top, smartphone."""
+    def map_col(x, y, r, g, b):
+        # Preserve skin tones
+        if r > 148 and g > 102 and b > 70 and (r - b) > 16:
+            return r, g, b
+        # Hair -> warm chestnut bob
+        if y < 21 and (r + g + b) < 320 and r > b:
+            return (min(176, int(r * 1.10 + 18)), min(118, int(g * 0.92 + 10)), min(88, int(b * 0.85 + 6)))
+        # Cardigan/skirt -> vivid teal-petrol cardigan over cream top & dark trousers
+        if 19 <= y <= 40:
+            lum = (r + g + b) / 3.0
+            if lum > 162 and 19 <= y <= 35:
+                return (234, 226, 208)
+            return (int(lum * 0.36), min(168, int(lum * 0.92 + 24)), min(176, int(lum * 0.96 + 28)))
+        if 41 <= y <= 55:
+            lum = (r + g + b) / 3.0
+            return (int(lum * 0.42), int(lum * 0.44), int(lum * 0.50))
+        return r, g, b
+
+    f0 = recolor_by_hsv_buckets(teacher_base, map_col)
+    d0 = ImageDraw.Draw(f0)
+    d0.rectangle([22, 27, 26, 33], fill=(38, 42, 50, 255))
+    d0.rectangle([23, 28, 25, 31], fill=(142, 202, 208, 255))
+    f0 = clean_specks_and_outline(f0, min_size=14)
+    # Frame 13: hunched tapping question into phone
+    f1 = hunch_frame(f0, 22, shift_x=1, shift_y=1)
+    # Frame 14: cheerful look-up + bright teal-cyan AI screen glow
+    f2 = breath_frame(f0, 32)
+    ImageDraw.Draw(f2).rectangle([23, 28, 25, 31], fill=(116, 238, 228, 255))
+    return [f0, f1, f2]
+
+
 def save_sheet(name: str, frames: list[Image.Image], fw: int, fh: int) -> None:
     sheet = Image.new("RGBA", (fw * len(frames), fh), (0, 0, 0, 0))
     for i, f in enumerate(frames):
@@ -825,12 +858,13 @@ def main() -> None:
     ov_blink = blink_frame(ov_idle, (15, 9, 25, 16))
     save_sheet("ovono", [ov_idle, breath_frame(ov_idle, 32), ov_blink], 36, 64)
 
-    # 8. Derived colleagues (3 mini-anim frames each = 12 frames) — use un-harmonized b_idle_raw for Klara!
+    # 8. Derived colleagues (5x3 = 15 frames: Marci, Nóra, Klára, Clerk, Zsófi)
     marci = make_colleague_marci(or_idle)
     nora = make_colleague_nora(mom_idle)
     klara = make_colleague_klara(b_idle_raw)
     clerk = make_colleague_clerk(ov_idle)
-    save_sheet("kollegak", marci + nora + klara + clerk, 36, 64)
+    zsofi = make_colleague_zsofi(ov_idle)
+    save_sheet("kollegak", marci + nora + klara + clerk + zsofi, 36, 64)
 
     # 9. Derived 1988 kindergarten kids (from raw o_idle_raw so outfit recolor stays clean)
     kid1 = make_derived_kid(o_idle_raw, (92, 66, 48), (74, 128, 138), (96, 100, 108), trim_pigtails=True)

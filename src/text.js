@@ -1,4 +1,4 @@
-// Sea Garden — kétnyelvű, sűrített szövegek (HU / EN)
+// Sea Garden — kétnyelvű, játékos, szájbarágásmentes szövegek (HU / EN)
 // Szabály: sehol ne legyen szájbarágós; ne mesélj, mutass!
 // draft: true  -> vázlat, kis tompa sárga pöttyel a buborék jobb felső sarkában
 // draft: false -> UI, bolt-/polcfelirat, német szöveg, vagy hangulatmorzsa
@@ -39,25 +39,43 @@ export const TEXT = {
   hint_next: ["Space / kattintás", "Space / click"],
   hint_pause: ["Esc: menü", "Esc: menu"],
   hint_kantin: ["Space / kattintás: falat", "Space / click: bite"],
-  hint_drive: ["→ / Space: gáz", "→ / Space: drive"],
+  hint_drive: ["→ / Space: gáz · ↑: duda", "→ / Space: drive · ↑: horn"],
   hint_flida_tray: ["← → / kattintás: tégely", "← → / click: jar"],
   hint_focus: ["Space: fókusz", "Space: focus"],
+  hint_rest: ["Space: pihenés", "Space: rest"],
   end_line: ["1. fejezet · vége", "Chapter 1 · end"],
 
-  // --- Reggel / este: lakás (zongora, parfüm, ajtó szöveg nélkül!) ---
+  // --- Reggel / este: lakás (Terrence, zongora, macskás rajz, parfüm, farmer) ---
   l_t1: ["Hétfő?", "Monday?"],
-  l_b1: ["Aha.", "Yeah."],
-  l_t2: ["Este itt vagyok.", "I'll be here tonight."],
+  l_b1: ["Sajnos.", "Afraid so."],
+  l_t2: ["Kávé van, csoda nincs.", "Coffee's hot. Miracles are out."],
+  l_t3: ["Este itt vagyok.", "I'll be here tonight."],
+  l_t_extra: ["Ha jön a HTML-es fiú, ne öld meg.", "If the HTML guy shows up, don't kill him."],
+  l_piano_t: ["Hét éve most szólt először.", "First sound in seven years."],
+  l_cat_t: ["A chat még mindig kéri a kettes számút.", "Chat's still asking for part two."],
+  l_perf_t: ["Tenger?", "Sea?"],
+  l_jeans_b: ["Júliusban jó lesz.", "By July."],
   l_t_p3_1: ["Korán jöttél.", "You're back early."],
   l_b_p3_1: ["Esik.", "Raining."],
   l_t_p3_2: ["Még meleg a tea.", "Tea's still warm."],
   l_b_p3_2: ["Maradjunk.", "Let's stay."],
+  l_t_p3_extra: ["Kérsz még mézet?", "More honey?"],
+  l_b_p3_extra: ["Aha.", "Yeah."],
 
-  // --- Iroda · hétfő (Marci, Nóra, Klára — nem magyarázzuk a képernyőt!) ---
-  i_nora_1: ["12:24. Rohannom kell.", "12:24. Gotta run."],
+  // --- Iroda · hétfő (Marci, Nóra, Klára, Zsófi!) ---
+  i_nora_1: ["12:24. Optimalizálta a napomat.", "12:24. It optimized my whole day."],
+  i_nora_b: ["A szendvicsed is tudja?", "Does your sandwich know?"],
+  i_nora_2: ["…12:26. Rohannom kell.", "…12:26. Gotta run."],
 
   i_klara_1: ["Milyen a mai?", "How's today's?"],
   i_klara_b: ["…Jó a fény.", "…Nice light."],
+  i_klara_2: ["Ugye? Ma salátát eszem.", "Right? Eating salad today."],
+
+  i_zsofi_q: ["> Hány fokon mossam a kék pulcsit?", "> What temp for a blue sweater?"],
+  i_zsofi_a: ["30°C.", "30°C."],
+  i_zsofi_1: ["Zseniális ez a cucc.", "This thing is genius."],
+  i_zsofi_b: ["…Van rajta címke.", "…There's a tag inside."],
+  i_zsofi_2: ["Ja, tényleg.", "Oh, right."],
 
   i_marci_1: ["Hozzányúltál?", "Did you touch it?"],
   i_marci_2: ["Nem működik, ha beleírtok.", "Breaks when people edit it."],
@@ -70,10 +88,12 @@ export const TEXT = {
   i_marci_after_sharp: ["…Oké.", "…Okay."],
   i_marci_after_silent: ["Na jó.", "Whatever."],
 
-  // --- FLIDA, 1988 (polcok, ablak, kosár szöveg nélkül!) ---
+  // --- FLIDA, 1988 ---
   f_c1: ["Erdbeer-Schaumbad", "Erdbeer-Schaumbad"],
   f_c2: ["Kamillen-Handcreme", "Kamillen-Handcreme"],
   f_c3: ["Haarspray extra stark", "Haarspray extra stark"],
+  f_sneeze: ["Hapci!", "Achoo!"],
+  f_oops: ["Hopp…", "Oops…"],
   f_a1: ["Gyere, nézd!", "Come look!"],
   f_a2: ["Melyik…?", "Which one…?"],
   f_sealed: ["Zárt.", "Sealed."],
@@ -84,6 +104,8 @@ export const TEXT = {
   f_o3: ["Dort drüben.", "Dort drüben."],
 
   // --- Óvoda, 1988 ---
+  o_kid_bike: ["Nekem már van nagy biciklim.", "I have a big bike now."],
+  o_kid_b: ["Ügyes.", "Cool."],
   o_1: ["Ki hol volt a hétvégén?", "Where did everyone go?"],
   o_2: ["Mamánál. Volt torta.", "Grandma's. Cake."],
   o_3: ["Bluem?", "Bluem?"],
@@ -105,6 +127,7 @@ export const TEXT = {
   o_rossz: ["Elég. Kézmosás.", "Enough. Wash up."],
 
   // --- Konyha, 1988 este ---
+  h_mom_steal: ["Előbb vacsora, Bluem.", "Dinner first, Bluem."],
   h_1: ["Mi volt az oviban?", "How was kindergarten?"],
   h_2: ["Meséltem a boltról.", "I told them about the shop."],
   h_3: ["Mit?", "What?"],
@@ -131,10 +154,13 @@ export const TEXT = {
   b_c_sharp: ["Csak szóltam.", "Just saying."],
 
   // --- 1987 Badacsony intermezzo ---
-  bada_murmur: ["…forma-1…", "…Formula 1…"],
+  bada_murmur_1: ["…forma-1…", "…Formula 1…"],
+  bada_murmur_2: ["…öt óra…", "…five o'clock…"],
+  bada_murmur_3: ["…hagyjuk már…", "…leave it…"],
+  bada_foam: ["Brrr!", "Brrr!"],
 };
 
-const NON_DRAFT_PREFIX = /^(title|subtitle|menu_|opt_|sc_|hint_|end_|f_c[123]|f_o[123]|f_a[45])/;
+const NON_DRAFT_PREFIX = /^(title|subtitle|menu_|opt_|sc_|hint_|end_|f_c[123]|f_o[123]|f_a[45]|f_sneeze|bada_murmur_|bada_foam|i_zsofi_[qa])/;
 
 export function getText(key, lang = "hu") {
   const entry = TEXT[key];

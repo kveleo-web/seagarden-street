@@ -320,6 +320,108 @@ class SoundEngine {
     } else if (name === "shutter") {
       this._tone(2100, 0.018, 0.06, "square");
       setTimeout(() => this._tone(1600, 0.015, 0.04, "square"), 28);
+    } else if (name === "chord") {
+      // Warm slightly-detuned upright piano C-major triad
+      const freqs = [261.6, 331.2, 390.5];
+      for (let i = 0; i < freqs.length; i++) {
+        const osc = this.ctx.createOscillator();
+        osc.type = i === 0 ? "triangle" : "sine";
+        osc.frequency.value = freqs[i];
+        const g = this.ctx.createGain();
+        const t = now + i * 0.022;
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(i === 0 ? 0.085 : 0.065, t + 0.018);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.92);
+        osc.connect(g).connect(this.master);
+        osc.start(t);
+        osc.stop(t + 0.95);
+      }
+    } else if (name === "mew") {
+      // Soft two-pitch gentle cat chirp
+      const osc = this.ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(680, now);
+      osc.frequency.linearRampToValueAtTime(860, now + 0.055);
+      osc.frequency.exponentialRampToValueAtTime(580, now + 0.14);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.05, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(g).connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.16);
+    } else if (name === "splash") {
+      // Bright quick water-droplet noise + soft pop
+      const src = this.ctx.createBufferSource();
+      src.buffer = this._noiseBuffer(0.14);
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.frequency.setValueAtTime(900, now);
+      filt.frequency.exponentialRampToValueAtTime(2200, now + 0.12);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.10, now + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+      src.connect(filt).connect(g).connect(this.master);
+      src.start(now);
+      src.stop(now + 0.14);
+      this._sweep(520, 940, 0.065, 0.05);
+    } else if (name === "honk") {
+      // Warm muted 1988 European two-tone car horn
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "lowpass";
+      filt.frequency.value = 920;
+      filt.connect(this.master);
+      for (const f of [410, 515]) {
+        const osc = this.ctx.createOscillator();
+        osc.type = "triangle";
+        osc.frequency.value = f;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.075, now + 0.015);
+        g.gain.setValueAtTime(0.065, now + 0.13);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+        osc.connect(g).connect(filt);
+        osc.start(now);
+        osc.stop(now + 0.21);
+      }
+    } else if (name === "radio") {
+      // Gentle muffled 3-note vintage FM chime
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "lowpass";
+      filt.frequency.value = 900;
+      filt.connect(this.master);
+      const notes = [392, 494, 587];
+      notes.forEach((f, i) => {
+        const t = now + i * 0.14;
+        const osc = this.ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.value = f;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.036, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+        osc.connect(g).connect(filt);
+        osc.start(t);
+        osc.stop(t + 0.26);
+      });
+    } else if (name === "tumble") {
+      // Three staggered hollow wooden block clacks
+      const delays = [0, 0.065, 0.145];
+      delays.forEach((d, i) => {
+        const t = now + d;
+        const osc = this.ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(220 - i * 32, t);
+        osc.frequency.exponentialRampToValueAtTime(92, t + 0.055);
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.14 - i * 0.02, t + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+        osc.connect(g).connect(this.master);
+        osc.start(t);
+        osc.stop(t + 0.07);
+      });
     }
   }
 }

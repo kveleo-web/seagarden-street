@@ -506,7 +506,24 @@ def main():
             r, g, b = lpx[x, y]
             lpx[x, y] = (clamp8(r * 0.80 - 4), clamp8(g * 0.90 + 2), clamp8(b * 1.10 + 18))
     lakas_g = apply_radial_light(lakas_g, 320, 156, 110, 92, (46, 26, -6), power=1.65)
-    quantize_clean(lakas_g, 38, 4.5).save(os.path.join(OUT, "lakas.png"), optimize=True)
+    def draw_lakas_props(img_rgb: Image.Image) -> Image.Image:
+        d = ImageDraw.Draw(img_rgb)
+        # Left chair: cream sketchbook with tiny dark cat doodle (x: 218..233, y: 186..196)
+        d.rectangle([241, 187, 255, 195], fill=(224, 214, 188), outline=(74, 62, 50))
+        d.rectangle([243, 189, 253, 193], fill=(238, 230, 206))
+        d.rectangle([246, 190, 250, 193], fill=(58, 52, 58))  # tiny cat body
+        d.point((246, 189), fill=(58, 52, 58))
+        d.point((250, 189), fill=(58, 52, 58))
+        # Right chair: folded slate-blue jeans ("nyarra", x: 348..366, y: 187..196)
+        d.rectangle([349, 187, 367, 195], fill=(72, 94, 122), outline=(34, 44, 60))
+        d.line([(350, 191), (366, 191)], fill=(50, 66, 88))
+        d.line([(351, 188), (365, 188)], fill=(104, 130, 160))
+        return img_rgb
+
+    lakas_rgb = draw_lakas_props(quantize_clean(lakas_g, 38, 4.5).convert("RGB"))
+    lakas_rgb.quantize(colors=44, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(
+        os.path.join(OUT, "lakas.png"), optimize=True
+    )
 
     lakas_este_rgb = quantize_clean(warm_lamp_variant(lakas_raw), 42, 6.0).convert("RGB")
     dl = ImageDraw.Draw(lakas_este_rgb)
@@ -515,7 +532,8 @@ def main():
     dl.line([(312, 158), (330, 158)], fill=(255, 244, 212))
     dl.rectangle([320, 160, 322, 168], fill=(122, 86, 52))
     dl.rectangle([318, 168, 324, 170], fill=(92, 64, 38))
-    lakas_este_rgb.quantize(colors=46, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(
+    lakas_este_rgb = draw_lakas_props(lakas_este_rgb)
+    lakas_este_rgb.quantize(colors=48, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(
         os.path.join(OUT, "lakas_este.png"), optimize=True
     )
 
@@ -633,6 +651,11 @@ def main():
         draw_f.rectangle([bx, by - bh, bx + bw - 1, by], fill=bcol)
         draw_f.rectangle([bx, by - bh, bx + bw - 1, by - bh + 1], fill=ccol)
         draw_f.rectangle([bx, by - bh + 2, bx, by - 2], fill=(min(255, bcol[0] + 38), min(255, bcol[1] + 38), min(255, bcol[2] + 38)))
+    # Tiny cup with fanned ivory perfume blotter strips (illatcsikok) on counter corner
+    draw_f.rectangle([357, 172, 363, 176], fill=(56, 62, 70), outline=(28, 32, 38))
+    draw_f.line([(358, 172), (355, 167)], fill=(246, 240, 224))
+    draw_f.line([(360, 172), (360, 166)], fill=(252, 246, 232))
+    draw_f.line([(362, 172), (365, 168)], fill=(238, 230, 212))
     flida_q = flida_rgb.quantize(colors=48, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     flida_q.save(os.path.join(OUT, "flida.png"), optimize=True)
     make_flida_echo(flida_q.convert("RGB")).save(os.path.join(OUT, "utca_flida_echo.png"), optimize=True)
