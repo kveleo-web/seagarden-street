@@ -152,6 +152,11 @@ func _bem(e: InputEvent) -> void:
 		if e.button_index == MOUSE_BUTTON_RIGHT:
 			_vissza()
 			return
+		if e.button_index != MOUSE_BUTTON_LEFT:
+			return
+		if _eleje >= 0 and e.position.y < 8.0 + SOR and e.position.x >= j.valasz_x - 4.0 and e.position.x < j.valasz_x + 180.0:
+			_vissza()      # rákattint a kezdésre
+			return
 		for i in _rect.size():
 			if _rect[i].grow(2).has_point(e.position):
 				sel = i
@@ -180,7 +185,7 @@ func _draw() -> void:
 		if i == sel:
 			draw_rect(Rect2(r.position - Vector2(5, 0), Vector2(3, 13)), Color(Color("e08a2a"), _be))
 		y += SOR
-	Iras.rajzol(self, Beall.sugo("sug_mondat2" if _eleje >= 0 else "sug_mondat"), Vector2(bal, y + 1), Color(0.95, 0.92, 0.86, 0.8), 1, Color(0.05, 0.04, 0.06, 0.6))
+	Iras.rajzol(self, Beall.sugo("sug_mondat2" if _eleje >= 0 else "sug_mondat"), Vector2(minf(bal, 474.0 - Iras.szeles(Beall.sugo("sug_mondat2" if _eleje >= 0 else "sug_mondat"))), y + 1), Color(0.95, 0.92, 0.86, 0.8), 1, Color(0.05, 0.04, 0.06, 0.6))
 	# a mondat Bluem alatt: ami megvan, sötét; ahogy folytatódna, halvány
 	var biztos := Beall.t(_elejek[_eleje].k) if _eleje >= 0 else ""
 	var lehet := Beall.t(l[sel].k)

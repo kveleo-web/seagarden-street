@@ -89,7 +89,7 @@ func _process(dt: float) -> void:
 	queue_redraw()
 
 func _unhandled_input(e: InputEvent) -> void:
-	if not _kesz and _a > 0.9 and e.is_action_pressed("ok"):
+	if not _kesz and _a > 0.9 and (e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT)):
 		_kesz = true
 		get_viewport().set_input_as_handled()
 		_vege.emit()

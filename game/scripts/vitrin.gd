@@ -115,7 +115,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			sel = (sel + 1) % 6
 		elif e.is_action_pressed("ok"):
 			_kezbe(sel)
-		elif e.is_action_pressed("megse"):
+		elif e.is_action_pressed("megse") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT):
 			_vege.emit(-1)
 		elif e is InputEventMouseMotion:
 			for i in 6:
@@ -134,7 +134,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			_opcio = 1 - _opcio
 		elif e.is_action_pressed("ok"):
 			_dont(_opcio)
-		elif e.is_action_pressed("megse"):
+		elif e.is_action_pressed("megse") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT):
 			_dont(1)
 		elif e is InputEventMouseMotion:
 			for i in _rect.size():
@@ -150,6 +150,7 @@ func _unhandled_input(e: InputEvent) -> void:
 
 func _kezbe(i: int) -> void:
 	_kezben = i
+	j.sugo("")      # a két lehetőség helyén ne legyen súgó
 	_opcio = 0
 	_szol = true
 	Beall.hang("kattan", -20.0, 1.8)
@@ -165,6 +166,7 @@ func _dont(o: int) -> void:
 	else:
 		Beall.hang("kattan", -22.0, 1.5)
 		_kezben = -1
+		j.sugo("sug_vitrin")
 
 func _tegely_rect(i: int) -> Rect2:
 	var w: int = SZELES[i]

@@ -59,7 +59,7 @@ func _process(dt: float) -> void:
 		var ir := Input.get_vector("balra", "jobbra", "fel", "le")
 		if ir.length() > 0.2:
 			_villa += ir * 100.0 * dt
-		elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and (Time.get_ticks_msec() - _le_ido > 260 or get_viewport().get_mouse_position().distance_to(_le_hol) > 6.0):
 			_villa = _villa.move_toward(get_viewport().get_mouse_position(), 320.0 * dt)
 		_villa = _villa.clamp(Vector2(110, 60), Vector2(370, 226))
 		for s in _szeletek:
@@ -71,14 +71,32 @@ func _process(dt: float) -> void:
 	modulate.a = _a
 	queue_redraw()
 
+var _le_ido := 0
+var _le_hol := Vector2.ZERO
 func _unhandled_input(e: InputEvent) -> void:
 	if _kesz or _a < 0.9:
 		return
-	if e.is_action_pressed("ok"):
+	# egérrel: húzva tologat, egy rövid kattintás a szeletre megeszi, jobb gomb: elég
+	var katt := false
+	if e is InputEventMouseButton:
+		if e.button_index == MOUSE_BUTTON_RIGHT and e.pressed:
+			_zar()
+			get_viewport().set_input_as_handled()
+			return
+		if e.button_index != MOUSE_BUTTON_LEFT:
+			return
+		if e.pressed:
+			_le_ido = Time.get_ticks_msec()
+			_le_hol = e.position
+			return
+		if Time.get_ticks_msec() - _le_ido > 260 or e.position.distance_to(_le_hol) > 6.0:
+			return
+		katt = true
+	if e.is_action_pressed("ok") or katt:
 		var legj := -1
 		var ld := 26.0
 		for i in _szeletek.size():
-			var d: float = _szeletek[i].p.distance_to(_villa)
+			var d: float = _szeletek[i].p.distance_to(_le_hol if katt else _villa)
 			if d < ld:
 				ld = d
 				legj = i

@@ -2,6 +2,21 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – Egérrel, kontrollerrel és WASD-vel is; magyar feliratok a BOMIDO-ban
+
+**Mit.**
+- Egér: egy kattintásra Bluem odasétál, és ott magától megnézi vagy megszólal. Lenyomva tartva követi az egeret. A súgó egérre vált („Kattintás: megnézi”), a jobb felső két vonal a szünet, a jobb gomb a vissza. Az „Itt: kész / elég / hátra” súgó maga is gomb. Nagyi szendvicsénél a szendvicsre kattintva elveszi, máshova kattintva elfordul.
+- WASD és nyilak egyformán; a súgó mindkettőt írja.
+- BOMIDO: PARFÜM, KRÉM, a tégelyen TESZTER. A FLIDA német marad.
+- Kézközelkép: eltűnt a hüvelykujj tövénél a vágásnak látszó vonal, és a kabátujj ránca már nem lóg rá a mandzsettára.
+- Túllógások javítva: a BOMIDO plakátjának foltja, a folyosó ablakán a felhő és az eső, a kantin ablakosztóin a falevelek.
+
+**Miért.** Virág: „lehessen egérrel könnyűszerreljátszani, ha lehet, meg kontrolelrrel, és wasd-billntyűkkel egyaránt”; „magyar nylevű feliratok, mivel-a 2020-as évek Magyarországán szinte minden elérhető”; „nem kell ez a vágás a kézre itt”; „ezeka  fajta hibák ne legyenek, túllógás ásik felületre”.
+
+**Nyom.** `scripts/beall.gd` (`eger`), `jelenet.gd` (`hely_itt`, `ITT`, `SZUNET_HELY`), `jelzo.gd`, `hatul.gd`, `uborka.gd`, `krem.gd`, `vitrin.gd`, `mondat.gd`, `art/bolt/bomido_bent.png`.
+
+**Ellenőrzés.** Minden jelenet lefut szkripthiba nélkül. Billentyűvel egy teljes végigjátszás végigért (köszönés nélküli ág). Egérrel a kantin, az autó, a határ, a FLIDA vitrinje, az ovi, a konyha, a pláza és a bolt külön-külön kipróbálva, egyetlen összefüggő egeres végigjátszás nem volt. Kontroller csak szimulálva: menü, konyha, FLIDA, bolt.
+
 ## 2026-12-25 – Könnyebb játék, kontroller, légkör, démonárnyékok
 
 **Mit.**

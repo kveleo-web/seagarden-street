@@ -39,12 +39,16 @@ func _ready() -> void:
 func _input(e: InputEvent) -> void:
 	if e is InputEventJoypadButton or (e is InputEventJoypadMotion and abs(e.axis_value) > 0.5):
 		_eszkoz(true)
-	elif e is InputEventKey or e is InputEventMouseButton:
+	elif e is InputEventKey:
 		_eszkoz(false)
+	elif e is InputEventMouseButton or (e is InputEventMouseMotion and e.relative.length() > 2.0):
+		_eszkoz(false, true)
 
-func _eszkoz(p: bool) -> void:
-	if pad != p:
+var eger := false      # utoljára egérrel játszott
+func _eszkoz(p: bool, m := false) -> void:
+	if pad != p or eger != m:
 		pad = p
+		eger = m
 		eszkoz.emit()
 
 # A kar minden apró mozdulata külön esemény; ha ezek közvetlenül lépnének, a választás ugrálna.
@@ -88,7 +92,7 @@ func turelem() -> float:
 
 # súgó a megfelelő eszközhöz: kulcs_k / kulcs_p
 func sugo(kulcs: String) -> String:
-	return t(kulcs + ("_p" if pad else "_k"))
+	return t(kulcs + ("_p" if pad else "_e" if eger else "_k"))
 
 # --- irányítás ---
 func _akciok() -> void:

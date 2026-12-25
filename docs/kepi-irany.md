@@ -75,6 +75,9 @@ További tizenöt kép (2026-12-25). Virág közben ezt írta: „legyen misztik
 - **Róka kabátban:** két-három lapos folt az arcon, a gallér világos széle keretezi. Közelképekhez.
 - **Arc közelről, oldalra néző szemekkel:** az érzést a tekintet iránya adja. Egy fénycsík az orron, egy árnyékfolt az arc szélén, a haj három barnából, hegyes tincsekben.
 - **Sötét alak, csak a széle világít:** az arcból semmi nem látszik. Terv: papa és nagyi közelképe a bántó mondatnál így sötétül el, és ebben a körvonalban nő szarv.
+- **Sárkányok a párás város fölött** (két kép): a hatalmas dolog csak egy árnyalattal sötétebb az égnél, elöl egy sötét domb és egy apró ember. Senki nem reagál rá. A néni ködalakja és a gyárkémények ezt követik.
+- **Faház színes ég alatt:** az ég négy sávja egymásra rétegzett, kerek foltok; egyetlen meleg pont, az ablak.
+- **Aggódó arc nagy szemekkel, felemás árnyékkal:** a szemöldök íve és az arcot átlósan kettévágó árnyék elég az érzéshez.
 
 ## Emberforma, 1. rész (Virág, 2026-12-25)
 

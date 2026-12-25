@@ -348,13 +348,24 @@ func _process(delta: float) -> void:
 		_v = 0.0
 		return
 	var irany := Input.get_axis("balra", "jobbra")
+	if _nyomva >= 0.0:
+		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			_nyomva = -1.0
+		elif get_viewport().get_mouse_position().distance_to(_nyomas_hely) > 10.0 or (_cel < 0.0 and _celhely.is_empty()):
+			var mx: float = vilag(get_viewport().get_mouse_position()).x
+			_celhely = hely_itt(mx)
+			_cel = clamp(mx, _xmin, _xmax)
 	if abs(irany) > 0.1:
 		_cel = -1.0
+		_celhely = {}
 	elif _cel >= 0.0:
 		irany = sign(_cel - jatekos.position.x)
 		if abs(_cel - jatekos.position.x) < 2.0:
 			_cel = -1.0
 			irany = 0.0
+			if not _celhely.is_empty():
+				_hely(_celhely)
+				return
 	if irany != 0.0:
 		if _v * irany < 0.0:
 			_v = 0.0
@@ -392,12 +403,14 @@ func _unhandled_input(e: InputEvent) -> void:
 	if jatekos == null or _foglalt:
 		return
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		# kattintás egy helyre: odasétál, és ott magától megnézi; lenyomva tartva követi az egeret
 		var x: float = vilag(e.position).x
-		# kattintás egy helyre: odasétál és megnézi
-		for h in helyek:
-			if not h.erint and not (h.egyszer and h.volt) and x >= h.x0 and x <= h.x1 and abs(jatekos.position.x - x) < 30:
-				_hely(h)
-				return
+		_celhely = hely_itt(x)
+		_nyomva = 0.0
+		_nyomas_hely = e.position
+		if not _celhely.is_empty() and jatekos.position.x >= _celhely.x0 and jatekos.position.x <= _celhely.x1:
+			_hely(_celhely)
+			return
 		_cel = clamp(x, _xmin, _xmax)
 		return
 	if e.is_action_pressed("ok"):
@@ -407,8 +420,20 @@ func _unhandled_input(e: InputEvent) -> void:
 				_hely(h)
 				return
 
+var _celhely := {}
+var _nyomva := -1.0
+var _nyomas_hely := Vector2.ZERO
+func hely_itt(x: float) -> Dictionary:
+	for h in helyek:
+		if not h.erint and not (h.egyszer and h.volt) and x >= h.x0 and x <= h.x1:
+			return h
+	return {}
+
 func _hely(h: Dictionary) -> void:
 	_foglalt = true
+	_cel = -1.0
+	_celhely = {}
+	_nyomva = -1.0
 	h.volt = true
 	allj(jatekos)
 	await h.fn.call()
@@ -426,7 +451,36 @@ func var_nyomas() -> void:
 
 var bemenet := Callable()   # az időzített pillanat figyelője
 
+# Egérrel a jobb alsó súgósor gomb is: ami ott „Itt: …”, az jobb kattintásnak számít.
+# A jobb felső két vonal a szünet.
+const ITT := ["sug_uborka", "sug_krem", "sug_para", "sug_vitrin"]
+const SZUNET_HELY := Rect2(458, 0, 22, 20)
+var jobb := false      # jobb kattintás volt
 func _input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and e.pressed:
+		if e.button_index == MOUSE_BUTTON_RIGHT:
+			jobb = true
+			if _sugo_kulcs == "sug_para":
+				get_viewport().set_input_as_handled()      # hátradől; ne nyíljon meg a szünet
+		elif e.button_index == MOUSE_BUTTON_LEFT and SZUNET_HELY.has_point(e.position):
+			get_viewport().set_input_as_handled()
+			var sz := InputEventAction.new()
+			sz.action = "szunet"
+			sz.pressed = true
+			Input.parse_input_event(sz)
+			return
+		elif e.button_index == MOUSE_BUTTON_LEFT and _sugo_kulcs in ITT and e.position.y > 250.0 and e.position.x > 474.0 - Iras.szeles(_sugo_szoveg):
+			get_viewport().set_input_as_handled()
+			var j := InputEventMouseButton.new()
+			j.button_index = MOUSE_BUTTON_RIGHT
+			j.pressed = true
+			j.position = get_viewport().get_screen_transform() * e.position
+			j.global_position = j.position
+			Input.parse_input_event(j)
+			var fel := j.duplicate()
+			fel.pressed = false
+			Input.parse_input_event(fel)
+			return
 	if bemenet.is_valid():
 		bemenet.call(e)
 		if e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed):

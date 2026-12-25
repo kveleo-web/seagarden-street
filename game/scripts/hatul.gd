@@ -141,7 +141,10 @@ func _indul() -> void:
 
 func _nez(e: InputEvent) -> void:
 	if _var_dontes:
-		if e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			_var_dontes = false      # a szendvicsre kattint: elveszi; máshova: elfordul
+			_dontes.emit(_kez.get_rect().grow(8).has_point(_kez.get_transform().affine_inverse() * e.position))
+		elif e.is_action_pressed("ok"):
 			_var_dontes = false
 			_dontes.emit(true)
 		elif e.is_action_pressed("balra") or e.is_action_pressed("jobbra") or e.is_action_pressed("megse") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT):
@@ -161,10 +164,7 @@ func _nez(e: InputEvent) -> void:
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		for i in range(1, SOR.size()):
 			if Szelvedo.HELY[SOR[i]].has_point(e.position):
-				if _hol == i:
-					_megszolal(SOR[i])
-				else:
-					_ranez(i)
+				_megszolal(SOR[i])
 				return
 		if e.position.x < 80:
 			_ranez(0)
@@ -329,6 +329,7 @@ func _ablakhoz() -> void:
 	var ido := 0.0
 	var tett := false
 	var volt_or := false
+	jobb = false
 	while true:
 		await get_tree().process_frame
 		if get_tree().paused:
@@ -340,9 +341,11 @@ func _ablakhoz() -> void:
 		if not volt_or and (ido > 11.0 or (_para.rajzolt > 420.0 and ido > 6.5)):
 			volt_or = true
 			await _megallnak()
-		if volt_or and Input.is_action_just_pressed("ok"):
+		var kesz: bool = jobb or Input.is_action_just_pressed("ok")
+		jobb = false
+		if volt_or and kesz:
 			break
-		if not volt_or and Input.is_action_just_pressed("ok"):
+		if not volt_or and kesz:
 			ido = 100.0
 	sugo("")
 	_para.aktiv = false
