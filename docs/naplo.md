@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Kisebb határőr, egységes stílus, élőbb mondatok
+
+- **Mit:**
+  - **Határőr:** kisebb, mint az eddigi kettő, lapos tányérsapkás, a papírjai fölé dől. A bal ablakszemben ül, így az ablakosztó nem áll ki a fejéből. A lélegzése, a felnézése és a gőzölgő kávé maradt.
+  - **Referenciák:** mind végignézve, a közös szabályok a `docs/kepi-irany.md` elején. Claude visszaküldött hibái kimaradtak a mintából, belőlük „így ne” lista lett.
+  - **Igazítás:** a folyosó, az iroda és az ovi mennyezete zöldesszürkéből kékeslila lett (a paletta `terem`, `belso`, `felho`, `padlo` színei változtak). Az irodai ablakok városa kékes. Az autó éjszakai tájának ovális felhői helyett szabálytalanok vannak.
+  - **Szövegek:** „teszter” helyett „kipróbálós” az oviban és otthon; anyu kérdésére a félmondatok minden párosításban értelmesek; az eladó kérdésére illik a válasz; a német lányok gyerekesebben beszélnek („Gemein…”, „Klasse!”, „Zieh mal an!”).
+- **Miért:** Virág: „vedd kisebbre, vagy jobb volt az eredeti”, „a hegyes fejfedő indokolatlan”, „alakíts ki belőlük egységes stílust”, „amit a te rajzaidból hibaként küldtem, azt vond ki”, „figyelj a nyelvi természetességre”.
+- **Nyom:** `game/art/auto/hatar_or.png`, `taj.png`, `art/intermezzo/folyoso.png`, `art/fejezet3/iroda_*.png`, `art/fejezet1/ovi_panel.png`, `scripts/szovegek.gd`.
+- **Ellenőrzés:** a módosított jelenetek hiba nélkül indulnak; a címkép, a határ, a folyosó, az iroda és az ovi böngészőben megnézve. A szövegváltozások játék közben nincsenek végignézve. A Pixelwrightban a paletta változott, ezért a régi, nem használt rajzok színe ott eltérhet a játékbelitől.
+
 ## 2026-12-25 · A színházterem festett díszlete
 
 - **Mit:** a két lapos háromszög helyén rétegzett festett erdő: felhős ég, hegy, három sor fenyő, ösvény, páfrány, két gomba. A zöld már nem lóg ki a keret mellett a téglára.

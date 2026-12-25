@@ -2,6 +2,23 @@
 
 Virág: „általánosságban mutatom ehhez a játékhoz”. Tehát **minden helyszínre** érvényes, nem csak az autóra. A képeket nem másoljuk be, és nem másoljuk le. A legközelebbi minta a Cats and the Other Lives.
 
+## Egységes stílus (az összes referencia újranézése után, 2026-12-25)
+
+Miből készült: Virág külső referenciáiból, meg abból, amit a játékban kifejezetten jónak mondott (a puszta ege, a határ fenyői, a halasbódé, a lovaglás). **Amit Claude saját rajzaiból hibaként küldött vissza, az nem minta** (lásd „Így ne”).
+
+1. **A sötét mindig színes:** kék vagy lila, este és bent is. Zöldesszürke, semleges szürke fal, árnyék, mennyezet nincs. A zöld a növényé és a festett falé.
+2. **Egy hideg alap, egy meleg pont.** A képet egy meleg folt viszi (ablak, lámpa, cégér, nap), minden más hozzá képest hideg vagy halkabb. Napsütésben fordítva: meleg alap, hideg árnyék.
+3. **Nagy, lapos foltok, három-négy árnyalat.** Szabálytalan, vízszintesen elnyúló szélek. Pötty csak ott van, ahol a fény elfogy.
+4. **Ég:** nagy, lapos, egymásra csúszó foltok, két-négy közeli színből. Ugyanaz a rajzolat nappal, borúban és éjjel.
+5. **Távolság:** minden sík eggyel halványabb és kékebb az előtte lévőnél. Részlet csak elöl van. Az ablakon át látszó város is így készül.
+6. **Növény:** csipkés szél, több réteg, a lombon átlátszik az ég.
+7. **Alak:** kicsi a térhez képest, egy tömb, egy tiszta sziluett. A fej és a váll nem szimmetrikus, a súly az egyik oldalon van. Árnyalaknak arca nincs.
+8. **Tárgy:** a nevén felismerhető, használt, van oka ott lenni.
+
+**Így ne (a visszaküldött hibákból):** túl nagy alak a keretéhez képest; háttérvonal, ami a fejből nő ki (ablakosztó, oszlop, ág); egyforma, ovális felhő; gömb alakú lomb; kocka alakú víztükör; levágott csukló; fogazott körvonal az ételen; felismerhetetlen tárgy; szomszéd felületre lógó folt.
+
+**Időről időre** (új jelenet előtt, és ha sok új kép gyűlt össze) az összes referenciát újra végig kell nézni egy lapon, mellé tenni a játék jeleneteit, és ami kilóg, azt igazítani.
+
 ## Amit minden jelenetnél ellenőrzünk
 
 1. **Egy fényforrás** (lámpa, tűz, ablak, cégér). Ami messze van tőle, sötét, de nem üres.
