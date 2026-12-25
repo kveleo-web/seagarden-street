@@ -1,7 +1,8 @@
 extends Node
 # A demó gyökere: címkép, menü, szünet, és az 1. fejezet sorrendje.
 # kantin -> átcsúszás -> hátul az autóban -> a határ -> FLIDA -> az ovi előtt -> ovi -> otthon -> ma, a plázában (és a boltban)
-# -> intermezzo: lift, halasbódé 1987, folyosó -> vége.
+# -> intermezzo: lift, halasbódé 1987 (a végén a homokvár), folyosó
+# -> 2. fejezet: német telefon, nyaraló, puszta, a hívás -> vége.
 # Esc / B: szünetmenü. „Vissza a címképhez”: újratölti a jelenetet.
 
 const KANTIN := preload("res://scenes/kantin_01.tscn")
@@ -37,8 +38,10 @@ func _ready() -> void:
 			var p := h.split("=")
 			_fut = true
 			_menu.visible = false
-			if p[0] == "kozjatek":
-				await _kozjatek()
+			if p[0] in ["kozjatek", "masodik"]:
+				if p[0] == "kozjatek":
+					await _kozjatek()
+				await _nyaralo()
 				get_tree().reload_current_scene()
 				return
 			var n = _uj(p[0])
@@ -47,6 +50,10 @@ func _ready() -> void:
 					n.csendes = true
 				elif p[1] == "nemkoszont":
 					n.koszont = false
+				elif p[1] in ["fogat", "vissza", "gyorsan"]:
+					n.set(p[1], true)
+				elif p[1] == "homok":
+					n.csak_homok = true
 				elif p[1] == "szenya":
 					n.szenya = true
 				elif "szavak" in n:
@@ -152,6 +159,7 @@ func _fejezet() -> void:
 		b.feloldas = feloldas
 		await _jelenet(b)
 	await _kozjatek()
+	await _nyaralo()
 	_vege()
 
 # 1987: lift, halasbódé, folyosó
@@ -171,6 +179,19 @@ func _kozjatek() -> void:
 	hb.queue_free()
 	await get_tree().create_timer(0.4, false).timeout
 	await _jelenet(_uj("folyoso"))
+
+# 2. fejezet: német telefon a folyosón -> nyaraló, anyu kérdése -> póni, fogat vagy marad -> a hívás a jelenben
+func _nyaralo() -> void:
+	Tuske.van = false
+	await _jelenet(_uj("nemet"))
+	var hova: String = await _jelenet(_uj("nyaralo"))
+	if hova != "marad":
+		var p = _uj("puszta")
+		p.fogat = hova == "fogat"
+		await _jelenet(p)
+	var n = _uj("nemet")
+	n.vissza = true
+	await _jelenet(n)
 
 func _uj(nev: String) -> Node:
 	var n := Node2D.new()

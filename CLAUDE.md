@@ -35,6 +35,9 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 
 - A sztori alapanyaga Virág saját, megélt szövege a Plum Street Eleven kártyáiról: `docs/sztori-a-kartyakbol.md`. Helyette nem találsz ki önéletrajzi részletet. Ha egy jelenethez hiányzik valami, kérdezz.
 - A felismerhető kollégák (Bence, Viki, Dóra, Edit, Asztrid, Gogger/Gogu) azonosító részleteit nyilvánosság előtt át kell írni. A Mounjaro-részlet kimarad (Virág, 2026-12-23). A repó privát.
+- **Testvér (Virág, 2026-12-25):** Bluem sosem akart testvért, és anyu sem akart neki. A „ha lenne tesód” mondatot csak papa és nagyi mondja; Bluem és anyu nem felel rá.
+- **Ingrid, Heidi, Ute, Uwe (Virág, 2026-12-25):** csak németül beszélnek, kedvesek Bluemmel, de igazán semmibe sem veszik be.
+- **Folyamatos önellenőrzés (Virág, 2026-12-25):** minden szcénában sok aktiválható dolog; a saját rajzot mindig vesd össze a küldött referenciákkal (anatómia, egységes stílus, összefüggő és logikus formák), és a hibát szólás nélkül javítsd.
 - A Plum Street Eleven külön, élő projekt (`kveleo-web/PaprikaCombat-Repo`). Ehhez a repóhoz nem nyúlsz, csak olvashatod.
 
 - A `docs/` lapjai (fejezetlapok, jegyzetek) munkajegyzetek Claude-nak, nem játékszöveg. A játékban a legtöbb dolog látványban és cselekvésben jelenik meg. A jegyzet abban segít, hogy a vizuál pontos legyen (például milyen cégér kerüljön egy boltra, mi legyen a keretben).

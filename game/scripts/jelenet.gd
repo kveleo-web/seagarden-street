@@ -30,6 +30,14 @@ const ALAK := {
 	"or_arny": ["res://art/fejezet1/or_arny.tres", 160, 130, 48.0 * 1.36],
 	"apu_arny": ["res://art/fejezet1/apu_arny.tres", 160, 130, 48.0 * 1.36],
 	"anyu_nagy": ["res://art/fejezet1/anyu_nagy.tres", NAGY, 84, 48.0],
+	"anyu_nyar_nagy": ["res://art/fejezet1/anyu_nyar_nagy.tres", NAGY, 84, 48.0],
+	"ingrid": ["res://art/fejezet1/ingrid_nagy.tres", NAGY, 73, 48.0],
+	"heidi": ["res://art/fejezet1/heidi_nagy.tres", NAGY, 67, 48.0],
+	"ute": ["res://art/fejezet1/ute_nagy.tres", NAGY, 83, 48.0],
+	"uwe": ["res://art/fejezet1/uwe_nagy.tres", NAGY, 88, 48.0],
+	"bluem_nyar": ["res://art/fejezet1/bluem_nyar_nagy.tres", NAGY, 57, 32.0],
+	"bluem_polo": ["res://art/fejezet1/bluem_polo_nagy.tres", NAGY, 57, 32.0],
+	"kollega_de": ["res://art/fejezet1/kollega_de.tres", FELNOTT],
 	"bluem_nagy": ["res://art/fejezet1/bluem_nagy.tres", NAGY, 52, 32.0],
 }
 

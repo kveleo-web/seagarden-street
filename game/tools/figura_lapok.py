@@ -6,7 +6,7 @@ from PIL import Image
 adat = json.load(open(sys.argv[1])); hiba, csusz = [], {}
 for nev, kk in adat.items():
     nagy = nev.endswith('_nagy'); kid = 'ovis' in nev and nev != 'bluem_felnott'
-    m, sor, kor = (160, 150, 48 * 1.36) if nev.endswith('_arny') else (96, 90, 48 if nev == 'anyu_nagy' else 32) if nagy else (48, 45, 64 / 3) if kid else (64, 60, 32)
+    m, sor, kor = (160, 150, 48 * 1.36) if nev.endswith('_arny') else (96, 90, 32 if nev.startswith('bluem') else 48) if nagy else (48, 45, 64 / 3) if kid else (64, 60, 32)
     n = len(kk); ki = Image.new('RGBA', (m * n, m)); px = ki.load(); lab = []
     for k, q in enumerate(kk):
         van = set()
@@ -37,7 +37,7 @@ for nev, kk in adat.items():
         continue
     L = [anim('idle', [16, 17], [130] * 2, 'true')]
     if nev == 'bluem_ovis': L = [L[0], anim('kinez', [32, 33], [160, 120], 'true'), anim('maszo', range(24, 32), [10] * 8, 'true')]
-    elif n > 24: L.append(anim('mos', range(24, 28), [22] * 4, 'true'))
+    elif nev == 'anyu_nagy': L.append(anim('mos', range(24, 28), [22] * 4, 'true'))
     L += [anim('nyul', range(18, 24), [20, 20, 30, 40, 40, 40], 'false'), anim('walk', range(16), [8.3] * 16, 'true')]
     open(f'art/fejezet1/{nev}.tres', 'w').write(s + '[resource]\nanimations = [' + ', '.join(L) + ']\n')
 print('hiba:', hiba or 'nincs'); print('talpcsúszás:', csusz)

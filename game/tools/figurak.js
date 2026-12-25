@@ -31,6 +31,16 @@ const ALAK = {
 };
 ALAK.anyu_nagy = { ...ALAK.anyu, nagy: 1, k: ['26384a', ...R('adzs', 0, 1, 2)], cipzar: 0, pulover: 1 };
 ALAK.bluem_nagy = { ...ALAK.bluem_ovis, nagy: 1, maszik: 0 };
+// 2. fejezet, a nyaraló: a német család és Bluem nyári ruhában, illetve a hosszú fehér pólóban
+const LAB = [SOT, ...R('kbor', 0, 1, 2)], FEHER = [...R('pg', 1, 2), ...R('khaj', 3), 'fffbe6'], SZANDAL = R('osz', 0, 1, 2);
+ALAK.anyu_nyar_nagy = { ...ALAK.anyu_nyar, nagy: 1 };
+ALAK.ingrid_nagy = { nagy: 1, haj: 'hossz', h: SZOKE, k: FEHER, n: LAB, c: SZANDAL, v: 14.6, d: 14.4, c_: 15.4, alja: 30, bo: 1.4, rov: 1, mag: .86, t: .9, minta: 'smiley' };
+ALAK.heidi_nagy = { nagy: 1, haj: 'bozont', h: VOROS, k: FEHER, n: LAB, c: SZANDAL, v: 14.2, d: 14.4, c_: 15.4, alja: 27, bo: 1.6, rov: 1, mag: .78, t: .86, minta: 'csillag' };
+ALAK.ute_nagy = { nagy: 1, haj: 'bob', h: VOROS, k: R('kruha', 0, 1, 2, 3), n: LAB, c: SZANDAL, v: 12.6, d: 11, c_: 13.4, alja: 22, bo: 2, rov: 1, mag: .98 };
+ALAK.uwe_nagy = { nagy: 1, haj: 'kalap', h: SZOKE, sap: R('khaj', 0, 1, 2, 3), k: R('lomb', 0, 1, 2, 3), n: R('khaj', 0, 0, 1, 2), c: SZANDAL, v: 15, d: 14, c_: 13, has: 2.4, alja: 39, rov: 1, mag: 1, t: 1.06 };
+ALAK.bluem_nyar_nagy = { ...ALAK.bluem_nagy, k: R('kruha', 0, 1, 2, 3), n: LAB, c: R('kod', 0, 2, 4), alja: 14, c_: 10.6, rov: 1, mag: 1.12 };
+ALAK.bluem_polo_nagy = { ...ALAK.bluem_nyar_nagy, k: FEHER, v: 11.4, d: 12, c_: 12.6, alja: 9.5, minta: 'smiley' };
+ALAK.kollega_de = { haj: 'fiu', h: SZOKE, k: R('lsky', 0, 1, 2, 3), n: R('orz', 0, 1, 2, 3), c: R('ules', 0, 1, 2), v: 12.6, d: 10.8, c_: 12, alja: 37, gomb: 1, mag: 1.01, telefon: 1 };
 // a határőr árnyalakja: 0-15 séta, 16-27 összehúzódik emberré (dem: 1 → 0); a kontúrján vékony fény fut
 const ARNY = ['07080f', '0b0c15', '0d0f19', '46557c'];
 ALAK.or_arny = { ...ALAK.or, dem: 1, k: ARNY, n: ['07080f', '090a12', '0b0c15', '2c3653'], c: ARNY, h: ARNY, sap: ARNY, ov: 0, bajusz: 0 };
@@ -140,15 +150,16 @@ function kep(A, F) {
   if (F >= 18 && F < 24 && !A.ul && !A.dem) { const r = [.12, .4, .72, .95, 1, 1][F - 18]; po = [mix(-.1, 1.05, r), mix(.1, 1.45, r)]; }
   if (F >= 24 && !A.dem) { const t = (F - 24) / 4 * 2 * PI; po = [.42 + .07 * Math.sin(t), 1.28 + .16 * Math.cos(t)]; pf = [.3 - .06 * Math.sin(t), 1.2 - .12 * Math.cos(t)]; }
   if (A.ul) { pf = [.4, 1.5]; po = [[.35, 1.45], [.5, 2.05], [.75, 2.75]][F]; }
+  if (A.telefon && F < 18) po = [.5, 2.75];      // a fülén a telefon
   leg(p + .5, 1); leg(p, 0);
   // a ruha alatt nincs mit látni a lábból: ami a szegély fölött van, azt a ruha adja
-  if (!A.ul) { const hem = P([0, (kid ? 19.5 : A.alja)])[1] - 1.5; for (const q of [...px.keys()]) if (+q.split(',')[1] < hem - 22 * D) px.delete(q); }
+  if (!A.ul) { const hem = P([0, (kid ? A.alja || 19.5 : A.alja)])[1] - 1.5; for (const q of [...px.keys()]) if (+q.split(',')[1] < hem - 22 * D) px.delete(q); }
   const lb = [...px], lbm = new Map(px); px.clear(); arm(-sw, 1, pf); for (const [q, c] of lb) px.set(q, c);      // a távoli kar a lábak mögött van
   // nyak, benne az áll árnyéka; lefut a gallér alá
   const k = A.k, nw = (kid ? 1.9 : A.v > 13 ? 3 : 2.5), a0 = m.all;
   folt([[-nw, a0 + 3], [nw - .2, a0 + 3], [nw, a0], [nw + .4, a0 - 4], [-nw - .8, a0 - 4], [-nw - .1, a0]].map(P), (x, y) => A.dem ? ARNY[1] : y < P([0, a0 - (kis ? 1.6 : 1.2)])[1] ? BOR[0] : BOR[1]);
   // törzs: váll, derék, csípő, a ruha alja; hosszú ruha a térddel együtt mozog
-  const v = A.v / 2, d = A.d / 2, c = A.c_ / 2, has = A.has || 0, alja = kid ? 19.5 : A.alja, bo = A.bo || 0;
+  const v = A.v / 2, d = A.d / 2, c = A.c_ / 2, has = A.has || 0, alja = kid ? A.alja || 19.5 : A.alja, bo = A.bo || 0;
   let bal = -c - bo, jobb = c + bo;
   if (!A.ul && !kid && alja < 34) for (const J of labak) for (let i = 0; i < 2; i++) for (let t = 0; t <= 1; t += .1) { const h = mix(J[i][1], J[i + 1][1], t), x = mix(J[i][0], J[i + 1][0], t); if (h > alja * M && h < alja * M + 9) { bal = Math.min(bal, x - lw[1] / 2 - .6); jobb = Math.max(jobb, x + lw[1] / 2 + .4); } }
   const ru = A.dem ? (x, y, a, b) => x > b - (D > .3 ? 1.6 : 1) ? k[3] : k[1 + (y % 3 === 0 && x < a + 3 ? 1 : 0)] : (x, y, a, b) => { const r = (x - a) / (b - a + .01); return r < .2 ? k[1] : r < .8 ? k[2] : k[3]; };
@@ -171,6 +182,10 @@ function kep(A, F) {
   if (A.hajtoka) { folt([[-.4, a0 - 1], [3, a0 - 1], [1.8, sh - 8]].map(P), PAL['kod.4'], ks); vonal([1.8, sh - 8], [2, al + 1], k[0]); }
   if (A.ov) { sor(al + 2.6, PAL['belso.0']); const [x, y] = P([3, al + 2.6]); put(x, y, PAL['pg.1']); const [bx, bY] = P([4, sh - 6]); put(bx, bY, PAL['pg.2']); }
   if (!kid && !A.hajtoka && !A.dem) vonal([d - 1, dr + 1], [d - 4.5, dr - 1.6], k[1]);
+  // minta a póló elején: csak a ruhára esik
+  if (A.minta) { const [mx, my] = P([kid ? 1.4 : 2, mix(sh, dr, .55)]), f = (x, y, col) => { if (ks.includes(get(mx + x, my + y))) put(mx + x, my + y, col); };
+    if (A.minta === 'smiley') { const r = kid ? 3.4 : 4.4; for (let y = -5; y <= 5; y++) for (let x = -5; x <= 5; x++) if (Math.hypot(x, y) <= r) f(x, y, x > 1.5 && y > 0 ? 'e08a2a' : 'f2c14e'); f(-1, -1, '2a2a30'); f(-1, -2, '2a2a30'); f(2, -1, '2a2a30'); f(2, -2, '2a2a30'); for (const [x, y] of [[-2, 1], [-1, 2], [0, 2], [1, 2], [2, 2], [3, 1]]) f(x, y, '2a2a30'); f(-2, 5, 'f2c14e'); f(-2, 6, 'f2c14e'); f(1, 5, 'e08a2a'); }
+    else { for (const [x, y, w] of [[0, -4, 1], [-1, -3, 3], [-4, -2, 9], [-3, -1, 7], [-2, 0, 5], [-2, 1, 5], [-3, 2, 2], [2, 2, 2]]) for (let i = 0; i < w; i++) f(x + i, y, PAL['kruha.2']); for (const [x, y] of [[-3, 5], [-2, 5], [-1, 6], [0, 5], [1, 5], [2, 6], [3, 5]]) f(x, y, PAL['viz.4']); } }
   // gallér
   if (!A.hajtoka) folt((kid ? [[-nw - 1, a0 - 1.4], [0, a0 - 2.6], [nw + .8, a0 - 2], [nw + .6, a0 - 4], [0, a0 - 4.6], [-nw - 1, a0 - 3.6]] : [[-nw - 1.2, a0 - .6], [0, a0 - 2.8], [nw + 1, a0 - 2], [nw + 1, a0 - 4.6], [0, a0 - 5.4], [-nw - 1.6, a0 - 3.6]]).map(P), A.dem ? k[1] : A.rov && !kid ? k[1] : k[3]);
 
@@ -205,6 +220,7 @@ function kep(A, F) {
   }
   if (A.bajusz) haj([[2.4, 4.2], [4.9, 4.2], [4.9, 3.5], [2.4, 3.5]], BARNA[2], BOR);
   arm(sw, 0, po);
+  if (A.telefon && F < 18) { const [x, y] = P([5.4, a0 + 3]); for (let j = -2; j < 3; j++) put(x, y + j, '161328'); put(x, y - 2, '7c8094'); }
   if (A.dem) {      // a széteső ujjhegyek magányos képpontjai nem maradhatnak a levegőben
     const mar = new Set(), reszek = []; for (const q of px.keys()) { if (mar.has(q)) continue; const r = [q]; mar.add(q); for (let i = 0; i < r.length; i++) { const [x, y] = r[i].split(',').map(Number); for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const e = (x + a) + ',' + (y + b); if (px.has(e) && !mar.has(e)) { mar.add(e); r.push(e); } } } reszek.push(r); }
     reszek.sort((a, b) => b.length - a.length).slice(1).forEach(r => { if (r.length > 8) throw Error('levált rész'); r.forEach(q => px.delete(q)); });
