@@ -37,3 +37,4 @@
   - A `game/.godot/` (Godot gyorsítótára) és az exportok nem kerülnek a repóba. Az exportok a scratchpadbe mennek.
 - `docs/probak/`: képi próbák nézőképei Virágnak, nem a játék assetjei.
 - `game/tools/talpra.py`: a figuralapok talpra állítása (minden képkocka alja egy sorba). `game/scripts/arnyek.gd`: árnyék a figurák talpa alatt.
+- `game/tools/lagyit.py`: a fekete körvonalat a szomszédos szín sötétebb árnyalatára cseréli (minden új export után, a `talpra.py` után futtatandó).

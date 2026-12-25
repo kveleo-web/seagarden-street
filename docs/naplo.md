@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Egyenes séta, fekete kontúr helyett színes szél
+
+- **Mit:** mind a tíz figura új sétát kapott a Pixelwrightban (egyenes test, ellentétes kar és láb, térdhajlítás; a könyvtári séta előredőlt). A fekete körvonal minden rajzon a szomszédos anyag sötétebb árnyalatára cserélve (`game/tools/lagyit.py`): figurák, FLIDA-vitrin és tégelyek, kantinbeli ülő Bluem.
+- **Miért:** Virág: „durva kontúrokat soha sehol ne”, „legyenek a figurák még sokkal jobbak”.
+- **Nyom:** `game/art/fejezet1/*.png`, `game/art/kantin/bluem_ul_*.png`, `game/tools/lagyit.py`. Sorrend új exportnál: összerakás → `talpra.py` → `lagyit.py`.
+- **Ellenőrzés:** képernyőkép a FLIDA-ból: a figurák egyenesen járnak, a szélük a saját színükből sötétül. Nyitott: a konyhában a bútorok túl nagyok a figurákhoz (a pult olyan magas, mint a felnőtt Bluem); a hátterek újrarajzolása és a jelenetenkénti színkiemelés hátravan.
+
 ## 2026-12-25 — Talpon álló figurák, üveg a plázában, új FLIDA-vitrin
 
 - **Mit:** a figurák lapjai talpra állítva (`game/tools/talpra.py`: a legalsó festett sor felnőttnél a 60., gyereknél a 45.), a `jelenet.gd` ehhez igazítva, halk árnyék a talp alatt (`game/scripts/arnyek.gd`). A FLIDA-ban a figurák a padlón járnak (TALP 250, kamera 204). A plázában Bluem kint az üvegfal előtt jár, csak bent kerül mögé (`jelen.gd`). A FLIDA-vitrin háttere és a hat tégely újra, Pixelwrightban.
