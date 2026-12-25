@@ -54,6 +54,10 @@ func _ready() -> void:
 	_sugo = Node2D.new()
 	_sugo.draw.connect(_sugo_rajz)
 	ui.add_child(_sugo)
+	var jz := Jelzo.new()
+	jz.j = self
+	ui.add_child(jz)
+	Beall.eszkoz.connect(_ujra_sugo)
 
 func var_(t: float) -> void:
 	await get_tree().create_timer(t, false).timeout
@@ -81,6 +85,87 @@ func tukor(szel: float, vonal := 213.0, hatar := 0.0, ero := 0.55) -> void:
 	m.set_shader_parameter("ero", ero)
 	r.material = m
 	add_child(r)
+
+# légkör (shaders/legkor.gdshader): sötét szélek, köd, por; csak azt kell megadni, ami eltér
+func legkor(opt := {}, szel := 480.0, z := 9) -> ShaderMaterial:
+	var r := ColorRect.new()
+	r.size = Vector2(szel, 270)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.z_index = z
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/legkor.gdshader")
+	for k in opt:
+		m.set_shader_parameter(k, opt[k])
+	r.material = m
+	add_child(r)
+	return m
+
+# valakinek az árnyéka a falon (shaders/falarnyek.gdshader)
+func falarnyek(opt := {}, z := -5) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.z_index = z
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/falarnyek.gdshader")
+	for k in opt:
+		m.set_shader_parameter(k, opt[k])
+	s.material = m
+	add_child(s)
+	return s
+
+func arnyek_kovet(s: Sprite2D, f: AnimatedSprite2D, hol: Vector2, nagy: float) -> void:
+	var tex: AtlasTexture = f.sprite_frames.get_frame_texture(f.animation, f.frame)
+	if s.texture != tex:
+		s.texture = tex
+		var p := _pontok(tex)
+		s.material.set_shader_parameter("fej", p[0])
+		s.material.set_shader_parameter("kez", p[1])
+		s.material.set_shader_parameter("meret", tex.region.size.x / 64.0)
+	s.flip_h = f.flip_h
+	s.scale = Vector2.ONE * nagy
+	s.offset = f.offset
+	s.position = hol
+
+# a fejtető és az elöl lévő kéz helye egy képkockán: onnan nő az árnyék szarva és ujja
+static var _pont := {}
+func _pontok(tex: AtlasTexture) -> Array:
+	var kulcs := "%s%s" % [tex.atlas.resource_path, tex.region.position]
+	if _pont.has(kulcs):
+		return _pont[kulcs]
+	var kep := tex.atlas.get_image()
+	if kep.is_compressed():
+		kep.decompress()
+	var r := Rect2i(tex.region)
+	var fejt := Vector2(-1, -1)
+	var kez := Vector2(-99, 0)
+	for y in r.size.y:
+		var x0 := 999
+		var x1 := -1
+		for x in r.size.x:
+			var c := kep.get_pixel(r.position.x + x, y)
+			if c.a < 0.5:
+				continue
+			x0 = mini(x0, x)
+			x1 = maxi(x1, x)
+			if y > r.size.y * 0.4 and y < r.size.y * 0.72 and x > kez.x and c.r > 0.55 and c.r - c.b > 0.18 and c.g > c.b and c.g < 0.75:
+				kez = Vector2(x, y)
+		if fejt.x < 0.0 and x1 >= 0:
+			fejt = Vector2((x0 + x1 + 1) / 2.0, y)
+	if kez.x >= 0.0:
+		kez.x += r.position.x
+	_pont[kulcs] = [fejt + Vector2(r.position.x, 0), kez]
+	return _pont[kulcs]
+
+# Bántó mondatnál az illető árnyéka démonná nő, aztán visszahúzódik (Virág, 2026-12-25).
+# Csak az árnyék változik, az ember nem, és szöveg nem beszél róla.
+func demon(s: Sprite2D, no := 1.4, tart := 1.2, vissza := 2.2) -> void:
+	if s.has_meta("tw") and s.get_meta("tw").is_valid():
+		s.get_meta("tw").kill()
+	var tw := create_tween().set_trans(Tween.TRANS_SINE)
+	s.set_meta("tw", tw)
+	tw.tween_property(s.material, "shader_parameter/demon", 1.0, no)
+	if tart >= 0.0:
+		tw.tween_interval(tart)
+		tw.tween_property(s.material, "shader_parameter/demon", 0.0, vissza)
 
 func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprite2D:
 	var f := AnimatedSprite2D.new()
@@ -143,6 +228,7 @@ func allj(f: AnimatedSprite2D) -> void:
 	f.play("idle")
 
 # A feje fölötti pont képernyő-koordinátában (kamerával is).
+var valasz_x := 14.0      # a választék bal széle
 func fej(f: Node2D) -> Vector2:
 	var v := get_viewport().get_canvas_transform() * (f.position + Vector2(0, -float(f.get_meta("mag"))))
 	return v + Vector2(f.get_meta("buborek_x", 0.0), -3)   # oldalra tolható, hogy ne takarja a másikat
@@ -181,6 +267,8 @@ func mond_szoveg(f: Node2D, szoveg: String, opt := {}) -> void:
 func mond(f: Node2D, kulcs: String, opt := {}) -> void:
 	var b := Buborek.new()
 	ui.add_child(b)
+	if f and f.has_meta("buborek_x"):
+		opt = opt.merged({"tolt": f.get_meta("buborek_x")})
 	await b.mond(Beall.t(kulcs), fej(f) if f else opt.get("hol", Vector2(240, 60)), opt)
 
 # Odasétál: nekilendül, lassít, és összezárt lábbal áll meg (a lépéshossz az útra igazodik).
@@ -218,7 +306,14 @@ func setal(f: AnimatedSprite2D, x: float, seb := 32.0, hangos := true) -> void:
 		allj(f)
 
 # --- súgó: halvány sor a kép alján, a saját betűkkel ---
+var _sugo_kulcs := ""
+func _ujra_sugo() -> void:
+	if _sugo_kulcs != "":
+		_sugo_szoveg = Beall.sugo(_sugo_kulcs)
+		_sugo.queue_redraw()
+
 func sugo(kulcs: String) -> void:
+	_sugo_kulcs = kulcs
 	_sugo_szoveg = Beall.sugo(kulcs) if kulcs != "" else ""
 	var tw := create_tween()
 	tw.tween_method(func(a): _sugo_a = a; _sugo.queue_redraw(), _sugo_a, 1.0 if kulcs != "" else 0.0, 0.5)
@@ -227,8 +322,8 @@ func _sugo_rajz() -> void:
 	if _sugo_szoveg == "" or _sugo_a <= 0.0:
 		return
 	var w := Betuk.szelesseg(_sugo_szoveg)
-	var c := Color("e8e2d4"); c.a = 0.75 * _sugo_a
-	var a := Color(0.05, 0.04, 0.06, 0.6 * _sugo_a)
+	var c := Color("e8e2d4"); c.a = 0.95 * _sugo_a
+	var a := Color(0.05, 0.04, 0.06, 0.8 * _sugo_a)
 	Iras.rajzol(_sugo, _sugo_szoveg, Vector2(480 - w - 8, 256), c, 1, a)
 
 # --- játékos-irányítás ---
@@ -236,7 +331,7 @@ func iranyit(f: AnimatedSprite2D, xmin: float, xmax: float, seb := 40.0) -> void
 	jatekos = f
 	_xmin = xmin
 	_xmax = xmax
-	_seb = seb
+	_seb = seb * 1.2
 	_cel = -1.0
 
 func elenged() -> void:

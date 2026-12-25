@@ -21,10 +21,13 @@ func _ready() -> void:
 	add_child(Hatas.uj("eso", [Rect2(107, 64, 9, 44)], 5, [Color(0.6, 0.68, 0.85, 0.35)]))
 	add_child(Hatas.uj("goz", [Rect2(172, 112, 16, 14)], 9, [Color(0.95, 0.88, 0.8, 0.25)]))
 	_falarnyek()
+	valasz_x = 296.0       # jobbra, hogy anyu árnyéka szabadon maradjon
 	anyu = figura("anyu_nagy", 124, 203, true)
+	anyu.set_meta("buborek_x", 84.0)
 	bluem = figura("bluem_nagy", 430, 230, true)
 	_mosogat()
 	hatter(load("res://art/fejezet1/konyha_elol.png"), 1, 8)
+	legkor({"feny": Vector2(282, 150), "sugar": Vector2(250, 150), "sotet": 0.45, "por": 0.7}, 480.0, 7)
 	kamerat(1.0, 135.0, bluem)
 	Beall.hatterhang("csepp", -8.0)
 	Beall.hatterhang("eso", -22.0, true)
@@ -56,20 +59,10 @@ func _process(delta: float) -> void:
 
 # A lámpa anyu mögött van: az árnyéka a függönyre és az oldalfalra esik.
 func _falarnyek() -> void:
-	arnyek = Sprite2D.new()
-	arnyek.z_index = -5
-	arnyek.flip_h = true
-	var m := ShaderMaterial.new()
-	m.shader = load("res://shaders/falarnyek.gdshader")
-	arnyek.material = m
-	add_child(arnyek)
+	arnyek = falarnyek({"demon": 0.0})
 
 func _arnyek_kovet() -> void:
-	arnyek.texture = anyu.sprite_frames.get_frame_texture(anyu.animation, anyu.frame)
-	arnyek.flip_h = anyu.flip_h
-	arnyek.scale = Vector2.ONE * arnyek_nagy
-	arnyek.offset = Vector2(0, -42)
-	arnyek.position = Vector2(80, 218)
+	arnyek_kovet(arnyek, anyu, Vector2(80, 218), arnyek_nagy)
 
 func _arnyek_no(mekkora: float, ido := 2.5) -> void:
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(self, "arnyek_nagy", mekkora, ido)
@@ -99,6 +92,7 @@ func _huto() -> void:
 	await _kozelrol("res://art/fejezet1/prospektus.png")
 	bluem.flip_h = true
 	await mond(bluem, "h_puszta1")
+	demon(arnyek)
 	await mond(anyu, "h_puszta2")
 	await var_(1.1)
 
@@ -142,6 +136,7 @@ func _beszelget() -> void:
 	bluem.set_meta("buborek_x", 34.0)
 	if not koszont:
 		_odafordul()
+		demon(arnyek)
 		await mond(anyu, "h_neni")
 		_mosogat()
 		await var_(0.6)
@@ -165,8 +160,9 @@ func _beszelget() -> void:
 	await _mondja(m2)
 	await var_(0.4)
 	_odafordul()          # elzárja a csapot, és odafordul
-	_arnyek_no(2.1)
+	_arnyek_no(1.75)
 	await mond(anyu, "h_5")
+	demon(arnyek, 3.5, 11.0, 4.0)
 	var latta: Array = Ovi.MAGYARAZAT.filter(func(k): return k in szavak).slice(0, 2).map(func(k): return Ovi.VEG[k])
 	var m3 := await Mondat.fut(self, bluem, [
 		["s_rosszul", ["v_melyik", "v_beszeltek"], ["x_nemmondunk", "x_hallotta"]],

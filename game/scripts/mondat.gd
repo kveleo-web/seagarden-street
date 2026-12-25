@@ -67,7 +67,7 @@ func _lista() -> Array:
 func _process(dt: float) -> void:
 	if _kesz:
 		return
-	_ido += dt
+	_ido += dt * Beall.turelem()
 	_be = move_toward(_be, 1.0, dt * 5.0)
 	for e in _elejek:
 		for v in e.vegek:
@@ -162,13 +162,14 @@ func _draw() -> void:
 	_rect.clear()
 	var l := _lista()
 	var y := 8.0
-	var x0 := 14.0
+	var bal: float = j.valasz_x      # ahol a jelenetben szabad a fal
+	var x0 := bal
 	if _eleje >= 0:
 		# a kiválasztott kezdés fönt marad, alatta behúzva a befejezések
 		var t := Beall.t(_elejek[_eleje].k)
 		Szocetli.rajzol(self, Rect2(x0, y, Iras.szeles(t) + 8, 13), t, 0.75)
 		y += SOR
-		x0 = 32.0
+		x0 = bal + 18.0
 	for i in l.size():
 		var t := Beall.t(l[i].k) + (" …" if _eleje < 0 else "")
 		t = t.replace(", …", " …")
@@ -179,7 +180,7 @@ func _draw() -> void:
 		if i == sel:
 			draw_rect(Rect2(r.position - Vector2(5, 0), Vector2(3, 13)), Color(Color("e08a2a"), _be))
 		y += SOR
-	Iras.rajzol(self, Beall.sugo("sug_mondat2" if _eleje >= 0 else "sug_mondat"), Vector2(14, y + 1), Color(0.95, 0.92, 0.86, 0.8), 1, Color(0.05, 0.04, 0.06, 0.6))
+	Iras.rajzol(self, Beall.sugo("sug_mondat2" if _eleje >= 0 else "sug_mondat"), Vector2(bal, y + 1), Color(0.95, 0.92, 0.86, 0.8), 1, Color(0.05, 0.04, 0.06, 0.6))
 	# a mondat Bluem alatt: ami megvan, sötét; ahogy folytatódna, halvány
 	var biztos := Beall.t(_elejek[_eleje].k) if _eleje >= 0 else ""
 	var lehet := Beall.t(l[sel].k)

@@ -58,3 +58,29 @@ Még négy kép (2026-12-25, szöveg nélkül: robot portré, kilenc kis tárgy,
 - **Egy szín, egy kivétel** (a sokkarú alak): az egész kép zöldesszürke, csak az alma narancs. Ezzel lehet szöveg nélkül megmutatni, mire kell figyelni. A fény köre a padlón pöttyösen, gyűrűkben fogy el.
 - **Színes él a világos formán** (a robot): a megvilágított oldallal szemben rózsaszín és lila szegély választja el a hátteret, nem fekete kontúr.
 - **Kis tárgyak:** egyszerű, azonnal felismerhető sziluett, két-három árnyalattal. A fekete körvonalat nem vesszük át (Virág: „durva kontúrokat soha sehol ne”).
+
+További tizenöt kép (2026-12-25). Virág közben ezt írta: „legyen misztikusabb”, „a fák legyenek fák, ne buborékos felhős valamik”.
+
+- **A misztikum mércéje a kacsás kép:** lilás sötét, elöl egy nagy, faragott, sötét tárgy, középen egyetlen világos, apró, hétköznapi dolog. Kevés hideg kék pont. Semmi nem magyarázza.
+- **Óriás a város mögött** (rózsaszín ég): a hatalmas alak csak pöttyökből áll, lent egy pici család megy a bolt előtt, és nem néz oda. Nálunk: a sarki néni alakja a ködben, a nagy hal a Balatonban.
+- **A pingvin:** négy szín, és a felnőttből csak a hasa és a lába látszik, mert a kicsi szemmagasságából nézzük. Otthoni és ovis közelképhez.
+- **A sivatagi tornyok:** az előtér sötét sziklája keretezi a képet, a távoli dolgok egyetlen halvány színből vannak.
+- **Mintás pulóver, ruha pöttyökkel** (a két vörös hajú alak, a két nyúl): a kötött minta két árnyalat sakktáblája. Nagyobb figurák ruhájához.
+- **A szemüveges portré, a cica, az öltönyös ördög:** nagy, tiszta foltok, egy meleg háttérszín. Az ördögnél a tartás mond el mindent, nem az arc.
+- **Fa:** törzs, elágazó ágak, és az ágvégeken apró, fekvő levélcsomók, köztük átlátszik az ég. Kör alakú lombfolt nincs.
+- Amit nem veszünk át: harci kijelző, pontszámok, ablakkeretes „live stream” felületek, fekete körvonalas képek.
+- **Gyárkémények** (lila ég): egyetlen szín a tájra, fekete tömbök, lassú, pöttyös füst. Ebből lett az ovi előtti ég.
+- **Számos tábla** („csak simplán jó”, nem követelmény): négy szín, dupla keret, pöttyös fal. Kaputelefonhoz, lifthez.
+- **Vulkán:** négy szín elég egy egész tájhoz; a kitörés csak ritkuló pöttyökből áll.
+- **Róka kabátban:** két-három lapos folt az arcon, a gallér világos széle keretezi. Közelképekhez.
+
+## Emberforma, 1. rész (Virág, 2026-12-25)
+
+Két minta: a sapkás munkás, és a szélben álló, bő kabátos lány sziluettje.
+
+- **Arány:** a munkás feje sapkával együtt nagyjából a magassága hetede, a válla és karja a magasság harmada, a két cipő közt közel a fele. Kis fej, széles váll, széles terpesz.
+- **Háromnegyedből áll,** nem tiszta oldalnézetből: mindkét kar és mindkét láb látszik.
+- **Ruha:** bő nadrág, ami a cipőn megtörik, két-három nagy ránc. A cipő nagy és nehéz.
+- **A kéz** egy tömör folt, a kar vége, sosem külön darab.
+- **Arc:** csak a sapka árnyéka és egy jel. **Sziluett:** a széllel szálló haj és a kabát alja mondja el, ki ő.
+- **A mostaniak ehhez képest** (mért érték, a magassághoz): anyu álló alakja a vállánál 0,16, a munkás 0,31. A mi felnőttjeink túl keskenyek és túl oldalnézetiek. A következő figurakör ezt javítja, a 2. résszel együtt.

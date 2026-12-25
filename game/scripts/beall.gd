@@ -4,6 +4,7 @@ extends Node
 # Itt jönnek létre az irányítás akciói is (billentyű, egér, kontroller), és itt szólnak a hangok.
 
 signal valtozott
+signal eszkoz            # billentyűről kontrollerre váltott, vagy vissza
 
 const FAJL := "user://beallitasok.cfg"
 const TEMPOK := [14.0, 24.0, 40.0]   # betű / mp: lassú, közepes, gyors
@@ -11,6 +12,7 @@ const TEMPOK := [14.0, 24.0, 40.0]   # betű / mp: lassú, közepes, gyors
 var nyelv := "hu"
 var hangero := 7        # 0..10
 var tempo := 1          # 0..2
+var valasz := 0         # 0: ráérős, 1: szoros idő a válaszokra
 var teljes := false
 var pad := false        # az utolsó bemenet kontrollerről jött-e (a súgók ehhez igazodnak)
 
@@ -22,6 +24,7 @@ var _hatter2: AudioStreamPlayer
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_akciok()
+	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
 	for n in ["betu", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding"]:
 		_hangok[n] = load("res://hang/%s.wav" % n)
@@ -35,9 +38,53 @@ func _ready() -> void:
 
 func _input(e: InputEvent) -> void:
 	if e is InputEventJoypadButton or (e is InputEventJoypadMotion and abs(e.axis_value) > 0.5):
-		pad = true
+		_eszkoz(true)
 	elif e is InputEventKey or e is InputEventMouseButton:
-		pad = false
+		_eszkoz(false)
+
+func _eszkoz(p: bool) -> void:
+	if pad != p:
+		pad = p
+		eszkoz.emit()
+
+# A kar minden apró mozdulata külön esemény; ha ezek közvetlenül lépnének, a választás ugrálna.
+# Ezért a kart itt olvassuk: egy kitérés egy lépés, sétánál és rajzolásnál pedig megmarad az ereje.
+const KAR_BE := 0.5
+const KAR_KI := 0.3
+var _kar := {"balra": 0.0, "jobbra": 0.0, "fel": 0.0, "le": 0.0}
+
+func _process(_dt: float) -> void:
+	var v := Vector2.ZERO
+	for d in Input.get_connected_joypads():
+		for t in [[JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y], [JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y]]:
+			var u := Vector2(Input.get_joy_axis(d, t[0]), Input.get_joy_axis(d, t[1]))
+			if u.length() > v.length():
+				v = u
+	var most := {"balra": -v.x, "jobbra": v.x, "fel": -v.y, "le": v.y}
+	for a in most:
+		var e: float = most[a]
+		if _kar[a] == 0.0 and e > KAR_BE:
+			_kar[a] = e
+			_eszkoz(true)
+			_kar_esemeny(a, true, e)
+		elif _kar[a] > 0.0:
+			if e < KAR_KI:
+				_kar[a] = 0.0
+				_kar_esemeny(a, false, 0.0)
+			else:
+				_kar[a] = e
+				Input.action_press(a, minf(e, 1.0))
+
+func _kar_esemeny(a: String, le: bool, ero: float) -> void:
+	var ev := InputEventAction.new()
+	ev.action = a
+	ev.pressed = le
+	ev.strength = ero
+	Input.parse_input_event(ev)
+
+# ennyivel telik lassabban az idő, amikor a játékosnak választania kell
+func turelem() -> float:
+	return 0.5 if valasz == 0 else 1.0
 
 # súgó a megfelelő eszközhöz: kulcs_k / kulcs_p
 func sugo(kulcs: String) -> String:
@@ -46,11 +93,11 @@ func sugo(kulcs: String) -> String:
 # --- irányítás ---
 func _akciok() -> void:
 	var def := {
-		"balra": [KEY_LEFT, KEY_A, [JOY_BUTTON_DPAD_LEFT], [JOY_AXIS_LEFT_X, -1.0]],
-		"jobbra": [KEY_RIGHT, KEY_D, [JOY_BUTTON_DPAD_RIGHT], [JOY_AXIS_LEFT_X, 1.0]],
-		"fel": [KEY_UP, KEY_W, [JOY_BUTTON_DPAD_UP], [JOY_AXIS_LEFT_Y, -1.0]],
-		"le": [KEY_DOWN, KEY_S, [JOY_BUTTON_DPAD_DOWN], [JOY_AXIS_LEFT_Y, 1.0]],
-		"ok": [KEY_SPACE, KEY_ENTER, KEY_E, KEY_KP_ENTER, [JOY_BUTTON_A]],
+		"balra": [KEY_LEFT, KEY_A, [JOY_BUTTON_DPAD_LEFT]],
+		"jobbra": [KEY_RIGHT, KEY_D, [JOY_BUTTON_DPAD_RIGHT]],
+		"fel": [KEY_UP, KEY_W, [JOY_BUTTON_DPAD_UP]],
+		"le": [KEY_DOWN, KEY_S, [JOY_BUTTON_DPAD_DOWN]],
+		"ok": [KEY_SPACE, KEY_ENTER, KEY_E, KEY_KP_ENTER, [JOY_BUTTON_A], [JOY_BUTTON_X]],
 		"vissza": [KEY_ESCAPE, KEY_BACKSPACE, [JOY_BUTTON_B], [JOY_BUTTON_START]],
 		"szunet": [KEY_ESCAPE, [JOY_BUTTON_START]],
 		"megse": [KEY_BACKSPACE, KEY_X, [JOY_BUTTON_B]],
@@ -62,10 +109,9 @@ func _akciok() -> void:
 			var ev: InputEvent
 			if e is int:
 				ev = InputEventKey.new(); ev.physical_keycode = e
-			elif e.size() == 1:
-				ev = InputEventJoypadButton.new(); ev.button_index = e[0]
 			else:
-				ev = InputEventJoypadMotion.new(); ev.axis = e[0]; ev.axis_value = e[1]
+				ev = InputEventJoypadButton.new(); ev.button_index = e[0]
+				ev.device = -1
 			InputMap.action_add_event(a, ev)
 
 # --- beállítások ---
@@ -76,6 +122,7 @@ func _betolt() -> void:
 	nyelv = c.get_value("b", "nyelv", nyelv)
 	hangero = c.get_value("b", "hangero", hangero)
 	tempo = c.get_value("b", "tempo", tempo)
+	valasz = c.get_value("b", "valasz", valasz)
 	teljes = c.get_value("b", "teljes", teljes)
 
 func ment() -> void:
@@ -83,6 +130,7 @@ func ment() -> void:
 	c.set_value("b", "nyelv", nyelv)
 	c.set_value("b", "hangero", hangero)
 	c.set_value("b", "tempo", tempo)
+	c.set_value("b", "valasz", valasz)
 	c.set_value("b", "teljes", teljes)
 	c.save(FAJL)
 

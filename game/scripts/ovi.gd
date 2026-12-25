@@ -33,9 +33,33 @@ func _ready() -> void:
 	b = figura("ovis_b", 240, 212, true)
 	bluem = figura("bluem", 303, 217, true)
 	c = figura("ovis_c", 350, 213, true)
+	legkor({"feny": Vector2(245, 165), "sugar": Vector2(260, 150), "sotet": 0.5, "por": 0.4, "por_szin": Color(0.8, 0.9, 1.0)})
+	_arny = falarnyek({"szin": Color(0.05, 0.06, 0.12), "ero": 0.7, "suru": 0.8, "demon": 0.0, "fogy": Vector2(130, 206)})
+	for g in [b, c]:
+		_gyerek_arny.append([falarnyek({"szin": Color(0.05, 0.06, 0.12), "ero": 0.7, "suru": 0.0, "fogy": Vector2(110, 206), "demon": 0.0}), g])
 	Beall.hatterhang("ora", -6.0)
 	kamerat(1.0, 135.0, bluem)
 	_fut()
+
+# az óvónő árnyéka a falon: a harmadik mondatnál nő meg, amikor mindenki egyszerre beszél
+var _arny: Sprite2D
+var _arny_nagy := 1.25
+func _process(dt: float) -> void:
+	super._process(dt)
+	if _arny:
+		arnyek_kovet(_arny, ovono, Vector2(ovono.position.x - 34.0, 214), _arny_nagy)
+
+	for g in _gyerek_arny:
+		g[0].material.set_shader_parameter("suru", 0.85 * _gyerek_a)
+		arnyek_kovet(g[0], g[1], Vector2(g[1].position.x + 22.0, 216), 1.2 + 1.1 * _gyerek_a)
+
+# amikor a gyerekek egyszerre vádolnak, az ő árnyékuk is felnő a falra
+var _gyerek_arny := []
+var _gyerek_a := 0.0
+func _vadolnak(be: bool) -> void:
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(self, "_gyerek_a", 1.0 if be else 0.0, 5.0 if be else 2.5)
+	for i in 2:
+		demon(_gyerek_arny[i][0], 5.0 + i * 3.0 if be else 0.1, -1.0 if be else 0.0, 2.0)
 
 func _mondja(m: Array) -> void:
 	await mond_szoveg(bluem, Mondat.szoveg(m))
@@ -71,6 +95,8 @@ func _fut() -> void:
 	a.flip_h = false
 	# 3. mondat: a pillanat. Amit a boltban nem vett észre, az itt sincs meg.
 	var sajat: Array = MAGYARAZAT.filter(func(k): return k in szavak).map(func(k): return VEG[k])
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(self, "_arny_nagy", 2.1, 9.0)
+	_vadolnak(true)
 	_cso.indul()   # a többiek szavai kiszorítják az övét
 	var m3 := await Mondat.fut(self, bluem, [
 		["s_nem", (["v_semmit"] if sajat.size() < 3 else []) + sajat, ["x_elvittuk", "x_nemszabad", "x_tolvaj"]],
@@ -85,6 +111,8 @@ func _fut() -> void:
 		[14.2, c, "o_z6", 2],
 	])
 	_cso.megall()
+	_vadolnak(false)
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(self, "_arny_nagy", 1.25, 2.5)
 	var siker: bool = m3.size() == 2 and m3[1] in JO
 	if m3.is_empty():
 		await mond(bluem, "o_nem", {"auto": 1.2})
@@ -96,6 +124,7 @@ func _fut() -> void:
 		await mond(ovono, "o_jo3")
 		await mond(b, "o_jo4")
 	else:
+		demon(_arny)
 		await mond(ovono, "o_rossz")
 	await var_(1.0)
 	vege.emit("jo" if siker else "rossz")

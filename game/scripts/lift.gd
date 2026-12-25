@@ -42,6 +42,7 @@ func _ready() -> void:
 		doboz.draw_rect(Rect2(223, 177, 5, 1), Color("f8b85a"))
 		doboz.draw_rect(Rect2(217, 172, 2, 9), Color("ecdeb8")))
 	add_child(doboz)
+	legkor({"feny": Vector2(240, 130), "sugar": Vector2(190, 130), "sotet": 0.55}, 480.0, 4)
 	_goz = Node2D.new()
 	_goz.z_index = 5
 	_goz.draw.connect(_goz_rajz)

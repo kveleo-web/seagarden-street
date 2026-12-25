@@ -54,3 +54,6 @@
 - `game/scripts/neon.gd`: egy neoncégér derengése és tükröződése (jelenetenként legfeljebb egy).
 - `game/scripts/villodzas.gd`: hibás fénycső baljós pillanatokra. `game/scripts/ovi_kint.gd`: út az oviba.
 - `game/shaders/tukor.gdshader`: tükröződés a nedves aszfalton és a bolt padlóján.
+
+- `game/scripts/jelzo.gd`: halk útmutató (padlópont, gomb Bluem feje fölött).
+- `game/shaders/legkor.gdshader`: közös sötét szél, köd, por. `game/shaders/falarnyek.gdshader`: falra vetülő árnyék, démonná nőhet.

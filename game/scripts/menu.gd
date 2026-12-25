@@ -42,7 +42,7 @@ func _epit() -> void:
 			_tetelek = ["folytatas", "beall", "fomenu"]
 			_y0 = 104
 		"beall":
-			_tetelek = ["nyelv", "hangero", "tempo", "teljes", "vissza"]
+			_tetelek = ["nyelv", "hangero", "tempo", "valasz", "teljes", "vissza"]
 			_y0 = 92 if _elozo == "szunet" else 120
 	_val = clamp(_val, 0, _tetelek.size() - 1)
 	queue_redraw()
@@ -51,6 +51,7 @@ func _ertek(t: String) -> String:
 	match t:
 		"nyelv": return Beall.t("nyelv_ertek")
 		"tempo": return Beall.t("tempo%d" % Beall.tempo)
+		"valasz": return Beall.t("valasz%d" % Beall.valasz)
 		"teljes": return Beall.t("be" if Beall.teljes else "ki")
 	return ""
 
@@ -85,7 +86,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		if i < 0:
 			return
 		_val = i
-		if _tetelek[i] in ["nyelv", "tempo", "teljes"]:
+		if _tetelek[i] in ["nyelv", "tempo", "valasz", "teljes"]:
 			_allit(1)
 		elif _tetelek[i] == "hangero":
 			Beall.hangero = (Beall.hangero + 1) % 11; Beall.alkalmaz(); Beall.ment(); _hang()
@@ -113,6 +114,7 @@ func _allit(d: int) -> void:
 		"nyelv": Beall.nyelv = "en" if Beall.nyelv == "hu" else "hu"
 		"hangero": Beall.hangero = clamp(Beall.hangero + d, 0, 10)
 		"tempo": Beall.tempo = (Beall.tempo + d + 3) % 3
+		"valasz": Beall.valasz = 1 - Beall.valasz
 		"teljes": Beall.teljes = not Beall.teljes
 		_: return
 	Beall.alkalmaz()
@@ -131,7 +133,7 @@ func _valaszt() -> void:
 			_elozo = mod
 			mod = "beall"; _val = 0; _epit()
 		"vissza": _vissza_beall()
-		"nyelv", "tempo", "teljes": _allit(1)
+		"nyelv", "tempo", "valasz", "teljes": _allit(1)
 	queue_redraw()
 
 func _vissza_beall() -> void:

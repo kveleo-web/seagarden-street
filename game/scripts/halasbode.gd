@@ -1,6 +1,6 @@
 extends Jelenet
 # Intermezzo: a badacsonyi halasbódé, 1987. Bluem négyéves. Nagyi kis falatokat szed ki a halból, hogy ne legyen
-# benne szálka; a szemből sütő napban mindenki sötét alak, fénycsíkkal a szélén (Virág, 2026-12-25). Anyu és apu arrébb vitatkoznak: Bluem egy-egy szót ért.
+# benne szálka; a szemből sütő napban mindenki sötét alak, fénycsíkkal a szélén (Virág, 2026-12-25). Anyu és apu közben arról vitatkoznak, ki építsen ma homokvárat Bluemmel.
 # Falatonként sűrűsödik a vita, és lejjebb megy a nap. Nincs választás, és senki nem magyaráz meg semmit.
 
 const FALAT := [Vector2(174, 116), Vector2(236, 120), Vector2(198, 104), Vector2(214, 134), Vector2(186, 130)]
@@ -20,6 +20,8 @@ var _falat := Vector2.ZERO
 var _van := false
 var _lehet := false
 var _uborka := false
+var _para: ShaderMaterial
+var _nagyhal := -1.0      # egy óriási hal árnyéka a víz alatt; senki nem szól róla
 var _ellenfeny: Array = []
 const NAP_X := 168.0
 
@@ -40,6 +42,8 @@ func _ready() -> void:
 		m.shader = load("res://shaders/ellenfeny.gdshader")
 		f.material = m
 		_ellenfeny.append(f)
+	_para = legkor({"sotet": 0.0, "kod": Vector2(126, 158), "kod_ero": 0.5, "kod_szin": Color(1.0, 0.86, 0.72)}, 316.0, -8)
+	legkor({"feny": Vector2(180, 130), "sugar": Vector2(330, 200), "sotet": 0.4, "szin": Color(0.18, 0.06, 0.14)})
 	_este = CanvasModulate.new()
 	_este.color = Color(1.0, 0.97, 0.92)
 	add_child(_este)
@@ -56,11 +60,23 @@ func _process(dt: float) -> void:
 	for f in _ellenfeny:
 		f.material.set_shader_parameter("jobbrol", 1.0 if f.position.x < NAP_X else -1.0)
 		f.material.set_shader_parameter("ero", _este.color.g)
+	if _nagyhal >= 0.0:
+		_nagyhal += dt * 7.0
 	_viz.queue_redraw()
 	_kozel.queue_redraw()
 
 # csillogás a nap útján
 func _viz_rajz() -> void:
+	if _nagyhal >= 0.0:
+		var hx := 84.0 + _nagyhal
+		var ero := smoothstep(0.0, 24.0, _nagyhal) * (1.0 - smoothstep(130.0, 160.0, _nagyhal))
+		for y in 9:
+			for x in 64:
+				# test, a végén farok
+				var fx := (x - 36.0) / 28.0
+				var bent := absf(y - 4.0) < 4.2 * sqrt(maxf(0.0, 1.0 - fx * fx)) if x > 8 else absf(y - 4.0) < 1.0 + (9 - x) * 0.42 + sin(_t * 1.6) * 0.6
+				if bent and (Para.BAYER[(y % 4) * 4 + x % 4] + 0.5) / 16.0 < ero * 0.95:
+					_viz.draw_rect(Rect2(roundf(hx) + x, 146 + y, 1, 1), Color(0.05, 0.14, 0.24, 0.72))
 	for i in 26:
 		var fel := fposmod(_t * 0.35 + i * 0.381, 1.0)
 		var y := 142 + (i * 7) % 42
@@ -103,11 +119,11 @@ func _fut() -> void:
 	await var_(1.0)
 	allj(nagyi)
 	allj(bluem)
-	await mond(apu, "i_v1", {"auto": 0.8})
+	await mond(apu, "i_v1", {"auto": 1.8})
+	await mond(anyu, "i_v2", {"auto": 1.4})
 	await var_(0.5)
 	create_tween().tween_property(_kozel, "modulate:a", 1.0, 0.6)
 	await var_(1.0)
-	_vita()
 	for i in FALAT.size():
 		# nagyi kiszed egy falatot, és odateszi elé
 		_falat = FALAT[i]
@@ -121,14 +137,18 @@ func _fut() -> void:
 			await get_tree().process_frame
 		_van = false
 		_ettem += 1
+		_mondjak(i)
 		Beall.hang("betu", -8.0, 0.6)
 		create_tween().tween_property(_kozel, "self_modulate", Color(1.0 - _ettem * 0.03, 0.96 - _ettem * 0.06, 0.94 - _ettem * 0.07), 0.8)
 		await var_(0.7)
+		while _beszelnek:
+			await get_tree().process_frame
 	sugo("")
 	_uborka = true
 	Beall.hang("harsanas", -3.0)
 	await var_(1.0)
-	_vitanak_vege = true
+	_nagyhal = 0.0
+	_para.set_shader_parameter("kod_ero", 1.0)
 	_este.color = Color(0.86, 0.66, 0.66)
 	apu.position.x = 350
 	apu.set_meta("hol", apu.position)
@@ -136,10 +156,8 @@ func _fut() -> void:
 	anyu.flip_h = true
 	create_tween().tween_property(_kozel, "modulate:a", 0.0, 0.8)
 	await var_(2.4)
-	await mond(apu, "i_v4", {"auto": 0.9})
-	anyu.flip_h = false
-	await var_(0.6)
-	anyu.flip_h = true
+	await mond(apu, "i_v7", {"auto": 1.4})
+	bluem.flip_h = false      # a vödör és a két lapát mellett utánanéz
 	await setal(apu, 392, 26)
 	nagyi.play("nyul")
 	await var_(1.6)
@@ -151,13 +169,13 @@ func _fut() -> void:
 	await var_(0.8)
 	vege.emit(null)
 
-var _vitanak_vege := false
-# a hangjuk fölülről jön be, egyre sűrűbben
-func _vita() -> void:
-	var i := 0
-	while not _vitanak_vege:
-		await var_(maxf(0.4, 2.6 - _ettem * 0.5))
-		if _vitanak_vege or _ettem >= FALAT.size():
-			return
-		await mond(null, ["i_v1", "i_v2", "i_v1", "i_v3"][i % 4], {"hol": Vector2(330 if i % 2 else 160, 34), "auto": 0.7})
-		i += 1
+# Amiről beszélnek, érthető (Virág, 2026-12-25): apu ma haza akar érni a forma-1-re, pedig a várat mindig ő építi
+# Bluemmel; anyu napozni szeretne. Falatonként egy mondat jön be fölülről: apué balról, anyué jobbról.
+const VITA := [["i_v3", 150], ["i_v4", 330], ["i_v5", 150], ["i_v6", 330]]
+var _beszelnek := false
+func _mondjak(i: int) -> void:
+	if i >= VITA.size():
+		return
+	_beszelnek = true
+	await mond(null, VITA[i][0], {"hol": Vector2(VITA[i][1], 34), "auto": 1.3})
+	_beszelnek = false

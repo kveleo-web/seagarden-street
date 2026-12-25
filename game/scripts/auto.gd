@@ -33,6 +33,7 @@ func _ready() -> void:
 	_elol.draw.connect(_rajz)
 	add_child(_elol)
 	add_child(Hatas.uj("zapor", [Rect2(0, 0, 150, 210), Rect2(150, 0, 330, 88)], 130, [Color(0.7, 0.78, 0.95, 0.24), Color(0.82, 0.88, 1.0, 0.16)]))
+	legkor({"feny": Vector2(330, 150), "sugar": Vector2(280, 170), "sotet": 0.5, "kod": Vector2(160, 210), "kod_ero": 0.7, "kod_szin": Color(0.42, 0.48, 0.66)})
 	tukor(480.0, 217.0, 0.0, 0.5)
 	Beall.hatterhang("motor", -12.0)
 	Beall.hatterhang("eso", -14.0, true)

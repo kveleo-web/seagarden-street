@@ -79,7 +79,7 @@ func _process(dt: float) -> void:
 	# amíg valaki beszél, az idő áll: az olvasás nem kerül időbe
 	if _szol or _kesz or _a < 0.9:
 		return
-	allas.ido += dt
+	allas.ido += dt * Beall.turelem()
 	if _jon():
 		_lep += dt
 		if _lep > 0.42:

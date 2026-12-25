@@ -32,6 +32,7 @@ func _ready() -> void:
 	tukor(480.0, 214.0, 0.0, 0.28)
 	_cso = Villodzas.uj([Rect2(211, 54, 10, 2), Rect2(265, 54, 10, 2)], Rect2(180, 62, 110, 208), 0.2)
 	add_child(_cso)
+	legkor({"feny": Vector2(240, 150), "sugar": Vector2(260, 160), "sotet": 0.45, "por": 0.4, "szin": Color(0.16, 0.03, 0.08)})
 	kamerat(1.0, 135.0, bluem)
 	Beall.hatterhang("plaza", -12.0)
 	hely(186, 288, _asztal, false, true)

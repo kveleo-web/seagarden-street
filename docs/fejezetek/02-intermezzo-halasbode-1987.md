@@ -32,15 +32,22 @@ A festői stílus marad. A meghittség itt nem édes, hanem meleg, és alatta fe
 
 ## Hogyan látszik (javaslat)
 
-- A vitát hallani, de érteni nem. A felnőtt beszéd tompa mormogás, ahogy egy négyéves hallja, és csak egy-egy szó üt át rajta (például „forma-1”).
+- A vitát hallani, de érteni nem. A felnőtt beszéd tompa mormogás, ahogy egy négyéves hallja, és csak egy-egy szó üt át rajta (például „forma-1”). (2026-12-25 óta nem így van: Virág kérésére a párbeszéd érthető.)
 - Nincs kiírt szöveg és nincs belső monológ. A sörhab kommentár nélkül, úgy, ahogy volt.
 - Az uborka visszatér (az 1. fejezet átcsúszásában ecetes saláta, itt kovászos): ugyanaz a harsanás, ez a motívum köti össze a jelent és az emlékeket.
 
 ## Ami elkészült (2026-12-25)
 
-Lift → halasbódé → folyosó, a demó végén. A falatokat a játékos eszi meg (Space), választás nincs. A vitából csak „forma-1” és „mindig” hallatszik.
+Lift → halasbódé → folyosó, a demó végén. A falatokat a játékos eszi meg (Space), választás nincs. A beszéd érthető, falatonként egy mondat (Virág, 2026-12-25): apu a forma-1-re akar hazaérni, a homokvár elmarad.
 
 ## Nyitott
 
 - A sörhab megkóstolása még nem játszható.
 - Bluem maszatos arca nem látszik (a kis figuráknak nincs arca).
+
+## Amit Virág mondott a strandról (2026-12-25)
+
+- Testvér híján apával építettek mindig homokvárat, sosem egyedül.
+- Anya szeret napozni, és nem szokott a strandon kifejezetten játszani vele.
+- Apa ezen az egy napon haza akar érni a forma-1-re, ezért kivételesen nem marad sokáig.
+- A jelenet mondatai (`i_v1`–`i_v7`) Claude vázlatai, Virág átírhatja őket.

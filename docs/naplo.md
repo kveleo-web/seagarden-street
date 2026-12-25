@@ -2,6 +2,23 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – Könnyebb játék, kontroller, légkör, démonárnyékok
+
+**Mit.**
+- Kontroller: a bal vagy a jobb karral és a keresztgombbal lehet járni és választani, A/X: rendben, B: vissza. Egy karmozdulat egy lépés. A súgó magától vált billentyűről gombra.
+- Könnyebb: mondatválasztásnál és a boltban feleolyan gyorsan telik az idő. Új beállítás: „Válaszidő: ráérős / szoros”. A séta 20%-kal gyorsabb. A padlón halvány pont mutatja, hol lehet valamit csinálni, Bluem feje fölött ott a gomb.
+- Légkör minden jelenetben: a fénytől távol pöttyös sötétség, köd, por (`shaders/legkor.gdshader`).
+- Démonárnyékok: bántó mondatnál az illető árnyékának szarva nő és megnyúlnak az ujjai, aztán visszahúzódik. Anyu (a sarki néni szóvátétele, „Érdekelne ez téged egyáltalán?”, „Ilyet nem mondunk”), az oviban a vádoló gyerekek és az óvónő, az ovi előtt a sarki néni ködalakja, ha Bluem nem köszön.
+- Balaton: apu a forma-1-re akar hazaérni, ezért ma nem ő építi a homokvárat; anyu napozna. A vödör mellett két lapát van. A víz alatt egyszer elúszik egy nagy hal árnyéka. A távoli dombok a vízbe futnak.
+- Folyosó: Bluem mögött sorra kialszanak a lámpák.
+- Új rajzok: kantin igazi fákkal, ovi, folyosó, halsütő, az ovi előtti ég gyárkéményekkel és füsttel.
+
+**Miért.** Virág: „elég nehéz játszani. lehessen kontrollerrel is játszani, legyen gazdagabb a környzeet, parallel polírozd az egész eddigi játék kinézetét, mnej tovább, legyen misztikusabb”; „változhatnának a kicsit gonosz dolgot mondó emberek árnyképei démonná néha (családi és közösségi dinamika mutatása vizuálisan)”; „a fák legyenek fák, ne buborékos felhős valamik”.
+
+**Nyom.** `scripts/beall.gd`, `jelzo.gd`, `jelenet.gd` (`legkor`, `falarnyek`, `arnyek_kovet`, `demon`), `halasbode.gd`, `shaders/falarnyek.gdshader`.
+
+**Ellenőrzés.** Minden jelenet lefut szkripthiba nélkül. Kontroller csak szimulálva: menü, séta, választás rendben. Valódi kontrollerrel, és a claude.ai keretén belül nincs kipróbálva. Az angol szöveg nincs végigjátszva. Papának és nagyinak az autóban még nincs árnyéka.
+
 ## 2026-12-25 – A konyha az új képi irány szerint
 
 - **Mit:** új konyhakép. Egyetlen lámpa világít az asztal fölött, a szoba széle sötét. Látszik a két oldalfal és a mennyezet, az előtérben egy szék támlája és egy növény áll. Anyu és Bluem nagyobb (84 és 52 képpont), arc nélkül, sima szélű foltokból. Anyu mosogat, az árnyéka a behúzott függönyre esik.

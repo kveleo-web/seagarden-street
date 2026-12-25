@@ -19,6 +19,7 @@ func _ready() -> void:
 	super._ready()
 	_kep(preload("res://art/kantin/kantin_uj.png"), Vector2.ZERO)
 	add_child(Hatas.uj("zapor", [Rect2(0, 64, 350, 108)], 70, [Color(0.75, 0.83, 0.92, 0.32), Color(0.85, 0.9, 0.97, 0.22)]))
+	legkor({"sotet": 0.0, "kod": Vector2(120, 168), "kod_ero": 0.8, "kod_szin": Color(0.5, 0.58, 0.72)}, 352.0, 0)
 	_osztas()
 	var s := ColorRect.new()
 	s.size = Vector2(480, 270)

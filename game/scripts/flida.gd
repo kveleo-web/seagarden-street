@@ -38,6 +38,8 @@ func _ready() -> void:
 	# a vitrin fölötti csövek: csak akkor hibásodnak meg, amikor az őr elindul
 	_cso = Villodzas.uj([Rect2(530, 106, 60, 3), Rect2(616, 106, 60, 3)], Rect2(168, 88, 552, 182), 0.26)
 	add_child(_cso)
+	legkor({"feny": Vector2(440, 160), "sugar": Vector2(420, 190), "sotet": 0.4, "por": 0.5}, 720.0)
+	legkor({"sotet": 0.0, "kod": Vector2(168, 212), "kod_ero": 0.8, "kod_szin": Color(0.46, 0.4, 0.66)}, 168.0, -8)
 	cetli = Szocetli.new()
 	ui.add_child(cetli)
 	kamerat(1.0, 135.0, bluem, 720)
