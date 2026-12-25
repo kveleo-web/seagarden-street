@@ -20,7 +20,7 @@ for (x0, x1) in ((30, 74), (82, 126)):
                 c = EJ
             if y == 106 and (x - x0) % 3 == 1: c = H('bcb3a8')
             px[x, y] = c
-im.save('art/fejezet1/otthon_konyha.png')
+im.save('art/fejezet1/otthon_konyha_rajz.png')
 
 im = Image.open('art/fejezet1/jelen_hatter_alap.png').convert('RGB'); px = im.load()
 x0, y0, x1, y1 = 233, 121, 257, 157
@@ -42,5 +42,5 @@ for x in range(cx - 2, cx + 3): px[x, y0 + 24] = H('30354c')
 for y in range(y0 + 6, y0 + 12):
     for x in range(cx - 2, cx + 3): px[x, y] = H('b8a172') if x < cx + 2 else H('8c7a52') if False else H('b8a172')
 for x in range(cx - 2, cx + 3): px[x, y0 + 6] = H('d8c596')
-im.save('art/fejezet1/jelen_hatter.png')
+im.save('art/fejezet1/jelen_hatter_rajz.png')
 print('kész')

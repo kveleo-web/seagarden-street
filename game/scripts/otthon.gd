@@ -9,6 +9,7 @@ var anyu: AnimatedSprite2D
 const ROSSZ := ["w_lopni", "w_akartunk", "w_a_magyarok", "w_ilyet", "w_mit_gondolnak", "w_ovoneni", "w_tolvajok", "w_loptak"]
 
 func _ready() -> void:
+	alak_feny = Color(0.84, 0.82, 0.9)
 	super._ready()
 	hatter(load("res://art/fejezet1/otthon_konyha.png"))
 	add_child(Hatas.uj("eso", [Rect2(31, 29, 46, 42), Rect2(81, 29, 45, 42)], 14, [Color(0.6, 0.68, 0.85, 0.35)]))

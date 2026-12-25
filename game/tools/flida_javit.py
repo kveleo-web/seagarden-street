@@ -96,7 +96,7 @@ for y in range(0,270):
     if x>=477: c=H('57534e')
     if y>=236: c=H('57534e') if x<477 else H('3c3a38')
     px[x,y]=c
-im.save('art/fejezet1/flida_bolt.png')
+im.save('art/fejezet1/flida_bolt_rajz.png')
 
 # 5) a polcáru: a dobozok egy része flakon lesz, kupakkal (ne legyen minden egyforma tégla)
 HATTER = {H('ece6d8'), H('d8d0c2'), H('bcb3a8'), H('9a928a')}
@@ -118,4 +118,4 @@ for y in range(100, 232):
             if w >= 5:   # váll
                 px[x0, y] = px[x0, y - 1] if False else px[x0 - 1, y] if px[x0 - 1, y] in HATTER else px[x0, y]
                 px[x - 1, y] = px[x, y] if px[x, y] in HATTER else px[x - 1, y]
-im.save('art/fejezet1/flida_bolt.png')
+im.save('art/fejezet1/flida_bolt_rajz.png')

@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Valósághű arányok, nőiesebb felnőtt Bluem, első fénykör
+
+- **Mit:**
+  - **Figurák:** valósághű arányok. Kisebb fej (felnőttnél kb. a magasság hetede), hosszabb láb, keskenyebb váll és végtag. Arc nem kell (Virág: nem baj, ha nincs).
+  - **Felnőtt Bluem:** nem férfias. Hosszú, dús vörös haja lapockáig ér és járás közben lendül, egy tincs a vállán. Keskeny váll, sötét olívzöld kabát, kockás kék nadrág. A lila kapucnis kimaradt (Virág: „ezt a lilát is elengedhetjük”).
+  - **Hátterek:** első fénykör (`tools/fenyek.py`). Telítettebb, mélyebb árnyékok, a lámpák és ablakok körül meleg fényfolt, finom lépcsőkkel és rendezett ditherrel. A figurák az esti konyhán és a plázán a jelenet fényét kapják (`alak_feny`).
+  - **Terrence:** raszta haja van (szereplok.md).
+- **Miért:** Virág két kísérleti ág (antigravity/sea-garden, demo/pixel-walk) ötleteit kérte a saját águnkra. A figuráknál a valósághű anatómia, a háttereknél a hangulat és a fény.
+- **Nyom:** `game/tools/figurak.py`, `game/tools/fenyek.py` (bemenete a `*_rajz.png`, a javító scriptek mostantól azt írják), `scripts/jelenet.gd` (`alak_feny`), `otthon.gd`, `jelen.gd`.
+- **Ellenőrzés:** nagyított lapok, összefüggés-vizsgálat, webes export, képernyőképek.
+
 ## 2026-12-25 — Új testek: csontvázból rajzolt figurák
 
 - **Mit:** a tíz szereplő (két Bluem, anyu, óvónő, három ovis, két vásárló, őr) testét újrarajzoltam egy figuragenerátorral, ami a közös sablon helyett csontvázból rajzol: csípő, térd, boka, váll, könyök, csukló.

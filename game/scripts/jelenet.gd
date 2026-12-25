@@ -28,6 +28,7 @@ var _sugo_a := 0.0
 
 # játékos-irányítás
 var jatekos: AnimatedSprite2D
+var alak_feny := Color.WHITE   # a jelenet fényéhez igazítja a figurákat (esti konyha, sötétebb pláza)
 var _xmin := 0.0
 var _xmax := 480.0
 var _seb := 40.0
@@ -64,6 +65,7 @@ func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprit
 	f.offset = Vector2(0, fh / 2.0 - (talp_sor + 1))
 	f.position = Vector2(x, talp)
 	f.flip_h = balra
+	f.modulate = alak_feny
 	f.set_meta("mag", 42 if fh == GYEREK else 52)
 	# mindenki kicsit más ütemben lélegzik és lép, hogy ne mozogjanak egyszerre
 	f.set_meta("tempo", randf_range(0.93, 1.07))

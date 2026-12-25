@@ -131,7 +131,13 @@ def kocka(c, faz, mod='seta', nyul=0.0, lelegzik=0):
     if c['hajstilus'] in ('hosszu', 'valli'):
         rh = v.resz(hajszin, True)
         hossz = 13 if c['hajstilus'] == 'hosszu' else 5
-        v.kapszula((fk[0] - Rf * 0.55, fk[1]), (fk[0] - Rf * 0.75 - (1 if mod == 'seta' else 0) * 0.5, fk[1] + Rf + hossz), Rf * 0.55, rh)
+        if c['hajstilus'] == 'hosszu':
+            # dús, hosszú haj a lapockáig, járás közben kicsit hátralendül
+            leng = (0.8 * math.cos(faz)) if mod == 'seta' else 0.0
+            v.kapszula((fk[0] - Rf * 0.3, fk[1] - Rf * 0.2), (fk[0] - Rf * 0.9 - leng, fk[1] + Rf + hossz), Rf * 0.85, rh)
+            v.kapszula((fk[0] - Rf * 0.1, fk[1] + Rf * 0.4), (fk[0] - Rf * 0.4 - leng * 0.5, fk[1] + Rf + hossz - 2), Rf * 0.6, rh)
+        else:
+            v.kapszula((fk[0] - Rf * 0.55, fk[1]), (fk[0] - Rf * 0.75 - (1 if mod == 'seta' else 0) * 0.5, fk[1] + Rf + hossz), Rf * 0.55, rh)
     if c.get('kapucni'):
         rkap = v.resz(c['felso'], True)
         v.korong((nyak[0] - 2.5, nyak[1] + 0.5), 3.2, rkap)
@@ -179,8 +185,10 @@ def kocka(c, faz, mod='seta', nyul=0.0, lelegzik=0):
         if teteje or hatul: v.b[(x, y)] = rh
     # frufru és a fej teteje kicsit a koponya fölé (dús haj)
     v.kapszula((fk[0] - Rf * 0.6, fk[1] - Rf * 0.75), (fk[0] + Rf * 0.55, fk[1] - Rf * 0.85), 1.4 if not gy else 1.6, rh)
+    if st == 'hosszu':
+        v.kapszula((fk[0] - Rf * 0.45, fk[1] + Rf * 0.5), (fk[0] - Rf * 0.3, fk[1] + Rf + 6), 1.0, rh)
     if st == 'konty':
-        v.korong((fk[0] - Rf - 0.8, fk[1] - Rf * 0.35), 2.3, rh)
+        v.korong((fk[0] - Rf - 0.6, fk[1] - Rf * 0.35), Rf * 0.5, rh)
     if st == 'copfok':
         v.korong((fk[0] - Rf - 1.2, fk[1] - 0.2 - (0.6 if mod == 'seta' and math.sin(faz) > 0 else 0)), 2.6, rh)
         rg = v.resz(c['gumi'])
@@ -225,11 +233,11 @@ def lap(c, nyul_is):
     for i, k in enumerate(kockak): out.paste(k, (i * S, 0))
     return out
 
-FELNOTT = dict(S=64, F=60, gyerek=False, comb=11.2, labszar=10.8, torzs=13.4, nyak=1.4, fej=5.0,
-               combv=2.3, labv=1.8, karv=1.5, nyakv=1.4, cipov=1.3, talp=3.4,
-               felkar=8.4, alkar=7.6, mely_vall=7.5, mely_csipo=6.5, lepes=24, kar=22)
-GYEREK = dict(S=48, F=45, gyerek=True, comb=7.8, labszar=7.2, torzs=10.5, nyak=0.8, fej=6.0,
-              combv=1.9, labv=1.6, karv=1.3, nyakv=1.2, cipov=1.2, talp=2.6,
+FELNOTT = dict(S=64, F=60, gyerek=False, comb=12.6, labszar=12.0, torzs=14.0, nyak=2.0, fej=4.0,
+               combv=2.0, labv=1.6, karv=1.3, nyakv=1.2, cipov=1.2, talp=3.0,
+               felkar=8.6, alkar=8.0, mely_vall=6.6, mely_csipo=5.8, lepes=24, kar=20)
+GYEREK = dict(S=48, F=45, gyerek=True, comb=8.4, labszar=7.8, torzs=10.0, nyak=1.0, fej=5.0,
+              combv=1.7, labv=1.4, karv=1.2, nyakv=1.2, cipov=1.2, talp=2.6,
               felkar=6.4, alkar=5.6, mely_vall=6.5, mely_csipo=6.0, lepes=27, kar=26)
 
 def uj(alap, **k): d = dict(alap); d.update(k); return d
@@ -239,35 +247,35 @@ FIGURAK = {
     'bluem_ovis': (uj(GYEREK, haj=R('8c7a52', 'b8a172', 'd8c596', 'ecdeb8'), hajstilus='copfok', gumi=R('9c2438', 'c23446', 'dc5660', 'e87a80'),
                       felso=R('8c1c30', 'b42438', 'd8304a', 'ec5a6a'), kabat=8, szegely=R('22283e', '2e3a54', '2e3a54', '3e4c6a'),
                       also=R('1c2036', '262c48', '30385a', '3e4870'), cipo=R('14182a', '22283e', '2e3a54', '3e4c6a')), False),
-    'ovis_a': (uj(GYEREK, fej=5.8, haj=R('43362a', '5a4938', '6e5a46', '86705a'), hajstilus='rovid', torzs=11.0,
+    'ovis_a': (uj(GYEREK, fej=4.9, haj=R('43362a', '5a4938', '6e5a46', '86705a'), hajstilus='rovid', torzs=11.0,
                   felso=R('2c4a3c', '3e5e44', '56744c', '7a8c5a'), kabat=2, also=R('22283e', '363f60', '424c70', '525c80'),
                   cipo=R('3a2a20', '4a3628', '5a4434', '6a5440'), lepes=29), False),
     'ovis_b': (uj(GYEREK, haj=R('1c1816', '2c241e', '43362a', '5a4938'), hajstilus='copf', gumi=R('9c2438', 'c23446', 'dc5660', 'e87a80'),
                   felso=R('222a3e', '2e3a54', '3e4c6a', '52628a'), kabat=4, also=R('3a2a26', '4a3630', '5a4438', '6a5444'),
-                  cipo=R('2a2a2c', '3a3a3c', '4c4b4a', '5a5856'), comb=7.4, labszar=6.9), False),
-    'ovis_c': (uj(GYEREK, fej=6.2, haj=R('8c5a32', 'a46c3e', 'c08a56', 'd8a870'), hajstilus='bubi',
+                  cipo=R('2a2a2c', '3a3a3c', '4c4b4a', '5a5856'), comb=8.0, labszar=7.4), False),
+    'ovis_c': (uj(GYEREK, fej=5.2, haj=R('8c5a32', 'a46c3e', 'c08a56', 'd8a870'), hajstilus='bubi',
                   felso=R('6e6450', '86775a', '9c8962', 'b09c70'), kabat=9, also=R('3e3646', '4a4252', '564e60', '625a6c'),
                   cipo=R('3a2a20', '4a3628', '5a4434', '6a5440')), False),
     'anyu': (uj(FELNOTT, haj=R('8c7a52', 'b8a172', 'd8c596', 'ecdeb8'), hajstilus='valli',
                 felso=R('2e4452', '3e5a6a', '527484', '6c8e9a'), kabat=2, also=R('222a3e', '2e3a54', '3e4c6a', '52628a'),
-                cipo=R('8e9c98', 'b2bcb3', 'd2d7cc', 'e4e8e0'), mely_vall=7.0, mely_csipo=7.0), True),
-    # felnőtt Bluem (Virág rajza alapján: hosszú vörös haj, bő lila kapucnis, kockás kék nadrág, sötét cipő)
-    'bluem_felnott': (uj(FELNOTT, comb=11.6, haj=R('3a1610', '5c2018', '802c1e', 'a44228'), hajstilus='hosszu', kapucni=True,
-                         felso=R('282244', '3a2e60', '5c4e8c', '7c6ca6'), kabat=6, mely_vall=9.5, mely_csipo=8.5, karv=1.8,
-                         also=R('2e3a54', '3e4c6a', '52628a', '6c7ca0'), also_minta='kocka', combv=2.6, labv=2.3,
+                cipo=R('8e9c98', 'b2bcb3', 'd2d7cc', 'e4e8e0'), mely_vall=6.4, mely_csipo=6.2), True),
+    # felnőtt Bluem: hosszú vörös haj, sötét olívzöld kabát, kockás kék nadrág (Virág, 2026-12-25: ne legyen férfias, a lila mehet)
+    'bluem_felnott': (uj(FELNOTT, comb=13.0, haj=R('3a1610', '5c2018', '802c1e', 'a44228'), hajstilus='hosszu',
+                         felso=R('24261e', '33372a', '4a5040', '646c56'), kabat=8, mely_vall=5.8, mely_csipo=6.2, karv=1.2,
+                         also=R('2e3a54', '3e4c6a', '52628a', '6c7ca0'), also_minta='kocka', combv=1.9, labv=1.5, talp=2.6,
                          cipo=R('14101c', '1c1826', '241f30', '2c2838')), True),
     'ovono': (uj(FELNOTT, torzs=13.0, haj=R('2c241e', '43362a', '5a4938', '6e5a46'), hajstilus='konty',
                  felso=R('8e9c98', 'b2bcb3', 'd2d7cc', 'e4e8e0'), kabat=10, also=R('221e28', '2c2632', '36303e', '403a48'),
-                 cipo=R('2a2a2c', '3a3a3c', '4c4b4a', '5a5856'), mely_csipo=7.5, lepes=21), True),
-    'vevo_a': (uj(FELNOTT, comb=10.6, labszar=10.4, torzs=13.0, hajol=1.5, haj=R('6e6a66', '8e8a84', 'aeaaa2', 'c8c4bc'), hajstilus='rovid', kalap=True,
+                 cipo=R('2a2a2c', '3a3a3c', '4c4b4a', '5a5856'), mely_csipo=6.6, lepes=21), True),
+    'vevo_a': (uj(FELNOTT, comb=11.8, labszar=11.4, torzs=13.6, hajol=1.5, haj=R('6e6a66', '8e8a84', 'aeaaa2', 'c8c4bc'), hajstilus='rovid', kalap=True,
                   felso=R('5a4430', '7a5c3e', '9a7a52', 'b4966a'), kabat=13, also=R('2a2622', '3a342e', '4a433a', '5a5248'),
-                  cipo=R('1e1a18', '2a2420', '362e28', '42382f'), mely_vall=8.0, mely_csipo=8.0, lepes=16, kar=12), True),
-    'vevo_b': (uj(FELNOTT, comb=11.5, haj=R('1c1614', '2c221c', '3c2e24', '4c3a2e'), hajstilus='bubi',
+                  cipo=R('1e1a18', '2a2420', '362e28', '42382f'), mely_vall=7.2, mely_csipo=7.0, lepes=16, kar=12), True),
+    'vevo_b': (uj(FELNOTT, comb=12.8, haj=R('1c1614', '2c221c', '3c2e24', '4c3a2e'), hajstilus='bubi',
                   felso=R('233a2e', '2e4c3a', '3e624a', '527a5c'), kabat=7, also=R('2a2430', '38303e', '463c4e', '564a5e'),
-                  cipo=R('3a2a20', '4a3628', '5a4434', '6a5440'), mely_vall=6.8, mely_csipo=6.2), True),
-    'or': (uj(FELNOTT, comb=11.8, labszar=11.2, torzs=14.2, fej=5.2, haj=R('2c241e', '43362a', '5a4938', '6e5a46'), hajstilus='rovid', sapka=True, bajusz=True, nagyorr=True,
+                  cipo=R('3a2a20', '4a3628', '5a4434', '6a5440'), mely_vall=6.2, mely_csipo=5.6), True),
+    'or': (uj(FELNOTT, comb=13.0, labszar=12.4, torzs=14.8, fej=4.2, haj=R('2c241e', '43362a', '5a4938', '6e5a46'), hajstilus='rovid', sapka=True, bajusz=True, nagyorr=True,
               felso=R('2a2a2c', '3a3a3c', '4c4b4a', '625f5a'), kabat=3, also=R('1e2224', '2a3032', '3a4042', '4a5052'),
-              cipo=R('0e1016', '141618', '1e2224', '2a3032'), mely_vall=10.0, mely_csipo=8.0, karv=1.9, combv=2.6, labv=2.1, lepes=22), False),
+              cipo=R('0e1016', '141618', '1e2224', '2a3032'), mely_vall=8.8, mely_csipo=7.0, karv=1.6, combv=2.3, labv=1.8, lepes=22), False),
 }
 
 if __name__ == '__main__':

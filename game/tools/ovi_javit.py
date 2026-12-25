@@ -35,5 +35,5 @@ def kint(x,y):
 for y in range(30,150):
   for x in range(30,250):
     if px[x,y] in F: px[x,y]=kint(x,y)
-im.save('art/fejezet1/ovi_terem.png')
+im.save('art/fejezet1/ovi_terem_rajz.png')
 

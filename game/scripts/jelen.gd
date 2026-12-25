@@ -11,6 +11,7 @@ const KINT := 258.0
 const BENT := 228.0
 
 func _ready() -> void:
+	alak_feny = Color(0.82, 0.83, 0.92)
 	super._ready()
 	hatter(load("res://art/fejezet1/jelen_hatter.png"))
 	var elo := hatter(load("res://art/fejezet1/jelen_elo.png"), 1, 5)
