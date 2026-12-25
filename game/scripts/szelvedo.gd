@@ -11,10 +11,10 @@ const FELHOMALY := Color(0.42, 0.46, 0.58)
 const FENYBEN := Color(0.86, 0.84, 0.88)
 # hol ülnek a képen
 const HELY := {
-	"nagyi": Rect2(0, 112, 70, 158),
-	"apu": Rect2(78, 112, 114, 158),
-	"anyu": Rect2(290, 110, 110, 160),
-	"papa": Rect2(424, 116, 56, 154),
+	"nagyi": Rect2(0, 108, 75, 162),
+	"apu": Rect2(79, 108, 114, 162),
+	"anyu": Rect2(289, 108, 114, 162),
+	"papa": Rect2(406, 108, 74, 162),
 }
 
 var ritmus := 0.0        # ennyi másodpercenként söpör; 0: nem

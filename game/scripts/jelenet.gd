@@ -96,7 +96,7 @@ func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprit
 # A feje fölötti pont képernyő-koordinátában (kamerával is).
 # A séta képkockái a haladás sebességéhez igazodnak, hogy a láb ne csússzon (a gyerek lépése rövidebb).
 func lepes_tempo(f: Node2D, seb: float) -> float:
-	var hossz := 22.0 if float(f.get_meta("mag")) < 48.0 else 27.0
+	var hossz := 19.0 if float(f.get_meta("mag")) < 48.0 else 24.0
 	return clamp(seb / hossz, 0.85, 2.4) * float(f.get_meta("tempo", 1.0))
 
 func fej(f: Node2D) -> Vector2:

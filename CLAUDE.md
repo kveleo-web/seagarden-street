@@ -15,7 +15,8 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - **Megmutatjuk, nem meséljük el:** a következményeket és az érzéseket nem írjuk ki („Bluem már nem érzi magát…”). Mindig cselekvésben látszanak.
 - **Szóhasználat:** a „pár”, „párja” Virágnak ick-szó. Helyette: pasi, faszi, barát (lazább, modernebb).
 - **Rajzminőség (Virág, 2026-12-24):** minden figura és tárgy Bluem-minőségű: éles pixelek, körvonal, anyagonként néhány árnyalat, elmosott pacák nélkül. Normálisan nézzen ki: normális arányok, felismerhető környezet. A végtagok (és a fej) sosem válhatnak külön a testtől, egyetlen képkockán sem. A Claude rajzolta figurákat a festő-scriptek ellenőrzik is.
-- **Ne látsszon rajta, hogy gép rajzolta (Virág, 2026-12-25):** kerülendő a vonalzós, szemből nézett téglalap, az egyforma ismétlődés és a szabályos pöttyminta. A fény formálja a képet, a tárgyak konkrétak és használtak. Minta: a festett konyha és a rakétás mászóka.
+- **Ember csinálta, szabályos pixelart (Virág, 2026-12-25):** tiszta élek, tömör színfoltok, tárgyanként három-négy árnyalat; a fény átmenete lehet pöttyös (dither). Ne essen szét ecsetfoltokra, és ne legyen vonalzós, egyforma téglalapok sora sem. A tárgyak konkrétak és használtak. Minta: a konyha (`konyha_tiszta`) és a rakétás mászóka.
+- **Figurák (Virág, 2026-12-25):** a nyak mindig a ruha gallérjába fut. Az orr lágy ív, nem kiálló pálcika. Rendes testforma, elölről-hátulról is váll, tarkó, nyak.
 - **Változatlanul érvényes:** nincs terapeuta-hang, nincs munkafüzet-döntés, nincs játékgépes csecsebecse és pontszám, nincs funkció a funkció kedvéért, és a felismerhető valódi embereket át kell írni.
 
 ## Tartalom

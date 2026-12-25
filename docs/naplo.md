@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – Új figurák, tiszta konyha, Szigliget a hűtőn
+
+- **Mit:**
+  - A festett konyha helyett szabályos pixelart: tiszta élek, tömör színek, a lámpafény pöttyözött átmenettel. Rendes székek párnával, asztal lábakkal.
+  - Mind a tizenegy járó figura és az ülő Bluem újra: arc orrpálcika nélkül, gallérba futó nyak, valódi testforma, lépésnél gördülő talp. A séta tempója a lépéshosszhoz igazítva.
+  - A család az autóban hátulról újra: tarkó, fül, váll, inggallér, nagyi dauerja, papa kalapja.
+  - A hűtőn háromba hajtott prospektus: Pusztafahrt, Szigliget, Balaton. Közelről is megnézhető. Az „Érdekelne ez téged egyáltalán?” erre vonatkozik, nem a szakácskönyvre (Virág javítása).
+- **Miért:** Virág: „ember csinálta szabályos pixelart legyen”, „lehet pöttyös, ditheres”, „a nyakuk nem csatlakozik a ruhájukhoz”, „nem tudod normalizálni az orrukat?”, „ezek továbbra is borzalmasak” (a család).
+- **Nyom:** Pixelwright `figurak_uj`, `auto_csalad`, `konyha_tiszta`, `prospektus`; `game/tools/figura_lapok.py`; `otthon.gd`, `jelenet.gd`, `szelvedo.gd`, `szovegek.gd`; `CLAUDE.md` rajzszabályai.
+- **Ellenőrzés:** a kivágó script minden képkockán megnézi, hogy semmi sem válik le a testről: rendben. Kantin, autó, FLIDA, ovi kint és bent, konyha böngészőben megnézve. „Én is mehetek velük?” még vázlatmondat. Kontrollerrel nincs próbálva.
+
 ## 2026-12-25 – A konyha festve: ne látsszon rajta, hogy gép rajzolta
 
 - **Mit:** a konyha még aznap újra készült. A fényt a lámpa adja, a széle sötétbe vész. Szabályos pöttyminta helyett ecsetvonásszerű foltok, kissé egyenetlen élek, használt tárgyak: résnyire nyitott ajtó, hiányzó csempe, rozsda, egymásnak dőlő tányérok, ráncos terítő, muskátli, rongyszőnyeg.
