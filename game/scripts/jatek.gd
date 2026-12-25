@@ -37,12 +37,18 @@ func _ready() -> void:
 			var p := h.split("=")
 			_fut = true
 			_menu.visible = false
+			if p[0] == "kozjatek":
+				await _kozjatek()
+				get_tree().reload_current_scene()
+				return
 			var n = _uj(p[0])
 			if p.size() > 1:
 				if p[1] == "csendes":
 					n.csendes = true
 				elif p[1] == "nemkoszont":
 					n.koszont = false
+				elif p[1] == "szenya":
+					n.szenya = true
 				elif "szavak" in n:
 					n.szavak = Array(p[1].split(","))
 				else:
@@ -121,6 +127,7 @@ func _fejezet() -> void:
 	k.queue_free()
 	await hatul.vege
 	await _sotetit(0.3)
+	var szenya: bool = not hatul.evett
 	hatul.queue_free()
 	Beall.csend()
 	await _jelenet(_uj("auto"))
@@ -133,6 +140,7 @@ func _fejezet() -> void:
 	var h = _uj("otthon")
 	h.szavak = szavak
 	h.koszont = koszont
+	h.szenya = szenya
 	h.csendes = ovi == "jo"
 	var otthon = await _jelenet(h)
 	if ovi != "jo":
@@ -143,10 +151,26 @@ func _fejezet() -> void:
 		var b = _uj("bolt")
 		b.feloldas = feloldas
 		await _jelenet(b)
-	await _jelenet(_uj("lift"))
-	await _jelenet(_uj("halasbode"))
-	await _jelenet(_uj("folyoso"))
+	await _kozjatek()
 	_vege()
+
+# 1987: lift, halasbódé, folyosó
+func _kozjatek() -> void:
+	var li = _uj("lift")
+	_szin.add_child(li)
+	await _vilagosit(0.9)
+	await li.vege
+	# a hal képe átér a következő jelenetbe, elsötétülés nélkül
+	var hb = _uj("halasbode")
+	hb.halrol = true
+	_szin.add_child(hb)
+	li.queue_free()
+	await hb.vege
+	await _sotetit(0.9)
+	Beall.csend()
+	hb.queue_free()
+	await get_tree().create_timer(0.4, false).timeout
+	await _jelenet(_uj("folyoso"))
 
 func _uj(nev: String) -> Node:
 	var n := Node2D.new()

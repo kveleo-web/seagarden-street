@@ -24,7 +24,7 @@ var _nezelodik := false
 var _tav := 0.0
 var _all := false          # a határon áll a sor, a táj sem mozdul
 var _kinalt := 0           # hányszor kínálta nagyi
-var _evett := false
+var evett := false
 var _var_dontes := false
 signal _dontes(elveszi)
 var _kez: Kar
@@ -93,15 +93,7 @@ func _oldalt() -> void:
 	k.centered = false
 	k.modulate = Color(0.8, 0.82, 0.95)
 	_oldal.add_child(k)
-	var egesz: Image = (load("res://art/auto/nagyi_kez.png") as Texture2D).get_image()
-	egesz.convert(Image.FORMAT_RGBA8)
-	var harapott: Image = egesz.duplicate()
-	for h in [Vector3(25, 36, 13), Vector3(27, 57, 12), Vector3(42, 23, 11)]:
-		for y in range(int(h.y - h.z), int(h.y + h.z) + 1):
-			for x in range(maxi(0, int(h.x - h.z)), int(h.x + h.z) + 1):
-				if y >= 0 and y < 68 and Vector2(x, y).distance_to(Vector2(h.x, h.y)) <= h.z:
-					harapott.set_pixel(x, y, Color(0, 0, 0, 0))
-	_kez_tex = [ImageTexture.create_from_image(egesz), ImageTexture.create_from_image(harapott)]
+	_kez_tex = [load("res://art/auto/nagyi_kez.png"), load("res://art/auto/nagyi_kez_harapott.png")]
 	_kez = Kar.new(_kez_tex[0])
 	_kez.modulate = Color(0.86, 0.84, 0.92)
 	_kez.visible = false
@@ -248,11 +240,11 @@ func _megszolal(ki: String) -> void:
 				if _radio.be:
 					_volt["halk"] = true
 	# nagyi akkor is kínál, amikor Bluem mást néz
-	if ki != "nagyi" and not _evett and _kinalt < 4:
+	if ki != "nagyi" and not evett and _kinalt < 4:
 		await var_(0.5)
 		await _kinal()
 	_beszel = false
-	if _volt.has("anyu") and _volt.has("apu") and (_evett or _kinalt >= 3):
+	if _volt.has("anyu") and _volt.has("apu") and (evett or _kinalt >= 3):
 		await var_(0.8)
 		_ablakhoz()
 	elif _hol == 0:
@@ -292,7 +284,7 @@ func _kez_megy(p: Vector2, t: float) -> void:
 	_kez.hova = p
 
 func _kinal() -> void:
-	if _evett:
+	if evett:
 		if not _volt.has("masik"):
 			_volt["masik"] = true
 			await _mond("nagyi", "a_nagyi_meg")
@@ -335,12 +327,17 @@ func _kinal() -> void:
 	var elveszi: bool = await _dontes
 	sugo("")
 	if elveszi:
-		_evett = true
+		evett = true
 		Beall.hang("harsanas", -14.0, 1.25)
 		_kez.kez.texture = _kez_tex[1]
 		await var_(0.7)
 		await mond(null, "a_nagyi_na", {"hol": Vector2(392, 92) if arc else FEJ["nagyi"], "auto": 1.3})
 	else:
+		# elfordul: a kéz megáll, aztán még egyszer utána nyúl
+		var hol := _kez.hova
+		await _kez_megy(hol.lerp(ki, 0.16), 0.3)
+		await var_(0.25)
+		await _kez_megy(hol + Vector2(12 if _kez.tukrozve else -12, -12), 0.5)
 		await mond(null, "a_bluem%d" % mini(_kinalt, 3), {"hol": Vector2(240, 250), "auto": 0.9})
 	if arc:
 		await _kez_megy(ki, 0.7)       # visszateszi az ölébe
@@ -386,7 +383,7 @@ func _ablakhoz() -> void:
 		if get_tree().paused:
 			continue
 		ido += get_process_delta_time()
-		if not tett and not _evett and ido > 4.0:
+		if not tett and not evett and ido > 4.0:
 			tett = true
 			_letesz()
 		if not volt_or and (ido > 11.0 or (_para.rajzolt > 420.0 and ido > 6.5)):

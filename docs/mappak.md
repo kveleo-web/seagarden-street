@@ -41,11 +41,10 @@
 - `game/tools/talpra.py`: a figuralapok talpra állítása (minden képkocka alja egy sorba). `game/scripts/arnyek.gd`: árnyék a figurák talpa alatt.
 - `game/tools/lagyit.py`: a fekete körvonalat a szomszédos szín sötétebb árnyalatára cseréli (minden új export után, a `talpra.py` után futtatandó).
 - `game/tools/kontur_nelkul.py`: a `lagyit.py` után fut, és teljesen kiveszi a körvonalat.
-- `game/tools/figurak.js` + `game/tools/figura_lapok.py`: a 18 járó figura rajzolása és lapokra vágása (`node tools/figurak.js /tmp/figurak.json && python3 tools/figura_lapok.py /tmp/figurak.json`). A korábbi, kézi figurákat ezek váltották le.
+- `game/tools/figurak.js` + `game/tools/figura_lapok.py`: az összes figura (kicsi, nagy, ülő, létrán mászó, démonból emberré váló) rajzolása és lapokra vágása (`node tools/figurak.js /tmp/f.json && python3 tools/figura_lapok.py /tmp/f.json`).
 - `game/art/bolt/`, `game/scripts/bolt.gd`, `krem.gd`: a BOMIDO belül és a krém elkenése.
 - `game/art/intermezzo/`, `game/scripts/lift.gd`, `halasbode.gd`, `folyoso.gd`: az 1987-es közjáték és a kerete.
 - `docs/csaladi-dinamika-javaslat.md`: javaslat a családi dinamikához. `docs/kepi-irany.md`: a képi irány az egész játékhoz, Virág referenciái alapján. `game/shaders/ellenfeny.gdshader`: ellenfény a halasbódénál.
-- `game/tools/figurak_nagy.js` + `game/tools/figura_nagy_lapok.py`: a nagyobb figurák az új képi irányhoz (`anyu_nagy`, `bluem_nagy`; 96×96-os cella). Futtatás a `game/` mappából: `node tools/figurak_nagy.js /tmp/n.json && python3 tools/figura_nagy_lapok.py /tmp/n.json`.
 - `game/art/fejezet1/konyha_lampa.png`: a konyha háttere, `konyha_elol.png`: a sötét előtér. `game/shaders/falarnyek.gdshader`: a falra vetülő árnyék.
 - `game/scripts/uborka.gd`: a tányér a konyhaasztalon. `game/scripts/tocsa.gd`: tócsák.
 - Az autó közelképei: `game/art/auto/papa_kozel.png`, `nagyi_kozel.png`, `nagyi_kez.png`, `hatar_arny.png` (Pixelwright, azonos vagy hasonló nevű sprite-ok).
@@ -57,3 +56,7 @@
 
 - `game/scripts/jelzo.gd`: halk útmutató (padlópont, gomb Bluem feje fölött).
 - `game/shaders/legkor.gdshader`: közös sötét szél, köd, por. `game/shaders/falarnyek.gdshader`: falra vetülő árnyék, démonná nőhet.
+- `game/scripts/kar.gd`: nagyi karja. `game/scripts/radio.gd` + `game/hang/radio.wav`: rádió az autóban és a konyhában.
+- `game/tools/szendvics.py`: nagyi keze és a szendvics egy képen, egészben és megharapva (`game/art/auto/nagyi_kez*.png`).
+- `game/art/fejezet1/uborka_tal.png`, `uborka_szeletek.png`, `villa.png`: az uborkás tányér. `homoksuti.png`, `szendvics_asztalon.png`: apró tárgyak.
+- `game/art/intermezzo/rantott_hus.png`, `hal_papiron.png`, `kovaszos.png`, `korso_felulrol.png`, `hal_falat.png`: a lift és a halasbódé ételei. `game/shaders/arany.gdshader`: az asztalt elöntő napfény.

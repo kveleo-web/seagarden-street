@@ -2,6 +2,22 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – Új figurák, démonok, rejtett lehetőségek, erősebb halas emlék
+
+**Mit:**
+- Minden figura közös emberi mércével, saját alkattal. A határőr és a halasbódénál apu démonból emberré zsugorodik.
+- Kossuth-hangulatú rádió az autóban és a konyhában. Nagyi karja a vállából nő. Apu a középső tükörben is megszólítható. A BOMIDO eladójának démonárnyéka van. Nyilak mutatják, mire érdemes kattintani.
+- Rejtett dolgok, amiket semmi nem jelez: a köszönés, a rakétás mászóka, a homokozó, otthon a szakácskönyv, a lábas és a rádió. Nagyi visszautasított szendvicse este az asztalon van.
+- Vastag, fehér kenyeres szendvics; visszautasításkor nagyi még egyszer utána nyúl. Új uborkasaláta, villa, tál.
+- Lift: közelebbi kép, a dobozban felismerhető rántott hús, beleszagolás, és ugyanabban a formában válik át a sült hallá.
+- Halasbódé: Bluem választ a hal, a kovászos uborka és a sör habja közül. Apu árnyéka minden mondattal nő, minden falat visszaszorítja; ha mindhárom íz megvolt, elönti a képet a nap. Apu mondataiból magyarul és angolul is kiderül, hogy a saját tévéműsorát akarja nézni.
+
+**Miért:** Virág kérései ebben a körben („nem mindenki munkás”, „csomó minden ne legyen obvious”, „a liftes rántotthúsos jelenet legyen egyértelműbb”, „a halas core memory legyen erősebb”).
+
+**Nyom:** `game/tools/figurak.js`, `game/scripts/{kar,radio,jelenet,ovi_kint,hatul,uborka,lift,halasbode}.gd`, `game/shaders/arany.gdshader`. A rádió számai, apu új mondatai és a súgók Claude vázlatai.
+
+**Ellenőrzés:** figuralapok ellenőrzése (nincs levált rész, felnőtt talp nem csúszik), minden jelenet fej nélküli futtatása, képernyőképek, billentyűs végigjátszás.
+
 ## 2026-12-25 – Egérrel, kontrollerrel és WASD-vel is; magyar feliratok a BOMIDO-ban
 
 **Mit.**

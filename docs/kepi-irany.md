@@ -88,7 +88,20 @@ További tizenöt kép (2026-12-25). Virág közben ezt írta: „legyen misztik
 - **Vörös lombos hegyoldal:** a levelek nagy, ferde foltok, vékony sötét ág tartja őket; mögötte három-négy kék hegysor. Az őszi úthoz.
 - **Négy zöldből festett kép** (vízesés, borostyános kő, loboncos állat): kevés árnyalattal is olvasható, ha a legvilágosabb csak a lényegre kerül. Emlékképhez, álomhoz.
 - **Kazettás magnó, régi számítógép:** ferde nézet, tömör lapok, pár kopott jel. Mintának a nyolcvanas évekbeli tárgyakhoz.
-- Nem veszünk át: kártyakeret, sebzésszöveg.
+- **Virágdobó:** kinyújtott kar, széles terpesz, tömör sötét ruha pöttyös átmenettel, és egyetlen színes folt a kézben. Lendületes mozdulatokhoz.
+- **Fekete arc világító szemmel, éjkék csillagok közt:** a fej csak körvonal, minden érzés a szemben van. Papa és nagyi elsötétülő közelképéhez.
+- **Fátylas nő hideg fényben:** három szürkéskék az arcra, meleg szegély az állon. A haj egyetlen sötét tömb.
+- **Fiú a mólón, hátulról:** nem látszik az arca, a görnyedt háta mesél. Mögötte a víz három foltos szélű színgyűrű. Balatonhoz.
+- **Hintázó lány hosszú árnyékkal:** üres háttér, és az árnyék nagyobb, mint ő. Játszótérhez.
+- **Kút mellett térdelő alak:** egyetlen szürkéből is olvasható, mert a hajlott hát íve tiszta.
+- **Medence, autó orra, falióriás részletek:** két-három lapos szín, köztük egy sáv sakktábla; a tárgyat az árnyékos fele vágja ketté.
+- **Gomolyfelhő ajtóval a dombon:** a felhő tömbje sok apró, éles szélű labda, balról fehér, jobbról lila. Az egyetlen fekete téglalap viszi el a képet. Nyári éghez, átcsúszáshoz.
+- **Fekete ruhás lány őszi erdőben:** a sötét alak mögött minden halvány; a levelek nagy, laza foltok.
+- **Hideg kék és lila tájak** (tíz kis kép): négy-hat szín, egyetlen meleg pont. A fű pár rövid vonás.
+- **Billentyűzet, ufós torony, tükörben borotválkozó alak:** ferde nézet, ismétlődő elemek kis eltérésekkel. Tárgyakhoz.
+- **Kopasz ág egyetlen vörös levéllel:** tört vonalú ág, felül szürke, alul barna. A lapos felhő alját csak pár vonal jelzi. Országúthoz.
+- **Kétszínű legelő kerítéssel:** az égbolt egyenletes sakktábla, a felhők belőle kivágott tiszta foltok; az előtérben pár sötét fűcsomó ad mélységet.
+- Nem veszünk át: kártyakeret, sebzésszöveg, képre írt idézet, márkanév, játékcím.
 
 ## Emberforma, 1. rész (Virág, 2026-12-25)
 

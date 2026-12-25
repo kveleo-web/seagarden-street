@@ -11,7 +11,7 @@ func _process(dt: float) -> void:
 	_t += dt
 	_a = move_toward(_a, 1.0 if j.jatekos != null and not j._foglalt else 0.0, dt * 4.0)
 	queue_redraw()
-	var folott: bool = _a > 0.0 and j.jatekos != null and not j._foglalt and Beall.eger and not j.hely_itt(j.vilag(get_viewport().get_mouse_position()).x).is_empty()
+	var folott: bool = _a > 0.0 and j.jatekos != null and not j._foglalt and Beall.eger and not j.hely_itt(j.vilag(get_viewport().get_mouse_position())).is_empty()
 	for p in j.jelek:
 		folott = folott or (Beall.eger and get_viewport().get_mouse_position().distance_to(p + Vector2(0, 14)) < 30.0)
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if folott else Input.CURSOR_ARROW)
@@ -27,9 +27,9 @@ func _draw() -> void:
 	if j.jatekos == null or _a <= 0.0:
 		return
 	var itt := false
-	var alatta := j.hely_itt(j.vilag(eg).x) if Beall.eger else {}
+	var alatta := j.hely_itt(j.vilag(eg)) if Beall.eger else {}
 	for h in j.helyek:
-		if (h.egyszer or h.erint) and h.volt:
+		if h.ter.has_area() or ((h.egyszer or h.erint) and h.volt):
 			continue
 		var bent: bool = j.jatekos.position.x >= h.x0 and j.jatekos.position.x <= h.x1
 		if bent and not h.erint:

@@ -10,6 +10,8 @@ const R := 13.0
 static var _szeletek: Array = []      # [{p, m}] a tányéron maradt szeletek, a fejezet végéig
 
 var _bg: Texture2D
+var _kepek: Texture2D       # négyféle szelet, 40 képpontonként
+var _villa_kep: Texture2D   # az ágak közepe a (14, 6) pontban
 var _villa := Vector2(240, 214)
 var _a := 0.0
 var _kesz := false
@@ -28,13 +30,15 @@ static func nyit(jel: Jelenet) -> void:
 func _ready() -> void:
 	z_index = -1
 	_bg = load("res://art/fejezet1/uborka_tal.png")
+	_kepek = load("res://art/fejezet1/uborka_szeletek.png")
+	_villa_kep = load("res://art/fejezet1/villa.png")
 	if _szeletek.is_empty():
 		var r := RandomNumberGenerator.new()
 		r.seed = 1988
 		for i in 17:
 			var sz := r.randf() * TAU
 			var t := sqrt(r.randf()) * 0.8
-			_szeletek.append({"p": KOZEP + Vector2(cos(sz), sin(sz)) * SUGAR * t, "m": r.randi() % 4})
+			_szeletek.append({"p": KOZEP + Vector2(cos(sz), sin(sz)) * SUGAR * t, "m": r.randi() % 8})
 		for i in 40:
 			_rendez()
 	create_tween().tween_property(self, "_a", 1.0, 0.35)
@@ -123,25 +127,10 @@ func _sor(p: Vector2, r: float, lapos: float, c: Color) -> void:
 
 func _draw() -> void:
 	draw_texture(_bg, Vector2.ZERO)
+	for s in _szeletek:      # az árnyék balra lefelé esik, a lámpa jobbra fent van
+		_sor(s.p + Vector2(-3, 4), R, 0.8, Color(0.42, 0.42, 0.2, 0.42))
 	for s in _szeletek:
-		var p: Vector2 = s.p
-		_sor(p + Vector2(2, 3), R, 0.8, Color("a1ada6"))
-		_sor(p, R, 0.8, Color("2c6638"))
-		_sor(p + Vector2(-1, -1), R - 1.0, 0.8, Color("3f7e44"))
-		_sor(p, R - 2.0, 0.8, Color("d8e8c4"))
-		_sor(p + Vector2(-1, -1), R - 5.0, 0.8, Color("f0eeb8"))
-		# magok: négyféle elrendezés
-		for i in 6:
-			var a: float = i * TAU / 6.0 + s.m * 0.4
-			draw_rect(Rect2((p + Vector2(cos(a) * 5.0, sin(a) * 3.8)).round(), Vector2(2, 1)), Color("7a8c5a") if (i + s.m) % 3 else Color("fffbe6"))
-		if s.m % 2 == 0:
-			draw_rect(Rect2((p + Vector2(-6, -6)).round(), Vector2(4, 1)), Color("ffffff"))
-	# villa: négy ág, nyél lefelé
-	var v := _villa.round()
-	for x in [-6, -2, 2, 6]:
-		draw_rect(Rect2(v + Vector2(x, -4), Vector2(2, 16)), Color("b2b2bc"))
-		draw_rect(Rect2(v + Vector2(x + 1, -4), Vector2(1, 16)), Color("7c8094"))
-	draw_rect(Rect2(v + Vector2(-6, 12), Vector2(14, 5)), Color("b2b2bc"))
-	draw_rect(Rect2(v + Vector2(-4, 17), Vector2(10, 3)), Color("7c8094"))
-	draw_rect(Rect2(v + Vector2(-1, 20), Vector2(5, 160)), Color("b2b2bc"))
-	draw_rect(Rect2(v + Vector2(3, 20), Vector2(1, 160)), Color("4a4e62"))
+		var p: Vector2 = (s.p as Vector2).round() - Vector2(20, 16)
+		draw_texture_rect_region(_kepek, Rect2(p, Vector2(-40 if s.m > 3 else 40, 34)), Rect2((s.m % 4) * 40, 0, 40, 34))
+	draw_texture(_villa_kep, _villa.round() - Vector2(20, -3), Color(0.12, 0.06, 0.12, 0.32))
+	draw_texture(_villa_kep, _villa.round() - Vector2(14, 6))

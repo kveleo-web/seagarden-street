@@ -1,6 +1,6 @@
 extends Jelenet
 # Intermezzo, a keret eleje: egy másik őszi hétfő, túlzsúfolt lift az irodában. Valaki dobozban rántott húst hozott.
-# A gőze elér Bluemig, és a kép átmegy 1987-be (halasbode.gd). Szöveg nincs.
+# Bluem odanéz, beleszagol, és a kép átmegy 1987-be (halasbode.gd). Senki nem beszél.
 
 var bluem: AnimatedSprite2D
 var _emberek: Array = []
@@ -80,22 +80,98 @@ func _goz_rajz() -> void:
 			var e := absf(q - 2) * 2.0
 			_goz.draw_rect(Rect2(roundf(x - w / 2 + e + (i + q) % 3), roundf(y + q * 2), maxf(1.0, w - e * 2), 1), Color(1, 0.96, 0.86, 0.34 * (1.0 - f)))
 
+# A dobozra kattint (vagy Space): odanéz. Aztán beleszagol, és a rántott hús helyén, ugyanabban a formában
+# ott van a halasbódé sült hala; a halasbode.gd ugyanezzel a képpel indul.
+signal _tett
+var _var_tett := false
+func _unhandled_input(e: InputEvent) -> void:
+	if _var_tett and (e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)):
+		_var_tett = false
+		get_viewport().set_input_as_handled()
+		_tett.emit()
+		return
+	super._unhandled_input(e)
+
+# magától is továbbmegy, ha a játékos csak nézi
+func _var_ra(kulcs: String, t: float) -> void:
+	sugo(kulcs)
+	_var_tett = true
+	get_tree().create_timer(t, false).timeout.connect(func():
+		if _var_tett:
+			_var_tett = false
+			_tett.emit())
+	await _tett
+	sugo("")
+
+func _kep(ut: String) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = load(ut)
+	s.centered = false
+	s.modulate.a = 0.0
+	_kozel.add_child(s)
+	return s
+
+var _kozel: Node2D
+var _gozol := 0.0      # a közelképen a gőz: beszippantáskor felerősödik, és Bluem felé jön
+func _kozel_goz(n: Node2D) -> void:
+	for i in 9:
+		var f := fposmod(_t * 0.16 + i / 9.0, 1.0)
+		var x := 150.0 + (i * 53) % 170 + sin(_t * 0.7 + i * 1.7 + f * 4.0) * 9.0
+		var y := 150.0 - f * 130.0
+		var w := (10.0 + f * 34.0) * (1.0 + _gozol)
+		for q in 14:
+			var h := w * sin((q + 0.5) / 14.0 * PI)
+			for px in range(int(-h / 2.0), int(h / 2.0)):
+				var ax := int(x) + px + int(sin(q * 0.6 + _t) * 3.0)
+				var ay := int(y) + q * 2
+				if (Para.BAYER[(ay % 4) * 4 + posmod(ax, 4)] + 0.5) / 16.0 < (0.34 + 0.3 * _gozol) * sin(f * PI):
+					n.draw_rect(Rect2(ax, ay, 1, 1), Color(1, 0.97, 0.88, 0.55))
+
 func _fut() -> void:
 	Beall.hatterhang("zsongas", -22.0)
-	var tw := create_tween()
-	tw.tween_property(self, "_emel", 100.0, 1.4)
-	await var_(2.6)
-	# valaki igazít magán, összébb húzódnak
+	_kozel = Node2D.new()
+	ui.add_child(_kozel)
+	ui.move_child(_kozel, 0)
+	var hus := _kep("res://art/intermezzo/rantott_hus.png")
+	var hal := _kep("res://art/intermezzo/hal_papiron.png")
+	var goz := Node2D.new()
+	goz.visible = false
+	goz.draw.connect(func(): _kozel_goz(goz))
+	_kozel.add_child(goz)
+	create_tween().tween_property(self, "_emel", 100.0, 1.4)
+	await var_(2.2)
+	# bent, a tömegben: a figurák kétszer akkorák
+	kamerat(2.0, 150.0, bluem)
+	kamera.limit_bottom = 400
+	bluem.flip_h = true
 	await setal(_emberek[0], 157, 14)
-	await var_(0.6)
+	await var_(0.4)
 	_emberek[3].flip_h = false
-	await var_(0.7)
-	create_tween().tween_property(self, "_goz_x", 12.0, 2.0)
-	await var_(1.8)
+	create_tween().tween_property(self, "_goz_x", 12.0, 1.4)      # a gőz eléri Bluemet
+	await var_(1.0)
+	jelek.append(kepernyo(Vector2(226, 164)))
+	await _var_ra("sug_doboz", 9.0)
+	jelek.clear()
+	goz.visible = true
+	var tw := create_tween()
+	tw.tween_property(hus, "modulate:a", 1.0, 0.45)
+	await tw.finished
+	var ujra := func(): goz.queue_redraw()
+	get_tree().process_frame.connect(ujra)
+	await var_(0.9)
+	await _var_ra("sug_szag", 9.0)
+	# beleszagol: a lift zaja eltompul, a kép melegszik, a hús hallá válik
 	Beall.hatterhang("", 0)
-	create_tween().tween_property(_meleg, "color", Color(1.18, 0.96, 0.72), 3.0)
-	for f in _emberek + _mogott:
-		create_tween().tween_property(f, "modulate", Color(0.4, 0.32, 0.36), 3.0)
-	await var_(3.0)
-	Beall.hang("harsanas", -6.0)
+	create_tween().tween_property(self, "_gozol", 1.0, 1.2)
+	create_tween().tween_property(hus, "modulate", Color(1.12, 1.0, 0.84), 1.2)
+	await var_(1.1)
+	Beall.hatterhang("plaza", -26.0)
+	var tw2 := create_tween()
+	tw2.tween_property(hal, "modulate:a", 1.0, 1.8)
+	await tw2.finished
+	var tw3 := create_tween()
+	tw3.tween_property(goz, "modulate:a", 0.0, 1.0)
+	await tw3.finished
+	get_tree().process_frame.disconnect(ujra)
+	await var_(0.6)
 	vege.emit(null)

@@ -10,6 +10,7 @@ var arnyek: Sprite2D      # anyu árnyéka a falon: akkora, amekkorának Bluem �
 var arnyek_nagy := 1.45
 
 var _kiirt := ""
+var szenya := false     # nagyi szendvicse kimaradt
 var koszont := true      # köszönt-e reggel a sarki néninek
 var csendes := false     # az oviban már sikerült elmondania: itt nincs mit helyre tenni
 var szavak: Array = []   # amit Bluem a FLIDA-ban észrevett
@@ -33,16 +34,20 @@ func _ready() -> void:
 	Beall.hatterhang("csepp", -8.0)
 	Beall.hatterhang("eso", -22.0, true)
 	hely(362, 412, _huto, false, false, Vector2(388, 126))
-	hely(298, 342, _konyv, false, true, Vector2(314, 170))
+	rejtett(298, 342, _konyv, Rect2(294, 172, 40, 20))
 	hely(238, 290, _salata, false, false, Vector2(264, 152))
 	if "w_piros" in szavak:
-		hely(196, 211, func(): await mond(bluem, "h_labas"), false, false, Vector2(180, 124))
+		rejtett(196, 211, func(): await mond(bluem, "h_labas"), Rect2(160, 126, 40, 22))
 	radio = Radio.new()
 	radio.skala = Rect2(223, 139, 9, 4)
 	radio.hol = Vector2(240, 124)
 	radio.z_index = 9
 	add_child(radio)
-	hely(212, 236, func(): radio.kapcsol(), false, false, Vector2(226, 130))
+	rejtett(212, 236, func(): radio.kapcsol(), Rect2(206, 134, 30, 18))
+	if szenya:           # amit nagyi az ülésre tett, este itt van az asztalon
+		var sz := hatter(load("res://art/fejezet1/szendvics_asztalon.png"), 1, -9)
+		sz.position = Vector2(227, 179)
+		sz.modulate = Color(0.95, 0.88, 0.8)
 	hely(180, 195, _beszelget, true, true, Vector2(124, 114))
 	_indul()
 
@@ -58,7 +63,7 @@ func _process(delta: float) -> void:
 		return
 	var k := "sug_jar" if bluem.position.x > 416 else ""
 	for h in helyek:
-		if not h.erint and not (h.egyszer and h.volt) and bluem.position.x >= h.x0 and bluem.position.x <= h.x1:
+		if not h.ter.has_area() and not h.erint and not (h.egyszer and h.volt) and bluem.position.x >= h.x0 and bluem.position.x <= h.x1:
 			k = "sug_megnez"
 	if k != _kiirt:
 		_kiirt = k

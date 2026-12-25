@@ -8,7 +8,7 @@ signal vege(eredmeny)
 # figuralapok: [SpriteFrames, képkocka-magasság, a láb sora, a figura magassága]
 const GYEREK := 48
 const FELNOTT := 64
-const NAGY := 96   # a közelebbi szobák nagyobb figurái (tools/figurak_nagy.js)
+const NAGY := 96   # a közelebbi szobák nagyobb figurái (tools/figurak.js)
 const ALAK := {
 	"bluem": ["res://art/fejezet1/bluem_ovis.tres", GYEREK],
 	"ovis_a": ["res://art/fejezet1/ovis_a.tres", GYEREK],
@@ -28,6 +28,7 @@ const ALAK := {
 	"kollega": ["res://art/fejezet1/kollega.tres", FELNOTT],
 	"elado": ["res://art/fejezet1/elado.tres", FELNOTT],
 	"or_arny": ["res://art/fejezet1/or_arny.tres", 160, 130, 48.0 * 1.36],
+	"apu_arny": ["res://art/fejezet1/apu_arny.tres", 160, 130, 48.0 * 1.36],
 	"anyu_nagy": ["res://art/fejezet1/anyu_nagy.tres", NAGY, 84, 48.0],
 	"bluem_nagy": ["res://art/fejezet1/bluem_nagy.tres", NAGY, 52, 32.0],
 }
@@ -357,7 +358,7 @@ func _process(delta: float) -> void:
 			_nyomva = -1.0
 		elif get_viewport().get_mouse_position().distance_to(_nyomas_hely) > 10.0 or (_cel < 0.0 and _celhely.is_empty()):
 			var mx: float = vilag(get_viewport().get_mouse_position()).x
-			_celhely = hely_itt(mx)
+			_celhely = hely_itt(Vector2(mx, -99))
 			_cel = clamp(mx, _xmin, _xmax)
 	if abs(irany) > 0.1:
 		_cel = -1.0
@@ -409,7 +410,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		# kattintás egy helyre: odasétál, és ott magától megnézi; lenyomva tartva követi az egeret
 		var x: float = vilag(e.position).x
-		_celhely = hely_itt(x)
+		_celhely = hely_itt(vilag(e.position))
+		if not _celhely.is_empty() and _celhely.ter.has_area():
+			x = clampf(x, _celhely.x0 + 3.0, _celhely.x1 - 3.0)
 		_nyomva = 0.0
 		_nyomas_hely = e.position
 		if not _celhely.is_empty() and jatekos.position.x >= _celhely.x0 and jatekos.position.x <= _celhely.x1:
@@ -427,9 +430,12 @@ func _unhandled_input(e: InputEvent) -> void:
 var _celhely := {}
 var _nyomva := -1.0
 var _nyomas_hely := Vector2.ZERO
-func hely_itt(x: float) -> Dictionary:
+func hely_itt(v: Vector2) -> Dictionary:
+	for h in helyek:      # a rejtett dolgok csak akkor, ha tényleg rájuk kattint
+		if h.ter.has_area() and not h.erint and not (h.egyszer and h.volt) and h.ter.has_point(v):
+			return h
 	for h in helyek:
-		if not h.erint and not (h.egyszer and h.volt) and x >= h.x0 and x <= h.x1:
+		if not h.ter.has_area() and not h.erint and not (h.egyszer and h.volt) and v.x >= h.x0 and v.x <= h.x1:
 			return h
 	return {}
 
@@ -446,7 +452,13 @@ func _hely(h: Dictionary) -> void:
 # jel: e fölé a pont fölé kerül a kis nyíl (világkoordináta)
 var jelek: Array = []      # nyilak olyan jelenetben, ahol Bluem nem sétál (képernyő-koordináta)
 func hely(x0: float, x1: float, fn: Callable, erint := false, egyszer := false, jel := Vector2.ZERO) -> void:
-	helyek.append({"jel": jel if jel != Vector2.ZERO else Vector2((x0 + x1) / 2.0, 140.0), "x0": x0, "x1": x1, "fn": fn, "erint": erint, "egyszer": egyszer, "volt": false})
+	helyek.append({"jel": jel if jel != Vector2.ZERO else Vector2((x0 + x1) / 2.0, 140.0), "x0": x0, "x1": x1, "fn": fn, "erint": erint, "egyszer": egyszer, "volt": false, "ter": Rect2()})
+
+# Rejtett lehetőség: nincs nyíl, nincs súgó, nincs gomb Bluem feje fölött (Virág, 2026-12-25: „csomó minden ne legyen obvious”).
+# ter: a tárgy helye a képen; fölötte az egér kézre vált, billentyűvel ott állva a Space működik.
+func rejtett(x0: float, x1: float, fn: Callable, ter: Rect2, egyszer := false) -> void:
+	hely(x0, x1, fn, false, egyszer)
+	helyek[-1].ter = ter
 
 # Várakozás egy gombnyomásra (Space / A / kattintás).
 signal _nyomas

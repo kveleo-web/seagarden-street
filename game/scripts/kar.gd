@@ -42,11 +42,23 @@ func beallit(tukor: bool, v: Vector2, k: Vector2, ny: Vector2, vast := 1.0) -> v
 func _pont(p: Vector2) -> Vector2:
 	return hova.round() + (Vector2(200.0 - p.x, p.y) if tukrozve else p)
 
+# négyszög, akkor is érvényes, ha a kar mozgás közben egészen összecsukódik
+func _negy(p: PackedVector2Array, c: Color) -> void:
+	var h := Geometry2D.convex_hull(p)
+	if h.size() < 4:
+		return
+	h.remove_at(h.size() - 1)
+	var t := 0.0
+	for i in h.size():
+		t += h[i].cross(h[(i + 1) % h.size()])
+	if absf(t) > 2.0:
+		draw_colored_polygon(h, c)
+
 func _szar(a: Vector2, b: Vector2, ra: float, rb: float, c: Color, el := Vector2.ZERO) -> void:
 	var n := (b - a).normalized().orthogonal()
 	a += el
 	b += el
-	draw_colored_polygon(PackedVector2Array([a + n * ra, b + n * rb, b - n * rb, a - n * ra]), c)
+	_negy(PackedVector2Array([a + n * ra, b + n * rb, b - n * rb, a - n * ra]), c)
 
 func _draw() -> void:
 	var cs := _pont(CSUKLO)
@@ -60,12 +72,12 @@ func _draw() -> void:
 	var n := (ko - cs).normalized().orthogonal()
 	if n.y > 0.0:
 		n = -n                             # n fölfelé mutat
-	draw_colored_polygon(PackedVector2Array([sz[0], ko + n * rk, ko - n * rk, sz[1]]), ALSO)
+	_negy(PackedVector2Array([sz[0], ko + n * rk, ko - n * rk, sz[1]]), ALSO)
 	var f0: Vector2 = sz[0]
 	var f1: Vector2 = sz[0].lerp(sz[1], 0.62)
-	draw_colored_polygon(PackedVector2Array([f0, ko + n * (rk - 1.0), ko - n * rk * 0.2, f1]), KOZEP)
+	_negy(PackedVector2Array([f0, ko + n * (rk - 1.0), ko - n * rk * 0.2, f1]), KOZEP)
 	draw_circle(ko + n * rk * 0.38, rk * 0.6, KOZEP)
-	draw_colored_polygon(PackedVector2Array([f0, ko + n * (rk - 1.0), ko + n * (rk - 2.5), sz[0].lerp(sz[1], 0.16)]), FENY)
+	_negy(PackedVector2Array([f0, ko + n * (rk - 1.0), ko + n * (rk - 2.5), sz[0].lerp(sz[1], 0.16)]), FENY)
 	# a kardigán virágai a karral együtt mozognak
 	for v in [[0.22, 0.35], [0.45, -0.15], [0.62, 0.45], [0.82, 0.05], [0.95, -0.5]]:
 		var fel: Vector2 = sz[0].lerp(sz[1], 0.5).lerp(ko, v[0]) + n * lerpf(19.0, rk, v[0]) * v[1]

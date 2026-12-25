@@ -38,11 +38,10 @@ A festői stílus marad. A meghittség itt nem édes, hanem meleg, és alatta fe
 
 ## Ami elkészült (2026-12-25)
 
-Lift → halasbódé → folyosó, a demó végén. A falatokat a játékos eszi meg (Space), választás nincs. A beszéd érthető, falatonként egy mondat (Virág, 2026-12-25): apu a forma-1-re akar hazaérni, a homokvár elmarad.
+Lift → halasbódé → folyosó, a demó végén. A liftben Bluem odanéz a dobozra, beleszagol, és a rántott hús hallá válik. Az asztalnál maga választ a hal, a kovászos uborka és a sör habja közül; apu árnyéka közben démonná nő, a falatok visszaszorítják, a nagyképen pedig apu démonból zsugorodik emberré. A beszéd érthető, falatonként egy mondat (Virág, 2026-12-25): apu a forma-1-re akar hazaérni, a homokvár elmarad.
 
 ## Nyitott
 
-- A sörhab megkóstolása még nem játszható.
 - Bluem maszatos arca nem látszik (a kis figuráknak nincs arca).
 
 ## Amit Virág mondott a strandról (2026-12-25)

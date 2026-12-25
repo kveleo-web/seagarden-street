@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=26 format=3]
+[gd_resource type="SpriteFrames" load_steps=36 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fejezet1/bluem_ovis.png" id="1_sheet"]
 
@@ -98,6 +98,46 @@ region = Rect2(1056, 0, 48, 48)
 atlas = ExtResource("1_sheet")
 region = Rect2(1104, 0, 48, 48)
 
+[sub_resource type="AtlasTexture" id="A_24"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1152, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="A_25"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1200, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="A_26"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1248, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="A_27"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1296, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="A_28"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1344, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="A_29"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1392, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="A_30"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1440, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="A_31"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1488, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="A_32"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1536, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="A_33"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1584, 0, 48, 48)
+
 [resource]
 animations = [{
 "frames": [{
@@ -109,6 +149,46 @@ animations = [{
 }],
 "loop": true,
 "name": &"idle",
+"speed": 100.0
+}, {
+"frames": [{
+"duration": 160.0,
+"texture": SubResource("A_32")
+}, {
+"duration": 120.0,
+"texture": SubResource("A_33")
+}],
+"loop": true,
+"name": &"kinez",
+"speed": 100.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("A_24")
+}, {
+"duration": 10.0,
+"texture": SubResource("A_25")
+}, {
+"duration": 10.0,
+"texture": SubResource("A_26")
+}, {
+"duration": 10.0,
+"texture": SubResource("A_27")
+}, {
+"duration": 10.0,
+"texture": SubResource("A_28")
+}, {
+"duration": 10.0,
+"texture": SubResource("A_29")
+}, {
+"duration": 10.0,
+"texture": SubResource("A_30")
+}, {
+"duration": 10.0,
+"texture": SubResource("A_31")
+}],
+"loop": true,
+"name": &"maszo",
 "speed": 100.0
 }, {
 "frames": [{
