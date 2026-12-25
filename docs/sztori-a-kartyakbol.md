@@ -40,23 +40,23 @@ Minden kártyán két gomb van: kimondod, vagy lenyeled. A játék nem ítél, c
 
 **A munka.** Multinál dolgozik, Major Incident Manager. Este tizenegykor csörög az ügyelet, a pótlék a reagálásért jár, nem az alvásért. Közben „pedáns munkaerőnek” skatulyázzák. Leordítja a többieket a meetingeken, rácsapja az ajtót egy kollégára, és retteg, hogy „toxikus” lett a neve a szakmában.
 
-**A kollégák.** Viki munkaidőben kenyeret dagaszt, fociedzésre és nemzetiségi gyűlésre jár, és ezt mindenki szereti. Ő egy órát sem mer elkérni. Dóra rövidet iszik a hideg repülőn, és Mounjaro mellett nyomja a hambit. Asztrid a hibátlan huszonhét éves, aki egy vessző miatt két napig bocsánatot kér.
+**A kollégák.** Zsuzsi munkaidőben kenyeret dagaszt, fociedzésre és nemzetiségi gyűlésre jár, és ezt mindenki szereti. Ő egy órát sem mer elkérni. Hanna rövidet iszik a hideg repülőn, és Mounjaro mellett nyomja a hambit. Liliána a hibátlan huszonhét éves, aki egy vessző miatt két napig bocsánatot kér.
 
-**Gogger / Gogu.** A barátja (41 éves, szerény, felelősségteljes dizájner) szerez neki egy megbízást: középkori macskás pólómintát egy streamernek. A minta siker, a chat imádja. Ő meg azon gondolkodik, hogy egy internetes szubkultúra többet kapott a lelkéből, mint a kollégái vagy a családja.
+**Poggel.** A barátja (41 éves, szerény, felelősségteljes dizájner) szerez neki egy megbízást: középkori macskás pólómintát egy streamernek. A minta siker, a chat imádja. Ő meg azon gondolkodik, hogy egy internetes szubkultúra többet kapott a lelkéből, mint a kollégái vagy a családja.
 
 **A család most.** A szülők Pápán. Ő Pesten olyan idegen, „mint egy Holdra szállt majom”. A lakáson ott a szülők haszonélvezeti joga: negyvenkét évesen is „kitartott gyerek”. A barátja családja nem bírja. Krampusz, a kutya: szövettan nélkül leégetett daganat, apa hitt a kontár dokinak, ő meg ott maradt a dühével.
 
 **A tárgyak.** A meg nem újított jogsi, 17 éve. A két mérettel kisebb nadrág „nyárra”. A zongora hét év után, egy hang nélkül. A niche parfümök mint kapaszkodó (salted coconut). A koreai bőrápolás. A Reddit éjjel.
 
-## A Bence-szál (a felnőttkor gerince)
+## A Márk-szál (a felnőttkor gerince)
 
 Nyolc kártya sorban, egy kollégáról, aki semmit nem tud, mégis őt dicsérik:
 
-1. Bence új tool-ja: egy HTML-fájl és egy Copilot-prompt, a quality head bólogat.
-2. Melyik fél az ügyfél: Bence hónapok óta nem tudja, ki kicsoda a saját incidensében.
-3. A lead nem tud róla: Bence a lead mögött építi az agentjeit.
-4. Név szerint: a quality head Bencének köszöni meg a jegyeket, amelyeket ő hozott rendbe.
-5. Esti javítás: este tízkor a kanapén javítja Bence kimenetét, a vacsora kihűlt.
+1. Márk új tool-ja: egy HTML-fájl és egy Copilot-prompt, a quality head bólogat.
+2. Melyik fél az ügyfél: Márk hónapok óta nem tudja, ki kicsoda a saját incidensében.
+3. A lead nem tud róla: Márk a lead mögött építi az agentjeit.
+4. Név szerint: a quality head Márknak köszöni meg a jegyeket, amelyeket ő hozott rendbe.
+5. Esti javítás: este tízkor a kanapén javítja Márk kimenetét, a vacsora kihűlt.
 6. Megint a telefonod: a barátja már azt sem kéri, hogy tegye le.
 7. Toborzós üzenet: egy másik cégtől azt írják, ott a minőség mindenkinek a dolga.
 8. A levél: kész a felmondás, csak a küldés gomb hiányzik.
@@ -85,6 +85,6 @@ Van kb. 40 általánosabb, második személyben írt kártya, amelyek nem Virág
 
 ## Amire egy új projektben figyelni kell
 
-- A felismerhető kollégák (Bence, Viki, Dóra, Edit, Asztrid, Gogger/Gogu) azonosító részleteit nyilvánosság előtt át kell írni. A Mounjaro-részletről külön döntés kell.
+- A kollégák nevei ebben a leírásban álnevek (Márk, Zsuzsi, Hanna, Liliána, Poggel). A többi azonosító részletük nyilvánosság előtt még átírandó. A Mounjaro-részletről külön döntés kell.
 - Pápa, a G.A.P. és a Bethlen tér valódi helyek. Ha a főszereplő távolabb kerül tőled, ezek is cserélhetők.
 - A kártyák szövegei a te saját szövegeid. Új játékmenetben is maradjanak a te hangodon.
