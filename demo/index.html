@@ -337,7 +337,7 @@ buttons();paper.style.cursor=shown?'default':eraser?'cell':'crosshair'}
 function segment(s,a,b){
 pen.globalCompositeOperation=s.erase?'destination-out':'source-over'
 pen.fillStyle='#322037'
-let n=Math.max(1,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1]))),w=s.erase?11:b[2]>11?2:1
+let n=Math.max(1,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1]))),w=s.erase?11:b[2]>11?5:3
 for(let i=0;i<=n;i++)pen.fillRect(Math.floor(a[0]+(b[0]-a[0])*i/n)-Math.floor(w/2),Math.floor(a[1]+(b[1]-a[1])*i/n)-Math.floor(w/2),w,w)}
 function repaint(){pen.clearRect(0,0,paper.width,paper.height);for(let s of strokes)s.points.forEach((v,i)=>segment(s,s.points[i-1]||v,v));sync()}
 function mark(e){let b=paper.getBoundingClientRect(),v=[(e.clientX-b.left)*paper.width/b.width,(e.clientY-b.top)*paper.height/b.height,e.pointerType==='pen'?3+12*e.pressure:7];let p=active.points;segment(active,p.at(-1)||v,v);p.push(v)}
