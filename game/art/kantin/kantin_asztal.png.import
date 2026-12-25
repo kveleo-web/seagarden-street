@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0t48qa0y5kgq"
-path="res://.godot/imported/asztal.png-e87b649ccd91d59ab445b56e707fe227.ctex"
+uid="uid://ccah5uuelx2kq"
+path="res://.godot/imported/kantin_asztal.png-7f2d1c804329a7304a0b782302f80593.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/kantin/asztal.png"
-dest_files=["res://.godot/imported/asztal.png-e87b649ccd91d59ab445b56e707fe227.ctex"]
+source_file="res://art/kantin/kantin_asztal.png"
+dest_files=["res://.godot/imported/kantin_asztal.png-7f2d1c804329a7304a0b782302f80593.ctex"]
 
 [params]
 

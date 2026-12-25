@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8s6ihr7l5n7l"
-path="res://.godot/imported/hatter.png-1eab010f517e83282f17670a10f8e661.ctex"
+uid="uid://dnvdpnh5e7wjd"
+path="res://.godot/imported/kantin_uj.png-c3bc65be38a9a4e0cbcc0ac09d6f2c6a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/kantin/hatter.png"
-dest_files=["res://.godot/imported/hatter.png-1eab010f517e83282f17670a10f8e661.ctex"]
+source_file="res://art/kantin/kantin_uj.png"
+dest_files=["res://.godot/imported/kantin_uj.png-c3bc65be38a9a4e0cbcc0ac09d6f2c6a.ctex"]
 
 [params]
 

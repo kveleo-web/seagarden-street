@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – Új kantin, új átcsúszás, esti kék autós képek
+
+- **Mit:** a kantin a többi helyszín stílusában: üvegfal esős várossal, őszi fák, narancs lámpák, zöldeskék pult, kollégák az ablaknál. Bluem oldalról ül az asztalnál (felnőtt figura, új `ul` mozdulat). A terem falatonként sötétedik. Az utolsó falatnál minden elsötétül, csak Bluem és az esős ablaktábla marad, az uborkaszeletek felszállnak, a kép az ablakba közelít, abból lesz a szélvédő. A szélvédő és a kocsis táj esti kék, a féklámpa piros maradt.
+- **Miért:** Virág referenciái (A Space for the Unbound: szoba a sötétben; Kathy Rain 2: színes fények). Az „ablakból szélvédő” döntés megmaradt.
+- **Nyom:** `game/art/kantin/kantin_uj.png`, `kantin_asztal.png`, `bluem_ul_*.png` (Pixelwright), `game/scripts/kantin.gd`, `ablak.gd`, `auto.gd`, `game/shaders/sotet.gdshader`, `ablaktorlo.gdshader`. A régi háttér és az asztal vízfénye kikerült.
+- **Ellenőrzés:** böngészőben a kezdőképtől a FLIDA-ig végignézve, hiba nélkül. Javítva: a szélvédő eddig áttűnés nélkül ugrott be, mert a shader felülírta az átlátszóságot. A falatokat még nem a játékos adja.
+
 ## 2026-12-25 – A pláza újra: sötét folyosó, világító BOMIDO, naplemente a kijáratnál
 
 - **Mit:** új, széles plázaháttér: mozgólépcső, bezárt Möblus egy égve hagyott lámpával, a kivilágított BOMIDO korall plakáttal, a kijáratnál naplemente. A tesztereken itt mindegyiknek van kártyája. A padló tükröz, Bluem fénye a helyhez igazodik, néha elmegy egy-egy járókelő. Mindhárom vég az új helyekhez igazítva.

@@ -1,41 +1,6 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://scripts/kantin.gd" id="1"]
-[ext_resource type="Texture2D" path="res://art/kantin/hatter.png" id="2"]
-[ext_resource type="Texture2D" path="res://art/kantin/asztal.png" id="3"]
-[ext_resource type="Texture2D" path="res://art/kantin/bluem_ul_0.png" id="4"]
-[ext_resource type="Shader" path="res://shaders/vizfeny.gdshader" id="5"]
-[ext_resource type="Script" path="res://scripts/levelek.gd" id="6"]
-
-[sub_resource type="ShaderMaterial" id="viz"]
-shader = ExtResource("5")
-shader_parameter/erosseg = 0.0
 
 [node name="Kantin" type="Node2D"]
 script = ExtResource("1")
-
-[node name="Hatter" type="Sprite2D" parent="."]
-texture = ExtResource("2")
-centered = false
-
-[node name="Levelek" type="Node2D" parent="."]
-script = ExtResource("6")
-
-[node name="Asztal" type="Sprite2D" parent="."]
-texture = ExtResource("3")
-centered = false
-
-[node name="Vizfeny" type="ColorRect" parent="."]
-material = SubResource("viz")
-offset_left = 132.0
-offset_top = 204.0
-offset_right = 310.0
-offset_bottom = 234.0
-mouse_filter = 2
-
-[node name="Bluem" type="Sprite2D" parent="."]
-position = Vector2(200, 177)
-texture = ExtResource("4")
-centered = false
-
-[node name="Szin" type="CanvasModulate" parent="."]

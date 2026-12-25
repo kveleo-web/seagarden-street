@@ -26,10 +26,15 @@ float utolso(vec2 p, vec2 pv) {
 	return -1000.0;
 }
 
+varying vec4 szinezes;   // a Sprite2D modulate-je: enélkül nem működne az áttűnés és a kékítés
+void vertex() { szinezes = COLOR; }
+
 void fragment() {
 	vec2 p = floor(UV * vec2(480.0, 270.0));
 	float l = max(utolso(p, p1), utolso(p, p2));
 	float a = l < -999.0 ? 1.0 : clamp((ido - l) / vissza, 0.0, 1.0);
 	float r = fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
 	COLOR = r < a ? texture(TEXTURE, UV) : texture(tiszta, UV);
+	float voros = step(COLOR.g * 1.7, COLOR.r) * step(0.4, COLOR.r);   // a féklámpák nem kékülnek
+	COLOR *= vec4(mix(szinezes.rgb, vec3(1.0), voros), szinezes.a);
 }

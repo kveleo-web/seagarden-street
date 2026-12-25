@@ -5,8 +5,10 @@ extends Jelenet
 
 func _ready() -> void:
 	super._ready()
-	hatter(load("res://art/fejezet1/auto_taj.png"), 2)
+	# esti kék táj, a kocsi színe megmarad
+	hatter(load("res://art/fejezet1/auto_taj.png"), 2).modulate = Color(0.55, 0.68, 0.95)
 	var kocsi := hatter(load("res://art/fejezet1/auto_kocsi.png"), 2, 0)
+	kocsi.modulate = Color(0.95, 0.9, 0.95)
 	add_child(Hatas.uj("eso", [Rect2(0, -4, 480, 274)], 150, [Color(0.78, 0.84, 0.82, 0.35), Color(0.9, 0.94, 0.92, 0.25), Color(0.6, 0.68, 0.66, 0.4)]))
 	Beall.hatterhang("motor", -10.0)
 	Beall.hatterhang("eso", -14.0, true)
