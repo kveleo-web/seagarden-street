@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 · Új fejezet ötlete: a tánccsoport
+
+- **Mit:** `docs/fejezetek/05-tancora.md`: Virág története a rosszul kiküldött mailről és a vidéki táncórákról, két kártyájával összevetve, játékjavaslattal és négy kérdéssel.
+- **Miért:** Virág kérte. A játék közepe: a lányok az ajtóban álló anyut nézik, nem Bluemet.
+- **Nyom:** csak jegyzet, még nincs megépítve.
+- **Ellenőrzés:** a tények Virág üzenetéből és a kártyákról valók; a javaslatok meg vannak jelölve.
+
 ## 2026-12-25 · Kedves és nyomasztó apróságok mindenhova
 
 - **Mit:** új piszkálható vagy magától élő részletek.

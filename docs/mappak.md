@@ -68,3 +68,4 @@
 - `game/scripts/targy.gd`, `rajz.gd`, `mutatvany.gd`, `piszka.gd`: megpiszkálható apróságok, sétálós és álló jelenetekben.
 - `game/shaders/elfeny.gdshader`: élfény a fényforrás felőli szélen; a jelenetek a `fenyforras()` hívással adják meg a fényeket (`jelenet.gd`).
 - `docs/fejezetek/04-otletek-kirakat.md`: közös ötletelés a 3. fejezethez.
+- `docs/fejezetek/05-tancora.md`: a tánccsoport fejezete, ötletlap kérdésekkel.
