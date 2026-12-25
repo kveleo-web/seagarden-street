@@ -657,6 +657,8 @@ export class Engine {
     this.hotspots = [];
     this.reflectY = null;
     this.caustics = 0;
+    this.tension = 0;
+    this.flicker = 0;
     this.paused = false;
     this.inMenu = false;
     this.fullscreenMode = false;
@@ -686,6 +688,8 @@ export class Engine {
     this.hotspots = [];
     this.reflectY = null;
     this.caustics = 0;
+    this.tension = 0;
+    this.flicker = 0;
     this.fullscreenMode = false;
     this.hintKey = "";
     this.hint = "";
@@ -1157,6 +1161,31 @@ export class Engine {
           ctx.fillRect(hx, hy, 1, 1);
           ctx.restore();
         }
+      }
+
+      if (this.flicker > 0.01) {
+        ctx.save();
+        ctx.fillStyle = `rgba(10,16,24,${Math.min(0.9, this.flicker * 0.42).toFixed(3)})`;
+        ctx.fillRect(0, 0, VW, VH);
+        ctx.restore();
+      }
+      if (this.tension > 0.01) {
+        const pulse = this.tension * (1 + 0.06 * Math.sin(this.time * 2.4));
+        const bands = [
+          [10, 0.24],
+          [22, 0.15],
+          [38, 0.09],
+          [56, 0.05],
+        ];
+        ctx.save();
+        for (const [b, baseA] of bands) {
+          ctx.fillStyle = `rgba(12,18,28,${Math.min(0.58, baseA * pulse).toFixed(3)})`;
+          ctx.fillRect(0, 0, VW, b);
+          ctx.fillRect(0, VH - b, VW, b);
+          ctx.fillRect(0, b, b, VH - b * 2);
+          ctx.fillRect(VW - b, b, b, VH - b * 2);
+        }
+        ctx.restore();
       }
 
       this._drawBubbles(ctx);

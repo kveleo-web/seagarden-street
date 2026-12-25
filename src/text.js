@@ -39,7 +39,7 @@ export const TEXT = {
   hint_next: ["Space / kattintás", "Space / click"],
   hint_pause: ["Esc: menü", "Esc: menu"],
   hint_kantin: ["Space / kattintás: falat", "Space / click: bite"],
-  hint_drive: ["→ / Space: gáz · ↑: duda", "→ / Space: drive · ↑: horn"],
+  hint_drive: ["→ / Space: lassan előre", "→ / Space: creep forward"],
   hint_flida_tray: ["← → / kattintás: tégely", "← → / click: jar"],
   hint_focus: ["Space: fókusz", "Space: focus"],
   hint_rest: ["Space: pihenés", "Space: rest"],
@@ -55,10 +55,12 @@ export const TEXT = {
   l_t2: ["Kávé van, csoda nincs.", "Coffee's hot. Miracles are out."],
   l_t3: ["Este itt vagyok.", "I'll be here tonight."],
   l_t_extra: ["Ha jön a HTML-es fiú, ne öld meg.", "If the HTML guy shows up, don't kill him."],
-  l_t_extra2: ["Poggel írt megint. A macska eladta a fél raktárat.", "Poggel messaged again. The cat sold half the stock."],
+  l_t_extra2: ["Este főzök valamit. Csak gyere haza.", "I'll cook tonight. Just come home."],
   l_piano_t: ["Hét éve most szólt először.", "First sound in seven years."],
-  l_cat_t: ["A chat még mindig kéri a kettes számút.", "Chat's still asking for part two."],
-  l_cat_b: ["Hétfő van. Most incidens van.", "It's Monday. Incidents first."],
+  l_cat_t: ["Megint nézed a chatet?", "Watching the chat again?"],
+  l_cat_b: ["Egy fillért nem dobtam be. Be se írtam soha.", "Never tipped once. Never even typed in chat."],
+  l_cat_t2: ["Attól még a te macskád van rajtuk.", "Still your cat on their backs."],
+  l_cat_b2: ["Lehet, hogy be kéne köszönnöm.", "Maybe I should say hi."],
   l_jogsi_b: ["Majd megújítom. Valamikor.", "I'll renew it. Eventually."],
   l_perf_t: ["Tenger?", "Sea?"],
   l_jeans_b: ["Júliusban jó lesz.", "By July."],
@@ -68,28 +70,35 @@ export const TEXT = {
   l_b_p3_2: ["Maradjunk.", "Let's stay."],
   l_t_p3_extra: ["Kérsz még mézet?", "More honey?"],
   l_b_p3_extra: ["Aha.", "Yeah."],
+  l_phone_title: ["MUNKATELEFON · 07:12", "WORK PHONE · 07:12"],
+  l_phone_p1: ["ÜGYELET 23:14 · INC-4082", "ON-CALL 23:14 · INC-4082"],
+  l_phone_p1_sub: ["lezárva: 00:48", "resolved: 00:48"],
+  l_phone_draft_subj: ["Piszkozatok · Felmondás", "Drafts · Resignation"],
+  l_phone_draft_body: ["Szia, a hónap végén…", "Hi, at the end of the month…"],
+  l_phone_send: ["Küldés", "Send"],
+  l_phone_mom: ["Anyu · 1 olvasatlan", "Mom · 1 unread"],
+  l_phone_mom_msg: ["21:40 · Ha ráérsz, csörögj vissza.", "21:40 · Call back when free."],
 
   // --- Utca · plakát ---
   u_flyer_tear: ["Lehet, hogy pénteken.", "Maybe Friday."],
 
   // --- Iroda · hétfő (Marci, Nóra, Klára, Zsófi!) ---
   i_nora_opt: ["Optimalizálás", "Optimize"],
-  i_nora_1: ["12:24. Optimalizálta a napomat.", "12:24. It optimized my whole day."],
-  i_nora_b: ["A szendvicsed is tudja?", "Does your sandwich know?"],
-  i_nora_2: ["…12:26. Rohannom kell.", "…12:26. Gotta run."],
+  i_nora_1: ["12:24. Kész a nap.", "12:24. Day's done."],
+  i_nora_b: ["A szendvicsed?", "Your sandwich?"],
+  i_nora_2: ["…12:26. Megyek.", "…12:26. Gotta run."],
 
-  i_klara_1: ["Milyen a mai?", "How's today's?"],
-  i_klara_b: ["…Jó a fény.", "…Nice light."],
-  i_klara_2: ["Ugye? Ma salátát eszem.", "Right? Eating salad today."],
+  i_klara_1: ["Ez vagy az előző?", "This one or the last?"],
+  i_klara_b: ["…Mindegy.", "…Either."],
+  i_klara_2: ["Király. Kiteszem.", "Great. Posting it."],
 
   i_zsofi_ask: ["Kérdés küldése", "Send prompt"],
-  i_zsofi_tag: ["Címke megnézése", "Flip care tag"],
   i_zsofi_q: ["> Hány fokon mossam a kék pulcsit?", "> What temp for a blue sweater?"],
   i_zsofi_a: ["30°C.", "30°C."],
   i_zsofi_ai_long: ["Mosási javaslat: 30°C, kímélő program.", "Wash recommendation: 30°C, gentle cycle."],
-  i_zsofi_1: ["Zseniális ez a cucc.", "This thing is genius."],
-  i_zsofi_b: ["…Van rajta címke.", "…There's a tag inside."],
-  i_zsofi_2: ["Ja, tényleg.", "Oh, right."],
+  i_zsofi_1: ["Megmondta. Zseni.", "Told me. Genius."],
+  i_zsofi_b: ["…Benne van.", "…It's inside."],
+  i_zsofi_2: ["Á, tényleg.", "Oh, right."],
 
   i_marci_who: ["Ügyfél? Nem tudom, nézd meg a ticketben.", "Client? Dunno, check the ticket."],
   i_marci_1: ["Hozzányúltál?", "Did you touch it?"],
@@ -102,11 +111,15 @@ export const TEXT = {
   i_marci_reply_sharp: ["Akkor írj másikat.", "Write your own then."],
   i_marci_after_sharp: ["…Oké.", "…Okay."],
   i_marci_after_silent: ["Na jó.", "Whatever."],
+  i_marci_praise: ["Köszi Marci, szuper gyors volt! — Quality", "Thanks Marci, super fast fix! — Quality"],
 
-  // --- Átcsúszás · 1988 hátsó ülés suttogások ---
-  car_w1: ["…határnál sor van…", "…queue at the border…"],
-  car_w2: ["…aludj még, Bluem…", "…keep sleeping, Bluem…"],
-  car_w3: ["…itt már látszik a tábla.", "…there's the sign."],
+  // --- Átcsúszás · 1988 határátkelő ---
+  car_w1: ["…a sor még áll…", "…queue's still stopped…"],
+  car_w2: ["…ne nézz ki, Bluem…", "…don't look out, Bluem…"],
+  car_w3: ["…készítsd az útlevelet.", "…get the passports ready."],
+  car_stop: ["…állj meg.", "…stop here."],
+  car_g1: ["Reisepass.", "Reisepass."],
+  car_g2: ["Gepäck?", "Gepäck?"],
 
   // --- FLIDA, 1988 ---
   f_c1: ["Erdbeer-Schaumbad", "Erdbeer-Schaumbad"],
@@ -192,7 +205,7 @@ export const TEXT = {
   bada_foam: ["Brrr!", "Brrr!"],
 };
 
-const NON_DRAFT_PREFIX = /^(title|subtitle|menu_|opt_|sc_|hint_|end_|f_c[123]|f_cap_|f_o[123]|f_a[45]|f_sneeze|car_w|tile_|bada_murmur_|bada_foam|bada_mama|i_nora_opt|i_zsofi_ask|i_zsofi_tag|i_zsofi_ai_long|i_zsofi_[qa])/;
+const NON_DRAFT_PREFIX = /^(title|subtitle|menu_|opt_|sc_|hint_|end_|f_c[123]|f_cap_|f_o[123]|f_a[45]|f_sneeze|car_w|car_g|car_stop|tile_|bada_murmur_|bada_foam|bada_mama|i_nora_opt|i_zsofi_ask|i_zsofi_ai_long|i_zsofi_[qa]|i_marci_praise|l_phone_)/;
 
 export function getText(key, lang = "hu") {
   const entry = TEXT[key];

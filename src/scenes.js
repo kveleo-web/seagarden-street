@@ -4,6 +4,7 @@ import { runTimingBeat } from "./timing.js";
 import { sound } from "./audio.js";
 import {
   openPoggelScreen,
+  openWorkPhoneScreen,
   openPianoScreen,
   openJogsiScreen,
   openBomidoFocusScreen,
@@ -179,12 +180,22 @@ export async function sceneLakasReggel(engine) {
   let crowT = 0; // >0 while hopping crow visits windowsill
   let perfumeHits = 0;
   let terrenceVisits = 0;
+  let doorChecked = false;
 
-  engine.overlays.push((ctx, _t, phase) => {
+  engine.overlays.push((ctx, time, phase) => {
     if (phase !== "front") return;
     if (lampOff) {
       ctx.fillStyle = "rgba(18,26,42,0.34)";
       ctx.fillRect(0, 0, VW, VH);
+    }
+    // Cold-blue blinking tabletop work phone LED (quiet somatic tug)
+    ctx.fillStyle = "#18222c";
+    ctx.fillRect(284, 184, 8, 4);
+    if (Math.sin(time * 2.6) > 0.35) {
+      ctx.fillStyle = "#62b8f0";
+      ctx.fillRect(287, 185, 2, 2);
+      ctx.fillStyle = "rgba(98,184,240,0.22)";
+      ctx.fillRect(284, 182, 8, 7);
     }
     if (crowT > 0) {
       crowT = Math.max(0, crowT - 0.016);
@@ -209,13 +220,13 @@ export async function sceneLakasReggel(engine) {
 
   const hotspots = [
     {
-      x: 74, iy: 158, range: 36, done: false,
+      x: 74, iy: 158, range: 34, done: false,
       onUse: async () => {
         await openPianoScreen(engine);
       },
     },
     {
-      x: 185, iy: 128, range: 32, done: false,
+      x: 185, iy: 128, range: 30, done: false,
       onUse: async () => {
         sound.play("knock");
         crowT = 2.0;
@@ -223,13 +234,13 @@ export async function sceneLakasReggel(engine) {
       },
     },
     {
-      x: 248, iy: 186, range: 24, done: false,
+      x: 248, iy: 186, range: 18, clickRange: 18, done: false,
       onUse: async () => {
         await openPoggelScreen(engine);
       },
     },
     {
-      x: 266, iy: 174, range: 28, done: false,
+      x: 266, iy: 174, range: 18, clickRange: 18, done: false,
       onUse: async () => {
         terrenceVisits++;
         if (terrenceVisits === 1) {
@@ -249,7 +260,13 @@ export async function sceneLakasReggel(engine) {
       },
     },
     {
-      x: 306, iy: 158, range: 24, done: false,
+      x: 288, iy: 168, range: 18, clickRange: 18, done: false,
+      onUse: async () => {
+        await openWorkPhoneScreen(engine);
+      },
+    },
+    {
+      x: 306, iy: 158, range: 18, clickRange: 18, done: false,
       onUse: async () => {
         perfumeHits++;
         bluem.flip = false;
@@ -269,7 +286,7 @@ export async function sceneLakasReggel(engine) {
       },
     },
     {
-      x: 326, iy: 146, range: 20, done: false,
+      x: 326, iy: 146, range: 18, clickRange: 18, done: false,
       onUse: async () => {
         sound.play("click");
         lampOff = !lampOff;
@@ -277,13 +294,13 @@ export async function sceneLakasReggel(engine) {
       },
     },
     {
-      x: 344, iy: 186, range: 20, done: false,
+      x: 344, iy: 186, range: 18, clickRange: 18, done: false,
       onUse: async () => {
         await openJogsiScreen(engine);
       },
     },
     {
-      x: 368, iy: 186, range: 22, done: false,
+      x: 368, iy: 186, range: 20, clickRange: 20, done: false,
       onUse: async () => {
         bluem.setAnim([8, 9], 4.5);
         await engine.wait(0.2);
@@ -292,8 +309,21 @@ export async function sceneLakasReggel(engine) {
       },
     },
     {
-      x: 412, iy: 170, range: 32, done: false,
+      x: 412, iy: 170, range: 28, clickRange: 28, done: false,
       onUse: async () => {
+        if (!doorChecked) {
+          // Unspoken threshold double-check & glance back at Terrence
+          doorChecked = true;
+          bluem.flip = false;
+          bluem.setAnim([8], 1);
+          await engine.wait(0.18);
+          sound.play("click");
+          bluem.setAnim([11], 1);
+          bluem.flip = true;
+          await engine.wait(0.45);
+          bluem.setAnim([0, 1], 1.45);
+          return;
+        }
         sound.play("click");
         await engine.fadeTo(1, 0.65);
         return "__exit__";
@@ -387,14 +417,24 @@ export async function sceneUtcaReggel(engine) {
         bluem.setAnim([8, 9], 4.5);
         await engine.wait(0.2);
         sound.play("rattle");
+        sound.play("pulse");
         shutterShake = 0.28;
+        // Brief unspoken startle recoil (guarded hunched shoulders)
+        bluem.setAnim([11], 1);
+        engine.tension = 0.25;
+        bluem.x = bluem.x < 96 ? Math.max(30, bluem.x - 3) : Math.min(450, bluem.x + 3);
         if (shutterHits >= 2) {
           await engine.wait(0.25);
           sound.play("mew");
           catEyesT = 1.6;
           engine.motifs.add("shutter_cat");
         }
-        await engine.wait(0.42);
+        let ease = 0;
+        while (ease < 0.55) {
+          ease += await engine.nextFrame();
+          engine.tension = Math.max(0, 0.25 * (1 - ease / 0.55));
+        }
+        engine.tension = 0;
         bluem.setAnim([0, 1], 1.45);
       },
     },
@@ -440,32 +480,30 @@ export async function sceneUtcaReggel(engine) {
   });
 }
 
-// --- 3. Iroda · hétfő (7 tárgy + 4 kolléga: Marci 2-soros footer, ficus jegyzet, Nóra, Klára preset, Zsófi 30°C!) ---
+// --- 3. Iroda · hétfő (iroda_fg deskek + ülő kollégák + oldallépéses buborékok + Quality praise toast!) ---
 export async function sceneIroda(engine, state) {
   engine.clearScene();
   engine.bg = "iroda";
+  engine.fg = "iroda_fg";
   sound.setAmbient("office");
   engine.addFx("rain", [{ x: 376, y: 46, w: 100, h: 158 }], 18, ["rgba(182,208,224,0.34)"]);
 
-  const marci = engine.addActor({ id: "marci", sheet: "kollegak", fw: 36, fh: 64, x: 148, y: 242, flip: true, z: 10 });
+  const marci = engine.addActor({ id: "marci", sheet: "kollegak", fw: 36, fh: 64, x: 116, y: 234, flip: true, z: 10, headH: 48, shadow: false });
   marci.setTimeline([[0, 0.35, 0.14], [1, 0.18, 0.06], [0, 0.22, 0.08], [1, 0.16, 0.05], [0, 1.35, 0.55]]);
-  const nora = engine.addActor({ id: "nora", sheet: "kollegak", fw: 36, fh: 64, x: 256, y: 242, flip: false, z: 10 });
+  const nora = engine.addActor({ id: "nora", sheet: "kollegak", fw: 36, fh: 64, x: 206, y: 234, flip: false, z: 10, headH: 48, shadow: false });
   nora.setTimeline([[3, 1.1, 0.35], [4, 0.48, 0.15], [5, 0.65, 0.2], [4, 0.42, 0.12]]);
-  const klara = engine.addActor({ id: "klara", sheet: "kollegak", fw: 36, fh: 64, x: 326, y: 242, flip: true, z: 10 });
+  const klara = engine.addActor({ id: "klara", sheet: "kollegak", fw: 36, fh: 64, x: 296, y: 234, flip: true, z: 10, headH: 48, shadow: false });
   klara.setTimeline([[6, 1.8, 0.5], [7, 0.72, 0.15], [8, 1.25, 0.35], [6, 1.1, 0.4]]);
-  const zsofi = engine.addActor({ id: "zsofi", sheet: "kollegak", fw: 36, fh: 64, x: 394, y: 242, flip: true, z: 10 });
+  const zsofi = engine.addActor({ id: "zsofi", sheet: "kollegak", fw: 36, fh: 64, x: 386, y: 234, flip: true, z: 10, headH: 48, shadow: false });
   zsofi.setTimeline([[12, 1.3, 0.4], [13, 0.5, 0.15], [14, 0.9, 0.25], [13, 0.45, 0.12]]);
   const bluem = engine.addActor({
     id: "bluem", sheet: "bluem_felnott", fw: 36, fh: 64,
-    x: 72, y: 244, flip: false, z: 22, blinkFrame: 10,
+    x: 68, y: 254, flip: false, z: 22, blinkFrame: 10,
   });
 
   let liftReadoutT = 0;
   let plantNoteT = 0;
-  let noraSlot = 0;
-  let noraTimer = 0;
   let lastKlaraFrame = 6;
-  const noraTimes = ["12:00", "12:17", "12:24", "12:26"];
   const leafBurst = [];
 
   engine.overlays.push((ctx, _time, phase) => {
@@ -485,27 +523,15 @@ export async function sceneIroda(engine, state) {
     if (plantNoteT > 0) {
       plantNoteT = Math.max(0, plantNoteT - 0.016);
       ctx.fillStyle = "#f2dc72";
-      ctx.fillRect(198, 126, 62, 16);
+      ctx.fillRect(220, 146, 62, 16);
       ctx.strokeStyle = "#8a7a36";
-      ctx.strokeRect(198.5, 126.5, 61, 15);
-      drawPixelText(ctx, "NE LOCSOLD", 202, 131, "#322b18");
-    }
-
-    // Live shifting schedule chip above Nora
-    noraTimer += 0.016;
-    if (noraSlot < 3 && noraTimer > 2.2) { noraTimer = 0; noraSlot = (noraSlot + 1) % 3; }
-    const nx = Math.floor(nora.x - 16), ny = 166;
-    ctx.fillStyle = "rgba(18,22,28,0.82)";
-    ctx.fillRect(nx, ny, 32, 17);
-    drawPixelText(ctx, noraTimes[noraSlot], nx + 4, ny + 2, noraSlot >= 2 ? "#f4c868" : "#cfd6d6");
-    for (let i = 0; i < 3; i++) {
-      ctx.fillStyle = i === Math.min(2, noraSlot) ? "#f4c868" : "#4b565e";
-      ctx.fillRect(nx + 4 + i * 8, ny + 11, 6, 3);
+      ctx.strokeRect(220.5, 146.5, 61, 15);
+      drawPixelText(ctx, "NE LOCSOLD", 224, 151, "#322b18");
     }
 
     if (klara.frame === 7 && lastKlaraFrame !== 7) {
       ctx.fillStyle = "rgba(255,244,196,0.34)";
-      ctx.fillRect(Math.floor(klara.x - 20), 184, 14, 14);
+      ctx.fillRect(Math.floor(klara.x + 8), 182, 16, 16);
     }
     lastKlaraFrame = klara.frame;
 
@@ -513,6 +539,23 @@ export async function sceneIroda(engine, state) {
   });
 
   await engine.fadeTo(0, 0.7);
+
+  // Brief unspoken arrival room-scan glance
+  bluem.setAnim([11], 1);
+  bluem.flip = false;
+  await engine.wait(0.22);
+  bluem.flip = true;
+  await engine.wait(0.18);
+  bluem.flip = false;
+  await engine.wait(0.15);
+  bluem.setAnim([0, 1], 1.45);
+
+  const stepAsideToDesk = async (deskX) => {
+    const side = bluem.x < deskX ? -30 : 30;
+    const standX = Math.max(36, Math.min(448, deskX + side));
+    await engine.walkTo(bluem, standX, 52);
+    bluem.flip = standX > deskX;
+  };
 
   const hotspots = [
     {
@@ -524,12 +567,16 @@ export async function sceneIroda(engine, state) {
       },
     },
     {
-      x: 148, iy: 172, range: 30, done: false,
+      x: 116, iy: 184, range: 30, clickRange: 30, done: false,
       onUse: async () => {
+        await stepAsideToDesk(116);
         marci.flip = bluem.x < marci.x;
         marci.setAnim([0], 1);
         const res = await openMarciScreen(engine);
         if (res && res.locked) {
+          bluem.setAnim([11], 1);
+          engine.tension = 0.34;
+          sound.play("pulse");
           marci.setAnim([2], 1);
           await engine.say(marci, "i_marci_1");
           const out = await runTimingBeat(engine, {
@@ -554,39 +601,53 @@ export async function sceneIroda(engine, state) {
           } else {
             await engine.say(marci, "i_marci_after_silent");
           }
+          // Desktop praise toast to Marci for last night's 23:14 fix
+          sound.play("beep");
+          engine.sayHandle(null, "i_marci_praise", { plaque: true, anchor: { x: 116, y: 152 }, auto: 2.6, draft: false });
+          bluem.setAnim([11], 1);
+          await engine.wait(0.8);
+          bluem.flip = true; // quiet glance left toward elevator exit
+          await engine.wait(0.65);
+          let et = 0;
+          while (et < 0.6) {
+            et += await engine.nextFrame();
+            engine.tension = Math.max(0, 0.34 * (1 - et / 0.6));
+          }
+          engine.tension = 0;
+          bluem.setAnim([0, 1], 1.45);
           hotspots[1].done = true;
         }
         marci.setTimeline([[0, 0.35, 0.14], [1, 0.18, 0.06], [0, 1.35, 0.55]]);
       },
     },
     {
-      x: 222, iy: 168, range: 26, done: false,
+      x: 206, iy: 184, range: 28, clickRange: 28, done: false,
+      onUse: async () => {
+        await stepAsideToDesk(206);
+        nora.flip = bluem.x < nora.x;
+        await openNoraScreen(engine);
+        await engine.say(nora, "i_nora_1");
+        await engine.say(bluem, "i_nora_b");
+        sound.play("beep");
+        await engine.say(nora, "i_nora_2");
+        hotspots[2].done = true;
+      },
+    },
+    {
+      x: 252, iy: 186, range: 24, clickRange: 24, done: false,
       onUse: async () => {
         sound.play("bag");
         plantNoteT = 2.4;
         for (let i = 0; i < 8; i++) {
-          leafBurst.push({ x: 250 + Math.random() * 14, y: 152 + Math.random() * 16, vx: (Math.random() - 0.5) * 18, vy: -8 - Math.random() * 10, grav: 28, life: 0.9, maxLife: 0.9, col: "#44aa6a", sz: 2 });
+          leafBurst.push({ x: 246 + Math.random() * 14, y: 176 + Math.random() * 14, vx: (Math.random() - 0.5) * 18, vy: -8 - Math.random() * 10, grav: 28, life: 0.9, maxLife: 0.9, col: "#44aa6a", sz: 2 });
         }
         await engine.wait(0.45);
       },
     },
     {
-      x: 256, iy: 170, range: 28, done: false,
+      x: 296, iy: 184, range: 28, clickRange: 28, done: false,
       onUse: async () => {
-        nora.flip = bluem.x < nora.x;
-        await openNoraScreen(engine);
-        noraSlot = 2;
-        await engine.say(nora, "i_nora_1");
-        await engine.say(bluem, "i_nora_b");
-        noraSlot = 3;
-        sound.play("beep");
-        await engine.say(nora, "i_nora_2");
-        hotspots[3].done = true;
-      },
-    },
-    {
-      x: 326, iy: 174, range: 28, done: false,
-      onUse: async () => {
+        await stepAsideToDesk(296);
         klara.flip = bluem.x < klara.x;
         klara.setAnim([7], 1);
         await openKlaraScreen(engine);
@@ -598,8 +659,9 @@ export async function sceneIroda(engine, state) {
       },
     },
     {
-      x: 394, iy: 172, range: 28, done: false,
+      x: 386, iy: 184, range: 28, clickRange: 28, done: false,
       onUse: async () => {
+        await stepAsideToDesk(386);
         zsofi.flip = bluem.x < zsofi.x;
         zsofi.setAnim([13], 1);
         await openZsofiScreen(engine);
@@ -623,13 +685,14 @@ export async function sceneIroda(engine, state) {
   await explore(engine, bluem, { minX: 30, maxX: 458, speed: 46, hotspots });
 }
 
-// --- 4. Kantin · ebéd (kattintható pohár + ablaklomb + 4 falat -> koncentrikus vízgyűrű áttűnés) ---
+// --- 4. Kantin · ebéd (fancy-nyomasztó márvány + 5 falat: fokozódó feszültség, tompított hang, 3. falatnál fényvibrálás!) ---
 export async function sceneKantin(engine) {
   engine.clearScene();
   engine.bg = "kantin";
   engine.fg = "kantin_asztal";
   sound.setAmbient("canteen");
-  const leafLayer = engine.addFx("leaf", [{ x: 10, y: 50, w: 460, h: 140 }], 8, ["#b49658", "#8e784c", "#c8ab6c"]);
+  sound.setAmbientMuffle(0);
+  const leafLayer = engine.addFx("leaf", [{ x: 34, y: 50, w: 412, h: 140 }], 8, ["#b49658", "#8e784c", "#c8ab6c"]);
 
   const bluem = engine.addActor({
     id: "bluem_ul", sheet: "bluem_ul", fw: 36, fh: 38,
@@ -647,7 +710,7 @@ export async function sceneKantin(engine) {
       const cx = 224, cy = 214, maxR = 340, r = rippleT * maxR;
       ctx.save();
       ctx.globalAlpha = Math.min(1, rippleT * 1.15);
-      ctx.fillStyle = "#183038";
+      ctx.fillStyle = "#14222c";
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.fill();
@@ -669,15 +732,17 @@ export async function sceneKantin(engine) {
   engine.setHint("hint_kantin");
   engine.clearPendingActions();
 
-  for (let i = 0; i < 4; i++) {
+  const tensions = [0.12, 0.28, 0.48, 0.68, 0.85];
+  for (let i = 0; i < 5; i++) {
     const startC = causticVal;
-    const targetC = (i + 1) / 4;
+    const targetC = (i + 1) / 5;
     let waitT = 0;
     const fallback = i === 0 ? 4.8 : 4.2;
     while (waitT < fallback) {
       const dt = await engine.nextFrame();
       waitT += dt;
       causticVal = Math.max(causticVal, startC + (targetC - startC) * Math.min(0.45, waitT / fallback));
+      if (engine.flicker > 0) engine.flicker = Math.max(0, engine.flicker - dt * 5.0);
       const clk = engine.input.consumeClick();
       if (clk) {
         if (clk.x >= 268 && clk.x <= 292 && clk.y >= 198 && clk.y <= 226) {
@@ -686,7 +751,6 @@ export async function sceneKantin(engine) {
           continue;
         }
         if (clk.y < 180) {
-          // Swirl autumn leaves across glass
           for (const lf of leafLayer.items) { lf.vx += 32; }
           sound.play("spray");
           continue;
@@ -697,176 +761,265 @@ export async function sceneKantin(engine) {
     }
     if (i === 0) engine.setHint("");
     causticVal = targetC;
+    engine.tension = tensions[i];
+    sound.setAmbientMuffle(i / 4);
+    if (i === 2) {
+      engine.flicker = 0.72;
+      sound.play("pulse");
+    }
     bluem.frame = 1;
     await engine.wait(0.12);
     bluem.frame = 2;
     sound.play("crunch");
-    await engine.wait(0.28);
-    if (i < 3) {
+    let holdT = 0;
+    while (holdT < 0.28) {
+      const dt = await engine.nextFrame();
+      holdT += dt;
+      if (engine.flicker > 0) engine.flicker = Math.max(0, engine.flicker - dt * 5.0);
+    }
+    if (i < 4) {
       bluem.frame = 1;
       await engine.wait(0.12);
       bluem.frame = 0;
     }
   }
 
+  engine.flicker = 0;
+  sound.setAmbientMuffle(0);
   sound.setAmbient("rain");
   let rt = 0;
   while (rt < 1.25) {
     rt += await engine.nextFrame();
     rippleT = Math.min(1, rt / 1.25);
   }
+  engine.tension = 0;
 }
 
-// --- 5. Átcsúszás · játszható esős 1988-as autóút (gáz + ↑ duda + ↓ ablaktörlő + Ö3 rádió!) ---
+// --- 5. Átcsúszás · feszültséggel teli 1988-as Dacia 1300 határátkelő (piros -> őr zseblámpája -> pecsét -> zöld -> sorompó!) ---
 export async function sceneAtcsuszas(engine) {
   engine.clearScene();
   engine.bg = "auto_taj";
+  engine.reflectY = 236;
   sound.setAmbient("motor");
-  engine.addFx("rain", [{ x: 0, y: 0, w: VW, h: VH }], 64, ["rgba(186,214,228,0.34)", "rgba(220,236,244,0.20)"]);
-  engine.addFx("splash", [{ x: 0, y: 222, w: VW, h: 36 }], 14, ["#b6ced8", "#e87872"]);
+  sound.setAmbientMuffle(0);
+  engine.addFx("rain", [{ x: 0, y: 0, w: VW, h: VH }], 74, ["rgba(186,214,228,0.36)", "rgba(220,236,244,0.22)"]);
+  engine.addFx("splash", [{ x: 0, y: 222, w: VW, h: 36 }], 18, ["#b6ced8", "#e87872"]);
 
-  let dist = 0;
-  let carSpeed = 0.78;
-  let wiperPhase = 0;
-  let lastWipe = -1;
-  let roadOff = 0;
-  let treeOff = 0;
-  let wheelT = 0;
-  let honkFlareT = 0;
-  let radioPlayed = false;
+  let carX = -118;
+  let carSpeed = 0;
+  let stage = 0; // 0 approach, 1 guard inspection, 2 crossing open barrier
+  let signalGreen = false;
+  let barrierAngle = 0; // 0 horizontal closed, -72 deg raised
+  let flashTargetX = 0;
+  let flashOn = false;
+  let shudder = 0;
   let whisperStage = 0;
-  const totalDist = 100;
+  let guardActor = null;
 
   engine.overlays.push((ctx, time, phase) => {
-    if (phase !== "front") return;
-    for (let i = 0; i < 4; i++) {
-      const px = Math.floor(((i * 150 - treeOff * 1.15) % 600 + 600) % 600) - 40;
-      ctx.fillStyle = "#c8d0d2";
-      ctx.fillRect(px, 193, 2, 9);
-      ctx.fillStyle = "#1c242c";
-      ctx.fillRect(px, 195, 2, 2);
-      ctx.fillStyle = "#e87872";
-      ctx.fillRect(px, 196, 1, 1);
-    }
-    for (let i = 0; i < 2; i++) {
-      const fx = Math.floor(((i * 320 - roadOff * 1.35) % 640 + 640) % 640) - 30;
-      ctx.fillStyle = "rgba(24,32,40,0.72)";
-      ctx.fillRect(fx, 240, 3, 18);
-      ctx.fillStyle = "rgba(232,238,240,0.72)";
-      ctx.fillRect(fx, 244, 3, 2);
-    }
+    if (phase === "back") {
+      // Traffic signal lamp inside black housing (x: 397..410, y: 144..175)
+      ctx.fillStyle = signalGreen ? "#2c181a" : "#f04c52";
+      ctx.fillRect(401, 149, 6, 6);
+      ctx.fillStyle = signalGreen ? "#58e882" : "#182c1e";
+      ctx.fillRect(401, 162, 6, 6);
+      // Signal halo bloom
+      ctx.fillStyle = signalGreen ? "rgba(88,232,130,0.22)" : "rgba(240,76,82,0.24)";
+      ctx.fillRect(395, signalGreen ? 156 : 143, 18, 18);
 
-    ctx.fillStyle = "rgba(184,202,212,0.52)";
-    for (let i = 0; i < 10; i++) {
-      const sx = Math.floor(((i * 58 - roadOff) % 580 + 580) % 580) - 40;
-      ctx.fillRect(sx, 217, 24, 2);
-      ctx.fillRect(sx + 10, 246, 30, 1);
-    }
+      // Pivoting red-white border barrier (sorompó) at x:432, y:190
+      ctx.save();
+      ctx.translate(432, 190);
+      ctx.rotate((barrierAngle * Math.PI) / 180);
+      for (let i = 0; i < 6; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "#d8464c" : "#e8e8e4";
+        ctx.fillRect(-i * 12 - 12, -2, 12, 4);
+      }
+      ctx.restore();
+      // Barrier pivot post
+      ctx.fillStyle = "#3a4450";
+      ctx.fillRect(430, 188, 6, 26);
 
-    ctx.fillStyle = "rgba(220,228,232,0.55)";
-    for (const wx of [172, 326]) {
-      ctx.fillRect(wx + Math.round(Math.cos(wheelT) * 5), 214 + Math.round(Math.sin(wheelT) * 5), 2, 2);
-      ctx.fillRect(wx + Math.round(Math.cos(wheelT + Math.PI) * 5), 214 + Math.round(Math.sin(wheelT + Math.PI) * 5), 2, 2);
-    }
+      // Subtle movable Dacia 1300 wet reflection on asphalt
+      const cx = Math.floor(carX + (shudder > 0 ? Math.sin(time * 90) * 1.5 : 0));
+      ctx.save();
+      ctx.globalAlpha = 0.24;
+      ctx.fillStyle = "#a28246";
+      ctx.fillRect(cx + 12, 232, 128, 10);
+      ctx.fillStyle = "#e04248";
+      ctx.fillRect(cx + 6, 234, 14, 6);
+      ctx.fillStyle = "#f2df9e";
+      ctx.fillRect(cx + 138, 234, 16, 6);
+      ctx.restore();
 
-    ctx.fillStyle = `rgba(242,84,84,${(0.16 + 0.08 * Math.sin(time * 5.2)).toFixed(2)})`;
-    ctx.fillRect(104, 192, 12, 12);
-
-    if (honkFlareT > 0) {
-      honkFlareT = Math.max(0, honkFlareT - 0.016);
-      ctx.fillStyle = `rgba(255,232,162,${(honkFlareT * 0.55).toFixed(2)})`;
+      // Dacia 1300 main sprite + warm headlight cone + glowing red taillight
+      if (engine.assets.dacia_1300) {
+        ctx.drawImage(engine.assets.dacia_1300, cx, 174);
+      }
+      // Warm headlight cone sweeping wet road ahead
+      ctx.save();
+      ctx.fillStyle = "rgba(255,232,164,0.18)";
       ctx.beginPath();
-      ctx.moveTo(356, 206);
-      ctx.lineTo(476, 182);
-      ctx.lineTo(476, 236);
+      ctx.moveTo(cx + 146, 206);
+      ctx.lineTo(cx + 272, 192);
+      ctx.lineTo(cx + 272, 240);
+      ctx.lineTo(cx + 146, 214);
       ctx.closePath();
       ctx.fill();
+      ctx.restore();
+      // Glowing red taillight aura
+      ctx.fillStyle = `rgba(242,68,72,${(0.28 + 0.12 * Math.sin(time * 4.5)).toFixed(2)})`;
+      ctx.fillRect(cx + 2, 202, 14, 14);
     }
 
-    // Vintage FM radio dial glow mid-drive ("Ö3 · 89.2")
-    if (dist > 34 && dist < 58) {
-      ctx.fillStyle = "rgba(12,20,18,0.78)";
-      ctx.fillRect(14, 14, 62, 14);
-      ctx.strokeStyle = "#4c8a68";
-      ctx.strokeRect(14.5, 14.5, 61, 13);
-      drawPixelText(ctx, "Ö3 · 89.2", 20, 18, "#8cf0b2");
+    if (phase === "front" && flashOn && guardActor) {
+      // Guard's sweeping amber flashlight cone across Dacia side windows
+      ctx.save();
+      ctx.fillStyle = "rgba(255,238,186,0.22)";
+      ctx.beginPath();
+      ctx.moveTo(guardActor.x - 10, guardActor.y - 30);
+      ctx.lineTo(flashTargetX - 18, 184);
+      ctx.lineTo(flashTargetX + 20, 208);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
     }
-
-    if (dist > 58 && dist < 96) {
-      const signX = Math.floor(VW + 30 - ((dist - 58) / 38) * (VW + 120));
-      ctx.fillStyle = "#223430";
-      ctx.fillRect(signX + 38, 128, 3, 72);
-      ctx.fillStyle = "#22463a";
-      ctx.fillRect(signX, 108, 82, 22);
-      ctx.strokeStyle = "#d8e0d4";
-      ctx.strokeRect(signX + 0.5, 108.5, 81, 21);
-      drawPixelText(ctx, "OBERPULLENDORF", signX + 5, 113, "#eaece4");
-      drawPixelText(ctx, "← H   |   A →", signX + 12, 122, "#c6d2c8");
-    }
-
-    const wp = Math.sin(wiperPhase);
-    const bladeAng = -Math.PI * 0.85 + (wp * 0.5 + 0.5) * Math.PI * 0.7;
-    const pivotX = VW * 0.5, pivotY = VH + 18;
-    const tipX = pivotX + Math.cos(bladeAng) * 320;
-    const tipY = pivotY + Math.sin(bladeAng) * 265;
-    ctx.save();
-    ctx.strokeStyle = "rgba(18,26,34,0.44)";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(pivotX, pivotY);
-    ctx.lineTo(tipX, tipY);
-    ctx.stroke();
-    ctx.strokeStyle = "rgba(198,224,234,0.16)";
-    ctx.lineWidth = 10;
-    ctx.beginPath();
-    ctx.moveTo(pivotX, pivotY);
-    ctx.lineTo(tipX, tipY);
-    ctx.stroke();
-    ctx.restore();
   });
 
-  engine.fade = 0.2;
-  engine.fadeColor = "#183038";
-  engine.fadeTo(0, 0.45, "#183038");
+  engine.fade = 0.35;
+  engine.fadeColor = "#121a24";
+  engine.fadeTo(0, 0.55, "#121a24");
   engine.setHint("hint_drive");
 
-  while (dist < totalDist) {
+  // Stage 1: Creep forward under rain to the red-lit checkpoint
+  while (carX < 176) {
     const dt = await engine.nextFrame();
-    if (engine.input.consumeUp()) { sound.play("honk"); honkFlareT = 0.45; }
-    if (engine.input.consumeDown()) { sound.play("wiper"); wiperPhase += Math.PI * 0.9; }
+    if (engine.flicker > 0) engine.flicker = Math.max(0, engine.flicker - dt * 6);
     const holding = engine.input.holdingDrive();
-    const targetSpd = holding ? 2.55 : 0.72;
-    carSpeed += (targetSpd - carSpeed) * Math.min(1, dt * 3.8);
-    sound.setMotorSpeed(carSpeed);
+    const targetSpd = holding ? 68 : 20;
+    carSpeed += (targetSpd - carSpeed) * Math.min(1, dt * 3.5);
+    sound.setMotorSpeed(0.65 + (carSpeed / 68) * 1.15);
+    carX = Math.min(176, carX + carSpeed * dt);
 
-    dist += carSpeed * 16.5 * dt;
-    roadOff += carSpeed * 145 * dt;
-    treeOff += carSpeed * 58 * dt;
-    wheelT += carSpeed * 9.0 * dt;
+    engine.tension = Math.min(0.36, Math.max(0, (carX + 60) / 236) * 0.36);
 
-    if (!radioPlayed && dist > 35) {
-      radioPlayed = true;
-      sound.play("radio");
-    }
-    if (whisperStage === 0 && dist > 14) {
+    if (whisperStage === 0 && carX > -20) {
       whisperStage = 1;
-      engine.sayHandle(null, "car_w1", { whisper: true, draft: false, anchor: { x: 240, y: 38 }, auto: 2.0 });
-    } else if (whisperStage === 1 && dist > 44) {
+      engine.sayHandle(null, "car_w1", { whisper: true, draft: false, anchor: { x: 240, y: 36 }, auto: 2.0 });
+    } else if (whisperStage === 1 && carX > 60) {
       whisperStage = 2;
-      engine.sayHandle(null, "car_w2", { whisper: true, draft: false, anchor: { x: 240, y: 38 }, auto: 2.0 });
-    } else if (whisperStage === 2 && dist > 72) {
+      engine.flicker = 0.55;
+      engine.sayHandle(null, "car_w2", { whisper: true, draft: false, anchor: { x: 240, y: 36 }, auto: 2.0 });
+    } else if (whisperStage === 2 && carX > 130) {
       whisperStage = 3;
-      engine.sayHandle(null, "car_w3", { whisper: true, draft: false, anchor: { x: 240, y: 38 }, auto: 2.0 });
-    }
-
-    wiperPhase += dt * (1.7 + carSpeed * 0.42);
-    const cycle = Math.floor(wiperPhase / Math.PI);
-    if (cycle !== lastWipe) {
-      lastWipe = cycle;
-      if (cycle > 0) sound.play("wiper");
+      engine.sayHandle(null, "car_w3", { whisper: true, draft: false, anchor: { x: 240, y: 36 }, auto: 2.0 });
     }
   }
 
+  // Stage 2: Red light halt + guard walks out w/ flashlight + Reisepass + Gepäck? + stamp!
+  stage = 1;
+  carSpeed = 0;
+  sound.setMotorSpeed(0.62);
+  engine.tension = 0.48;
+  sound.setAmbientMuffle(0.45);
+  engine.setHint("");
+
+  let stoppedPrompt = false;
+  guardActor = engine.addActor({
+    id: "border_or", sheet: "or", fw: 36, fh: 64,
+    x: 356, y: 234, flip: true, z: 24,
+  });
+
+  // Walk guard out while handling impatient drive presses (shudder + car_stop whisper)
+  const checkImpatient = () => {
+    if (engine.input.consumeRight() || engine.input.consumeAction()) {
+      shudder = 0.25;
+      sound.play("knock");
+      if (!stoppedPrompt) {
+        stoppedPrompt = true;
+        engine.sayHandle(null, "car_stop", { whisper: true, draft: false, anchor: { x: 240, y: 36 }, auto: 1.6 });
+      }
+    }
+  };
+  let walkingGuard = true;
+  guardActor.setAnim([2, 3, 4, 3], 4.6);
+  while (guardActor.x > 276) {
+    const dt = await engine.nextFrame();
+    if (shudder > 0) shudder = Math.max(0, shudder - dt);
+    checkImpatient();
+    guardActor.x = Math.max(276, guardActor.x - 36 * dt);
+  }
+  guardActor.setAnim([0, 1], 1.4);
+  flashOn = true;
+  // Sweep flashlight across Dacia side windows (rear -> front)
+  let swT = 0;
+  while (swT < 1.1) {
+    const dt = await engine.nextFrame();
+    swT += dt;
+    if (shudder > 0) shudder = Math.max(0, shudder - dt);
+    checkImpatient();
+    flashTargetX = 226 + Math.sin(swT * 2.6) * 28;
+  }
+  await engine.say(guardActor, "car_g1", { foreign: true, draft: false });
+  await engine.say(guardActor, "car_g2", { foreign: true, draft: false });
+
+  // 1.1s tense rain silence + pulse + canopy flicker
+  engine.tension = 0.68;
+  engine.flicker = 0.68;
+  sound.play("pulse");
+  let silT = 0;
+  while (silT < 1.1) {
+    const dt = await engine.nextFrame();
+    silT += dt;
+    if (engine.flicker > 0) engine.flicker = Math.max(0, engine.flicker - dt * 5.0);
+    if (shudder > 0) shudder = Math.max(0, shudder - dt);
+    checkImpatient();
+  }
+  // Heavy passport stamp!
+  sound.play("stamp");
+  await engine.wait(0.45);
+  flashOn = false;
+
+  // Guard returns to booth
+  guardActor.flip = false;
+  guardActor.setAnim([2, 3, 4, 3], 4.6);
+  while (guardActor.x < 356) {
+    const dt = await engine.nextFrame();
+    guardActor.x = Math.min(356, guardActor.x + 38 * dt);
+  }
+  guardActor.visible = false;
+
+  // Signal clicks GREEN, barrier creaks open UPWARD (+72° for negative-X arm)!
+  sound.play("click");
+  signalGreen = true;
+  sound.play("creak");
+  let bt = 0;
+  while (bt < 0.9) {
+    const dt = await engine.nextFrame();
+    bt += dt;
+    barrierAngle = 72 * Math.min(1, bt / 0.9);
+    engine.tension = Math.max(0.2, 0.68 - (bt / 0.9) * 0.42);
+  }
+  barrierAngle = 72;
+
+  // Stage 3: Drive through under lifted barrier into FLIDA 1988
+  stage = 2;
+  engine.setHint("hint_drive");
+  while (carX < 510) {
+    const dt = await engine.nextFrame();
+    const holding = engine.input.holdingDrive();
+    const targetSpd = holding ? 148 : 88;
+    carSpeed += (targetSpd - carSpeed) * Math.min(1, dt * 3.8);
+    sound.setMotorSpeed(0.9 + (carSpeed / 148) * 1.6);
+    carX += carSpeed * dt;
+    const prog = Math.min(1, (carX - 176) / 334);
+    engine.tension = Math.max(0, 0.26 * (1 - prog));
+    sound.setAmbientMuffle(Math.max(0, 0.45 * (1 - prog)));
+  }
+
+  engine.tension = 0;
+  engine.flicker = 0;
+  sound.setAmbientMuffle(0);
   engine.setHint("");
   sound.play("wiper");
   await engine.fadeTo(1, 0.75, "#142028");
@@ -1368,6 +1521,11 @@ export async function sceneBomidoEste(engine, state) {
   });
 
   if (res === 1) {
+    // Threshold hesitation before stepping inside
+    bluem.setAnim([11], 1);
+    engine.tension = 0.35;
+    sound.play("pulse");
+    await engine.wait(0.45);
     await engine.walkTo(bluem, 240, 40);
     bluem.z = 12;
     bluem.y = 234;
@@ -1378,6 +1536,7 @@ export async function sceneBomidoEste(engine, state) {
     await engine.wait(0.7);
     clerk.setAnim([11], 1);
     await engine.say(clerk, "b_c1");
+    engine.flicker = 0.55;
     const out = await runTimingBeat(engine, {
       steps: [
         { type: "speak", actor: clerk, key: "b_c2", hold: 0.7 },
@@ -1387,6 +1546,7 @@ export async function sceneBomidoEste(engine, state) {
       interruptKey: "b_p1_sharp",
       mode: "adult",
     });
+    engine.flicker = 0;
     if (out === "spoke") {
       await engine.say(bluem, "b_p1_ok");
       await engine.say(clerk, "b_c_ok");
@@ -1395,6 +1555,7 @@ export async function sceneBomidoEste(engine, state) {
     }
     clerk.setAnim([9, 10], 1.0);
     bluem.setAnim([0, 1], 1.45);
+    engine.tension = 0;
     await engine.wait(0.75);
     bluem.z = 22;
     bluem.y = 248;
@@ -1402,6 +1563,9 @@ export async function sceneBomidoEste(engine, state) {
     await engine.fadeTo(1, 0.8);
     return "done";
   } else if (res === 2) {
+    bluem.setAnim([11], 1);
+    engine.tension = 0.35;
+    await engine.wait(0.35);
     await engine.walkTo(bluem, 240, 68);
     bluem.z = 12;
     bluem.y = 222;
@@ -1410,6 +1574,7 @@ export async function sceneBomidoEste(engine, state) {
     await engine.wait(0.45);
     sound.play("bag");
     bluem.setAnim([0, 1], 2);
+    engine.tension = 0;
     await engine.wait(0.25);
     await engine.walkTo(bluem, 240, 74);
     bluem.z = 22;
@@ -1418,13 +1583,18 @@ export async function sceneBomidoEste(engine, state) {
     await engine.fadeTo(1, 0.8);
     return "done";
   } else {
+    bluem.setAnim([11], 1);
+    engine.tension = 0.42;
+    sound.play("pulse");
     await engine.wait(1.0);
     bluem.flip = true;
     await engine.wait(0.85);
     bluem.flip = false;
     await engine.wait(0.45);
     bluem.flip = true;
+    engine.tension = 0.18;
     await engine.walkTo(bluem, 16, 44);
+    engine.tension = 0;
     await engine.fadeTo(1, 0.8);
     return "home";
   }
@@ -1510,9 +1680,21 @@ export async function sceneIntermezzo(engine) {
   engine.clearScene();
   engine.bg = "lift";
   sound.setAmbient("office");
-  engine.addActor({ id: "bluem", sheet: "bluem_felnott", fw: 36, fh: 64, x: 240, y: 236, z: 20, shadow: false, blinkFrame: 10 });
+  const liftBluem = engine.addActor({ id: "bluem", sheet: "bluem_felnott", fw: 36, fh: 64, x: 240, y: 236, z: 20, shadow: false, blinkFrame: 10 });
   await engine.fadeTo(0, 0.8);
-  await engine.wait(2.0);
+  engine.tension = 0.45;
+  await engine.wait(1.3);
+  liftBluem.setAnim([11], 1);
+  engine.flicker = 0.65;
+  sound.play("pulse");
+  let lfT = 0;
+  while (lfT < 0.7) {
+    const dt = await engine.nextFrame();
+    lfT += dt;
+    if (engine.flicker > 0) engine.flicker = Math.max(0, engine.flicker - dt * 5.2);
+  }
+  engine.flicker = 0;
+  engine.tension = 0;
 
   let wipe = 0;
   sound.setAmbient("balaton");

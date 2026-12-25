@@ -17,7 +17,7 @@ import {
 
 const ASSET_KEYS = [
   "title_street", "lakas", "lakas_este", "utca_plaza", "utca_plaza_fg",
-  "utca_flida_echo", "iroda", "kantin", "kantin_asztal", "auto_taj",
+  "utca_flida_echo", "iroda", "iroda_fg", "kantin", "kantin_asztal", "auto_taj", "dacia_1300",
   "flida", "ovi", "konyha", "lift", "badacsony",
   "bluem_felnott", "bluem_ul", "bluem_ovis", "anyu", "or",
   "ovono", "ovisok", "kollegak", "terrence",

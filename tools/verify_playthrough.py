@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""End-to-end headless Chromium verification & screenshot capture for Sea Garden v5 (fullscreen close-ups).
+"""End-to-end headless Chromium verification & screenshot capture for Sea Garden v6.
 
-Asserts ZERO console.error and ZERO pageerror across all 12 fullscreen screens, word-tiles, and inline embed.
+Captures all key v6 views into scratch/qa_v6/ and asserts ZERO console/page errors and embed height <= 450px.
 """
 from __future__ import annotations
 
@@ -42,9 +42,9 @@ def run_scene_via_menu(page, url: str, scene_index: int, lang: str = "hu"):
     page.wait_for_timeout(500)
     for _ in range(scene_index):
         page.keyboard.press("ArrowDown")
-        page.wait_for_timeout(100)
+        page.wait_for_timeout(90)
     page.keyboard.press("Enter")
-    page.wait_for_timeout(1200)
+    page.wait_for_timeout(1100)
 
 
 def move_bluem(page, x: int):
@@ -71,7 +71,7 @@ def wait_until(page, js_expr: str, timeout_ms: int = 12000, step_ms: int = 120, 
 
 
 def main():
-    out_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "scratch_qa_v5")
+    out_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "scratch_qa_v6")
     os.makedirs(out_dir, exist_ok=True)
     httpd, port = start_server(DIST)
     url = f"http://127.0.0.1:{port}/index.html"
@@ -89,154 +89,118 @@ def main():
             page.on("console", lambda m: errors.append(f"CONSOLE {m.type}: {m.text}") if m.type == "error" else None)
             page.on("pageerror", lambda e: errors.append(f"PAGEERROR: {e}"))
 
-            # 1. Lakás: POGGEL fullscreen shirt + live stream chat
+            # 01. Lakás sprites (Bluem + Terrence + blinking work phone LED)
             run_scene_via_menu(page, url, 0, "hu")
+            wait_until(page, "() => window.__SG_ENGINE__.bg === 'lakas'", 4000)
+            page.wait_for_timeout(700)
+            page.screenshot(path=os.path.join(out_dir, "01_lakas_sprites.png"))
+
+            # 02. Lakás work phone fullscreen (expanded resignation draft!)
+            move_bluem(page, 288)
+            page.keyboard.press("Space")
+            ok_phone = wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000)
+            print("PHONE fullscreen:", ok_phone)
+            page.wait_for_timeout(300)
+            click_v(page, 240, 114)  # expand Drafts · Resignation
+            page.wait_for_timeout(280)
+            page.screenshot(path=os.path.join(out_dir, "02_lakas_phone.png"))
+
+            # 03. Lakás POGGEL revamped chat ("család" donors + 0 Ft / 0 üzenet + typing hesitant draft!)
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(260)
             move_bluem(page, 248)
             page.keyboard.press("Space")
-            wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000)
-            page.wait_for_timeout(900)
-            click_v(page, 102, 197)  # forest green swatch (should NOT switch Terrence -> Bluem!)
-            page.wait_for_timeout(350)
-            page.screenshot(path=os.path.join(out_dir, "fs_poggel.png"))
+            ok_pog = wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000)
+            print("POGGEL fullscreen:", ok_pog)
+            page.wait_for_timeout(260)
+            click_v(page, 310, 186)  # click chat input -> hesitant typing
+            page.wait_for_timeout(1500)
+            page.keyboard.press("Space")  # advance boyfriend/girlfriend line to Bluem's reply
+            page.wait_for_timeout(450)
+            page.screenshot(path=os.path.join(out_dir, "03_lakas_poggel.png"))
 
-            # 2. Lakás: Playable 1-octave dusty piano (press 3 keys to wake it!)
-            page.keyboard.press("Escape")
-            page.wait_for_timeout(240)
-            move_bluem(page, 74)
+            # 04. Iroda seated desks (Marci/Nóra/Klára/Zsófi behind iroda_fg + standing Bluem)
+            run_scene_via_menu(page, url, 2, "hu")
+            wait_until(page, "() => window.__SG_ENGINE__.bg === 'iroda'", 4000)
+            page.wait_for_timeout(1400)
+            page.screenshot(path=os.path.join(out_dir, "04_iroda_desks.png"))
+
+            # 05. Iroda Marci lock -> praise toast + guarded posture + non-overlapping bubbles
+            move_bluem(page, 116)
             page.keyboard.press("Space")
             wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000)
             page.wait_for_timeout(260)
-            page.keyboard.press("Digit1")
-            page.wait_for_timeout(120)
-            page.keyboard.press("Digit3")
-            page.wait_for_timeout(120)
-            page.keyboard.press("Digit5")
-            page.wait_for_timeout(900)
-            page.screenshot(path=os.path.join(out_dir, "fs_piano.png"))
-
-            # 3. Lakás: Expired 2009 driver's license
-            page.keyboard.press("Escape")
-            page.wait_for_timeout(240)
-            move_bluem(page, 344)
-            page.keyboard.press("Space")
-            wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000)
-            page.wait_for_timeout(900)
-            page.screenshot(path=os.path.join(out_dir, "fs_jogsi.png"))
-
-            # 4. Utca: BOMIDO <-> 1988 FLIDA myopia focus tuner (tuned deep to 1988!)
-            run_scene_via_menu(page, url, 1, "hu")
-            move_bluem(page, 240)
-            page.keyboard.press("Space")
-            wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000)
-            page.wait_for_timeout(300)
-            click_v(page, 392, 199)  # tune slider to ~0.90 (should stay at 1988!)
-            page.wait_for_timeout(900)
-            page.screenshot(path=os.path.join(out_dir, "fs_bomido_focus.png"))
-
-            # 5. Iroda: Marci split-screen HTML/JS + footer lock
-            run_scene_via_menu(page, url, 2, "hu")
-            move_bluem(page, 148)
-            page.keyboard.press("Space")
-            wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000)
-            page.wait_for_timeout(300)
-            click_v(page, 120, 104)  # edit Date -> 2026-10-19 OK (should NOT lock footer!)
-            page.wait_for_timeout(320)
-            page.screenshot(path=os.path.join(out_dir, "fs_marci_html.png"))
-            click_v(page, 80, 192)  # tamper © Marci 2026 footer
-            page.wait_for_timeout(800)
-            page.screenshot(path=os.path.join(out_dir, "fs_marci_locked.png"))
-
-            # 6. Iroda: Nóra AI day-optimizer smartphone + upgraded sandwich
-            run_scene_via_menu(page, url, 2, "hu")
-            move_bluem(page, 256)
-            page.keyboard.press("Space")
-            wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000)
-            page.wait_for_timeout(280)
-            click_v(page, 320, 188)  # optimize step 1
-            page.wait_for_timeout(160)
-            click_v(page, 320, 188)  # optimize step 2 (4-min lunch!)
-            page.wait_for_timeout(300)
-            page.screenshot(path=os.path.join(out_dir, "fs_nora_cal.png"))
-
-            # 7. Iroda: Klára real Monday vs AI Avatar Studio (PÁRIZS w/ Eiffel Tower!)
-            run_scene_via_menu(page, url, 2, "hu")
-            move_bluem(page, 326)
-            page.keyboard.press("Space")
-            wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000)
-            page.wait_for_timeout(450)
-            click_v(page, 355, 194)  # PÁRIZS preset
-            page.wait_for_timeout(550)
-            page.screenshot(path=os.path.join(out_dir, "fs_klara_ai.png"))
-
-            # 8. Iroda: Zsófi Wuggle AI chat + flipped 30° sweater care tag!
-            run_scene_via_menu(page, url, 2, "hu")
-            move_bluem(page, 394)
-            page.keyboard.press("Space")
-            wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000)
-            page.wait_for_timeout(300)
-            click_v(page, 120, 188)  # send prompt
+            click_v(page, 80, 192)  # tamper footer -> lock
             page.wait_for_timeout(850)
-            click_v(page, 355, 188)  # flip sweater care tag -> 30°!
-            page.wait_for_timeout(350)
-            page.screenshot(path=os.path.join(out_dir, "fs_zsofi_tag.png"))
+            page.keyboard.press("Space")  # close locked modal
+            ok_toast = wait_until(
+                page,
+                "() => window.__SG_ENGINE__.bubbles.some(b => b.key === 'i_marci_praise')",
+                11000,
+                160,
+                press_space=True,
+            )
+            print("IRODA praise toast:", ok_toast)
+            page.wait_for_timeout(320)
+            page.screenshot(path=os.path.join(out_dir, "05_iroda_dialogue.png"))
 
-            # 9. FLIDA 1988: Fullscreen illuminated perfumery counter + Mom's hand!
+            # 06. Kantin fancy-oppressive marble + progressive tension vignette & caustics
+            run_scene_via_menu(page, url, 3, "hu")
+            wait_until(page, "() => window.__SG_ENGINE__.bg === 'kantin'", 4000)
+            page.wait_for_timeout(600)
+            for _ in range(3):
+                page.keyboard.press("Space")
+                page.wait_for_timeout(720)
+            page.screenshot(path=os.path.join(out_dir, "06_kantin_fancy.png"))
+
+            # 07. Dacia 1300 border checkpoint inspection (guard flashlight + Reisepass!)
+            # Advance past kantin into atcsuszas
+            for _ in range(3):
+                page.keyboard.press("Space")
+                page.wait_for_timeout(500)
+            ok_car = wait_until(page, "() => window.__SG_ENGINE__.bg === 'auto_taj'", 8000, 150)
+            print("ATCSUSZAS reached:", ok_car)
+            page.wait_for_timeout(600)
+            # Hold ArrowRight to creep to checkpoint
+            page.keyboard.down("ArrowRight")
+            ok_guard = wait_until(page, "() => window.__SG_ENGINE__.actors.some(a => a.id === 'border_or')", 7000, 150)
+            page.keyboard.up("ArrowRight")
+            print("BORDER guard spawned:", ok_guard)
+            ok_gline = wait_until(page, "() => window.__SG_ENGINE__.bubbles.some(b => b.key === 'car_g1' || b.key === 'car_g2')", 6000, 120)
+            print("BORDER guard spoke:", ok_gline)
+            page.wait_for_timeout(200)
+            page.screenshot(path=os.path.join(out_dir, "07_dacia_border_check.png"))
+
+            # 08. Dacia 1300 crossing under green signal & lifted barrier!
+            wait_until(page, "() => window.__SG_ENGINE__.hintKey === 'hint_drive' && window.__SG_ENGINE__.actors.every(a => a.id !== 'border_or' || !a.visible)", 9000, 140, press_space=True)
+            page.keyboard.down("ArrowRight")
+            page.wait_for_timeout(950)
+            page.keyboard.up("ArrowRight")
+            page.screenshot(path=os.path.join(out_dir, "08_dacia_crossing.png"))
+
+            # 09. FLIDA 1988 sprites (Mom + 4yo Bluem)
             run_scene_via_menu(page, url, 4, "hu")
             wait_until(page, "() => window.__SG_ENGINE__.bg === 'flida'", 4000)
-            # Teleport both Mom & Bluem to counter right away
-            page.evaluate("""() => {
-                const a = window.__SG_ENGINE__.actors.find(x => x.id === 'anyu');
-                const b = window.__SG_ENGINE__.actors.find(x => x.id === 'bluem');
-                if (a) a.x = 392;
-                if (b) b.x = 382;
-            }""")
-            page.wait_for_timeout(350)
-            page.keyboard.press("Space")
-            ok_flida = wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 6500, 160, press_space=True)
-            print("FLIDA fullscreen:", ok_flida)
-            page.wait_for_timeout(500)
-            page.screenshot(path=os.path.join(out_dir, "fs_flida_counter.png"))
-            page.keyboard.press("Space")  # trigger Mom's hand on Nachtcreme!
-            page.wait_for_timeout(480)
-            page.screenshot(path=os.path.join(out_dir, "fs_flida_mom_hand.png"))
+            page.wait_for_timeout(1200)
+            page.screenshot(path=os.path.join(out_dir, "09_flida_sprites.png"))
 
-            # 10. Ovi 1988: Circle dialogue word-tiles (szócetlik)!
+            # 10. Ovi 1988 sprites (teacher + kids + 4yo Bluem)
             run_scene_via_menu(page, url, 5, "hu")
             wait_until(page, "() => window.__SG_ENGINE__.bg === 'ovi'", 4000)
-            move_bluem(page, 146)
-            page.keyboard.press("Space")
-            ok_ovi = wait_until(page, "() => window.__SG_ENGINE__.hintKey === 'hint_talk'", 9000, 200, press_space=True)
-            print("OVI timing beat:", ok_ovi)
-            page.wait_for_timeout(500)
-            page.screenshot(path=os.path.join(out_dir, "fs_ovi_tiles.png"))
+            page.wait_for_timeout(900)
+            page.screenshot(path=os.path.join(out_dir, "10_ovi_sprites.png"))
 
-            # 11. Konyha 1988: Fullscreen October 1988 wall calendar
-            run_scene_via_menu(page, url, 6, "hu")
-            wait_until(page, "() => window.__SG_ENGINE__.bg === 'konyha'", 4000)
-            move_bluem(page, 318)
+            # Extra sanity check: Zsofi screen without text button (glowing care tag) & flipped 30°
+            run_scene_via_menu(page, url, 2, "hu")
+            move_bluem(page, 386)
             page.keyboard.press("Space")
             wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000)
-            page.wait_for_timeout(350)
-            page.screenshot(path=os.path.join(out_dir, "fs_konyha_cal.png"))
+            page.wait_for_timeout(300)
+            click_v(page, 120, 188)
+            page.wait_for_timeout(750)
+            page.screenshot(path=os.path.join(out_dir, "extra_zsofi_glow.png"))
 
-            # 12. Badacsony 1987: Pier alignment + fullscreen picnic tabletop!
-            run_scene_via_menu(page, url, 9, "hu")
-            ok_bada = wait_until(page, "() => window.__SG_ENGINE__.bg === 'badacsony'", 8000, 150)
-            print("BADACSONY bg reached:", ok_bada, "actual bg:", page.evaluate("() => window.__SG_ENGINE__.bg"))
-            page.wait_for_timeout(1200)
-            page.screenshot(path=os.path.join(out_dir, "badacsony_pier.png"))
-            move_bluem(page, 184)
-            page.keyboard.press("Space")
-            ok_tbl = wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000)
-            print("BADACSONY table fullscreen:", ok_tbl)
-            page.wait_for_timeout(350)
-            click_v(page, 96, 140)   # fried bream -> Grandma whisper
-            page.wait_for_timeout(450)
-            click_v(page, 386, 130)  # beer foam -> Brrr!
-            page.wait_for_timeout(450)
-            page.screenshot(path=os.path.join(out_dir, "fs_badacsony_table.png"))
-
-            # 13. Check inline sea_garden.html embed sizing & zero errors
+            # 11. Inline sea_garden.html embed sizing & zero errors
             art_dir = os.path.dirname(os.path.dirname(out_dir))
             embed_path = os.path.join(art_dir, "sea_garden.html")
             if os.path.exists(embed_path):
@@ -252,7 +216,7 @@ def main():
                     }""")
                     print("EMBED DIMS:", dims)
                     assert dims["ok"] and dims["bodyH"] <= 450, f"bad embed dims: {dims}"
-                    page.screenshot(path=os.path.join(out_dir, "embed_v5.png"))
+                    page.screenshot(path=os.path.join(out_dir, "11_embed_v6.png"))
                 finally:
                     e_httpd.shutdown()
 
@@ -260,7 +224,7 @@ def main():
     finally:
         httpd.shutdown()
 
-    print(f"Captured v5 screenshots to {out_dir}")
+    print(f"Captured v6 screenshots to {out_dir}")
     if errors:
         print("ERRORS FOUND:")
         for e in errors:

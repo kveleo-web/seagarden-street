@@ -251,46 +251,100 @@ const FS_SHIRT_SWATCHES = [
   { name: "burgundy", base: "#5a2832", shade: "#421c24", hi: "#723642" },
 ];
 const FS_POGGEL_CHAT = [
-  ["cat_knight99", "ez a póló kell!!", "#8cd4ec"],
-  ["miau_hd", "2. rész mikor??", "#e6b874"],
-  ["poggel", "@Jottment üzeni köszi!", "#f0d46a"],
-  ["farkas_88", "trombitás macska GOAT", "#9ee4a8"],
-  ["lilla_k", "vettem kettőt lol", "#e8a4bc"],
-  ["lovag_07", "korona ferde = tökéletes", "#b4c8e8"],
-  ["poggel", "chat ez elfogy ma!", "#f0d46a"],
+  ["lovag_07", "5000 Ft · család!!", "#f0d46a", true],
+  ["miau_hd", "a macskás póló zseni", "#e6b874", true],
+  ["farkas_88", "ki rajzolta?? jöjjön chatre!", "#9ee4a8", true],
+  ["poggel", "üdv a családban mindenkinek!", "#f0d46a", false],
+  ["lilla_k", "vettem kettőt lol", "#e8a4bc", true],
+  ["bori_99", "2. rész mikor??", "#b4c8e8", true],
 ];
 
+function fs_drawGoldStar(ctx, x, y, col = "#f2cc58") {
+  ctx.fillStyle = col;
+  ctx.fillRect(x + 2, y, 1, 5);
+  ctx.fillRect(x, y + 2, 5, 1);
+  ctx.fillRect(x + 1, y + 1, 3, 3);
+}
+
 export async function openPoggelScreen(engine) {
+  const isEn = engine.opts.lang === "en";
   engine.motifs.add("cat_sketch");
+  const draftTarget = isEn ? "hey, I drew the cat…" : "sziasztok, én rajzoltam…";
+  const lines = [
+    ["Terrence", "l_cat_t", "#dfb864"],
+    ["Bluem", "l_cat_b", "#b8d0dc"],
+    ["Terrence", "l_cat_t2", "#dfb864"],
+    ["Bluem", "l_cat_b2", "#b8d0dc"],
+  ];
   await runFullscreen(engine, {
     title: "POGGEL · MERCH & CHAT",
     hintKey: "hint_fs_click",
     init: () => ({
       swatch: 0,
-      chat: [FS_POGGEL_CHAT[0], FS_POGGEL_CHAT[1], FS_POGGEL_CHAT[2]],
-      chatIdx: 3,
-      chatTimer: 1.6,
+      chat: [FS_POGGEL_CHAT[0], FS_POGGEL_CHAT[1], FS_POGGEL_CHAT[2], FS_POGGEL_CHAT[3]],
+      chatIdx: 4,
+      chatTimer: 2.2,
       blinkT: 0,
       tootT: 0,
       lineIdx: 0,
+      tagOpen: false,
+      tagShake: 0,
+      tagDelay: 0,
+      draftMode: "idle", // "idle" | "typing" | "ready" | "pause" | "deleting"
+      draftLen: 0,
+      draftTimer: 0,
       sparks: [],
       dt: 0.016,
     }),
     onEnter: (_st, api) => {
       sound.play("mew");
-      api.say("Terrence", "l_cat_t");
+      api.say(lines[0][0], lines[0][1], { speakerCol: lines[0][2] });
     },
     update: (dt, st, api, click) => {
       st.dt = dt;
       if (st.blinkT > 0) st.blinkT = Math.max(0, st.blinkT - dt);
       if (st.tootT > 0) st.tootT = Math.max(0, st.tootT - dt);
+      if (st.tagShake > 0) st.tagShake = Math.max(0, st.tagShake - dt);
+      if (st.tagDelay > 0) {
+        st.tagDelay -= dt;
+        if (st.tagDelay <= 0) {
+          sound.play("clink");
+          st.tagOpen = false;
+        }
+      }
+
       st.chatTimer -= dt;
       if (st.chatTimer <= 0) {
-        st.chatTimer = 2.0;
+        st.chatTimer = 2.4;
         st.chat.push(FS_POGGEL_CHAT[st.chatIdx % FS_POGGEL_CHAT.length]);
         st.chatIdx++;
-        if (st.chat.length > 8) st.chat.shift();
+        if (st.chat.length > 4) st.chat.shift();
         sound.play("chatPop");
+      }
+
+      // Hesitant draft typing -> pause -> delete back to empty
+      if (st.draftMode === "typing") {
+        st.draftTimer += dt;
+        if (st.draftTimer >= 0.055) {
+          st.draftTimer = 0;
+          st.draftLen = Math.min(draftTarget.length, st.draftLen + 1);
+          sound.play("letter", { pitchMul: 1.08 });
+          if (st.draftLen >= draftTarget.length) st.draftMode = "ready";
+        }
+      } else if (st.draftMode === "pause") {
+        st.draftTimer += dt;
+        if (st.draftTimer >= 0.35) {
+          st.draftTimer = 0;
+          st.draftMode = "deleting";
+          sound.play("clink");
+        }
+      } else if (st.draftMode === "deleting") {
+        st.draftTimer += dt;
+        if (st.draftTimer >= 0.035) {
+          st.draftTimer = 0;
+          st.draftLen = Math.max(0, st.draftLen - 1);
+          if (st.draftLen === 0) st.draftMode = "idle";
+        }
       }
 
       if (click) {
@@ -317,17 +371,49 @@ export async function openPoggelScreen(engine) {
           sound.play("mew");
           return;
         }
-        // Cycle dialogue cleanly on caption / elsewhere
-        st.lineIdx = (st.lineIdx + 1) % 2;
-        if (st.lineIdx === 0) api.say("Terrence", "l_cat_t");
-        else api.say("Bluem", "l_cat_b", { speakerCol: "#b8d0dc" });
+        // Inline membership bar "[ Belépés ]" / "[ Join ]"
+        if (st.tagOpen && api.inRect(click, 392, 126, 68, 18)) {
+          st.tagShake = 0.25;
+          st.tagDelay = 0.28;
+          return;
+        }
+        // Status row "[ Tag ]" / "[ Join ]" toggle button
+        if (api.inRect(click, 416, 150, 46, 16)) {
+          st.tagOpen = !st.tagOpen;
+          sound.play("click");
+          return;
+        }
+        // Chat input box
+        if (api.inRect(click, 244, 174, 168, 24)) {
+          if (st.draftMode === "idle") {
+            st.draftMode = "typing";
+            st.draftLen = 0;
+            st.draftTimer = 0;
+          } else if (st.draftMode === "ready") {
+            st.draftMode = "pause";
+            st.draftTimer = 0;
+          }
+          return;
+        }
+        // Chat "[ Küldés ]" / "[ Send ]" button
+        if (api.inRect(click, 416, 174, 46, 24)) {
+          if (st.draftLen > 0) {
+            st.draftMode = "pause";
+            st.draftTimer = 0;
+          } else {
+            sound.play("clink");
+          }
+          return;
+        }
+        // Cycle boyfriend/girlfriend dialogue on caption strip / elsewhere
+        st.lineIdx = (st.lineIdx + 1) % lines.length;
+        api.say(lines[st.lineIdx][0], lines[st.lineIdx][1], { speakerCol: lines[st.lineIdx][2] });
       } else if (engine.input.consumeAction()) {
-        st.lineIdx = (st.lineIdx + 1) % 2;
-        if (st.lineIdx === 0) api.say("Terrence", "l_cat_t");
-        else api.say("Bluem", "l_cat_b", { speakerCol: "#b8d0dc" });
+        st.lineIdx = (st.lineIdx + 1) % lines.length;
+        api.say(lines[st.lineIdx][0], lines[st.lineIdx][1], { speakerCol: lines[st.lineIdx][2] });
       }
     },
-    draw: (ctx, _t, st) => {
+    draw: (ctx, time, st, api) => {
       const sw = FS_SHIRT_SWATCHES[st.swatch];
       // Left panel background
       ctx.fillStyle = "#161e26";
@@ -364,7 +450,6 @@ export async function openPoggelScreen(engine) {
       ctx.fillRect(px + 20, py + 52, 44, 4);
       ctx.fillStyle = "#544c54";
       ctx.fillRect(px + 24, py + 32, 34, 24);
-      // Pointy ears
       ctx.fillRect(px + 22, py + 22, 9, 10);
       ctx.fillRect(px + 51, py + 22, 9, 10);
       ctx.fillStyle = "#b8787c";
@@ -396,7 +481,6 @@ export async function openPoggelScreen(engine) {
       ctx.fillRect(px + 76 + txOff, py + 41, 8, 14);
       ctx.fillStyle = "#f8dc7c";
       ctx.fillRect(px + 54, py + 47, 20 + txOff, 1);
-      // POGGEL label
       const lbl = "POGGEL";
       drawPixelText(ctx, lbl, px + Math.floor(pw / 2 - measureText(lbl) / 2), py + ph - 12, "#382a24");
 
@@ -409,7 +493,7 @@ export async function openPoggelScreen(engine) {
         ctx.strokeRect(sx + 0.5, 190.5, 19, 13);
       }
 
-      // Right panel: Live stream chat
+      // Right panel: Live stream chat ("család") + Bluem silent-lurker footer
       ctx.fillStyle = "#11161e";
       ctx.fillRect(238, 24, 228, 186);
       ctx.strokeStyle = "#3a4a58";
@@ -420,15 +504,202 @@ export async function openPoggelScreen(engine) {
       ctx.fillRect(247, 31, 5, 5);
       drawPixelText(ctx, "POGGEL LIVE · 1.4k", 256, 30, "#eae4d4");
 
-      let cy = 50;
-      for (const [user, msg, ucol] of st.chat) {
+      // Compact golden donor banner (y: 44..58)
+      ctx.fillStyle = "#2b2416";
+      ctx.fillRect(242, 44, 220, 14);
+      ctx.strokeStyle = "#8a6d32";
+      ctx.strokeRect(242.5, 44.5, 219, 13);
+      fs_drawGoldStar(ctx, 248, 48, "#f2cc58");
+      drawPixelText(ctx, "lovag_07 · 5000 Ft", 258, 48, "#f6d882");
+
+      // Capped 4-line chat stream (y: 62..144) — zero overlap with viewer bar
+      let cy = 65;
+      for (const [user, msg, ucol, badge] of st.chat) {
+        let tx = 245;
+        if (badge) {
+          fs_drawGoldStar(ctx, tx, cy + 1, "#e8c252");
+          tx += 8;
+        }
         const uStr = user + ": ";
-        drawPixelText(ctx, uStr, 246, cy, ucol);
-        drawPixelText(ctx, msg, 246 + measureText(uStr), cy, "#dce2e6");
+        drawPixelText(ctx, uStr, tx, cy, ucol);
+        const remW = 460 - (tx + measureText(uStr));
+        const clip = wrapText(msg, Math.max(40, remW), 1)[0] || "";
+        drawPixelText(ctx, clip, tx + measureText(uStr), cy, "#dce2e6");
         cy += 19;
       }
 
+      // Optional inline membership bar overlay when "[ Tag ]" clicked
+      if (st.tagOpen) {
+        const shakeX = st.tagShake > 0 ? (Math.floor(time * 40) % 2 === 0 ? -1 : 1) : 0;
+        ctx.fillStyle = "#1c242c";
+        ctx.fillRect(242, 122, 220, 26);
+        ctx.strokeStyle = "#8a6d32";
+        ctx.strokeRect(242.5, 122.5, 219, 25);
+        drawPixelText(ctx, isEn ? "Family · 1490 Ft/mo" : "Család · 1490 Ft/hó", 248, 132, "#cfd4d6");
+        fs_drawButton(
+          ctx, 392 + shakeX, 126, 66, 18,
+          isEn ? "Join" : "Belépés",
+          api.isHover(392, 126, 66, 18),
+          false,
+          "#9c8856"
+        );
+      }
+
+      // Divider above Bluem's silent-lurker status + input
+      ctx.fillStyle = "#2b3642";
+      ctx.fillRect(242, 148, 220, 1);
+
+      // Status row (y: 152): muted dash + 0 Ft / 0 üzenet + [ Tag ]
+      drawPixelText(ctx, isEn ? "— bluem · 0 Ft · 0 msgs" : "— bluem · 0 Ft · 0 üzenet", 245, 155, "#849098");
+      fs_drawButton(
+        ctx, 416, 151, 46, 16,
+        isEn ? "Join" : "Tag",
+        api.isHover(416, 151, 46, 16),
+        st.tagOpen,
+        "#8a98a2"
+      );
+
+      // Hesitant draft input box (y: 174..198) + muted [ Küldés ]
+      const hovIn = api.isHover(244, 174, 168, 24);
+      ctx.fillStyle = "#0b1016";
+      ctx.fillRect(244, 174, 168, 24);
+      ctx.strokeStyle = st.draftLen > 0 ? "#8a98a2" : (hovIn ? "#647684" : "#3a4854");
+      ctx.strokeRect(244.5, 174.5, 167, 23);
+      if (st.draftLen > 0) {
+        const shown = draftTarget.slice(0, st.draftLen);
+        drawPixelText(ctx, shown, 250, 182, "#cad2d8");
+        if (Math.floor(time * 2.5) % 2 === 0) {
+          ctx.fillStyle = "#cad2d8";
+          ctx.fillRect(251 + measureText(shown), 181, 1, 9);
+        }
+      } else {
+        drawPixelText(ctx, isEn ? "Type in chat…" : "Írj a chatbe…", 250, 182, "#56626c");
+        if (hovIn && Math.floor(time * 2.5) % 2 === 0) {
+          ctx.fillStyle = "#6e7c86";
+          ctx.fillRect(249, 181, 1, 9);
+        }
+      }
+      fs_drawButton(
+        ctx, 416, 174, 46, 24,
+        isEn ? "Send" : "Küldés",
+        api.isHover(416, 174, 46, 24),
+        false,
+        "#687882"
+      );
+
       if (st.sparks.length > 0) fs_drawSparks(ctx, st.sparks, st.dt);
+    },
+  });
+}
+
+// =========================================================================
+// 1b. Lakás — Cold-Blue Morning Work Phone (INC-4082, Resignation Draft, Mom)
+// =========================================================================
+export async function openWorkPhoneScreen(engine) {
+  const isEn = engine.opts.lang === "en";
+  await runFullscreen(engine, {
+    title: engine.t("l_phone_title"),
+    hintKey: "hint_fs_click",
+    init: () => ({ open: -1, sendShake: 0 }),
+    update: (dt, st, api, click) => {
+      if (st.sendShake > 0) st.sendShake = Math.max(0, st.sendShake - dt);
+      if (click) {
+        // Card 0: On-call INC-4082
+        if (api.inRect(click, 128, 52, 224, 40)) {
+          st.open = st.open === 0 ? -1 : 0;
+          sound.play("click");
+          return;
+        }
+        // Send button inside expanded draft card
+        if (st.open === 1 && api.inRect(click, 288, 128, 56, 17)) {
+          st.sendShake = 0.25;
+          sound.play("clink");
+          return;
+        }
+        // Card 1: Drafts · Resignation
+        if (api.inRect(click, 128, 98, 224, st.open === 1 ? 52 : 38)) {
+          st.open = st.open === 1 ? -1 : 1;
+          sound.play("click");
+          return;
+        }
+        // Card 2: Mom · 1 unread
+        const c2y = st.open === 1 ? 156 : 144;
+        if (api.inRect(click, 128, c2y, 224, 42)) {
+          st.open = st.open === 2 ? -1 : 2;
+          sound.play("click");
+          return;
+        }
+      } else if (engine.input.consumeAction()) {
+        st.open = (st.open + 2) % 4 - 1;
+        sound.play("click");
+      }
+    },
+    draw: (ctx, time, st, api) => {
+      // Centered dark smartphone bezel (x: 112..368, y: 24..208)
+      ctx.fillStyle = "#161d24";
+      ctx.fillRect(112, 24, 256, 184);
+      ctx.strokeStyle = "#4d6172";
+      ctx.strokeRect(112.5, 24.5, 255, 183);
+      ctx.fillStyle = "#0e151d";
+      ctx.fillRect(120, 32, 240, 168);
+      // Speaker notch & cold blue status bar
+      ctx.fillStyle = "#2b3844";
+      ctx.fillRect(220, 27, 40, 3);
+      ctx.fillStyle = "#182430";
+      ctx.fillRect(120, 32, 240, 15);
+      drawPixelText(ctx, "07:12", 128, 36, "#9ab6cc");
+      drawPixelText(ctx, "4G", 340, 36, "#7e98ac");
+      ctx.fillStyle = "#62a8d8";
+      ctx.fillRect(326, 38, 6, 4);
+
+      // Card 0: ÜGYELET 23:14 · INC-4082
+      const h0 = api.isHover(128, 52, 224, 40);
+      ctx.fillStyle = st.open === 0 ? "#242a34" : (h0 ? "#1c242e" : "#151d26");
+      ctx.fillRect(128, 52, 224, 40);
+      ctx.strokeStyle = st.open === 0 ? "#d88a54" : "#3a4c5c";
+      ctx.strokeRect(128.5, 52.5, 223, 39);
+      ctx.fillStyle = "#e0645c";
+      ctx.fillRect(136, 61, 5, 5);
+      drawPixelText(ctx, engine.t("l_phone_p1"), 146, 59, "#e8d6c4");
+      drawPixelText(ctx, st.open === 0 ? "inc_tool.html · datum · 00:48" : engine.t("l_phone_p1_sub"), 146, 74, st.open === 0 ? "#9ec4d8" : "#8094a4");
+
+      // Card 1: Piszkozatok · Felmondás
+      const c1h = st.open === 1 ? 52 : 38;
+      const h1 = api.isHover(128, 98, 224, c1h);
+      ctx.fillStyle = st.open === 1 ? "#202832" : (h1 ? "#1c242e" : "#151d26");
+      ctx.fillRect(128, 98, 224, c1h);
+      ctx.strokeStyle = st.open === 1 ? "#8a9aa8" : "#3a4c5c";
+      ctx.strokeRect(128.5, 98.5, 223, c1h - 1);
+      drawPixelText(ctx, engine.t("l_phone_draft_subj"), 138, 106, "#c6d0d6");
+      if (st.open === 1) {
+        drawPixelText(ctx, engine.t("l_phone_draft_body"), 138, 120, "#7c8a96");
+        const shakeX = st.sendShake > 0 ? (Math.floor(time * 42) % 2 === 0 ? -2 : 2) : 0;
+        fs_drawButton(
+          ctx, 288 + shakeX, 128, 56, 17,
+          engine.t("l_phone_send"),
+          api.isHover(288, 128, 56, 17),
+          false,
+          "#5a6874"
+        );
+      } else {
+        drawPixelText(ctx, "…", 138, 120, "#5e6c78");
+      }
+
+      // Card 2: Anyu · 1 olvasatlan
+      const c2y = st.open === 1 ? 156 : 144;
+      const h2 = api.isHover(128, c2y, 224, 42);
+      ctx.fillStyle = st.open === 2 ? "#222934" : (h2 ? "#1c242e" : "#151d26");
+      ctx.fillRect(128, c2y, 224, 42);
+      ctx.strokeStyle = st.open === 2 ? "#7aa4c8" : "#3a4c5c";
+      ctx.strokeRect(128.5, c2y + 0.5, 223, 41);
+      if (st.open !== 2) {
+        ctx.fillStyle = "#68b0e2";
+        ctx.fillRect(136, c2y + 11, 5, 5);
+      }
+      drawPixelText(ctx, engine.t("l_phone_mom"), 146, c2y + 8, "#d4e2ee");
+      if (st.open === 2) {
+        drawPixelText(ctx, engine.t("l_phone_mom_msg"), 138, c2y + 24, "#94a8b8");
+      }
     },
   });
 }
@@ -1029,15 +1300,15 @@ export async function openMarciScreen(engine) {
         const m2 = "APP LOCKED";
         drawPixelText(ctx, m2, lx + Math.floor(lw / 2 - measureText(m2) / 2), ly + 98, "#d89aa0");
       } else {
-        drawPixelText(ctx, "INC-4082 · P1", lx + 12, ly + 26, "#e8c468");
+        drawPixelText(ctx, "INC-4082 · P1 · 23:14", lx + 12, ly + 26, "#e8c468");
 
-        // Row 0: Client: ???
+        // Row 0: Client: —
         const h0 = api.isHover(20, 62, 204, 24);
         ctx.fillStyle = st.clientFlash > 0 ? "#483828" : (h0 ? "#283642" : "#202b34");
         ctx.fillRect(20, 62, 204, 24);
         ctx.strokeStyle = h0 || st.clientFlash > 0 ? "#dfb864" : "#3a4a56";
         ctx.strokeRect(20.5, 62.5, 203, 23);
-        drawPixelText(ctx, "Client: ???", 28, 70, st.clientFlash > 0 ? "#f8d888" : "#d0dce2");
+        drawPixelText(ctx, "Client: —", 28, 70, st.clientFlash > 0 ? "#f8d888" : "#d0dce2");
 
         // Row 1: Date input
         const h1 = api.isHover(20, 92, 204, 26);
@@ -1057,15 +1328,16 @@ export async function openMarciScreen(engine) {
         drawPixelText(ctx, "Status: " + st.status, 28, 133, st.status === "OPEN" ? "#f0a480" : "#8cd8f0");
       }
 
-      // Clickable Footer bar inside browser
+      // Clickable Footer bar inside browser (subtle hover rim only, no [edit] spoon-feeding)
       const hf = api.isHover(14, 178, 218, 28) && st.stage === 0;
       ctx.fillStyle = st.stage >= 1 ? "#522830" : (hf ? "#3c362c" : "#28323a");
       ctx.fillRect(lx + 1, 178, lw - 2, 29);
+      if (hf) {
+        ctx.strokeStyle = "#b89650";
+        ctx.strokeRect(lx + 1.5, 178.5, lw - 3, 28);
+      }
       const footTxt = st.stage === 0 ? "© Marci 2026" : (st.stage === 1 ? "Mar..." : "__________");
       drawPixelText(ctx, footTxt, lx + 12, 189, st.stage === 2 ? "#e88c92" : "#e6be68");
-      if (st.stage === 0 && Math.floor(time * 3) % 2 === 0) {
-        drawPixelText(ctx, "[edit]", lx + lw - 44, 189, hf ? "#f8f0dc" : "#7c8a94");
-      }
 
       // RIGHT PANE: Real syntax-highlighted HTML/JS source!
       const rx = 242, ry = 22, rw = 226, rh = 186;
@@ -1079,7 +1351,7 @@ export async function openMarciScreen(engine) {
 
       const codeLines = [
         ["<!-- inc_tool.html -->", "#6e828e", false],
-        ['<div id="cl">Client: ???</div>', "#9cc8e8", st.highlight === "client"],
+        ['<div id="cl">Client: —</div>', "#9cc8e8", st.highlight === "client"],
         [`<input value="${st.date}">`, "#92e0a8", st.highlight === "date"],
         ['<footer id="f">', "#e6be68", st.stage >= 1],
         ["  " + (st.stage === 0 ? "© Marci 2026" : "___"), "#e6be68", st.stage >= 1],
@@ -1160,12 +1432,11 @@ export async function openNoraScreen(engine) {
       ctx.fillRect(40, 60, 22, 10);
       ctx.fillStyle = "#c8b8a4";
       ctx.fillRect(66, 64, 7, 16);
-      // Yellow sticky note
-      ctx.fillStyle = "#f2dc70";
-      ctx.fillRect(96, 48, 56, 42);
-      ctx.fillStyle = "#b8a040";
-      ctx.fillRect(96, 48, 56, 6);
-      drawPixelText(ctx, isEn ? "Lunch?" : "Ebéd?", 106, 66, "#342c1a");
+      // Faint dried coffee ring stain on desk beside mug
+      ctx.strokeStyle = "rgba(86,58,38,0.42)";
+      ctx.beginPath();
+      ctx.arc(118, 74, 14, 0, Math.PI * 2);
+      ctx.stroke();
 
       // Paper napkin beneath sandwich
       ctx.fillStyle = "#dfd7c4";
@@ -1304,7 +1575,6 @@ export async function openKlaraScreen(engine) {
       });
       ctx.strokeStyle = "#4f6270";
       ctx.strokeRect(16.5, 24.5, 209, 153);
-      drawPixelText(ctx, isEn ? "REALITY · MON 10:14" : "VALÓSÁG · HÉTFŐ 10:14", 54, 188, "#94a6b4");
 
       // Right: AI Avatar Studio
       const p = FS_KLARA_PRESETS[st.preset];
@@ -1489,56 +1759,54 @@ export async function openZsofiScreen(engine) {
 
       // RIGHT: Tactile knitted teal-petrol sweater + clickable satin 30° care tag!
       ctx.fillStyle = "#1c4a52";
-      ctx.fillRect(256, 24, 210, 148);
+      ctx.fillRect(256, 24, 210, 178);
       ctx.strokeStyle = "#366c74";
-      ctx.strokeRect(256.5, 24.5, 209, 147);
+      ctx.strokeRect(256.5, 24.5, 209, 177);
       // Knit rib texture
       for (let x = 262; x < 462; x += 8) {
         ctx.fillStyle = "#163c42";
-        ctx.fillRect(x, 26, 2, 144);
+        ctx.fillRect(x, 26, 2, 174);
         ctx.fillStyle = "#265c64";
-        ctx.fillRect(x + 2, 26, 1, 144);
+        ctx.fillRect(x + 2, 26, 1, 174);
       }
       // Hem seam
       ctx.fillStyle = "#102e34";
-      ctx.fillRect(256, 134, 210, 4);
+      ctx.fillRect(256, 148, 210, 4);
 
       if (!st.tagFlipped) {
-        // Folded white tag peeking out from hem
+        // Folded white tag peeking out from hem with subtle breathing warm highlight
+        const glow = 0.45 + 0.4 * Math.sin(_t * 3.0);
+        const hTag = api.isHover(336, 146, 52, 36);
+        ctx.save();
+        ctx.strokeStyle = hTag ? "#f8e4a4" : `rgba(242,216,150,${glow.toFixed(2)})`;
+        ctx.strokeRect(341.5, 148.5, 41, 31);
+        ctx.restore();
         ctx.fillStyle = "#eae6dc";
-        ctx.fillRect(344, 136, 36, 26);
+        ctx.fillRect(344, 151, 36, 26);
         ctx.fillStyle = "#c8c2b6";
-        ctx.fillRect(344, 154, 36, 8);
-        drawPixelText(ctx, "…", 358, 144, "#68625a");
+        ctx.fillRect(344, 169, 36, 8);
+        drawPixelText(ctx, "…", 358, 159, "#68625a");
       } else {
         // Giant flipped-up satin care tag showing unmistakable wash tub + bold 30°!
         ctx.fillStyle = "rgba(10,14,18,0.42)";
-        ctx.fillRect(302, 42, 122, 98);
+        ctx.fillRect(302, 50, 122, 98);
         ctx.fillStyle = "#f2efe6";
-        ctx.fillRect(298, 38, 122, 98);
+        ctx.fillRect(298, 46, 122, 98);
         ctx.strokeStyle = "#a8a296";
-        ctx.strokeRect(298.5, 38.5, 121, 97);
+        ctx.strokeRect(298.5, 46.5, 121, 97);
         // Classic wash-tub pixel icon
         ctx.fillStyle = "#1e1c1c";
-        ctx.fillRect(318, 62, 4, 42);
-        ctx.fillRect(396, 62, 4, 42);
-        ctx.fillRect(318, 104, 82, 4);
+        ctx.fillRect(318, 70, 4, 42);
+        ctx.fillRect(396, 70, 4, 42);
+        ctx.fillRect(318, 112, 82, 4);
         // Water wavy top line
         ctx.fillStyle = "#2e4856";
-        ctx.fillRect(322, 68, 74, 2);
+        ctx.fillRect(322, 76, 74, 2);
         // Big crisp 30° inside the tub!
         const t30 = "30°";
-        drawPixelText(ctx, t30, 359 - Math.floor(measureText(t30, 2) / 2), 78, "#18161a", 2);
-        drawPixelText(ctx, "100% COTTON", 326, 116, "#5c564e");
+        drawPixelText(ctx, t30, 359 - Math.floor(measureText(t30, 2) / 2), 86, "#18161a", 2);
+        drawPixelText(ctx, "100% COTTON", 326, 124, "#5c564e");
       }
-
-      fs_drawButton(
-        ctx, 286, 178, 152, 24,
-        engine.t("i_zsofi_tag"),
-        api.isHover(286, 178, 152, 24),
-        st.tagFlipped,
-        "#e6be68"
-      );
     },
   });
 }

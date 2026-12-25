@@ -299,53 +299,434 @@ def make_flida_echo(flida_rgb: Image.Image) -> Image.Image:
 
 
 def make_kantin_asztal() -> Image.Image:
-    """Crisp 480x270 RGBA moody steel canteen table + terracotta tray + vivid emerald cucumber salad + aquamarine glass."""
+    """Crisp 480x270 RGBA honed dark veined-marble table w/ brass trim, matte-black tray, emerald cucumber & smoked glass."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    # Deep floor shadow under table
-    d.rectangle([144, 260, 336, 269], fill=(10, 16, 22, 155))
-    # Legs (deep slate steel)
-    for lx in (150, 322):
-        d.rectangle([lx, 232, lx + 7, 269], fill=(20, 26, 32, 255))
-        d.rectangle([lx + 1, 232, lx + 2, 268], fill=(40, 50, 58, 255))
-    # Table surface (moody cool slate steel)
-    poly = [(146, 204), (334, 204), (348, 231), (132, 231)]
-    d.polygon(poly, fill=(52, 62, 66, 255))
-    # Backlit cool window sheen strip across table (water caustics anchor)
-    light_poly = [(186, 204), (254, 204), (266, 231), (174, 231)]
-    d.polygon(light_poly, fill=(84, 102, 108, 255))
-    d.line([(146, 204), (334, 204)], fill=(108, 126, 130, 255))
-    d.rectangle([132, 231, 348, 239], fill=(30, 36, 42, 255))
-    d.line([(132, 231), (348, 231)], fill=(68, 82, 86, 255))
-    d.line([(132, 239), (348, 239)], fill=(18, 22, 28, 255))
+    # Deep floor shadow under designer pedestal table
+    d.rectangle([136, 260, 344, 269], fill=(8, 12, 18, 175))
+    # Brushed-black architectural steel legs
+    for lx in (148, 324):
+        d.rectangle([lx, 234, lx + 8, 269], fill=(16, 20, 26, 255))
+        d.rectangle([lx + 1, 234, lx + 2, 269], fill=(38, 46, 54, 255))
+    # Honed dark charcoal-slate marble tabletop
+    poly = [(144, 204), (336, 204), (350, 231), (130, 231)]
+    d.polygon(poly, fill=(34, 42, 46, 255))
+    # Subtle pale-cool overhead window sheen + delicate mineral veins
+    light_poly = [(186, 204), (258, 204), (270, 231), (174, 231)]
+    d.polygon(light_poly, fill=(52, 64, 70, 255))
+    d.line([(154, 224), (186, 212), (206, 218)], fill=(66, 78, 84, 255))
+    d.line([(266, 208), (298, 222), (324, 214)], fill=(62, 74, 80, 255))
+    d.line([(144, 204), (336, 204)], fill=(124, 140, 144, 255))
+    # Brushed-brass luxury edge trim
+    d.rectangle([130, 231, 350, 234], fill=(148, 118, 62, 255))
+    d.line([(130, 231), (350, 231)], fill=(204, 170, 98, 255))
+    d.rectangle([130, 234, 350, 239], fill=(22, 26, 32, 255))
+    d.line([(130, 239), (350, 239)], fill=(12, 16, 20, 255))
 
-    # Rich warm terracotta tray
+    # Minimalist matte-black serving tray with thin brass rim highlight
     tpoly = [(194, 211), (262, 211), (268, 226), (188, 226)]
-    d.polygon(tpoly, fill=(138, 72, 54, 255))
-    d.line([(194, 211), (262, 211)], fill=(176, 98, 74, 255))
-    d.rectangle([188, 226, 268, 228], fill=(84, 42, 32, 255))
+    d.polygon(tpoly, fill=(24, 28, 34, 255))
+    d.line([(194, 211), (262, 211)], fill=(138, 110, 62, 255))
+    d.rectangle([188, 226, 268, 228], fill=(14, 16, 22, 255))
 
-    # Cream bowl holding THE vivid green centerpiece accent: cucumber salad!
+    # Artisanal off-white bowl holding THE vivid green centerpiece accent: cucumber salad!
     bx, by = 224, 214
-    d.ellipse([bx - 13, by - 4, bx + 13, by + 9], fill=(220, 208, 162, 255), outline=(52, 46, 38, 255))
-    d.ellipse([bx - 10, by - 4, bx + 10, by + 4], fill=(78, 186, 76, 255))
-    d.ellipse([bx - 8, by - 3, bx - 1, by + 2], fill=(138, 224, 96, 255))
-    d.ellipse([bx + 0, by - 3, bx + 7, by + 2], fill=(116, 206, 86, 255))
-    d.rectangle([bx - 4, by - 1, bx - 1, by + 1], fill=(240, 118, 126, 255))  # crisp coral radish
-    d.rectangle([bx + 4, by - 2, bx + 5, by - 1], fill=(42, 112, 48, 255))     # dill speck
-    d.rectangle([bx - 6, by + 0, bx - 5, by + 1], fill=(238, 248, 222, 255))  # wet sheen
+    d.ellipse([bx - 13, by - 4, bx + 13, by + 9], fill=(226, 218, 198, 255), outline=(42, 42, 46, 255))
+    d.ellipse([bx - 10, by - 4, bx + 10, by + 4], fill=(74, 186, 76, 255))
+    d.ellipse([bx - 8, by - 3, bx - 1, by + 2], fill=(138, 226, 98, 255))
+    d.ellipse([bx + 0, by - 3, bx + 7, by + 2], fill=(112, 204, 86, 255))
+    d.rectangle([bx - 4, by - 1, bx - 1, by + 1], fill=(242, 112, 122, 255))  # crisp coral radish
+    d.rectangle([bx + 4, by - 2, bx + 5, by - 1], fill=(38, 108, 44, 255))     # dill speck
+    d.rectangle([bx - 6, by + 0, bx - 5, by + 1], fill=(240, 250, 226, 255))  # wet sheen
 
-    # Bright aquamarine water glass
-    gx, gy = 276, 206
-    d.rectangle([gx, gy, gx + 8, gy + 14], fill=(142, 214, 212, 215), outline=(42, 74, 82, 255))
-    d.rectangle([gx + 1, gy + 5, gx + 7, gy + 13], fill=(108, 206, 204, 238))
-    d.line([(gx + 1, gy + 5), (gx + 7, gy + 5)], fill=(220, 250, 246, 255))
-    d.line([(gx + 2, gy + 2), (gx + 2, gy + 11)], fill=(236, 252, 250, 230))
+    # Tall smoked-glass designer tumbler with vivid aquamarine water
+    gx, gy = 278, 202
+    d.rectangle([gx, gy, gx + 8, gy + 18], fill=(92, 134, 140, 218), outline=(28, 44, 52, 255))
+    d.rectangle([gx + 1, gy + 7, gx + 7, gy + 17], fill=(94, 202, 202, 240))
+    d.line([(gx + 1, gy + 7), (gx + 7, gy + 7)], fill=(220, 250, 246, 255))
+    d.line([(gx + 2, gy + 2), (gx + 2, gy + 15)], fill=(236, 252, 250, 220))
 
-    # Small metal fork beside bowl
-    d.line([(245, 222), (259, 217)], fill=(186, 198, 202, 255))
-    d.rectangle([244, 221, 246, 223], fill=(148, 160, 164, 255))
+    # Minimalist brushed-steel fork
+    d.line([(245, 222), (259, 217)], fill=(198, 208, 212, 255))
+    d.rectangle([244, 221, 246, 223], fill=(154, 166, 170, 255))
+    return im
 
+
+def draw_office_chairs_bg(iroda_rgb: Image.Image) -> Image.Image:
+    """Stamp 4 ergonomic dark-mesh swivel chair backs + muted ficus plant behind desk lane."""
+    d = ImageDraw.Draw(iroda_rgb)
+    for cx in (116, 206, 296, 386):
+        # Soft floor shadow under chair base
+        d.ellipse([cx - 18, 236, cx + 18, 244], fill=(24, 30, 38))
+        # 5-point splayed caster base
+        d.line([(cx - 14, 241), (cx, 237), (cx + 14, 241)], fill=(28, 34, 42), width=2)
+        d.line([(cx - 8, 242), (cx, 237), (cx + 8, 242)], fill=(36, 42, 50), width=1)
+        d.rectangle([cx - 15, 240, cx - 13, 242], fill=(16, 20, 26))
+        d.rectangle([cx + 13, 240, cx + 15, 242], fill=(16, 20, 26))
+        # Gas cylinder connecting cleanly to seat pan
+        d.rectangle([cx - 2, 221, cx + 2, 238], fill=(34, 40, 48))
+        # Charcoal seat pan eliminating backrest-stem gap
+        d.rounded_rectangle([cx - 11, 215, cx + 11, 221], radius=2, fill=(28, 34, 42), outline=(18, 22, 28))
+        d.line([(cx - 9, 216), (cx + 9, 216)], fill=(46, 54, 64))
+        # Tall ergonomic mesh backrest
+        d.rounded_rectangle([cx - 11, 186, cx + 11, 215], radius=3, fill=(32, 38, 46), outline=(20, 24, 32))
+        d.rectangle([cx - 8, 189, cx + 8, 212], fill=(44, 52, 62))
+        d.line([(cx - 6, 193), (cx + 6, 193)], fill=(54, 62, 74))
+        d.line([(cx - 6, 200), (cx + 6, 200)], fill=(54, 62, 74))
+    # Subtle potted office ficus between Desk 2 & Desk 3 (x=252)
+    d.rectangle([245, 224, 259, 238], fill=(108, 72, 58), outline=(38, 28, 24))
+    d.rectangle([244, 221, 260, 224], fill=(134, 88, 70))
+    d.rectangle([251, 192, 253, 221], fill=(74, 52, 38))
+    for lx, ly, rx, ry, col in (
+        (244, 184, 256, 196, (38, 98, 62)),
+        (250, 178, 262, 192, (48, 118, 74)),
+        (240, 194, 252, 204, (34, 84, 54)),
+        (252, 192, 264, 203, (56, 132, 82)),
+    ):
+        d.ellipse([lx, ly, rx, ry], fill=col)
+    return iroda_rgb
+
+
+def make_iroda_fg() -> Image.Image:
+    """Crisp 480x270 RGBA foreground layer: 4 spaced corporate desks w/ monitors & personal props."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    desks = [
+        (116, "marci"),
+        (206, "nora"),
+        (296, "klara"),
+        (386, "zsofi"),
+    ]
+    for cx, who in desks:
+        x0, x1 = cx - 32, cx + 32
+        # Soft cast shadow beneath desk
+        d.rectangle([x0 - 2, 238, x1 + 2, 244], fill=(12, 16, 22, 115))
+        # Steel legs
+        d.rectangle([x0 + 2, 215, x0 + 5, 241], fill=(34, 40, 48, 255))
+        d.rectangle([x1 - 5, 215, x1 - 2, 241], fill=(34, 40, 48, 255))
+        # Front modesty panel
+        d.rectangle([x0 + 4, 216, x1 - 4, 236], fill=(46, 54, 62, 255))
+        d.line([(x0 + 4, 217), (x1 - 4, 217)], fill=(30, 36, 44, 255))
+        # Sleek warm-grey laminated desktop surface
+        d.rectangle([x0, 211, x1, 216], fill=(116, 118, 114, 255))
+        d.line([(x0, 211), (x1, 211)], fill=(154, 158, 152, 255))
+        d.line([(x0, 216), (x1, 216)], fill=(64, 68, 70, 255))
+
+        if who == "marci":
+            # Wide monitor angled slightly + red P1 corner dot + messy dark mug
+            d.rectangle([cx + 12, 206, cx + 16, 211], fill=(30, 34, 40, 255))
+            d.rectangle([cx + 2, 190, cx + 28, 206], fill=(28, 32, 38, 255), outline=(14, 18, 24, 255))
+            d.rectangle([cx + 23, 192, cx + 25, 194], fill=(224, 72, 76, 255))  # tiny P1 alert dot
+            d.rectangle([cx - 22, 204, cx - 15, 211], fill=(92, 96, 102, 255))  # mug
+            d.rectangle([cx - 10, 209, cx + 4, 211], fill=(38, 42, 48, 255))    # keyboard
+        elif who == "nora":
+            # Phone stand + white paper cup + corner of untouched foil triangle sandwich!
+            d.rectangle([cx + 10, 192, cx + 26, 206], fill=(30, 36, 42, 255), outline=(14, 18, 24, 255))
+            d.rectangle([cx + 14, 206, cx + 22, 211], fill=(36, 42, 48, 255))
+            d.rectangle([cx - 22, 202, cx - 15, 211], fill=(224, 222, 214, 255))  # paper cup
+            d.rectangle([cx - 22, 201, cx - 15, 202], fill=(64, 52, 44, 255))     # lid
+            # Tiny silver foil-wrapped sandwich sitting untouched beside her keyboard
+            d.polygon([(cx - 10, 211), (cx - 2, 204), (cx + 4, 211)], fill=(182, 194, 202, 255))
+            d.line([(cx - 6, 208), (cx + 1, 208)], fill=(232, 240, 244, 255))
+        elif who == "klara":
+            # Monitor pushed aside + mini glowing desk ring-light clip & tilted smartphone
+            d.rectangle([cx - 26, 194, cx - 8, 207], fill=(28, 34, 40, 255), outline=(14, 18, 24, 255))
+            d.rectangle([cx - 20, 207, cx - 14, 211], fill=(32, 38, 44, 255))
+            # Mini ring light halo
+            d.rectangle([cx + 16, 196, cx + 18, 211], fill=(42, 46, 52, 255))
+            d.ellipse([cx + 11, 184, cx + 23, 196], outline=(248, 238, 202, 255), width=2)
+            # Phone tilted
+            d.rectangle([cx + 5, 202, cx + 10, 210], fill=(24, 28, 34, 255))
+            d.rectangle([cx + 6, 203, cx + 9, 208], fill=(238, 182, 126, 255))
+        else:
+            # Zsofi: monitor + teal mug + glowing cyan smartphone
+            d.rectangle([cx - 24, 192, cx - 4, 206], fill=(28, 34, 40, 255), outline=(14, 18, 24, 255))
+            d.rectangle([cx - 17, 206, cx - 11, 211], fill=(34, 40, 46, 255))
+            d.rectangle([cx + 18, 204, cx + 25, 211], fill=(48, 134, 146, 255))  # teal mug
+            d.rectangle([cx + 6, 208, cx + 14, 211], fill=(24, 30, 38, 255))     # phone flat
+            d.rectangle([cx + 7, 208, cx + 13, 209], fill=(104, 236, 228, 255))  # cyan glow
+    return im
+
+
+def make_kantin_fancy(raw: Image.Image) -> Image.Image:
+    """Fancier AND more oppressive executive canteen: grounded walnut fluted columns, black-brass pendants, stone bar, grounded phone-lit diners."""
+    g = grade_scene(
+        raw, contrast=1.22, sat=0.92,
+        shadow_tint=(-16, -8, 10), mid_mul=(0.68, 0.75, 0.82), hi_tint=(-4, 4, 8), vignette=0.28,
+    )
+    # Oppressive cavernous dark ceiling band with subtle slat grooves & brass cornice
+    d = ImageDraw.Draw(g)
+    d.rectangle([0, 0, W, 46], fill=(14, 20, 26))
+    for sy in range(6, 45, 7):
+        d.line([(34, sy), (446, sy)], fill=(20, 27, 34))
+    d.line([(34, 45), (446, 45)], fill=(104, 86, 52))
+    d.line([(34, 46), (446, 46)], fill=(42, 52, 60))
+
+    # Full-height grounded dark fluted-walnut luxury columns (y: 0..270)
+    for x0, x1 in ((0, 34), (446, 480)):
+        d.rectangle([x0, 0, x1, 270], fill=(32, 24, 20))
+        for rx in range(x0 + 3, x1, 5):
+            d.line([(rx, 0), (rx, 270)], fill=(48, 36, 28))
+            d.line([(rx + 1, 0), (rx + 1, 270)], fill=(18, 14, 12))
+        edge_x = x1 if x0 == 0 else x0
+        d.line([(edge_x, 0), (edge_x, 270)], fill=(128, 102, 58))
+
+    # Grounded minimalist dark-stone espresso/serving counter (x: 340..446, grounded cleanly to y=220)
+    d.rectangle([346, 126, 445, 220], fill=(20, 26, 32))
+    # 3 crisp minimalist monochrome menu panels
+    for mx in (354, 384, 414):
+        d.rectangle([mx, 98, mx + 24, 120], fill=(214, 222, 222), outline=(36, 42, 48))
+        d.rectangle([mx + 3, 103, mx + 18, 105], fill=(44, 52, 58))
+        d.rectangle([mx + 3, 109, mx + 20, 110], fill=(82, 92, 98))
+        d.rectangle([mx + 3, 114, mx + 14, 115], fill=(82, 92, 98))
+    # Counter front slats & brushed-brass top edge grounded to y=220
+    d.rectangle([342, 166, 445, 217], fill=(26, 32, 38), outline=(14, 18, 22))
+    for sx in range(350, 442, 8):
+        d.line([(sx, 167), (sx, 216)], fill=(20, 25, 31))
+        d.line([(sx + 1, 167), (sx + 1, 216)], fill=(34, 41, 48))
+    # Dark recessed plinth shadow grounding counter to floor
+    d.rectangle([340, 216, 445, 222], fill=(10, 14, 18))
+    # Subtle reflected floor sheen below counter plinth
+    for ry in range(222, 242):
+        alpha = max(0, 1.0 - (ry - 222) / 20.0)
+        col = (clamp8(20 + 22 * alpha), clamp8(28 + 26 * alpha), clamp8(38 + 30 * alpha))
+        d.line([(342, ry), (445, ry)], fill=col)
+    # Brushed-brass counter top edge
+    d.rectangle([340, 163, 445, 166], fill=(156, 126, 68))
+    d.line([(340, 163), (445, 163)], fill=(214, 184, 108))
+    # Chrome espresso machine & minimalist glass vitrine
+    d.rectangle([362, 146, 392, 163], fill=(46, 54, 62), outline=(22, 26, 32))
+    d.rectangle([366, 149, 386, 154], fill=(128, 142, 148))
+    d.rectangle([404, 152, 434, 163], fill=(64, 82, 88), outline=(112, 134, 140))
+
+    # 2 quiet distant corporate diners seated grounded at the raw plate's left café tables (no floating tables!)
+    # Left table diner at x=56 facing right
+    d.ellipse([52, 174, 59, 181], fill=(18, 24, 30))
+    d.rectangle([51, 181, 60, 196], fill=(22, 28, 36))
+    d.rectangle([52, 196, 58, 207], fill=(16, 20, 26))
+    d.rectangle([60, 186, 62, 189], fill=(116, 232, 240))
+    # Second table diner at x=132 facing left
+    d.ellipse([129, 174, 136, 181], fill=(18, 24, 30))
+    d.rectangle([128, 181, 137, 196], fill=(22, 28, 36))
+    d.rectangle([130, 196, 136, 207], fill=(16, 20, 26))
+    d.rectangle([126, 186, 128, 189], fill=(116, 232, 240))
+
+    # 4 matte-black & brushed-brass designer pendant lamps hanging cleanly down to y=70
+    for lx in (84, 178, 284, 386):
+        d.line([(lx, 46), (lx, 60)], fill=(18, 22, 28))
+        d.polygon([(lx - 13, 70), (lx + 13, 70), (lx + 6, 60), (lx - 6, 60)], fill=(18, 22, 28))
+        d.line([(lx - 12, 70), (lx + 12, 70)], fill=(188, 154, 86))
+        d.rectangle([lx - 5, 70, lx + 5, 72], fill=(244, 224, 172))
+        g = apply_radial_light(g, lx, 86, 54, 72, (28, 22, 8), power=2.0, box=(max(0, lx - 56), 70, min(W, lx + 56), 164))
+        d = ImageDraw.Draw(g)
+
+    return quantize_clean(g, 42, 4.8)
+
+
+def make_hatar_1988() -> Image.Image:
+    """Rain-soaked 1988 Iron Curtain border checkpoint canopy with harsh dithered fluorescent cones & guard booth."""
+    im = Image.new("RGB", (W, H), (14, 20, 30))
+    d = ImageDraw.Draw(im)
+
+    # Stormy slate-indigo twilight sky band + subtle Bayer gradient
+    px = im.load()
+    for y in range(186):
+        t = y / 186.0
+        for x in range(W):
+            bias = ((BAYER4[y & 3][x & 3] + 0.5) / 16.0 - 0.5) * 6.0
+            r = 14 + t * 24 + bias * 0.4
+            g = 20 + t * 32 + bias * 0.5
+            b = 32 + t * 44 + bias * 0.6
+            px[x, y] = (clamp8(r), clamp8(g), clamp8(b))
+
+    # Distant misty pine treeline & looming low hills
+    for y in range(148, 188):
+        for x in range(W):
+            ridge = 152 + int(math.sin(x * 0.018) * 6 + math.cos(x * 0.043) * 3)
+            if y >= ridge:
+                px[x, y] = (20, 28, 40)
+    for tx in range(4, W, 16):
+        th = 24 + (tx * 17) % 18
+        d.polygon([(tx, 188 - th), (tx - 7, 190), (tx + 7, 190)], fill=(12, 18, 28))
+
+    # Distant border watchtower silhouette on far left mist
+    d.rectangle([52, 118, 66, 128], fill=(18, 24, 34))
+    d.rectangle([50, 116, 68, 119], fill=(12, 16, 26))
+    d.line([(54, 128), (50, 188)], fill=(18, 24, 34), width=2)
+    d.line([(64, 128), (68, 188)], fill=(18, 24, 34), width=2)
+    d.rectangle([56, 121, 62, 124], fill=(188, 136, 76))  # tiny distant amber lookout slit
+
+    # Faint distant Austrian town glow far right edge (beyond the barrier!)
+    im = apply_radial_light(im, 476, 192, 68, 42, (36, 26, 10), power=1.9)
+    d = ImageDraw.Draw(im)
+
+    # Concrete border checkpoint canopy (looming flat brutalist roof x: 146..474)
+    d.rectangle([156, 106, 164, 214], fill=(46, 54, 66))  # left support pillar
+    d.rectangle([296, 106, 304, 214], fill=(46, 54, 66))  # mid support pillar
+    d.rectangle([454, 106, 462, 214], fill=(46, 54, 66))  # right support pillar
+    d.rectangle([146, 86, 474, 108], fill=(64, 74, 88), outline=(24, 30, 42))
+    d.rectangle([146, 86, 474, 91], fill=(92, 102, 116))
+    d.rectangle([146, 106, 474, 109], fill=(32, 38, 48))
+
+    # Harsh overhead fluorescent strips casting dithered cold light cones
+    px = im.load()
+    for lx in (192, 248, 326, 384, 434):
+        d.rectangle([lx - 14, 108, lx + 14, 110], fill=(228, 244, 246))
+        for y in range(111, 212):
+            spread = 14 + (y - 111) * 0.24
+            fade = (1.0 - (y - 111) / 110.0) * 0.56
+            for x in range(max(0, int(lx - spread)), min(W, int(lx + spread))):
+                dx = abs(x - lx) / spread
+                w = max(0.0, 1.0 - dx) * fade
+                if w > (BAYER4[y & 3][x & 3] + 0.5) / 16.0:
+                    r, g, b = px[x, y]
+                    px[x, y] = (clamp8(r + 42), clamp8(g + 56), clamp8(b + 66))
+
+    # Concrete guard booth (x: 328..388, y: 146..214) with red-white border stripe
+    d.rectangle([326, 144, 390, 148], fill=(88, 96, 108))
+    d.rectangle([328, 148, 388, 214], fill=(56, 66, 78), outline=(26, 32, 42))
+    d.rectangle([328, 184, 388, 189], fill=(222, 224, 220))
+    d.rectangle([328, 189, 388, 194], fill=(182, 44, 52))
+    # Warm amber booth window
+    d.rectangle([336, 156, 376, 178], fill=(228, 190, 126), outline=(28, 34, 44))
+    d.line([(356, 156), (356, 178)], fill=(42, 48, 56), width=2)
+
+    # Left red no-entry sign + traffic sign post
+    d.rectangle([226, 154, 229, 214], fill=(54, 62, 72))
+    d.ellipse([218, 138, 237, 157], fill=(198, 42, 50), outline=(232, 236, 232))
+    d.rectangle([222, 146, 233, 149], fill=(238, 240, 236))
+
+    # Traffic signal post (animated red/green lamp drawn in JS at x:404, y:146..170)
+    d.rectangle([402, 174, 405, 214], fill=(38, 44, 54))
+    d.rectangle([397, 144, 410, 175], fill=(18, 22, 30), outline=(58, 66, 78))
+
+    # Distant highway sign far left
+    d.rectangle([94, 156, 124, 176], fill=(32, 52, 68), outline=(196, 206, 208))
+    d.line([(108, 176), (108, 212)], fill=(46, 54, 64), width=2)
+    d.line([(98, 162), (116, 162)], fill=(214, 220, 216), width=2)
+    d.line([(98, 169), (112, 169)], fill=(188, 196, 192))
+
+    # Curb & rain-slicked dark asphalt road (y: 212..270)
+    d.rectangle([0, 211, W, 214], fill=(72, 82, 94))
+    d.rectangle([0, 214, W, H], fill=(22, 28, 36))
+    for i in range(0, W, 56):
+        d.rectangle([i + 8, 244, i + 34, 246], fill=(74, 86, 98))
+    # Wet pavement sheen stripes
+    px = im.load()
+    for y in range(216, H):
+        for x in range(W):
+            if (x * 7 + y * 13) % 29 == 0:
+                r, g, b = px[x, y]
+                px[x, y] = (clamp8(r + 12), clamp8(g + 16), clamp8(b + 22))
+    return im.quantize(colors=46, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+
+
+def make_dacia_1300() -> Image.Image:
+    """Authentic angular 1988 Dacia 1300 / Renault 12 sedan (152x58 RGBA) w/ 5 family silhouettes inside."""
+    im = Image.new("RGBA", (152, 58), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+
+    # Color ramp: faded mustard-ochre 1988 Dacia 1300
+    body_mid = (168, 134, 72, 255)
+    body_hi = (202, 170, 102, 255)
+    body_sh = (122, 94, 48, 255)
+    body_dp = (76, 58, 32, 255)
+    chrome = (196, 206, 212, 255)
+    chrome_dk = (118, 128, 136, 255)
+    glass = (30, 42, 58, 255)
+
+    # Subtle undercarriage shadow
+    d.rectangle([12, 51, 138, 56], fill=(8, 12, 18, 165))
+
+    # Main Dacia 1300 side body: signature long hood + slightly sloping rear deck!
+    body_poly = [
+        (8, 33),    # rear tail corner
+        (16, 27),   # sloping trunk deck start
+        (36, 25),   # rear window base
+        (106, 25),  # windshield base
+        (140, 29),  # flat-sloping hood
+        (145, 34),  # nose grille lip
+        (144, 45),  # front lower valance
+        (10, 45),   # rear lower rocker
+    ]
+    d.polygon(body_poly, fill=body_mid)
+    # Cabin greenhouse (crisp Renault 12 / Dacia 1300 angular trapezoid)
+    roof_poly = [(34, 26), (48, 11), (96, 11), (112, 26)]
+    d.polygon(roof_poly, fill=body_mid)
+    # Roof highlight & gutter drip rail
+    d.line([(48, 11), (96, 11)], fill=body_hi, width=2)
+    d.line([(46, 13), (98, 13)], fill=body_sh)
+
+    # Side windows (dark tinted rainy glass with 5 family silhouettes!)
+    d.polygon([(40, 25), (50, 14), (72, 14), (72, 25)], fill=glass)
+    d.polygon([(75, 25), (75, 14), (94, 14), (106, 25)], fill=glass)
+    # B-pillar & chrome window frames
+    d.rectangle([72, 14, 75, 25], fill=body_mid)
+    d.line([(39, 25), (50, 14), (95, 14), (107, 25)], fill=chrome_dk)
+
+    # 5 cohesive backlit twilight family silhouettes inside (Grandma, 4yo Bluem, Grandpa hat, Mom bob, Dad)
+    # Grandma (far rear: silver bun, rounded dark shoulder)
+    d.ellipse([44, 16, 51, 22], fill=(104, 108, 118, 255))
+    d.ellipse([42, 16, 46, 20], fill=(128, 132, 142, 255))
+    d.rounded_rectangle([43, 22, 52, 26], radius=2, fill=(44, 48, 58, 255))
+    # 4yo Bluem in muted crimson sweater
+    d.ellipse([53, 18, 58, 23], fill=(176, 152, 104, 255))
+    d.rounded_rectangle([52, 23, 59, 26], radius=1, fill=(146, 48, 56, 255))
+    # Grandpa with flat cap / hat
+    d.ellipse([61, 15, 68, 22], fill=(116, 90, 74, 255))
+    d.rectangle([60, 14, 69, 16], fill=(42, 38, 38, 255))
+    d.rounded_rectangle([60, 22, 69, 26], radius=2, fill=(48, 54, 54, 255))
+    # Mom (front passenger, muted warm-ochre bob + subtle profile)
+    d.ellipse([78, 15, 85, 22], fill=(164, 136, 92, 255))
+    d.ellipse([82, 17, 86, 21], fill=(154, 118, 96, 255))
+    d.rounded_rectangle([77, 22, 86, 26], radius=2, fill=(48, 66, 86, 255))
+    # Dad (driver, dark hair + subtle profile)
+    d.ellipse([90, 15, 97, 22], fill=(54, 46, 44, 255))
+    d.ellipse([94, 17, 98, 21], fill=(142, 110, 90, 255))
+    d.rounded_rectangle([89, 22, 98, 26], radius=2, fill=(36, 48, 70, 255))
+    # Subtle translucent night-glass sheen wash & diagonal rain glint (alpha-composited!)
+    wash = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    wd = ImageDraw.Draw(wash)
+    wd.polygon([(40, 25), (50, 14), (72, 14), (72, 25)], fill=(28, 44, 66, 62))
+    wd.polygon([(75, 25), (75, 14), (94, 14), (106, 25)], fill=(28, 44, 66, 62))
+    wd.line([(46, 24), (56, 15)], fill=(154, 184, 208, 92))
+    wd.line([(81, 24), (91, 15)], fill=(154, 184, 208, 92))
+    im = Image.alpha_composite(im, wash)
+    d = ImageDraw.Draw(im)
+
+    # Signature 3-slit Dacia 1300 / Renault 12 C-pillar louver vent!
+    for vx in (39, 41, 43):
+        d.line([(vx, 20), (vx - 2, 24)], fill=(38, 32, 24, 255))
+
+    # Iconic Dacia/Renault 12 body crease & chrome trim strip
+    d.line([(16, 27), (140, 29)], fill=body_hi)
+    d.line([(8, 34), (145, 34)], fill=chrome)
+    d.line([(10, 41), (144, 41)], fill=body_sh)
+    d.line([(10, 44), (144, 44)], fill=body_dp)
+    # Door seams & chrome handles
+    d.line([(46, 26), (46, 44)], fill=body_sh)
+    d.line([(74, 26), (74, 44)], fill=body_sh)
+    d.line([(106, 26), (106, 44)], fill=body_sh)
+    d.rectangle([50, 31, 56, 33], fill=chrome)
+    d.rectangle([79, 31, 85, 33], fill=chrome)
+
+    # Rear rectangular crimson taillight & front cream headlight
+    d.rectangle([7, 32, 11, 39], fill=(224, 48, 56, 255))
+    d.rectangle([8, 33, 10, 36], fill=(255, 162, 148, 255))
+    d.rectangle([142, 31, 146, 38], fill=(248, 232, 178, 255))
+    # Slim chrome bumpers w/ black rubber end guards
+    d.rectangle([4, 40, 15, 44], fill=chrome)
+    d.rectangle([4, 40, 7, 44], fill=(26, 30, 36, 255))
+    d.rectangle([138, 40, 149, 44], fill=chrome)
+    d.rectangle([146, 40, 149, 44], fill=(26, 30, 36, 255))
+
+    # Wheel arches & steel hubcap wheels
+    for wx in (34, 116):
+        d.ellipse([wx - 11, 35, wx + 11, 55], fill=(22, 24, 28, 255))
+        d.ellipse([wx - 10, 36, wx + 10, 56], fill=(16, 18, 24, 255))
+        d.ellipse([wx - 6, 40, wx + 6, 52], fill=(138, 146, 154, 255))
+        d.ellipse([wx - 3, 43, wx + 3, 49], fill=(82, 88, 96, 255))
+        d.point((wx - 2, 42), fill=(220, 228, 232, 255))
     return im
 
 
@@ -547,7 +928,7 @@ def main():
     title_g = apply_utca_mood(utca_raw, dusk_title=True)
     quantize_clean(title_g, 40, 4.8).save(os.path.join(OUT, "title_street.png"), optimize=True)
 
-    # 3. Office corridor (cool stormy slate glass inside diagonal window quad + one living emerald plant)
+    # 3. Office corridor (cool stormy slate glass + 4 ergonomic swivel chairs + foreground desks!)
     iroda_raw = fit_480x270(Image.open(find_raw(raw_dir, "scene_iroda")))
     iroda_g = grade_scene(
         iroda_raw, contrast=1.15, sat=1.06,
@@ -556,61 +937,27 @@ def main():
     ipx = iroda_g.load()
     for y in range(42, 214):
         for x in range(372, W):
-            # Perspective glass window bounds (sloped top & bottom sills)
             y_top = 74 - (x - 372) * 0.25
             y_bot = 194 + (x - 372) * 0.14
             if y < y_top or y > y_bot:
                 continue
             r, g, b = ipx[x, y]
-            # Only tint cooler sky/glass pixels, leave dark frame mullions crisp
             if r + g + b > 180 and b >= r - 8:
                 ipx[x, y] = (clamp8(r * 0.84 - 2), clamp8(g * 0.94 + 2), clamp8(b * 1.08 + 10))
-    for y in range(130, 199):
-        for x in range(242, 275):
-            r, g, b = ipx[x, y]
-            if g > r + 4 and g >= b:
-                ipx[x, y] = (clamp8(r * 0.70), clamp8(g * 1.24 + 18), clamp8(b * 0.76))
-    quantize_clean(iroda_g, 40, 4.5).save(os.path.join(OUT, "iroda.png"), optimize=True)
-
-    # 4. Canteen (moody stormy teal-slate) + vivid foreground table overlay
-    kantin_raw = fit_480x270(Image.open(find_raw(raw_dir, "scene_kantin")))
-    kantin_g = grade_scene(
-        kantin_raw, contrast=1.16, sat=1.05,
-        shadow_tint=(-14, -4, 10), mid_mul=(0.86, 0.93, 0.98), hi_tint=(-2, 6, 8), vignette=0.16,
+    iroda_rgb = draw_office_chairs_bg(quantize_clean(iroda_g, 38, 4.5).convert("RGB"))
+    iroda_rgb.quantize(colors=46, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(
+        os.path.join(OUT, "iroda.png"), optimize=True
     )
-    quantize_clean(kantin_g, 36, 4.5).save(os.path.join(OUT, "kantin.png"), optimize=True)
+    make_iroda_fg().save(os.path.join(OUT, "iroda_fg.png"), optimize=True)
+
+    # 4. Canteen (fancier AND more oppressive executive lounge + dark veined-marble foreground table!)
+    kantin_raw = fit_480x270(Image.open(find_raw(raw_dir, "scene_kantin")))
+    make_kantin_fancy(kantin_raw).save(os.path.join(OUT, "kantin.png"), optimize=True)
     make_kantin_asztal().save(os.path.join(OUT, "kantin_asztal.png"), optimize=True)
 
-    # 5. Highway sedan (moody teal-indigo mist + vivid golden-ochre car + crisp coral taillight & wet road reflection)
-    auto_raw = fit_480x270(Image.open(find_raw(raw_dir, "scene_auto")))
-    auto_g = grade_scene(
-        auto_raw, contrast=1.16, sat=1.10,
-        shadow_tint=(-14, -4, 12), mid_mul=(0.86, 0.93, 1.00), hi_tint=(4, 4, 4), vignette=0.14,
-    )
-    apx = auto_g.load()
-    for y in range(H):
-        for x in range(W):
-            r, g, b = apx[x, y]
-            if 152 <= y <= 184 and 195 <= x <= 270 and r > 140 and g > 75 and b < 90:
-                apx[x, y] = (int(r * 0.36), int(g * 0.42), int(b * 0.60 + 18))
-                continue
-            if 150 <= y <= 232 and 100 <= x <= 375 and r > g + 16 and g > b + 16:
-                apx[x, y] = (clamp8(r * 1.18 + 14), clamp8(g * 1.08 + 6), clamp8(b * 0.72))
-    auto_g = apply_radial_light(auto_g, 366, 212, 96, 36, (44, 30, 4), power=1.55, box=(348, 190, 472, 250))
-    auto_rgb = quantize_clean(auto_g, 40, 4.5).convert("RGB")
-    # Stamp subtle coral-crimson taillight + softly blended wet asphalt reflection
-    draw_a = ImageDraw.Draw(auto_rgb)
-    draw_a.rectangle([109, 194, 114, 202], fill=(232, 68, 74))
-    draw_a.rectangle([110, 196, 113, 200], fill=(255, 174, 150))
-    rpx = auto_rgb.load()
-    for ry, w_len, a in ((228, 22, 0.36), (232, 18, 0.28), (236, 12, 0.20)):
-        for rx in range(108 - w_len // 2, 108 + w_len // 2 + 1):
-            if (rx + ry) % 2 == 0:
-                cr, cg, cb = rpx[rx, ry]
-                rpx[rx, ry] = (clamp8(cr * (1 - a) + 220 * a), clamp8(cg * (1 - a) + 64 * a), clamp8(cb * (1 - a) + 70 * a))
-    auto_rgb.quantize(colors=46, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(
-        os.path.join(OUT, "auto_taj.png"), optimize=True
-    )
+    # 5. 1988 Rainy Iron Curtain border checkpoint + movable Dacia 1300 sedan!
+    make_hatar_1988().save(os.path.join(OUT, "auto_taj.png"), optimize=True)
+    make_dacia_1300().save(os.path.join(OUT, "dacia_1300.png"), optimize=True)
 
     # 6. FLIDA 1988 drugstore (cool glass-only left window, warm amber counter lamp, vivid jewel cosmetic bottles!)
     flida_raw = fit_480x270(Image.open(find_raw(raw_dir, "scene_flida")))

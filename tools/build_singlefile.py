@@ -16,7 +16,7 @@ OUT_DIR = os.path.join(ROOT, "dist")
 
 SCENES = [
     "title_street", "lakas", "lakas_este", "utca_plaza", "utca_plaza_fg",
-    "utca_flida_echo", "iroda", "kantin", "kantin_asztal", "auto_taj",
+    "utca_flida_echo", "iroda", "iroda_fg", "kantin", "kantin_asztal", "auto_taj", "dacia_1300",
     "flida", "ovi", "konyha", "lift", "badacsony",
 ]
 SPRITES = [

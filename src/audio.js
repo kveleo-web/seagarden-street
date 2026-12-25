@@ -7,6 +7,7 @@ class SoundEngine {
     this.volume = 0.65;
     this.ambientNode = null;
     this.ambientGain = null;
+    this.ambientMuffle = null;
     this.ambientName = null;
     this.motorOsc = null;
     this.motorFilt = null;
@@ -66,9 +67,17 @@ class SoundEngine {
     }
     this.ambientNode = null;
     this.ambientGain = null;
+    this.ambientMuffle = null;
     this.ambientName = null;
     this.motorOsc = null;
     this.motorFilt = null;
+  }
+
+  setAmbientMuffle(k) {
+    if (!this.ctx || !this.ambientMuffle) return;
+    const clamped = Math.max(0, Math.min(1, k));
+    const freq = 8000 * Math.pow(360 / 8000, clamped);
+    this.ambientMuffle.frequency.setTargetAtTime(freq, this.ctx.currentTime, 0.22);
   }
 
   setMotorSpeed(k) {
@@ -91,8 +100,13 @@ class SoundEngine {
     const ctx = this.ctx;
     const out = ctx.createGain();
     out.gain.value = 0.001;
-    out.connect(this.master);
+    const muffle = ctx.createBiquadFilter();
+    muffle.type = "lowpass";
+    muffle.frequency.value = 8000;
+    muffle.Q.value = 0.7;
+    out.connect(muffle).connect(this.master);
     this.ambientGain = out;
+    this.ambientMuffle = muffle;
 
     const nodes = [];
     const makeNoise = (cutoff, q, level) => {
@@ -464,6 +478,67 @@ class SoundEngine {
     } else if (name === "chatPop") {
       // Quiet soft stream-chat message tick
       this._sweep(760, 920, 0.03, 0.025);
+    } else if (name === "pulse") {
+      // Quiet double heartbeat (58->42 Hz, 2nd beat +0.22s)
+      for (const delay of [0, 0.22]) {
+        const t = now + delay;
+        const osc = this.ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(58, t);
+        osc.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(delay === 0 ? 0.06 : 0.045, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+        osc.connect(g).connect(this.master);
+        osc.start(t);
+        osc.stop(t + 0.18);
+      }
+    } else if (name === "stamp") {
+      // Heavy passport stamp thud + short bandpass slap
+      const osc = this.ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(125, now);
+      osc.frequency.exponentialRampToValueAtTime(52, now + 0.11);
+      const og = this.ctx.createGain();
+      og.gain.setValueAtTime(0.001, now);
+      og.gain.linearRampToValueAtTime(0.22, now + 0.006);
+      og.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+      osc.connect(og).connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.14);
+
+      const src = this.ctx.createBufferSource();
+      src.buffer = this._noiseBuffer(0.07);
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.frequency.value = 1150;
+      filt.Q.value = 1.2;
+      const ng = this.ctx.createGain();
+      ng.gain.setValueAtTime(0.14, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+      src.connect(filt).connect(ng).connect(this.master);
+      src.start(now);
+      src.stop(now + 0.075);
+    } else if (name === "creak") {
+      // Slow metallic barrier creak (290->410->340 Hz)
+      const osc = this.ctx.createOscillator();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(290, now);
+      osc.frequency.linearRampToValueAtTime(410, now + 0.32);
+      osc.frequency.linearRampToValueAtTime(340, now + 0.65);
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.frequency.value = 620;
+      filt.Q.value = 3.5;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.04, now + 0.08);
+      g.gain.linearRampToValueAtTime(0.032, now + 0.45);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+      osc.connect(filt).connect(g).connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.67);
     }
   }
 }
