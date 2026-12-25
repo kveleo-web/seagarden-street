@@ -34,6 +34,8 @@ var _zar := false
 var _kiirva := false
 var _utolso_hang := 0
 var _alpha := 0.0
+var _sima := ""        # a teljes szöveg egy sorban (az írásjeleknél megáll egy pillanatra)
+var _megall := 0.0
 
 # anchor: a beszélő feje fölötti pont (képernyő-koordináta).
 func mond(szoveg: String, anchor: Vector2, opt := {}) -> void:
@@ -43,6 +45,7 @@ func mond(szoveg: String, anchor: Vector2, opt := {}) -> void:
 	_auto = opt.get("auto", -1.0)
 	_sorok = Betuk.tord(szoveg, MAXW)
 	_osszes = 0
+	_sima = "".join(_sorok)
 	_w = 0
 	for s in _sorok:
 		_osszes += s.length()
@@ -67,8 +70,19 @@ func _process(delta: float) -> void:
 	if _zar:
 		return
 	if _lathato < _osszes:
+		if _megall > 0.0:
+			_megall -= delta
+			return
+		var elozo := int(_lathato)
 		_lathato = min(_lathato + delta * Beall.betutempo(), float(_osszes))
 		var n := int(_lathato)
+		# beszédritmus: vesszőnél, pontnál rövid szünet
+		if n > elozo and n < _osszes and n - 1 < _sima.length():
+			var ch := _sima[n - 1]
+			if ch in ",;–":
+				_megall = 0.12
+			elif ch in ".!?…":
+				_megall = 0.26
 		if n - _utolso_hang >= 2:
 			_utolso_hang = n
 			Beall.hang("betu", -16.0, (0.82 if _idegen else 1.0) * randf_range(0.96, 1.04))

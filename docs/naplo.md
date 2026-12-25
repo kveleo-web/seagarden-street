@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Gyorsabb autó, organikusabb mozgás
+
+- **Mit:**
+  - **Autó:** a képen kívülről indul, és körülbelül 5,5 másodperc alatt hajt át rajta (eddig 10 másodperc alatt jutott el a kép közepéig). Két lassú hullámmal rugózik, néha egy kátyún zökken, ami lecseng. A kerekek mögött felfröccsen a víz.
+  - **Figurák:** mindenki kicsit más ütemben lélegzik és lép, így nem mozognak egyszerre. A hosszabb sétákon elindulnak és megállnak, nem egyenletes sebességgel csúsznak.
+  - **Buborékok:** vesszőnél és pontnál rövid szünet van az írásban, mint a beszédben.
+  - **Eső:** a ferdesége lassan hullámzik, mintha széllökések jönnének.
+- **Miért:** Virág: „az autó haladjon gyorsabban, minden legyen kicsit organikusabb”.
+- **Nyom:** `game/scripts/auto.gd`, `jelenet.gd`, `buborek.gd`, `hatas.gd`.
+- **Ellenőrzés:** webes export, két képernyőkép az autós jelenetből, egy séta a FLIDA-ban; a böngésző 60 fps-sel fut, konzolhiba nem volt.
+
 ## 2026-12-25 — Az autó kívülről: esős borúban
 
 - **Mit:** a naplementés autós kép esős borúra festve, a szélvédő szürkészöld színeivel. A fakó okker FranChia az egyetlen meleg folt a képen. Az úton nedves fény csillan, hulló eső és esőhang szól. A címkép is ezt a képet használja.

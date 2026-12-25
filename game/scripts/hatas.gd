@@ -39,14 +39,18 @@ func _uj_reszecske(eleje := false) -> Dictionary:
 			d.v = _rng.randf_range(5, 9)
 	return d
 
+var _ido := 0.0
 func _process(dt: float) -> void:
+	_ido += dt
+	# széllökések: az eső ferdesége lassan hullámzik
+	var szel := 0.08 + 0.07 * sin(_ido * 0.6) + 0.03 * sin(_ido * 1.7)
 	for i in _r.size():
 		var d: Dictionary = _r[i]
 		d.f += dt * 1.4
 		match fajta:
 			"eso":
 				d.y += d.v * dt
-				d.x += d.v * dt * 0.08
+				d.x += d.v * dt * szel
 				if d.y > d.t.end.y:
 					_r[i] = _uj_reszecske()
 			"level":
