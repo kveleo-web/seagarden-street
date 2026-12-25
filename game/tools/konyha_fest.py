@@ -249,5 +249,8 @@ f.feny(LX, 46, 250, 210, 0.75, kup=(16, 0.62, 0.55, 210))
 f.feny(80, 72, 70, 60, 0.12)          # az ablak hideg derengése (a rámpa teszi hűvössé)
 
 if __name__ == '__main__':
+    import sys
+    if '--felulir' not in sys.argv:
+        sys.exit('A konyha most a Pixelwrightban készül; ez a régi festő. Csak --felulir kapcsolóval írja felül.')
     f.kep().save('art/fejezet1/otthon_konyha.png')
     print('kész')

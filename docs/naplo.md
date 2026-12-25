@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — A konyha újra, a figurákhoz méretezve
+
+- **Mit:** új konyha a Pixelwrightban (`otthon_konyha (arányos)`): a pult, az asztal, a székek, a kredenc és az ajtó a figurák méretéhez igazítva (1 px kb. 2,7 cm). A kamera kétszeres, és Bluemmel megy, mint a FLIDA-ban. Nyugodt terrakotta járólap, menta csempe, több tárgy. Színkiemelés: a lámpa narancsa és a lábas pirosa. A régi festő (`tools/konyha_fest.py`) csak `--felulir` kapcsolóval ír felül.
+- **Miért:** Virág: a figurák mérete nem illett a környezethez, a környezet gyenge volt; az első járólap „nagyon fura”; „lehet dúsabb”. A feltöltött rajzkészletek csak referenciák (Virág), nem kerültek a repóba.
+- **Nyom:** `game/art/fejezet1/otthon_konyha.png`, `game/scripts/otthon.gd`, `game/tools/konyha_fest.py`.
+- **Ellenőrzés:** játékbeli képernyőkép a konyháról. A konyhai párbeszéd nincs végigjátszva az új helyekkel.
+
 ## 2026-12-25 — Egyenes séta, fekete kontúr helyett színes szél
 
 - **Mit:** mind a tíz figura új sétát kapott a Pixelwrightban (egyenes test, ellentétes kar és láb, térdhajlítás; a könyvtári séta előredőlt). A fekete körvonal minden rajzon a szomszédos anyag sötétebb árnyalatára cserélve (`game/tools/lagyit.py`): figurák, FLIDA-vitrin és tégelyek, kantinbeli ülő Bluem.
