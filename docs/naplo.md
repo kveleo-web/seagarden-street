@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Mind a tíz figura kézzel, a Pixelwrightban
+
+- **Mit:** anyu, az óvónő, a két vásárló, az őr, az óvodás Bluem és a három óvodás a Pixelwrightban, kézzel rajzolva, a felnőtt Bluem mintájára. Csontvázra épülnek, a séta a könyvtárból jön, az állás és a nyúlás saját. A ruhák és a színek a régiek maradtak (anyu kékeszöld kabát, óvónő világos köpenyruha, idős vásárló kalap és barna kabát, másik vásárló zöld kabát, őr szürke egyenruha és sapka, Bluem copfok és piros ruha). A `figurak.py` csak `--felulir` kapcsolóval ír.
+- **Miért:** Virág szerint a generált figurák furák voltak. A kézi Bluem után azt kérte: „Mehet a többi figura is”, és azt, hogy mindent a Pixelwrightban csináljunk.
+- **Nyom:** `game/art/fejezet1/{anyu,ovono,vevo_a,vevo_b,or,bluem_ovis,ovis_a,ovis_b,ovis_c}.png`, `game/tools/figurak.py`, `docs/mappak.md`.
+- **Ellenőrzés:** minden képkocka egyben van, végtag és fej sehol sem válik le. A talpvonal megegyezik a régi lapokéval (az őré egy pixellel lejjebb tolva). Webes export, képernyőkép a FLIDA-ból, az oviból és a konyhából.
+
 ## 2026-12-25 — Felnőtt Bluem kézzel, a Pixelwrightban
 
 - **Mit:** a felnőtt Bluemot kézzel rajzoltam újra a Pixelwright stúdióban (karakter: „Bluem felnőtt (kézi)”, chr_7d28d654), a csontváz-könyvtár emberi testére.

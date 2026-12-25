@@ -23,7 +23,8 @@
   - `game/scripts/mondat.gd`: a mondat-összerakás (szócetlik, mások szavai belekeverednek); `game/scripts/vitrin.gd`: a FLIDA krémes vitrinje közelről.
   - `game/tools/festo.py`: közös festőkészlet (anyag, tónus, fény, dither). `game/tools/konyha_fest.py`: az otthoni konyha.
   - `game/tools/fenyek.py`: fény és hangulat a háttereken, a `*_rajz.png` fájlokból.
-  - `game/tools/figurak.py`: a tíz 1. fejezetes figura csontvázból rajzolva (járás, állás, nyúlás). Ez írja a lapokat. Az `atszinez.py`, a `formak.py` és a `fejek.py` ezekre már nem kell.
+  - Az 1. fejezet tíz figurája (`game/art/fejezet1/*.png`) kézi rajz a Pixelwrightban, a „Sea Garden” projekt „… (kézi)” karakterei. Exportálás png-frames-ként, a képkockák sorrendje: séta 11, állás 2, nyúlás 6 (őr és gyerekek: séta 11, állás 2).
+  - `game/tools/figurak.py`: a régi csontváz-generátor, már csak mintának. Csak `--felulir` kapcsolóval ír, mert felülírná a kézi rajzokat. Az `atszinez.py`, a `formak.py` és a `fejek.py` sem kell már.
   - `game/tools/formak.py`: más sziluett a sablonfiguráknak (köpenyruha, hosszú kabát, kislányruha). `game/tools/kornyezet_javit.py`: konyhai függöny, plázaplakát.
   - `game/tools/fejek.py`: fejrészletek a sablonfigurákra (konty, sapka, kalap, copf), az `atszinez.py` után fut. `game/tools/flida_javit.py`, `game/tools/ovi_javit.py`: javítókör a hátereken, az `*_alap.png` eredetikből.
   - `game/tools/auto_esos.py`: az autós kép esős borúra festve; a naplementés eredeti: `*_naplemente.png`.

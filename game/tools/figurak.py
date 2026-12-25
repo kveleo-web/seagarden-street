@@ -290,6 +290,10 @@ def _aranyit(c):
 for _n, (_c, _ny) in FIGURAK.items(): _aranyit(_c)
 
 if __name__ == '__main__':
+    # 2026-12-25 óta mind a tíz figura a Pixelwrightban, kézzel készül; ez a generátor csak régi mintának maradt.
+    import sys
+    if '--felulir' not in sys.argv:
+        sys.exit('A figurák kézi rajzok (Pixelwright). Felülírni csak --felulir kapcsolóval lehet.')
     for nev, (c, nyul) in FIGURAK.items():
         if nev == 'bluem_felnott': continue   # a felnőtt Bluemot a Pixelwrightban rajzoltuk kézzel (2026-12-25)
         lap(c, nyul).save(f'art/fejezet1/{nev}.png')
