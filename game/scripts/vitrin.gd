@@ -2,9 +2,15 @@ class_name Vitrin
 extends Node2D
 # A krémes vitrin közelről, Bluem szemmagasságából. Hat tégely; egyik sincs teszternek jelölve.
 # Kettő majdnem egyforma. Kézbe lehet venni őket (német címke, Bluem egy mondata), és egyet odaadni anyának.
-# Visszaadja a kiválasztott tégely sorszámát, vagy -1-et, ha Bluem otthagyja a vitrint.
+# Amit Bluem kézbe vesz, arról lesz egy szava (Szocetli). Közben az üvegben látszik az őr: meg-megáll, és egyre közelebb jön.
+# Visszaadja a kiválasztott tégely sorszámát, -1-et, ha Bluem otthagyja a vitrint, -2-t, ha odaért az őr.
 
 signal _vege(i)
+
+const SZO := ["w_nyitva", "w_hideg", "w_csoki", "w_piros", "w_egyforma", "w_sok_betu"]
+const LEPES := 1.5      # ennyi ideig jön az őr…
+const ALL := 1.3        # …és ennyit áll
+const UT := 9           # ennyi nekilendülésből ér oda
 
 const KOZEP := [60, 132, 204, 276, 348, 420]
 const SZELES := [34, 28, 38, 30, 34, 26]
@@ -20,15 +26,24 @@ var _szol := false
 var _a := 0.0
 var _emel := [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 var _rect: Array = []
+var allas: Dictionary      # {"ido": mp}: az őr útja megmarad, ha Bluem ellép a vitrintől
+var cetli: Szocetli
+var _or: SpriteFrames
+var _lep := 0.0
+var _kesz := false
 
-static func nyit(jel: Jelenet) -> int:
+static func nyit(jel: Jelenet, c: Szocetli, all: Dictionary) -> int:
 	var v := Vitrin.new()
+	v.cetli = c
+	v.allas = all
+	v._or = load("res://art/fejezet1/or.tres")
 	v.j = jel
 	v._bg = load("res://art/fejezet1/flida_vitrin.png")
 	v._tegely = load("res://art/fejezet1/flida_tegelyek.png")
 	jel.ui.add_child(v)
 	jel.sugo("sug_vitrin")
 	var i: int = await v._vege
+	v._kesz = true
 	jel.sugo("")
 	var tw := v.create_tween()
 	tw.tween_property(v, "_a", 0.0, 0.3)
@@ -43,9 +58,12 @@ func _ready() -> void:
 	_kerdez()
 
 func _kerdez() -> void:
+	if allas.has("kerdezte"):
+		return
+	allas["kerdezte"] = true
 	_szol = true
 	await j.var_(0.5)
-	await j.mond(null, "f_a2", {"hol": Vector2(240, 104)})
+	await j.mond(null, "f_a2", {"hol": Vector2(240, 104), "auto": 1.6})
 	await _szunet()
 
 func _szunet() -> void:
@@ -58,9 +76,37 @@ func _process(dt: float) -> void:
 		_emel[i] = move_toward(_emel[i], cel, dt * 20.0)
 	modulate = Color(1, 1, 1, _a)
 	queue_redraw()
+	# amíg valaki beszél, az idő áll: az olvasás nem kerül időbe
+	if _szol or _kesz or _a < 0.9:
+		return
+	allas.ido += dt
+	if _jon():
+		_lep += dt
+		if _lep > 0.42:
+			_lep = 0.0
+			Beall.hang("lepes", lerpf(-22.0, -6.0, _kozel()), 0.8)
+	if allas.ido >= UT * (LEPES + ALL):
+		_kesz = true
+		_vege.emit(-2)
+
+func _jon() -> bool:
+	return fmod(allas.ido, LEPES + ALL) >= ALL
+
+# 0: az ajtónál, 1: mögötted
+func _kozel() -> float:
+	var k := LEPES + ALL
+	return clampf((floorf(allas.ido / k) + maxf(0.0, fmod(allas.ido, k) - ALL) / LEPES) / UT, 0.0, 1.0)
+
+# az őr tükörképe az üvegben, a tégelyek mögött
+func _tukorkep() -> void:
+	var kz := _kozel()
+	var nev := "walk" if _jon() and not _szol else "idle"
+	var n := _or.get_frame_count(nev)
+	var t := _or.get_frame_texture(nev, int(allas.ido * (9.0 if nev == "walk" else 0.8)) % n)
+	draw_texture_rect_region(t, Rect2(roundf(lerpf(-70.0, 190.0, kz)), 92, 128, 104), Rect2(0, 3, 64, 52), Color(0.5, 0.34, 0.42, lerpf(0.3, 0.75, kz)))
 
 func _unhandled_input(e: InputEvent) -> void:
-	if _szol or _a < 0.9:
+	if _szol or _kesz or _a < 0.9:
 		return
 	if _kezben < 0:
 		if e.is_action_pressed("balra"):
@@ -110,6 +156,7 @@ func _kezbe(i: int) -> void:
 	queue_redraw()
 	await j.var_(0.25)
 	await j.mond(null, "f_t%d" % i, {"hol": Vector2(240, 58)})
+	cetli.ad(SZO[i], Vector2(200, 130))
 	await _szunet()
 
 func _dont(o: int) -> void:
@@ -127,6 +174,7 @@ func _draw() -> void:
 	if _a <= 0.0:
 		return
 	draw_texture(_bg, Vector2.ZERO)
+	_tukorkep()
 	for i in 6:
 		if i == _kezben:
 			continue
@@ -152,5 +200,5 @@ func _draw() -> void:
 			var akt := o == _opcio
 			draw_rect(r, Color("f2ecdc") if akt else Color(0.95, 0.92, 0.86, 0.35))
 			if akt:
-				draw_rect(r, TINTA, false, 1.0)
+				draw_rect(Rect2(r.position + Vector2(0, r.size.y - 2), Vector2(r.size.x, 2)), Color("e08a2a"))
 			Iras.rajzol(self, opts[o], r.position + Vector2(5, 3), TINTA if akt else Color("e8e2d4"))

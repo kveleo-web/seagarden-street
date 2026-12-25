@@ -1,5 +1,6 @@
 extends Jelenet
-# FLIDA, Oberpullendorf, 1988 ősze. Gyerekszemmagasság: a kamera közel van, és Bluemmel megy.
+# FLIDA, Oberpullendorf, 1988 ősze, esős este. Az utcáról indulnak, és onnan lépnek be a kivilágított boltba.
+# Amit Bluem megnéz, abból lesz egy szava (Szocetli); ezekből tudja másnap elmondani, mi történt.
 # Vásárlók járnak a sorok közt, az ajtónál áll az őr. Anyu a krémes vitrinhez megy, és keresi a tesztert.
 # A vitrinnél Bluem kézbe veheti a tégelyeket; egyiken sincs jelölve, melyik a kipróbálós.
 # Amelyiket odaadja, azt csavarja le anyu, és jön az őr. A német mondatok halványak: Bluem nem érti őket.
@@ -7,32 +8,56 @@ extends Jelenet
 var anyu: AnimatedSprite2D
 var bluem: AnimatedSprite2D
 var orseg: AnimatedSprite2D
-const TALP := 250.0
+const TALP := 212.0
+const AJTO := 172.0
+const KINT := Color(0.5, 0.52, 0.72)     # esős este az utcán
+const BENT := Color(1.0, 0.95, 0.88)     # a bolt meleg fénye
 var _el := true
+var cetli: Szocetli
+var _allas := {"ido": 0.0}
+var _or_lep := 0.0
+var _alakok: Array = []
+var _kiirt := ""
 
 func _ready() -> void:
 	super._ready()
-	hatter(load("res://art/fejezet1/flida_bolt.png"))
-	add_child(Hatas.uj("eso", [Rect2(14, 42, 46, 190), Rect2(66, 42, 46, 190)], 26, [Color(0.82, 0.88, 0.9, 0.35), Color(0.9, 0.94, 0.96, 0.25)]))
-	orseg = figura("or", 44, TALP)
-	var va := figura("vevo_a", 230, TALP - 2)
-	var vb := figura("vevo_b", 330, TALP + 1, true)
-	anyu = figura("anyu", 150, TALP)
-	bluem = figura("bluem", 128, TALP)
+	hatter(load("res://art/fejezet1/flida_este.png"))
+	add_child(Hatas.uj("zapor", [Rect2(0, 0, 168, 206), Rect2(168, 0, 276, 88), Rect2(444, 0, 276, 88)], 150, [Color(0.62, 0.66, 0.9, 0.22), Color(0.75, 0.78, 0.95, 0.14)]))
+	orseg = figura("or", 240, TALP)
+	var va := figura("vevo_a", 330, TALP - 2)
+	var vb := figura("vevo_b", 470, TALP + 1, true)
+	anyu = figura("anyu", 92, TALP)
+	bluem = figura("bluem", 66, TALP)
 	bluem.z_index = 2
-	kamerat(2.0, 204.0, bluem)
+	_alakok = [orseg, va, vb, anyu, bluem]
+	_tukor()
+	cetli = Szocetli.new()
+	ui.add_child(cetli)
+	kamerat(1.0, 135.0, bluem, 720)
 	Beall.hatterhang("zsongas", -8.0)
 	Beall.hatterhang("eso", -20.0, true)
-	hely(14, 112, func(): await mond(bluem, "f_ablak"))
-	hely(150, 186, func(): await mond(bluem, "f_kosar"))
-	hely(250, 292, func(): await _polc(272, "f_c1", "f_polc1"))
-	hely(293, 336, func(): await _polc(315, "f_c2", "f_polc2"))
-	hely(337, 380, func(): await _polc(358, "f_c3", "f_polc3"))
-	hely(381, 470, _vitrin)
-	_vasarlo(va, 196, 300)
-	_vasarlo(vb, 262, 372)
+	hely(100, 160, func(): await mond(bluem, "f_ablak"), false, true)
+	hely(222, 254, func(): await mond(bluem, "f_kosar"); _szo("w_kosar"), false, true)
+	hely(262, 332, func(): await _polc(296, "f_c1", "f_polc1", "w_eper"), false, true)
+	hely(358, 428, func(): await _polc(392, "f_c2", "f_polc2", "w_virag"), false, true)
+	hely(454, 524, func(): await _polc(488, "f_c3", "f_polc3", "w_csillog"), false, true)
+	hely(545, 695, _vitrin)
+	_vasarlo(va, 270, 380)
+	_vasarlo(vb, 400, 530)
 	_or_all()
 	_indul()
+
+# a nedves aszfalt és a fényes padló tükrözi a boltot és a figurákat
+func _tukor() -> void:
+	var r := ColorRect.new()
+	r.position = Vector2(0, 213)
+	r.size = Vector2(720, 57)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.z_index = 5
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/tukor.gdshader")
+	r.material = m
+	add_child(r)
 
 # a vásárlók lassan járnak a polcok közt, meg-megállnak
 func _vasarlo(f: AnimatedSprite2D, a: float, b: float) -> void:
@@ -46,43 +71,92 @@ func _vasarlo(f: AnimatedSprite2D, a: float, b: float) -> void:
 
 # az őr az ajtónál áll, néha körbenéz
 func _or_all() -> void:
-	while _el and is_instance_valid(orseg) and orseg.position.x < 60:
+	while _el and is_instance_valid(orseg) and orseg.position.x < 245:
 		await var_(randf_range(2.5, 5.0))
-		if _el and orseg.position.x < 60:
+		if _el and orseg.position.x < 245:
 			orseg.flip_h = not orseg.flip_h
 
-func _polc(x: float, cimke: String, mondat: String) -> void:
+func _szo(k: String) -> void:
+	cetli.ad(k, fej(bluem) + Vector2(-20, -16))
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	if bluem == null:
+		return
+	# kint hideg, bent meleg a fény: az ajtóban vált át
+	for f in _alakok:
+		f.modulate = KINT.lerp(BENT, smoothstep(AJTO - 26.0, AJTO + 14.0, f.position.x))
+	_megnez()
+	_kovet_or(delta)
+
+# csak ott jelenik meg a súgó, ahol tényleg van mit megnézni
+func _megnez() -> void:
+	if jatekos == null or _foglalt:
+		return
+	var k := "sug_seta" if bluem.position.x < 90 else ""
+	for h in helyek:
+		if not (h.egyszer and h.volt) and bluem.position.x >= h.x0 and bluem.position.x <= h.x1:
+			k = "sug_megnez"
+	if k != _kiirt:
+		_kiirt = k
+		sugo(k)
+
+# az őr a boltban is elindul Bluemék után, de tartja a távolságot; ha Bluem felé fordul, megáll
+func _kovet_or(delta: float) -> void:
+	if not _el:
+		return
+	var megy := bluem.position.x > 330.0 and orseg.position.x < minf(bluem.position.x - 110.0, 480.0) and not bluem.flip_h
+	if megy:
+		orseg.position.x += 30.0 * delta
+		orseg.flip_h = false
+		if orseg.animation != "walk":
+			orseg.play("walk")
+			orseg.speed_scale = lepes_tempo(orseg, 30.0)
+		_or_lep += delta
+		if _or_lep > 0.42:
+			_or_lep = 0.0
+			Beall.hang("lepes", -24.0, 0.8)
+	elif orseg.animation == "walk":
+		orseg.play("idle")
+
+func _polc(x: float, cimke: String, mondat: String, szo: String) -> void:
 	bluem.flip_h = false
-	await mond(null, cimke, {"tabla": true, "hol": kepernyo(Vector2(x, 176)), "auto": 1.6, "vazlat": false})
+	await mond(null, cimke, {"tabla": true, "hol": kepernyo(Vector2(x, 128)), "auto": 1.6, "vazlat": false})
 	await mond(bluem, mondat)
+	_szo(szo)
 
 func _indul() -> void:
 	await var_(0.6)
-	iranyit(bluem, 16, 456, 42)
-	sugo("sug_seta")
-	await setal(anyu, 412, 26)
+	iranyit(bluem, 16, 690, 56)
+	await setal(anyu, 600, 48)
 	anyu.flip_h = false
-	await var_(1.0)
-	mond(anyu, "f_a1", {"auto": 2.2})
-	await var_(6.0)
-	sugo("")
-	await var_(14.0)
-	if jatekos and bluem.position.x < 330:
+	if not _el:
+		return
+	await mond(anyu, "f_a1", {"auto": 1.8})
+	if _el:
+		await mond(anyu, "f_a1b", {"auto": 2.4})
+	await var_(16.0)
+	if _el and jatekos and bluem.position.x < 480:
 		mond(anyu, "f_hivas", {"auto": 1.8})
 
 func _vitrin() -> void:
 	elenged()
 	sugo("")
-	await setal(bluem, 396, 30)
+	_kiirt = ""
+	await setal(bluem, 580, 40)
 	bluem.flip_h = false
-	var i: int = await Vitrin.nyit(self)
-	if i < 0:
-		iranyit(bluem, 16, 456, 42)
+	var i: int = await Vitrin.nyit(self, cetli, _allas)
+	if i == -1:
+		iranyit(bluem, 16, 690, 56)
 		return
 	await _krem(i)
 
 func _krem(i: int) -> void:
 	helyek.clear()
+	_el = false
+	orseg.play("idle")
+	if i == -2:
+		i = 0        # anyu maga vesz le egyet: azt, amelyiknek lötyög a teteje
 	await var_(0.3)
 	anyu.flip_h = true
 	await mond(anyu, "f_a3" if i == 0 else ("f_a3c" if i == 4 else "f_a3b"))
@@ -91,9 +165,8 @@ func _krem(i: int) -> void:
 	await var_(0.9)
 	Beall.hang("kattan", -6.0)
 	await var_(0.8)
-	_el = false
 	kovet = orseg
-	await setal(orseg, 352, 40)
+	await setal(orseg, 540, 44)
 	orseg.flip_h = false
 	bluem.flip_h = true
 	await mond(orseg, "f_o1", {"idegen": true})
@@ -107,4 +180,4 @@ func _krem(i: int) -> void:
 	bluem.flip_h = true
 	await mond(orseg, "f_o3", {"idegen": true})
 	await var_(1.6)
-	vege.emit(null)
+	vege.emit(cetli.szavak)

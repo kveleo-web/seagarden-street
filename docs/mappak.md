@@ -38,3 +38,6 @@
 - `docs/probak/`: képi próbák nézőképei Virágnak, nem a játék assetjei.
 - `game/tools/talpra.py`: a figuralapok talpra állítása (minden képkocka alja egy sorba). `game/scripts/arnyek.gd`: árnyék a figurák talpa alatt.
 - `game/tools/lagyit.py`: a fekete körvonalat a szomszédos szín sötétebb árnyalatára cseréli (minden új export után, a `talpra.py` után futtatandó).
+- `game/tools/kontur_nelkul.py`: a `lagyit.py` után fut, és teljesen kiveszi a körvonalat.
+- `game/scripts/szocetli.gd`: a boltban szerzett szavak papírcetlijei a kép tetején.
+- `game/shaders/tukor.gdshader`: tükröződés a nedves aszfalton és a bolt padlóján.

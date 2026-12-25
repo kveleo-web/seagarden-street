@@ -1,6 +1,6 @@
 class_name Buborek
 extends Node2D
-# Beszédbuborék a saját pixelbetűkkel: 1 px-es körvonal, lekerekített sarok, kis farok a beszélő felé.
+# Beszéd a saját pixelbetűkkel: lapos, sötét folt világos betűvel, körvonal nélkül, kis farok a beszélő felé.
 # A betűk egyenként jönnek elő, halk betűhanggal. Idegen nyelvű mondat: szürkébb, halványabb.
 # A vázlat-jel egy apró, tompa sárga pont a jobb felső sarokban (Virág átírja a mondatokat).
 # Space / A / kattintás: ha még ír, kiírja; ha kész, bezárja (kivéve az önjáró buborékot).
@@ -10,14 +10,14 @@ signal kesz
 const PAD_X := 6
 const PAD_Y := 5
 const MAXW := 168
-const KONTUR := Color("2a2430")
-const KITOLT := Color("f2ecdc")
-const SZOVEG := Color("2a2430")
-const IDEGEN_KITOLT := Color("d9d5cb")
-const IDEGEN_SZOVEG := Color("6e6874")
+const JEL := Color("b59a78")
+const KITOLT := Color(0.11, 0.085, 0.12, 0.92)
+const SZOVEG := Color("ffe9c4")
+const IDEGEN_KITOLT := Color(0.11, 0.085, 0.12, 0.8)
+const IDEGEN_SZOVEG := Color("a9a2b0")
 const VAZLAT := Color("c9a65a")
-const TABLA_KITOLT := Color("2a2430")
-const TABLA_SZOVEG := Color("efe6d0")
+const TABLA_KITOLT := Color("ffeed0")
+const TABLA_SZOVEG := Color("7a2450")
 
 var _sorok := PackedStringArray()
 var _osszes := 0
@@ -128,35 +128,15 @@ func _draw() -> void:
 	if _sorok.is_empty():
 		return
 	var ki := _set_a(TABLA_KITOLT if _tabla else (IDEGEN_KITOLT if _idegen else KITOLT))
-	var ko := _set_a(KONTUR)
+	var ko := _set_a(JEL)
 	var sz := _set_a(TABLA_SZOVEG if _tabla else (IDEGEN_SZOVEG if _idegen else SZOVEG))
 	var w := _w
 	var h := _h
-	# árnyék
-	draw_rect(Rect2(2, h, w - 3, 1), _set_a(Color(0, 0, 0, 0.28)))
-	# kitöltés és körvonal, levágott sarkokkal
-	draw_rect(Rect2(1, 1, w - 2, h - 2), ki)
-	draw_rect(Rect2(2, 0, w - 4, 1), ko)
-	draw_rect(Rect2(2, h - 1, w - 4, 1), ko)
-	draw_rect(Rect2(0, 2, 1, h - 4), ko)
-	draw_rect(Rect2(w - 1, 2, 1, h - 4), ko)
-	draw_rect(Rect2(1, 1, 1, 1), ko)
-	draw_rect(Rect2(w - 2, 1, 1, 1), ko)
-	draw_rect(Rect2(1, h - 2, 1, 1), ko)
-	draw_rect(Rect2(w - 2, h - 2, 1, 1), ko)
-	# farok
+	draw_rect(Rect2(0, 0, w, h), ki)
 	if not _tabla:
 		var fx := int(_farok_x)
-		draw_rect(Rect2(fx - 2, h - 1, 5, 1), ki)
-		draw_rect(Rect2(fx - 3, h - 1, 1, 1), ko)
-		draw_rect(Rect2(fx + 3, h - 1, 1, 1), ko)
-		draw_rect(Rect2(fx - 1, h, 3, 1), ki)
-		draw_rect(Rect2(fx - 2, h, 1, 1), ko)
-		draw_rect(Rect2(fx + 2, h, 1, 1), ko)
-		draw_rect(Rect2(fx, h + 1, 1, 1), ki)
-		draw_rect(Rect2(fx - 1, h + 1, 1, 1), ko)
-		draw_rect(Rect2(fx + 1, h + 1, 1, 1), ko)
-		draw_rect(Rect2(fx, h + 2, 1, 1), ko)
+		for i in 3:
+			draw_rect(Rect2(fx - 2 + i, h + i, 5 - 2 * i, 1), ki)
 	# vázlat-jel
 	if _vazlat and not _tabla:
 		draw_rect(Rect2(w - 5, 3, 2, 2), _set_a(VAZLAT))

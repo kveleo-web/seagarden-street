@@ -3,7 +3,7 @@ extends Node2D
 # Halk háttérmozgások: eső az ablaküvegen, hulló levelek az ablak mögött, gőz a lábas fölött.
 # Csak a megadott téglalapokon belül rajzol, egész pixeleken (nincs elmosás, nincs villogás).
 
-var fajta := "eso"           # eso | level | goz
+var fajta := "eso"           # eso | zapor | level | goz
 var teruletek: Array = []    # [Rect2, ...]
 var szinek: Array = [Color(0.85, 0.9, 0.95, 0.35)]
 var db := 30
@@ -31,6 +31,9 @@ func _uj_reszecske(eleje := false) -> Dictionary:
 		"eso":
 			d.y = _rng.randf_range(t.position.y, t.end.y) if eleje else t.position.y - 3
 			d.v = _rng.randf_range(90, 140)
+		"zapor":
+			d.y = _rng.randf_range(t.position.y, t.end.y) if eleje else t.position.y - 12
+			d.v = _rng.randf_range(230, 330)
 		"level":
 			d.y = _rng.randf_range(t.position.y, t.end.y) if eleje else t.position.y
 			d.v = _rng.randf_range(6, 11)
@@ -48,7 +51,7 @@ func _process(dt: float) -> void:
 		var d: Dictionary = _r[i]
 		d.f += dt * 1.4
 		match fajta:
-			"eso":
+			"eso", "zapor":
 				d.y += d.v * dt
 				d.x += d.v * dt * szel
 				if d.y > d.t.end.y:
@@ -71,6 +74,13 @@ func _draw() -> void:
 				var x := roundf(d.x)
 				if x < t.end.x:
 					draw_rect(Rect2(x, roundf(d.y), 1, 3), d.c)
+			"zapor":
+				# hosszú, ferde csíkok, három egymás alá tolt darabból
+				for s in 3:
+					var x := roundf(d.x) + s
+					var y := roundf(d.y) + s * 4
+					if x < t.end.x and y >= t.position.y and y + 4 <= t.end.y:
+						draw_rect(Rect2(x, y, 1, 4), d.c)
 			"level":
 				var x := roundf(d.x + sin(d.f) * 4.0)
 				if x > t.position.x and x < t.end.x:

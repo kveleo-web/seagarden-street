@@ -10,6 +10,11 @@ var a: AnimatedSprite2D
 var b: AnimatedSprite2D
 var c: AnimatedSprite2D
 
+# amit Bluem a FLIDA-ban észrevett; ezekből tudja elmagyarázni, mi történt
+var szavak: Array = []
+const MAGYARAZAT := ["w_nyitva", "w_egyforma", "w_sok_betu"]
+const LATVANY := ["w_kosar", "w_eper", "w_virag", "w_csillog"]
+
 const ROSSZ := ["w_lopni", "w_rendor", "w_nem_szabad", "w_tolvajok", "w_loptak", "w_a_magyarok", "w_akarnak"]
 
 func _ready() -> void:
@@ -38,7 +43,11 @@ func _fut() -> void:
 	await mond(a, "o_2")
 	await mond(ovono, "o_3")
 	# 1. mondat: mi volt a hétvégén
-	var m1 := await Mondat.fut(self, bluem, ["w_ausztriaban", "w_voltunk", "w_egy_boltban", "w_es", "w_odajott", "w_egy_or", "w_mamanal", "w_torta"], 16.0, [
+	var k1: Array = ["w_ausztriaban", "w_voltunk", "w_egy_boltban", "w_es", "w_odajott", "w_egy_or"]
+	k1.append_array(szavak.filter(func(k): return k in LATVANY))
+	if k1.size() < 8:
+		k1.append_array(["w_mamanal", "w_torta"])
+	var m1 := await Mondat.fut(self, bluem, k1, 16.0, [
 		[11.0, ovono, "o_na", ""],
 	])
 	await _mondja(m1)
@@ -57,15 +66,24 @@ func _fut() -> void:
 	b.flip_h = false
 	a.flip_h = false
 	# 3. mondat: a pillanat. A saját szavai megvannak, a többieké egyre sűrűbben jön.
-	var m3 := await Mondat.fut(self, bluem, ["w_nem_loptunk", "w_csak", "w_anya_ki", "w_a_kremet", "w_nem_lehetett", "w_melyik"], 9.5, [
+	# Amit a boltban nem vett észre, annak a helyén már az elején a többiek szava áll.
+	var k3: Array = ["w_nem_loptunk", "w_csak", "w_anya_ki", "w_a_kremet"]
+	k3.append_array(szavak.filter(func(k): return not k in LATVANY))
+	var masok := ["w_lopni", "w_rendor", "w_tolvajok"]
+	for i in MAGYARAZAT.size():
+		if not MAGYARAZAT[i] in szavak:
+			k3.append(masok[i])
+	k3.shuffle()
+	var m3 := await Mondat.fut(self, bluem, k3, 13.0, [
 		[1.0, b, "o_z1", "w_loptak"],
-		[2.9, a, "o_z2", "w_rendor"],
-		[4.5, c, "o_z3", "w_nem_szabad"],
-		[5.9, b, "o_z4", ""],
-		[7.0, ovono, "o_z5", ""],
-		[8.0, c, "o_z6", "w_tolvajok"],
+		[3.6, a, "o_z2", "w_rendor"],
+		[5.8, c, "o_z3", "w_nem_szabad"],
+		[7.8, b, "o_z4", ""],
+		[9.4, ovono, "o_z5", ""],
+		[11.0, c, "o_z6", "w_tolvajok"],
 	])
-	var siker := Mondat.helyre_tette(m3, ROSSZ)
+	# akkor sikerül, ha legalább egy saját megfigyelés is benne van
+	var siker := Mondat.helyre_tette(m3, ROSSZ) and m3.any(func(k): return k in MAGYARAZAT)
 	if m3.is_empty():
 		await mond(bluem, "o_nem", {"auto": 1.2})
 	else:

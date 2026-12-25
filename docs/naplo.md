@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – FLIDA újra: esős este, kontúr nélkül, és a szavak
+
+- **Mit:** a FLIDA új, széles jelenet: esős utcáról lépnek be a kivilágított boltba, a nedves aszfalt és a padló tükrözi a figurákat. A körvonal kikerült minden figuráról, a tégelyekről, a vitrinről, a cégérről, a beszédről és a papírcetlikről; a formákat a színfoltok választják el. Új játékelem: amit Bluem a boltban megnéz, abból lesz egy szava, és az oviban meg otthon ezekből rakja össze a mondatát. Amit nem vett észre, annak a helyén mások szava áll („lopni”, „rendőr”). A tégelyek nézése közben az őr tükörképe közeledik az üvegben; ha odaér, anyu vesz le egyet.
+- **Miért:** Virág referenciái (How We Know We're Alive, Long Dream, NORCO, VirtuaVerse és egy havas lengyel utca) sötét környezetet, egy uralkodó fényt, sok valódi tárgyat és kontúr nélküli formákat mutatnak. „durva kontúrokat soha sehol ne”, „sok még midnig a kontúr”. A szógyűjtés a jóváhagyott alapötlet („Építsd meg”).
+- **Nyom:** `game/art/fejezet1/flida_este.png` (Pixelwright, `flida_este`), `flida_vitrin.png`, `game/shaders/tukor.gdshader`, `game/scripts/szocetli.gd`, `flida.gd`, `vitrin.gd`, `ovi.gd`, `otthon.gd`, `mondat.gd`, `buborek.gd`, `hatas.gd` (zápor), `game/tools/kontur_nelkul.py`. Sorrend új exportnál: összerakás → `talpra.py` → `lagyit.py` → `kontur_nelkul.py`.
+- **Ellenőrzés:** böngészőben végigvezetve: utca, bolt, szógyűjtés, vitrin, az őr odaér, ovi és otthon a szavakkal, pláza. Az oviban a sikeres mondat végigjátszva még nincs. Az új szavak vázlatok, Virág írja át. Az ovi, a pláza és a kantin háttere még a régi.
+
 ## 2026-12-25 — A konyha újra, a figurákhoz méretezve
 
 - **Mit:** új konyha a Pixelwrightban (`otthon_konyha (arányos)`): a pult, az asztal, a székek, a kredenc és az ajtó a figurák méretéhez igazítva (1 px kb. 2,7 cm). A kamera kétszeres, és Bluemmel megy, mint a FLIDA-ban. Nyugodt terrakotta járólap, menta csempe, több tárgy. Színkiemelés: a lámpa narancsa és a lábas pirosa. A régi festő (`tools/konyha_fest.py`) csak `--felulir` kapcsolóval ír felül.

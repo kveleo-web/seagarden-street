@@ -38,7 +38,10 @@ func _ready() -> void:
 			_menu.visible = false
 			var n = _uj(p[0])
 			if p.size() > 1:
-				n.feloldas = int(p[1])
+				if "szavak" in n:
+					n.szavak = Array(p[1].split(","))
+				else:
+					n.feloldas = int(p[1])
 			await _jelenet(n)
 			get_tree().reload_current_scene()
 			return
@@ -110,11 +113,15 @@ func _fejezet() -> void:
 	k.queue_free()
 	Beall.csend()
 	await _jelenet(_uj("auto"))
-	await _jelenet(_uj("flida"))
+	var szavak: Array = await _jelenet(_uj("flida"))
 	var feloldas := 1
-	var ovi = await _jelenet(_uj("ovi"))
+	var o = _uj("ovi")
+	o.szavak = szavak
+	var ovi = await _jelenet(o)
 	if ovi != "jo":
-		var otthon = await _jelenet(_uj("otthon"))
+		var h = _uj("otthon")
+		h.szavak = szavak
+		var otthon = await _jelenet(h)
 		feloldas = 2 if otthon == "jo" else 3
 	var j = _uj("jelen")
 	j.feloldas = feloldas

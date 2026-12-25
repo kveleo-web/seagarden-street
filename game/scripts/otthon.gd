@@ -6,6 +6,8 @@ extends Jelenet
 var bluem: AnimatedSprite2D
 var anyu: AnimatedSprite2D
 
+var szavak: Array = []   # amit Bluem a FLIDA-ban észrevett
+
 const ROSSZ := ["w_lopni", "w_akartunk", "w_a_magyarok", "w_ilyet", "w_mit_gondolnak", "w_ovoneni", "w_tolvajok", "w_loptak"]
 
 func _ready() -> void:
@@ -46,7 +48,9 @@ func _beszelget() -> void:
 	await var_(0.4)
 	anyu.flip_h = false
 	await mond(anyu, "h_5")
-	var m3 := await Mondat.fut(self, bluem, ["w_rosszul", "w_nem_loptunk", "w_csak", "w_nem_tudtuk", "w_melyik", "w_a_kremet"], 9.0, [
+	var k3: Array = ["w_rosszul", "w_nem_loptunk", "w_csak", "w_nem_tudtuk", "w_melyik"]
+	k3.append_array(szavak.filter(func(k): return k in ["w_nyitva", "w_egyforma", "w_sok_betu"]))
+	var m3 := await Mondat.fut(self, bluem, k3, 9.0, [
 		[1.2, anyu, "h_z1", "w_ilyet"],
 		[3.4, anyu, "h_z2", "w_mit_gondolnak"],
 		[5.6, anyu, "h_z3", "w_ovoneni"],

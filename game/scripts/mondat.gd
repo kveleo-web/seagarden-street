@@ -9,7 +9,6 @@ extends Node2D
 signal _vege
 
 const PAPIR := Color("ece5d3")
-const PAPIR_SOT := Color("cfc6b0")
 const TINTA := Color("2a2430")
 const ARNYEK := Color(0.05, 0.04, 0.06, 0.35)
 const PONT := "."
@@ -198,12 +197,9 @@ func _draw() -> void:
 			a *= 0.35
 		var fel := 2.0 if i == sel else 0.0
 		var rr := Rect2(r.position + Vector2(0, -fel), r.size)
-		draw_rect(Rect2(r.position + Vector2(1, 1), r.size), Color(ARNYEK, ARNYEK.a * a))
-		draw_rect(rr, Color(PAPIR if i != sel else Color("f8f2e2"), a))
-		draw_rect(Rect2(rr.position + Vector2(0, rr.size.y - 2), Vector2(rr.size.x, 2)), Color(PAPIR_SOT, a))
-		draw_rect(rr, Color(TINTA, a), false, 1.0)
-		var t: String = elemek[i][0]
-		Iras.rajzol(self, t, rr.position + Vector2(4 if t != PONT else 4, 3), Color(TINTA, a))
+		Szocetli.rajzol(self, rr, elemek[i][0], a, PAPIR if i != sel else Color("fffaf0"))
+		if i == sel:
+			draw_rect(Rect2(rr.position + Vector2(0, rr.size.y), Vector2(rr.size.x, 2)), Color("e08a2a"))
 	# súgó a cetlik alatt, halványan
 	if _rect.size() > 0:
 		var sy: float = _rect[_rect.size() - 1].position.y + 18
@@ -218,10 +214,6 @@ func _draw() -> void:
 	var by: float = min(p.y + 5.0, 255.0)
 	draw_rect(Rect2(bx + 1, by + 1, w2, 13), ARNYEK)
 	draw_rect(Rect2(bx, by, w2, 13), Color("f2ecdc"))
-	draw_rect(Rect2(bx, by, w2, 13), TINTA, false, 1.0)
 	var fx: float = clamp(p.x, bx + 4, bx + w2 - 5)
 	draw_rect(Rect2(fx - 1, by - 2, 3, 2), Color("f2ecdc"))
-	draw_rect(Rect2(fx - 2, by - 2, 1, 2), TINTA)
-	draw_rect(Rect2(fx + 2, by - 2, 1, 2), TINTA)
-	draw_rect(Rect2(fx - 1, by - 3, 3, 1), TINTA)
 	Iras.rajzol(self, latszik, Vector2(bx + 6, by + 3), TINTA)
