@@ -16,7 +16,7 @@ func _ready() -> void:
 	add_child(Hatas.uj("goz", [Rect2(166, 96, 20, 26)], 9, [Color(0.95, 0.93, 0.88, 0.5)]))
 	anyu = figura("anyu", 84, 240, true)
 	bluem = figura("bluem", 470, 242, true)
-	kamerat(2.0, 196.0, bluem)
+	kamerat(1.0, 135.0, bluem)
 	Beall.hatterhang("csepp", -6.0)
 	Beall.hatterhang("eso", -24.0, true)
 	hely(236, 350, func(): await mond(bluem, "h_asztal"))

@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Az otthoni konyha újrafestve; a figurák arányai az antigravity-figurák felé
+
+- **Mit:**
+  - **Konyha:** teljesen új kép, közös festőkészlettel (`tools/festo.py`). Minden pixelnek anyaga és tónusa van, a színt a jelenet fénye adja az anyag sötét-hűvöstől világos-melegig tartó rámpájából. Dither csak a lépcsők határán van, körvonal fix színnel. Esős, sötétkék éjszakai ablak a szemközti ház világos ablakaival, vitrázsfüggöny, foltos fal, csempe, zománcos tűzhely piros fazékkal, kék kredenc tányérokkal, kockás terítő uborkasalátával. A függőlámpa fénykúpja az asztalra esik, a sarkok hűvös félhomályban maradnak.
+  - **Kamera:** az otthoni jelenetben 1×, hogy az egész szoba látsszon (az antigravity-ág is így mutatja a tereket).
+  - **Figurák:** felnőttnél kb. 7,5 fejnyi magasság, hosszabb láb és kar, vékonyabb végtag; a gyerekek kicsit kisebbek. Virág szerint még mindig furák, ez nyitott kérdés.
+- **Miért:** Virág: „legyen sokkal jobb a környezet, vedd ihletésnek az antigravity munkáját”, „minden figura vegye jobban alapul az antigravity figuráinak anatómiai arányait”.
+- **Nyom:** `game/tools/festo.py`, `game/tools/konyha_fest.py` (ez írja az `otthon_konyha.png`-t; a `kornyezet_javit.py` konyhás része és a `fenyek.py` konyhás sora már nem kell hozzá), `game/tools/figurak.py` (`_aranyit`), `scripts/otthon.gd` (kamera), `scripts/jelenet.gd` (buborékmagasság).
+- **Ellenőrzés:** nagyított kép, összefüggés-vizsgálat minden figurakockán, webes export, képernyőkép.
+
 ## 2026-12-25 — Valósághű arányok, nőiesebb felnőtt Bluem, első fénykör
 
 - **Mit:**

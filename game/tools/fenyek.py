@@ -40,7 +40,8 @@ def vilagit(nev, amb, fenyek, ablakok=()):
 MELEG = (0.50, 0.34, 0.12)
 NAPPAL = (0.22, 0.18, 0.10)
 # konyha, este: hűvös félhomály, a függőlámpa meleg foltja az asztalon
-vilagit('otthon_konyha', (0.64, 0.64, 0.80), [(290, 30, 230, 220, MELEG, 1.3)])
+# a konyhát már a konyha_fest.py festi
+# vilagit('otthon_konyha', (0.64, 0.64, 0.80), [(290, 30, 230, 220, MELEG, 1.3)])
 # ovi, őszi délelőtt: az ablakokon át beeső meleg fény
 vilagit('ovi_terem', (0.84, 0.82, 0.86), [(160, 230, 220, 70, NAPPAL, 1.2)])
 # FLIDA: a bolt fénye, a polcok felé erősebb

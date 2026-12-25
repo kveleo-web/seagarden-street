@@ -278,6 +278,17 @@ FIGURAK = {
               cipo=R('0e1016', '141618', '1e2224', '2a3032'), mely_vall=8.8, mely_csipo=7.0, karv=1.6, combv=2.3, labv=1.8, lepes=22), False),
 }
 
+# Arányok az antigravity-figurák mintájára (Virág, 2026-12-25): felnőttnél kb. 7,5 fejnyi magasság,
+# hosszú, karcsú láb, keskeny váll, vékony kar; a gyerekek kisebbek, fejük arányosan nagyobb.
+def _aranyit(c):
+    if c['gyerek']:
+        k = dict(comb=0.95, labszar=0.95, torzs=0.96, fej=0.92, felkar=0.95, alkar=0.95)
+    else:
+        k = dict(comb=1.12, labszar=1.13, torzs=1.1, fej=0.9, felkar=1.12, alkar=1.12,
+                 combv=0.92, labv=0.92, karv=0.95)
+    for kulcs, m in k.items(): c[kulcs] = c[kulcs] * m
+for _n, (_c, _ny) in FIGURAK.items(): _aranyit(_c)
+
 if __name__ == '__main__':
     for nev, (c, nyul) in FIGURAK.items():
         lap(c, nyul).save(f'art/fejezet1/{nev}.png')

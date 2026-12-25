@@ -66,7 +66,7 @@ func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprit
 	f.position = Vector2(x, talp)
 	f.flip_h = balra
 	f.modulate = alak_feny
-	f.set_meta("mag", 42 if fh == GYEREK else 52)
+	f.set_meta("mag", 39 if fh == GYEREK else 57)
 	# mindenki kicsit más ütemben lélegzik és lép, hogy ne mozogjanak egyszerre
 	f.set_meta("tempo", randf_range(0.93, 1.07))
 	f.speed_scale = f.get_meta("tempo")
