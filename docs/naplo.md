@@ -5,7 +5,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 ## 2026-12-25 — Gyorsabb autó, organikusabb mozgás
 
 - **Mit:**
-  - **Autó:** a képen kívülről indul, és körülbelül 5,5 másodperc alatt hajt át rajta (eddig 10 másodperc alatt jutott el a kép közepéig). Két lassú hullámmal rugózik, néha egy kátyún zökken, ami lecseng. A kerekek mögött felfröccsen a víz.
+  - **Autó:** a képen kívülről indul, és körülbelül 5,5 másodperc alatt hajt át rajta (eddig 10 másodperc alatt jutott el a kép közepéig). Egyenletesen gurul, zökkenő nélkül (Virág: „ne zökkenjen”). A kerekek mögött felfröccsen a víz.
   - **Figurák:** mindenki kicsit más ütemben lélegzik és lép, így nem mozognak egyszerre. A hosszabb sétákon elindulnak és megállnak, nem egyenletes sebességgel csúsznak.
   - **Buborékok:** vesszőnél és pontnál rövid szünet van az írásban, mint a beszédben.
   - **Eső:** a ferdesége lassan hullámzik, mintha széllökések jönnének.
