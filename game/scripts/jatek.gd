@@ -100,15 +100,14 @@ func _fejezet() -> void:
 	await _vilagosit(1.2)
 	await k.vege
 	Beall.hang("harsanas", -2.0)
-	k.queue_free()
-	var a := ATCSUSZAS.instantiate()
-	a.ismetel = false
-	_szin.add_child(a)
 	Beall.hatterhang("", 0)
-	get_tree().create_timer(7.0, false).timeout.connect(func(): Beall.hatterhang("eso", -14.0))
+	var a = _uj("ablak")
+	a.kantin = k
+	_szin.add_child(a)
 	await a.vege
 	await _sotetit(1.4)
 	a.queue_free()
+	k.queue_free()
 	Beall.csend()
 	await _jelenet(_uj("auto"))
 	await _jelenet(_uj("flida"))

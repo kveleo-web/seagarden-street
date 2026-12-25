@@ -2,6 +2,22 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Új átcsúszás: a kantin ablakából szélvédő; gördülékenyebb séta
+
+- **Mit:**
+  - **Átcsúszás** (`game/scripts/ablak.gd`): az uborkasaláta-tavacska-szélvédő képsor helyett ez fut.
+    - Az utolsó falat harsanására elhalkul a kantin zaja, és felerősödik az eső a nagy ablakfalon.
+    - A kép lassan ráközelít egy ablaktáblára, és ködön át a FranChia esőáztatta szélvédője lesz belőle, a hátsó ülésről nézve. A szélvédő Virág rajzából van.
+    - A két ablaktörlő egyre lassabb ritmusban háromszor végigsöpör. Ahol a lapát átment, ott tiszta az üveg, és a cseppek pixelenként jönnek vissza (`shaders/ablaktorlo.gdshader`). A ritmusra Bluem elbóbiskol: a kép elsötétül, és jön az autó kívülről.
+    - A kiváltó ok változatlan: az uborkasaláta íze, ahogy Virág szövegében. A tavacska kimaradt.
+  - **Tiszta szélvédő** (`game/tools/szelvedo_tiszta.py`): a cseppeket a saját színeikből ismeri fel, és a helyüket a fölöttük lévő sorok mintájával tölti ki. Az előttünk menő autóhoz nem nyúl.
+  - **Séta:** a lépés képkockái a haladás sebességéhez igazodnak, a gyereké rövidebb lépéssel. Eddig egy lépésciklus 1,33 másodperc volt, ezért csúszott a láb, és lassúnak hatott. Bluem gyorsabban sétál (34-ről 42 képpont/s-ra). A lépéshang a tempóhoz igazodik.
+  - **Kép:** a 2D-s kép egész pixelre illeszkedik (`snap_2d_transforms_to_pixel`), hogy a kamera mozgás közben ne rángasson.
+  - **Hang:** egy elhalkítás már nem állítja le az utána induló háttérhangot.
+- **Miért:** Virág ezt választotta az átmenetre („Ablakból szélvédő”), és ezt jelezte: „az animációk lassúak, döcögnek”.
+- **Nyom:** `game/scripts/ablak.gd`, `game/shaders/ablaktorlo.gdshader`, `game/art/fejezet1/szelvedo_tiszta.png`, `game/scripts/jatek.gd`, `game/scripts/jelenet.gd`, `game/scripts/beall.gd`, `game/project.godot`. A régi `atcsuszas_01.tscn` megmaradt, de a játék nem használja.
+- **Ellenőrzés:** webes export, Playwright: a címképtől a FLIDA-ig végigfut; a közelítés, a szélvédő és az ablaktörlő képkockáit megnéztem. A böngésző 60 fps-sel fut. A séta simaságát csak állóképeken láttam, mozgás közben nem.
+
 ## 2026-12-25 — Javítókör a rajzokon
 
 - **Mit:**

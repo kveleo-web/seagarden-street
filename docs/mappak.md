@@ -16,7 +16,7 @@
   - `game/art/`: a játékba került képek (Virág rajzai az `art/referencia/`-ból másolva).
   - `game/art/szereplok/`: a figurák (`bluem_felnott.png` 32×64 Virág rajza, `bluem_felnott_2.png` 32×64 átrajzolva, `bluem_ovis.png` 24×40)
   - `game/art/kantin/`: a kantinjelenet (`hatter.png`, `asztal.png`, `bluem_ul_0..2.png`)..
-  - `game/scenes/`, `game/scripts/`, `game/shaders/`: jelenetek, scriptek, shaderek. A fő jelenet a `jatek.tscn`: címkép, menü és az 1. fejezet sorrendje. A `nyitany_01.tscn` a régi, önálló nyitány-előnézet.
+  - `game/scenes/`, `game/scripts/`, `game/shaders/`: jelenetek, scriptek, shaderek. Az átcsúszás a `game/scripts/ablak.gd` (kantin ablaka → szélvédő, ablaktörlő). A fő jelenet a `jatek.tscn`: címkép, menü és az 1. fejezet sorrendje. A `nyitany_01.tscn` a régi, önálló nyitány-előnézet.
   - `game/tools/export_web.sh`: böngészős export artifacthoz.
   - `game/art/fejezet1/`: az 1. fejezet hátterei (FLIDA, ovi, konyha, pláza két rétegben, az autós kép tája és kocsija külön) és figuralapjai (`*.png` + `*.tres` SpriteFrames).
   - `game/hang/`: halk, szintetizált hangok; a forrásuk a `game/tools/hangok.py`.

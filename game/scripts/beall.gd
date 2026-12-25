@@ -110,12 +110,17 @@ func hang(nev: String, db := 0.0, pitch := 1.0) -> void:
 			p.play()
 			return
 
+var _hatter_tw := {}
 func hatterhang(nev: String, db := -6.0, masodik := false) -> void:
 	var p := _hatter2 if masodik else _hatter
+	# az előző elhalkítás ne állítsa le az új hangot
+	if _hatter_tw.has(p) and _hatter_tw[p].is_valid():
+		_hatter_tw[p].kill()
 	if nev == "":
 		var tw := create_tween()
 		tw.tween_property(p, "volume_db", -40.0, 0.8)
 		tw.tween_callback(p.stop)
+		_hatter_tw[p] = tw
 		return
 	var s: AudioStreamWAV = _hangok[nev]
 	s.loop_mode = AudioStreamWAV.LOOP_FORWARD
@@ -124,7 +129,8 @@ func hatterhang(nev: String, db := -6.0, masodik := false) -> void:
 	p.stream = s
 	p.volume_db = -40.0
 	p.play()
-	create_tween().tween_property(p, "volume_db", db, 1.0)
+	_hatter_tw[p] = create_tween()
+	_hatter_tw[p].tween_property(p, "volume_db", db, 1.0)
 
 func csend() -> void:
 	hatterhang("")

@@ -71,6 +71,11 @@ func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprit
 	return f
 
 # A feje fölötti pont képernyő-koordinátában (kamerával is).
+# A séta képkockái a haladás sebességéhez igazodnak, hogy a láb ne csússzon (a gyerek lépése rövidebb).
+func lepes_tempo(f: Node2D, seb: float) -> float:
+	var hossz := 22.0 if float(f.get_meta("mag")) < 48.0 else 27.0
+	return clamp(seb / hossz, 0.85, 2.4)
+
 func fej(f: Node2D) -> Vector2:
 	var v := get_viewport().get_canvas_transform() * (f.position + Vector2(0, -float(f.get_meta("mag"))))
 	return v + Vector2(0, -3)
@@ -116,16 +121,18 @@ func setal(f: AnimatedSprite2D, x: float, seb := 32.0, hangos := true) -> void:
 		return
 	f.flip_h = x < f.position.x
 	f.play("walk")
+	f.speed_scale = lepes_tempo(f, seb)
 	var tw := create_tween()
 	tw.tween_property(f, "position:x", x, abs(x - f.position.x) / seb)
 	var ido := 0.0
 	while tw.is_running():
 		await get_tree().process_frame
 		ido += get_process_delta_time()
-		if ido > 0.34 and hangos:
+		if ido > 0.34 / f.speed_scale and hangos:
 			ido = 0.0
 			Beall.hang("lepes", -18.0, randf_range(0.9, 1.1))
 	if is_instance_valid(f):
+		f.speed_scale = 1.0
 		f.play("idle")
 
 # --- súgó: halvány sor a kép alján, a saját betűkkel ---
@@ -175,13 +182,16 @@ func _process(delta: float) -> void:
 			jatekos.flip_h = irany < 0
 			if jatekos.animation != "walk":
 				jatekos.play("walk")
+			jatekos.speed_scale = lepes_tempo(jatekos, _seb)
 			_lepes_ido += delta
-			if _lepes_ido > 0.34:
+			if _lepes_ido > 0.34 / jatekos.speed_scale:
 				_lepes_ido = 0.0
 				Beall.hang("lepes", -18.0, randf_range(0.9, 1.1))
 		else:
+			jatekos.speed_scale = 1.0
 			jatekos.play("idle")
 	elif jatekos.animation != "idle" and jatekos.animation != "nyul":
+		jatekos.speed_scale = 1.0
 		jatekos.play("idle")
 	# érintésre induló helyek
 	for h in helyek:

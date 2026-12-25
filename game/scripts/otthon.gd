@@ -24,7 +24,7 @@ func _ready() -> void:
 
 func _indul() -> void:
 	await var_(0.5)
-	iranyit(bluem, 110, 466, 34)
+	iranyit(bluem, 110, 466, 42)
 	sugo("sug_seta")
 	await var_(5.0)
 	sugo("")

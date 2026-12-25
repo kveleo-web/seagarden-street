@@ -58,7 +58,7 @@ func _polc(x: float, cimke: String, mondat: String) -> void:
 
 func _indul() -> void:
 	await var_(0.6)
-	iranyit(bluem, 16, 456, 34)
+	iranyit(bluem, 16, 456, 42)
 	sugo("sug_seta")
 	await setal(anyu, 412, 26)
 	anyu.flip_h = false
@@ -77,7 +77,7 @@ func _vitrin() -> void:
 	bluem.flip_h = false
 	var i: int = await Vitrin.nyit(self)
 	if i < 0:
-		iranyit(bluem, 16, 456, 34)
+		iranyit(bluem, 16, 456, 42)
 		return
 	await _krem(i)
 
