@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 · A színházterem festett díszlete
+
+- **Mit:** a két lapos háromszög helyén rétegzett festett erdő: felhős ég, hegy, három sor fenyő, ösvény, páfrány, két gomba. A zöld már nem lóg ki a keret mellett a téglára.
+- **Miért:** Virág: „ezt a növényzetet is gazdagítsd majd”. Mérce: a határ fenyői.
+- **Nyom:** `tabor_terem.png` (Pixelwright: `tabor_terem`).
+- **Ellenőrzés:** a szóló és az évek jelenete böngészőben, képernyőképen.
+
 ## 2026-12-25 · A Bleibe és a kötelező oktatás
 
 - **Mit:** Bluem munkahelye nevet kapott: Bleibe, kitalált telco. Logó és szlogen a folyosón, a liftben, a kantinpulton, az irodai plakáton, a bögrén. Játéksarok az üvegfal mögött: ha Bluem elmegy mellette, fölkapcsol a lámpa, és a csocsó egyedül játszik. A levélírást kétszer szakítja félbe kötelező oktatás (Compli Andi és Sonka Ottó; Lángos Lajos), nem tekerhető videóval, egykérdéses kvízzel, oklevéllel; közben a levél órája 9:41-ről 10:27-re ugrik.
