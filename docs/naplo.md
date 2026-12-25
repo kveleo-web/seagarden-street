@@ -2,6 +2,18 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Új testek: csontvázból rajzolt figurák
+
+- **Mit:** a tíz szereplő (két Bluem, anyu, óvónő, három ovis, két vásárló, őr) testét újrarajzoltam egy figuragenerátorral, ami a közös sablon helyett csontvázból rajzol: csípő, térd, boka, váll, könyök, csukló.
+  - A végtag kapszula, ezért az ízületnél mindig egyben marad. Ellenőrizve: mind a 166 képkockán egyetlen összefüggő folt a figura.
+  - Járás: hajlik a térd, a kar a lábbal ellentétesen lendül, a csípő magasságát a földön lévő láb adja.
+  - Mindenkinek saját aránya, lépéshossza és tartása van. A néni rövidebben lép és előrehajol, az őr széles vállú, bajuszos, sapkás, az óvónő köpenyruhás, kontyos.
+  - Felnőtt Bluem és ovis Bluem Virág 2026-12-24-es referenciarajzait követi: vörös hosszú haj, bő lila kapucnis, kockás nadrág; szőke copfok piros gumival, piros ruha.
+  - A magasság és a talppont a régi lapokéval egyezik, a .tres fájlok és a jelenetek nem változtak.
+- **Miért:** Virág: „Próbáld meg te” (a test újrarajzolása, mert a régi közös sablon minden szereplőnél egyforma volt).
+- **Nyom:** `game/tools/figurak.py`. Az `atszinez.py`, a `formak.py` és a `fejek.py` ezekre a figurákra már nem kell, a `figurak.py` felülírja a lapjukat.
+- **Ellenőrzés:** összefüggés-vizsgálat minden képkockán; nagyított lapok négy fázisban; webes export, képernyőkép a FLIDA-ból, az oviból és a konyhából.
+
 ## 2026-12-25 — Formák: más sziluettek, konyha, pláza, polcáru
 
 - **Mit:**
