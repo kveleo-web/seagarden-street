@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – A konyha az új képi irány szerint
+
+- **Mit:** új konyhakép. Egyetlen lámpa világít az asztal fölött, a szoba széle sötét. Látszik a két oldalfal és a mennyezet, az előtérben egy szék támlája és egy növény áll. Anyu és Bluem nagyobb (84 és 52 képpont), arc nélkül, sima szélű foltokból. Anyu mosogat, az árnyéka a behúzott függönyre esik.
+  - *Az árnyék:* a „Tessék?”-nél anyu odafordul, és az árnyéka nagyobbra nő. Ha Bluemnek sikerül elmondania, visszamegy kicsire. Szöveg nem magyarázza.
+  - *Elhelyezés:* a hűtő, a könyv, a saláta, a lábas és anyu új helyet kapott a jelenetben. Bluem kicsit távolabb áll meg, és a szövege oldalra tolódik, hogy ne takarja anyut.
+- **Miért:** Virág: „Konyha legyen az első.” A mérce a `docs/kepi-irany.md` hat pontja. Az eső most csak a függöny résében látszik, mert az árnyéknak világosabb felület kellett.
+- **Nyom:** Pixelwright `konyha_lampa`, `konyha_elol`; `game/tools/figurak_nagy.js`, `figura_nagy_lapok.py`; `game/shaders/falarnyek.gdshader`; `otthon.gd`, `jelenet.gd`, `arnyek.gd`. A régi `konyha_este.png` megmaradt, a játék nem használja.
+- **Kitöltő tárgyak, nem Virág emlékei:** paprikafüzér, falióra, fűszeres polc, rádió, szódásszifon, kenyértartó, muskátli, konyharuha. Virág cserélheti őket. A többi helyszínen még a régi, kisebb figurák vannak.
+- **Ellenőrzés:** böngészőben megnézve a séta, a hűtő, a könyv, a saláta, és a beszélgetés a „Tessék?”-től a feloldásig, meg a „nem köszönt” változat eleje. Leváló testrész nincs, a talp nem csúszik (script). Kontrollerrel és angolul nincs végigjátszva.
+- **Új referenciák:** Virág tizenegy képe közben jött, a tanulságuk a `docs/kepi-irany.md` végén van.
+
 ## 2026-12-25 – Rendes járás, félmondatok, a bolt belül, és az 1987-es közjáték
 
 - **Mit:**

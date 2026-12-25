@@ -5,6 +5,8 @@ extends Jelenet
 
 var bluem: AnimatedSprite2D
 var anyu: AnimatedSprite2D
+var arnyek: Sprite2D      # anyu árnyéka a falon: akkora, amekkorának Bluem érzi
+var arnyek_nagy := 1.45
 
 var _kiirt := ""
 var koszont := true      # köszönt-e reggel a sarki néninek
@@ -15,21 +17,23 @@ const JO := ["v_melyik", "v_nyitva", "v_egyforma", "v_sokbetu", "v_nemtudod"]
 
 func _ready() -> void:
 	super._ready()
-	hatter(load("res://art/fejezet1/konyha_este.png"))
-	add_child(Hatas.uj("eso", [Rect2(48, 90, 30, 46), Rect2(82, 90, 30, 46)], 12, [Color(0.6, 0.68, 0.85, 0.35)]))
-	add_child(Hatas.uj("goz", [Rect2(168, 128, 16, 14)], 9, [Color(0.95, 0.88, 0.8, 0.25)]))
-	anyu = figura("anyu", 84, 212, true)
-	bluem = figura("bluem", 446, 213, true)
-	tukor(480.0, 214.0, 0.0, 0.2)
+	hatter(load("res://art/fejezet1/konyha_lampa.png"))
+	add_child(Hatas.uj("eso", [Rect2(107, 64, 9, 44)], 5, [Color(0.6, 0.68, 0.85, 0.35)]))
+	add_child(Hatas.uj("goz", [Rect2(172, 112, 16, 14)], 9, [Color(0.95, 0.88, 0.8, 0.25)]))
+	_falarnyek()
+	anyu = figura("anyu_nagy", 124, 203, true)
+	bluem = figura("bluem_nagy", 430, 230, true)
+	_mosogat()
+	hatter(load("res://art/fejezet1/konyha_elol.png"), 1, 8)
 	kamerat(1.0, 135.0, bluem)
 	Beall.hatterhang("csepp", -8.0)
 	Beall.hatterhang("eso", -22.0, true)
-	hely(370, 410, _huto)
-	hely(298, 340, _konyv, false, true)
-	hely(244, 292, _salata)
+	hely(362, 412, _huto)
+	hely(298, 342, _konyv, false, true)
+	hely(238, 290, _salata)
 	if "w_piros" in szavak:
-		hely(156, 206, func(): await mond(bluem, "h_labas"))
-	hely(100, 122, _beszelget, true, true)
+		hely(199, 228, func(): await mond(bluem, "h_labas"))
+	hely(180, 195, _beszelget, true, true)
 	_indul()
 
 # a lámpa alatt világosabbak, a sarkokban sötétebbek
@@ -38,10 +42,11 @@ func _process(delta: float) -> void:
 	if bluem == null:
 		return
 	for f in [anyu, bluem]:
-		f.modulate = Color(0.76, 0.78, 0.88).lerp(Color(1.0, 0.94, 0.84), 1.0 - smoothstep(30.0, 190.0, absf(f.position.x - 288.0)))
+		f.modulate = Color(0.76, 0.78, 0.88).lerp(Color(1.0, 0.94, 0.84), 1.0 - smoothstep(30.0, 190.0, absf(f.position.x - 282.0)))
+	_arnyek_kovet()
 	if jatekos == null or _foglalt:
 		return
-	var k := "sug_jar" if bluem.position.x > 414 else ""
+	var k := "sug_jar" if bluem.position.x > 416 else ""
 	for h in helyek:
 		if not h.erint and not (h.egyszer and h.volt) and bluem.position.x >= h.x0 and bluem.position.x <= h.x1:
 			k = "sug_megnez"
@@ -49,9 +54,37 @@ func _process(delta: float) -> void:
 		_kiirt = k
 		sugo(k)
 
+# A lámpa anyu mögött van: az árnyéka a függönyre és az oldalfalra esik.
+func _falarnyek() -> void:
+	arnyek = Sprite2D.new()
+	arnyek.z_index = -5
+	arnyek.flip_h = true
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/falarnyek.gdshader")
+	arnyek.material = m
+	add_child(arnyek)
+
+func _arnyek_kovet() -> void:
+	arnyek.texture = anyu.sprite_frames.get_frame_texture(anyu.animation, anyu.frame)
+	arnyek.flip_h = anyu.flip_h
+	arnyek.scale = Vector2.ONE * arnyek_nagy
+	arnyek.offset = Vector2(0, -42)
+	arnyek.position = Vector2(80, 218)
+
+func _arnyek_no(mekkora: float, ido := 2.5) -> void:
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(self, "arnyek_nagy", mekkora, ido)
+
+func _mosogat() -> void:
+	anyu.flip_h = true
+	anyu.play("mos")
+
+func _odafordul() -> void:
+	anyu.flip_h = false
+	allj(anyu)
+
 func _indul() -> void:
 	await var_(0.5)
-	iranyit(bluem, 104, 450, 40)
+	iranyit(bluem, 184, 432, 50)
 
 # A hűtőn a Pusztafahrt prospektusa: Bluem szívesen menne a német ismerősökkel. Anyu visszakérdez, és ennyi.
 # (Virág, 2026-12-25: az „érdekelne ez téged egyáltalán?” a Pusztafahrtra vonatkozik.) Másodszorra a saját rajza.
@@ -106,10 +139,11 @@ func _beszelget() -> void:
 	elenged()
 	sugo("")
 	bluem.flip_h = true
+	bluem.set_meta("buborek_x", 34.0)
 	if not koszont:
-		anyu.flip_h = false
+		_odafordul()
 		await mond(anyu, "h_neni")
-		anyu.flip_h = true
+		_mosogat()
 		await var_(0.6)
 	await mond(anyu, "h_1")
 	if csendes:
@@ -130,7 +164,8 @@ func _beszelget() -> void:
 	], 18.0)
 	await _mondja(m2)
 	await var_(0.4)
-	anyu.flip_h = false
+	_odafordul()          # elzárja a csapot, és odafordul
+	_arnyek_no(2.1)
 	await mond(anyu, "h_5")
 	var latta: Array = Ovi.MAGYARAZAT.filter(func(k): return k in szavak).slice(0, 2).map(func(k): return Ovi.VEG[k])
 	var m3 := await Mondat.fut(self, bluem, [
@@ -149,6 +184,7 @@ func _beszelget() -> void:
 	else:
 		await _mondja(m3)
 	if siker:
+		_arnyek_no(1.2)
 		await var_(0.6)
 		await mond(anyu, "h_jo3")
 	else:

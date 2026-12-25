@@ -45,6 +45,8 @@
 - `game/art/bolt/`, `game/scripts/bolt.gd`, `krem.gd`: a BOMIDO belül és a krém elkenése.
 - `game/art/intermezzo/`, `game/scripts/lift.gd`, `halasbode.gd`, `folyoso.gd`: az 1987-es közjáték és a kerete.
 - `docs/csaladi-dinamika-javaslat.md`: javaslat a családi dinamikához. `docs/kepi-irany.md`: a képi irány az egész játékhoz, Virág referenciái alapján. `game/shaders/ellenfeny.gdshader`: ellenfény a halasbódénál.
+- `game/tools/figurak_nagy.js` + `game/tools/figura_nagy_lapok.py`: a nagyobb figurák az új képi irányhoz (`anyu_nagy`, `bluem_nagy`; 96×96-os cella). Futtatás a `game/` mappából: `node tools/figurak_nagy.js /tmp/n.json && python3 tools/figura_nagy_lapok.py /tmp/n.json`.
+- `game/art/fejezet1/konyha_lampa.png`: a konyha háttere, `konyha_elol.png`: a sötét előtér. `game/shaders/falarnyek.gdshader`: a falra vetülő árnyék.
 - `game/scripts/uborka.gd`: a tányér a konyhaasztalon. `game/scripts/tocsa.gd`: tócsák.
 - Az autó közelképei: `game/art/auto/papa_kozel.png`, `nagyi_kozel.png`, `nagyi_kez.png`, `hatar_arny.png` (Pixelwright, azonos vagy hasonló nevű sprite-ok).
 - `game/scripts/szocetli.gd`: a boltban szerzett szavak papírcetlijei a kép tetején.

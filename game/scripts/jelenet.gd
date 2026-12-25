@@ -8,6 +8,7 @@ signal vege(eredmeny)
 # figuralapok: [SpriteFrames, képkocka-magasság, a láb sora, a figura magassága]
 const GYEREK := 48
 const FELNOTT := 64
+const NAGY := 96   # a közelebbi szobák nagyobb figurái (tools/figurak_nagy.js)
 const ALAK := {
 	"bluem": ["res://art/fejezet1/bluem_ovis.tres", GYEREK],
 	"ovis_a": ["res://art/fejezet1/ovis_a.tres", GYEREK],
@@ -26,6 +27,8 @@ const ALAK := {
 	"anyu_nyar": ["res://art/fejezet1/anyu_nyar.tres", FELNOTT],
 	"kollega": ["res://art/fejezet1/kollega.tres", FELNOTT],
 	"elado": ["res://art/fejezet1/elado.tres", FELNOTT],
+	"anyu_nagy": ["res://art/fejezet1/anyu_nagy.tres", NAGY, 84, 48.0],
+	"bluem_nagy": ["res://art/fejezet1/bluem_nagy.tres", NAGY, 52, 32.0],
 }
 
 var ui: CanvasLayer
@@ -84,21 +87,22 @@ func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprit
 	f.sprite_frames = load(ALAK[nev][0])
 	var fh: int = ALAK[nev][1]
 	# a lapok talpra vannak állítva (tools/talpra.py): a legalsó festett sor felnőttnél a 60., gyereknél a 45.
-	var talp_sor := 45 if fh == GYEREK else 60
+	var talp_sor := 45 if fh == GYEREK else 90 if fh == NAGY else 60
 	f.offset = Vector2(0, fh / 2.0 - (talp_sor + 1))
 	f.position = Vector2(x, talp)
 	f.flip_h = balra
 	f.modulate = alak_feny
-	f.set_meta("mag", 39 if fh == GYEREK else 57)
+	f.set_meta("mag", ALAK[nev][2] if fh == NAGY else 39 if fh == GYEREK else 57)
 	# mindenki kicsit más ütemben lélegzik és lép, hogy ne mozogjanak egyszerre
 	f.set_meta("tempo", randf_range(0.93, 1.07))
 	f.speed_scale = f.get_meta("tempo")
 	f.play("idle")
 	f.frame = randi() % 2
-	f.set_meta("kor", KOR_GYEREK if fh == GYEREK else KOR_FELNOTT)
+	f.set_meta("kor", ALAK[nev][3] if fh == NAGY else KOR_GYEREK if fh == GYEREK else KOR_FELNOTT)
+	f.set_meta("kor_alap", f.get_meta("kor"))
 	f.set_meta("faz", ALLO)
 	f.set_meta("hol", f.position)
-	f.add_child(Arnyek.new(fh == GYEREK))
+	f.add_child(Arnyek.new(fh == GYEREK, 0 if fh != NAGY else 7 if f.get_meta("mag") > 60 else 2))
 	add_child(f)
 	_figurak.append(f)
 	return f
@@ -141,7 +145,7 @@ func allj(f: AnimatedSprite2D) -> void:
 # A feje fölötti pont képernyő-koordinátában (kamerával is).
 func fej(f: Node2D) -> Vector2:
 	var v := get_viewport().get_canvas_transform() * (f.position + Vector2(0, -float(f.get_meta("mag"))))
-	return v + Vector2(0, -3)
+	return v + Vector2(f.get_meta("buborek_x", 0.0), -3)   # oldalra tolható, hogy ne takarja a másikat
 
 func kepernyo(v: Vector2) -> Vector2:
 	return get_viewport().get_canvas_transform() * v
@@ -184,7 +188,7 @@ func setal(f: AnimatedSprite2D, x: float, seb := 32.0, hangos := true) -> void:
 	var tav: float = abs(x - f.position.x)
 	if tav < 1.0:
 		return
-	var alap: float = KOR_GYEREK if float(f.get_meta("mag")) < 48.0 else KOR_FELNOTT
+	var alap: float = f.get_meta("kor_alap")
 	f.set_meta("kor", tav / maxf(0.5, roundf(tav / alap * 2.0) / 2.0))
 	f.set_meta("faz", ALLO)
 	var regi: float = f.get_meta("hang", -18.0)

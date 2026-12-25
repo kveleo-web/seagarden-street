@@ -4,16 +4,18 @@ extends Node2D
 # Éles pixelek, egy szín, kevés átlátszóság; a figura mögött van.
 
 var _gyerek := false
+var _nagy := 0      # ennyivel szélesebb a nagyobb figurák alatt
 
-func _init(gyerek := false) -> void:
+func _init(gyerek := false, nagy := 0) -> void:
 	_gyerek = gyerek
+	_nagy = nagy
 	z_index = -1
 	z_as_relative = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 func _draw() -> void:
 	# szabálytalan, pöttyös folt: középen tömör, a széle felbomlik
-	var w := 11 if _gyerek else 15
+	var w := (11 if _gyerek else 15) + _nagy
 	var c := Color(0.06, 0.05, 0.08, 0.36)
 	draw_rect(Rect2(-w / 2 + 2, -1, w - 2, 1), c)
 	draw_rect(Rect2(-w / 2, 0, w + 1, 1), c)
