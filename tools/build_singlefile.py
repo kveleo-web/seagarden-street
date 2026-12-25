@@ -18,12 +18,16 @@ SCENES = [
     "title_street", "lakas", "lakas_este", "utca_plaza", "utca_plaza_fg",
     "utca_flida_echo", "iroda", "iroda_fg", "kantin", "kantin_asztal", "auto_taj", "dacia_1300",
     "flida", "ovi", "konyha", "lift", "badacsony",
+    "kisvaros_1994", "tancstudio", "masik_varos", "feher_szoba",
 ]
 SPRITES = [
-    "bluem_felnott", "bluem_ul", "bluem_ovis", "anyu", "or",
+    "bluem_felnott", "bluem_ul", "bluem_ovis", "bluem_kamasz", "anyu", "or",
     "ovono", "ovisok", "kollegak", "terrence",
 ]
-MODULES = ["text.js", "audio.js", "engine.js", "timing.js", "fullscreen.js", "scenes.js", "main.js"]
+MODULES = [
+    "text.js", "audio.js", "engine.js", "timing.js",
+    "fullscreen.js", "minigames.js", "scenes.js", "chapters23.js", "main.js",
+]
 
 
 def strip_esm(code: str) -> str:

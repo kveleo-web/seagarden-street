@@ -730,6 +730,292 @@ def make_dacia_1300() -> Image.Image:
     return im
 
 
+def make_kisvaros_1994() -> Image.Image:
+    """1994 autumn small-town street (480x270): ochre/terracotta plaster facades, 3 curtained windows, linden trees, cobbles."""
+    im = Image.new("RGB", (W, H), (64, 52, 68))
+    d = ImageDraw.Draw(im)
+    px = im.load()
+
+    # Amber-to-slate autumn twilight sky (Bayer dither gradient)
+    for y in range(132):
+        t = y / 132.0
+        for x in range(W):
+            bias = ((BAYER4[y & 3][x & 3] + 0.5) / 16.0 - 0.5) * 5.0
+            r = 56 + t * 118 + bias * 0.6
+            g = 62 + t * 84 + bias * 0.5
+            b = 88 + t * 32 + bias * 0.4
+            px[x, y] = (clamp8(r), clamp8(g), clamp8(b))
+
+    # Distant muted rooflines silhouette layer (aerial perspective!)
+    d.polygon([(0, 128), (44, 106), (92, 128), (168, 122), (218, 98), (274, 122), (344, 114), (404, 96), (480, 118), (480, 160), (0, 160)], fill=(78, 66, 74))
+
+    # Left ochre house (x: 0..176)
+    d.rectangle([0, 82, 176, 214], fill=(154, 128, 94))
+    d.polygon([(0, 82), (88, 52), (180, 82)], fill=(110, 56, 48))
+    d.line([(0, 82), (176, 82)], fill=(122, 98, 70), width=2)
+    # Center muted-terracotta house (x: 176..312)
+    d.rectangle([176, 90, 312, 214], fill=(142, 104, 86))
+    d.polygon([(172, 90), (244, 60), (316, 90)], fill=(92, 48, 44))
+    d.line([(176, 90), (312, 90)], fill=(114, 78, 64), width=2)
+    # Right faded-cream corner house (x: 312..480)
+    d.rectangle([312, 78, 480, 214], fill=(166, 152, 128))
+    d.polygon([(308, 78), (398, 46), (480, 78)], fill=(100, 54, 46))
+    d.line([(312, 78), (480, 78)], fill=(128, 114, 92), width=2)
+
+    # Subtle lower plaster dado / moisture plinth along base of houses (y: 192..214)
+    d.rectangle([0, 192, 176, 214], fill=(118, 98, 76))
+    d.rectangle([176, 194, 312, 214], fill=(108, 82, 70))
+    d.rectangle([312, 190, 480, 214], fill=(126, 116, 100))
+
+    # Rain gutters & downpipes separating facades
+    for gx in (175, 311):
+        d.rectangle([gx, 84, gx + 2, 214], fill=(56, 54, 58))
+
+    # 3 distinct street windows with dark wooden shutters (live twitching curtains drawn in JS!)
+    for wx in (112, 236, 356):
+        # Sill & dark interior recess
+        d.rectangle([wx - 21, 112, wx + 21, 162], fill=(52, 44, 42))
+        d.rectangle([wx - 17, 116, wx + 17, 158], fill=(34, 38, 46))
+        # Warm faint interior lamp glow
+        d.rectangle([wx - 14, 122, wx + 14, 156], fill=(64, 56, 52))
+        # Wooden cross mullions
+        d.rectangle([wx - 1, 116, wx + 1, 158], fill=(78, 60, 48))
+        d.rectangle([wx - 17, 134, wx + 17, 136], fill=(78, 60, 48))
+        # Side wooden shutters (muted forest green)
+        d.rectangle([wx - 32, 114, wx - 21, 160], fill=(48, 72, 58), outline=(28, 40, 34))
+        d.rectangle([wx + 21, 114, wx + 32, 160], fill=(48, 72, 58), outline=(28, 40, 34))
+        for sy in range(120, 156, 6):
+            d.line([(wx - 30, sy), (wx - 23, sy)], fill=(36, 54, 44))
+            d.line([(wx + 23, sy), (wx + 30, sy)], fill=(36, 54, 44))
+        # Stone window sill
+        d.rectangle([wx - 23, 160, wx + 23, 164], fill=(178, 168, 150))
+
+    # Front door of Bluem's house far right (x: 418..456)
+    d.rectangle([416, 134, 458, 214], fill=(68, 44, 34), outline=(38, 26, 22))
+    d.rectangle([422, 142, 452, 174], fill=(82, 54, 40))
+    d.rectangle([422, 180, 452, 208], fill=(78, 50, 38))
+    d.rectangle([446, 174, 450, 178], fill=(214, 178, 92))  # brass handle
+
+    # Wrought-iron low garden fence segments left/mid
+    for fx0, fx1 in ((12, 74), (186, 210), (266, 304)):
+        d.line([(fx0, 184), (fx1, 184)], fill=(36, 38, 44), width=2)
+        d.line([(fx0, 206), (fx1, 206)], fill=(36, 38, 44), width=2)
+        for p in range(fx0, fx1 + 1, 6):
+            d.line([(p, 178), (p, 214)], fill=(32, 34, 40))
+
+    # Autumn linden trees with organic multi-cluster foliage tufts framing left edge & alley mid-ground
+    for tx, rad in ((32, 30), (192, 20)):
+        d.rectangle([tx - 4, 134, tx + 4, 216], fill=(64, 48, 38))
+        for ox, oy, rr, col in (
+            (-rad * 0.45, -2, rad * 0.65, (124, 78, 34)),
+            (rad * 0.42, 0, rad * 0.62, (142, 92, 38)),
+            (0, -rad * 0.48, rad * 0.72, (158, 102, 42)),
+            (-rad * 0.25, -rad * 0.35, rad * 0.52, (186, 130, 50)),
+            (rad * 0.2, -rad * 0.55, rad * 0.42, (212, 162, 68)),
+        ):
+            d.ellipse([tx + ox - rr, 118 + oy - rr, tx + ox + rr, 118 + oy + rr], fill=col)
+
+    # Tiny brick chimneys & roof ridge accents
+    for cx, cy in ((54, 48), (272, 58), (434, 42)):
+        d.rectangle([cx, cy, cx + 10, cy + 20], fill=(92, 50, 44), outline=(58, 34, 30))
+        d.rectangle([cx - 2, cy - 2, cx + 12, cy + 2], fill=(74, 40, 36))
+
+    # Sidewalk curb & uneven cobblestone street (y: 214..270)
+    d.rectangle([0, 212, W, 216], fill=(116, 108, 98))
+    d.rectangle([0, 216, W, H], fill=(74, 70, 72))
+    for row_y in range(218, H, 8):
+        off = 6 if ((row_y // 8) % 2) else 0
+        for cx in range(-8 + off, W, 16):
+            tone = 66 + ((cx * 13 + row_y * 7) % 19)
+            d.rectangle([cx, row_y, cx + 13, row_y + 6], fill=(tone + 8, tone + 4, tone))
+            d.line([(cx, row_y), (cx + 12, row_y)], fill=(tone + 20, tone + 16, tone + 10))
+    # Subtle vintage warm streetlamp on far left corner casting amber glow
+    d.rectangle([62, 76, 65, 216], fill=(42, 46, 52))
+    d.rectangle([58, 68, 69, 76], fill=(246, 210, 126))
+    im = apply_radial_light(im, 64, 96, 86, 116, (42, 24, 4), power=1.7)
+    return im.quantize(colors=46, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+
+
+def make_tancstudio() -> Image.Image:
+    """Sun-streaked Pest wooden dance studio (480x270): honey parquet, wall mirror, oak barre, granola bench."""
+    im = Image.new("RGB", (W, H), (214, 198, 174))
+    d = ImageDraw.Draw(im)
+
+    # Cream plaster upper wall & soft ceiling
+    d.rectangle([0, 0, W, 42], fill=(224, 214, 196))
+    d.line([(0, 42), (W, 42)], fill=(176, 160, 138), width=2)
+    d.rectangle([0, 42, W, 210], fill=(198, 184, 164))
+
+    # Tall arched left windows casting morning light
+    for wx in (10, 32):
+        d.rectangle([wx, 54, wx + 18, 190], fill=(224, 236, 244), outline=(114, 98, 82))
+        d.line([(wx, 112), (wx + 18, 112)], fill=(114, 98, 82), width=2)
+
+    # Giant wall-to-wall cool-silver dance mirror (x: 56..424, y: 52..206)
+    d.rectangle([54, 50, 426, 208], fill=(102, 110, 116))  # thin anodized frame
+    d.rectangle([56, 52, 424, 206], fill=(168, 184, 192))
+    # Subtle mirror panel vertical seams
+    for mx in range(118, 424, 62):
+        d.line([(mx, 52), (mx, 206)], fill=(122, 138, 148), width=1)
+    # Soft diagonal sunlit reflection panes inside mirror
+    d.polygon([(78, 52), (168, 52), (114, 206), (56, 206)], fill=(208, 222, 226))
+    d.polygon([(228, 52), (288, 52), (232, 206), (172, 206)], fill=(192, 206, 212))
+    # Subtle baseboard mirror reflection of floor strip
+    d.rectangle([56, 196, 424, 206], fill=(142, 132, 118))
+
+    # Horizontal oak ballet barre across mirror (y: 162)
+    d.rectangle([56, 162, 424, 166], fill=(138, 92, 54))
+    d.line([(56, 162), (424, 162)], fill=(178, 130, 82))
+    for bx in (96, 186, 286, 386):
+        d.rectangle([bx - 2, 166, bx + 2, 174], fill=(82, 86, 92))
+
+    # Warm honey parquet wooden dance floor (y: 210..270)
+    d.rectangle([0, 208, W, 211], fill=(108, 78, 48))
+    for ry in range(211, H, 6):
+        row_i = (ry - 211) // 6
+        base_r = 166 - row_i * 3
+        base_g = 122 - row_i * 3
+        base_b = 76 - row_i * 2
+        d.rectangle([0, ry, W, ry + 5], fill=(clamp8(base_r), clamp8(base_g), clamp8(base_b)))
+        d.line([(0, ry), (W, ry)], fill=(clamp8(base_r + 12), clamp8(base_g + 10), clamp8(base_b + 6)))
+        off = 14 if (row_i % 2) else 0
+        for px0 in range(off, W, 38):
+            d.line([(px0, ry), (px0, ry + 5)], fill=(clamp8(base_r - 18), clamp8(base_g - 16), clamp8(base_b - 12)))
+
+    # Small wooden bench on far right (x: 426..474) holding granola bar (műzliszelet) + water bottle!
+    d.rectangle([428, 198, 472, 204], fill=(122, 82, 48), outline=(72, 48, 30))
+    d.rectangle([432, 204, 436, 224], fill=(86, 56, 34))
+    d.rectangle([464, 204, 468, 224], fill=(86, 56, 34))
+    # Wrapped granola bar & clear water bottle
+    d.rectangle([436, 193, 450, 198], fill=(214, 152, 68), outline=(112, 74, 34))
+    d.rectangle([439, 194, 444, 197], fill=(244, 224, 184))
+    d.rectangle([456, 184, 464, 198], fill=(118, 192, 212), outline=(66, 114, 134))
+    d.rectangle([458, 181, 462, 184], fill=(228, 236, 240))
+
+    # Slanting warm sunlight wash from left windows onto floor
+    im = apply_radial_light(im, 148, 214, 180, 74, (36, 26, 8), power=1.5)
+    return im.quantize(colors=46, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+
+
+def make_masik_varos() -> Image.Image:
+    """Ending A (Kilépés): crisp bright autumn morning in a new city with golden chestnuts & open sky."""
+    im = Image.new("RGB", (W, H), (168, 204, 228))
+    d = ImageDraw.Draw(im)
+    px = im.load()
+
+    # Crisp pale morning sky gradient (Bayer dither)
+    for y in range(162):
+        t = y / 162.0
+        for x in range(W):
+            bias = ((BAYER4[y & 3][x & 3] + 0.5) / 16.0 - 0.5) * 4.5
+            r = 128 + t * 88 + bias * 0.4
+            g = 176 + t * 52 + bias * 0.4
+            b = 216 + t * 22 + bias * 0.3
+            px[x, y] = (clamp8(r), clamp8(g), clamp8(b))
+
+    # Distant continuous pastel skyline silhouettes (prevents sky peeking at street level!)
+    d.rectangle([0, 138, W, 206], fill=(176, 188, 198))
+    for x0, x1, y0 in ((0, 60, 126), (140, 180, 120), (242, 326, 114), (380, 420, 124)):
+        d.rectangle([x0, y0, x1, 206], fill=(166, 178, 190))
+
+    # Soft sunlit distant pastel facades with pitched roofs
+    for x0, x1, y0, col in (
+        (14, 86, 110, (218, 208, 194)),
+        (86, 158, 94, (206, 214, 216)),
+        (158, 256, 112, (226, 210, 192)),
+        (308, 400, 100, (210, 216, 208)),
+        (400, 480, 106, (222, 206, 186)),
+    ):
+        d.rectangle([x0, y0, x1, 206], fill=col)
+        d.polygon([(x0 - 3, y0), (x0 + (x1 - x0) // 2, y0 - 16), (x1 + 3, y0)], fill=(168, 120, 104))
+        d.rectangle([x0, 188, x1, 206], fill=(col[0] - 18, col[1] - 18, col[2] - 18))
+        for wx in range(x0 + 10, x1 - 12, 18):
+            for wy in range(y0 + 16, 180, 26):
+                d.rectangle([wx, wy, wx + 9, wy + 15], fill=(138, 166, 186), outline=(178, 180, 178))
+
+    # Golden autumn chestnut trees with organic multi-cluster foliage tufts
+    for tx, rad in ((144, 25), (288, 30), (424, 22)):
+        d.rectangle([tx - 3, 146, tx + 3, 210], fill=(96, 74, 58))
+        for ox, oy, rr, col in (
+            (-rad * 0.45, -2, rad * 0.65, (164, 110, 42)),
+            (rad * 0.45, 0, rad * 0.62, (184, 126, 48)),
+            (0, -rad * 0.46, rad * 0.72, (206, 148, 56)),
+            (-rad * 0.22, -rad * 0.35, rad * 0.52, (228, 172, 68)),
+            (rad * 0.18, -rad * 0.52, rad * 0.42, (248, 206, 112)),
+        ):
+            d.ellipse([tx + ox - rr, 134 + oy - rr, tx + ox + rr, 134 + oy + rr], fill=col)
+
+    # Clean bright morning sidewalk & sunlit asphalt street (open horizon!)
+    d.rectangle([0, 206, W, 224], fill=(198, 194, 184))
+    d.line([(0, 224), (W, 224)], fill=(154, 150, 142), width=2)
+    d.rectangle([0, 226, W, H], fill=(108, 116, 126))
+    # Crisp white empty parking bay lines ("Szabad hely.")
+    d.line([(168, 232), (294, 232)], fill=(238, 240, 236), width=2)
+    d.line([(168, 232), (168, 266)], fill=(238, 240, 236), width=2)
+    d.line([(294, 232), (294, 266)], fill=(238, 240, 236), width=2)
+
+    # Parked muted-blue compact hatchback tucked neatly along left edge
+    d.rectangle([0, 212, 92, 238], fill=(74, 102, 128))
+    d.polygon([(8, 212), (22, 194), (66, 194), (82, 212)], fill=(86, 116, 142))
+    d.polygon([(26, 210), (30, 198), (62, 198), (72, 210)], fill=(166, 200, 218))
+    d.rectangle([0, 222, 6, 231], fill=(214, 72, 74))  # taillight
+    d.ellipse([16, 228, 38, 250], fill=(32, 36, 42))
+    d.ellipse([22, 234, 32, 244], fill=(164, 172, 180))
+    d.ellipse([66, 228, 88, 250], fill=(32, 36, 42))
+    d.ellipse([72, 234, 82, 244], fill=(164, 172, 180))
+
+    im = apply_radial_light(im, 276, 44, 180, 120, (24, 18, 6), power=1.7)
+    return im.quantize(colors=46, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+
+
+def make_feher_szoba() -> Image.Image:
+    """Ending C (Csend): serene pale room, frosted window, empty nightstand with ONLY a warm ceramic tea mug."""
+    im = Image.new("RGB", (W, H), (208, 214, 216))
+    d = ImageDraw.Draw(im)
+
+    # Quiet pale cool-ivory walls & soft ceiling
+    d.rectangle([0, 0, W, 28], fill=(192, 198, 202))
+    d.rectangle([0, 28, W, 206], fill=(212, 216, 214))
+    d.line([(0, 206), (W, 206)], fill=(168, 172, 170), width=2)
+    # Soft matte-grey quiet floor
+    d.rectangle([0, 208, W, H], fill=(168, 172, 176))
+    d.line([(0, 208), (W, 208)], fill=(142, 148, 152))
+
+    # High frosted glass window (x: 170..310, y: 36..124) with soft rain sky outside
+    d.rectangle([166, 32, 314, 128], fill=(154, 162, 166))
+    d.rectangle([170, 36, 310, 124], fill=(184, 204, 216))
+    d.line([(240, 36), (240, 124)], fill=(154, 162, 166), width=3)
+    d.line([(170, 80), (310, 80)], fill=(154, 162, 166), width=3)
+    # Subtle bright daylight shaft below window
+    d.polygon([(170, 128), (310, 128), (328, 206), (154, 206)], fill=(222, 226, 224))
+
+    # Simple pale-steel bed edge on far left (x: 16..158, y: 176..252)
+    d.rectangle([14, 142, 22, 250], fill=(128, 138, 144))  # headboard post
+    d.rectangle([14, 176, 158, 216], fill=(236, 238, 236), outline=(176, 182, 186))
+    d.rectangle([22, 166, 68, 182], fill=(244, 244, 242), outline=(188, 192, 194))  # pillow
+    d.rectangle([16, 216, 158, 244], fill=(188, 198, 204))  # folded blanket edge
+    d.rectangle([14, 244, 158, 252], fill=(116, 124, 130))
+
+    # EMPTY warm-oak nightstand (x: 168..224, y: 184..248) — ONLY ONE warm ceramic tea mug!
+    d.rectangle([168, 184, 224, 246], fill=(168, 146, 122), outline=(112, 96, 78))
+    d.rectangle([166, 182, 226, 187], fill=(192, 170, 144))
+    d.line([(174, 214), (218, 214)], fill=(122, 104, 86))
+    d.rectangle([192, 198, 200, 201], fill=(112, 96, 78))
+    # Single warm cream-amber tea mug
+    d.rectangle([190, 168, 204, 182], fill=(238, 228, 206), outline=(136, 120, 98))
+    d.rectangle([204, 171, 208, 179], fill=(220, 208, 184))
+    d.rectangle([192, 170, 202, 172], fill=(182, 126, 72))
+
+    # Calm half-open door on right (x: 366..444) revealing quiet muted hallway light
+    d.rectangle([364, 72, 446, 208], fill=(142, 148, 150))
+    d.rectangle([368, 76, 442, 208], fill=(228, 222, 204))  # soft hallway glow
+    d.polygon([(368, 76), (414, 82), (414, 208), (368, 208)], fill=(196, 198, 194))  # door leaf ajar
+    d.rectangle([404, 142, 409, 146], fill=(138, 132, 118))
+
+    im = apply_radial_light(im, 197, 172, 76, 62, (20, 14, 4), power=1.8)
+    return im.quantize(colors=42, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+
+
 def make_lift() -> Image.Image:
     """Programmatically pixel-drawn cramped slate-navy corporate elevator (480x270)."""
     im = Image.new("RGB", (W, H), (11, 16, 24))
@@ -1096,6 +1382,12 @@ def main():
     bada_rgb.quantize(colors=46, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(
         os.path.join(OUT, "badacsony.png"), optimize=True
     )
+
+    # 11–14. v7 programmatic Chapter 2 & Chapter 3 scenes
+    make_kisvaros_1994().save(os.path.join(OUT, "kisvaros_1994.png"), optimize=True)
+    make_tancstudio().save(os.path.join(OUT, "tancstudio.png"), optimize=True)
+    make_masik_varos().save(os.path.join(OUT, "masik_varos.png"), optimize=True)
+    make_feher_szoba().save(os.path.join(OUT, "feher_szoba.png"), optimize=True)
 
     total = 0
     for fn in sorted(os.listdir(OUT)):

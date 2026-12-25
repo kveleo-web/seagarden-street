@@ -209,6 +209,7 @@ export function drawPixelText(ctx, str, x, y, color, scale = 1) {
 const MOTIF_ORDER = [
   "piano", "cat_sketch", "perfume", "shutter_cat", "glass_echo",
   "footer", "zsofi_ai", "flida_jar", "ovi_blocks", "bada_foam",
+  "hotfix", "caricature", "dance", "letter",
 ];
 const MOTIF_ICONS = {
   piano: [
@@ -300,6 +301,42 @@ const MOTIF_ICONS = {
     "1000001",
     "1000001",
     "0111110",
+  ],
+  hotfix: [
+    "0001100",
+    "0011000",
+    "0111110",
+    "0001100",
+    "0011000",
+    "0110000",
+    "0100000",
+  ],
+  caricature: [
+    "0000011",
+    "0000110",
+    "0001100",
+    "0011000",
+    "0110000",
+    "1100000",
+    "1111111",
+  ],
+  dance: [
+    "0001000",
+    "0010100",
+    "0100010",
+    "0011100",
+    "0001000",
+    "0010100",
+    "0100010",
+  ],
+  letter: [
+    "1111111",
+    "1100011",
+    "1010101",
+    "1001001",
+    "1000001",
+    "1000001",
+    "1111111",
   ],
 };
 
@@ -450,6 +487,10 @@ class InputManager {
       !!this.padRight ||
       !!this.padA
     );
+  }
+
+  holdingSprint() {
+    return this.keys.has("ShiftLeft") || this.keys.has("ShiftRight");
   }
 
   dir() {
@@ -659,6 +700,13 @@ export class Engine {
     this.caustics = 0;
     this.tension = 0;
     this.flicker = 0;
+    this.shakeT = 0;
+    this.shakeAmp = 0;
+    this.hitstopT = 0;
+    this.flashT = 0;
+    this.flashDur = 0.16;
+    this.flashCol = "#fff8dc";
+    this.flashAlpha = 0;
     this.paused = false;
     this.inMenu = false;
     this.fullscreenMode = false;
@@ -668,6 +716,22 @@ export class Engine {
     this._frameResolvers = [];
     this._loop = this._loop.bind(this);
     requestAnimationFrame(this._loop);
+  }
+
+  shake(amp = 3, dur = 0.14) {
+    this.shakeAmp = Math.max(this.shakeAmp, amp);
+    this.shakeT = Math.max(this.shakeT, dur);
+  }
+
+  hitstop(sec = 0.05) {
+    this.hitstopT = Math.max(this.hitstopT, sec);
+  }
+
+  flash(col = "#fff8dc", alpha = 0.30, dur = 0.16) {
+    this.flashCol = col;
+    this.flashAlpha = alpha;
+    this.flashDur = Math.max(0.02, dur);
+    this.flashT = this.flashDur;
   }
 
   t(key) {
@@ -690,6 +754,10 @@ export class Engine {
     this.caustics = 0;
     this.tension = 0;
     this.flicker = 0;
+    this.shakeT = 0;
+    this.shakeAmp = 0;
+    this.hitstopT = 0;
+    this.flashT = 0;
     this.fullscreenMode = false;
     this.hintKey = "";
     this.hint = "";
@@ -716,6 +784,7 @@ export class Engine {
       img: this.assets[sheet],
       fw, fh,
       x, y,
+      zOff: 0,
       vx: 0,
       flip,
       frame,
@@ -905,8 +974,9 @@ export class Engine {
     if (!a.visible || !a.img) return;
     const renderFrame = a.blinkT > 0 && a.blinkFrame !== null ? a.blinkFrame : a.frame;
     const sx = renderFrame * a.fw;
+    const zOff = a.zOff || 0;
     const drawX = Math.floor(a.x - a.fw / 2);
-    const drawY = Math.floor(a.y - (a.fh - a.footOff));
+    const drawY = Math.floor(a.y - (a.fh - a.footOff) - zOff);
     ctx.save();
     ctx.globalAlpha = alpha;
     if (flipY) {
@@ -918,11 +988,12 @@ export class Engine {
       }
     } else {
       if (a.shadow) {
-        const sw = a.fh <= 46 ? 14 : 18;
+        const sScale = Math.max(0.55, 1 - zOff / 36);
+        const sw = Math.round((a.fh <= 46 ? 14 : 18) * sScale);
         ctx.fillStyle = "rgba(12,16,22,0.24)";
         ctx.fillRect(Math.floor(a.x - sw / 2) - 1, Math.floor(a.y - 1), sw + 2, 3);
         ctx.fillStyle = "rgba(10,14,20,0.38)";
-        ctx.fillRect(Math.floor(a.x - sw / 2) + 2, Math.floor(a.y - 1), sw - 4, 2);
+        ctx.fillRect(Math.floor(a.x - sw / 2) + 2, Math.floor(a.y - 1), Math.max(2, sw - 4), 2);
       }
       if (a.flip) {
         ctx.translate(drawX + a.fw, drawY);
@@ -1037,9 +1108,14 @@ export class Engine {
     const dt = Math.min(0.05, Math.max(0.001, rawDt));
 
     this.input.pollGamepad();
-    if (!this.paused) this.time += dt;
-
     if (!this.paused) {
+      this.time += dt;
+      if (this.shakeT > 0) this.shakeT = Math.max(0, this.shakeT - dt);
+      if (this.flashT > 0) this.flashT = Math.max(0, this.flashT - dt);
+      if (this.hitstopT > 0) this.hitstopT = Math.max(0, this.hitstopT - dt);
+    }
+
+    if (!this.paused && this.hitstopT <= 0) {
       for (const a of this.actors) {
         if (a.timeline && a.timeline.length > 0) {
           a.tlWait -= dt;
@@ -1125,9 +1201,18 @@ export class Engine {
     ctx.fillStyle = "#0b1118";
     ctx.fillRect(0, 0, VW, VH);
 
+    const sx = this.shakeT > 0 ? Math.round((Math.random() * 2 - 1) * this.shakeAmp * Math.min(1, this.shakeT * 10)) : 0;
+    const sy = this.shakeT > 0 ? Math.round((Math.random() * 2 - 1) * this.shakeAmp * Math.min(1, this.shakeT * 10)) : 0;
+
     if (this.fullscreenMode) {
+      ctx.save();
+      if (sx !== 0 || sy !== 0) ctx.translate(sx, sy);
       for (const fn of this.overlays) fn(ctx, this.time, "fullscreen");
+      ctx.restore();
     } else {
+      ctx.save();
+      if (sx !== 0 || sy !== 0) ctx.translate(sx, sy);
+
       if (this.bg && this.assets[this.bg]) {
         ctx.drawImage(this.assets[this.bg], 0, 0, VW, VH);
       }
@@ -1149,7 +1234,7 @@ export class Engine {
       for (const a of sorted) if (a.z >= 20) this._drawActor(ctx, a);
       for (const f of this.fx) f.draw(ctx);
 
-      // Subtle breathing 5x5 warm-amber/ivory focus brackets on active hotspots
+      // Subtle breathing 5x5 warm-amber/ivory focus brackets + bobbing down-caret on active hotspots
       for (const h of this.hotspots) {
         if (h.active && !h.done) {
           const pulse = 0.55 + 0.35 * Math.sin(this.time * 2.8);
@@ -1171,6 +1256,17 @@ export class Engine {
           ctx.fillStyle = "#f8f0dc";
           ctx.fillRect(hx, hy, 1, 1);
           ctx.restore();
+
+          // Bobbing golden down-caret invite above active hotspot
+          const cy = hy - 10 + Math.round(Math.sin(this.time * 5.2) * 1.5);
+          ctx.fillStyle = "#181c24";
+          ctx.fillRect(hx - 3, cy - 1, 7, 2);
+          ctx.fillRect(hx - 2, cy + 1, 5, 1);
+          ctx.fillRect(hx - 1, cy + 2, 3, 1);
+          ctx.fillStyle = "#f6dc84";
+          ctx.fillRect(hx - 2, cy, 5, 1);
+          ctx.fillRect(hx - 1, cy + 1, 3, 1);
+          ctx.fillRect(hx, cy + 2, 1, 1);
         }
       }
 
@@ -1201,6 +1297,7 @@ export class Engine {
 
       this._drawBubbles(ctx);
       for (const fn of this.overlays) fn(ctx, this.time, "front");
+      ctx.restore();
     }
 
     if (this.hint) {
@@ -1210,6 +1307,14 @@ export class Engine {
       ctx.fillStyle = "rgba(12,16,22,0.68)";
       ctx.fillRect(hx - 6, VH - 16, tw + 12, 12);
       drawPixelText(ctx, this.hint, hx, VH - 13, "#e4dcc6");
+      ctx.restore();
+    }
+
+    if (this.flashT > 0.005) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, (this.flashT / Math.max(0.01, this.flashDur)) * this.flashAlpha));
+      ctx.fillStyle = this.flashCol;
+      ctx.fillRect(0, 0, VW, VH);
       ctx.restore();
     }
 

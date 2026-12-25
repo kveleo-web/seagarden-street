@@ -245,6 +245,7 @@ def draw_head_right(
     collar_pid: int | None = None,
     child: bool = False,
     sway: float = 0.0,
+    glasses: bool = False,
 ):
     """Draw a slender side-3/4 head facing right with soft 1px nose curve and solid neck-to-collar join."""
     hr = 4.3 if child else 4.7
@@ -347,6 +348,16 @@ def draw_head_right(
     cv.fix(ex, ey, EYE_BLINK if blink else EYE_COL)
     if not child and not blink:
         cv.fix(ex, ey + 1, EYE_COL if style != "ponytail" else SKIN_W[2])
+    if glasses:
+        rim = hx("96a8b8")
+        glint = hx("dcecf4")
+        cv.fix(ex - 1, ey - 1, rim)
+        cv.fix(ex, ey - 1, rim)
+        cv.fix(ex + 1, ey - 1, rim)
+        cv.fix(ex + 1, ey, glint)
+        cv.fix(ex - 1, ey + 1, rim)
+        cv.fix(ex, ey + 1, rim)
+        cv.fix(ex - 2, ey, rim)
     if mustache:
         cv.fix(hx_c + 2.4, hy_c + 2.0, OR_MUST)
         cv.fix(hx_c + 3.6, hy_c + 2.0, OR_MUST)
@@ -598,6 +609,110 @@ def draw_standing_child(cfg: dict, phase: float | None = None, breath: int = 0, 
     )
 
     draw_arm(math.radians(24) * math.sin(phase) if phase is not None else -math.radians(2), math.radians(10), p_arm_f, p_hand_f)
+    return cv.render()
+
+
+KAMASZ_HAIR = ramp("3a241a", "5c3a28", "7e5238", "9e6e4c")   # chestnut shoulder-length hair
+KAMASZ_TOP = ramp("182834", "243c4c", "325268", "46708a")    # muted petrol-navy sweater
+KAMASZ_JEAN = ramp("181e2c", "242e44", "344260", "4a5c80")   # dark jeans
+
+
+def draw_standing_teen(phase: float | None = None, breath: int = 0, hop: bool = False, blink: bool = False) -> Image.Image:
+    """~10-12yo Bluem (36x54 cell, foot_y=52, ~46px visual height) with thin glasses glint."""
+    cv = Canvas(36, 54)
+    foot_y = 52
+    cx = 17.5
+
+    p_arm_b = cv.part(KAMASZ_TOP, back=True)
+    p_hand_b = cv.part(SKIN_W, back=True)
+    p_leg_b = cv.part(KAMASZ_JEAN, back=True)
+    p_shoe_b = cv.part(DARK_BOOT, back=True)
+    p_hair_b = cv.part(KAMASZ_HAIR, back=True)
+    p_leg_f = cv.part(KAMASZ_JEAN)
+    p_shoe_f = cv.part(DARK_BOOT)
+    p_torso = cv.part(KAMASZ_TOP)
+    p_skin = cv.part(SKIN_W)
+    p_hair = cv.part(KAMASZ_HAIR)
+    p_arm_f = cv.part(KAMASZ_TOP)
+    p_hand_f = cv.part(SKIN_W)
+
+    Lc, Ls = 9.0, 9.2
+    stride = 26.0 if phase is not None else 0.0
+
+    def leg_angles(f: float) -> tuple[float, float]:
+        if hop:
+            return math.radians(18 if f == 0 else -16), math.radians(-16 if f == 0 else -34)
+        if phase is None:
+            return math.radians(1.5 if f == 0 else -1.5), math.radians(1.2)
+        swing = max(0.0, -math.cos(f))
+        th = math.radians(stride) * math.sin(f)
+        kb = math.radians(3 + 28 * (swing ** 1.35))
+        return th, th - kb
+
+    th_f, sh_f = leg_angles(phase or 0.0)
+    th_b, sh_b = leg_angles((phase or math.pi) + math.pi)
+    hip_y = (foot_y - 2.0) - max(
+        Lc * math.cos(th_f) + Ls * math.cos(sh_f),
+        Lc * math.cos(th_b) + Ls * math.cos(sh_b),
+    ) + breath * 0.5
+    sh_y = hip_y - 14.5
+    hx_c = cx + (0.7 if (phase is not None or hop) else 0.0)
+    hy_c = sh_y - 6.6 + breath * 0.3
+    sway = math.sin((phase or 0.0) - 0.7) * (1.2 if phase is not None else 0.0)
+
+    def draw_leg(th: float, sh: float, pid_l: int, pid_s: int):
+        kx = cx + Lc * math.sin(th)
+        ky = hip_y + Lc * math.cos(th)
+        ax = kx + Ls * math.sin(sh)
+        ay = ky + Ls * math.cos(sh)
+        cv.capsule((cx, hip_y), (kx, ky), 2.35, pid_l)
+        cv.capsule((kx, ky), (ax, ay), 2.05, pid_l)
+        cv.capsule((ax - 0.7, ay + 0.7), (ax + 2.6, ay + 0.9), 1.75, pid_s)
+
+    def draw_arm(ang: float, elb_bend: float, pid_a: int, pid_h: int):
+        sx, sy = cx, sh_y + 1.6
+        ex = sx + 6.9 * math.sin(ang)
+        ey = sy + 6.9 * math.cos(ang)
+        wx = ex + 6.4 * math.sin(ang + elb_bend)
+        wy = ey + 6.4 * math.cos(ang + elb_bend)
+        cv.capsule((sx, sy), (ex, ey), 1.9, pid_a)
+        cv.capsule((ex, ey), (wx, wy), 1.7, pid_a)
+        cv.capsule((wx, wy), (wx + 0.8, wy + 0.4), 1.35, pid_h)
+
+    if hop:
+        draw_arm(math.radians(-38), math.radians(-18), p_arm_b, p_hand_b)
+    else:
+        draw_arm(-math.radians(22) * math.sin(phase) if phase is not None else math.radians(4), math.radians(9), p_arm_b, p_hand_b)
+    draw_leg(th_b, sh_b, p_leg_b, p_shoe_b)
+
+    cv.poly([
+        (cx - 3.8, sh_y),
+        (cx + 3.8, sh_y),
+        (cx + 4.4, hip_y + 1.4),
+        (cx - 4.4, hip_y + 1.4),
+    ], p_torso)
+    cv.capsule((cx - 1.2, sh_y + 0.7), (cx + 1.5, sh_y + 0.7), 2.6, p_torso)
+
+    draw_leg(th_f, sh_f, p_leg_f, p_shoe_f)
+
+    draw_head_right(
+        cv, hx_c, hy_c,
+        skin_pid=p_skin,
+        hair_pid=p_hair,
+        hair_back_pid=p_hair_b,
+        style="wavy",
+        blink=blink,
+        neck_bot_y=sh_y + 0.9,
+        collar_pid=p_torso,
+        child=False,
+        sway=sway,
+        glasses=True,
+    )
+
+    if hop:
+        draw_arm(math.radians(52), math.radians(-14), p_arm_f, p_hand_f)
+    else:
+        draw_arm(math.radians(22) * math.sin(phase) if phase is not None else -math.radians(2), math.radians(10), p_arm_f, p_hand_f)
     return cv.render()
 
 
@@ -856,6 +971,16 @@ def main() -> None:
         draw_seated_desk(zsofi_cfg, 0), draw_seated_desk(zsofi_cfg, 2), draw_seated_desk(zsofi_cfg, 1),
     ]
     all_sheets.append(("kollegak", assemble_sheet("kollegak", koll_f, 36, 64), 36, 64))
+
+    # 10. bluem_kamasz (10 frames: idle, exhale, 6 walk/run, hop, blink)
+    kamasz_f = [
+        draw_standing_teen(breath=0),
+        draw_standing_teen(breath=1),
+        *[draw_standing_teen(phase=p) for p in walk_phases],
+        draw_standing_teen(hop=True),
+        draw_standing_teen(blink=True),
+    ]
+    all_sheets.append(("bluem_kamasz", assemble_sheet("bluem_kamasz", kamasz_f, 36, 54), 36, 54))
 
     # Optional 3x zoomed contact sheet for visual QA
     if len(sys.argv) > 1:

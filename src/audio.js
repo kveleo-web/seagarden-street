@@ -539,6 +539,115 @@ class SoundEngine {
       osc.connect(filt).connect(g).connect(this.master);
       osc.start(now);
       osc.stop(now + 0.67);
+    } else if (name === "hop") {
+      this._sweep(210, 370, 0.07, 0.06);
+    } else if (name === "land") {
+      const src = this.ctx.createBufferSource();
+      src.buffer = this._noiseBuffer(0.055);
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "lowpass";
+      filt.frequency.value = 190;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.05, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      src.connect(filt).connect(g).connect(this.master);
+      src.start(now);
+      src.stop(now + 0.055);
+    } else if (name === "combo") {
+      // Bright warm 2-note fifth (523 -> 784 Hz)
+      for (const [f, d] of [[523.25, 0], [783.99, 0.065]]) {
+        const t = now + d;
+        const osc = this.ctx.createOscillator();
+        osc.type = "triangle";
+        osc.frequency.value = f;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.08, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+        osc.connect(g).connect(this.master);
+        osc.start(t);
+        osc.stop(t + 0.15);
+      }
+    } else if (name === "miss") {
+      const osc = this.ctx.createOscillator();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.linearRampToValueAtTime(110, now + 0.09);
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "lowpass";
+      filt.frequency.value = 420;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.07, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.connect(filt).connect(g).connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    } else if (name === "beatKick") {
+      const osc = this.ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(115, now);
+      osc.frequency.exponentialRampToValueAtTime(44, now + 0.11);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.13, now + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.connect(g).connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.13);
+    } else if (name === "beatSnare") {
+      const src = this.ctx.createBufferSource();
+      src.buffer = this._noiseBuffer(0.08);
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.frequency.value = 1450;
+      filt.Q.value = 0.9;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.07, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+      src.connect(filt).connect(g).connect(this.master);
+      src.start(now);
+      src.stop(now + 0.08);
+    } else if (name === "alert") {
+      for (const [f, d] of [[1320, 0], [1760, 0.085]]) {
+        const t = now + d;
+        const osc = this.ctx.createOscillator();
+        osc.type = "square";
+        osc.frequency.value = f;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.065, t + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+        osc.connect(g).connect(this.master);
+        osc.start(t);
+        osc.stop(t + 0.075);
+      }
+    } else if (name === "pencil") {
+      const src = this.ctx.createBufferSource();
+      src.buffer = this._noiseBuffer(0.045);
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.frequency.value = 2600 + Math.random() * 400;
+      filt.Q.value = 1.6;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.05, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      src.connect(filt).connect(g).connect(this.master);
+      src.start(now);
+      src.stop(now + 0.045);
+    } else if (name === "curtain") {
+      const src = this.ctx.createBufferSource();
+      src.buffer = this._noiseBuffer(0.11);
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.frequency.value = 980;
+      filt.Q.value = 1.2;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.05, now + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
+      src.connect(filt).connect(g).connect(this.master);
+      src.start(now);
+      src.stop(now + 0.11);
     }
   }
 }

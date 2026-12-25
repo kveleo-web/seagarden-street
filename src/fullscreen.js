@@ -725,6 +725,8 @@ const FS_BLACK_KEYS = [
   { after: 5, freq: 466.16 },
 ];
 
+const FS_GUIDE_SEQ = [0, 2, 4, 5]; // C - E - G - A
+
 export async function openPianoScreen(engine) {
   const isEn = engine.opts.lang === "en";
   await runFullscreen(engine, {
@@ -733,6 +735,8 @@ export async function openPianoScreen(engine) {
     init: () => ({
       hits: 0,
       awake: false,
+      melodyIdx: 0,
+      melodyDone: false,
       activeWhite: -1,
       activeBlack: -1,
       activeT: 0,
@@ -758,6 +762,7 @@ export async function openPianoScreen(engine) {
         if (st.hits <= 2) {
           sound.play("knock");
           st.dustAlpha = Math.max(0.25, st.dustAlpha - 0.16);
+          engine.shake(1.2, 0.06);
           for (let i = 0; i < 12; i++) {
             st.sparks.push({
               x: px + (Math.random() - 0.5) * 32,
@@ -775,18 +780,41 @@ export async function openPianoScreen(engine) {
             st.awake = true;
             st.dustAlpha = 0.08;
             engine.motifs.add("piano");
-            api.say("Terrence", "l_piano_t");
           }
           sound.play("pianoNote", { freq });
-          for (let i = 0; i < 10; i++) {
+          let matched = false;
+          if (!st.melodyDone && whiteIdx === FS_GUIDE_SEQ[st.melodyIdx]) {
+            matched = true;
+            st.melodyIdx++;
+            if (st.melodyIdx >= FS_GUIDE_SEQ.length) {
+              st.melodyDone = true;
+              sound.play("chord");
+              sound.play("combo");
+              engine.flash("#fff4d0", 0.24, 0.22);
+              api.say("Terrence", "l_piano_t");
+              for (let i = 0; i < 24; i++) {
+                st.sparks.push({
+                  x: 80 + Math.random() * 320,
+                  y: 94 + (Math.random() - 0.5) * 16,
+                  vx: (Math.random() - 0.5) * 44,
+                  vy: -28 - Math.random() * 32,
+                  life: 1.05,
+                  maxLife: 1.05,
+                  col: i % 2 === 0 ? "#ffe28a" : "#ffffff",
+                  sz: i % 3 === 0 ? 3 : 2,
+                });
+              }
+            }
+          }
+          for (let i = 0; i < (matched ? 14 : 8); i++) {
             st.sparks.push({
               x: px + (Math.random() - 0.5) * 20,
               y: 96,
-              vx: (Math.random() - 0.5) * 24,
+              vx: (Math.random() - 0.5) * 26,
               vy: -24 - Math.random() * 20,
               life: 0.85,
               maxLife: 0.85,
-              col: i % 2 === 0 ? "#f8da84" : "#fff4ce",
+              col: matched ? (i % 2 === 0 ? "#ffe28a" : "#fff8e0") : (i % 2 === 0 ? "#f8da84" : "#fff4ce"),
               sz: i % 3 === 0 ? 2 : 1,
             });
           }
@@ -822,7 +850,7 @@ export async function openPianoScreen(engine) {
         }
       }
     },
-    draw: (ctx, _t, st) => {
+    draw: (ctx, time, st) => {
       // Mahogany piano fallboard
       ctx.fillStyle = "#3a2218";
       ctx.fillRect(42, 24, 396, 40);
@@ -836,6 +864,15 @@ export async function openPianoScreen(engine) {
       ctx.fillRect(88, 56, 18, 4);
       ctx.fillRect(374, 56, 18, 4);
 
+      // Subtle 4-note guide progress lamps on fallboard
+      for (let i = 0; i < FS_GUIDE_SEQ.length; i++) {
+        const lx = 212 + i * 16;
+        ctx.fillStyle = i < st.melodyIdx ? "#f8d86c" : "#261812";
+        ctx.fillRect(lx, 32, 8, 5);
+        ctx.strokeStyle = i < st.melodyIdx ? "#fff2c0" : "#6c4832";
+        ctx.strokeRect(lx + 0.5, 32.5, 7, 4);
+      }
+
       // Red felt strip above keys
       ctx.fillStyle = "#7a242c";
       ctx.fillRect(54, 62, 372, 4);
@@ -847,17 +884,30 @@ export async function openPianoScreen(engine) {
       ctx.fillRect(424, 64, 14, 144);
       ctx.fillRect(42, 204, 396, 8);
 
+      const guideTarget = !st.melodyDone ? FS_GUIDE_SEQ[st.melodyIdx] : -1;
+
       // White keys
       for (let i = 0; i < FS_WHITE_KEYS.length; i++) {
         const wx = kx0 + i * kw;
         const down = st.activeWhite === i;
-        ctx.fillStyle = down ? "#dcd0b0" : "#f2ead6";
+        const isGuide = i === guideTarget;
+        ctx.fillStyle = down ? "#dcd0b0" : (isGuide ? "#faf0d4" : "#f2ead6");
         ctx.fillRect(wx, 66 + (down ? 3 : 0), kw - 2, 138 - (down ? 3 : 0));
-        ctx.fillStyle = down ? "#b8aa88" : "#d0c4a8";
+        ctx.fillStyle = down ? "#b8aa88" : (isGuide ? "#e6ca7a" : "#d0c4a8");
         ctx.fillRect(wx, 196, kw - 2, 8);
+        if (isGuide) {
+          const pulse = 0.55 + 0.45 * Math.sin(time * 5.4);
+          ctx.save();
+          ctx.globalAlpha = pulse;
+          ctx.fillStyle = "#f2c64c";
+          ctx.fillRect(wx + 18, 152 + (down ? 2 : 0), 8, 8);
+          ctx.fillStyle = "#fff8dc";
+          ctx.fillRect(wx + 20, 154 + (down ? 2 : 0), 4, 4);
+          ctx.restore();
+        }
         ctx.fillStyle = "#5c5448";
-        drawPixelText(ctx, FS_WHITE_KEYS[i].key, wx + 19, 178 + (down ? 2 : 0), "#787066");
-        drawPixelText(ctx, FS_WHITE_KEYS[i].note, wx + 19, 166 + (down ? 2 : 0), "#a89e8c");
+        drawPixelText(ctx, FS_WHITE_KEYS[i].key, wx + 19, 178 + (down ? 2 : 0), isGuide ? "#5c4214" : "#787066");
+        drawPixelText(ctx, FS_WHITE_KEYS[i].note, wx + 19, 166 + (down ? 2 : 0), isGuide ? "#9a6c1c" : "#a89e8c");
       }
 
       // Black keys
@@ -983,11 +1033,13 @@ export async function openBomidoFocusScreen(engine) {
       dragging: false,
       recorded: false,
       switchedMall: false,
+      lockT: 0,
+      locked: false,
     }),
-    update: (_dt, st, api, click) => {
+    update: (dt, st, api, click) => {
       const dir = engine.input.dir();
       if (dir !== 0) {
-        st.focus = Math.max(0, Math.min(1, st.focus + dir * 0.025));
+        st.focus = Math.max(0, Math.min(1, st.focus + dir * 0.028));
       }
       if (click && click.y >= 184 && click.y <= 212 && click.x >= 52 && click.x <= 428) {
         st.focus = Math.max(0, Math.min(1, (click.x - 52) / 376));
@@ -1005,6 +1057,21 @@ export async function openBomidoFocusScreen(engine) {
       } else if (st.focus < 0.62 && st.switchedMall) {
         st.switchedMall = false;
         sound.setAmbient("rain");
+      }
+      if (st.focus >= 0.84) {
+        if (!st.locked) {
+          st.lockT = Math.min(0.6, st.lockT + dt);
+          if (st.lockT >= 0.6) {
+            st.locked = true;
+            st.recorded = true;
+            engine.motifs.add("glass_echo");
+            sound.play("combo");
+            engine.flash("#ffeec0", 0.22, 0.18);
+            engine.shake(1.2, 0.08);
+          }
+        }
+      } else {
+        st.lockT = Math.max(0, st.lockT - dt * 1.4);
       }
       if (st.focus >= 0.78 && !st.recorded) {
         st.recorded = true;
@@ -1084,10 +1151,23 @@ export async function openBomidoFocusScreen(engine) {
         ctx.fillRect(216, 48, 26, 26);
         ctx.restore();
       }
+
+      // Lens-lock sweet spot ring around child Bluem waving
+      if (st.lockT > 0.02 || st.locked) {
+        const lk = st.locked ? 1 : st.lockT / 0.6;
+        const r = Math.round(36 - lk * 10);
+        ctx.save();
+        ctx.strokeStyle = st.locked ? "#ffe488" : "rgba(248,220,136,0.72)";
+        ctx.lineWidth = st.locked ? 2 : 1;
+        ctx.beginPath();
+        ctx.arc(204, 128, r, -Math.PI / 2, -Math.PI / 2 + lk * Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
       ctx.restore();
 
       // Window frame
-      ctx.strokeStyle = "#4c5c6a";
+      ctx.strokeStyle = st.locked ? "#f0cf72" : "#4c5c6a";
       ctx.strokeRect(gx + 0.5, gy + 0.5, gw - 1, gh - 1);
 
       // Tactile focus slider bar (y: 192..206)
@@ -1095,10 +1175,13 @@ export async function openBomidoFocusScreen(engine) {
       drawPixelText(ctx, "1988", 434, 195, "#dfc076");
       ctx.fillStyle = "#1b242e";
       ctx.fillRect(52, 196, 376, 6);
+      // Sweet spot highlight zone (0.84..1.0)
+      ctx.fillStyle = "rgba(242,207,116,0.28)";
+      ctx.fillRect(52 + Math.floor(0.84 * 376), 196, Math.ceil(0.16 * 376), 6);
       ctx.strokeStyle = "#4a5c6c";
       ctx.strokeRect(52.5, 196.5, 375, 5);
       const knobX = Math.floor(52 + st.focus * 370);
-      ctx.fillStyle = st.focus > 0.7 ? "#f2cf74" : "#98c2d8";
+      ctx.fillStyle = st.focus >= 0.84 ? "#ffe07c" : (st.focus > 0.7 ? "#f2cf74" : "#98c2d8");
       ctx.fillRect(knobX - 4, 191, 10, 16);
       ctx.fillStyle = "#141c24";
       ctx.fillRect(knobX, 194, 2, 10);
@@ -1399,6 +1482,15 @@ const FS_NORA_PLANS = [
     ["12:26", "Ebéd (4p)", "Lunch (4m)", "#e2685a", 13],
     ["12:30", "AI Sync", "AI Sync", "#7c68a8", 22],
   ],
+  [
+    ["11:58", "Légzés (AI)", "Breathing (AI)", "#5688a8", 13],
+    ["12:02", "Inbox zero", "Inbox zero", "#548e76", 13],
+    ["12:10", "Hidratálás", "Hydration", "#4e98b2", 13],
+    ["12:16", "Prompt audit", "Prompt audit", "#b46c6c", 13],
+    ["12:22", "Status recap", "Status recap", "#8c72a4", 13],
+    ["12:29", "Ebéd (1p)", "Lunch (1m)", "#ee5248", 11],
+    ["12:30", "AI Sync", "AI Sync", "#7c68a8", 17],
+  ],
 ];
 
 export async function openNoraScreen(engine) {
@@ -1411,7 +1503,8 @@ export async function openNoraScreen(engine) {
       const hitBtn = click && api.inRect(click, 260, 178, 128, 22);
       if (hitBtn || engine.input.consumeAction()) {
         st.step = (st.step + 1) % FS_NORA_PLANS.length;
-        sound.play(st.step === 2 ? "beep" : "click");
+        sound.play(st.step >= 2 ? "beep" : "click");
+        if (st.step === FS_NORA_PLANS.length - 1) engine.shake(1.8, 0.12);
       }
     },
     draw: (ctx, _t, st, api) => {
@@ -1444,7 +1537,10 @@ export async function openNoraScreen(engine) {
       ctx.fillStyle = "#c8bfa8";
       ctx.fillRect(28, 180, 130, 6);
 
-      // Recognizable bakery triangle sandwich peeking out of crinkled silver foil
+      // Recognizable bakery triangle sandwich slides gradually toward desk edge!
+      const sx = st.step * 7;
+      ctx.save();
+      ctx.translate(sx, 0);
       // Top golden bread slice
       ctx.fillStyle = "#c48440";
       ctx.beginPath();
@@ -1488,6 +1584,7 @@ export async function openNoraScreen(engine) {
       ctx.fillStyle = "#dce6ea";
       ctx.fillRect(96, 145, 20, 2);
       ctx.fillRect(114, 160, 14, 2);
+      ctx.restore();
 
       // Right: Vertical smartphone bezel
       ctx.fillStyle = "#181e24";

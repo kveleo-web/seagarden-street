@@ -40,6 +40,27 @@ A zsúfolt palakék liftből (meleg arany rántotthúsos dobozzal) vízszintes a
 - **Iroda deskekkel (`iroda_fg.png`):** Marci, Nóra, Klára és Zsófi ülve dolgoznak saját asztaluk mögött személyes tárgyakkal; Bluem oldalra lép beszéd előtt, így a buborékok nem takarják egymást. Marci lezárása után felugrik a Quality-dicséret (`Köszi Marci, szuper gyors volt! — Quality`). A közeli képernyőkről lekerültek a szájbarágó feliratok (`[edit]`, `Ebéd?`, `VALÓSÁG`, `Címke megnézése`).
 - **Kantin & 1988-as Dacia 1300 határátkelő:** sötét erezett márványasztal rézszegéllyel, bordázott diófa oszlopokkal és földhöz rögzített kőpulttal, 5 fokozatosan sűrűsödő falattal és fényvibrálással; az átcsúszásban pedig egy 3-fázisú, esőáztatta határátkelő (`auto_taj.png` + `dacia_1300.png` 5 családtag sziluettjével) piros lámpával, zseblámpás őrrel (`Reisepass.`, `Gepäck?`), pecsét-hanggal (`stamp`), zöld jelzéssel és felfelé nyíló sorompóval (`creak`).
 
+## 2d. Gamifikáció, 2. és 3. fejezet, 3 befejezés (v7)
+
+- **Fizika, lendület és képernyő-visszajelzés (`src/engine.js`, `src/scenes.js`, `src/audio.js`):** gyorsabb alap-séta, `Shift` futás por-/fröccsenés-szikrákkal, `↑`/`W` parabolikus ugrás dinamikus talajárnyékkal (`hop`/`land` hanggal), finom ütközés-rázkódás (`shake`), `hitstop`, rövid fényvillanás (`flash`) és lebegő arany nyíl az aktív tárgyak fölött.
+- **Kinetikus ritmus-párbaj (`src/timing.js`):** alul futó hullámforma-sáv izzó elefántcsont szünet-ablakkal és `[ Space ]` lüktetéssel, közvetlenül kattintható szócetlikkel, `combo` / `miss` visszajelzéssel.
+- **Gazdagított 1. fejezet:**
+  - **Zongora:** 4 hangos `C–E–G–A` fényvezető dallam akkord-jutalommal.
+  - **`BOMIDO` kirakat:** arany fókusz-zárolási gyűrű (`focus >= 0.84`).
+  - **Nóra telefonja:** 4. optimalizálási lépés (`12:29 Ebéd (1p)`), miközben az érintetlen szendvics tovább csúszik az asztal szélére.
+  - **Kantin:** zsugorodó smaragd uborka-hullámgyűrű ritmusra vett falatokhoz.
+  - **Dacia 1300 határátkelő:** lágy megállási zóna (`168..184`), mozdulatlanság-jel a zseblámpa alatt és kerék-esőpermet a zöldnél.
+- **2. és 3. fejezet (`src/minigames.js`, `src/chapters23.js`, `bluem_kamasz.png`):**
+  - **Esti ügyelet (`23:14`):** 16 mp-es `INC-4082` P1 javítás hűlő vacsora mellett, vagy azonnali `[ Laptop lecsukása ]`.
+  - **Kisváros, 1994:** új szemüveges kamasz Bluem sprite, rebbenő függönyök köszönési ritmus-ablakkal, sarok-jelenet (`A kacsintós néni a sarkon`) és rajzolható vendég-karikatúra vázlatfüzet (3 arany pötty vs. macska).
+  - **Táncstúdió, Pest:** élő fali tükörkép a mozgással és ugrással szinkronban, valamint 4-sávos, 12 ütemes ritmusjáték (`← ↑ ↓ →` / kattintás) és a tanári értékelés.
+  - **3. fejezet (iroda, piszkozat):** Marci 6 háttér-ügynöke, toborzó levél, és 1,6 mp-es **hold-to-send** ellenállás-sáv a felmondás gombján.
+- **3 befejezés és 14 emlék-ikon:**
+  - **Kilépés (`masik_varos.png`):** elküldött felmondás → tiszta reggel, üres parkolóhely (`Szabad hely.`).
+  - **Partner (`lakas_este.png`):** ha nem küldte el és többnyire kimondta (`swallowed < 4`) → Terrence marad, a lámpa égve marad.
+  - **Csend (`feher_szoba.png`):** ha nem küldte el és többször lenyelte (`swallowed >= 4`) → világos csendes szoba, egyedül egy gőzölgő teásbögre az éjjeliszekrényen.
+  - A számok és pontszám nélküli emlék-csík 14 ikonra bővült (`hotfix`, `caricature`, `dance`, `letter`).
+
 ## 3. Újraépítés
 
 ```bash
@@ -49,3 +70,4 @@ python3 tools/build_singlefile.py
 ```
 
 A kész, külső függőség nélküli játék: `dist/index.html`.
+

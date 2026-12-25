@@ -19,130 +19,209 @@ import {
   openBadacsonyTableScreen,
 } from "./fullscreen.js";
 
-// Sétálható tér kezelő sima tehetetlenséggel (accel/decel), távolságarányos 6-képkockás lépéssel
-async function explore(engine, player, { minX = 24, maxX = 456, speed = 46, hotspots = [], autoCheck = null, walkAnim = [2, 3, 4, 5, 6, 7], idleAnim = [0, 1], hintKey = "hint_walk" }) {
+// Sétálható tér kezelő sima tehetetlenséggel, Shift futással, ↑ ugrással és porfelhővel
+export async function explore(engine, player, {
+  minX = 24,
+  maxX = 456,
+  speed = 46,
+  hotspots = [],
+  autoCheck = null,
+  onTick = null,
+  walkAnim = [2, 3, 4, 5, 6, 7],
+  idleAnim = [0, 1],
+  hintKey = "hint_walk",
+  canHop = true,
+  hopPower = null,
+  hopFrame = null,
+  dustColor = "rgba(218,206,184,0.68)",
+}) {
   engine.hotspots = hotspots;
   engine.setHint(hintKey);
   let curV = 0;
   let distAcc = 0;
   let strideIdx = 0;
   let walking = false;
+  let vz = 0;
+  player.zOff = 0;
+  const grav = 540;
+  const jumpV = hopPower ?? (player.fh <= 54 ? 176 : 152);
   const stepPerFrame = walkAnim.length >= 6 ? 4.6 : 6.4;
   const contactA = 0;
   const contactB = walkAnim.length >= 6 ? 3 : Math.floor(walkAnim.length / 2);
+  const dust = [];
 
-  while (true) {
-    const dt = await engine.nextFrame();
-    if (engine.paused) continue;
+  const dustOverlay = (ctx, _t, phase) => {
+    if (phase === "front" && dust.length > 0) drawSparks(ctx, dust);
+  };
+  engine.overlays.push(dustOverlay);
 
-    let dir = engine.input.dir();
-    if (dir !== 0) {
-      engine.input.clickTargetX = null;
-    } else if (engine.input.clickTargetX !== null) {
-      const dx = engine.input.clickTargetX - player.x;
-      if (Math.abs(dx) > 4) dir = dx > 0 ? 1 : -1;
-      else engine.input.clickTargetX = null;
+  const spawnDust = (x, y, count = 4, spread = 24) => {
+    for (let i = 0; i < count; i++) {
+      dust.push({
+        x: x + (Math.random() - 0.5) * 10,
+        y: y - 1,
+        vx: (Math.random() - 0.5) * spread,
+        vy: -8 - Math.random() * 14,
+        grav: 42,
+        life: 0.28 + Math.random() * 0.14,
+        maxLife: 0.42,
+        col: dustColor,
+        sz: i % 2 === 0 ? 2 : 1,
+      });
     }
+  };
 
-    const targetV = dir * speed;
-    const accel = Math.abs(targetV) > Math.abs(curV) ? 360 : 420;
-    if (curV < targetV) curV = Math.min(targetV, curV + accel * dt);
-    else if (curV > targetV) curV = Math.max(targetV, curV - accel * dt);
+  try {
+    while (true) {
+      const dt = await engine.nextFrame();
+      if (engine.paused) continue;
 
-    if (Math.abs(curV) > 1.5) {
-      const prevX = player.x;
-      player.x = Math.max(minX, Math.min(maxX, player.x + curV * dt));
-      if (dir !== 0) player.flip = dir < 0;
-      const moved = Math.abs(player.x - prevX);
-      if (moved > 0.05) {
-        if (!walking) {
-          walking = true;
+      let dir = engine.input.dir();
+      if (dir !== 0) {
+        engine.input.clickTargetX = null;
+      } else if (engine.input.clickTargetX !== null) {
+        const dx = engine.input.clickTargetX - player.x;
+        if (Math.abs(dx) > 4) dir = dx > 0 ? 1 : -1;
+        else engine.input.clickTargetX = null;
+      }
+
+      const sprinting = dir !== 0 && engine.input.holdingSprint();
+      const moveSpeed = speed * (sprinting ? 1.75 : 1.3);
+      const targetV = dir * moveSpeed;
+      const accel = Math.abs(targetV) > Math.abs(curV) ? 460 : 520;
+      if (curV < targetV) curV = Math.min(targetV, curV + accel * dt);
+      else if (curV > targetV) curV = Math.max(targetV, curV - accel * dt);
+
+      // Parabolic hop physics (↑ / W)
+      if (canHop && engine.input.consumeUp() && player.zOff <= 0.1 && vz === 0) {
+        vz = jumpV;
+        sound.play("hop");
+        spawnDust(player.x, player.y, 5, 34);
+        if (hopFrame !== null) {
           player.timeline = null;
           player.anim = null;
-          strideIdx = 0;
-          player.frame = walkAnim[0];
+          player.frame = hopFrame;
         }
-        distAcc += moved;
-        if (distAcc >= stepPerFrame) {
-          distAcc -= stepPerFrame;
-          strideIdx = (strideIdx + 1) % walkAnim.length;
-          player.frame = walkAnim[strideIdx];
-          if (strideIdx === contactA || strideIdx === contactB) sound.play("step");
+      }
+      if (vz !== 0 || player.zOff > 0) {
+        player.zOff += vz * dt;
+        vz -= grav * dt;
+        if (player.zOff <= 0) {
+          player.zOff = 0;
+          vz = 0;
+          sound.play("land");
+          spawnDust(player.x, player.y, 6, 40);
+          engine.shake(0.9, 0.06);
+          if (!walking) player.setAnim(idleAnim, 1.45);
+        }
+      }
+
+      if (Math.abs(curV) > 1.5) {
+        const prevX = player.x;
+        player.x = Math.max(minX, Math.min(maxX, player.x + curV * dt));
+        if (dir !== 0) player.flip = dir < 0;
+        const moved = Math.abs(player.x - prevX);
+        if (moved > 0.05) {
+          if (!walking) {
+            walking = true;
+            if (player.zOff <= 0) {
+              player.timeline = null;
+              player.anim = null;
+              strideIdx = 0;
+              player.frame = walkAnim[0];
+            }
+          }
+          distAcc += moved;
+          const strideStep = sprinting ? stepPerFrame * 0.85 : stepPerFrame;
+          if (distAcc >= strideStep) {
+            distAcc -= strideStep;
+            strideIdx = (strideIdx + 1) % walkAnim.length;
+            if (player.zOff <= 0) player.frame = walkAnim[strideIdx];
+            if ((strideIdx === contactA || strideIdx === contactB) && player.zOff <= 0) {
+              sound.play("step");
+              if (sprinting) spawnDust(player.x - (player.flip ? -4 : 4), player.y, 3, 20);
+            }
+          }
+        } else {
+          curV = 0;
         }
       } else {
         curV = 0;
+        if (walking) {
+          walking = false;
+          distAcc = 0;
+          if (player.zOff <= 0) player.setAnim(idleAnim, 1.45);
+        }
       }
-    } else {
-      curV = 0;
-      if (walking) {
-        walking = false;
-        distAcc = 0;
-        player.setAnim(idleAnim, 1.45);
-      }
-    }
 
-    let near = null;
-    for (const h of hotspots) {
-      h.active = !h.done && Math.abs(player.x - h.x) <= (h.range ?? 28);
-      if (h.active && (!near || Math.abs(player.x - h.x) < Math.abs(player.x - near.x))) {
-        near = h;
-      }
-    }
+      if (onTick) onTick(player, dt);
 
-    if (autoCheck) {
-      const hit = autoCheck(player, dt);
-      if (hit) {
-        engine.hotspots = [];
-        engine.setHint("");
-        curV = 0; walking = false;
-        player.setAnim(idleAnim, 1.45);
-        return await hit();
+      let near = null;
+      for (const h of hotspots) {
+        h.active = !h.done && Math.abs(player.x - h.x) <= (h.range ?? 28);
+        if (h.active && (!near || Math.abs(player.x - h.x) < Math.abs(player.x - near.x))) {
+          near = h;
+        }
       }
-    }
 
-    const clicked = engine.input.consumeClick();
-    const acted = engine.input.consumeAction();
-    if (clicked) {
-      const hitHot = hotspots.find((h) => !h.done && Math.abs(clicked.x - h.x) <= (h.clickRange ?? 28) && Math.abs(player.x - h.x) <= 64);
-      if (hitHot) {
+      if (autoCheck) {
+        const hit = autoCheck(player, dt);
+        if (hit) {
+          engine.hotspots = [];
+          engine.setHint("");
+          curV = 0; walking = false; player.zOff = 0; vz = 0;
+          player.setAnim(idleAnim, 1.45);
+          return await hit();
+        }
+      }
+
+      const clicked = engine.input.consumeClick();
+      const acted = engine.input.consumeAction();
+      if (clicked) {
+        const hitHot = hotspots.find((h) => !h.done && Math.abs(clicked.x - h.x) <= (h.clickRange ?? 28) && Math.abs(player.x - h.x) <= 72);
+        if (hitHot) {
+          engine.input.clickTargetX = null;
+          curV = 0; walking = false; player.zOff = 0; vz = 0;
+          engine.hotspots = [];
+          engine.setHint("");
+          player.setAnim(idleAnim, 1.45);
+          player.flip = hitHot.x < player.x;
+          const ret = await hitHot.onUse();
+          if (ret === "__exit__") {
+            engine.hotspots = [];
+            return;
+          }
+          engine.hotspots = hotspots;
+          engine.setHint(hintKey);
+          continue;
+        }
+        engine.input.clickTargetX = clicked.x;
+        continue;
+      }
+
+      if (acted && near) {
         engine.input.clickTargetX = null;
-        curV = 0; walking = false;
+        curV = 0; walking = false; player.zOff = 0; vz = 0;
         engine.hotspots = [];
         engine.setHint("");
         player.setAnim(idleAnim, 1.45);
-        player.flip = hitHot.x < player.x;
-        const ret = await hitHot.onUse();
+        player.flip = near.x < player.x;
+        const ret = await near.onUse();
         if (ret === "__exit__") {
           engine.hotspots = [];
           return;
         }
         engine.hotspots = hotspots;
         engine.setHint(hintKey);
-        continue;
       }
-      engine.input.clickTargetX = clicked.x;
-      continue;
     }
-
-    if (acted && near) {
-      engine.input.clickTargetX = null;
-      curV = 0; walking = false;
-      engine.hotspots = [];
-      engine.setHint("");
-      player.setAnim(idleAnim, 1.45);
-      player.flip = near.x < player.x;
-      const ret = await near.onUse();
-      if (ret === "__exit__") {
-        engine.hotspots = [];
-        return;
-      }
-      engine.hotspots = hotspots;
-      engine.setHint(hintKey);
-    }
+  } finally {
+    player.zOff = 0;
+    engine.overlays = engine.overlays.filter((f) => f !== dustOverlay);
   }
 }
 
-function drawSparks(ctx, list) {
+export function drawSparks(ctx, list) {
   for (let i = list.length - 1; i >= 0; i--) {
     const m = list[i];
     m.x += m.vx * 0.016;
@@ -597,12 +676,16 @@ export async function sceneIroda(engine, state) {
           });
           state.officeOutcome = out;
           if (out === "spoke") {
+            if (state) state.spoken = (state.spoken || 0) + 1;
             await engine.say(bluem, "i_marci_b_pause");
             await engine.say(marci, "i_marci_after_ok");
           } else if (out === "sharp") {
+            if (state) state.sharp = (state.sharp || 0) + 1;
+            if (state) state.spoken = (state.spoken || 0) + 1;
             await engine.say(marci, "i_marci_reply_sharp");
             await engine.say(bluem, "i_marci_after_sharp");
           } else {
+            if (state) state.swallowed = (state.swallowed || 0) + 1;
             await engine.say(marci, "i_marci_after_silent");
           }
           // Unspoken thought after the exchange (cool thought bubble, turning slightly away)
@@ -709,10 +792,45 @@ export async function sceneKantin(engine) {
   let causticVal = 0;
   let rippleT = 0;
   let glassPulse = 0;
+  let ringR = 0;
+  let ringActive = false;
+  let ringFlash = 0;
   engine.overlays.push((ctx, time, phase) => {
     if (phase !== "front") return;
     engine._drawCaustics(ctx, Math.min(1, causticVal + glassPulse * 0.45), time);
     if (glassPulse > 0) glassPulse = Math.max(0, glassPulse - 0.025);
+    if (ringFlash > 0) ringFlash = Math.max(0, ringFlash - 0.04);
+
+    // Emerald cucumber ripple rhythm ring above bowl/plate (clears hint strip y=254)
+    if (ringActive && rippleT === 0) {
+      const rx = 224, ry = 212;
+      const inSweet = Math.abs(ringR - 18) <= 6;
+      ctx.save();
+      // Target ring
+      ctx.strokeStyle = inSweet ? "rgba(156,255,226,0.92)" : "rgba(116,220,204,0.45)";
+      ctx.lineWidth = inSweet ? 2 : 1;
+      ctx.beginPath();
+      ctx.arc(rx, ry, 18, 0, Math.PI * 2);
+      ctx.stroke();
+      // Shrinking outer beat ring
+      ctx.strokeStyle = inSweet ? "#d8fff4" : "#78e6cc";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(rx, ry, Math.max(6, ringR), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (ringFlash > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = ringFlash * 0.65;
+      ctx.strokeStyle = "#b8fff0";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(224, 212, 18 + (1 - ringFlash) * 18, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
     if (rippleT > 0) {
       const cx = 224, cy = 214, maxR = 340, r = rippleT * maxR;
       ctx.save();
@@ -744,10 +862,15 @@ export async function sceneKantin(engine) {
     const startC = causticVal;
     const targetC = (i + 1) / 5;
     let waitT = 0;
+    let cycleT = 0;
     const fallback = i === 0 ? 4.8 : 4.2;
+    let bitOnBeat = false;
+    ringActive = true;
     while (waitT < fallback) {
       const dt = await engine.nextFrame();
       waitT += dt;
+      cycleT = (cycleT + dt) % 1.45;
+      ringR = 40 - (cycleT / 1.45) * 30;
       causticVal = Math.max(causticVal, startC + (targetC - startC) * Math.min(0.45, waitT / fallback));
       if (engine.flicker > 0) engine.flicker = Math.max(0, engine.flicker - dt * 5.0);
       const clk = engine.input.consumeClick();
@@ -762,14 +885,26 @@ export async function sceneKantin(engine) {
           sound.play("spray");
           continue;
         }
+        bitOnBeat = Math.abs(ringR - 18) <= 6;
         break;
       }
-      if (engine.input.consumeAction()) break;
+      if (engine.input.consumeAction()) {
+        bitOnBeat = Math.abs(ringR - 18) <= 6;
+        break;
+      }
     }
+    ringActive = false;
     if (i === 0) engine.setHint("");
     causticVal = targetC;
     engine.tension = tensions[i];
     sound.setAmbientMuffle(i / 4);
+    if (bitOnBeat) {
+      sound.play("combo");
+      glassPulse = 1.25;
+      ringFlash = 1.0;
+      engine.shake(1.5, 0.08);
+      engine.flash("#a8ffe8", 0.14, 0.12);
+    }
     if (i === 2) {
       engine.flicker = 0.72;
       sound.play("pulse");
@@ -822,9 +957,21 @@ export async function sceneAtcsuszas(engine) {
   let shudder = 0;
   let whisperStage = 0;
   let guardActor = null;
+  const wheelSpray = [];
 
   engine.overlays.push((ctx, time, phase) => {
     if (phase === "back") {
+      // Subtle stealth stop sweet-spot bracket (carX 168..184 -> front bumper around 320..336)
+      if (stage === 0) {
+        const pulse = 0.45 + 0.3 * Math.sin(time * 4.5);
+        ctx.save();
+        ctx.globalAlpha = pulse;
+        ctx.fillStyle = carX >= 158 ? "#8cf0b4" : "#f2cf74";
+        ctx.fillRect(320, 224, 18, 2);
+        ctx.fillRect(320, 220, 2, 6);
+        ctx.fillRect(336, 220, 2, 6);
+        ctx.restore();
+      }
       // Traffic signal lamp inside black housing (x: 397..410, y: 144..175)
       ctx.fillStyle = signalGreen ? "#2c181a" : "#f04c52";
       ctx.fillRect(401, 149, 6, 6);
@@ -879,17 +1026,20 @@ export async function sceneAtcsuszas(engine) {
       ctx.fillRect(cx + 2, 202, 14, 14);
     }
 
-    if (phase === "front" && flashOn && guardActor) {
-      // Guard's sweeping amber flashlight cone across Dacia side windows
-      ctx.save();
-      ctx.fillStyle = "rgba(255,238,186,0.22)";
-      ctx.beginPath();
-      ctx.moveTo(guardActor.x - 10, guardActor.y - 30);
-      ctx.lineTo(flashTargetX - 18, 184);
-      ctx.lineTo(flashTargetX + 20, 208);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
+    if (phase === "front") {
+      if (flashOn && guardActor) {
+        // Guard's sweeping amber flashlight cone across Dacia side windows
+        ctx.save();
+        ctx.fillStyle = "rgba(255,238,186,0.22)";
+        ctx.beginPath();
+        ctx.moveTo(guardActor.x - 10, guardActor.y - 30);
+        ctx.lineTo(flashTargetX - 18, 184);
+        ctx.lineTo(flashTargetX + 20, 208);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      if (wheelSpray.length > 0) drawSparks(ctx, wheelSpray);
     }
   });
 
@@ -923,6 +1073,12 @@ export async function sceneAtcsuszas(engine) {
     }
   }
 
+  // Smooth stealth stop reward inside 168..184 if gas eased off
+  if (!engine.input.holdingDrive() && carX >= 168 && carX <= 184) {
+    sound.play("combo");
+    engine.flash("#a4f0ca", 0.12, 0.12);
+  }
+
   // Stage 2: Red light halt + guard walks out w/ flashlight + Reisepass + Gepäck? + stamp!
   stage = 1;
   carSpeed = 0;
@@ -942,6 +1098,8 @@ export async function sceneAtcsuszas(engine) {
     if (engine.input.consumeRight() || engine.input.consumeAction()) {
       shudder = 0.25;
       sound.play("knock");
+      engine.shake(2.0, 0.12);
+      engine.flash("#e85c54", 0.12, 0.10);
       if (!stoppedPrompt) {
         stoppedPrompt = true;
         engine.sayHandle(null, "car_stop", { whisper: true, draft: false, anchor: { x: 240, y: 36 }, auto: 1.6 });
@@ -958,6 +1116,13 @@ export async function sceneAtcsuszas(engine) {
   }
   guardActor.setAnim([0, 1], 1.4);
   flashOn = true;
+  engine.sayHandle(null, "", {
+    rawText: engine.opts.lang === "en" ? "…stay still…" : "…maradj mozdulatlan…",
+    whisper: true,
+    draft: false,
+    anchor: { x: 240, y: 36 },
+    auto: 1.1,
+  });
   // Sweep flashlight across Dacia side windows (rear -> front)
   let swT = 0;
   while (swT < 1.1) {
@@ -984,6 +1149,7 @@ export async function sceneAtcsuszas(engine) {
   }
   // Heavy passport stamp!
   sound.play("stamp");
+  engine.shake(2.2, 0.14);
   await engine.wait(0.45);
   flashOn = false;
 
@@ -1009,7 +1175,7 @@ export async function sceneAtcsuszas(engine) {
   }
   barrierAngle = 72;
 
-  // Stage 3: Drive through under lifted barrier into FLIDA 1988
+  // Stage 3: Drive through under lifted barrier into FLIDA 1988 w/ wheel rain spray!
   stage = 2;
   engine.setHint("hint_drive");
   while (carX < 510) {
@@ -1019,6 +1185,19 @@ export async function sceneAtcsuszas(engine) {
     carSpeed += (targetSpd - carSpeed) * Math.min(1, dt * 3.8);
     sound.setMotorSpeed(0.9 + (carSpeed / 148) * 1.6);
     carX += carSpeed * dt;
+    if (Math.random() < (holding ? 0.85 : 0.45)) {
+      wheelSpray.push({
+        x: carX + 18 + Math.random() * 8,
+        y: 224 + Math.random() * 3,
+        vx: -carSpeed * 0.42 - Math.random() * 24,
+        vy: -18 - Math.random() * 22,
+        grav: 96,
+        life: 0.34,
+        maxLife: 0.34,
+        col: Math.random() > 0.4 ? "#cde4ee" : "#f2ecdc",
+        sz: Math.random() > 0.6 ? 2 : 1,
+      });
+    }
     const prog = Math.min(1, (carX - 176) / 334);
     engine.tension = Math.max(0, 0.26 * (1 - prog));
     sound.setAmbientMuffle(Math.max(0, 0.45 * (1 - prog)));
@@ -1301,12 +1480,14 @@ export async function sceneOvi(engine, state) {
 
   if (out === "spoke") {
     state.resolution = 1;
+    if (state) state.spoken = (state.spoken || 0) + 1;
     await engine.say(bluem, "o_jo1");
     await engine.say(bluem, "o_jo2");
     a.flip = true;
     b.flip = true;
     await engine.say(ovono, "o_jo3");
   } else {
+    if (state) state.swallowed = (state.swallowed || 0) + 1;
     await engine.say(ovono, "o_rossz");
   }
   await engine.wait(0.75);
@@ -1440,12 +1621,14 @@ export async function sceneKonyha(engine, state) {
 
         if (outcome === "spoke") {
           state.resolution = 2;
+          if (state) state.spoken = (state.spoken || 0) + 1;
           await engine.say(bluem, "h_jo1");
           await engine.say(bluem, "h_jo2");
           await engine.wait(0.45);
           await engine.say(anyu, "h_jo3");
         } else {
           state.resolution = 3;
+          if (state) state.swallowed = (state.swallowed || 0) + 1;
           await engine.say(anyu, "h_r1");
           await engine.say(anyu, "h_r2");
           await engine.wait(0.55);
@@ -1555,10 +1738,15 @@ export async function sceneBomidoEste(engine, state) {
     });
     engine.flicker = 0;
     if (out === "spoke") {
+      if (state) state.spoken = (state.spoken || 0) + 1;
       await engine.say(bluem, "b_p1_ok");
       await engine.say(clerk, "b_c_ok");
     } else if (out === "sharp") {
+      if (state) state.sharp = (state.sharp || 0) + 1;
+      if (state) state.spoken = (state.spoken || 0) + 1;
       await engine.say(clerk, "b_c_sharp");
+    } else {
+      if (state) state.swallowed = (state.swallowed || 0) + 1;
     }
     clerk.setAnim([9, 10], 1.0);
     bluem.setAnim([0, 1], 1.45);

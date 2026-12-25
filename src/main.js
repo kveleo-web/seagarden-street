@@ -15,11 +15,20 @@ import {
   sceneIntermezzo,
 } from "./scenes.js";
 
+import {
+  sceneEstiUgyelet,
+  sceneKisvaros1994,
+  sceneTancstudio,
+  sceneToborzo,
+  sceneEnding,
+} from "./chapters23.js";
+
 const ASSET_KEYS = [
   "title_street", "lakas", "lakas_este", "utca_plaza", "utca_plaza_fg",
   "utca_flida_echo", "iroda", "iroda_fg", "kantin", "kantin_asztal", "auto_taj", "dacia_1300",
   "flida", "ovi", "konyha", "lift", "badacsony",
-  "bluem_felnott", "bluem_ul", "bluem_ovis", "anyu", "or",
+  "kisvaros_1994", "tancstudio", "masik_varos", "feher_szoba",
+  "bluem_felnott", "bluem_ul", "bluem_ovis", "bluem_kamasz", "anyu", "or",
   "ovono", "ovisok", "kollegak", "terrence",
 ];
 
@@ -52,11 +61,11 @@ async function loadAllAssets() {
 
 function drawMenuBox(ctx, lines, sel, title, footer, motifs = null) {
   const boxW = 216;
-  const lineH = 14;
+  const lineH = lines.length > 10 ? 12 : 14;
   const motifH = motifs ? 18 : 0;
   const boxH = 26 + lines.length * lineH + motifH + (footer ? 14 : 4);
   const bx = Math.floor(VW / 2 - boxW / 2);
-  const by = Math.floor(VH / 2 - boxH / 2 + 10);
+  const by = Math.floor(VH / 2 - boxH / 2 + (lines.length > 10 ? 4 : 10));
 
   ctx.fillStyle = "rgba(10,16,22,0.88)";
   ctx.fillRect(bx, by, boxW, boxH);
@@ -73,7 +82,7 @@ function drawMenuBox(ctx, lines, sel, title, footer, motifs = null) {
     const isSel = i === sel;
     if (isSel) {
       ctx.fillStyle = "rgba(180,196,196,0.16)";
-      ctx.fillRect(bx + 6, ly - 2, boxW - 12, 11);
+      ctx.fillRect(bx + 6, ly - 2, boxW - 12, lineH - 2);
     }
     const label = lines[i];
     drawPixelText(ctx, (isSel ? "→ " : "  ") + label, bx + 12, ly, isSel ? "#f2ecdc" : "#b2b6b0");
@@ -106,12 +115,13 @@ async function runMenuList(engine, titleKey, itemKeys, allowBack = true, motifs 
     if (engine.input.consumeBack() && allowBack) { result = -1; break; }
     const click = engine.input.consumeClick();
     if (click) {
+      const lineH = itemKeys.length > 10 ? 12 : 14;
       const motifH = motifs ? 18 : 0;
-      const boxH = 26 + itemKeys.length * 14 + motifH + 4;
-      const by = Math.floor(VH / 2 - boxH / 2 + 10);
+      const boxH = 26 + itemKeys.length * lineH + motifH + 4;
+      const by = Math.floor(VH / 2 - boxH / 2 + (itemKeys.length > 10 ? 4 : 10));
       const bx = Math.floor(VW / 2 - 108);
       if (click.x >= bx && click.x <= bx + 216) {
-        const idx = Math.floor((click.y - (by + 20)) / 14);
+        const idx = Math.floor((click.y - (by + 20)) / lineH);
         if (idx >= 0 && idx < itemKeys.length) { result = idx; break; }
       }
     } else if (engine.input.consumeAction()) {
@@ -261,6 +271,7 @@ async function runTitle(engine) {
         "sc_lakas", "sc_utca", "sc_iroda", "sc_kantin",
         "sc_flida", "sc_ovi", "sc_konyha", "sc_bomido",
         "sc_lakas_este", "sc_intermezzo",
+        "sc_ugyelet", "sc_kisvaros", "sc_tanc", "sc_toborzo",
       ]);
       if (pick >= 0) {
         await engine.fadeTo(1, 0.5);
@@ -269,6 +280,7 @@ async function runTitle(engine) {
           "lakas_reggel", "utca_reggel", "iroda", "kantin",
           "flida", "ovi", "konyha", "bomido_este",
           "lakas_este", "intermezzo",
+          "esti_ugyelet", "kisvaros_1994", "tancstudio", "toborzo",
         ];
         return { mode: "play", startAt: ids[pick] };
       }
@@ -283,19 +295,24 @@ async function runTitle(engine) {
   }
 }
 
-async function runEndScreen(engine) {
+async function runEndScreen(engine, state = null) {
   engine.clearScene();
   engine.inMenu = true;
   sound.stopAmbient();
   engine.fade = 0;
+  const endKey = state && state.ending === "kilepes"
+    ? "end_a_title"
+    : (state && state.ending === "csend" ? "end_c_title" : "end_b_title");
   const overlay = (ctx, _t, phase) => {
     if (phase !== "front") return;
     const t1 = engine.t("title");
-    drawPixelText(ctx, t1, Math.floor(VW / 2 - measureText(t1, 2) / 2), 88, "#f2e8cf", 2);
+    drawPixelText(ctx, t1, Math.floor(VW / 2 - measureText(t1, 2) / 2), 82, "#f2e8cf", 2);
+    const te = engine.t(endKey);
+    drawPixelText(ctx, te, Math.floor(VW / 2 - measureText(te) / 2), 108, "#e2c478");
     const t2 = engine.t("end_line");
-    drawPixelText(ctx, t2, Math.floor(VW / 2 - measureText(t2) / 2), 116, "#b2b8b6");
+    drawPixelText(ctx, t2, Math.floor(VW / 2 - measureText(t2) / 2), 126, "#9aa6a8");
     // Minimal non-numeric motif strip (zero scores, zero meta text!)
-    drawMotifStrip(ctx, engine.motifs, 146);
+    drawMotifStrip(ctx, engine.motifs, 152);
     const t4 = engine.t("hint_next");
     drawPixelText(ctx, t4, Math.floor(VW / 2 - measureText(t4) / 2), 218, "#6e7a7e");
   };
@@ -342,11 +359,19 @@ async function main() {
 
   while (true) {
     const start = await runTitle(engine);
-    const state = { resolution: 3, officeOutcome: "silent" };
+    const state = {
+      resolution: 3,
+      officeOutcome: "silent",
+      spoken: 0,
+      swallowed: 0,
+      sharp: 0,
+      ending: "partner",
+    };
     engine.motifs.clear();
     const order = [
       "lakas_reggel", "utca_reggel", "iroda", "kantin", "atcsuszas",
       "flida", "ovi", "konyha", "bomido_este", "lakas_este", "intermezzo",
+      "esti_ugyelet", "kisvaros_1994", "tancstudio", "toborzo", "ending",
     ];
     let idx = order.indexOf(start.startAt);
     if (idx < 0) idx = 0;
@@ -377,10 +402,20 @@ async function main() {
         await sceneLakasEste(engine);
       } else if (id === "intermezzo") {
         await sceneIntermezzo(engine);
+      } else if (id === "esti_ugyelet") {
+        await sceneEstiUgyelet(engine, state);
+      } else if (id === "kisvaros_1994") {
+        await sceneKisvaros1994(engine, state);
+      } else if (id === "tancstudio") {
+        await sceneTancstudio(engine, state);
+      } else if (id === "toborzo") {
+        await sceneToborzo(engine, state);
+      } else if (id === "ending") {
+        await sceneEnding(engine, state);
       }
       idx++;
     }
-    await runEndScreen(engine);
+    await runEndScreen(engine, state);
   }
 }
 

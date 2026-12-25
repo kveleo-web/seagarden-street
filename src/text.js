@@ -6,7 +6,7 @@
 export const TEXT = {
   // --- UI / Menü ---
   title: ["Sea Garden", "Sea Garden"],
-  subtitle: ["1. fejezet · őszi hétfő, 1988 / ma", "Chapter 1 · autumn Monday, 1988 / now"],
+  subtitle: ["1–3. fejezet · őszi hétfő, 1988 / 1994 / ma", "Chapters 1–3 · autumn Monday, 1988 / 1994 / now"],
   menu_start: ["Indítás", "Start"],
   menu_scenes: ["Jelenetek", "Scenes"],
   menu_options: ["Beállítások", "Options"],
@@ -33,12 +33,16 @@ export const TEXT = {
   sc_bomido: ["BOMIDO · este", "BOMIDO · evening"],
   sc_lakas_este: ["Lakás · este", "Apartment · evening"],
   sc_intermezzo: ["Lift · Badacsony 1987", "Elevator · Badacsony 1987"],
+  sc_ugyelet: ["2. Ügyelet · 23:14", "Ch.2 On-call · 23:14"],
+  sc_kisvaros: ["2. Kisváros · 1994", "Ch.2 Small town · 1994"],
+  sc_tanc: ["2. Táncstúdió · Pest", "Ch.2 Dance studio · Pest"],
+  sc_toborzo: ["3. Iroda · piszkozat", "Ch.3 Office · draft"],
 
-  hint_walk: ["← → séta · Space / kattintás", "← → walk · Space / click"],
+  hint_walk: ["← → séta · Shift fut · ↑ ugrás · Space", "← → walk · Shift run · ↑ hop · Space"],
   hint_talk: ["Space: szól · ← →: elfordul", "Space: speak · ← →: turn away"],
   hint_next: ["Space / kattintás", "Space / click"],
   hint_pause: ["Esc: menü", "Esc: menu"],
-  hint_kantin: ["Space / kattintás: falat", "Space / click: bite"],
+  hint_kantin: ["Space / kattintás: falat (ritmus!)", "Space / click: bite (rhythm!)"],
   hint_drive: ["→ / Space: lassan előre", "→ / Space: creep forward"],
   hint_flida_tray: ["← → / kattintás: tégely", "← → / click: jar"],
   hint_focus: ["Space: fókusz", "Space: focus"],
@@ -47,7 +51,9 @@ export const TEXT = {
   hint_fs_piano: ["1–8 / kattintás: billentyű · Esc: vissza", "1–8 / click: keys · Esc: back"],
   hint_fs_focus: ["← → / kattintás: fókusz · Esc: vissza", "← → / click: focus · Esc: back"],
   hint_fs_click: ["Kattintás / Space · Esc: vissza", "Click / Space · Esc: back"],
-  end_line: ["1. fejezet · vége", "Chapter 1 · end"],
+  hint_dance: ["← ↑ ↓ → vagy kattintás a ritmusra", "← ↑ ↓ → or click on the beat"],
+  hint_triage: ["1–4 / kattintás: javítás · laptop: csuk", "1–4 / click: patch · laptop: close"],
+  end_line: ["Sea Garden · vége", "Sea Garden · end"],
 
   // --- Reggel / este: lakás (Terrence, zongora, POGGEL macska, jogsi, parfüm, farmer) ---
   l_t1: ["Hétfő?", "Monday?"],
@@ -204,9 +210,89 @@ export const TEXT = {
   bada_murmur_2: ["…öt óra…", "…five o'clock…"],
   bada_murmur_3: ["…hagyjuk már…", "…leave it…"],
   bada_foam: ["Brrr!", "Brrr!"],
+
+  // --- 2. fejezet · Esti ügyelet (23:14, hűlő vacsora) ---
+  u2_plate_cold: ["Kihűlt.", "Gone cold."],
+  u2_t1: ["Még meleg volt fél órája.", "It was warm half an hour ago."],
+  u2_t2: ["Nem szólok többet. Edd, ha jössz.", "I won't ask again. Eat when you're done."],
+  u2_b_sorry: ["Öt perc, tényleg.", "Five minutes, I swear."],
+  u2_t3: ["Aha.", "Yeah."],
+  u2_t_closed: ["…Jó. Gyere, még meleg.", "…Good. Come on, it's still warm."],
+  u2_hdr: ["ÜGYELET · INC-4082 · P1", "ON-CALL · INC-4082 · P1"],
+  u2_close_btn: ["Laptop lecsukása", "Close laptop"],
+  u2_row_1: ["1  restart prod-auth", "1  restart prod-auth"],
+  u2_row_2: ["2  patch date-parser", "2  patch date-parser"],
+  u2_row_3: ["3  mute pager (10m)", "3  mute pager (10m)"],
+  u2_row_4: ["4  ping lead: offline", "4  ping lead: offline"],
+  u2_saved: ["LEZÁRVA · 23:28", "RESOLVED · 23:28"],
+  u2_missed: ["00:48 · KÉSZ", "00:48 · DONE"],
+  u2_dinner_lbl: ["VACSORA", "DINNER"],
+
+  // --- 2. fejezet · Kisváros, 1994 ---
+  kv_aunt_plaque: ["A kacsintós néni a sarkon", "The winking aunt on the corner"],
+  kv_aunt_1: ["Na, Bluem! Ma se köszönsz hangosan?", "Well, Bluem! Quiet hello again?"],
+  kv_aunt_2: ["Megmondom anyádnak, hogyan lépsz.", "I'll tell your mom how you walk."],
+  kv_aunt_b_ok: ["Jó estét, Marika néni.", "Good evening, ma'am."],
+  kv_aunt_b_skip: ["…", "…"],
+  kv_mom_1: ["Fölösleges a szemüveg. Csak hunyorogsz.", "You don't need glasses. You just squint."],
+  kv_mom_2: ["Gyere, rajzold le a vendégeknek a bácsit.", "Come on, draw the uncle for our guests."],
+  kv_mom_3: ["Nézzétek, milyen tehetséges a gyerek!", "Look how talented the kid is!"],
+  kv_mama_gp: ["Nagyapád is festő akart lenni. Nem lett.", "Your granddad wanted to paint too. Never did."],
+  kv_pad_title: ["RAJZOLJ A VENDÉGEKNEK", "DRAW FOR THE GUESTS"],
+  kv_pad_polite: ["Szép profil", "Neat profile"],
+  kv_pad_cat: ["Macska helyette", "Draw a cat instead"],
+  kv_pad_clear: ["Törlés", "Clear"],
+  kv_pad_done: ["Kész", "Done"],
+  kv_guest_ok: ["Tiszta apja! Milyen tehetséges a gyerek!", "Spitting image! So talented!"],
+  kv_guest_cat: ["…Hát jó. Ez egy macska.", "…Okay then. That's a cat."],
+  kv_curtain_cue: ["Függöny · Space: köszön", "Curtain · Space: greet"],
+
+  // --- 2. fejezet · Táncstúdió, Pest ---
+  tc_bar_plaque: ["MŰZLISZELET · ebéd helyett", "GRANOLA BAR · instead of lunch"],
+  tc_t1: ["Állj ki a tükör elé. Indul.", "Step to the mirror. Go."],
+  tc_hdr: ["TÜKÖR · 12 ÜTEM", "MIRROR · 12 BEATS"],
+  tc_verdict_1: ["Nem tudom eldönteni, hogy nagyon szar", "I can't tell if you're awful"],
+  tc_verdict_2: ["vagy nagyon jó vagy.", "or really good."],
+  tc_verdict_3: ["Fogytál.", "You lost weight."],
+  tc_b_ok: ["Csak edzettem.", "Just been practicing."],
+  tc_b_sharp: ["Nem ezért jöttem.", "That's not why I'm here."],
+  tc_t_after_sharp: ["…Akkor fókuszálj.", "…Then focus."],
+  tc_t_after_ok: ["Aha. Szedd össze magad.", "Right. Pull it together."],
+
+  // --- 3. fejezet · Marci 6 ügynöke & felmondás ---
+  ch3_m1: ["Hat ügynök dolgozik alattam. Senki nem tudja.", "Six agents run under me. Nobody knows."],
+  ch3_m2: ["Míg a főnök kávézik, lemegy a heti riport.", "Weekly report ships while the lead grabs coffee."],
+  ch3_m3: ["Te még mindig kézzel írod?", "You still write yours by hand?"],
+  ch3_b_1: ["Néha jó tudni, mi van benne.", "Nice to know what's inside."],
+  ch3_rec_from: ["Feladó: Toborzó · Új stúdió", "From: Recruiter · New studio"],
+  ch3_rec_body: ["Nálunk a minőség mindenkinek a dolga.", "Here, quality is everyone's job."],
+  ch3_draft_title: ["PISZKOZAT · FELMONDÁS", "DRAFT · RESIGNATION"],
+  ch3_draft_to: ["Címzett: csapatvezeto@ceg.hu", "To: lead@company.hu"],
+  ch3_draft_line1: ["Szia,", "Hi,"],
+  ch3_draft_line2: ["a hónap végén elköszönök.", "I'm leaving at the end of the month."],
+  ch3_draft_line3: ["Köszönöm az elmúlt éveket.", "Thanks for the past few years."],
+  ch3_btn_send: ["Tartsd lenyomva: Küldés", "Hold to Send"],
+  ch3_btn_tickets: ["Vissza a ticketekhez", "Back to tickets"],
+  ch3_btn_putdown: ["Telefon eltétele", "Put phone away"],
+
+  // --- 3 befejezés (zero címke, zero szájbarágás!) ---
+  end_a_title: ["Kilépés", "Exit"],
+  end_a_plaque: ["08:15 · MÁSIK VÁROS", "08:15 · NEW CITY"],
+  end_a_sign: ["Szabad hely.", "Open spot."],
+  end_a_b: ["Kávé. Nem csörög.", "Coffee. No ring."],
+
+  end_b_title: ["Partner", "Partner"],
+  end_b_t1: ["Nem csapom be az ajtót.", "I'm not slamming the door."],
+  end_b_t2: ["Csak a telefon mögött nem lakom.", "I just won't live behind the phone."],
+  end_b_b: ["Tedd le velem.", "Put it down with me."],
+  end_b_t3: ["Jó. A lámpa marad.", "Okay. The lamp stays on."],
+
+  end_c_title: ["Csend", "Quiet"],
+  end_c_plaque: ["10:00 · TEÁSBÖGRE", "10:00 · TEA MUG"],
+  end_c_line: ["Semmi nem villog.", "Nothing blinks."],
 };
 
-const NON_DRAFT_PREFIX = /^(title|subtitle|menu_|opt_|sc_|hint_|end_|f_c[123]|f_cap_|f_o[123]|f_a[45]|f_sneeze|car_w|car_g|car_stop|tile_|bada_murmur_|bada_foam|bada_mama|i_nora_opt|i_zsofi_ask|i_zsofi_ai_long|i_zsofi_[qa]|i_marci_praise|l_phone_)/;
+const NON_DRAFT_PREFIX = /^(title|subtitle|menu_|opt_|sc_|hint_|end_|f_c[123]|f_cap_|f_o[123]|f_a[45]|f_sneeze|car_w|car_g|car_stop|tile_|bada_murmur_|bada_foam|bada_mama|i_nora_opt|i_zsofi_ask|i_zsofi_ai_long|i_zsofi_[qa]|i_marci_praise|l_phone_|u2_hdr|u2_close_btn|u2_row_|u2_saved|u2_missed|u2_dinner_lbl|kv_aunt_plaque|kv_pad_|kv_curtain_cue|tc_bar_plaque|tc_hdr|ch3_rec_|ch3_draft_|ch3_btn_)/;
 
 export function getText(key, lang = "hu") {
   const entry = TEXT[key];
