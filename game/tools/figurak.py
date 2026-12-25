@@ -291,5 +291,6 @@ for _n, (_c, _ny) in FIGURAK.items(): _aranyit(_c)
 
 if __name__ == '__main__':
     for nev, (c, nyul) in FIGURAK.items():
+        if nev == 'bluem_felnott': continue   # a felnőtt Bluemot a Pixelwrightban rajzoltuk kézzel (2026-12-25)
         lap(c, nyul).save(f'art/fejezet1/{nev}.png')
     print('kész')

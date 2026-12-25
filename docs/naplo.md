@@ -2,6 +2,15 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Felnőtt Bluem kézzel, a Pixelwrightban
+
+- **Mit:** a felnőtt Bluemot kézzel rajzoltam újra a Pixelwright stúdióban (karakter: „Bluem felnőtt (kézi)”, chr_7d28d654), a csontváz-könyvtár emberi testére.
+  - A testarányok az antigravity-figurákat követik. A csípő és a térd feljebb került, így a láb a magasság fele, a fej kb. hetede.
+  - Kerek koponya, látszó arcél, a hosszú vörös haj hátra omlik, olívzöld kabát combközépig, kockás farmer, sötét bokacsizma. A körvonalat és az átfedések vonalát a stúdió teszi rá.
+  - Mozgás: a könyvtár sétája (11 kocka), csendes állás (2 kocka), előrenyúlás (6 kocka). A lap elrendezése a régié, a .tres nem változott.
+- **Miért:** Virág: „Rajzold kézzel”, „mindenhez használd a Pixelwrightot”. A generátoros figurák furák voltak, főleg a fejük.
+- **Nyom:** `game/art/fejezet1/bluem_felnott.png` (a Pixelwright képkockáiból összerakva). A `tools/figurak.py` a felnőtt Bluemot már nem írja felül. Palettán új rámpák: okabat, vhaj, csizma.
+- **Ellenőrzés:** a stúdió filmcsíkjai, webes export, képernyőkép a plázáról.
 ## 2026-12-25 — Álnevek a sztorileírásban
 
 - **Mit:** a `docs/sztori-a-kartyakbol.md`-ben a kollégák álnevet kaptak. Melyik álnév kié, az szándékosan nincs leírva a repóban. A „Figyelni kell” rész már nem sorolja fel a neveket. Más fájl nem változott.
