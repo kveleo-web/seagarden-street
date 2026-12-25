@@ -2,7 +2,7 @@ extends Node
 # A demó gyökere: címkép, menü, szünet, és az 1. fejezet sorrendje.
 # kantin -> átcsúszás -> hátul az autóban -> a határ -> FLIDA -> az ovi előtt -> ovi -> otthon -> ma, a plázában (és a boltban)
 # -> intermezzo: lift, halasbódé 1987 (a végén a homokvár), folyosó
-# -> 2. fejezet: német telefon, nyaraló, puszta, a hívás -> 3. fejezet: a levél, az óra, a szóló -> vége.
+# -> 2. fejezet: német telefon, nyaraló, puszta, a hívás -> 3. fejezet: a levél, az óra, a szóló, az évek -> vége.
 # Esc / B: szünetmenü. „Vissza a címképhez”: újratölti a jelenetet.
 
 const KANTIN := preload("res://scenes/kantin_01.tscn")
@@ -54,7 +54,7 @@ func _ready() -> void:
 					n.csendes = true
 				elif p[1] == "nemkoszont":
 					n.koszont = false
-				elif p[1] in ["fogat", "vissza", "gyorsan"]:
+				elif p[1] in ["fogat", "vissza", "gyorsan", "evek"]:
 					n.set(p[1], true)
 				elif p[1] == "homok":
 					n.csak_homok = true
@@ -222,6 +222,9 @@ func _tanc() -> void:
 	Beall.csend()
 	o.queue_free()
 	await _jelenet(_uj("szolo"))
+	var ev = _uj("ora")
+	ev.evek = true
+	await _jelenet(ev)
 
 func _uj(nev: String) -> Node:
 	var n := Node2D.new()

@@ -11,6 +11,10 @@ const BLUEM_X := 118.0
 const AJTO := 431.0
 const KICSI := 5
 
+var evek := false               # a szóló után: ugyanez a terem, évekig
+var _bl_kor := 0.55
+var _nemzedek := 0
+var _sor_kar := [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 var _bl: Tancos.Alak
 var _anyu: Tancos.Alak
 var _anyu_a: Dictionary
@@ -92,6 +96,16 @@ func _ready() -> void:
 	add_child(_zene)
 	_zene.finished.connect(_zene.play)      # körbejár
 	bemenet = func(_e): pass
+	if evek:
+		_csuszik = 1.0
+		_fedo.visible = false
+		_bl.modulate.a = 1.0
+		for i in 6:
+			_lany[i].position = Vector2(LANY_X[i], LANY_Y[i])
+			_lany[i].modulate = Color.WHITE
+		_rajzol(0.0)
+		_evek()
+		return
 	_rajzol(0.0)
 	_fut()
 
@@ -103,13 +117,14 @@ func _egyszinu() -> ShaderMaterial:
 	return m
 
 func _alak(i: int) -> Dictionary:
-	var a: Dictionary = Tancos.bluem(KOR[i])
+	var g := _nemzedek * (0 if i == KICSI else 1)
+	var a: Dictionary = Tancos.bluem(KOR[(i + g * 2) % 5] if i != KICSI else KOR[KICSI] + _nemzedek * 0.24)
 	a.szoknya = 0.0
-	var k := Level.kollega(i)
+	var k := Level.kollega((i + g) % 6 if i != KICSI else i)
 	a.haj = k.haj if k.haj != "" else "copf"
 	a.hajsz = k.hajsz
-	a.ruha = [["7a2652", "a8386e", "c85690"], ["1f566c", "286e82", "4aa4aa"], ["a85a1e", "e08a2a", "f6b85a"], ["30294d", "463e66", "675d86"], ["2c6638", "3f7e44", "62a052"], ["9c2438", "e0303c", "ff6a62"]][i]
-	a.harisnya = [["1e1520", "2e1f2c", "45303e"], ["45303e", "644656", "7a4e56"], ["222a3e", "2e3a54", "3e4c6a"], ["1e1520", "2e1f2c", "45303e"], ["4a4e62", "7c8094", "b2b2bc"], ["222a3e", "3e4c6a", "52628a"]][i]
+	a.ruha = [["7a2652", "a8386e", "c85690"], ["1f566c", "286e82", "4aa4aa"], ["a85a1e", "e08a2a", "f6b85a"], ["30294d", "463e66", "675d86"], ["2c6638", "3f7e44", "62a052"], ["9c2438", "e0303c", "ff6a62"]][(i + g * 3) % 5 if i != KICSI else i]
+	a.harisnya = [["1e1520", "2e1f2c", "45303e"], ["45303e", "644656", "7a4e56"], ["222a3e", "2e3a54", "3e4c6a"], ["1e1520", "2e1f2c", "45303e"], ["4a4e62", "7c8094", "b2b2bc"], ["222a3e", "3e4c6a", "52628a"]][(i + g) % 6 if i != KICSI else i]
 	a.cipo = [["8e9c98", "d2d7cc", "fffbe6"], ["1e1520", "2e1f2c", "45303e"]][i % 2]
 	return a
 
@@ -200,6 +215,61 @@ func _fut() -> void:
 	await _tw(_bl, "modulate:a", 0.0, 0.8)
 	vege.emit(null)
 
+# Bluem huszonhat éves lesz, a lányok cserélődnek; csak a legkisebb marad, és ő is felnő (később ő viszi a csoportot).
+# A végén anyu nincs ott, Bluem az ablaknak fordulva fölemeli a karját, és a sor vele mozdul. Ő nem látja, a játékos igen.
+func _evek() -> void:
+	_zene.play()
+	await _tw(_sotet, "color:a", 0.0, 0.7)
+	bemenet = _bem
+	_szabad = true
+	sugo("sug_ora")
+	for n in 4:
+		await _varj((n + 1) * 3, 16.0)
+		sugo("")
+		if n == 3:
+			break
+		await var_(0.9)
+		Beall.hang("kattan", -10.0, 0.8)
+		await _tw(_sotet, "color:a", 0.96, 0.12)
+		_nemzedek += 1
+		_bl_kor = [0.7, 0.86, 1.0][n]
+		for i in 6:
+			_lany[i].set_meta("a", _alak(i))
+		await var_(0.25)
+		await _tw(_sotet, "color:a", 0.0, 0.3)
+	_anyu_ott = 0.0
+	for i in 4:
+		Beall.hang("lepes", -14.0 - i * 3.0, 0.9)
+		await var_(0.42)
+	for i in [1, 4, 0, 2, 3]:
+		_kedv[i] = 0.0
+		_mit[i] = ["all", "ul", "gumi", "all", "ul"][i]
+		await var_(0.5)
+	_nez = 0.0
+	await _varj(_db + 3, 9.0)
+	_szabad = false
+	bemenet = func(_e): pass
+	await var_(1.2)
+	create_tween().tween_property(_zene, "volume_db", -40.0, 2.5)
+	await _tw(self, "_bl_f", 180.0, 0.9)
+	await var_(0.6)
+	create_tween().tween_property(self, "_bl_kar", 1.0, 3.4).set_trans(Tween.TRANS_SINE)
+	await var_(0.7)
+	for i in [KICSI, 3, 1, 4, 0, 2]:
+		_mit[i] = ""
+		create_tween().tween_method(func(v: float): _sor_kar[i] = v, 0.0, 1.0, 2.2).set_trans(Tween.TRANS_SINE)
+		await var_(0.45)
+	await var_(4.2)
+	for i in 6:
+		create_tween().tween_method(func(v: float): _sor_kar[i] = v, 1.0, 0.0, 1.3).set_trans(Tween.TRANS_SINE)
+	await _tw(self, "_bl_kar", 0.0, 1.5)
+	await var_(0.5)
+	await _tw(self, "_bl_f", 0.0, 0.9)
+	await var_(2.4)
+	_zene.finished.disconnect(_zene.play)
+	_zene.stop()
+	vege.emit(null)
+
 func _varj(n: int, legfoljebb := 40.0) -> void:
 	var t := _ido
 	while _db < n and _ido - t < legfoljebb:
@@ -273,7 +343,7 @@ func _process(dt: float) -> void:
 	super._process(dt)
 	dt = minf(dt, 0.05)
 	_ido += dt
-	if _anyu_ott > 0.5 or _kedv[2] > 0.0:
+	if _anyu_ott > 0.5 or _kedv[2] > 0.0 or _sor_kar[2] > 0.0:
 		_ora += dt
 	_gumi = fposmod(_gumi + dt * 0.42, 1.0)
 	if _repulo >= 0.0:
@@ -311,7 +381,7 @@ func _rajzol(dt: float) -> void:
 	b.f = _bl_f
 	if _bl_kar > 0.0:
 		b = Tancos.kever(b, Tancos._teljes({"k1": 156.0, "a1": 186.0, "k2": 20.0, "a2": 40.0, "s1": 60.0, "s2": 60.0, "hd": -10.0, "t": -3.0, "f": _bl_f}), _bl_kar)
-	_bl.rajz(_kozelit("bluem", b, dt), Tancos.bluem(0.55))
+	_bl.rajz(_kozelit("bluem", b, dt), Tancos.bluem(_bl_kor))
 	for i in 6:
 		var l := _cel(0.42 + i * 0.07, _kedv[i] * (0.86 + 0.06 * (i % 3)))
 		if _mit[i] == "ul":
@@ -320,7 +390,9 @@ func _rajzol(dt: float) -> void:
 		elif _mit[i] in ["all", "gumi"]:
 			l = Tancos._teljes(ACS)
 			l.hd += sin(_ido * 0.9 + i * 2.0) * 6.0
-		if i == KICSI and _bl_kar > 0.0:      # ő látja, és utánozza
+		if _sor_kar[i] > 0.0:
+			l = Tancos.kever(l, Tancos._teljes({"k1": 156.0, "a1": 184.0, "k2": 16.0, "a2": 34.0, "s1": 50.0, "s2": 50.0, "hd": -9.0}), _sor_kar[i])
+		elif not evek and i == KICSI and _bl_kar > 0.0:      # ő látja, és utánozza
 			l = Tancos.kever(l, Tancos._teljes({"k1": 154.0, "a1": 180.0, "s1": 40.0, "s2": 40.0, "hd": -8.0}), smoothstep(0.25, 1.0, _bl_kar))
 		l.f = 180.0 + 24.0 * _nez if _mit[i] == "" else 180.0
 		l.hf = _nez * (0.0 if i == KICSI and _anyu_ott < 0.5 else 1.0)
@@ -348,6 +420,16 @@ func _hatul(r: Rajz) -> void:
 	if _zene.playing:
 		var b := fposmod(_ido * 1.87, 1.0) < 0.3
 		r.p(20 if b else 21, 175 if b else 176, 5 if b else 3, 5 if b else 3, Color("7c8094"))
+	# az évszakok az ablakban: hó, tavasz, nyári este
+	if _nemzedek > 0:
+		for x in [22, 92]:
+			for tab in [Rect2(x, 31, 25, 31), Rect2(x + 28, 31, 24, 31), Rect2(x, 64, 25, 57), Rect2(x + 28, 64, 24, 57)]:
+				if _nemzedek != 1:
+					r.p(tab.position.x, tab.position.y, tab.size.x, tab.size.y, [Color(0.5, 0.8, 0.5, 0.2), Color(1.0, 0.55, 0.3, 0.34)][_nemzedek - 2])
+				else:
+					for q in 9:
+						var h := Vector2(fposmod(q * 17.0 + sin(r.t + q) * 3.0, tab.size.x), fposmod(q * 23.0 + r.t * (9.0 + q % 3 * 3.0), tab.size.y))
+						r.p(tab.position.x + floorf(h.x), tab.position.y + floorf(h.y), 1, 1, Color(0.95, 0.97, 1.0))
 	# a folyosó fénye a padlón
 	for y in range(207, 262):
 		var u := (y - 207) / 55.0
