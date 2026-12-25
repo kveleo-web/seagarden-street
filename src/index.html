@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sea Garden — Antigravity pixelart változat</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d1a1e'/%3E%3Crect x='3' y='6' width='10' height='7' fill='%236ea89c'/%3E%3Crect x='5' y='3' width='6' height='4' fill='%23c9a65a'/%3E%3C/svg%3E" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #0d1a1e;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    canvas#game {
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: block;
+      cursor: pointer;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      background: #0d1a1e;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="480" height="270"></canvas>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
