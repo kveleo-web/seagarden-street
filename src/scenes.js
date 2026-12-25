@@ -33,6 +33,7 @@ export async function explore(engine, player, {
   canHop = true,
   hopPower = null,
   hopFrame = null,
+  onJump = null,
   dustColor = "rgba(218,206,184,0.68)",
 }) {
   engine.hotspots = hotspots;
@@ -42,6 +43,11 @@ export async function explore(engine, player, {
   let strideIdx = 0;
   let walking = false;
   let vz = 0;
+  let dashT = 0;
+  let dashCd = 0;
+  let dashDir = 1;
+  let dashGhostMask = 0;
+  let prevSprint = false;
   player.zOff = 0;
   const grav = 540;
   const jumpV = hopPower ?? (player.fh <= 54 ? 176 : 152);
@@ -76,6 +82,7 @@ export async function explore(engine, player, {
       const dt = await engine.nextFrame();
       if (engine.paused) continue;
 
+      if (dashCd > 0) dashCd = Math.max(0, dashCd - dt);
       let dir = engine.input.dir();
       if (dir !== 0) {
         engine.input.clickTargetX = null;
@@ -85,15 +92,52 @@ export async function explore(engine, player, {
         else engine.input.clickTargetX = null;
       }
 
-      const sprinting = dir !== 0 && engine.input.holdingSprint();
-      const moveSpeed = speed * (sprinting ? 1.75 : 1.3);
-      const targetV = dir * moveSpeed;
-      const accel = Math.abs(targetV) > Math.abs(curV) ? 460 : 520;
-      if (curV < targetV) curV = Math.min(targetV, curV + accel * dt);
-      else if (curV > targetV) curV = Math.max(targetV, curV - accel * dt);
+      const sprintHeld = engine.input.holdingSprint();
+      const sprinting = dir !== 0 && sprintHeld;
+      const dashKey = engine.input.consumeDash();
+      const sprintTap = sprinting && !prevSprint;
+      prevSprint = sprintHeld;
+
+      if ((dashKey || sprintTap) && dashT <= 0 && dashCd <= 0) {
+        dashT = 0.18;
+        dashCd = 0.38;
+        dashDir = dir !== 0 ? dir : (player.flip ? -1 : 1);
+        dashGhostMask = 0;
+        player.flip = dashDir < 0;
+        sound.play("dash");
+        engine.addGhost(player, "#8ef0e4", 0.24);
+        dashGhostMask = 1;
+        spawnDust(player.x, player.y, 6, 38);
+      }
+
+      let moveSpeed = speed * (sprinting ? 1.75 : 1.3);
+      let targetV = dir * moveSpeed;
+      if (dashT > 0) {
+        dashT = Math.max(0, dashT - dt);
+        curV = dashDir * speed * 2.8;
+        targetV = curV;
+        if (dashGhostMask === 1 && dashT <= 0.12) {
+          engine.addGhost(player, "#8ef0e4", 0.22);
+          dashGhostMask = 2;
+        } else if (dashGhostMask === 2 && dashT <= 0.06) {
+          engine.addGhost(player, "#8ef0e4", 0.18);
+          dashGhostMask = 3;
+        }
+      } else {
+        const accel = Math.abs(targetV) > Math.abs(curV) ? 460 : 520;
+        if (curV < targetV) curV = Math.min(targetV, curV + accel * dt);
+        else if (curV > targetV) curV = Math.max(targetV, curV - accel * dt);
+      }
 
       // Parabolic hop physics (↑ / W)
       if (canHop && engine.input.consumeUp() && player.zOff <= 0.1 && vz === 0) {
+        if (onJump) {
+          const handled = await onJump(player);
+          if (handled) {
+            curV = 0; walking = false; dashT = 0;
+            continue;
+          }
+        }
         vz = jumpV;
         sound.play("hop");
         spawnDust(player.x, player.y, 5, 34);
@@ -119,7 +163,7 @@ export async function explore(engine, player, {
       if (Math.abs(curV) > 1.5) {
         const prevX = player.x;
         player.x = Math.max(minX, Math.min(maxX, player.x + curV * dt));
-        if (dir !== 0) player.flip = dir < 0;
+        if (dir !== 0 && dashT <= 0) player.flip = dir < 0;
         const moved = Math.abs(player.x - prevX);
         if (moved > 0.05) {
           if (!walking) {
@@ -132,7 +176,7 @@ export async function explore(engine, player, {
             }
           }
           distAcc += moved;
-          const strideStep = sprinting ? stepPerFrame * 0.85 : stepPerFrame;
+          const strideStep = sprinting || dashT > 0 ? stepPerFrame * 0.85 : stepPerFrame;
           if (distAcc >= strideStep) {
             distAcc -= strideStep;
             strideIdx = (strideIdx + 1) % walkAnim.length;
@@ -144,6 +188,7 @@ export async function explore(engine, player, {
           }
         } else {
           curV = 0;
+          dashT = 0;
         }
       } else {
         curV = 0;
@@ -431,17 +476,55 @@ export async function sceneUtcaReggel(engine) {
   let shutterShake = 0;
   let shutterHits = 0;
   let catEyesT = 0;
+  let catDashX = -40; // >0 while alley cat darts across the wet street
+  let blackoutT = 0;
   let capGlintT = 0;
   const fxBurst = [];
 
-  engine.overlays.push((ctx, _t, phase) => {
+  engine.overlays.push((ctx, time, phase) => {
     if (phase === "back" && echoAlpha > 0.01) {
       ctx.save();
       ctx.globalAlpha = echoAlpha;
       ctx.drawImage(engine.assets.utca_flida_echo, 171, 144, 138, 78);
       ctx.restore();
     }
+    if (phase === "back") {
+      // Wrought-iron streetlamp pole beside left shutter (x: 140, kickable blackout gag!)
+      ctx.fillStyle = "#1c222e";
+      ctx.fillRect(139, 132, 3, 114);
+      ctx.fillRect(136, 240, 9, 6);
+      ctx.fillRect(134, 126, 13, 8);
+      const lit = blackoutT <= 0 || (blackoutT < 0.55 && Math.sin(time * 38) > 0.1);
+      ctx.fillStyle = lit ? "#ffdf88" : "#2e343e";
+      ctx.fillRect(136, 128, 9, 5);
+      if (lit) {
+        ctx.save();
+        ctx.fillStyle = "rgba(255,214,126,0.16)";
+        ctx.beginPath();
+        ctx.moveTo(134, 134);
+        ctx.lineTo(147, 134);
+        ctx.lineTo(174, 250);
+        ctx.lineTo(106, 250);
+        ctx.closePath();
+        ctx.fill();
+        // Subtle wet-puddle amber reflection beneath the lit streetlamp
+        ctx.fillStyle = "rgba(255,214,126,0.22)";
+        ctx.fillRect(126, 248, 28, 2);
+        ctx.fillStyle = "rgba(255,224,148,0.16)";
+        ctx.fillRect(131, 251, 18, 2);
+        ctx.fillRect(134, 254, 12, 2);
+        ctx.restore();
+      }
+    }
     if (phase === "front") {
+      if (blackoutT > 0) {
+        blackoutT = Math.max(0, blackoutT - 0.016);
+        const flick = blackoutT < 0.55 && Math.sin(time * 42) > 0.15;
+        if (!flick) {
+          ctx.fillStyle = "rgba(6,10,20,0.52)";
+          ctx.fillRect(0, 0, VW, VH);
+        }
+      }
       if (shutterShake > 0.01) {
         shutterShake = Math.max(0, shutterShake - 0.04);
         ctx.fillStyle = "rgba(18,24,34,0.45)";
@@ -454,6 +537,19 @@ export async function sceneUtcaReggel(engine) {
         ctx.fillStyle = "#f2d864";
         ctx.fillRect(90, 214, 2, 2);
         ctx.fillRect(96, 214, 2, 2);
+      }
+      if (catDashX > 0 && catDashX < 496) {
+        catDashX += 3.6;
+        const cy = 240 - Math.abs(Math.sin(catDashX * 0.25)) * 5;
+        const cx = Math.floor(catDashX);
+        ctx.fillStyle = "#161a24";
+        ctx.fillRect(cx, cy, 12, 6);
+        ctx.fillRect(cx + 10, cy - 3, 5, 5);
+        ctx.fillRect(cx - 5, cy - 2 + Math.round(Math.sin(catDashX * 0.4) * 2), 6, 2);
+        ctx.fillRect(cx + 11, cy - 5, 1, 2);
+        ctx.fillRect(cx + 14, cy - 5, 1, 2);
+        ctx.fillStyle = "#f6dc6a";
+        ctx.fillRect(cx + 13, cy - 2, 1, 1);
       }
       if (capGlintT > 0) {
         capGlintT = Math.max(0, capGlintT - 0.016);
@@ -506,6 +602,10 @@ export async function sceneUtcaReggel(engine) {
         bluem.setAnim([11], 1);
         engine.tension = 0.25;
         bluem.x = bluem.x < 96 ? Math.max(30, bluem.x - 3) : Math.min(450, bluem.x + 3);
+        if (shutterHits === 1) {
+          sound.play("mew");
+          catDashX = 94;
+        }
         if (shutterHits >= 2) {
           await engine.wait(0.25);
           sound.play("mew");
@@ -518,6 +618,22 @@ export async function sceneUtcaReggel(engine) {
           engine.tension = Math.max(0, 0.25 * (1 - ease / 0.55));
         }
         engine.tension = 0;
+        bluem.setAnim([0, 1], 1.45);
+      },
+    },
+    {
+      x: 140, iy: 186, range: 22, done: false,
+      onUse: async () => {
+        bluem.setAnim([8, 9], 4.5);
+        await engine.wait(0.14);
+        sound.play("electric");
+        engine.shake(2.4, 0.14);
+        engine.flash("#fff6c8", 0.22, 0.12);
+        blackoutT = 1.65;
+        for (let i = 0; i < 16; i++) {
+          fxBurst.push({ x: 140 + (Math.random() - 0.5) * 6, y: 130, vx: (Math.random() - 0.5) * 70, vy: -20 - Math.random() * 34, grav: 120, life: 0.45 + Math.random() * 0.2, maxLife: 0.65, col: i % 2 === 0 ? "#fff8b8" : "#78f0ff", sz: 2 });
+        }
+        await engine.wait(0.35);
         bluem.setAnim([0, 1], 1.45);
       },
     },
@@ -573,6 +689,7 @@ export async function sceneIroda(engine, state) {
 
   const marci = engine.addActor({ id: "marci", sheet: "kollegak", fw: 36, fh: 64, x: 116, y: 234, flip: true, z: 10, headH: 48, shadow: false });
   marci.setTimeline([[0, 0.35, 0.14], [1, 0.18, 0.06], [0, 0.22, 0.08], [1, 0.16, 0.05], [0, 1.35, 0.55]]);
+  const marciWS = engine.addWallShadow({ actor: marci, wallX: 116, wallY: 204, scale: 1.48, demon: 0.08, alpha: 0.38 });
   const nora = engine.addActor({ id: "nora", sheet: "kollegak", fw: 36, fh: 64, x: 206, y: 234, flip: false, z: 10, headH: 48, shadow: false });
   nora.setTimeline([[3, 1.1, 0.35], [4, 0.48, 0.15], [5, 0.65, 0.2], [4, 0.42, 0.12]]);
   const klara = engine.addActor({ id: "klara", sheet: "kollegak", fw: 36, fh: 64, x: 296, y: 234, flip: true, z: 10, headH: 48, shadow: false });
@@ -659,6 +776,8 @@ export async function sceneIroda(engine, state) {
         if (res && res.locked) {
           bluem.setAnim([11], 1);
           engine.tension = 0.34;
+          engine.setCamera(1.12, 140, 198);
+          marciWS.targetDemon = 0.72;
           sound.play("pulse");
           marci.setAnim([2], 1);
           await engine.say(marci, "i_marci_1");
@@ -673,7 +792,12 @@ export async function sceneIroda(engine, state) {
             bluem,
             interruptKey: "i_marci_b_sharp",
             mode: "adult",
+            onPulse: (isPause, interrupted) => {
+              marciWS.targetDemon = interrupted ? 0.98 : (isPause ? 0.24 : 0.78);
+            },
           });
+          marciWS.targetDemon = 0.06;
+          engine.setCamera(1.0);
           state.officeOutcome = out;
           if (out === "spoke") {
             if (state) state.spoken = (state.spoken || 0) + 1;
@@ -1092,6 +1216,11 @@ export async function sceneAtcsuszas(engine) {
     id: "border_or", sheet: "or", fw: 36, fh: 64,
     x: 356, y: 234, flip: true, z: 24,
   });
+  const guardWS = engine.addWallShadow({
+    actor: guardActor, wallX: 356, wallY: 234, scale: 1.72, demon: 1.0, alpha: 0.72,
+  });
+  sound.play("demonLow");
+  engine.flicker = 0.65;
 
   // Walk guard out while handling impatient drive presses (shudder + car_stop whisper)
   const checkImpatient = () => {
@@ -1106,14 +1235,21 @@ export async function sceneAtcsuszas(engine) {
       }
     }
   };
-  let walkingGuard = true;
   guardActor.setAnim([2, 3, 4, 3], 4.6);
   while (guardActor.x > 276) {
     const dt = await engine.nextFrame();
     if (shudder > 0) shudder = Math.max(0, shudder - dt);
+    if (engine.flicker > 0) engine.flicker = Math.max(0, engine.flicker - dt * 2.2);
     checkImpatient();
     guardActor.x = Math.max(276, guardActor.x - 36 * dt);
+    guardWS.wallX = guardActor.x + 8;
+    // Morph towering horned demon shadow back into ordinary human under warm lamp
+    const morph = Math.max(0, Math.min(1, (guardActor.x - 276) / 80));
+    guardWS.targetDemon = morph;
+    guardWS.alpha = 0.28 + morph * 0.44;
   }
+  guardWS.targetDemon = 0;
+  guardWS.visible = false;
   guardActor.setAnim([0, 1], 1.4);
   flashOn = true;
   engine.sayHandle(null, "", {
@@ -1211,8 +1347,8 @@ export async function sceneAtcsuszas(engine) {
   await engine.fadeTo(1, 0.75, "#142028");
 }
 
-// --- 6. FLIDA, Oberpullendorf, 1988 (7 tárgy + 5-slot teszter-pult!) ---
-export async function sceneFlida(engine) {
+// --- 6. FLIDA, Oberpullendorf, 1988 (7 tárgy + CCTV monitor + 5-slot teszter-pult!) ---
+export async function sceneFlida(engine, state = null) {
   engine.clearScene();
   engine.bg = "flida";
   sound.setAmbient("mall");
@@ -1228,9 +1364,31 @@ export async function sceneFlida(engine) {
   let fogPuff = 0;
   let fogKind = 0; // 0 spiral, 1 cat face, 2 sun
   let basketHop = 0;
+  let cctvFlash = 0;
 
-  engine.overlays.push((ctx, _t, phase) => {
+  engine.overlays.push((ctx, time, phase) => {
     if (phase !== "front") return;
+
+    // Small glowing cyan CCTV monitor mounted above right checkout corner
+    ctx.fillStyle = "#161d24";
+    ctx.fillRect(422, 122, 32, 22);
+    ctx.fillStyle = cctvFlash > 0 ? "#24545c" : "#102830";
+    ctx.fillRect(424, 124, 28, 18);
+    if (cctvFlash > 0) cctvFlash = Math.max(0, cctvFlash - 0.016);
+    // Live tiny silhouettes mapped to Bluem & Anyu positions
+    const bx = Math.floor(426 + (bluem.x / 480) * 24);
+    const ax = Math.floor(426 + (anyu.x / 480) * 24);
+    ctx.fillStyle = "#7cf2ea";
+    ctx.fillRect(bx, 134, 2, 6);
+    ctx.fillRect(ax, 132, 2, 8);
+    // Scanline bar
+    const sl = Math.floor((time * 18) % 18);
+    ctx.fillStyle = "rgba(130,248,240,0.22)";
+    ctx.fillRect(424, 124 + sl, 28, 2);
+    if (Math.sin(time * 4) > 0.2) {
+      ctx.fillStyle = "#ff5c58";
+      ctx.fillRect(449, 126, 2, 2);
+    }
 
     if (fogPuff > 0.01) {
       fogPuff = Math.max(0, fogPuff - 0.007);
@@ -1273,6 +1431,9 @@ export async function sceneFlida(engine) {
   })();
 
   const shelfUse = async (x, plaqueKey, color, sneeze = false) => {
+    if (state && Array.isArray(state.flidaWords) && !state.flidaWords.includes(plaqueKey)) {
+      state.flidaWords.push(plaqueKey);
+    }
     sound.play("spray");
     for (let i = 0; i < 12; i++) {
       scent.push({ x: x + (Math.random() - 0.5) * 18, y: 170 + Math.random() * 10, vx: (Math.random() - 0.5) * 12, vy: -10 - Math.random() * 12, life: 0.9 + Math.random() * 0.5, maxLife: 1.35, col: color, sz: i % 3 === 0 ? 2 : 1 });
@@ -1316,7 +1477,15 @@ export async function sceneFlida(engine) {
       },
     },
     {
-      x: 382, iy: 184, range: 30, done: false,
+      x: 438, iy: 134, range: 28, clickRange: 26, done: false,
+      onUse: async () => {
+        cctvFlash = 1.2;
+        sound.play("beep");
+        await engine.say(null, "flida_cctv", { plaque: true, anchor: { x: 422, y: 108 }, auto: 1.5, draft: false });
+      },
+    },
+    {
+      x: 382, iy: 184, range: 28, done: false,
       onUse: async () => {
         if (guardTriggered) return;
         guardTriggered = true;
@@ -1331,7 +1500,11 @@ export async function sceneFlida(engine) {
         await engine.wait(0.25);
 
         const or = engine.addActor({ id: "or", sheet: "or", fw: 36, fh: 64, x: -18, y: 244, z: 16 });
+        const orWS = engine.addWallShadow({ actor: or, wallX: -18, wallY: 224, scale: 1.65, demon: 0.85, alpha: 0.55 });
+        sound.play("demonLow");
         await engine.walkTo(or, 326, 50, [0, 1], [2, 3, 4, 3]);
+        orWS.wallX = 326;
+        orWS.targetDemon = 0.25;
         or.flip = false;
         or.setAnim([5], 1);
         bluem.flip = true;
@@ -1345,6 +1518,7 @@ export async function sceneFlida(engine) {
         await engine.say(anyu, "f_a5", { foreign: true, draft: false });
         bluem.flip = true;
         await engine.say(or, "f_o3", { foreign: true, draft: false });
+        orWS.targetDemon = 0;
         await engine.wait(0.8);
         await engine.fadeTo(1, 0.8);
         return "__exit__";
@@ -1352,7 +1526,183 @@ export async function sceneFlida(engine) {
     },
   ];
 
-  await explore(engine, bluem, { minX: 30, maxX: 400, speed: 38, hotspots });
+  await explore(engine, bluem, { minX: 30, maxX: 446, speed: 38, hotspots });
+}
+
+// --- 6b. Panelovi udvar, 1988 (esős udvar: mászható rakéta, homokozó, sarok-néni, ajtó!) ---
+export async function sceneOviKint(engine, _state = null) {
+  engine.clearScene();
+  engine.bg = "ovi_kint";
+  engine.reflectY = 236;
+  engine.lightPool = { x: 250, y: 180, rx: 250, ry: 175, darkness: 0.24 };
+  sound.setAmbient("rain");
+  engine.addFx("rain", [{ x: 0, y: 0, w: VW, h: 248 }], 62, ["rgba(186,210,228,0.34)", "rgba(218,232,244,0.20)"]);
+  engine.addFx("splash", [{ x: 20, y: 230, w: 440, h: 18 }], 16, ["#bfd8e6", "#e4c496"]);
+
+  const neigh = engine.addActor({ id: "neigh", sheet: "ovono", fw: 36, fh: 64, x: 56, y: 222, flip: false, z: 10, blinkFrame: 2 });
+  const bluem = engine.addActor({
+    id: "bluem", sheet: "bluem_ovis", fw: 28, fh: 44,
+    x: 268, y: 224, flip: true, z: 22, blinkFrame: 8,
+  });
+
+  let cakes = 0;
+  let momOut = false;
+  let anyu = null;
+  let climbing = false;
+  let greeted = false;
+  const fx = [];
+
+  engine.overlays.push((ctx, time, phase) => {
+    if (phase !== "front") return;
+    // Sand-cakes piled inside the sandbox (x: 188..224, y: 204)
+    for (let i = 0; i < cakes; i++) {
+      const cx = 190 + i * 13;
+      const cy = 205;
+      ctx.fillStyle = "#c8a060";
+      ctx.fillRect(cx, cy, 8, 5);
+      ctx.fillStyle = "#e8c484";
+      ctx.fillRect(cx + 1, cy - 2, 6, 3);
+      ctx.fillStyle = "#f4dca6";
+      ctx.fillRect(cx + 2, cy - 2, 4, 1);
+    }
+    if (climbing && bluem.zOff >= 88) {
+      // Soft tiny sparkle atop the rocket cone
+      if (Math.sin(time * 5.2) > 0) {
+        ctx.fillStyle = "#fff6cc";
+        ctx.fillRect(131, 92, 3, 3);
+      }
+    }
+    if (fx.length > 0) drawSparks(ctx, fx);
+  });
+
+  await engine.fadeTo(0, 0.7);
+
+  const runRocketClimb = async () => {
+    climbing = true;
+    bluem.x = 132;
+    bluem.flip = false;
+    bluem.setAnim([8, 9], 3.2);
+    engine.hotspots = [];
+    engine.setHint("hint_climb");
+    let climbY = Math.max(4, bluem.zOff || 0);
+    let topTime = 0;
+    let stepSfxT = 0;
+    const prevMomTask = { started: false };
+
+    while (true) {
+      const dt = await engine.nextFrame();
+      if (engine.paused) continue;
+      stepSfxT = Math.max(0, stepSfxT - dt);
+      const up = engine.input.keys.has("ArrowUp") || engine.input.keys.has("KeyW");
+      const down = engine.input.keys.has("ArrowDown") || engine.input.keys.has("KeyS");
+      const leftRight = engine.input.dir();
+
+      if (up) {
+        climbY = Math.min(82, climbY + 68 * dt);
+        if (stepSfxT <= 0) {
+          sound.play("climb");
+          stepSfxT = 0.22;
+        }
+      } else if (down) {
+        climbY = Math.max(0, climbY - 72 * dt);
+        if (stepSfxT <= 0) {
+          sound.play("climb");
+          stepSfxT = 0.24;
+        }
+      }
+      bluem.zOff = climbY;
+
+      if (climbY >= 70) {
+        engine.motifs.add("rocket");
+        topTime += dt;
+        engine.setCamera(1.10, 146, 152);
+        if (topTime > 2.5 && !momOut && !prevMomTask.started) {
+          prevMomTask.started = true;
+          momOut = true;
+          anyu = engine.addActor({ id: "anyu", sheet: "anyu", fw: 36, fh: 64, x: 370, y: 222, flip: true, z: 16 });
+          (async () => {
+            await engine.walkTo(anyu, 166, 62, [0, 1], [2, 3, 4, 3]);
+            anyu.flip = true;
+            anyu.setAnim([5], 1);
+          })();
+        }
+      } else {
+        engine.setCamera(1.0);
+      }
+
+      if ((leftRight !== 0 && climbY >= 0) || (down && climbY <= 1)) {
+        // Safe hop down off the rocket
+        bluem.x = leftRight > 0 ? 158 : (leftRight < 0 ? 106 : 132);
+        while (bluem.zOff > 0) {
+          const fdt = await engine.nextFrame();
+          bluem.zOff = Math.max(0, bluem.zOff - 190 * fdt);
+        }
+        sound.play("land");
+        engine.shake(1.1, 0.08);
+        for (let i = 0; i < 6; i++) {
+          fx.push({ x: bluem.x + (Math.random() - 0.5) * 10, y: 223, vx: (Math.random() - 0.5) * 32, vy: -14 - Math.random() * 14, grav: 70, life: 0.35, maxLife: 0.35, col: "#cde4ee", sz: 2 });
+        }
+        break;
+      }
+    }
+
+    climbing = false;
+    engine.setCamera(1.0);
+    bluem.setAnim([0, 1], 1.45);
+    engine.setHint("hint_walk");
+  };
+
+  const hotspots = [
+    {
+      x: 58, iy: 178, range: 26, done: false,
+      onUse: async () => {
+        if (greeted) return;
+        greeted = true;
+        await engine.say(bluem, "ok_greet_b");
+        await engine.say(neigh, "ok_greet_n");
+        hotspots[0].done = true;
+      },
+    },
+    {
+      x: 132, iy: 174, range: 28, clickRange: 26, done: false,
+      onUse: async () => {
+        await runRocketClimb();
+      },
+    },
+    {
+      x: 206, iy: 206, range: 28, done: false,
+      onUse: async () => {
+        if (cakes < 3) {
+          cakes++;
+          sound.play("knock");
+          for (let i = 0; i < 6; i++) {
+            fx.push({ x: 190 + (cakes - 1) * 13 + 4, y: 203, vx: (Math.random() - 0.5) * 24, vy: -16 - Math.random() * 10, grav: 80, life: 0.4, maxLife: 0.4, col: "#e6be78", sz: 2 });
+          }
+          if (cakes === 3) hotspots[2].done = true;
+          await engine.wait(0.28);
+        }
+      },
+    },
+    {
+      x: 370, iy: 184, range: 32, clickRange: 30, done: false,
+      onUse: async () => {
+        sound.play("click");
+        await engine.fadeTo(1, 0.7);
+        return "__exit__";
+      },
+    },
+  ];
+
+  await explore(engine, bluem, {
+    minX: 28, maxX: 438, speed: 42, hotspots,
+    onJump: async (p) => {
+      if (Math.abs(p.x - 132) <= 22) {
+        await runRocketClimb();
+        return true;
+      }
+      return false;
+    },
+  });
 }
 
 // --- 7. Óvoda, 1988 (előjáték: fakockák, radiátor, vitorlás jelem, biciklis gyerek -> körjáték!) ---
@@ -1363,6 +1713,7 @@ export async function sceneOvi(engine, state) {
   engine.addFx("leaf", [{ x: 102, y: 50, w: 68, h: 80 }, { x: 306, y: 50, w: 68, h: 80 }], 6, ["#c89c4c", "#a47e3e", "#e0bc6c"]);
 
   const ovono = engine.addActor({ id: "ovono", sheet: "ovono", fw: 36, fh: 64, x: 132, y: 246, z: 10, blinkFrame: 2 });
+  const ovonoWS = engine.addWallShadow({ actor: ovono, wallX: 132, wallY: 222, scale: 1.54, demon: 0.12, alpha: 0.44 });
   const a = engine.addActor({ id: "oa", sheet: "ovisok", fw: 28, fh: 44, x: 186, y: 250, flip: true, frames: [0, 1], z: 12 });
   const b = engine.addActor({ id: "ob", sheet: "ovisok", fw: 28, fh: 44, x: 224, y: 246, flip: true, frames: [2, 3], z: 11 });
   const c = engine.addActor({ id: "oc", sheet: "ovisok", fw: 28, fh: 44, x: 316, y: 248, flip: true, frames: [4, 5], z: 12 });
@@ -1460,6 +1811,12 @@ export async function sceneOvi(engine, state) {
   a.flip = false;
   b.flip = false;
 
+  if (state && Array.isArray(state.flidaWords) && state.flidaWords.length > 0) {
+    engine.sayHandle(null, state.flidaWords[0], { whisper: true, draft: false, anchor: { x: 240, y: 120 }, auto: 1.5 });
+  }
+  engine.setCamera(1.10, 210, 198);
+  ovonoWS.targetDemon = 0.68;
+
   const out = await runTimingBeat(engine, {
     steps: [
       { type: "speak", actor: b, key: "o_z1", hold: 0.55 },
@@ -1476,7 +1833,12 @@ export async function sceneOvi(engine, state) {
     interruptKey: "o_nem",
     mode: "child",
     wordTiles: ["tile_ovi_1", "tile_ovi_2", "tile_ovi_3"],
+    onPulse: (isPause, interrupted) => {
+      ovonoWS.targetDemon = interrupted ? 0.96 : (isPause ? 0.22 : 0.72);
+    },
   });
+  ovonoWS.targetDemon = 0.05;
+  engine.setCamera(1.0);
 
   if (out === "spoke") {
     state.resolution = 1;
@@ -1505,6 +1867,7 @@ export async function sceneKonyha(engine, state) {
   engine.addFx("mote", [{ x: 332, y: 102, w: 112, h: 112 }], 8, ["#f6dca0", "#ecd092"]);
 
   const anyu = engine.addActor({ id: "anyu", sheet: "anyu", fw: 36, fh: 64, x: 122, y: 244, flip: true, z: 10 });
+  const anyuWS = engine.addWallShadow({ actor: anyu, wallX: 122, wallY: 222, scale: 1.56, demon: 0.14, alpha: 0.44 });
   const bluem = engine.addActor({ id: "bluem", sheet: "bluem_ovis", fw: 28, fh: 44, x: 332, y: 246, flip: true, z: 22, blinkFrame: 8 });
 
   let tableShimmer = 0;
@@ -1603,6 +1966,13 @@ export async function sceneKonyha(engine, state) {
         anyu.flip = false;
         await engine.say(anyu, "h_5");
 
+        if (state && Array.isArray(state.flidaWords) && state.flidaWords.length > 0) {
+          const wk = state.flidaWords[1] || state.flidaWords[0];
+          engine.sayHandle(null, wk, { whisper: true, draft: false, anchor: { x: 240, y: 120 }, auto: 1.5 });
+        }
+        engine.setCamera(1.10, 210, 198);
+        anyuWS.targetDemon = 0.76;
+
         outcome = await runTimingBeat(engine, {
           steps: [
             { type: "speak", actor: anyu, key: "h_z1", hold: 0.6 },
@@ -1617,7 +1987,12 @@ export async function sceneKonyha(engine, state) {
           interruptKey: "h_nem",
           mode: "child",
           wordTiles: ["tile_konyha_1", "tile_konyha_2", "tile_konyha_3"],
+          onPulse: (isPause, interrupted) => {
+            anyuWS.targetDemon = interrupted ? 0.98 : (isPause ? 0.24 : 0.82);
+          },
         });
+        anyuWS.targetDemon = 0.08;
+        engine.setCamera(1.0);
 
         if (outcome === "spoke") {
           state.resolution = 2;
@@ -1912,14 +2287,44 @@ export async function sceneIntermezzo(engine) {
     id: "bluem", sheet: "bluem_ovis", fw: 28, fh: 44,
     x: 128, y: 235, flip: false, z: 22, blinkFrame: 8,
   });
+  let tableVisited = false;
+  let fishX = 468;
   engine.addFx("mote", [{ x: 180, y: 40, w: 260, h: 140 }], 14, ["#ffefc0", "#ffd684"]);
   engine.overlays.push((ctx, time, phase) => {
     if (phase === "back") {
+      // Sun shimmer across Balaton horizon
       ctx.fillStyle = "rgba(255,244,194,0.52)";
       for (let i = 0; i < 16; i++) {
         const y = 128 + (i * 5) % 44;
         const x = Math.floor(295 + Math.sin(time * 1.4 + i * 1.7) * 28 + (i % 3) * 14);
         ctx.fillRect(x, y, 4 + (i % 5), 1);
+      }
+
+      // Giant Bayer-dithered underwater fish shadow gliding lazily beneath right pier
+      fishX -= 0.18;
+      if (fishX < -96) fishX = 504;
+      const fx0 = Math.floor(fishX);
+      const fy0 = 238 + Math.round(Math.sin(time * 0.9) * 3);
+      ctx.fillStyle = "rgba(16,38,48,0.42)";
+      for (let dy = -12; dy <= 12; dy += 2) {
+        const w = Math.floor(Math.sqrt(Math.max(0, 144 - dy * dy)) * 2.2);
+        for (let dx = -w; dx <= w; dx += 4) {
+          if (((dx + dy) & 3) === 0) continue; // subtle Bayer checkerboard dither
+          ctx.fillRect(fx0 + dx, fy0 + dy, 3, 2);
+        }
+      }
+      // Sweeping fish tail fin
+      const wag = Math.round(Math.sin(time * 2.6) * 4);
+      ctx.fillRect(fx0 + 28, fy0 - 6 + wag, 14, 12);
+      ctx.fillRect(fx0 + 40, fy0 - 9 + wag, 8, 18);
+
+      // Faint unspoken shack-corner shadow that fades once Bluem visits the table
+      if (!tableVisited) {
+        const sa = 0.24 + 0.08 * Math.sin(time * 1.8);
+        ctx.fillStyle = `rgba(14,16,32,${sa.toFixed(2)})`;
+        ctx.fillRect(62, 124, 24, 72);
+        ctx.fillRect(58, 114, 5, 12);
+        ctx.fillRect(82, 112, 5, 14);
       }
     }
   });
@@ -1947,6 +2352,7 @@ export async function sceneIntermezzo(engine) {
     {
       x: 184, iy: 196, range: 38, done: false,
       onUse: async () => {
+        tableVisited = true;
         await openBadacsonyTableScreen(engine);
       },
     },

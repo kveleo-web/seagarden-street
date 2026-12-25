@@ -8,6 +8,7 @@ import {
   sceneKantin,
   sceneAtcsuszas,
   sceneFlida,
+  sceneOviKint,
   sceneOvi,
   sceneKonyha,
   sceneBomidoEste,
@@ -26,7 +27,7 @@ import {
 const ASSET_KEYS = [
   "title_street", "lakas", "lakas_este", "utca_plaza", "utca_plaza_fg",
   "utca_flida_echo", "iroda", "iroda_fg", "kantin", "kantin_asztal", "auto_taj", "dacia_1300",
-  "flida", "ovi", "konyha", "lift", "badacsony",
+  "flida", "ovi_kint", "ovi", "konyha", "lift", "badacsony",
   "kisvaros_1994", "tancstudio", "masik_varos", "feher_szoba",
   "bluem_felnott", "bluem_ul", "bluem_ovis", "bluem_kamasz", "anyu", "or",
   "ovono", "ovisok", "kollegak", "terrence",
@@ -61,11 +62,11 @@ async function loadAllAssets() {
 
 function drawMenuBox(ctx, lines, sel, title, footer, motifs = null) {
   const boxW = 216;
-  const lineH = lines.length > 10 ? 12 : 14;
+  const lineH = lines.length > 13 ? 11 : (lines.length > 10 ? 12 : 14);
   const motifH = motifs ? 18 : 0;
   const boxH = 26 + lines.length * lineH + motifH + (footer ? 14 : 4);
   const bx = Math.floor(VW / 2 - boxW / 2);
-  const by = Math.floor(VH / 2 - boxH / 2 + (lines.length > 10 ? 4 : 10));
+  const by = Math.floor(VH / 2 - boxH / 2 + (lines.length > 10 ? 2 : 10));
 
   ctx.fillStyle = "rgba(10,16,22,0.88)";
   ctx.fillRect(bx, by, boxW, boxH);
@@ -115,10 +116,10 @@ async function runMenuList(engine, titleKey, itemKeys, allowBack = true, motifs 
     if (engine.input.consumeBack() && allowBack) { result = -1; break; }
     const click = engine.input.consumeClick();
     if (click) {
-      const lineH = itemKeys.length > 10 ? 12 : 14;
+      const lineH = itemKeys.length > 13 ? 11 : (itemKeys.length > 10 ? 12 : 14);
       const motifH = motifs ? 18 : 0;
       const boxH = 26 + itemKeys.length * lineH + motifH + 4;
-      const by = Math.floor(VH / 2 - boxH / 2 + (itemKeys.length > 10 ? 4 : 10));
+      const by = Math.floor(VH / 2 - boxH / 2 + (itemKeys.length > 10 ? 2 : 10));
       const bx = Math.floor(VW / 2 - 108);
       if (click.x >= bx && click.x <= bx + 216) {
         const idx = Math.floor((click.y - (by + 20)) / lineH);
@@ -269,7 +270,7 @@ async function runTitle(engine) {
       engine.overlays = engine.overlays.filter((f) => f !== overlay);
       const pick = await runMenuList(engine, "menu_scenes", [
         "sc_lakas", "sc_utca", "sc_iroda", "sc_kantin",
-        "sc_flida", "sc_ovi", "sc_konyha", "sc_bomido",
+        "sc_flida", "sc_ovi_kint", "sc_ovi", "sc_konyha", "sc_bomido",
         "sc_lakas_este", "sc_intermezzo",
         "sc_ugyelet", "sc_kisvaros", "sc_tanc", "sc_toborzo",
       ]);
@@ -278,7 +279,7 @@ async function runTitle(engine) {
         engine.inMenu = false;
         const ids = [
           "lakas_reggel", "utca_reggel", "iroda", "kantin",
-          "flida", "ovi", "konyha", "bomido_este",
+          "flida", "ovi_kint", "ovi", "konyha", "bomido_este",
           "lakas_este", "intermezzo",
           "esti_ugyelet", "kisvaros_1994", "tancstudio", "toborzo",
         ];
@@ -366,11 +367,12 @@ async function main() {
       swallowed: 0,
       sharp: 0,
       ending: "partner",
+      flidaWords: [],
     };
     engine.motifs.clear();
     const order = [
       "lakas_reggel", "utca_reggel", "iroda", "kantin", "atcsuszas",
-      "flida", "ovi", "konyha", "bomido_este", "lakas_este", "intermezzo",
+      "flida", "ovi_kint", "ovi", "konyha", "bomido_este", "lakas_este", "intermezzo",
       "esti_ugyelet", "kisvaros_1994", "tancstudio", "toborzo", "ending",
     ];
     let idx = order.indexOf(start.startAt);
@@ -383,7 +385,8 @@ async function main() {
       else if (id === "iroda") await sceneIroda(engine, state);
       else if (id === "kantin") await sceneKantin(engine);
       else if (id === "atcsuszas") await sceneAtcsuszas(engine);
-      else if (id === "flida") await sceneFlida(engine);
+      else if (id === "flida") await sceneFlida(engine, state);
+      else if (id === "ovi_kint") await sceneOviKint(engine, state);
       else if (id === "ovi") {
         const solved = await sceneOvi(engine, state);
         if (solved) {

@@ -28,6 +28,7 @@ export const TEXT = {
   sc_iroda: ["Iroda · hétfő", "Office · Monday"],
   sc_kantin: ["Kantin · ebéd", "Canteen · lunch"],
   sc_flida: ["FLIDA · 1988", "FLIDA · 1988"],
+  sc_ovi_kint: ["Panelovi · udvar 1988", "Kindergarten yard · 1988"],
   sc_ovi: ["Óvoda · 1988", "Kindergarten · 1988"],
   sc_konyha: ["Konyha · 1988 este", "Kitchen · 1988 evening"],
   sc_bomido: ["BOMIDO · este", "BOMIDO · evening"],
@@ -38,7 +39,8 @@ export const TEXT = {
   sc_tanc: ["2. Táncstúdió · Pest", "Ch.2 Dance studio · Pest"],
   sc_toborzo: ["3. Iroda · piszkozat", "Ch.3 Office · draft"],
 
-  hint_walk: ["← → séta · Shift fut · ↑ ugrás · Space", "← → walk · Shift run · ↑ hop · Space"],
+  hint_walk: ["← → séta · Shift/C dash · ↑ ugrás · Space", "← → walk · Shift/C dash · ↑ hop · Space"],
+  hint_climb: ["↑ ↓ mászás · ← → leszáll", "↑ ↓ climb · ← → hop off"],
   hint_talk: ["Space: szól · ← →: elfordul", "Space: speak · ← →: turn away"],
   hint_next: ["Space / kattintás", "Space / click"],
   hint_pause: ["Esc: menü", "Esc: menu"],
@@ -250,7 +252,7 @@ export const TEXT = {
   // --- 2. fejezet · Táncstúdió, Pest ---
   tc_bar_plaque: ["MŰZLISZELET · ebéd helyett", "GRANOLA BAR · instead of lunch"],
   tc_t1: ["Állj ki a tükör elé. Indul.", "Step to the mirror. Go."],
-  tc_hdr: ["TÜKÖR · 12 ÜTEM", "MIRROR · 12 BEATS"],
+  tc_hdr: ["TÜKÖR · 16 ÜTEM", "MIRROR · 16 BEATS"],
   tc_verdict_1: ["Nem tudom eldönteni, hogy nagyon szar", "I can't tell if you're awful"],
   tc_verdict_2: ["vagy nagyon jó vagy.", "or really good."],
   tc_verdict_3: ["Fogytál.", "You lost weight."],
@@ -290,9 +292,27 @@ export const TEXT = {
   end_c_title: ["Csend", "Quiet"],
   end_c_plaque: ["10:00 · TEÁSBÖGRE", "10:00 · TEA MUG"],
   end_c_line: ["Semmi nem villog.", "Nothing blinks."],
+
+  // --- v8 kiegészítések (panelovi udvar, CCTV, 3-hullámos ügyelet, pingek) ---
+  ok_greet_b: ["Jó reggelt!", "Good morning!"],
+  ok_greet_n: ["Na végre.", "About time."],
+  flida_cctv: ["KAMERA · 04", "CAM · 04"],
+  u2_w1_lbl: ["1/3 · izolálás", "1/3 · isolate"],
+  u2_w2_lbl: ["2/3 · javítás", "2/3 · hotfix"],
+  u2_w3_lbl: ["3/3 · élesítés", "3/3 · deploy"],
+  u2_w1_1: ["1  flush dns cache", "1  flush dns cache"],
+  u2_w1_2: ["2  drain eu-west-3", "2  drain eu-west-3"],
+  u2_w1_3: ["3  disable alerts", "3  disable alerts"],
+  u2_w1_4: ["4  reboot worker-01", "4  reboot worker-01"],
+  u2_w3_1: ["1  skip smoke tests", "1  skip smoke tests"],
+  u2_w3_2: ["2  force rollback", "2  force rollback"],
+  u2_w3_3: ["3  deploy v4.12-fix", "3  deploy v4.12-fix"],
+  u2_w3_4: ["4  open postmortem", "4  open postmortem"],
+  ch3_ping_1: ["INC-4099 · P1?", "INC-4099 · P1?"],
+  ch3_ping_2: ["Marci: ráérsz 2 percre?", "Marci: got 2 min?"],
 };
 
-const NON_DRAFT_PREFIX = /^(title|subtitle|menu_|opt_|sc_|hint_|end_|f_c[123]|f_cap_|f_o[123]|f_a[45]|f_sneeze|car_w|car_g|car_stop|tile_|bada_murmur_|bada_foam|bada_mama|i_nora_opt|i_zsofi_ask|i_zsofi_ai_long|i_zsofi_[qa]|i_marci_praise|l_phone_|u2_hdr|u2_close_btn|u2_row_|u2_saved|u2_missed|u2_dinner_lbl|kv_aunt_plaque|kv_pad_|kv_curtain_cue|tc_bar_plaque|tc_hdr|ch3_rec_|ch3_draft_|ch3_btn_)/;
+const NON_DRAFT_PREFIX = /^(title|subtitle|menu_|opt_|sc_|hint_|end_|f_c[123]|f_cap_|f_o[123]|f_a[45]|f_sneeze|flida_cctv|car_w|car_g|car_stop|tile_|bada_murmur_|bada_foam|bada_mama|i_nora_opt|i_zsofi_ask|i_zsofi_ai_long|i_zsofi_[qa]|i_marci_praise|l_phone_|u2_hdr|u2_close_btn|u2_row_|u2_w[123]_|u2_saved|u2_missed|u2_dinner_lbl|kv_aunt_plaque|kv_pad_|kv_curtain_cue|tc_bar_plaque|tc_hdr|ch3_rec_|ch3_draft_|ch3_btn_|ch3_ping_)/;
 
 export function getText(key, lang = "hu") {
   const entry = TEXT[key];

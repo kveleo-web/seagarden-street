@@ -33,17 +33,33 @@ function mg_sparks(ctx, list, dt) {
 }
 
 // =========================================================================
-// 1. Esti ügyelet — 16s P1 hotfix + hűlő vacsora + [ Laptop lecsukása ]
+// 1. Esti ügyelet — 3-hullámos P1 tűzoltás (18s) + hűlő vacsora + [ Laptop lecsukása ]
 // =========================================================================
+const MG_TRIAGE_WAVES = [
+  { lbl: "u2_w1_lbl", err: "ERR: auth-pool exhausted · EU-W3", rows: ["u2_w1_1", "u2_w1_2", "u2_w1_3", "u2_w1_4"], ans: 1 },
+  { lbl: "u2_w2_lbl", err: "ERR: NaN date_parse() · SLA", rows: ["u2_row_1", "u2_row_2", "u2_row_3", "u2_row_4"], ans: 1 },
+  { lbl: "u2_w3_lbl", err: "WARN: rollout canary v4.12", rows: ["u2_w3_1", "u2_w3_2", "u2_w3_3", "u2_w3_4"], ans: 2 },
+];
+const MG_TRACE_LINES = [
+  "at parseDate (auth/tok.js:114:9)",
+  "at validateSession (edge.js:88:3)",
+  "WARN pool timeout > 5000ms eu-w3",
+  "ERR 502 upstream reset by peer",
+  "retry #4 backoff=250ms fail",
+  "at handler (api/login.js:42:17)",
+];
+
 export async function openIncidentTriageScreen(engine) {
   const res = await runFullscreen(engine, {
     title: engine.t("u2_hdr"),
     hintKey: "hint_triage",
     allowBack: false,
     init: () => ({
-      timeLeft: 16.0,
+      timeLeft: 18.0,
+      wave: 0,
       wrongRow: -1,
       wrongT: 0,
+      waveFlashT: 0,
       resolved: false,
       resT: 0,
       choice: "timeout",
@@ -53,7 +69,7 @@ export async function openIncidentTriageScreen(engine) {
     }),
     onEnter: (_st, api) => {
       sound.play("alert");
-      api.say("", "INC-4082 · date-parser crash · 23:14", { isKey: false, draft: false, col: "#f0b8a8" });
+      api.say("", "INC-4082 · P1 · 23:14 · " + engine.t("u2_w1_lbl"), { isKey: false, draft: false, col: "#f0b8a8" });
     },
     update: (dt, st, api, click) => {
       st.dt = dt;
@@ -61,6 +77,7 @@ export async function openIncidentTriageScreen(engine) {
         st.wrongT = Math.max(0, st.wrongT - dt);
         if (st.wrongT === 0) st.wrongRow = -1;
       }
+      if (st.waveFlashT > 0) st.waveFlashT = Math.max(0, st.waveFlashT - dt);
 
       if (st.resolved) {
         st.resT += dt;
@@ -73,7 +90,7 @@ export async function openIncidentTriageScreen(engine) {
       st.timeLeft = Math.max(0, st.timeLeft - dt);
       st.alertTick -= dt;
       if (st.alertTick <= 0 && st.timeLeft < 7.0 && st.timeLeft > 0) {
-        st.alertTick = 1.0;
+        st.alertTick = 0.9;
         sound.play("alert");
       }
       if (st.timeLeft <= 0) {
@@ -85,25 +102,41 @@ export async function openIncidentTriageScreen(engine) {
       }
 
       const pickRow = (idx) => {
-        if (idx === 1) {
-          st.resolved = true;
-          st.choice = "patched";
-          engine.motifs.add("hotfix");
-          sound.play("combo");
-          engine.hitstop(0.06);
-          engine.flash("#6ce2a4", 0.24, 0.18);
-          api.say("", engine.t("u2_saved"), { isKey: false, draft: false, col: "#92f2bc" });
-          for (let i = 0; i < 18; i++) {
+        const w = MG_TRIAGE_WAVES[st.wave];
+        if (idx === w.ans) {
+          const ry = 72 + idx * 31 + 12;
+          for (let i = 0; i < 16; i++) {
             st.sparks.push({
               x: 200 + Math.random() * 220,
-              y: 92 + Math.random() * 14,
-              vx: (Math.random() - 0.5) * 44,
-              vy: -24 - Math.random() * 24,
-              life: 0.75,
-              maxLife: 0.75,
+              y: ry,
+              vx: (Math.random() - 0.5) * 52,
+              vy: -26 - Math.random() * 26,
+              life: 0.65,
+              maxLife: 0.65,
               col: i % 2 === 0 ? "#8cf6bc" : "#fff4d0",
               sz: 2,
             });
+          }
+          if (st.wave < 2) {
+            st.wave++;
+            st.wrongRow = -1;
+            st.waveFlashT = 0.35;
+            st.timeLeft = Math.min(18.0, st.timeLeft + 1.6);
+            sound.play("combo");
+            engine.hitstop(0.05);
+            engine.shake(1.6, 0.08);
+            engine.flash("#6ce2a4", 0.20, 0.14);
+            const nw = MG_TRIAGE_WAVES[st.wave];
+            api.say("", "INC-4082 · " + engine.t(nw.lbl), { isKey: false, draft: false, col: "#a8f4c8" });
+          } else {
+            st.resolved = true;
+            st.choice = "patched";
+            engine.motifs.add("hotfix");
+            sound.play("combo");
+            engine.hitstop(0.06);
+            engine.shake(2.0, 0.12);
+            engine.flash("#6ce2a4", 0.26, 0.20);
+            api.say("", engine.t("u2_saved"), { isKey: false, draft: false, col: "#92f2bc" });
           }
         } else {
           st.wrongRow = idx;
@@ -142,7 +175,8 @@ export async function openIncidentTriageScreen(engine) {
       }
     },
     draw: (ctx, time, st, api) => {
-      const k = st.timeLeft / 16.0;
+      const k = st.timeLeft / 18.0;
+      const w = MG_TRIAGE_WAVES[st.wave];
       // Left panel: cooling dinner plate + steam wisps + close laptop button
       ctx.fillStyle = "#18161a";
       ctx.fillRect(16, 24, 134, 184);
@@ -183,7 +217,7 @@ export async function openIncidentTriageScreen(engine) {
       ctx.fillRect(128, 94, 1, 2);
       ctx.restore();
 
-      // Steam wisps fading as plate cools!
+      // Steam wisps fading as plate cools
       if (k > 0.14) {
         ctx.save();
         ctx.globalAlpha = Math.min(0.65, k * 0.72);
@@ -212,30 +246,57 @@ export async function openIncidentTriageScreen(engine) {
         "#e6be68"
       );
 
-      // Right terminal panel: P1 incident triage
+      // Right terminal panel: 3-wave P1 incident firefight
       ctx.fillStyle = "#10161e";
       ctx.fillRect(158, 24, 306, 184);
-      ctx.strokeStyle = st.resolved && st.choice === "patched" ? "#72e4a8" : (k < 0.35 && Math.sin(time * 12) > 0 ? "#e8645a" : "#445868");
+
+      // Scrolling faint red stacktrace backdrop clipped inside terminal
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(160, 26, 302, 180);
+      ctx.clip();
+      ctx.globalAlpha = st.resolved && st.choice === "patched" ? 0.05 : 0.14;
+      const scroll = (time * 28) % 24;
+      for (let i = 0; i < 9; i++) {
+        const ly = Math.floor(24 + i * 24 - scroll);
+        drawPixelText(ctx, MG_TRACE_LINES[i % MG_TRACE_LINES.length], 168, ly, "#e86258");
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = st.resolved && st.choice === "patched"
+        ? "#72e4a8"
+        : (st.waveFlashT > 0 ? "#8cf6bc" : (k < 0.35 && Math.sin(time * 12) > 0 ? "#e8645a" : "#445868"));
       ctx.strokeRect(158.5, 24.5, 305, 183);
 
-      // Countdown bar (y: 34..46)
+      // Countdown bar (x: 168..406) + 3 wave status LEDs (x: 416, 428, 440)
       ctx.fillStyle = "#1a222c";
-      ctx.fillRect(168, 36, 286, 10);
+      ctx.fillRect(168, 36, 238, 10);
       ctx.fillStyle = st.resolved && st.choice === "patched" ? "#6ce2a4" : (k > 0.38 ? "#e6aa54" : "#e65e54");
-      ctx.fillRect(169, 37, Math.floor(284 * k), 8);
-      drawPixelText(ctx, "ERR: NaN date_parse() · SLA", 170, 52, st.resolved && st.choice === "patched" ? "#8cf4be" : "#e2988c");
+      ctx.fillRect(169, 37, Math.floor(236 * k), 8);
+      for (let i = 0; i < 3; i++) {
+        const lx = 416 + i * 13;
+        const cleared = st.resolved && st.choice === "patched" ? true : i < st.wave;
+        const cur = !st.resolved && i === st.wave;
+        ctx.fillStyle = cleared ? "#6ce2a4" : (cur ? (Math.sin(time * 10) > 0 ? "#f2cc64" : "#e06458") : "#28323e");
+        ctx.fillRect(lx, 37, 8, 8);
+        ctx.strokeStyle = cleared ? "#a8ffd0" : "#4a5c6c";
+        ctx.strokeRect(lx + 0.5, 37.5, 7, 7);
+      }
 
-      const rows = ["u2_row_1", "u2_row_2", "u2_row_3", "u2_row_4"];
+      drawPixelText(ctx, w.err, 170, 52, st.resolved && st.choice === "patched" ? "#8cf4be" : "#e2988c");
+      const waveTag = engine.t(w.lbl);
+      drawPixelText(ctx, waveTag, 452 - measureText(waveTag), 52, "#c8d6dc");
+
       for (let i = 0; i < 4; i++) {
         const ry = 72 + i * 31;
         const hov = api.isHover(168, ry, 286, 25);
         const isWrong = st.wrongRow === i;
-        const isWin = st.resolved && st.choice === "patched" && i === 1;
-        ctx.fillStyle = isWin ? "#224a38" : (isWrong ? "#4c2226" : (hov ? "#243440" : "#18222c"));
+        const isWin = st.resolved && st.choice === "patched" && i === w.ans;
+        ctx.fillStyle = isWin ? "#224a38" : (isWrong ? "#4c2226" : (hov ? "rgba(36,52,64,0.95)" : "rgba(24,34,44,0.92)"));
         ctx.fillRect(168, ry, 286, 25);
         ctx.strokeStyle = isWin ? "#80f0b4" : (isWrong ? "#e8645a" : (hov ? "#dfc076" : "#3a4c5c"));
         ctx.strokeRect(168.5, ry + 0.5, 285, 24);
-        drawPixelText(ctx, engine.t(rows[i]), 178, ry + 9, isWin ? "#d6ffe6" : (hov ? "#f8f0dc" : "#c6d2d8"));
+        drawPixelText(ctx, engine.t(w.rows[i]), 178, ry + 9, isWin ? "#d6ffe6" : (hov ? "#f8f0dc" : "#c6d2d8"));
       }
 
       if (st.sparks.length > 0) mg_sparks(ctx, st.sparks, st.dt);
@@ -381,6 +442,22 @@ export async function openCaricatureScreen(engine) {
         ctx.fillRect(94 + i * 26, 22, 4, 9);
       }
 
+      // Faint uncle silhouette guide beneath the 3 golden trace dots
+      ctx.save();
+      ctx.fillStyle = "rgba(182,166,138,0.28)";
+      ctx.fillRect(200, 62, 80, 74);
+      ctx.fillRect(184, 72, 16, 44);
+      ctx.fillRect(280, 72, 16, 44);
+      ctx.fillRect(172, 136, 136, 40);
+      ctx.strokeStyle = "rgba(150,132,106,0.42)";
+      ctx.strokeRect(190.5, 76.5, 22, 18);
+      ctx.strokeRect(268.5, 76.5, 22, 18);
+      ctx.beginPath();
+      ctx.moveTo(212, 85);
+      ctx.lineTo(268, 85);
+      ctx.stroke();
+      ctx.restore();
+
       // 3 golden trace dots
       for (let i = 0; i < MG_TRACE_DOTS.length; i++) {
         const d = MG_TRACE_DOTS[i];
@@ -390,13 +467,15 @@ export async function openCaricatureScreen(engine) {
         ctx.fillRect(d.x - r, d.y - r, r * 2, r * 2);
       }
 
-      // Graphite pencil strokes
-      ctx.strokeStyle = "#2c282e";
-      ctx.lineWidth = 2;
+      // Thickened 3px crisp graphite pencil strokes
+      ctx.strokeStyle = "#242026";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "square";
+      ctx.lineJoin = "miter";
       for (const s of st.strokes) {
         if (s.length === 1) {
-          ctx.fillStyle = "#2c282e";
-          ctx.fillRect(s[0][0] - 1, s[0][1] - 1, 2, 2);
+          ctx.fillStyle = "#242026";
+          ctx.fillRect(Math.floor(s[0][0] - 1), Math.floor(s[0][1] - 1), 3, 3);
           continue;
         }
         ctx.beginPath();
@@ -416,11 +495,11 @@ export async function openCaricatureScreen(engine) {
 }
 
 // =========================================================================
-// 3. Táncstúdió Pest — 4-sávos ritmusjáték tükörképpel (12 tiszta ütem)
+// 3. Táncstúdió Pest — 4-sávos ritmusjáték valódi Bluem sprite-tal (16 ütem)
 // =========================================================================
 const MG_LANE_CHARS = ["←", "↑", "↓", "→"];
 const MG_LANE_COLS = ["#7cb8e8", "#f2cc64", "#78d6a6", "#e88c98"];
-const MG_BEAT_PATTERN = [0, 3, 1, 2, 0, 2, 3, 1, 0, 1, 2, 3];
+const MG_BEAT_PATTERN = [0, 3, 1, 2, 0, 2, 3, 1, 0, 1, 2, 3, 2, 0, 3, 1];
 const MG_LANE_CODES = [
   ["ArrowLeft", "KeyA"],
   ["ArrowUp", "KeyW"],
@@ -428,55 +507,27 @@ const MG_LANE_CODES = [
   ["ArrowRight", "KeyD"],
 ];
 
-function mg_drawDancerPose(ctx, cx, cy, pose, hop, alpha, flipColor = false) {
-  const y = cy - hop;
+function mg_drawBluemSprite(ctx, img, cx, footY, pose, hop, alpha, mirrored = false, scale = 1.5) {
+  if (!img) return;
+  const fw = 36;
+  const fh = 64;
+  // Map dance pose (0 idle, 1 left, 2 up, 3 down, 4 right) to real bluem_felnott frames
+  const frameMap = [0, 3, 8, 9, 6];
+  const frame = frameMap[pose] ?? 0;
+  const leanX = pose === 1 ? -5 : (pose === 4 ? 5 : 0);
+  const dw = Math.round(fw * scale);
+  const dh = Math.round(fh * scale);
+  const dx = Math.floor(cx - dw / 2 + leanX);
+  const dy = Math.floor(footY - dh - hop);
   ctx.save();
+  ctx.imageSmoothingEnabled = false;
   ctx.globalAlpha = alpha;
-  const hair = flipColor ? "#7a5248" : "#6c2f24";
-  const hairHi = flipColor ? "#8f685c" : "#8c4232";
-  const top = flipColor ? "#4c6258" : "#3f5848";
-  const leg = flipColor ? "#444c5c" : "#2b3648";
-  const shoe = flipColor ? "#38383c" : "#1e1e24";
-  const skin = "#e0b89c";
-
-  const lean = pose === 1 ? -5 : (pose === 4 ? 5 : 0);
-  const armL = pose === 2 ? -18 : (pose === 1 ? -14 : 2);
-  const armR = pose === 2 ? -18 : (pose === 4 ? -14 : 2);
-  const stepL = pose === 1 ? -7 : (pose === 3 ? -3 : -2);
-  const stepR = pose === 4 ? 7 : (pose === 3 ? 3 : 2);
-
-  // Legs + tiny shoes
-  ctx.fillStyle = leg;
-  ctx.fillRect(cx - 4 + stepL, y - 24, 4, 21);
-  ctx.fillRect(cx + stepR, y - 24, 4, 21);
-  ctx.fillStyle = shoe;
-  ctx.fillRect(cx - 5 + stepL, y - 3, 6, 3);
-  ctx.fillRect(cx + stepR, y - 3, 6, 3);
-  // Flowing chestnut hair back behind shoulders
-  ctx.fillStyle = hair;
-  ctx.fillRect(cx - 7 + lean, y - 56, 14, 22);
-  // Torso (slim olive top)
-  ctx.fillStyle = top;
-  ctx.fillRect(cx - 6 + Math.round(lean * 0.5), y - 46, 12, 23);
-  // Slim arms + skin hands
-  ctx.fillStyle = top;
-  ctx.fillRect(cx - 11 + lean, y - 44 + armL, 4, 15);
-  ctx.fillRect(cx + 7 + lean, y - 44 + armR, 4, 15);
-  ctx.fillStyle = skin;
-  ctx.fillRect(cx - 11 + lean, y - 30 + armL, 4, 3);
-  ctx.fillRect(cx + 7 + lean, y - 30 + armR, 4, 3);
-  // Neck, face & chestnut crown highlight
-  ctx.fillRect(cx - 2 + lean, y - 49, 4, 4);
-  ctx.fillStyle = hair;
-  ctx.fillRect(cx - 6 + lean, y - 62, 12, 14);
-  ctx.fillStyle = hairHi;
-  ctx.fillRect(cx - 4 + lean, y - 62, 8, 3);
-  ctx.fillStyle = skin;
-  ctx.fillRect(cx - 4 + lean, y - 57, 8, 9);
-  if (!flipColor) {
-    ctx.fillStyle = "#221a18";
-    ctx.fillRect(cx - 3 + lean, y - 54, 2, 2);
-    ctx.fillRect(cx + 2 + lean, y - 54, 2, 2);
+  if (mirrored) {
+    ctx.translate(dx + dw, dy);
+    ctx.scale(-1, 1);
+    ctx.drawImage(img, frame * fw, 0, fw, fh, 0, 0, dw, dh);
+  } else {
+    ctx.drawImage(img, frame * fw, 0, fw, fh, dx, dy, dw, dh);
   }
   ctx.restore();
 }
@@ -491,11 +542,12 @@ export async function openDanceRhythmScreen(engine) {
       beatIdx: 0,
       notes: MG_BEAT_PATTERN.map((lane, i) => ({
         lane,
-        t: 1.2 + i * 0.62,
+        t: 1.1 + i * 0.52,
         judged: false,
         hit: false,
       })),
       hits: 0,
+      streak: 0,
       pose: 0,
       poseT: 0,
       hop: 0,
@@ -511,12 +563,15 @@ export async function openDanceRhythmScreen(engine) {
         st.poseT = Math.max(0, st.poseT - dt);
         if (st.poseT === 0) st.pose = 0;
       }
-      st.hop = Math.max(0, st.hop - dt * 28);
+      st.hop = Math.max(0, st.hop - dt * 34);
       for (let i = 0; i < 4; i++) st.laneFlash[i] = Math.max(0, st.laneFlash[i] - dt * 4.5);
 
-      // Play crisp background rhythm pulse on each note time
+      // Kick / snare / subtle bass groove on each beat
       while (st.beatIdx < st.notes.length && st.elapsed >= st.notes[st.beatIdx].t) {
         sound.play(st.beatIdx % 2 === 0 ? "beatKick" : "beatSnare");
+        if (st.beatIdx % 4 === 0) {
+          sound.play("pianoNote", { freq: st.beatIdx % 8 === 0 ? 110 : 130.81 });
+        }
         st.beatIdx++;
       }
 
@@ -525,28 +580,31 @@ export async function openDanceRhythmScreen(engine) {
         if (!n.judged && st.elapsed > n.t + 0.22) {
           n.judged = true;
           n.hit = false;
+          st.streak = 0;
         }
       }
 
       const pressLane = (lane) => {
         st.laneFlash[lane] = 1.0;
         st.pose = lane + 1;
-        st.poseT = 0.28;
+        st.poseT = 0.26;
         const cand = st.notes.find((n) => !n.judged && n.lane === lane && Math.abs(n.t - st.elapsed) <= 0.22);
         const lx = 224 + lane * 56 + 22;
         if (cand) {
           cand.judged = true;
           cand.hit = true;
           st.hits++;
-          st.hop = 9;
+          st.streak++;
+          st.hop = Math.min(13, 8 + st.streak * 0.6);
           sound.play("combo");
-          engine.shake(1.3, 0.06);
-          for (let i = 0; i < 10; i++) {
+          if (st.streak >= 4) engine.flash("#ffecc0", 0.12, 0.10);
+          engine.shake(st.streak >= 4 ? 1.8 : 1.2, 0.06);
+          for (let i = 0; i < 12; i++) {
             st.sparks.push({
-              x: lx + (Math.random() - 0.5) * 18,
+              x: lx + (Math.random() - 0.5) * 20,
               y: 170,
-              vx: (Math.random() - 0.5) * 48,
-              vy: -30 - Math.random() * 28,
+              vx: (Math.random() - 0.5) * 52,
+              vy: -32 - Math.random() * 28,
               life: 0.45,
               maxLife: 0.45,
               col: MG_LANE_COLS[lane],
@@ -554,6 +612,7 @@ export async function openDanceRhythmScreen(engine) {
             });
           }
         } else {
+          st.streak = 0;
           sound.play("miss");
         }
       };
@@ -585,43 +644,68 @@ export async function openDanceRhythmScreen(engine) {
         }
       }
     },
-    draw: (ctx, _t, st) => {
+    draw: (ctx, time, st) => {
       // Left mirror stage
       ctx.fillStyle = "#1a222c";
       ctx.fillRect(16, 24, 190, 184);
       ctx.fillStyle = "#2b3844";
       ctx.fillRect(28, 32, 166, 134);
-      ctx.strokeStyle = "#7a90a0";
+
+      // Sweeping combo streak spotlights behind mirror & dancer
+      if (st.streak >= 2) {
+        const beamAlpha = Math.min(0.28, 0.08 + st.streak * 0.03);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(16, 24, 190, 184);
+        ctx.clip();
+        const sw = Math.sin(time * 4.2) * 28;
+        ctx.fillStyle = st.streak >= 6 ? `rgba(255,226,132,${beamAlpha})` : `rgba(128,228,220,${beamAlpha})`;
+        ctx.beginPath();
+        ctx.moveTo(64 + sw, 24);
+        ctx.lineTo(104 + sw, 24);
+        ctx.lineTo(156, 208);
+        ctx.lineTo(18, 208);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.strokeStyle = st.streak >= 4 ? "#f2cc64" : "#7a90a0";
       ctx.strokeRect(28.5, 32.5, 165, 133);
-      // Mirror reflection drawn BEHIND the wooden barre (x: 136, y: 160)
+
+      // Real bluem_felnott mirror reflection clipped inside mirror, behind wooden barre
       ctx.save();
       ctx.beginPath();
       ctx.rect(29, 33, 164, 132);
       ctx.clip();
-      mg_drawDancerPose(ctx, 136, 160, st.pose, Math.round(st.hop * 0.8), 0.34, true);
+      mg_drawBluemSprite(ctx, engine.assets.bluem_felnott, 138, 162, st.pose, Math.round(st.hop * 0.78), 0.36, true, 1.45);
       ctx.restore();
+
       // Warm wooden barre & oak floor drawn on top of reflection
       ctx.fillStyle = "#6c4830";
-      ctx.fillRect(28, 126, 166, 4);
+      ctx.fillRect(28, 128, 166, 4);
       ctx.fillStyle = "#986a44";
-      ctx.fillRect(28, 126, 166, 1);
+      ctx.fillRect(28, 128, 166, 1);
       ctx.fillStyle = "#5c4028";
       ctx.fillRect(16, 166, 190, 42);
-      // Live foreground dancer separated left (x: 84, y: 198)
-      mg_drawDancerPose(ctx, 84, 198, st.pose, Math.round(st.hop), 1.0, false);
+      // Soft stage shadow under foreground dancer
+      ctx.fillStyle = "rgba(18,14,12,0.4)";
+      ctx.fillRect(62, 198, 40, 4);
+      // Real foreground bluem_felnott sprite separated left (x: 82, footY: 202)
+      mg_drawBluemSprite(ctx, engine.assets.bluem_felnott, 82, 202, st.pose, Math.round(st.hop), 1.0, false, 1.5);
 
       // Right 4-lane rhythm grid (x: 216..456)
       ctx.fillStyle = "#10161e";
       ctx.fillRect(216, 24, 248, 184);
-      ctx.strokeStyle = "#485a6a";
+      ctx.strokeStyle = st.streak >= 4 ? "#f2cc64" : "#485a6a";
       ctx.strokeRect(216.5, 24.5, 247, 183);
 
-      // 12 non-numeric beat dots along top
+      // 16 non-numeric beat dots along top
       for (let i = 0; i < st.notes.length; i++) {
         const n = st.notes[i];
-        const dx = 228 + i * 19;
+        const dx = 224 + i * 14.5;
         ctx.fillStyle = !n.judged ? "#283440" : (n.hit ? "#86f0b0" : "#563038");
-        ctx.fillRect(dx, 32, 11, 5);
+        ctx.fillRect(Math.floor(dx), 32, 11, 5);
       }
 
       // Lanes & hit line at y=170
@@ -642,7 +726,7 @@ export async function openDanceRhythmScreen(engine) {
 
       // Scrolling beat bars
       const hitY = 170;
-      const speed = 104; // px/sec
+      const speed = 112; // px/sec
       for (const n of st.notes) {
         if (n.judged && n.hit) continue;
         const ny = hitY - (n.t - st.elapsed) * speed;
@@ -661,11 +745,11 @@ export async function openDanceRhythmScreen(engine) {
       if (st.sparks.length > 0) mg_sparks(ctx, st.sparks, st.dt);
     },
   });
-  return res || { hits: 0, total: 12 };
+  return res || { hits: 0, total: 16 };
 }
 
 // =========================================================================
-// 4. 3. fejezet — Felmondás hold-to-send ellenállás sávval + toborzó levél
+// 4. 3. fejezet — Felmondás hold-to-send ellenállás sávval + 2 betörő ping
 // =========================================================================
 export async function openResignationScreen(engine) {
   const res = await runFullscreen(engine, {
@@ -673,12 +757,19 @@ export async function openResignationScreen(engine) {
     hintKey: "hint_fs_click",
     allowBack: false,
     init: () => ({
-      hold: 0, // 0..1.6s
+      hold: 0, // 0..1.8s
       pulseTick: 0,
       sent: false,
       sentT: 0,
+      ping1: 0, // 0 hidden, 1 active, 2 shattered
+      ping2: 0,
+      pingT1: 0,
+      pingT2: 0,
+      sparks: [],
+      dt: 0.016,
     }),
     update: (dt, st, api, click) => {
+      st.dt = dt;
       if (st.sent) {
         st.sentT += dt;
         if (st.sentT >= 0.75) api.close("send");
@@ -689,14 +780,60 @@ export async function openResignationScreen(engine) {
       const holdingKey = engine.input.keys.has("Space") || engine.input.keys.has("Enter");
       const holding = (engine.input.pointerDown && overSend) || holdingKey;
 
+      const shatterPing = (px, py, col) => {
+        sound.play("combo");
+        engine.flash("#fff4d0", 0.14, 0.10);
+        for (let i = 0; i < 16; i++) {
+          st.sparks.push({
+            x: px + Math.random() * 90,
+            y: py + Math.random() * 16,
+            vx: (Math.random() - 0.5) * 90,
+            vy: -38 - Math.random() * 44,
+            grav: 110,
+            life: 0.55,
+            maxLife: 0.55,
+            col: i % 2 === 0 ? "#ffe282" : col,
+            sz: 2,
+          });
+        }
+      };
+
       if (holding) {
-        st.hold = Math.min(1.6, st.hold + dt);
+        st.hold = Math.min(1.8, st.hold + dt);
+        const prog = st.hold / 1.8;
         st.pulseTick -= dt;
         if (st.pulseTick <= 0) {
           st.pulseTick = Math.max(0.18, 0.42 - st.hold * 0.14);
           sound.play("pulse");
         }
-        if (st.hold >= 1.6) {
+        // Interrupting work pings at 35% and 70% hold
+        if (st.ping1 === 0 && prog >= 0.35) {
+          st.ping1 = 1;
+          st.pingT1 = 0;
+          sound.play("alert");
+          engine.shake(1.8, 0.10);
+        }
+        if (st.ping1 === 1) {
+          st.pingT1 += dt;
+          if (prog >= 0.50) {
+            st.ping1 = 2;
+            shatterPing(294, 52, "#f07268");
+          }
+        }
+        if (st.ping2 === 0 && prog >= 0.70) {
+          st.ping2 = 1;
+          st.pingT2 = 0;
+          sound.play("alert");
+          engine.shake(2.2, 0.12);
+        }
+        if (st.ping2 === 1) {
+          st.pingT2 += dt;
+          if (prog >= 0.86) {
+            st.ping2 = 2;
+            shatterPing(238, 108, "#f2b864");
+          }
+        }
+        if (st.hold >= 1.8) {
           st.sent = true;
           st.sentT = 0;
           engine.motifs.add("letter");
@@ -763,8 +900,34 @@ export async function openResignationScreen(engine) {
         dy += 12;
       }
 
-      // Hold-to-send trembling button with progress bar fill!
-      const prog = st.hold / 1.6;
+      // Interrupting ping toasts (shatter into golden sparks when pushed through!)
+      if (st.ping1 === 1) {
+        const jx = Math.round(Math.sin(time * 42) * 2);
+        const lbl = engine.t("ch3_ping_1");
+        const pw = measureText(lbl) + 18;
+        ctx.fillStyle = "#481c20";
+        ctx.fillRect(450 - pw + jx, 52, pw, 18);
+        ctx.strokeStyle = "#f06c64";
+        ctx.strokeRect(450 - pw + jx + 0.5, 52.5, pw - 1, 17);
+        ctx.fillStyle = "#ff786e";
+        ctx.fillRect(450 - pw + jx + 5, 59, 4, 4);
+        drawPixelText(ctx, lbl, 450 - pw + jx + 12, 57, "#ffe4de");
+      }
+      if (st.ping2 === 1) {
+        const jx = Math.round(Math.sin(time * 46 + 1) * 2);
+        const lbl = engine.t("ch3_ping_2");
+        const pw = measureText(lbl) + 18;
+        ctx.fillStyle = "#2d281a";
+        ctx.fillRect(216 + jx, 114, pw, 18);
+        ctx.strokeStyle = "#f2c664";
+        ctx.strokeRect(216 + jx + 0.5, 114.5, pw - 1, 17);
+        ctx.fillStyle = "#ffd668";
+        ctx.fillRect(216 + jx + 5, 121, 4, 4);
+        drawPixelText(ctx, lbl, 216 + jx + 12, 119, "#fff2d0");
+      }
+
+      // Hold-to-send trembling button with progress bar fill
+      const prog = st.hold / 1.8;
       const trem = prog > 0.05 && !st.sent ? Math.round(Math.sin(time * 58) * (1 + prog * 1.5)) : 0;
       const sx = 212 + trem;
       ctx.fillStyle = st.sent ? "#26543c" : "#1c2630";
@@ -780,6 +943,8 @@ export async function openResignationScreen(engine) {
 
       mg_drawBtn(ctx, 212, 176, 114, 20, engine.t("ch3_btn_tickets"), api.isHover(212, 176, 114, 20), false, "#8a98a2");
       mg_drawBtn(ctx, 332, 176, 112, 20, engine.t("ch3_btn_putdown"), api.isHover(332, 176, 112, 20), false, "#e6be68");
+
+      if (st.sparks.length > 0) mg_sparks(ctx, st.sparks, st.dt);
     },
   });
   return res || "put_down";

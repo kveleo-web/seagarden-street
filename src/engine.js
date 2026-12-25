@@ -208,8 +208,8 @@ export function drawPixelText(ctx, str, x, y, color, scale = 1) {
 // --- Diegetic non-numeric memory motif icons (Pause & End screens — ZERO scores/XP!) ---
 const MOTIF_ORDER = [
   "piano", "cat_sketch", "perfume", "shutter_cat", "glass_echo",
-  "footer", "zsofi_ai", "flida_jar", "ovi_blocks", "bada_foam",
-  "hotfix", "caricature", "dance", "letter",
+  "footer", "zsofi_ai", "flida_jar", "rocket", "ovi_blocks",
+  "bada_foam", "hotfix", "caricature", "dance", "letter",
 ];
 const MOTIF_ICONS = {
   piano: [
@@ -284,6 +284,15 @@ const MOTIF_ICONS = {
     "1000001",
     "0111110",
   ],
+  rocket: [
+    "0001000",
+    "0011100",
+    "0111110",
+    "0101010",
+    "0111110",
+    "1101011",
+    "1001001",
+  ],
   ovi_blocks: [
     "0011100",
     "0010100",
@@ -341,7 +350,7 @@ const MOTIF_ICONS = {
 };
 
 export function drawMotifStrip(ctx, motifs, y) {
-  const gap = 13;
+  const gap = 12;
   const totalW = MOTIF_ORDER.length * 7 + (MOTIF_ORDER.length - 1) * (gap - 7);
   let x = Math.floor(VW / 2 - totalW / 2);
   for (const key of MOTIF_ORDER) {
@@ -389,6 +398,9 @@ class InputManager {
     this.justDown = false;
     this.justLeft = false;
     this.justRight = false;
+    this.justDash = false;
+    this.lastTapDir = 0;
+    this.lastTapTs = 0;
     this.turnTriggered = false;
     this.pointerX = null;
     this.pointerY = null;
@@ -411,8 +423,19 @@ class InputManager {
         if (k === "Escape" || k === "Backspace") this.justBack = true;
         if (k === "ArrowUp" || k === "KeyW") this.justUp = true;
         if (k === "ArrowDown" || k === "KeyS") this.justDown = true;
-        if (k === "ArrowLeft" || k === "KeyA") { this.justLeft = true; this.turnTriggered = true; }
-        if (k === "ArrowRight" || k === "KeyD") { this.justRight = true; this.turnTriggered = true; }
+        if (k === "KeyC") this.justDash = true;
+        if (k === "ArrowLeft" || k === "KeyA") {
+          const nowTs = performance.now();
+          if (this.lastTapDir === -1 && nowTs - this.lastTapTs < 260) this.justDash = true;
+          this.lastTapDir = -1; this.lastTapTs = nowTs;
+          this.justLeft = true; this.turnTriggered = true;
+        }
+        if (k === "ArrowRight" || k === "KeyD") {
+          const nowTs = performance.now();
+          if (this.lastTapDir === 1 && nowTs - this.lastTapTs < 260) this.justDash = true;
+          this.lastTapDir = 1; this.lastTapTs = nowTs;
+          this.justRight = true; this.turnTriggered = true;
+        }
       }
       this.keys.add(k);
     });
@@ -524,6 +547,10 @@ class InputManager {
     if (this.justRight) { this.justRight = false; return true; }
     return false;
   }
+  consumeDash() {
+    if (this.justDash) { this.justDash = false; return true; }
+    return false;
+  }
   consumeTurn() {
     if (this.turnTriggered) { this.turnTriggered = false; return true; }
     return false;
@@ -548,6 +575,7 @@ class InputManager {
     this.justDown = false;
     this.justLeft = false;
     this.justRight = false;
+    this.justDash = false;
     this.turnTriggered = false;
     this.clickRaw = false;
     this.keyQueue.length = 0;
@@ -707,6 +735,15 @@ export class Engine {
     this.flashDur = 0.16;
     this.flashCol = "#fff8dc";
     this.flashAlpha = 0;
+    this.camZoom = 1.0;
+    this.camX = VW / 2;
+    this.camY = VH / 2;
+    this.camTargetZoom = 1.0;
+    this.camTargetX = VW / 2;
+    this.camTargetY = VH / 2;
+    this.wallShadows = [];
+    this.lightPool = null;
+    this.ghosts = [];
     this.paused = false;
     this.inMenu = false;
     this.fullscreenMode = false;
@@ -734,6 +771,37 @@ export class Engine {
     this.flashT = this.flashDur;
   }
 
+  setCamera(zoom = 1.0, cx = VW / 2, cy = VH / 2) {
+    const z = Math.max(1.0, Math.min(1.18, zoom));
+    this.camTargetZoom = z;
+    this.camTargetX = Math.max(VW / (2 * z), Math.min(VW - VW / (2 * z), cx));
+    this.camTargetY = Math.max(VH / (2 * z), Math.min(VH - VH / (2 * z), cy));
+  }
+
+  addWallShadow({ actor, wallX, wallY = null, scale = 1.55, demon = 0, alpha = 0.56, flipOffset = 0 }) {
+    const ws = { actor, wallX, wallY, scale, demon, targetDemon: demon, alpha, flipOffset, visible: true };
+    this.wallShadows.push(ws);
+    return ws;
+  }
+
+  addGhost(actor, col = "#8ef0e4", life = 0.24) {
+    if (!actor || !actor.img) return;
+    this.ghosts.push({
+      img: actor.img,
+      fw: actor.fw,
+      fh: actor.fh,
+      frame: actor.frame,
+      x: actor.x,
+      y: actor.y,
+      zOff: actor.zOff || 0,
+      footOff: actor.footOff,
+      flip: actor.flip,
+      life,
+      maxLife: life,
+      col,
+    });
+  }
+
   t(key) {
     return getText(key, this.opts.lang);
   }
@@ -758,6 +826,15 @@ export class Engine {
     this.shakeAmp = 0;
     this.hitstopT = 0;
     this.flashT = 0;
+    this.camZoom = 1.0;
+    this.camX = VW / 2;
+    this.camY = VH / 2;
+    this.camTargetZoom = 1.0;
+    this.camTargetX = VW / 2;
+    this.camTargetY = VH / 2;
+    this.wallShadows = [];
+    this.lightPool = null;
+    this.ghosts = [];
     this.fullscreenMode = false;
     this.hintKey = "";
     this.hint = "";
@@ -1006,16 +1083,153 @@ export class Engine {
     ctx.restore();
   }
 
+  _drawWallShadows(ctx) {
+    if (this.wallShadows.length === 0) return;
+    if (!this._silCanvas) {
+      this._silCanvas = document.createElement("canvas");
+      this._silCanvas.width = 48;
+      this._silCanvas.height = 80;
+      this._silCtx = this._silCanvas.getContext("2d");
+      this._silCtx.imageSmoothingEnabled = false;
+    }
+    const sc = this._silCtx;
+    for (const ws of this.wallShadows) {
+      if (!ws.visible || !ws.actor || !ws.actor.visible || !ws.actor.img) continue;
+      const a = ws.actor;
+      const frame = a.blinkT > 0 && a.blinkFrame !== null ? a.blinkFrame : a.frame;
+      sc.clearRect(0, 0, 48, 80);
+      sc.globalCompositeOperation = "source-over";
+      sc.drawImage(a.img, frame * a.fw, 0, a.fw, a.fh, 6, 12, a.fw, a.fh);
+      sc.globalCompositeOperation = "source-in";
+      sc.fillStyle = "#0b0e1e";
+      sc.fillRect(0, 0, 48, 80);
+      sc.globalCompositeOperation = "source-over";
+
+      const grow = ws.scale * (1 + ws.demon * 0.42);
+      const dw = Math.round(48 * grow);
+      const dh = Math.round(80 * grow);
+      const baseX = ws.wallX !== null && ws.wallX !== undefined ? ws.wallX : a.x;
+      const baseY = ws.wallY !== null && ws.wallY !== undefined ? ws.wallY : a.y;
+      const dx = Math.floor(baseX - dw / 2 + (a.flip ? -ws.flipOffset : ws.flipOffset));
+      const dy = Math.floor(baseY - (a.fh - a.footOff + 12) * grow);
+
+      ctx.save();
+      ctx.globalAlpha = Math.min(0.82, ws.alpha + ws.demon * 0.24);
+      if (a.flip) {
+        ctx.translate(dx + dw, dy);
+        ctx.scale(-1, 1);
+        ctx.drawImage(this._silCanvas, 0, 0, 48, 80, 0, 0, dw, dh);
+      } else {
+        ctx.drawImage(this._silCanvas, 0, 0, 48, 80, dx, dy, dw, dh);
+      }
+      ctx.restore();
+
+      // Curved demon horns + elongated shadow claws growing from shadow silhouette!
+      if (ws.demon > 0.02) {
+        const pulse = 1 + Math.sin(this.time * 4.2) * 0.06;
+        const demonAmt = Math.min(1, ws.demon) * pulse;
+        const crownX = Math.floor(baseX + (a.flip ? -ws.flipOffset : ws.flipOffset));
+        const crownY = Math.floor(dy + 22 * grow);
+        ctx.save();
+        ctx.globalAlpha = Math.min(0.86, 0.35 + ws.demon * 0.52);
+        ctx.fillStyle = "#0b0e1e";
+        for (const side of [-1, 1]) {
+          for (let i = 0; i <= 14; i++) {
+            const u = i / 14;
+            if (u > demonAmt) break;
+            const x0 = side * 4 * grow, y0 = 2 * grow;
+            const x1 = side * 15 * grow, y1 = -4 * grow;
+            const x2 = side * 8 * grow, y2 = -20 * grow;
+            const qx = (1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * x1 + u * u * x2;
+            const qy = (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * y1 + u * u * y2;
+            const rad = Math.max(1, Math.round((1 - u * 0.72) * 2.6 * grow * 0.65));
+            ctx.fillRect(Math.floor(crownX + qx - rad * 0.5), Math.floor(crownY + qy - rad * 0.5), rad, rad);
+          }
+        }
+        // 3 elongated shadow fingers reaching outward
+        const dir = a.flip ? -1 : 1;
+        const handX = crownX + dir * Math.round(12 * grow);
+        const handY = crownY + Math.round(20 * grow);
+        for (let f = 0; f < 3; f++) {
+          const ang = (f - 1) * 0.28 + 0.1;
+          const len = (10 + f * 3) * grow * demonAmt;
+          for (let s = 0; s < len; s += 2) {
+            const fx = Math.floor(handX + dir * Math.cos(ang) * s);
+            const fy = Math.floor(handY + Math.sin(ang) * s);
+            ctx.fillRect(fx, fy, 2, 2);
+          }
+        }
+        ctx.restore();
+      }
+    }
+  }
+
+  _drawGhosts(ctx) {
+    for (let i = this.ghosts.length - 1; i >= 0; i--) {
+      const g = this.ghosts[i];
+      if (!g.img) continue;
+      const alpha = Math.max(0, (g.life / g.maxLife) * 0.42);
+      const drawX = Math.floor(g.x - g.fw / 2);
+      const drawY = Math.floor(g.y - (g.fh - g.footOff) - g.zOff);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      if (g.flip) {
+        ctx.translate(drawX + g.fw, drawY);
+        ctx.scale(-1, 1);
+        ctx.drawImage(g.img, g.frame * g.fw, 0, g.fw, g.fh, 0, 0, g.fw, g.fh);
+      } else {
+        ctx.drawImage(g.img, g.frame * g.fw, 0, g.fw, g.fh, drawX, drawY, g.fw, g.fh);
+      }
+      ctx.restore();
+    }
+  }
+
+  _drawStarGlint(ctx, x, y, active, time) {
+    const px = Math.floor(x);
+    const py = Math.floor(y);
+    const len = active
+      ? (Math.sin(time * 6.5) > 0 ? 6 : 5)
+      : (Math.sin(time * 2.2 + px * 0.17) > 0.62 ? 3 : 2);
+    const a = active ? 1.0 : 0.68;
+    ctx.save();
+    // Subtle dark backing shadow so glint pops over bright windows/paper too
+    ctx.fillStyle = `rgba(10,13,28,${(0.55 * a).toFixed(2)})`;
+    ctx.fillRect(px - 2, py - 1, 5, 3);
+    ctx.fillRect(px - 1, py - 2, 3, 5);
+    for (let i = 1; i <= len; i++) {
+      const ra = a * (1 - 0.72 * ((i - 1) / len));
+      ctx.fillStyle = `rgba(255,255,255,${ra.toFixed(2)})`;
+      ctx.fillRect(px + i, py, 1, 1);
+      ctx.fillRect(px - i, py, 1, 1);
+      ctx.fillRect(px, py + i, 1, 1);
+      ctx.fillRect(px, py - i, 1, 1);
+    }
+    if (active) {
+      ctx.fillStyle = "rgba(255,255,255,0.72)";
+      ctx.fillRect(px + 1, py + 1, 1, 1);
+      ctx.fillRect(px - 1, py + 1, 1, 1);
+      ctx.fillRect(px + 1, py - 1, 1, 1);
+      ctx.fillRect(px - 1, py - 1, 1, 1);
+    }
+    ctx.fillStyle = `rgba(255,255,255,${a})`;
+    ctx.fillRect(px, py, 1, 1);
+    ctx.restore();
+  }
+
   _drawBubbles(ctx) {
     const placed = [];
+    const projX = (wx) => (wx - this.camX) * this.camZoom + VW / 2;
+    const projY = (wy) => (wy - this.camY) * this.camZoom + VH / 2;
     for (const b of this.bubbles) {
       const padX = 6, padY = 5, lh = 10;
       let maxLw = 0;
       for (const l of b.lines) maxLw = Math.max(maxLw, measureText(l));
       const w = maxLw + padX * 2 + (b.draft ? 3 : 0);
       const h = b.lines.length * lh + padY * 2 - 1;
-      const ax = b.anchor ? b.anchor.x : (b.actor ? b.actor.x : VW / 2);
-      const ay = b.anchor ? b.anchor.y : (b.actor ? b.actor.y - b.actor.headH - 7 : 90);
+      const wax = b.anchor ? b.anchor.x : (b.actor ? b.actor.x : VW / 2);
+      const way = b.anchor ? b.anchor.y : (b.actor ? b.actor.y - b.actor.headH - 7 - (b.actor.zOff || 0) : 90);
+      const ax = projX(wax);
+      const ay = projY(way);
       // Cubic ease-out vertical slide-in (+3px -> 0px)
       const sk = Math.min(1, b.slideT / 0.14);
       const slideOff = Math.round((1 - (1 - Math.pow(1 - sk, 3))) * 3);
@@ -1113,6 +1327,18 @@ export class Engine {
       if (this.shakeT > 0) this.shakeT = Math.max(0, this.shakeT - dt);
       if (this.flashT > 0) this.flashT = Math.max(0, this.flashT - dt);
       if (this.hitstopT > 0) this.hitstopT = Math.max(0, this.hitstopT - dt);
+      // Smooth camera easing
+      const ck = 1 - Math.exp(-5.5 * dt);
+      this.camZoom += (this.camTargetZoom - this.camZoom) * ck;
+      this.camX += (this.camTargetX - this.camX) * ck;
+      this.camY += (this.camTargetY - this.camY) * ck;
+      for (const ws of this.wallShadows) {
+        ws.demon += (ws.targetDemon - ws.demon) * Math.min(1, dt * 2.8);
+      }
+      for (let i = this.ghosts.length - 1; i >= 0; i--) {
+        this.ghosts[i].life -= dt;
+        if (this.ghosts[i].life <= 0) this.ghosts.splice(i, 1);
+      }
     }
 
     if (!this.paused && this.hitstopT <= 0) {
@@ -1210,14 +1436,18 @@ export class Engine {
       for (const fn of this.overlays) fn(ctx, this.time, "fullscreen");
       ctx.restore();
     } else {
+      // World pass transformed by smooth camera zoom + shake
       ctx.save();
-      if (sx !== 0 || sy !== 0) ctx.translate(sx, sy);
+      ctx.translate(Math.round(VW / 2 + sx), Math.round(VH / 2 + sy));
+      ctx.scale(this.camZoom, this.camZoom);
+      ctx.translate(-Math.round(this.camX), -Math.round(this.camY));
 
       if (this.bg && this.assets[this.bg]) {
         ctx.drawImage(this.assets[this.bg], 0, 0, VW, VH);
       }
 
       if (this.caustics > 0) this._drawCaustics(ctx, this.caustics, this.time);
+      this._drawWallShadows(ctx);
       for (const fn of this.overlays) fn(ctx, this.time, "back");
 
       const sorted = [...this.actors].sort((a, b) => a.z - b.z || a.y - b.y);
@@ -1227,6 +1457,7 @@ export class Engine {
         }
       }
 
+      this._drawGhosts(ctx);
       for (const a of sorted) if (a.z < 20) this._drawActor(ctx, a);
       if (this.fg && this.assets[this.fg]) {
         ctx.drawImage(this.assets[this.fg], 0, 0, VW, VH);
@@ -1234,40 +1465,24 @@ export class Engine {
       for (const a of sorted) if (a.z >= 20) this._drawActor(ctx, a);
       for (const f of this.fx) f.draw(ctx);
 
-      // Subtle breathing 5x5 warm-amber/ivory focus brackets + bobbing down-caret on active hotspots
+      // Sharp pure-white starlight glints on interactive hotspots (Claude-inspired, upgraded!)
       for (const h of this.hotspots) {
-        if (h.active && !h.done) {
-          const pulse = 0.55 + 0.35 * Math.sin(this.time * 2.8);
-          const hx = Math.floor(h.x);
-          const hy = Math.floor(h.iy);
-          ctx.save();
-          ctx.globalAlpha = pulse;
-          ctx.fillStyle = "#181c24";
-          ctx.fillRect(hx - 3, hy - 3, 7, 7);
-          ctx.fillStyle = "#f2d896";
-          ctx.fillRect(hx - 2, hy - 2, 2, 1);
-          ctx.fillRect(hx - 2, hy - 2, 1, 2);
-          ctx.fillRect(hx + 1, hy - 2, 2, 1);
-          ctx.fillRect(hx + 2, hy - 2, 1, 2);
-          ctx.fillRect(hx - 2, hy + 2, 2, 1);
-          ctx.fillRect(hx - 2, hy + 1, 1, 2);
-          ctx.fillRect(hx + 1, hy + 2, 2, 1);
-          ctx.fillRect(hx + 2, hy + 1, 1, 2);
-          ctx.fillStyle = "#f8f0dc";
-          ctx.fillRect(hx, hy, 1, 1);
-          ctx.restore();
-
-          // Bobbing golden down-caret invite above active hotspot
-          const cy = hy - 10 + Math.round(Math.sin(this.time * 5.2) * 1.5);
-          ctx.fillStyle = "#181c24";
-          ctx.fillRect(hx - 3, cy - 1, 7, 2);
-          ctx.fillRect(hx - 2, cy + 1, 5, 1);
-          ctx.fillRect(hx - 1, cy + 2, 3, 1);
-          ctx.fillStyle = "#f6dc84";
-          ctx.fillRect(hx - 2, cy, 5, 1);
-          ctx.fillRect(hx - 1, cy + 1, 3, 1);
-          ctx.fillRect(hx, cy + 2, 1, 1);
+        if (!h.done) {
+          this._drawStarGlint(ctx, h.x, h.iy, !!h.active, this.time);
         }
+      }
+      ctx.restore();
+
+      // Atmospheric single-source light pool darkening edges gently
+      if (this.lightPool) {
+        const lp = this.lightPool;
+        const gr = ctx.createRadialGradient(lp.x, lp.y, Math.min(lp.rx, lp.ry) * 0.35, lp.x, lp.y, Math.max(lp.rx, lp.ry));
+        gr.addColorStop(0, "rgba(0,0,0,0)");
+        gr.addColorStop(1, `rgba(11,14,30,${lp.darkness ?? 0.34})`);
+        ctx.save();
+        ctx.fillStyle = gr;
+        ctx.fillRect(0, 0, VW, VH);
+        ctx.restore();
       }
 
       if (this.flicker > 0.01) {
@@ -1295,7 +1510,10 @@ export class Engine {
         ctx.restore();
       }
 
+      // Crisp screen-space bubbles (anchors projected through camera zoom) & front overlays
       this._drawBubbles(ctx);
+      ctx.save();
+      if (sx !== 0 || sy !== 0) ctx.translate(sx, sy);
       for (const fn of this.overlays) fn(ctx, this.time, "front");
       ctx.restore();
     }

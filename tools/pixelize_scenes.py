@@ -1383,11 +1383,49 @@ def main():
         os.path.join(OUT, "badacsony.png"), optimize=True
     )
 
-    # 11–14. v7 programmatic Chapter 2 & Chapter 3 scenes
-    make_kisvaros_1994().save(os.path.join(OUT, "kisvaros_1994.png"), optimize=True)
-    make_tancstudio().save(os.path.join(OUT, "tancstudio.png"), optimize=True)
-    make_masik_varos().save(os.path.join(OUT, "masik_varos.png"), optimize=True)
-    make_feher_szoba().save(os.path.join(OUT, "feher_szoba.png"), optimize=True)
+    # 11. Panelovi courtyard 1988 (gloomy slate-violet dusk, smoking chimneys, rocket climber)
+    ovi_kint_raw = fit_480x270(Image.open(find_raw(raw_dir, "scene_ovi_kint")))
+    ovi_kint_g = grade_scene(
+        ovi_kint_raw, contrast=1.18, sat=1.06,
+        shadow_tint=(-14, -8, 14), mid_mul=(0.86, 0.88, 0.96), hi_tint=(4, 2, 10), vignette=0.22,
+    )
+    ovi_kint_g = apply_radial_light(ovi_kint_g, 376, 174, 82, 72, (42, 26, -6), power=1.7)
+    quantize_clean(ovi_kint_g, 42, 4.8).save(os.path.join(OUT, "ovi_kint.png"), optimize=True)
+
+    # 12. Kisváros 1994 (warm amber corner lamp over wet cobblestones, slate-indigo twilight dusk)
+    kv_raw = fit_480x270(Image.open(find_raw(raw_dir, "scene_kisvaros")))
+    kv_g = grade_scene(
+        kv_raw, contrast=1.18, sat=1.10,
+        shadow_tint=(-14, -8, 14), mid_mul=(0.88, 0.88, 0.96), hi_tint=(10, 4, -4), vignette=0.20,
+    )
+    kv_g = apply_radial_light(kv_g, 68, 126, 118, 120, (46, 26, -4), power=1.6)
+    quantize_clean(kv_g, 44, 4.8).save(os.path.join(OUT, "kisvaros_1994.png"), optimize=True)
+
+    # 13. Pest dance studio (warm golden window beams vs cool silver-blue wall mirror)
+    tc_raw = fit_480x270(Image.open(find_raw(raw_dir, "scene_tancstudio")))
+    tc_g = grade_scene(
+        tc_raw, contrast=1.14, sat=1.08,
+        shadow_tint=(-8, -4, 8), mid_mul=(0.95, 0.94, 0.96), hi_tint=(8, 4, -4), vignette=0.14,
+    )
+    tc_g = apply_radial_light(tc_g, 116, 168, 124, 108, (28, 18, -4), power=1.6)
+    quantize_clean(tc_g, 44, 4.8).save(os.path.join(OUT, "tancstudio.png"), optimize=True)
+
+    # 14. Ending A: Másik város (crisp calm autumn morning, golden chestnuts, empty parking bay)
+    mv_raw = fit_480x270(Image.open(find_raw(raw_dir, "scene_masik_varos")))
+    mv_g = grade_scene(
+        mv_raw, contrast=1.12, sat=1.10,
+        shadow_tint=(-6, -2, 6), mid_mul=(0.98, 0.99, 1.00), hi_tint=(8, 5, -2), vignette=0.08,
+    )
+    quantize_clean(mv_g, 44, 4.5).save(os.path.join(OUT, "masik_varos.png"), optimize=True)
+
+    # 15. Ending C: Fehér szoba (serene cool-ivory daylight, single steaming tea mug)
+    fs_raw = fit_480x270(Image.open(find_raw(raw_dir, "scene_feher_szoba")))
+    fs_g = grade_scene(
+        fs_raw, contrast=1.10, sat=0.98,
+        shadow_tint=(-6, -4, 4), mid_mul=(0.96, 0.97, 0.98), hi_tint=(4, 2, -2), vignette=0.10,
+    )
+    fs_g = apply_radial_light(fs_g, 174, 170, 82, 68, (24, 16, -2), power=1.7)
+    quantize_clean(fs_g, 40, 4.4).save(os.path.join(OUT, "feher_szoba.png"), optimize=True)
 
     total = 0
     for fn in sorted(os.listdir(OUT)):

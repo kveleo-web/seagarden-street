@@ -15,6 +15,7 @@ export async function runTimingBeat(engine, opts) {
     allowTurnAway = true,
     hintKey = "hint_talk",
     wordTiles = null,    // optional array of 2-3 text keys shown as clickable szócetlik
+    onPulse = null,      // optional (isPause, interrupted) => void for wall-shadow syncing
   } = opts;
 
   let outcome = null;
@@ -85,28 +86,38 @@ export async function runTimingBeat(engine, opts) {
 
     if (!wordTiles || wordTiles.length === 0 || mode !== "child") {
       ctx.save();
-      ctx.fillStyle = "rgba(10,14,20,0.74)";
+      ctx.fillStyle = "rgba(10,14,20,0.78)";
       ctx.fillRect(barX, barY, barW, barH);
       const borderCol = inPause
         ? `rgba(242,204,108,${(0.75 + 0.25 * Math.sin(time * 7)).toFixed(2)})`
-        : (shoveT > 0 ? "rgba(226,96,96,0.9)" : "rgba(104,120,132,0.48)");
+        : (shoveT > 0 ? "rgba(226,96,96,0.92)" : "rgba(104,120,132,0.52)");
       ctx.strokeStyle = borderCol;
       ctx.strokeRect(barX + 0.5, barY + 0.5, barW - 1, barH - 1);
 
       if (inPause) {
-        // Glowing warm-ivory pause pocket with sweeping timer bar
-        const rem = Math.max(0, 1 - pauseElapsed / Math.max(0.05, pauseDur));
-        ctx.fillStyle = "rgba(242,204,108,0.22)";
+        // Glowing warm-ivory pause pocket + center sweet-spot zone + moving golden cursor
+        const prog = Math.min(1, pauseElapsed / Math.max(0.05, pauseDur));
+        const rem = Math.max(0, 1 - prog);
+        const zoneW = 58;
+        const zoneX = Math.floor(barX + barW / 2 - zoneW / 2);
+        const cursorX = Math.floor(barX + 6 + (barW - 16) * (0.5 + 0.48 * Math.sin(time * 5.2)));
+        const inSweet = cursorX >= zoneX && cursorX <= zoneX + zoneW;
+        ctx.fillStyle = "rgba(242,204,108,0.18)";
         ctx.fillRect(barX + 2, barY + 2, Math.floor((barW - 4) * rem), barH - 4);
+        ctx.fillStyle = inSweet ? "rgba(255,232,148,0.34)" : "rgba(242,204,108,0.22)";
+        ctx.fillRect(zoneX, barY + 2, zoneW, barH - 4);
         ctx.fillStyle = "#f6dc8a";
         ctx.fillRect(barX + 2, barY + barH - 3, Math.floor((barW - 4) * rem), 2);
+        // Moving golden sweet-spot cursor bar
+        ctx.fillStyle = inSweet ? "#fffdf0" : "#f6cc5e";
+        ctx.fillRect(cursorX, barY + 1, 4, barH - 2);
         const prompt = "[ Space ]";
         const pw = measureText(prompt);
-        const pulse = 0.72 + 0.28 * Math.sin(time * 8.0);
+        const pulse = 0.78 + 0.22 * Math.sin(time * 8.0);
         ctx.globalAlpha = pulse;
         drawPixelText(ctx, prompt, Math.floor(VW / 2 - pw / 2), barY + 8, "#fff2c6");
       } else {
-        // Kinetic animated vertical voice bars while speaker talks
+        // Kinetic animated voice bars + red-slate interference ticks during speech
         const bars = 32;
         const step = (barW - 16) / bars;
         const midY = barY + Math.floor(barH / 2);
@@ -114,30 +125,49 @@ export async function runTimingBeat(engine, opts) {
           const amp = speaking
             ? Math.max(2, Math.round(3 + 6 * Math.abs(Math.sin(time * 11 + i * 0.65) * Math.cos(time * 5.2 - i * 0.25))))
             : 1;
-          ctx.fillStyle = shoveT > 0 ? "#e06c6c" : (speaking ? "#8ca2b4" : "#4a5866");
+          const isTick = speaking && ((i + Math.floor(time * 9)) % 7 === 0);
+          ctx.fillStyle = shoveT > 0 ? "#e06c6c" : (isTick ? "#9e5e64" : (speaking ? "#8ca2b4" : "#4a5866"));
           ctx.fillRect(Math.floor(barX + 8 + i * step), midY - Math.floor(amp / 2), 4, amp);
+        }
+        // Subtle red-slate interference tick marks along top/bottom rail while speaking
+        if (speaking) {
+          ctx.fillStyle = shoveT > 0 ? "rgba(232,102,102,0.85)" : "rgba(176,102,110,0.48)";
+          for (let i = 0; i < 6; i++) {
+            const tx = Math.floor(barX + 18 + ((time * 42 + i * 44) % (barW - 36)));
+            ctx.fillRect(tx, barY + 1, 2, 3);
+            ctx.fillRect(barX + barW - (tx - barX) - 2, barY + barH - 4, 2, 3);
+          }
         }
       }
       ctx.restore();
       return;
     }
 
-    // Child word-tiles (szócetlik) tray with integrated sweep progress during pause
+    // Child word-tiles (szócetlik) tray with integrated sweep progress & moving golden cursor during pause
     const targetLift = inPause ? 1 : 0;
     liftAnim += (targetLift - liftAnim) * 0.24;
     const layout = computeTileRects();
     const { trayX, trayY, trayW, items } = layout;
 
     ctx.save();
-    ctx.fillStyle = "rgba(10,14,20,0.72)";
+    ctx.fillStyle = "rgba(10,14,20,0.74)";
     ctx.fillRect(trayX, trayY, trayW, 29);
-    ctx.strokeStyle = inPause ? "rgba(242,204,108,0.72)" : (shoveT > 0 ? "rgba(226,96,96,0.85)" : "rgba(104,116,126,0.34)");
+    ctx.strokeStyle = inPause ? "rgba(242,204,108,0.78)" : (shoveT > 0 ? "rgba(226,96,96,0.88)" : "rgba(104,116,126,0.36)");
     ctx.strokeRect(trayX + 0.5, trayY + 0.5, trayW - 1, 28);
 
     if (inPause) {
       const rem = Math.max(0, 1 - pauseElapsed / Math.max(0.05, pauseDur));
-      ctx.fillStyle = "rgba(242,204,108,0.55)";
+      ctx.fillStyle = "rgba(242,204,108,0.52)";
       ctx.fillRect(trayX + 2, trayY + 26, Math.floor((trayW - 4) * rem), 2);
+      const curX = Math.floor(trayX + 4 + (trayW - 12) * (0.5 + 0.48 * Math.sin(time * 5.0)));
+      ctx.fillStyle = "#fff8dc";
+      ctx.fillRect(curX, trayY + 24, 5, 4);
+    } else if (speaking) {
+      ctx.fillStyle = shoveT > 0 ? "rgba(232,102,102,0.78)" : "rgba(168,98,106,0.42)";
+      for (let i = 0; i < 5; i++) {
+        const tx = Math.floor(trayX + 12 + ((time * 36 + i * 52) % Math.max(24, trayW - 24)));
+        ctx.fillRect(tx, trayY + 26, 4, 2);
+      }
     }
 
     const alpha = 0.44 + liftAnim * 0.56;
@@ -182,6 +212,7 @@ export async function runTimingBeat(engine, opts) {
     inPause = true;
     pauseElapsed = 0;
     pauseDur = sec;
+    if (onPulse) onPulse(true, false);
     while (pauseElapsed < sec && !outcome) {
       const dt = await engine.nextFrame();
       pauseElapsed += dt;
@@ -194,7 +225,9 @@ export async function runTimingBeat(engine, opts) {
       const acted = engine.input.consumeAction();
       if (acted || (clk && (hitAnyTile(clk) || clk.y >= 210 || !wordTiles))) {
         sound.play("combo");
-        engine.flash("#fff4d0", 0.16, 0.14);
+        engine.hitstop(0.05);
+        engine.shake(1.8, 0.09);
+        engine.flash("#fff4d0", 0.18, 0.14);
         outcome = "spoke";
         break;
       }
@@ -208,6 +241,7 @@ export async function runTimingBeat(engine, opts) {
       speaking = true;
       speaker = s.actor;
       interruptedThisLine = false;
+      if (onPulse) onPulse(false, false);
       const p = engine.sayHandle(s.actor, s.key, { auto: s.hold ?? 0.6, skippable: false });
       while (!p.done && !outcome) {
         await engine.nextFrame();
@@ -222,6 +256,7 @@ export async function runTimingBeat(engine, opts) {
         if (acted || clk) {
           engine.shake(3, 0.14);
           sound.play("miss");
+          if (onPulse) onPulse(false, true);
           if (mode === "adult") {
             p.cancel();
             engine.clearBubbles();

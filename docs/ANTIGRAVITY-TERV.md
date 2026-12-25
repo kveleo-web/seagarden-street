@@ -61,6 +61,29 @@ A zsúfolt palakék liftből (meleg arany rántotthúsos dobozzal) vízszintes a
   - **Csend (`feher_szoba.png`):** ha nem küldte el és többször lenyelte (`swallowed >= 4`) → világos csendes szoba, egyedül egy gőzölgő teásbögre az éjjeliszekrényen.
   - A számok és pontszám nélküli emlék-csík 14 ikonra bővült (`hotfix`, `caricature`, `dance`, `letter`).
 
+## 2e. Egységes látvány, akció, dinamika és kimondatlan démon-árnyak (v8)
+
+- **Egységes festői 480×270 hátterek (`tools/pixelize_scenes.py`):** 5 új, szöveg és alak nélküli generált alaplemez egységesítette a korai és késői fejezeteket (`ovi_kint.png`, `kisvaros_1994.png`, `tancstudio.png`, `masik_varos.png`, `feher_szoba.png`) — fekete kontúr és gömb-lombú fák nélkül, sötét indigó árnyalatokkal és egyfényforrásos megvilágítással.
+- **Kinetikus mozgás, kamera és jelzők (`src/engine.js`, `src/audio.js`, `src/scenes.js`):**
+  - `Shift` koppintás / `C` / dupla `← →` **dash** kitörés (`2,8×` sebesség, `0,18 mp`, `dash` hang, 3 elhalványuló szellem-utóképpel).
+  - Sima **kamera-közelítés** (`setCamera`) a feszült ritmus-párbajoknál és a rakéta tetején.
+  - Sárga zárójelek helyett éles, tiszta fehér **csillagfény-jelzők** (`_drawStarGlint`) minden aktív tárgyon, sötét alátámasztással.
+  - Új szintetizált hangok: `dash`, `electric`, `climb`, `demonLow`.
+- **Kimondatlan szarvas démon-árnyak és környezeti gegek (`src/engine.js`, `src/scenes.js`, `src/fullscreen.js`, `src/chapters23.js`):**
+  - **Utcai lámpa (`utca_plaza`):** berúgható öntöttvas lámpaoszlop (`x=140`) `electric` szikrával, rövid utcai áramszünettel és visszavillanó fénnyel, valamint a redőnyből kirohanó kóbor macskával.
+  - **Iroda, Óvoda, Konyha, Kisváros, Táncstúdió:** a ritmus-párbajok alatt Marci, az óvónő, anya, a kacsintós néni és a tánctanár falárnyéka mély indigóban szarvas és hosszú ujjas démon-alakká nő (`_drawWallShadows`, `onPulse`), szünetben visszahúzódik.
+  - **Dacia 1300 határátkelő:** a viharban közeledő határőr (`border_or`) magasodó szarvas árnyéka (`demonLow`) a lámpa alá érve emberi alakká szelídül.
+  - **`FLIDA` 1988:** működő, kattintható cián **CCTV monitor** a pult fölött (élő Bluem/Anyu sziluettekkel), a pult közeli nézet felső tükrében pedig lassan közeledő őr-árnyék. A leolvasott polcfeliratok (`flidaWords`) halkan visszhangzanak az óvodában és a konyhában.
+  - **Új jelenet — Panelovi udvar (`ovi_kint`):** esős udvar mászható vas **rakétával** (`↑/↓`, `climb`, a tetején `rocket` emlék-ikon és 2,5 mp után kiszaladó, karját nyújtó anya), 3 kisüthető homoktortával és köszönős sarok-nénivel.
+  - **1987 Badacsony:** a stég alatt lassan átsikló, Bayer-ditherelt óriási halárnyék és az asztallátogatás után eltűnő bódé-sarok árny.
+- **Erősebb ritmusjátékok és minijátékok (`src/timing.js`, `src/minigames.js`):**
+  - **Ritmus-párbaj:** a szünet-ablakon ide-oda futó arany cél-kurzor, beszéd közben vöröses-palakék zavaró jelek, találatnál `hitstop` + `shake` + villanás.
+  - **Esti ügyelet (`23:14`):** 3-hullámos `INC-4082` P1 tűzoltás (`18 mp`, `1/3 izolálás` → `2/3 javítás` → `3/3 élesítés`), futó vörös stacktrace háttérrel, 3 státusz-LED-del és megkülönböztetett opciókkal.
+  - **Karikatúra vázlatfüzet:** `3 px` vastag grafitceruza és halvány bácsi-sziluett segédvonal.
+  - **Táncstúdió (`16 ütem`):** valódi `bluem_felnott` sprite + fa rúd mögötti tükörkép, dob/basszus groove és kombó-fénycsóvák.
+  - **Felmondás hold-to-send (`1,8 mp`):** 35%-nál és 70%-nál betörő munkahelyi pingek (`INC-4099 · P1?`, `Marci: ráérsz 2 percre?`), amelyek tovább nyomva tartva arany szikrákká törnek.
+- **15 emlék-ikon:** az ikon-csík kiegészült a `rocket` jelképpel.
+
 ## 3. Újraépítés
 
 ```bash
@@ -70,4 +93,3 @@ python3 tools/build_singlefile.py
 ```
 
 A kész, külső függőség nélküli játék: `dist/index.html`.
-

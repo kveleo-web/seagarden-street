@@ -648,6 +648,64 @@ class SoundEngine {
       src.connect(filt).connect(g).connect(this.master);
       src.start(now);
       src.stop(now + 0.11);
+    } else if (name === "dash") {
+      const src = this.ctx.createBufferSource();
+      src.buffer = this._noiseBuffer(0.18);
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.frequency.setValueAtTime(580, now);
+      filt.frequency.exponentialRampToValueAtTime(1650, now + 0.14);
+      filt.Q.value = 1.4;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.11, now + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      src.connect(filt).connect(g).connect(this.master);
+      src.start(now);
+      src.stop(now + 0.18);
+    } else if (name === "electric") {
+      for (let i = 0; i < 3; i++) {
+        const t = now + i * 0.048 + Math.random() * 0.015;
+        const src = this.ctx.createBufferSource();
+        src.buffer = this._noiseBuffer(0.045);
+        const filt = this.ctx.createBiquadFilter();
+        filt.type = "bandpass";
+        filt.frequency.value = 1900 + i * 480;
+        filt.Q.value = 2.4;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.13, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.038);
+        src.connect(filt).connect(g).connect(this.master);
+        src.start(t);
+        src.stop(t + 0.045);
+      }
+      this._sweep(240, 58, 0.22, 0.11);
+    } else if (name === "climb") {
+      this._sweep(460 + Math.random() * 60, 290, 0.075, 0.07);
+      this._tone(880 + Math.random() * 80, 0.045, 0.03, "triangle");
+    } else if (name === "demonLow") {
+      const osc = this.ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(58, now);
+      osc.frequency.exponentialRampToValueAtTime(44, now + 0.8);
+      const osc2 = this.ctx.createOscillator();
+      osc2.type = "triangle";
+      osc2.frequency.setValueAtTime(86, now);
+      osc2.frequency.exponentialRampToValueAtTime(64, now + 0.8);
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "lowpass";
+      filt.frequency.value = 180;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.14, now + 0.14);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.82);
+      osc.connect(filt);
+      osc2.connect(filt);
+      filt.connect(g).connect(this.master);
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + 0.85);
+      osc2.stop(now + 0.85);
     }
   }
 }

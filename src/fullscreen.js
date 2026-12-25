@@ -1933,11 +1933,13 @@ export async function openFlidaCounterScreen(engine) {
       handY: -50,
       shadowX: -180,
       lastCapIdx: -1,
+      inspectT: 0,
     }),
     onEnter: (_st, api) => {
       api.say("", "f_cap_nacht", { draft: false, col: "#f0d8a0" });
     },
     update: (dt, st, api, click) => {
+      if (st.seq === 0) st.inspectT += dt;
       if (st.wobbleT > 0) {
         st.wobbleT -= dt;
         if (st.wobbleT <= 0) st.wobble = -1;
@@ -2030,6 +2032,32 @@ export async function openFlidaCounterScreen(engine) {
       // Warm glowing Austrian drugstore backdrop
       ctx.fillStyle = "#2b221e";
       ctx.fillRect(0, 18, VW, 130);
+
+      // Upper drugstore wall mirror strip with approaching guard shadow silhouette
+      ctx.fillStyle = "#24303a";
+      ctx.fillRect(18, 22, 394, 30);
+      ctx.strokeStyle = "#6c7e88";
+      ctx.strokeRect(18.5, 22.5, 393, 29);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(19, 23, 392, 28);
+      ctx.clip();
+      ctx.fillStyle = "rgba(180,212,226,0.10)";
+      for (let gx = 40; gx < 390; gx += 68) {
+        ctx.fillRect(gx, 23, 10, 28);
+      }
+      const creep = Math.min(1, st.inspectT / 9.5);
+      const gxPos = st.seq >= 3
+        ? Math.floor(220 + st.seqT * 120)
+        : Math.floor(24 + creep * 176 + Math.sin(time * 2.2) * 2);
+      const gw = Math.floor(14 + creep * 14);
+      ctx.fillStyle = st.seq >= 3 ? "rgba(8,12,22,0.78)" : `rgba(12,18,30,${(0.28 + creep * 0.44).toFixed(2)})`;
+      ctx.fillRect(gxPos, 31 - Math.floor(creep * 4), gw, 24);
+      ctx.fillRect(gxPos + Math.floor(gw * 0.25), 24 - Math.floor(creep * 2), Math.floor(gw * 0.5), 10);
+      // Faint peaked guard cap rim in mirror
+      ctx.fillRect(gxPos + Math.floor(gw * 0.15), 24 - Math.floor(creep * 2), Math.floor(gw * 0.72), 3);
+      ctx.restore();
+
       // Warm pendant spotlight cone
       ctx.save();
       ctx.fillStyle = "rgba(255,228,158,0.16)";

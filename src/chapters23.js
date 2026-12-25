@@ -104,15 +104,16 @@ export async function sceneKisvaros1994(engine, state) {
   sound.setAmbient("clock");
   engine.addFx("leaf", [{ x: 20, y: 40, w: 440, h: 160 }], 12, ["#c88e42", "#9e5c3a", "#e6b868"]);
 
-  const anyu = engine.addActor({ id: "anyu", sheet: "anyu", fw: 36, fh: 64, x: 392, y: 242, flip: true, z: 10 });
-  const aunt = engine.addActor({ id: "aunt", sheet: "ovono", fw: 36, fh: 64, x: 74, y: 242, flip: false, z: 10, blinkFrame: 2 });
+  const anyu = engine.addActor({ id: "anyu", sheet: "anyu", fw: 36, fh: 64, x: 408, y: 236, flip: true, z: 10 });
+  const aunt = engine.addActor({ id: "aunt", sheet: "ovono", fw: 36, fh: 64, x: 86, y: 236, flip: false, z: 10, blinkFrame: 2 });
+  const auntWS = engine.addWallShadow({ actor: aunt, wallX: 86, wallY: 222, scale: 1.48, demon: 0.14, alpha: 0.42 });
   const bluem = engine.addActor({
     id: "bluem_kamasz", sheet: "bluem_kamasz", fw: 36, fh: 54,
-    x: 152, y: 246, flip: false, z: 22, headH: 46, blinkFrame: 9,
+    x: 158, y: 238, flip: false, z: 22, headH: 46, blinkFrame: 9,
   });
 
-  // 3 twitching shuttered windows aligned to kisvaros_1994.png (wx-17..wx+17, y: 116..158)
-  const curtainX = [112, 236, 356];
+  // 3 twitching shuttered windows aligned to v8 kisvaros_1994.png (wx-19..wx+19, y: 151..188)
+  const curtainX = [113, 238, 342];
   let activeCurtain = 1;
   let curtainTimer = 1.6;
   let greeted = 0;
@@ -124,56 +125,67 @@ export async function sceneKisvaros1994(engine, state) {
     for (let i = 0; i < curtainX.length; i++) {
       const wx = curtainX[i];
       const open = i === activeCurtain;
-      const shift = open ? 5 + Math.round(Math.sin(time * 7) * 1) : 0;
+      const shift = open ? 6 + Math.round(Math.sin(time * 7) * 1) : 0;
 
-      // Subtle warm amber room glow peeking inside active window
+      // Sweeping amber spotlight cone + warm glow behind active curtain
       if (open) {
+        ctx.save();
+        ctx.fillStyle = "rgba(255,216,128,0.14)";
+        ctx.beginPath();
+        ctx.moveTo(wx - 14, 152);
+        ctx.lineTo(wx + 14, 152);
+        ctx.lineTo(wx + 34 + Math.sin(time * 3) * 6, 232);
+        ctx.lineTo(wx - 34 + Math.sin(time * 3) * 6, 232);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
         ctx.fillStyle = "#c89c54";
-        ctx.fillRect(wx + 2, 117, 14, 40);
-        // Subtle peeking dark silhouette head + glint behind pane
+        ctx.fillRect(wx + 1, 153, 15, 33);
         ctx.fillStyle = "#3a2e26";
-        ctx.fillRect(wx + 3, 138, 6, 10);
+        ctx.fillRect(wx + 3, 168, 6, 10);
         ctx.fillStyle = "#221a16";
-        ctx.fillRect(wx + 5, 141, 2, 2);
+        ctx.fillRect(wx + 5, 171, 2, 2);
       }
 
-      // Paired sheer ivory curtains inside panes (wx-16..wx-1 and wx+2..wx+16, y: 117..157)
+      // Paired sheer ivory curtains inside panes (wx-17..wx+17, y: 152..187)
       ctx.save();
       ctx.beginPath();
-      ctx.rect(wx - 16, 117, 33, 40);
+      ctx.rect(wx - 17, 152, 35, 35);
       ctx.clip();
-      ctx.fillStyle = "rgba(232,226,210,0.78)";
-      ctx.fillRect(wx - 16, 117, 15, 40);
-      ctx.fillRect(wx + 2 + shift, 117, 15, 40);
-      // Soft vertical curtain fold lines
-      ctx.fillStyle = "rgba(182,172,150,0.55)";
-      for (const fx of [-13, -9, -5]) ctx.fillRect(wx + fx, 117, 1, 40);
-      for (const fx of [5, 9, 13]) ctx.fillRect(wx + fx + shift, 117, 1, 40);
+      ctx.fillStyle = "rgba(232,226,210,0.72)";
+      ctx.fillRect(wx - 17, 152, 16, 35);
+      ctx.fillRect(wx + 2 + shift, 152, 16, 35);
+      ctx.fillStyle = "rgba(182,172,150,0.52)";
+      for (const fx of [-13, -9, -5]) ctx.fillRect(wx + fx, 152, 1, 35);
+      for (const fx of [5, 9, 13]) ctx.fillRect(wx + fx + shift, 152, 1, 35);
       ctx.restore();
 
       // Redraw wooden cross mullions ON TOP so curtains sit cleanly behind panes
-      ctx.fillStyle = "#4e3c30";
-      ctx.fillRect(wx - 1, 116, 3, 42);
-      ctx.fillRect(wx - 17, 134, 34, 3);
+      ctx.fillStyle = "#4a382c";
+      ctx.fillRect(wx - 1, 151, 3, 37);
+      ctx.fillRect(wx - 18, 167, 36, 3);
 
       // Subtle winking golden spark above open curtain
       if (open && Math.sin(time * 6) > 0.25) {
         ctx.fillStyle = "#ffe084";
-        ctx.fillRect(wx + 4, 106, 3, 3);
+        ctx.fillRect(wx + 3, 141, 3, 3);
       }
     }
   };
   engine.overlays.push(ch2CurtainOverlay);
 
   await engine.fadeTo(0, 0.7);
-  engine.sayHandle(null, "kv_aunt_plaque", { plaque: true, anchor: { x: 112, y: 98 }, auto: 2.3, draft: false });
+  engine.sayHandle(null, "kv_aunt_plaque", { plaque: true, anchor: { x: 112, y: 120 }, auto: 2.3, draft: false });
 
   const hotspots = [
     {
-      x: 76, iy: 178, range: 32, clickRange: 30, done: false,
+      x: 86, iy: 162, range: 32, clickRange: 30, done: false,
       onUse: async () => {
         if (auntDone) return;
         auntDone = true;
+        engine.setCamera(1.10, 118, 198);
+        auntWS.targetDemon = 0.65;
         await engine.say(aunt, "kv_aunt_1");
         const out = await runTimingBeat(engine, {
           steps: [
@@ -183,7 +195,12 @@ export async function sceneKisvaros1994(engine, state) {
           bluem,
           interruptKey: "kv_aunt_b_ok",
           mode: "child",
+          onPulse: (isPause, interrupted) => {
+            auntWS.targetDemon = interrupted ? 0.92 : (isPause ? 0.28 : 0.72);
+          },
         });
+        auntWS.targetDemon = 0.08;
+        engine.setCamera(1.0);
         if (out === "spoke" || out === "sharp") {
           ch2_inc(state, "spoken");
           await engine.say(bluem, "kv_aunt_b_ok");
@@ -196,7 +213,7 @@ export async function sceneKisvaros1994(engine, state) {
       },
     },
     {
-      x: 236, iy: 146, range: 34, done: false,
+      x: 238, iy: 168, range: 34, done: false,
       onUse: async () => {
         if (activeCurtain >= 0) {
           greeted++;
@@ -208,7 +225,7 @@ export async function sceneKisvaros1994(engine, state) {
       },
     },
     {
-      x: 392, iy: 174, range: 36, clickRange: 34, done: false,
+      x: 408, iy: 162, range: 36, clickRange: 34, done: false,
       onUse: async () => {
         if (padDone) return "__exit__";
         padDone = true;
@@ -257,26 +274,27 @@ export async function sceneTancstudio(engine, state) {
   // Standing teacher (ovono standing frames [0, 1], grounded on parquet!)
   const teacher = engine.addActor({
     id: "teacher", sheet: "ovono", fw: 36, fh: 64,
-    x: 336, y: 244, flip: true, frames: [0, 1], fps: 1.2, z: 16, blinkFrame: 2,
+    x: 342, y: 232, flip: true, frames: [0, 1], fps: 1.2, z: 16, blinkFrame: 2,
   });
+  const teacherWS = engine.addWallShadow({ actor: teacher, wallX: 342, wallY: 202, scale: 1.38, demon: 0.12, alpha: 0.42 });
   const bluem = engine.addActor({
     id: "bluem", sheet: "bluem_felnott", fw: 36, fh: 64,
-    x: 152, y: 244, flip: false, z: 22, blinkFrame: 10,
+    x: 186, y: 232, flip: false, z: 22, blinkFrame: 10,
   });
 
-  // Live mirrored reflection inside mirror glass (x: 56..424, y: 52..206), behind oak barre!
+  // Live mirrored reflection inside v8 mirror glass (x: 152..433, y: 66..202), behind wooden barre (y: 163)!
   engine.overlays.push((ctx, _t, phase) => {
     if (phase !== "back") return;
     if (!bluem.visible || !bluem.img) return;
     ctx.save();
     ctx.beginPath();
-    ctx.rect(56, 52, 368, 154);
+    ctx.rect(153, 67, 279, 134);
     ctx.clip();
     ctx.globalAlpha = 0.28;
     const renderFrame = bluem.blinkT > 0 && bluem.blinkFrame !== null ? bluem.blinkFrame : bluem.frame;
     const sx = renderFrame * bluem.fw;
     const mx = Math.floor(bluem.x - bluem.fw / 2);
-    const my = Math.floor(204 - (bluem.fh - 2) - (bluem.zOff || 0) * 0.85);
+    const my = Math.floor(200 - (bluem.fh - 2) - (bluem.zOff || 0) * 0.85);
     if (!bluem.flip) {
       ctx.translate(mx + bluem.fw, my);
       ctx.scale(-1, 1);
@@ -288,9 +306,9 @@ export async function sceneTancstudio(engine, state) {
 
     // Redraw horizontal oak ballet barre ON TOP of reflection so Bluem reflects behind it
     ctx.fillStyle = "#8a5c36";
-    ctx.fillRect(56, 162, 368, 4);
+    ctx.fillRect(152, 163, 281, 4);
     ctx.fillStyle = "#b28252";
-    ctx.fillRect(56, 162, 368, 1);
+    ctx.fillRect(152, 163, 281, 1);
   });
 
   await engine.fadeTo(0, 0.7);
@@ -298,23 +316,25 @@ export async function sceneTancstudio(engine, state) {
   let danced = false;
   const hotspots = [
     {
-      x: 444, iy: 188, range: 36, done: false,
+      x: 452, iy: 192, range: 36, done: false,
       onUse: async () => {
         sound.play("bag");
         await engine.say(null, "tc_bar_plaque", { plaque: true, anchor: { x: 404, y: 156 }, auto: 2.0, draft: false });
       },
     },
     {
-      x: 336, iy: 174, range: 44, clickRange: 42, done: false,
+      x: 342, iy: 156, range: 44, clickRange: 42, done: false,
       onUse: async () => {
         if (danced) return "__exit__";
         danced = true;
         await engine.say(teacher, "tc_t1");
         const r = await openDanceRhythmScreen(engine);
-        if (r.hits >= 6) {
+        if (r.hits >= 8) {
           sound.play("combo");
           engine.flash("#ffecc4", 0.16, 0.15);
         }
+        engine.setCamera(1.10, 290, 198);
+        teacherWS.targetDemon = 0.72;
         const out = await runTimingBeat(engine, {
           steps: [
             { type: "speak", actor: teacher, key: "tc_verdict_1", hold: 0.7 },
@@ -325,7 +345,12 @@ export async function sceneTancstudio(engine, state) {
           bluem,
           interruptKey: "tc_b_sharp",
           mode: "adult",
+          onPulse: (isPause, interrupted) => {
+            teacherWS.targetDemon = interrupted ? 0.96 : (isPause ? 0.25 : 0.78);
+          },
         });
+        teacherWS.targetDemon = 0.08;
+        engine.setCamera(1.0);
         if (out === "sharp") {
           ch2_inc(state, "sharp");
           ch2_inc(state, "spoken");
@@ -345,7 +370,7 @@ export async function sceneTancstudio(engine, state) {
     },
   ];
 
-  await explore(engine, bluem, { minX: 52, maxX: 448, speed: 50, hotspots });
+  await explore(engine, bluem, { minX: 110, maxX: 448, speed: 50, hotspots });
 }
 
 // =========================================================================
@@ -360,6 +385,7 @@ export async function sceneToborzo(engine, state) {
 
   const marci = engine.addActor({ id: "marci", sheet: "kollegak", fw: 36, fh: 64, x: 116, y: 234, flip: true, z: 10, headH: 48, shadow: false });
   marci.setTimeline([[0, 0.35, 0.14], [1, 0.18, 0.06], [0, 1.1, 0.45]]);
+  const marciWS = engine.addWallShadow({ actor: marci, wallX: 116, wallY: 204, scale: 1.4, demon: 0.25, alpha: 0.38 });
   const bluem = engine.addActor({
     id: "bluem", sheet: "bluem_felnott", fw: 36, fh: 64,
     x: 68, y: 254, flip: false, z: 22, headH: 68, blinkFrame: 10,
@@ -392,10 +418,14 @@ export async function sceneToborzo(engine, state) {
       onUse: async () => {
         if (talkedMarci) return;
         talkedMarci = true;
+        marciWS.targetDemon = 0.55;
+        engine.setCamera(1.08, 128, 198);
         await engine.say(marci, "ch3_m1");
         await engine.say(marci, "ch3_m2");
         await engine.say(marci, "ch3_m3");
         await engine.say(bluem, "ch3_b_1");
+        marciWS.targetDemon = 0.1;
+        engine.setCamera(1.0);
         hotspots[0].done = true;
       },
     },
@@ -434,18 +464,18 @@ export async function sceneEnding(engine, state) {
     engine.addFx("leaf", [{ x: 16, y: 30, w: 448, h: 170 }], 12, ["#e0b052", "#c8863c", "#f0cf7a"]);
     const bluem = engine.addActor({
       id: "bluem", sheet: "bluem_felnott", fw: 36, fh: 64,
-      x: 92, y: 224, flip: false, z: 22, blinkFrame: 10,
+      x: 136, y: 214, flip: false, z: 22, blinkFrame: 10,
     });
     engine.overlays.push((ctx, time, phase) => {
       if (phase !== "front") return;
       if (Math.sin(time * 2.5) > 0) {
-        ctx.fillStyle = "rgba(255,250,232,0.45)";
-        ctx.fillRect(170, 232, 122, 2);
+        ctx.fillStyle = "rgba(255,250,232,0.52)";
+        ctx.fillRect(132, 232, 218, 2);
       }
     });
     await engine.fadeTo(0, 0.9);
     await engine.sayHandle(null, "end_a_plaque", { plaque: true, anchor: { x: 240, y: 54 }, auto: 2.6, draft: false });
-    await engine.walkTo(bluem, 236, 42);
+    await engine.walkTo(bluem, 240, 42);
     await engine.say(null, "end_a_sign", { plaque: true, anchor: { x: 240, y: 186 }, auto: 2.0, draft: false });
     await engine.say(bluem, "end_a_b");
     await engine.wait(1.0);
@@ -453,7 +483,7 @@ export async function sceneEnding(engine, state) {
   } else if (ending === "csend") {
     engine.bg = "feher_szoba";
     sound.stopAmbient();
-    engine.addFx("steam", [{ x: 190, y: 142, w: 14, h: 26 }], 6, ["rgba(248,242,232,0.58)"]);
+    engine.addFx("steam", [{ x: 169, y: 140, w: 12, h: 20 }], 6, ["rgba(248,242,232,0.62)"]);
     engine.addFx("mote", [{ x: 180, y: 40, w: 220, h: 140 }], 10, ["#f8f0dc", "#e8dec8"]);
     await engine.fadeTo(0, 1.0, "#dce2e6");
     await engine.sayHandle(null, "end_c_plaque", { plaque: true, anchor: { x: 240, y: 54 }, auto: 2.6, draft: false });
