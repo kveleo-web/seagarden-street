@@ -1,5 +1,5 @@
 extends Jelenet
-# Ovi, másnap. Kör a szőnyegen, az óvónő a hétvégéről kérdez.
+# Ovi, másnap, őszi reggel. Kör a szőnyegen, az ablakban a nagy fa; az óvónő a hétvégéről kérdez.
 # Bluem a saját szavaiból rakja össze, amit mond (Mondat). A második mondatnál csak azok a szavak
 # vannak a fejében, amiket hallott: így ferdül ki. A harmadiknál megvannak a saját szavai, de a
 # többiek beszéde közbe-közbeszól, és kiszorítja őket. Ha helyre teszi, ez az 1. feloldás.
@@ -19,19 +19,17 @@ const ROSSZ := ["w_lopni", "w_rendor", "w_nem_szabad", "w_tolvajok", "w_loptak",
 
 func _ready() -> void:
 	super._ready()
-	hatter(load("res://art/fejezet1/ovi_terem.png"))
-	add_child(Hatas.uj("level", [Rect2(32, 76, 40, 60), Rect2(84, 76, 40, 60), Rect2(154, 76, 40, 60), Rect2(206, 76, 40, 60)], 7, [Color("9c8962"), Color("86775a"), Color("b09c70")]))
-	ovono = figura("ovono", 118, 248)
-	a = figura("ovis_a", 196, 250, true)
-	b = figura("ovis_b", 236, 246, true)
-	bluem = figura("bluem", 282, 250, true)
-	c = figura("ovis_c", 324, 247, true)
+	hatter(load("res://art/fejezet1/ovi_reggel.png"))
+	hatter(load("res://art/fejezet1/ovi_eloter.png"), 1, 8)
+	add_child(Hatas.uj("level", [Rect2(40, 118, 76, 48), Rect2(124, 118, 78, 48), Rect2(210, 118, 76, 48)], 12, [Color("c25e36"), Color("e08a2a"), Color("a44228")]))
+	add_child(Fenykeve.uj([[42, 114], [126, 200], [212, 284]], 176, 246))
+	ovono = figura("ovono", 128, 214)
+	a = figura("ovis_a", 192, 218, true)
+	b = figura("ovis_b", 240, 212, true)
+	bluem = figura("bluem", 303, 217, true)
+	c = figura("ovis_c", 350, 213, true)
 	Beall.hatterhang("ora", -6.0)
-	# közel a körhöz: az óvónőtől a szélső gyerekig fér a képbe
-	var kozep := Node2D.new()
-	kozep.position = Vector2(222, 0)
-	add_child(kozep)
-	kamerat(2.0, 200.0, kozep)
+	kamerat(1.0, 135.0, bluem)
 	_fut()
 
 func _mondja(m: Array) -> void:

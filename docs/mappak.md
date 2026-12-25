@@ -40,4 +40,5 @@
 - `game/tools/lagyit.py`: a fekete körvonalat a szomszédos szín sötétebb árnyalatára cseréli (minden új export után, a `talpra.py` után futtatandó).
 - `game/tools/kontur_nelkul.py`: a `lagyit.py` után fut, és teljesen kiveszi a körvonalat.
 - `game/scripts/szocetli.gd`: a boltban szerzett szavak papírcetlijei a kép tetején.
+- `game/scripts/fenykeve.gd`: ablakon beeső fénysávok és szálló por.
 - `game/shaders/tukor.gdshader`: tükröződés a nedves aszfalton és a bolt padlóján.

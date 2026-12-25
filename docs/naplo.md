@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – Az ovi újra: őszi reggel, nagy fa az ablakban
+
+- **Mit:** új ovis háttér: széles ablak, mögötte egy nagy őszi fa, bent hűvös félhomály, a padlón és a szőnyegen beeső reggeli fény. Elöl sötét sziluettek (fikusz, kisszékek), a fényben lassan szálló por, odakint hulló levelek. A kamera kijjebb van, a teljes terem látszik. A FLIDA-vitrin fölső polcáról is lekerült a maradék körvonal.
+- **Miért:** Virág újabb referenciái (The Rewinder, What Lies in the Multiverse, Ministry of Broadcast, The Last Door, The Drifter, Kathy Rain): egy nagy színes főszereplő a háttérben, sötét előtér, irányított fény.
+- **Nyom:** `game/art/fejezet1/ovi_reggel.png`, `ovi_eloter.png` (Pixelwright), `game/scripts/fenykeve.gd`, `game/scripts/ovi.gd`, `game/art/fejezet1/flida_vitrin.png`.
+- **Ellenőrzés:** böngészőben megnézve. Az ovis sikeres mondat gépi futtatásban végigment („nem loptunk” + „nyitva volt a teteje” → jó vég). A pláza és a kantin háttere még a régi.
+
 ## 2026-12-25 – FLIDA újra: esős este, kontúr nélkül, és a szavak
 
 - **Mit:** a FLIDA új, széles jelenet: esős utcáról lépnek be a kivilágított boltba, a nedves aszfalt és a padló tükrözi a figurákat. A körvonal kikerült minden figuráról, a tégelyekről, a vitrinről, a cégérről, a beszédről és a papírcetlikről; a formákat a színfoltok választják el. Új játékelem: amit Bluem a boltban megnéz, abból lesz egy szava, és az oviban meg otthon ezekből rakja össze a mondatát. Amit nem vett észre, annak a helyén mások szava áll („lopni”, „rendőr”). A tégelyek nézése közben az őr tükörképe közeledik az üvegben; ha odaér, anyu vesz le egyet.
