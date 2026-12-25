@@ -2,6 +2,19 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – Új autó, új konyha, és több történés a fejezetben
+
+- **Mit:**
+  - *Hátul az autóban* (új, játszható): a szélvédő az öttagú családdal, a hátsó ülésről. Akire Bluem ránéz, kivilágosodik és megszólal: anyu németül gyakorol, papa nem elégedett. A bal szélen a párás oldalablakra ujjal lehet rajzolni, aztán Bluem elalszik.
+  - *A határ:* új esti kép, a FranChia a sorompónál vár, zöldet kap, átmegy. Ez lett a címkép is.
+  - *A sarki néni* az ovi előtt: köszönni kell neki. Ha elmarad, anyu este már tudja.
+  - *A konyha:* új kép egy lámpával, piros lábassal, uborkasalátával. Az asztalon a német karácsonyi szakácskönyv, kinyitható; utána Bluem kérdez, és anyu visszakérdez: „Érdekelne ez téged egyáltalán?” A hűtőn Bluem rajza.
+  - A konyha akkor is jön, ha az oviban sikerült elmondania: ilyenkor a „Mi volt ma az oviban?” kérdésre annyit mond: „Semmi.” Az 1. feloldás ettől nem változik.
+- **Miért:** Virág: „Jöhet a konyha és az autó is, később polírozzuk az egészet, tartalmi gazdagítást kérek”. Forrás a kártyákról: a kacsintós néni, a német szakácskönyv, „érdekelne ez téged egyáltalán?”; a jegyzetből: anyu a „perfekt német”, papa nem elégedett. Minden új mondat vázlat.
+- **Nyom:** `game/art/auto/`, `game/art/fejezet1/konyha_este.png`, `szakacskonyv.png`, `neni.png`; `game/scripts/szelvedo.gd`, `para.gd`, `hatul.gd` (újak), `ablak.gd`, `auto.gd`, `ovi_kint.gd`, `otthon.gd`, `jatek.gd`, `szovegek.gd`; `game/tools/szelvedo_eso.py`, `sarki_neni.py`.
+- **Ellenőrzés:** böngészőben a kezdőképtől a plázáig géppel végigjátszva, hiba nélkül; a rajzolás, a néni és a konyha külön is. Kontrollerrel nem próbáltam.
+- **A polírozáshoz (Virág referenciái, 2026-12-25):** The Librarian és egy sötét szobás játék: sötét szélek, egy-egy fényfolt, a figura a fényben.
+
 ## 2026-12-25 – Panelovi kintről és bentről, baljós villódzás
 
 - **Mit:** új rövid jelenet az ovi előtt: szürke, esős lakótelep, kétszintes panelovi, rakétás mászóka, a játékos Bluemet az ajtóig viszi. Bent alacsony födém, neoncsövek, olajlábazat, műanyag játékok (dömper, gyűrűpiramis, pöttyös labda, búgócsiga, kacsa, vonat, kockák), az ablakban lakótelep. A napfény kikerült. A fény villódzik, amikor a FLIDÁBAN elindul az őr, amikor az oviban a többiek szavai kiszorítják Bluemét, és amikor a plázában megtorpan (3. vég).

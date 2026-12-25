@@ -18,13 +18,15 @@
   - `game/art/kantin/`: a kantinjelenet (`kantin_uj.png`, `kantin_asztal.png`, `bluem_ul_0..2.png`)..
   - `game/scenes/`, `game/scripts/`, `game/shaders/`: jelenetek, scriptek, shaderek. Az átcsúszás a `game/scripts/ablak.gd` (kantin ablaka → szélvédő, ablaktörlő). A fő jelenet a `jatek.tscn`: címkép, menü és az 1. fejezet sorrendje. A `nyitany_01.tscn` a régi, önálló nyitány-előnézet.
   - `game/tools/export_web.sh`: böngészős export artifacthoz.
-  - `game/art/fejezet1/`: az 1. fejezet hátterei (FLIDA, ovi, konyha, pláza két rétegben, az autós kép tája és kocsija külön) és figuralapjai (`*.png` + `*.tres` SpriteFrames).
+  - `game/art/fejezet1/`: az 1. fejezet hátterei (FLIDA, ovi, konyha, pláza két rétegben) és figuralapjai (`*.png` + `*.tres` SpriteFrames).
+  - `game/art/auto/`: a FranChia belülről és kívülről (szélvédő tisztán és esőben, a család hátulról, oldalablak, esti táj, határ, kocsi). Forrás: Pixelwright; az esős szélvédő: `game/tools/szelvedo_eso.py`.
   - `game/hang/`: halk, szintetizált hangok; a forrásuk a `game/tools/hangok.py`.
   - `game/scripts/mondat.gd`: a mondat-összerakás (szócetlik, mások szavai belekeverednek); `game/scripts/vitrin.gd`: a FLIDA krémes vitrinje közelről.
   - `game/tools/festo.py`: közös festőkészlet (anyag, tónus, fény, dither). `game/tools/konyha_fest.py`: az otthoni konyha.
   - `game/tools/fenyek.py`: fény és hangulat a háttereken, a `*_rajz.png` fájlokból.
   - Az 1. fejezet tíz figurája (`game/art/fejezet1/*.png`) kézi rajz a Pixelwrightban, a „Sea Garden” projekt „… (kézi)” karakterei. Exportálás png-frames-ként, a képkockák sorrendje: séta 11, állás 2, nyúlás 6 (őr és gyerekek: séta 11, állás 2).
   - `game/tools/figurak.py`: a régi csontváz-generátor, már csak mintának. Csak `--felulir` kapcsolóval ír, mert felülírná a kézi rajzokat. Az `atszinez.py`, a `formak.py` és a `fejek.py` sem kell már.
+  - `game/tools/sarki_neni.py`: a sarki néni figurája a `vevo_b` átszínezésével.
   - `game/tools/formak.py`: más sziluett a sablonfiguráknak (köpenyruha, hosszú kabát, kislányruha). `game/tools/kornyezet_javit.py`: konyhai függöny, plázaplakát.
   - `game/tools/fejek.py`: fejrészletek a sablonfigurákra (konty, sapka, kalap, copf), az `atszinez.py` után fut. `game/tools/flida_javit.py`, `game/tools/ovi_javit.py`: javítókör a hátereken, az `*_alap.png` eredetikből.
   - `game/tools/auto_esos.py`: az autós kép esős borúra festve; a naplementés eredeti: `*_naplemente.png`.

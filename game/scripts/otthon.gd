@@ -6,31 +6,77 @@ extends Jelenet
 var bluem: AnimatedSprite2D
 var anyu: AnimatedSprite2D
 
+var _kiirt := ""
+var koszont := true      # köszönt-e reggel a sarki néninek
+var csendes := false     # az oviban már sikerült elmondania: itt nincs mit helyre tenni
 var szavak: Array = []   # amit Bluem a FLIDA-ban észrevett
 
 const ROSSZ := ["w_lopni", "w_akartunk", "w_a_magyarok", "w_ilyet", "w_mit_gondolnak", "w_ovoneni", "w_tolvajok", "w_loptak"]
 
 func _ready() -> void:
-	alak_feny = Color(0.84, 0.82, 0.9)
 	super._ready()
-	hatter(load("res://art/fejezet1/otthon_konyha.png"))
-	add_child(Hatas.uj("eso", [Rect2(25, 151, 38, 34), Rect2(65, 151, 38, 34)], 10, [Color(0.6, 0.68, 0.85, 0.35)]))
-	add_child(Hatas.uj("goz", [Rect2(139, 182, 16, 13)], 9, [Color(0.95, 0.93, 0.88, 0.5)]))
-	anyu = figura("anyu", 84, 250, true)
-	bluem = figura("bluem", 440, 252, true)
-	kamerat(2.0, 204.0, bluem)
-	Beall.hatterhang("csepp", -6.0)
-	Beall.hatterhang("eso", -24.0, true)
-	hely(236, 350, func(): await mond(bluem, "h_asztal"))
-	hely(110, 150, _beszelget, true, true)
+	hatter(load("res://art/fejezet1/konyha_este.png"))
+	add_child(Hatas.uj("eso", [Rect2(48, 90, 30, 46), Rect2(82, 90, 30, 46)], 12, [Color(0.6, 0.68, 0.85, 0.4)]))
+	add_child(Hatas.uj("goz", [Rect2(168, 128, 16, 14)], 9, [Color(0.95, 0.93, 0.88, 0.4)]))
+	anyu = figura("anyu", 84, 212, true)
+	bluem = figura("bluem", 446, 213, true)
+	tukor(480.0, 214.0, 0.0, 0.3)
+	kamerat(1.0, 135.0, bluem)
+	Beall.hatterhang("csepp", -8.0)
+	Beall.hatterhang("eso", -22.0, true)
+	hely(370, 410, func(): await mond(bluem, "h_rajz"))
+	hely(298, 340, _konyv, false, true)
+	hely(244, 292, func(): await mond(bluem, "h_asztal"))
+	if "w_piros" in szavak:
+		hely(156, 206, func(): await mond(bluem, "h_labas"))
+	hely(100, 122, _beszelget, true, true)
 	_indul()
+
+# a lámpa alatt világosabbak, a sarkokban sötétebbek
+func _process(delta: float) -> void:
+	super._process(delta)
+	if bluem == null:
+		return
+	for f in [anyu, bluem]:
+		f.modulate = Color(0.7, 0.74, 0.84).lerp(Color(1.0, 0.94, 0.84), 1.0 - smoothstep(30.0, 190.0, absf(f.position.x - 288.0)))
+	if jatekos == null or _foglalt:
+		return
+	var k := "sug_jar" if bluem.position.x > 414 else ""
+	for h in helyek:
+		if not h.erint and not (h.egyszer and h.volt) and bluem.position.x >= h.x0 and bluem.position.x <= h.x1:
+			k = "sug_megnez"
+	if k != _kiirt:
+		_kiirt = k
+		sugo(k)
 
 func _indul() -> void:
 	await var_(0.5)
-	iranyit(bluem, 110, 446, 42)
-	sugo("sug_seta")
-	await var_(5.0)
+	iranyit(bluem, 104, 450, 46)
+
+# A német karácsonyi szakácskönyv: belelapoz, aztán kérdez.
+func _konyv() -> void:
 	sugo("")
+	_kiirt = ""
+	var s := Sprite2D.new()
+	s.texture = load("res://art/fejezet1/szakacskonyv.png")
+	s.position = Vector2(240, 135)
+	s.modulate = Color(1, 1, 1, 0)
+	s.z_index = -1
+	ui.add_child(s)
+	var tw := create_tween()
+	tw.tween_property(s, "modulate:a", 1.0, 0.6)
+	await tw.finished
+	sugo("sug_tovabb")
+	await var_nyomas()
+	sugo("")
+	var tw2 := create_tween()
+	tw2.tween_property(s, "modulate:a", 0.0, 0.5)
+	await tw2.finished
+	s.queue_free()
+	bluem.flip_h = true
+	await mond(bluem, "h_konyv1")
+	await mond(anyu, "h_konyv2")
+	await var_(0.9)
 
 func _mondja(m: Array) -> void:
 	await mond_szoveg(bluem, Mondat.szoveg(m))
@@ -39,7 +85,17 @@ func _beszelget() -> void:
 	elenged()
 	sugo("")
 	bluem.flip_h = true
+	if not koszont:
+		anyu.flip_h = false
+		await mond(anyu, "h_neni")
+		anyu.flip_h = true
+		await var_(0.6)
 	await mond(anyu, "h_1")
+	if csendes:
+		await mond(bluem, "h_semmi")
+		await var_(1.4)
+		vege.emit("jo")
+		return
 	var m1 := await Mondat.fut(self, bluem, ["w_elmeseltem", "w_a_boltot", "w_es", "w_odajott", "w_egy_or", "w_nem_tudom"], 14.0)
 	await _mondja(m1)
 	await mond(anyu, "h_3")

@@ -1,52 +1,85 @@
 extends Jelenet
-# Az autó kívülről: a sárga (fakó okker) FranChia átgurul a képen esős borúban, a család bent ül.
-# Az esős kép: tools/auto_esos.py (Virág, 2026-12-25); a régi naplementés: *_naplemente.png.
-# A kép 240×135-ös, kétszeres nagyításban. A kocsi egyenletesen, zökkenő nélkül hajt át, a kerekek mögött fröccsen a víz.
+# A határ kívülről: a fakó okker FranChia begördül a sorompóhoz, vár, zöldet kap, és átmegy. Bent ül az öttagú család.
+# Egyenletesen gurul, zökkenő nélkül (Virág, 2026-12-25: „ne zökkenjen”). Szöveg nincs.
+
+const MEGALL := 196.0
+const FORGO := Vector2(446, 186)
+
+var _kocsi: Sprite2D
+var _elol: Node2D
+var _csepp: Array = []
+var _zold := false
+var _sorompo := 0.0      # 0: csukva, 1: fent
 
 func _ready() -> void:
 	super._ready()
-	# esti kék táj, a kocsi színe megmarad
-	hatter(load("res://art/fejezet1/auto_taj.png"), 2).modulate = Color(0.55, 0.68, 0.95)
-	var kocsi := hatter(load("res://art/fejezet1/auto_kocsi.png"), 2, 0)
-	kocsi.modulate = Color(0.95, 0.9, 0.95)
-	add_child(Hatas.uj("eso", [Rect2(0, -4, 480, 274)], 150, [Color(0.78, 0.84, 0.82, 0.35), Color(0.9, 0.94, 0.92, 0.25), Color(0.6, 0.68, 0.66, 0.4)]))
-	Beall.hatterhang("motor", -10.0)
+	hatter(load("res://art/auto/hatar.png"))
+	_kocsi = Sprite2D.new()
+	_kocsi.texture = load("res://art/auto/franchia.png")
+	_kocsi.centered = false
+	_kocsi.position = Vector2(-170, 156)
+	_kocsi.modulate = Color(0.86, 0.84, 0.94)
+	add_child(_kocsi)
+	_elol = Node2D.new()
+	_elol.z_index = 3
+	_elol.draw.connect(_rajz)
+	add_child(_elol)
+	add_child(Hatas.uj("zapor", [Rect2(0, 0, 150, 210), Rect2(150, 0, 330, 88)], 130, [Color(0.7, 0.78, 0.95, 0.24), Color(0.82, 0.88, 1.0, 0.16)]))
+	tukor(480.0, 217.0, 0.0, 0.5)
+	Beall.hatterhang("motor", -12.0)
 	Beall.hatterhang("eso", -14.0, true)
-	_fut(kocsi)
+	_fut()
 
-# a fröccsenő víz a kerekek mögött
-var _csepp: Array = []
-var _permet: Node2D
-var _kocsi: Sprite2D
-
-func _fut(kocsi: Sprite2D) -> void:
-	_kocsi = kocsi
-	_permet = Node2D.new()
-	_permet.z_index = 1
-	_permet.draw.connect(_permet_rajz)
-	add_child(_permet)
-	kocsi.position.x = -330.0
+func _fut() -> void:
+	await var_(0.6)
 	var tw := create_tween()
-	tw.tween_property(kocsi, "position:x", 350.0, 5.6)
-	var t := 0.0
-	while tw.is_running():
-		await get_tree().process_frame
-		var dt := get_process_delta_time()
-		t += dt
-		# egyenletesen gurul, zökkenő és ugrálás nélkül (Virág, 2026-12-25: „ne zökkenjen”)
-		kocsi.position.y = 0.0
-		for kerek in [164.0, 282.0]:
-			if randf() < 0.9:
-				_csepp.append({"p": Vector2(kocsi.position.x + kerek + randf_range(-6, 2), 206.0 + kocsi.position.y), "v": Vector2(randf_range(-60, -20), randf_range(-38, -12)), "e": randf_range(0.25, 0.5)})
-		for c in _csepp:
-			c.v.y += 160.0 * dt
-			c.p += c.v * dt
-			c.e -= dt
-		_csepp = _csepp.filter(func(c): return c.e > 0.0)
-		_permet.queue_redraw()
+	tw.tween_property(_kocsi, "position:x", MEGALL, 3.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await tw.finished
+	Beall.hatterhang("motor", -20.0)
+	await var_(1.6)
+	_zold = true
+	Beall.hang("kattan", -14.0, 0.8)
+	await var_(0.4)
+	var tw2 := create_tween()
+	tw2.tween_property(self, "_sorompo", 1.0, 1.5).set_trans(Tween.TRANS_SINE)
+	await tw2.finished
+	Beall.hatterhang("motor", -11.0)
+	var tw3 := create_tween()
+	tw3.tween_property(_kocsi, "position:x", 520.0, 3.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	await var_(2.8)
 	vege.emit(null)
 
-func _permet_rajz() -> void:
+var _elozo := 0.0
+func _process(dt: float) -> void:
+	super._process(dt)
+	var v := (_kocsi.position.x - _elozo) / maxf(dt, 0.001)
+	_elozo = _kocsi.position.x
+	if v > 20.0:
+		for kerek in [28.0, 118.0]:
+			if randf() < 0.7:
+				_csepp.append({"p": _kocsi.position + Vector2(kerek, 58), "v": Vector2(randf_range(-46, -14), randf_range(-30, -10)), "e": randf_range(0.2, 0.45)})
 	for c in _csepp:
-		var a: float = clamp(c.e * 2.0, 0.0, 0.6)
-		_permet.draw_rect(Rect2(c.p.round(), Vector2(1, 1)), Color(0.82, 0.88, 0.86, a))
+		c.v.y += 160.0 * dt
+		c.p += c.v * dt
+		c.e -= dt
+	_csepp = _csepp.filter(func(c): return c.e > 0.0)
+	_elol.queue_redraw()
+
+func _rajz() -> void:
+	# lámpa: a pirosból zöld
+	if _zold:
+		_elol.draw_rect(Rect2(417, 137, 8, 8), Color("2e2230"))
+		_elol.draw_rect(Rect2(419, 147, 5, 7), Color("62a052"))
+		_elol.draw_rect(Rect2(418, 148, 7, 5), Color("62a052"))
+		_elol.draw_rect(Rect2(420, 148, 2, 2), Color("d8e8c4"))
+	# sorompó: piros-fehér kar, egész pixelekből
+	_elol.draw_rect(Rect2(443, 184, 7, 32), Color("4a4e62"))
+	_elol.draw_rect(Rect2(443, 184, 1, 32), Color("7c8094"))
+	var a := PI - _sorompo * PI * 0.47
+	var dir := Vector2(cos(a), -sin(a))
+	for i in range(0, 76):
+		var p := (FORGO + dir * float(i)).round()
+		_elol.draw_rect(Rect2(p.x - 1, p.y - 1, 3, 3), Color("e0303c") if (i / 11) % 2 == 0 else Color("dfe9e2"))
+	_elol.draw_rect(Rect2(FORGO.x - 3, FORGO.y - 3, 7, 7), Color("30354c"))
+	for c in _csepp:
+		_elol.draw_rect(Rect2(c.p.round(), Vector2(1, 1)), Color(0.75, 0.84, 0.95, clampf(c.e * 2.0, 0.0, 0.6)))

@@ -1,6 +1,6 @@
 extends Node
 # A demó gyökere: címkép, menü, szünet, és az 1. fejezet sorrendje.
-# kantin -> átcsúszás -> az autó kívülről -> FLIDA -> ovi -> (otthon) -> ma, a plázában -> vége.
+# kantin -> átcsúszás -> hátul az autóban -> a határ -> FLIDA -> az ovi előtt -> ovi -> otthon -> ma, a plázában -> vége.
 # Esc / B: szünetmenü. „Vissza a címképhez”: újratölti a jelenetet.
 
 const KANTIN := preload("res://scenes/kantin_01.tscn")
@@ -38,7 +38,11 @@ func _ready() -> void:
 			_menu.visible = false
 			var n = _uj(p[0])
 			if p.size() > 1:
-				if "szavak" in n:
+				if p[1] == "csendes":
+					n.csendes = true
+				elif p[1] == "nemkoszont":
+					n.koszont = false
+				elif "szavak" in n:
 					n.szavak = Array(p[1].split(","))
 				else:
 					n.feloldas = int(p[1])
@@ -50,8 +54,8 @@ func _ready() -> void:
 func _cimkep() -> void:
 	_cim = Node2D.new()
 	_szin.add_child(_cim)
-	var t := Sprite2D.new(); t.texture = load("res://art/fejezet1/auto_taj.png"); t.centered = false; t.scale = Vector2(2, 2); _cim.add_child(t)
-	var k := Sprite2D.new(); k.texture = load("res://art/fejezet1/auto_kocsi.png"); k.centered = false; k.scale = Vector2(2, 2); _cim.add_child(k)
+	var t := Sprite2D.new(); t.texture = load("res://art/auto/hatar.png"); t.centered = false; _cim.add_child(t)
+	var k := Sprite2D.new(); k.texture = load("res://art/auto/franchia.png"); k.centered = false; k.position = Vector2(168, 156); k.modulate = Color(0.86, 0.84, 0.94); _cim.add_child(k)
 	var r := ColorRect.new(); r.color = Color(0.03, 0.03, 0.06, 0.35); r.size = Vector2(480, 270); r.mouse_filter = Control.MOUSE_FILTER_IGNORE; _cim.add_child(r)
 	_menu.nyit("cim")
 	Beall.hatterhang("motor", -18.0)
@@ -108,21 +112,29 @@ func _fejezet() -> void:
 	a.kantin = k
 	_szin.add_child(a)
 	await a.vege
-	await _sotetit(1.4)
+	# ugyanaz a kép megy tovább, elsötétülés nélkül
+	var hatul = _uj("hatul")
+	hatul.szel = a.szel
+	_szin.add_child(hatul)
 	a.queue_free()
 	k.queue_free()
+	await hatul.vege
+	await _sotetit(0.3)
+	hatul.queue_free()
 	Beall.csend()
 	await _jelenet(_uj("auto"))
 	var szavak: Array = await _jelenet(_uj("flida"))
 	var feloldas := 1
-	await _jelenet(_uj("ovi_kint"))
+	var koszont: bool = await _jelenet(_uj("ovi_kint"))
 	var o = _uj("ovi")
 	o.szavak = szavak
 	var ovi = await _jelenet(o)
+	var h = _uj("otthon")
+	h.szavak = szavak
+	h.koszont = koszont
+	h.csendes = ovi == "jo"
+	var otthon = await _jelenet(h)
 	if ovi != "jo":
-		var h = _uj("otthon")
-		h.szavak = szavak
-		var otthon = await _jelenet(h)
 		feloldas = 2 if otthon == "jo" else 3
 	var j = _uj("jelen")
 	j.feloldas = feloldas
