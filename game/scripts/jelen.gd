@@ -19,6 +19,7 @@ func _ready() -> void:
 	_cso = Villodzas.uj([Rect2(361, 62, 88, 19)], Rect2(236, 56, 344, 214), 0.16)
 	add_child(_cso)
 	add_child(Neon.uj(Rect2(362, 63, 86, 17), Color("ff5a48"), 0.12))
+	fenyforras([[Vector2(405, 140), 260.0, Color(1.0, 0.72, 0.62, 0.95)], [Vector2(198, 122), 90.0, Color(1.0, 0.78, 0.46, 0.7)], [Vector2(680, 140), 150.0, Color(1.0, 0.58, 0.5, 0.8)]])      # a BOMIDO kirakata, állólámpa, naplemente az ajtóban
 	legkor({"feny": Vector2(405, 150), "sugar": Vector2(330, 170), "sotet": 0.6, "por": 0.4}, 720.0)
 	kamerat(1.0, 135.0, bluem, 720)
 	Beall.hatterhang("plaza", -6.0)

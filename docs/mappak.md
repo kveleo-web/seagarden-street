@@ -60,3 +60,11 @@
 - `game/tools/szendvics.py`: nagyi keze és a szendvics egy képen, egészben és megharapva (`game/art/auto/nagyi_kez*.png`).
 - `game/art/fejezet1/uborka_tal.png`, `uborka_szeletek.png`, `villa.png`: az uborkás tányér. `homoksuti.png`, `szendvics_asztalon.png`: apró tárgyak.
 - `game/art/intermezzo/rantott_hus.png`, `hal_papiron.png`, `kovaszos.png`, `korso_felulrol.png`, `game/tools/hal.py`: a lift és a halasbódé ételei. `game/shaders/arany.gdshader`: az asztalt elöntő napfény.
+
+- `game/scripts/homokvar.gd`: homokvár egyedül, belső nézetből. `game/art/intermezzo/homokvar.png`, `homok_targyak.png`: a strand és a szerszámok.
+- `game/art/fejezet2/`: a nyaraló, a holmik, a kirakó és a kifestő képe, a puszta, a pónik (Pixelwright, azonos nevű sprite-ok).
+- `game/scripts/nyaralo.gd`, `puszta.gd`, `nemet.gd`: a 2. fejezet jelenetei. `kozeli.gd`: a nyaraló közelképei.
+- `game/scripts/akado.gd`: az elakadó mondat. `game/scripts/tuske.gd`: a Bluemen maradó fehér pont.
+- `game/scripts/targy.gd`, `rajz.gd`, `mutatvany.gd`, `piszka.gd`: megpiszkálható apróságok, sétálós és álló jelenetekben.
+- `game/shaders/elfeny.gdshader`: élfény a fényforrás felőli szélen; a jelenetek a `fenyforras()` hívással adják meg a fényeket (`jelenet.gd`).
+- `docs/fejezetek/04-otletek-kirakat.md`: közös ötletelés a 3. fejezethez.

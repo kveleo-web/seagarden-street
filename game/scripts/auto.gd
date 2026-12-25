@@ -39,8 +39,10 @@ func _ready() -> void:
 	_elol.draw.connect(_rajz)
 	add_child(_elol)
 	add_child(Hatas.uj("zapor", [Rect2(0, 0, 150, 210), Rect2(150, 0, 330, 88)], 130, [Color(0.7, 0.78, 0.95, 0.24), Color(0.82, 0.88, 1.0, 0.16)]))
+	fenyforras([[Vector2(80, 98), 150.0, Color(1.0, 0.93, 0.74, 0.75)], [Vector2(240, 90), 170.0, Color(0.7, 0.88, 1.0, 0.7)], [Vector2(362, 145), 110.0, Color(1.0, 0.86, 0.55, 0.8)]])      # utcalámpa, tető alatti csövek, az őrbódé ablaka
 	_legkor = legkor({"feny": Vector2(330, 150), "sugar": Vector2(280, 170), "sotet": 0.5, "kod": Vector2(160, 210), "kod_ero": 0.7, "kod_szin": Color(0.42, 0.48, 0.66)})
 	tukor(480.0, 217.0, 0.0, 0.5)
+	_apro()
 	Beall.hatterhang("motor", -12.0)
 	Beall.hatterhang("eso", -14.0, true)
 	_fut()
@@ -124,6 +126,26 @@ func _lepes(f: Node) -> void:
 		_kocsi.position.y = 157
 		await var_(0.08)
 		_kocsi.position.y = 156
+
+# apróságok, amíg várnak: tábla, tócsák, és szempár a fák között
+func _apro() -> void:
+	var p := Piszka.uj(self)
+	var kep := "res://art/auto/hatar.png"
+	var tabla := Targy.uj(self, kep, Rect2(92, 138, 34, 21), [[Rect2(126, 138, 33, 21), Vector2(92, 138)]], PackedVector2Array(), -9)
+	p.be(Rect2(92, 138, 34, 20), func():
+		tabla.lok(3.0, 7.0)
+		Beall.hang("kattan", -8.0, 0.4), 2.5)
+	for x in [26, 246]:
+		p.be(Rect2(x, 221 if x < 100 else 235, 54, 10), func():
+			Beall.hang("csepp", -4.0, 0.7)
+			Mutatvany.szor(self, 4, 34, Rect2(x + 10, 226 if x < 100 else 238, 34, 3), Vector2(-40, 40), Vector2(-80, -24), 220.0, 0.8, [Color("7c8fae"), Color("b2c0d8")]), 1.0)
+	p.be(Rect2(90, 172, 40, 14), func():      # a szempár a fák között
+		Beall.hang("eso", -8.0, 2.0)
+		var r := Rajz.uj(self, -8, func(r: Rajz):
+			var x := 112.0 - r.t * 46.0
+			var y := 199.0 - maxf(0.0, sin(minf(r.t * 4.0, PI))) * 15.0
+			r.minta(Mutatvany.CICA[int(r.t * 9.0) % Mutatvany.CICA.size()], Vector2(roundf(x), roundf(y)), {"a": Color("07080f")}, true))
+		get_tree().create_timer(4.6, false).timeout.connect(func(): if is_instance_valid(r): r.queue_free()), 9.0)
 
 var _elozo := 0.0
 func _process(dt: float) -> void:

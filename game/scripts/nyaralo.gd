@@ -40,6 +40,12 @@ func _ready() -> void:
 	ingrid = figura("ingrid", 348, TALP)
 	heidi = figura("heidi", 446, TALP + 2, true)
 	bluem = figura("bluem_nyar", 212, TALP + 4)
+	# az asztal lába a 250. sorig ér: aki az asztalhoz megy, elé kerül, nem bele
+	var elol := PackedVector2Array([Vector2(318, 0), Vector2(372, 17)])
+	for f in [bluem, ingrid, heidi]:
+		var y: float = TALP + 4 if f == bluem else TALP
+		utvonal(f, PackedVector2Array([elol[0] + Vector2(0, y), elol[1] + Vector2(0, y)]))
+	fenyforras([[Vector2(214, 112), 330.0, Color(1.0, 0.84, 0.52, 1.0)]])      # a lemenő nap a teraszajtóban
 	legkor({"feny": Vector2(245, 150), "sugar": Vector2(290, 190), "sotet": 0.42, "por": 1.0, "por_szin": Color(1.0, 0.86, 0.6)}, 480.0, 7)
 	_m = CanvasModulate.new()
 	add_child(_m)
@@ -68,7 +74,7 @@ uniform sampler2D kep : hint_screen_texture, filter_nearest;
 uniform float elet = 0.0;
 void fragment() {
 	vec3 c = texture(kep, SCREEN_UV).rgb;
-	float s = mix(0.78, 1.0 + elet * 0.42, smoothstep(0.1, 0.75, UV.x + elet * 0.45));
+	float s = mix(0.78, 1.0 + elet * 0.28, smoothstep(0.1, 0.75, UV.x + elet * 0.45));
 	float f = dot(c, vec3(0.3, 0.59, 0.11));
 	COLOR = vec4(clamp(mix(vec3(f), c, s), 0.0, 1.0), 1.0);
 }"""
@@ -257,6 +263,7 @@ func _tok() -> void:
 func _polo() -> void:
 	await _szagol("polo")
 	await _rea(ingrid, "n_i5")
+	await mond(anyu, "n_a0", {"auto": 0.9})      # Ingrid nem érti, és odaadja
 	ingrid.play("nyul")
 	await var_(0.6)
 	bluem.sprite_frames = load(ALAK["bluem_polo"][0])

@@ -42,6 +42,7 @@ func _ready() -> void:
 		doboz.draw_rect(Rect2(223, 177, 5, 1), Color("f8b85a"))
 		doboz.draw_rect(Rect2(217, 172, 2, 9), Color("ecdeb8")))
 	add_child(doboz)
+	fenyforras([[Vector2(150, 80), 130.0, Color(0.92, 0.96, 1.0, 0.75)], [Vector2(232, 80), 130.0, Color(0.92, 0.96, 1.0, 0.75)], [Vector2(226, 176), 34.0, Color(1.0, 0.76, 0.42, 0.7)]])      # két mennyezeti cső, a doboz melege
 	legkor({"feny": Vector2(240, 130), "sugar": Vector2(190, 130), "sotet": 0.55}, 480.0, 4)
 	_goz = Node2D.new()
 	_goz.z_index = 5
@@ -111,6 +112,46 @@ func _kep(ut: String) -> Sprite2D:
 	_kozel.add_child(s)
 	return s
 
+# apróságok a zsúfolt liftben: akihez hozzáér, az elhúzódik; gombok, hirdetés, tükör
+var _piszka: Piszka
+var _gomb := {}
+var _para := 0.0
+func _apro() -> void:
+	_piszka = Piszka.uj(self)
+	for f in _emberek:
+		if absf(f.position.x - bluem.position.x) < 24.0 or f.position.x < 140.0:
+			continue
+		_piszka.be(Rect2(f.position.x - 7, 152, 14, 32), func():
+			var x: float = f.position.x
+			var ir: float = signf(x - bluem.position.x)
+			f.flip_h = ir < 0.0
+			await setal(f, x + ir * 7.0, 16.0)
+			await var_(1.4)
+			await setal(f, x, 9.0), 4.5)
+	var lap := Targy.uj(self, "res://art/intermezzo/lift.png", Rect2(127, 95, 26, 33), [[Rect2(127, 132, 26, 33), Vector2(127, 95)]], PackedVector2Array(), -9)
+	_piszka.be(Rect2(127, 95, 26, 33), func():
+		lap.lok(4.0, 6.0)
+		Beall.hang("betu", -8.0, 0.7), 2.0)
+	_piszka.be(Rect2(342, 118, 14, 36), func():
+		for i in 10:
+			if not _gomb.has(i):
+				_gomb[i] = true
+				break
+		Beall.hang("csippan", -16.0, 1.5), 0.3)
+	_piszka.be(Rect2(210, 96, 60, 34), func():
+		_para = 1.0
+		Beall.hang("eso", -14.0, 0.8)
+		create_tween().tween_property(self, "_para", 0.0, 5.0), 5.0)
+	Rajz.uj(self, -8, func(r: Rajz):
+		for i in _gomb:
+			r.p(345 + (i % 2) * 6, 121 + (i / 2) * 7, 4, 3, Color("f6b85a"))
+		if _para > 0.0:
+			for y in range(96, 144):
+				for x in range(208, 272, 2):
+					var d := Vector2((x - 238) / 30.0, (y - 118) / 22.0).length()
+					if (Para.BAYER[(y % 4) * 4 + (x / 2) % 4] + 0.5) / 16.0 < _para * (1.15 - d) and not (absf(y - 118 - sin(x * 0.16) * 7.0) < 1.6 and _para < 0.9):
+						r.p(x, y, 2, 1, Color(0.8, 0.88, 0.86, 0.6)))
+
 var _kozel: Node2D
 var _gozol := 0.0      # a közelképen a gőz: beszippantáskor felerősödik, és Bluem felé jön
 func _kozel_goz(n: Node2D) -> void:
@@ -149,9 +190,11 @@ func _fut() -> void:
 	_emberek[3].flip_h = false
 	create_tween().tween_property(self, "_goz_x", 12.0, 1.4)      # a gőz eléri Bluemet
 	await var_(1.0)
+	_apro()
 	jelek.append(kepernyo(Vector2(226, 164)))
 	await _var_ra("sug_doboz", 9.0)
 	jelek.clear()
+	_piszka.el = false
 	goz.visible = true
 	var tw := create_tween()
 	tw.tween_property(hus, "modulate:a", 1.0, 0.45)

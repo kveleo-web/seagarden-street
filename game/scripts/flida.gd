@@ -38,6 +38,7 @@ func _ready() -> void:
 	# a vitrin fölötti csövek: csak akkor hibásodnak meg, amikor az őr elindul
 	_cso = Villodzas.uj([Rect2(530, 106, 60, 3), Rect2(616, 106, 60, 3)], Rect2(168, 88, 552, 182), 0.26)
 	add_child(_cso)
+	fenyforras([[Vector2(300, 108), 260.0, Color(1.0, 0.86, 0.66, 0.8)], [Vector2(620, 140), 240.0, Color(1.0, 0.72, 0.76, 0.8)], [Vector2(154, 90), 110.0, Color(1.0, 0.45, 0.7, 0.7)]])      # bolti csövek, rózsaszín vitrin, neoncégér
 	legkor({"feny": Vector2(440, 160), "sugar": Vector2(420, 190), "sotet": 0.4, "por": 0.5}, 720.0)
 	legkor({"sotet": 0.0, "kod": Vector2(168, 212), "kod_ero": 0.8, "kod_szin": Color(0.46, 0.4, 0.66)}, 168.0, -8)
 	cetli = Szocetli.new()

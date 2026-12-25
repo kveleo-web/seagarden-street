@@ -32,6 +32,7 @@ func _ready() -> void:
 	neni = figura("neni", NENI, TALP - 2, true)
 	tukor(480.0, 213.0, 480.0, 0.6)
 	add_child(Tocsa.uj(self, [[112, 211, 46], [196, 214, 30], [330, 211, 54]]))
+	fenyforras([[Vector2(425, 160), 170.0, Color(1.0, 0.88, 0.66, 0.95)], [Vector2(255, 155), 130.0, Color(1.0, 0.85, 0.6, 0.55)]])      # a nyitott ajtó, a terem ablakai
 	_leg = legkor({"feny": Vector2(420, 170), "sugar": Vector2(330, 190), "sotet": 0.45, "kod": Vector2(150, 206), "kod_ero": 0.75, "kod_szin": Color(0.55, 0.61, 0.76)})
 	_fust = Node2D.new()
 	_fust.z_index = -10

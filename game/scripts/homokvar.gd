@@ -50,6 +50,8 @@ static func nyit(j: Jelenet) -> void:
 	await tw.finished
 	h.queue_free()
 
+const ALKAR := Vector2(200, 216)
+
 func _ready() -> void:
 	z_index = -1
 	_h.resize(SZEL)
@@ -341,7 +343,10 @@ func _draw() -> void:
 		_kep(Vector2(166, 108), Rect2(0, 92, 124, 37))
 	elif _kez.y < 270.0:
 		_kep(_kez, Rect2(140, 0, 130, 130))
-		draw_colored_polygon(PackedVector2Array([_kez + Vector2(106, 129), _kez + Vector2(129, 129), _kez + Vector2(129, 103), _kez + Vector2(329, 319), _kez + Vector2(306, 345)]), Color("daa07c"))
+		# az alkar folytatása a kép alja felé: ugyanaz a három sáv (árnyék, bőr, fény), ahogy a rajzon véget ér
+		for sav in [[Vector2(97, 130), Vector2(105, 130), "c08666"], [Vector2(130, 120), Vector2(130, 127), "e8b896"]]:
+			draw_colored_polygon(PackedVector2Array([_kez + sav[0], _kez + sav[1], _kez + sav[1] + ALKAR, _kez + sav[0] + ALKAR]), Color(sav[2]))
+		draw_colored_polygon(PackedVector2Array([_kez + Vector2(105, 130), _kez + Vector2(130, 130), _kez + Vector2(130, 127), _kez + Vector2(130, 127) + ALKAR, _kez + Vector2(105, 130) + ALKAR]), Color("daa07c"))
 		if _marok:
 			for y in 9:
 				var w := 14.0 - absf(y - 6) * 2.0

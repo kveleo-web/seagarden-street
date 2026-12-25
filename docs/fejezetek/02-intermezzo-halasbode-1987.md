@@ -50,3 +50,9 @@ Lift → halasbódé → folyosó, a demó végén. A liftben Bluem odanéz a do
 - Anya szeret napozni, és nem szokott a strandon kifejezetten játszani vele.
 - Apa ezen az egy napon haza akar érni a forma-1-re, ezért kivételesen nem marad sokáig.
 - A jelenet mondatai (`i_v1`–`i_v9`) Claude vázlatai, Virág átírhatja őket.
+
+## Homokvár egyedül (2026-12-25)
+
+- Apu hazamegy a forma-1-re, Bluem egyedül marad a homokkal: kislapát, vödör, apu nehéz ásója, és anyu, aki azt mondja, „Mindjárt.”
+- Nem mondja ki senki, hogy ügyetlen. A torony leomlik, az ásó eldől, a túloldalon egy másik apa a gyerekével rendes várat épít.
+- „Ha lenne tesód…”: csak papa és nagyi mondja. Bluem és anyu sem akart testvért, nem felelnek rá.

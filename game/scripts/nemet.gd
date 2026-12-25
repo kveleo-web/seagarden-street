@@ -24,6 +24,7 @@ func _ready() -> void:
 	kol = figura("kollega_de", 330, 205, true)
 	bluem = figura("felnott", 320 if vissza else 57, 209)
 	tukor(720.0, 214.0, 0.0, 0.2)
+	_fenyek()
 	_lk = legkor({"feny": Vector2(330, 130), "sugar": Vector2(460, 180), "sotet": 0.45, "por": 0.4}, 720.0)
 	kamerat(1.0, 135.0, bluem, 720)
 	_m = CanvasModulate.new()
@@ -190,7 +191,12 @@ func _lyukas(s: String) -> String:
 		r += s[i] if s[i] in " .,!:" or (i * 7 + 3) % 10 < 3 else "·"
 	return r
 
+# ablakok, csövek, automata; amikor a tó megjelenik az ablakban, az ablak fénye melegszik
+func _fenyek() -> void:
+	fenyforras([[Vector2(208, 126), 210.0, Color(0.78, 0.88, 1.0, 0.6).lerp(Color(1.0, 0.74, 0.42, 1.0), _to)], [Vector2(255, 54), 230.0, Color(1.0, 0.98, 0.9, 0.55)], [Vector2(435, 130), 90.0, Color(0.9, 0.6, 0.7, 0.4)]])
+
 func _rajz(r: Rajz) -> void:
+	_fenyek()
 	if _to > 0.0:      # a két ablakban a tó, belül a keretnek
 		for i in 2:
 			for q in 2:

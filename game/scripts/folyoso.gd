@@ -11,6 +11,7 @@ func _ready() -> void:
 	add_child(Hatas.uj("zapor", [Rect2(140, 95, 60, 66), Rect2(216, 95, 60, 66)], 16, [Color(0.75, 0.83, 0.92, 0.32), Color(0.85, 0.9, 0.97, 0.22)]))
 	bluem = figura("felnott", 57, 209)
 	tukor(720.0, 214.0, 0.0, 0.2)
+	fenyforras([[Vector2(170, 126), 170.0, Color(0.78, 0.88, 1.0, 0.6)], [Vector2(195, 54), 210.0, Color(1.0, 0.98, 0.9, 0.6)], [Vector2(435, 130), 90.0, Color(0.9, 0.6, 0.7, 0.4)]])      # ablakok, csövek, automata
 	_legkor = legkor({"feny": Vector2(620, 130), "sugar": Vector2(900, 170), "sotet": 0.4, "por": 0.4}, 720.0)
 	kamerat(1.0, 135.0, bluem, 720)
 	var m := CanvasModulate.new()

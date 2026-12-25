@@ -28,7 +28,10 @@ var _tuske: Node2D
 func _ready() -> void:
 	super._ready()
 	_lanyok = [_atfest({"c23446": "fffbe6", "9c2438": "b2b2bc", "dc5660": "fffbe6"}), _atfest({"c23446": "fffbe6", "9c2438": "b2b2bc", "dc5660": "fffbe6", "b8a172": "802c1e", "ecdeb8": "a44228", "8c7a52": "5c2018", "8a5632": "7c8094", "6a4026": "4a4e62", "a46c3e": "b2b2bc", "4a2e1e": "363f60"})]
-	_r = Rajz.uj(self, 0, _rajz)
+	fenyforras([[Vector2(330, 130), 420.0, Color(1.0, 0.86, 0.56, 1.0)]])      # az alacsony nap
+	_r = Rajz.uj(self, 0, _tavol)
+	Rajz.uj(self, 0, _kozel).material = elfeny_anyag
+	Rajz.uj(self, 0, _elol)
 	_tuske = Node2D.new()
 	add_child(_tuske)
 	if Tuske.van:
@@ -212,7 +215,8 @@ static func kerek(n: CanvasItem, k: Vector2, r: float, f: float) -> void:
 func _lo(r: Rajz, tex: Texture2D, sor: float, faz: float, hol: Vector2, szin := Color.WHITE) -> void:
 	r.draw_texture_rect_region(tex, Rect2(hol.round(), Vector2(110, 90)), Rect2(int(fposmod(faz, 1.0) * 8.0) * 110, sor, 110, 90), szin)
 
-func _rajz(r: Rajz) -> void:
+# égbolt, föld, távoli dolgok
+func _tavol(r: Rajz) -> void:
 	r.draw_texture_rect_region(KEP, Rect2(0, 0, 480, 180), Rect2(0, 0, 480, 180))
 	# madarak
 	for i in 5:
@@ -228,6 +232,9 @@ func _rajz(r: Rajz) -> void:
 	for i in 4:
 		var x := fposmod(i * 330.0 - _ut * 0.55, 1320.0) - 80.0
 		r.draw_texture_rect_region(KEP, Rect2(roundf(x), 143, 62, 54), Rect2(0 if i % 2 else 64, 486, 62, 54), Color(0.93, 0.8, 0.82))
+
+# lovak, fogat, bokor, karám: ezek kapnak élfényt a naptól
+func _kozel(r: Rajz) -> void:
 	# csikós: két lovon állva elvágtat mellettük
 	if _csikos >= 0.0 and _csikos < 1.4:
 		var cx := lerpf(-130.0, 520.0, _csikos / 1.4)
@@ -260,6 +267,9 @@ func _rajz(r: Rajz) -> void:
 	for d in _dolgok:
 		if d.sav > 0:
 			_dolog_rajz(r, d)
+
+# por, víz, előtéri fű, esteledés
+func _elol(r: Rajz) -> void:
 	for p in _por:
 		var a2 := 1.0 - float(p.el) / float(p.h)
 		r.p(p.p.x, p.p.y, 2 if a2 > 0.5 else 1, 2 if p.viz and a2 > 0.6 else 1, Color(p.c, a2 * (0.95 if p.viz else 0.7)))

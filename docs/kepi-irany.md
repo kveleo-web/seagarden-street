@@ -113,3 +113,17 @@ Két minta: a sapkás munkás, és a szélben álló, bő kabátos lány sziluet
 - **A kéz** egy tömör folt, a kar vége, sosem külön darab.
 - **Arc:** csak a sapka árnyéka és egy jel. **Sziluett:** a széllel szálló haj és a kabát alja mondja el, ki ő.
 - **A mostaniak ehhez képest** (mért érték, a magassághoz): anyu álló alakja a vállánál 0,16, a munkás 0,31. A mi felnőttjeink túl keskenyek és túl oldalnézetiek. A következő figurakör ezt javítja, a 2. résszel együtt.
+
+## Mérce és tanulságok (Virág, 2026-12-25)
+
+- **A mérce a halasbódé távoli képe:** erős ellenfény, néhány nagy színfolt, tiszta sziluettek. „Az egész játék majd legyen ennyire erős.” Apu démonná válása is marad.
+- **Hógömb, lámpás alak a fűben:** a kép nagy része majdnem fekete, egyetlen meleg fényfolt viszi. Estéhez, magányhoz.
+- **Ősz hajú nő vörös virággal, kalóz csontváz, koponyát tartó kezek:** egy anyag három-négy lapos árnyalat, a kéz tényleg megfogja a tárgyat, az ujjak körbeérnek.
+- **Erdő tavacskákkal:** minden tócsa egy másik világ. Átcsúszáshoz.
+- **Fekete-fehér portré:** két szín is elég, ha az árnyék formája pontos.
+- **Homokvárak:** csipkés tornyok, körülöttük laza homok. **Ásó:** lapos, hegyes lap, nyél, D fogantyú; sosem kalapácsszerű.
+- **Puszta:** ménes és csikós oldalról, por, alacsony nap. A bokor lombcsomókból áll, nem egy gúla.
+
+**Önellenőrzés minden új rajznál:** a végtag a testhez tartozik, a kéz fog; a tárgy a saját nevén felismerhető; a stílus egyezik a többi jelenettel; a forma mögött van logika (mi tartja, mire való); semmi nem lóg át a szomszéd felületre.
+
+**Kisebbségi érzés, képben:** a többiek egymás felé fordulnak, a fény és a szín az ő oldalukon van, Bluem egy fél lépéssel a körön kívül áll, a szavak lyukasan érnek oda. Kiírva sehol.

@@ -46,12 +46,12 @@ const ARNY = ['07080f', '0b0c15', '0d0f19', '46557c'];
 ALAK.or_arny = { ...ALAK.or, dem: 1, k: ARNY, n: ['07080f', '090a12', '0b0c15', '2c3653'], c: ARNY, h: ARNY, sap: ARNY, ov: 0, bajusz: 0 };
 // apu a halasbódénál, a szemből sütő napban: ugyanaz az átalakulás, sapka nélkül
 ALAK.apu_arny = { ...ALAK.apu_nyar, dem: 1, has: 0, k: ARNY, n: ['07080f', '090a12', '0b0c15', '2c3653'], c: ARNY, h: ARNY };
-ALAK.ul = { ...ALAK.bluem_felnott, ul: 1 };
+ALAK.ul = { ...ALAK.bluem_felnott, ul: 1, lep: .81 };      // akkora, mint a háttérben ülők
 
 function kep(A, F) {
   const D = A.dem ? (F < 16 ? 1 : 1 - (F - 16) / 11) : 0;
   if (D) A = { ...A, v: A.v + 3 * D, d: A.d - 1.5 * D, has: A.has * (1 - D), gorny: 17 * D, alja: A.alja - 22 * D, bo: 1.6 * D, t: A.t - .34 * D, rogy: 4 * D };
-  const kid = A.kid, s = A.dem ? mix(2 / 3, 1.36, D) : A.nagy ? 1 : 2 / 3, W = A.dem ? 160 : A.nagy ? 96 : kid ? 48 : 64, TALP = A.dem ? 150 : A.nagy ? 90 : kid ? 45 : 60, CX = W / 2 - .5, M = A.mag || 1, th = A.t || 1;
+  const kid = A.kid, s = A.dem ? mix(2 / 3, 1.36, D) : A.lep || (A.nagy ? 1 : 2 / 3), W = A.dem ? 160 : A.nagy ? 96 : kid ? 48 : 64, TALP = A.dem ? 150 : A.nagy ? 90 : kid ? 45 : 60, CX = W / 2 - .5, M = A.mag || 1, th = A.t || 1;
   const px = new Map(), walk = F < 16 && !A.ul, p = F / 16, kis = s < 1;
   const put = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (c && x >= 0 && y >= 0 && x < W && y <= TALP) px.set(x + ',' + y, c); };
   const get = (x, y) => px.get(Math.round(x) + ',' + Math.round(y));

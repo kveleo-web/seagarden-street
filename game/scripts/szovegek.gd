@@ -243,6 +243,7 @@ const T := {
 	"de_v3": ["ich habe die Zahlen vor mir.", "ich habe die Zahlen vor mir."],
 	"de_v4": ["ich schicke es Ihnen heute noch.", "ich schicke es Ihnen heute noch."],
 	"de_v5": ["meine Kollegin meldet sich bei Ihnen.", "meine Kollegin meldet sich bei Ihnen."],
+	"n_a0": ["Köszönjük, nem kérünk.", "Thank you, we're fine."],
 	"n_a1": ["Érdekelne ez téged egyáltalán?", "Would you even be interested in that?"],
 	"n_a2": ["Na? Várnak.", "Well? They're waiting."],
 	"n_a3": ["Nem olyan nehéz kérdés.", "It's not a hard question."],

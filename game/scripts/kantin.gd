@@ -20,7 +20,9 @@ func _ready() -> void:
 	_kep(preload("res://art/kantin/kantin_uj.png"), Vector2.ZERO)
 	add_child(Hatas.uj("zapor", [Rect2(0, 64, 350, 108)], 70, [Color(0.75, 0.83, 0.92, 0.32), Color(0.85, 0.9, 0.97, 0.22)]))
 	legkor({"sotet": 0.0, "kod": Vector2(120, 168), "kod_ero": 0.8, "kod_szin": Color(0.5, 0.58, 0.72)}, 352.0, 0)
+	Rajz.uj(self, 0, _level_rajz)
 	_osztas()
+	_apro()
 	var s := ColorRect.new()
 	s.size = Vector2(480, 270)
 	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -30,6 +32,8 @@ func _ready() -> void:
 	add_child(s)
 	_lampafeny()
 	_bluem = _kep(KEP[0], Vector2(180, 150))
+	fenyforras([[Vector2(246, 90), 190.0, Color(1.0, 0.78, 0.46, 1.0)], [Vector2(175, 110), 220.0, Color(0.7, 0.82, 1.0, 0.4)]])      # Bluem lámpája, az esős ablak
+	_bluem.material = elfeny_anyag
 	_kep(preload("res://art/kantin/kantin_asztal.png"), Vector2.ZERO)
 	_tukor = ColorRect.new()
 	_tukor.position = Vector2(0, VONAL)
@@ -57,6 +61,47 @@ func _kep(t: Texture2D, p: Vector2) -> Sprite2D:
 	s.position = p
 	add_child(s)
 	return s
+
+# megpiszkálható apróságok: lámpák, étlapok, poharak, tálak, fák
+var _level: Array = []
+var _piszka: Piszka
+const HATTER := "res://art/kantin/kantin_uj.png"
+func _apro() -> void:
+	_piszka = Piszka.uj(self)
+	for x in [36, 106, 246, 316]:
+		var l := Targy.uj(self, HATTER, Rect2(x - 10, 64, 21, 26), [[Rect2(x - 32, 64, 21, 26), Vector2(x - 10, 64)]], PackedVector2Array([Vector2(x - 1, 63), Vector2(x + 2, 63), Vector2(x + 2, 78), Vector2(x + 11, 87), Vector2(x + 11, 90), Vector2(x - 10, 90), Vector2(x - 10, 87), Vector2(x - 1, 78)]), 0)
+		_piszka.be(Rect2(x - 10, 76, 21, 13), func():
+			l.lok(4.0, 4.0)
+			Beall.hang("kattan", -16.0, 1.6), 3.0)
+	for i in 3:
+		var x := 366 + i * 38
+		var folt: Array = []
+		for q in 4:
+			folt.append([Rect2(x, 64, 32, 7 if q < 3 else 3), Vector2(x, 72 + q * 7)])
+		var m := Targy.uj(self, HATTER, Rect2(x, 72, 32, 24), folt, PackedVector2Array(), 0)
+		_piszka.be(Rect2(x, 72, 32, 24), func():
+			m.lok(3.0, 7.0)
+			Beall.hang("betu", -8.0, 0.6), 2.0)
+	var poh := Targy.uj(self, HATTER, Rect2(450, 124, 25, 6), [[Rect2(450, 117, 25, 6), Vector2(450, 124)]], PackedVector2Array(), 0)
+	poh.alul_all = true
+	_piszka.be(Rect2(448, 121, 29, 11), func():
+		poh.lok(1.4, 26.0)
+		Beall.hang("ding", -18.0, 2.4))
+	_piszka.be(Rect2(373, 146, 36, 12), func():      # a tálakból gőz csap föl
+		Beall.hang("eso", -16.0, 1.4)
+		Mutatvany.szor(self, 0, 60, Rect2(375, 143, 32, 5), Vector2(-4, 4), Vector2(-26, -10), -4.0, 2.2, [Color(1, 0.96, 0.86, 0.6), Color(0.78, 0.86, 0.82, 0.5)], 999.0, 3.0), 2.0)
+	for a in [Rect2(18, 106, 44, 34), Rect2(84, 118, 30, 28), Rect2(174, 98, 44, 36), Rect2(304, 106, 40, 36)]:
+		_piszka.be(a, func():      # széllökés kint: levél szakad le a fáról
+			Beall.hang("eso", -9.0, 0.7)
+			for i in 34:
+				_level.append({"p": Vector2(randf_range(a.position.x, a.end.x), randf_range(a.position.y, a.end.y)), "v": Vector2(randf_range(8, 30), randf_range(4, 16)), "f": randf() * TAU, "c": Color(["c25e36", "e08a2a", "802c1e"].pick_random())}))
+
+func _level_rajz(r: Rajz) -> void:
+	for l in _level:
+		l.p += (l.v + Vector2(sin(r.t * 4.0 + l.f) * 16.0, cos(r.t * 3.0 + l.f) * 5.0)) * r.dt
+		if l.p.x < 349.0:
+			r.p(l.p.x, l.p.y, 2 if sin(r.t * 6.0 + l.f) > 0.0 else 1, 1, l.c)
+	_level = _level.filter(func(l): return l.p.y < 171.0)
 
 # az ablakosztás és a lámpák az eső előtt
 func _osztas() -> void:
@@ -112,6 +157,7 @@ func _run() -> void:
 		_bluem.texture = KEP[2]
 		if i == FALATOK.size() - 1:
 			_figyel = false
+			_piszka.el = false
 			await var_(0.25)
 			vege.emit(null)
 			return

@@ -33,6 +33,7 @@ func _ready() -> void:
 	b = figura("ovis_b", 240, 212, true)
 	bluem = figura("bluem", 446, 217, true)
 	c = figura("ovis_c", 350, 213, true)
+	fenyforras([[Vector2(160, 145), 230.0, Color(0.72, 0.84, 1.0, 0.6)], [Vector2(250, 95), 210.0, Color(0.9, 0.96, 1.0, 0.6)], [Vector2(455, 155), 90.0, Color(1.0, 0.86, 0.62, 0.8)]])      # hideg ablak, fénycső, világos ajtó
 	legkor({"feny": Vector2(245, 165), "sugar": Vector2(260, 150), "sotet": 0.5, "por": 0.4, "por_szin": Color(0.8, 0.9, 1.0)})
 	_arny = falarnyek({"szin": Color(0.05, 0.06, 0.12), "ero": 0.7, "suru": 0.8, "demon": 0.0, "fogy": Vector2(130, 206)})
 	for g in [b, c]:

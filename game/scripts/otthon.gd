@@ -29,6 +29,7 @@ func _ready() -> void:
 	bluem = figura("bluem_nagy", 430, 230, true)
 	_mosogat()
 	hatter(load("res://art/fejezet1/konyha_elol.png"), 1, 8)
+	fenyforras([[Vector2(282, 104), 260.0, Color(1.0, 0.8, 0.5, 0.95)]])      # a konyhai lámpa
 	var lk := legkor({"feny": Vector2(282, 150), "sugar": Vector2(250, 150), "sotet": 0.45, "por": 0.7}, 480.0, 7)
 	kamerat(1.0, 135.0, bluem)
 	Beall.hatterhang("csepp", -8.0)

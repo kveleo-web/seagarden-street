@@ -277,7 +277,7 @@ var _darab: Array = []       # 12 ImageTexture, 68 × 68, a szélükön fülekke
 var _maradt: Array = []      # ami még a tálcán van
 var _fogott := -1
 var _cel := Vector2i.ZERO
-var _rossz := 0.0
+var _melle := 0
 var _hol := Vector2.ZERO     # a kézben lévő darab
 func _kirako_epit() -> void:
 	var kep := LOVAS.get_image()
@@ -332,12 +332,17 @@ func _kirako_ok() -> void:
 		Beall.hang("betu", -8.0, 0.7)
 		return
 	_rag = true
+	if _cel.y * 4 + _cel.x != _fogott:
+		_melle += 1
+		if _melle >= 3:      # harmadszorra magától a helyére talál
+			_cel = Vector2i(_fogott % 4, _fogott / 4)
 	var tw := create_tween().set_trans(Tween.TRANS_SINE)
 	tw.tween_property(self, "_hol", _helye(_cel), 0.22)
 	await tw.finished
 	if _cel.y * 4 + _cel.x == _fogott:
 		Beall.hang("kattan", -2.0, 1.2)
 		_maradt.erase(_fogott)
+		_melle = 0
 		_fogott = -1
 		_sel = 0
 		if _maradt.is_empty():

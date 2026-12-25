@@ -2,6 +2,40 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – Élfény, mélységi járás, Bluem mérete az étkezőben
+
+**Mit:**
+- Élfény minden figurán, a pusztán a lovakon, a fogaton és a bokrokon is. Képpontonként számolja, merre van a fényforrás: a felé néző szél kap fényt, a távolsággal gyengül, a ruha saját színén szóródik. Jelenetenként egy sor adja meg a fényeket (`fenyforras`), legfeljebb négyet.
+- Mélység: aki lejjebb áll, közelebb van, és ő takar (`_melyseg`). A figurák útvonalat kaphatnak (`utvonal`), így a nyaralóban az asztal elé kerülnek, nem mennek bele.
+- Az étkezőben Bluem akkora, mint a többi ülő vendég (`tools/figurak.js`, `lep: .81`).
+- Az élfény a régi, eltérő hátterű figurákat is egységesebbé teszi, mert mind ugyanazt az árnyalót kapja.
+- Homokvár: az alkar a rajz három sávjával fut ki a képből, nem kiálló hegyes folttal.
+- Javítva: a kirakódarabok füle kilógott a saját képéből, és ettől összeomlott a böngészős játék.
+
+**Miért:** Virág: „Legyenek ellenfényben élfények a spriteokon, fizikának megfelelően”, „a karakterek godotban a térben megfelelően tudjanak járni”, „maradjon karbantartható a kód”, „kantinban Bluem akkora legyen, mint mások”.
+
+**Nyom:** `game/shaders/elfeny.gdshader`, `game/scripts/jelenet.gd`, a jelenetek `fenyforras(...)` sorai, `game/tools/figurak.js`.
+
+**Ellenőrzés:** 14 jelenet fej nélkül futtatva scripthiba nélkül, képernyőképek hét jelenetről nagyítva is, figuralapok ellenőrzése („hiba: nincs”).
+
+## 2026-12-25 – Homokvár egyedül, 2. fejezet: a nyaraló, a Pusztafahrt és a német hívás
+
+**Mit:**
+- Halasbódé: nagyobb falatok és kortyok, papa és nagyi kommentárjával. Utána Bluem egyedül épít homokvárat: a homok leomlik, apu ásója eldől, anyu azt mondja, „Mindjárt.”. A „ha lenne tesód” mondat papáé és nagyié.
+- Folyosó, hétfő: egy nem közvetlen kolléga németül telefonál, az ablakokban megjelenik a Balaton.
+- Nyaraló: Ingrid, Heidi, Ute és Uwe csak németül beszélnek. Kilenc holmit lehet megszagolni (tusfürdők, három póló, törölköző, szandál, kirakó, kifestő, fogszabályzótok); mindegyik illata a saját színével a szobában marad. Játszható kirakó és szám alapján kifestő.
+- Kívül a körön: a lányok sarka felé színesebb a levegő. Aki mellé Bluem odaáll, az egy pillanatig kedves, aztán visszafordul. Bluem fénye hűvösebb, az övék melegebb. A nem neki szóló német lyukasan ér oda.
+- Anyu kérdése („Érdekelne ez téged egyáltalán?”): a válasz cetlijeiről peregnek a betűk, és bármi marad belőle, arra is van egy mondat. A tüske az éles fehér pont, ami innentől Bluem mellkasán marad.
+- Póni, fogat vagy maradás. A lányokat nem lehet utolérni.
+- A hívás a jelenben: három kör németül, egyre több hiányzó betűvel. Utána a faliújság német cetlije is lyukas.
+- Piszkálható apróságok az étkezőben, a liftben és a határon is (`piszka.gd`).
+
+**Miért:** Virág kérései („egyedül mennyire nem vagyok talpraesett”, „legyen színes-szagos”, „ne legyen jó válasz, tüske marad”, „egy univerzális nemzeti kisebbségi érzést kitapinthatóvá tenni”, „legyen sokminden aktiválható minden szcénában”).
+
+**Nyom:** `game/scripts/{homokvar,akado,tuske,kozeli,nyaralo,puszta,nemet,piszka}.gd`, `game/art/fejezet2/`, `game/tools/figurak.js`. A német mondatok, anyu válaszai és a hívás szövege Claude vázlatai; az „Érdekelne ez téged egyáltalán?” és a „nem kérünk” Virágé.
+
+**Ellenőrzés:** minden jelenet fej nélküli futtatása, képernyőképek egérrel és billentyűvel, a 2. fejezet gépi végigjátszása. A hangokat senki nem hallgatta meg, igazi kontrollerrel nem próbáltuk.
+
 ## 2026-12-25 – Új figurák, démonok, rejtett lehetőségek, erősebb halas emlék
 
 **Mit:**

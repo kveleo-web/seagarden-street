@@ -112,6 +112,25 @@ func legkor(opt := {}, szel := 480.0, z := 9) -> ShaderMaterial:
 	return m
 
 # valakinek az árnyéka a falon (shaders/falarnyek.gdshader)
+# --- fényforrások és élfény (shaders/elfeny.gdshader) ---
+# lista: [[hely, hatósugár, szín (az alfa az erő)], …], legfeljebb négy. Egy közös anyag van jelenetenként, minden figura ezt
+# kapja; más réteg is kérheti (elfeny_anyag). A jelenet a fényeket menet közben is átállíthatja ugyanezzel a hívással.
+var elfeny_anyag: ShaderMaterial = _elfeny_uj()
+static func _elfeny_uj() -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://shaders/elfeny.gdshader")
+	return m
+
+func fenyforras(lista: Array) -> void:
+	var hol: Array[Vector3] = []
+	var szin: Array[Color] = []
+	for i in 4:
+		var l: Array = lista[i] if i < lista.size() else [Vector2.ZERO, 1.0, Color(0, 0, 0, 0)]
+		hol.append(Vector3(l[0].x, l[0].y, l[1]))
+		szin.append(l[2])
+	elfeny_anyag.set_shader_parameter("feny", hol)
+	elfeny_anyag.set_shader_parameter("fenyszin", szin)
+
 func falarnyek(opt := {}, z := -5) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.z_index = z
@@ -188,6 +207,7 @@ func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprit
 	f.position = Vector2(x, talp)
 	f.flip_h = balra
 	f.modulate = alak_feny
+	f.material = elfeny_anyag
 	f.set_meta("mag", ALAK[nev][2] if fh >= NAGY else 39 if fh == GYEREK else 57)
 	# mindenki kicsit más ütemben lélegzik és lép, hogy ne mozogjanak egyszerre
 	f.set_meta("tempo", randf_range(0.93, 1.07))
@@ -209,6 +229,33 @@ const KOR_FELNOTT := 32.0
 const KOR_GYEREK := 64.0 / 3.0
 const LEPES_KEP := 16
 const ALLO := 0.3        # itt (és 0.8-nál) ér össze a két láb: innen indul és itt áll meg
+
+# --- mélység: aki lejjebb áll, az van közelebb, és ő takar ---
+# A figurák egymás közti rajzolási sorrendje a talpuk magasságát követi; a többi réteg (z_index) érintetlen marad.
+func _melyseg() -> void:
+	var sor: Array = _figurak.filter(func(f): return is_instance_valid(f) and f.get_parent() == self)
+	var hely_: Array = sor.map(func(f): return f.get_index())
+	var rend := sor.duplicate()
+	rend.sort_custom(func(a, b): return a.position.y < b.position.y or (a.position.y == b.position.y and a.get_index() < b.get_index()))
+	if rend == sor:
+		return
+	hely_.sort()
+	for i in rend.size():
+		move_child(rend[i], hely_[i])
+	_figurak = rend
+
+# Útvonal a térben: [Vector2(x, talp), …], x szerint növekvő. Az x-et a séta adja, a talp magasságát ez,
+# így a figura megkerüli a bútort, nem átmegy rajta.
+func utvonal(f: AnimatedSprite2D, pontok: PackedVector2Array) -> void:
+	f.set_meta("ut", pontok)
+	f.position.y = _talp(pontok, f.position.x)
+
+static func _talp(p: PackedVector2Array, x: float) -> float:
+	for i in range(1, p.size()):
+		if x <= p[i].x:
+			return lerpf(p[i - 1].y, p[i].y, smoothstep(p[i - 1].x, p[i].x, x)) if x > p[i - 1].x else p[i - 1].y
+	return p[p.size() - 1].y
+
 signal lepett(f)         # valaki letette a lábát
 var _figurak: Array = []
 
@@ -217,6 +264,8 @@ func _leptet() -> void:
 		if not is_instance_valid(f):
 			_figurak.erase(f)
 			continue
+		if f.has_meta("ut") and f.animation == "walk":
+			f.position.y = _talp(f.get_meta("ut"), f.position.x)
 		var ut: float = f.position.distance_to(f.get_meta("hol"))
 		f.set_meta("hol", f.position)
 		if f.animation != "walk":
@@ -355,6 +404,7 @@ func elenged() -> void:
 
 func _process(delta: float) -> void:
 	_leptet()
+	_melyseg()
 	if kamera and kovet:
 		kamera.position = Vector2(round(kovet.position.x), _kam_y)
 	if jatekos == null or _foglalt:
