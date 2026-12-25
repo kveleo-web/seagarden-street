@@ -9,32 +9,14 @@ const HELYEM := Vector2(357, 219)
 const KESIK := 0.6           # ennyivel marad le
 const VEG := 44.2
 
-class Alak extends Node2D:
-	# Egy csontvázas figura és az árnyéka
-	var tex: ImageTexture
-	var kep := Sprite2D.new()
-	func _init(m: ShaderMaterial, z: int) -> void:
-		kep.centered = false
-		kep.offset = Vector2(-Tancos.KOZ, -Tancos.TALP - 1)
-		kep.material = m
-		z_index = z
-		add_child(kep)
-	func rajz(p: Dictionary, a: Dictionary) -> void:
-		var im := Tancos.kep(p, a)
-		if tex == null:
-			tex = ImageTexture.create_from_image(im)
-			kep.texture = tex
-		else:
-			tex.update(im)
-
 var gyorsan := false              # próbához: rögtön a szóló utánjával indul
 var _sotet: ColorRect
 var _mat: ShaderMaterial          # figurák
 var _sm: ShaderMaterial           # sötét réteg
 var _am: ShaderMaterial           # árnyék a falon
-var _lany: Alak
-var _bl: Alak
-var _arny: Alak
+var _lany: Tancos.Alak
+var _bl: Tancos.Alak
+var _arny: Tancos.Alak
 var _gyerek: Array = []
 var _zene: AudioStreamPlayer
 var _ero := 0.0
@@ -58,7 +40,7 @@ func _ready() -> void:
 	super._ready()
 	hatter(load("res://art/fejezet3/tabor_terem.png"))
 	_am = _anyag(2)
-	_arny = Alak.new(_am, -9)
+	_arny = Tancos.Alak.new(_am, -9)
 	add_child(_arny)
 	_sotet = ColorRect.new()
 	_sotet.size = Vector2(480, 270)
@@ -73,15 +55,15 @@ func _ready() -> void:
 	Rajz.uj(self, 3, _lepke)
 	_mat = _anyag(1)
 	for i in 4:
-		var g := Alak.new(_mat, 0)
+		var g := Tancos.Alak.new(_mat, 0)
 		g.position = Vector2([380, 403, 427, 453][i], 200)
 		g.set_meta("a", _gyerek_alak(i))
 		add_child(g)
 		_gyerek.append(g)
-	_lany = Alak.new(_mat, 1)
+	_lany = Tancos.Alak.new(_mat, 1)
 	_lany.position = LANY
 	add_child(_lany)
-	_bl = Alak.new(_mat, 2)
+	_bl = Tancos.Alak.new(_mat, 2)
 	add_child(_bl)
 	kamerat(1.0, 135.0, _bl)
 	_zene = AudioStreamPlayer.new()

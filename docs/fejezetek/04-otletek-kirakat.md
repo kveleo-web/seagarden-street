@@ -1,4 +1,6 @@
-# 3. fejezet, ötletek: a kirakat
+# Későbbi fejezet, ötletek: a kirakat
+
+A 3. fejezet közben a tánccsoport lett (`05-tancora.md`), ez utána jöhet, vagy önálló emlék lesz.
 
 Javaslat, még nem döntés. Minden alapja Virág egy kártyája; ami nem onnan jön, az meg van jelölve.
 

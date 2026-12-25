@@ -2,7 +2,7 @@ extends Node
 # A demó gyökere: címkép, menü, szünet, és az 1. fejezet sorrendje.
 # kantin -> átcsúszás -> hátul az autóban -> a határ -> FLIDA -> az ovi előtt -> ovi -> otthon -> ma, a plázában (és a boltban)
 # -> intermezzo: lift, halasbódé 1987 (a végén a homokvár), folyosó
-# -> 2. fejezet: német telefon, nyaraló, puszta, a hívás -> 3. fejezet: a szóló -> vége.
+# -> 2. fejezet: német telefon, nyaraló, puszta, a hívás -> 3. fejezet: a levél, az óra, a szóló -> vége.
 # Esc / B: szünetmenü. „Vissza a címképhez”: újratölti a jelenetet.
 
 const KANTIN := preload("res://scenes/kantin_01.tscn")
@@ -38,6 +38,10 @@ func _ready() -> void:
 			var p := h.split("=")
 			_fut = true
 			_menu.visible = false
+			if p[0] == "tanc":
+				await _tanc()
+				get_tree().reload_current_scene()
+				return
 			if p[0] in ["kozjatek", "masodik"]:
 				if p[0] == "kozjatek":
 					await _kozjatek()
@@ -203,8 +207,20 @@ func _nyaralo() -> void:
 	n.vissza = true
 	await _jelenet(n)
 
-# 3. fejezet, egyelőre csak a közepe: a szóló (docs/fejezetek/05-tancora.md)
+# 3. fejezet: a levél -> az óra -> a szóló (docs/fejezetek/05-tancora.md)
 func _tanc() -> void:
+	var l = _uj("level")
+	_szin.add_child(l)
+	await _vilagosit(0.9)
+	await l.vege
+	# a kollégák feje átér a következő jelenetbe, elsötétülés nélkül
+	var o = _uj("ora")
+	_szin.add_child(o)
+	l.queue_free()
+	await o.vege
+	await _sotetit(0.3)
+	Beall.csend()
+	o.queue_free()
 	await _jelenet(_uj("szolo"))
 
 func _uj(nev: String) -> Node:

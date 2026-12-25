@@ -14,6 +14,11 @@ Munkajegyzet, nem játékszöveg.
 
 Folyosó (kolléga telefonál) → nyaraló → anyu kérdése → póni, fogat vagy maradás → hívás a jelenben → lyukas német szavak.
 
+## Apróságok, amiket semmi nem magyaráz
+
+- Veréb az iroda ablakánál, elrepül, ha Bluem az üvegre rajzol. A cső a második kérdésnél kezd villódzni.
+- A pusztán puli fut a póni mellett.
+
 ## Nyitott
 
 - A német mondatok, anyu válaszai és a hívás szövege vázlat, Virág átírhatja.

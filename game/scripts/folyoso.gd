@@ -9,7 +9,12 @@ func _ready() -> void:
 	super._ready()
 	hatter(load("res://art/intermezzo/folyoso.png"))
 	add_child(Hatas.uj("zapor", [Rect2(140, 95, 60, 66), Rect2(216, 95, 60, 66)], 16, [Color(0.75, 0.83, 0.92, 0.32), Color(0.85, 0.9, 0.97, 0.22)]))
+	_tukrok()
+	Rajz.uj(self, 0, _nyomok)
 	bluem = figura("felnott", 57, 209)
+	lepett.connect(func(f):
+		if f == bluem and not _itt:
+			_labnyom.append(roundf(bluem.position.x)))
 	tukor(720.0, 214.0, 0.0, 0.2)
 	fenyforras([[Vector2(170, 126), 170.0, Color(0.78, 0.88, 1.0, 0.6)], [Vector2(195, 54), 210.0, Color(1.0, 0.98, 0.9, 0.6)], [Vector2(435, 130), 90.0, Color(0.9, 0.6, 0.7, 0.4)]])      # ablakok, csövek, automata
 	_legkor = legkor({"feny": Vector2(620, 130), "sugar": Vector2(900, 170), "sotet": 0.4, "por": 0.4}, 720.0)
@@ -19,6 +24,36 @@ func _ready() -> void:
 	add_child(m)
 	_fut(m)
 
+# Az ablaküvegben a kislány megy vele egy ütemben, és Bluem homokos lábnyomot hagy. A csippanásnál mindkettő eltűnik.
+var _itt := false
+var _labnyom: Array = []
+var _kicsik: Array = []
+func _tukrok() -> void:
+	for x in [141, 177, 217, 253]:
+		var c := Control.new()
+		c.position = Vector2(x, 96)
+		c.size = Vector2(29 if x in [141, 217] else 24, 64)
+		c.clip_contents = true
+		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(c)
+		var k := AnimatedSprite2D.new()
+		k.sprite_frames = load(ALAK["bluem"][0])
+		k.modulate = Color(0.75, 0.95, 1.0, 0.62)
+		k.offset = Vector2(0, GYEREK / 2.0 - 46)
+		k.position.y = 71
+		k.play("walk")
+		k.pause()
+		c.add_child(k)
+		_kicsik.append(k)
+
+func _nyomok(r: Rajz) -> void:
+	for i in _labnyom.size():
+		var x: float = _labnyom[i]
+		var y := 209.0 + (i % 2) * 2.0
+		r.p(x - 3, y, 5, 1, Color("ecdeb8"))
+		r.p(x + 3, y, 1, 1, Color("d8c596"))
+		r.p(x - 5 + (i * 5) % 9, y + 2, 1, 1, Color("d8c596"))
+
 # Bluem mögött sorra kialszanak a mozgásérzékelős lámpák
 var _legkor: ShaderMaterial
 var _bal := -60.0
@@ -27,6 +62,13 @@ func _process(dt: float) -> void:
 	super._process(dt)
 	if bluem == null or _legkor == null:
 		return
+	for k in _kicsik:
+		k.visible = not _itt
+		k.position.x = bluem.position.x + 25.0 - k.get_parent().position.x      # fél lépéssel előtte
+		if bluem.animation == "walk":
+			k.frame = bluem.frame
+		elif k.animation == "walk":
+			k.frame = 4
 	for x in CSOVEK:
 		if bluem.position.x > x + 85.0 and _bal < x + 60.0:
 			_bal = x + 60.0
@@ -42,6 +84,8 @@ func _fut(m: CanvasModulate) -> void:
 	await var_(0.8)
 	Beall.hang("csippan", -4.0)
 	m.color = Color.WHITE
+	_itt = true
+	_labnyom.clear()
 	Beall.hatterhang("zsongas", -18.0, true)
 	await var_(2.4)
 	allj(bluem)

@@ -2,6 +2,14 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 · A levél és az óra, jegyzet minden fejezethez
+
+- **Mit:** a 3. fejezet eleje játszható: a levél, a kollégák fejéből lányok sora, az óra anyuval az ajtóban, onnan a szóló. Új apróságok a korábbi jelenetekben: a kombi az étkező ablaka előtt, a kislány és a homokos lábnyom a folyosón. Áttekintő lap (`docs/fejezetek/00-attekintes.md`), és minden fejezetlapon külön rész az apróságoknak.
+- **Miért:** Virág: „jöjjön a mail és az óra anyuval, … figyelj oda továbbra is az apróságokra, és lehet nyugodtan izgalmasabb és meglepőbb, … minden fejezethez készüljön jegyzet”.
+- **Nyom:** `level.gd`, `ora.gd`, `tancos.gd` (szemből nézet, elforduló fej, anyu), `folyoso.gd`, `kantin.gd`, `torna_zene.py`.
+- **Ellenőrzés:** böngészőben, billentyűzettel és csak egérrel, képernyőképeken nagyítva. Javítva: szemből szakállnak látszó haj, hátracsavarodó fejek, az autó eltakarta a vendégek fejét. Nem próbált: hangok füllel, kontroller, angolul végig.
+- **Vázlat:** a levél szövege és az óra párbeszéde Claude mondatai, Virág írja át.
+
 ## 2026-12-25 · A szóló megépült, és van fejezetválasztó
 
 - **Mit:** a 3. fejezet közepe játszható. A lány szólója (kb. 45 mp, saját zene), utána Bluem áll a fényben és utánozza, miközben tízévesből huszonhat éves lesz; a falon végig a lány árnyéka táncol. Apróságok: a lepke, akinek az árnyéka gyerek nagyságú; a füzérről leváló papírcsillag, ami évekig a padlón marad; a gyerek, aki észreveszi Bluem lábát; a szalag, ami lenyúlik, ha a játékos elengedi a gombot. A címképen „Fejezetek” menü.

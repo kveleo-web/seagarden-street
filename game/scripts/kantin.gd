@@ -19,6 +19,7 @@ func _ready() -> void:
 	super._ready()
 	_kep(preload("res://art/kantin/kantin_uj.png"), Vector2.ZERO)
 	add_child(Hatas.uj("zapor", [Rect2(0, 64, 350, 108)], 70, [Color(0.75, 0.83, 0.92, 0.32), Color(0.85, 0.9, 0.97, 0.22)]))
+	_auto_el()
 	legkor({"sotet": 0.0, "kod": Vector2(120, 168), "kod_ero": 0.8, "kod_szin": Color(0.5, 0.58, 0.72)}, 352.0, 0)
 	Rajz.uj(self, 0, _level_rajz)
 	_osztas()
@@ -103,6 +104,27 @@ func _level_rajz(r: Rajz) -> void:
 			r.p(l.p.x, l.p.y, 2 if sin(r.t * 6.0 + l.f) > 0.0 else 1, 1, l.c)
 	_level = _level.filter(func(l): return l.p.y < 171.0)
 
+# A harmadik falatnál az esőben elgurul kint egy kombi, fényszóróval. Senki nem szól róla; két jelenettel később Bluem ül benne.
+var _kocsi: Sprite2D
+func _auto_el() -> void:
+	var c := Control.new()
+	c.position = Vector2(0, 64)
+	c.size = Vector2(350, 108)
+	c.clip_contents = true
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(c)
+	_kocsi = Sprite2D.new()
+	_kocsi.texture = load("res://art/auto/franchia.png")
+	_kocsi.centered = false
+	_kocsi.position = Vector2(-240, 56)
+	_kocsi.modulate = Color(0.42, 0.5, 0.58)
+	c.add_child(_kocsi)
+	_kep(load("res://art/kantin/vendeg_fejek.png"), Vector2(0, 152))      # a vendégek az autó előtt ülnek
+	Rajz.uj(_kocsi, 0, func(r: Rajz):
+		for i in 26:      # fényszóró az esőben
+			if i % 2 == 0:
+				r.p(154 + i * 3, 27 - i * 0.2, 6, 5 + i * 0.7, Color(2.2, 1.9, 1.2, 0.34 * (1.0 - i / 26.0))))
+
 # az ablakosztás és a lámpák az eső előtt
 func _osztas() -> void:
 	var o := Node2D.new()
@@ -152,6 +174,9 @@ func _run() -> void:
 		var f: Array = FALATOK[i]
 		var lep := 0.52 / FALATOK.size()
 		create_tween().tween_method(func(v: float): sotet.set_shader_parameter("mennyi", v), i * lep, (i + 1) * lep, 0.7)
+		if i == 2:
+			create_tween().tween_property(_kocsi, "position:x", 420.0, 5.5)
+			Beall.hang("eso", -17.0, 0.5)
 		_bluem.texture = KEP[1]
 		await var_(f[0])
 		_bluem.texture = KEP[2]

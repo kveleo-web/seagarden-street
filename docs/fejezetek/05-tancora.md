@@ -1,10 +1,10 @@
-# Fejezet: a tánccsoport
+# 3. fejezet: a tánccsoport
 
 Virág, 2026-12-25: „Egy új fejezetben Bluem rosszul küld ki egy mailt, és eszébe jut, hogy csak az anyukája miatt tudott vidéken táncórákat tartani tinikorában, és csak az anyukája miatt látogatták az óráit azok a lányok. Ezek a »csoportok« fixen megvoltak kb. 25 éves koráig is, sőt, 26. Lol.”
 
 Kártyák: „Anyukám szervezte a gyerek- és kamasz tánccsoportokat, és én vezettem őket a semmire való tudásommal. A csajok sosem mondták, hogy ciki. Persze, anyu kedvéért.” A csoport vége külön kártya: két hónap Németország 28 évesen, és mire hazaér, egy tanítványa vezeti a csoportot. A várost nem írjuk le.
 
-Időrendben a kirakat (04) után jön. Ami lent „javaslat”, az Claude ötlete, nem Virág élménye.
+Ami lent „javaslat”, az Claude ötlete, nem Virág élménye.
 
 ## Virág emlékei (2026-12-25, második üzenet)
 
@@ -22,8 +22,8 @@ A játékban: a balettiskola városa nem hangzik el. Filmcím, filmkép és az e
 
 ## Szerkezet: visszafelé a rétegekben (javaslat)
 
-1. **A mail (jelen, hétfő).** A levelet a játékos küldi el, a hiba az ő kezében történik. A címzettek nevei egyenlő közökkel sorba állnak, és lányok lesznek belőlük egy terem padlócsíkjain.
-2. **Bluem órát tart.** A játékos mozdulatokat ad, a lányok fél ütemmel utána csinálják, de az ajtó felé néznek, ahol anyu áll. Ha anyu kimegy, a mozdulatok egyenként kisebbek lesznek. Egy lány megkérdezi, ez milyen tánc. „Színpadi.”
+1. **A mail (KÉSZ, `level.gd`).** Hétfő 9:41. A játékos írja a levelet mindenkinek. Egy emlékeztető elviszi a kurzort, és az ugyanott lévő következő leütés már a Küldés: „Sziasztok! Sajnos fogalmam sincs”. Aki résen van, végigírja, de akkor a melléklet marad le. A paraván mögül egyenként feláll, aki elolvasta. A visszahívás is levél, attól mindenki egyszerre néz föl. A kollégák fejéből lesz a lányok sora.
+2. **Bluem órát tart (KÉSZ, `ora.gd`).** A játékos mutatja a mozdulatokat (anyu retró gyerektornája). A mozdulat először az ajtóban álló anyun fut végig, aztán Bluemen, aztán a soron, és a lányok az ajtó felé néznek. „Ez milyen tánc?” „Színpadi.” Anyu kimegy: leülnek, beszélgetnek, rágóznak, a falióra megáll. Csak a legkisebb csinálja tovább. Bluem az ablakhoz fordul, és fölemeli a karját, ahogy a táborban látta. Mögötte dobbanás: áll a sor. Anyu jött vissza. A legkisebb karja még fönt van. Bluem fölemelt karja visz át a szólóba.
 3. **Honnan van a mozdulat?** Bluem egy karkörzésnél megáll, és ugyanaz a karkörzés egy kisebb testben folytatódik: anyu gyerektornája, aztán a tábor. A mozdulat végig folyamatos, csak a terem, a ruha és a kor cserélődik körülötte. Ez az átmenet a fejezet nagy látványa.
 4. **A tábor délutánjai.** Az ég dönt, nem a játékos: strand, számháború (szám a homlokon) vagy videó. Esőben ugyanaz a kazetta megy újra; a gyerekek a szereplőkkel együtt mozgatják a szájukat.
 5. **Az ügyesek koreográfiája.** Bluem nyújt: az ujja mindig egy tenyérnyivel a lábujja előtt áll meg, akárhogy nyomja a játékos. Közben a többieket a lány mellé állítják.
@@ -32,9 +32,15 @@ A játékban: a balettiskola városa nem hangzik el. Filmcím, filmkép és az e
 8. **Vissza a mailhez.** Válasz jön, vagy nem.
 9. **Bluem saját árnyéka (nyitott).** Egyszer valamiben, ami tényleg az övé, a saját árnyéka jelenik meg a falon, nem a lányé. Hogy mi ez, azt Virág mondja meg.
 
+## Apróságok, amiket semmi nem magyaráz
+
+- **Az asztalon:** a növényről levél hullik; a naptár letépett lapja alatt ugyanaz a hétfő van; a cetli leesik; a bögre gőzöl; a parfümtől az esős ablakban pár másodpercre tenger és pálma van, sirállyal.
+- **Az órán:** anyu árnyéka végigfut a padlón, és tornázik; rágógumi; papírrepülő, ugyanaz, ami az irodából kirepült.
+- **A szólónál:** lepke, papírcsillag, a gyerek, aki észreveszi Bluem lábát.
+
 ## Kérdések Virágnak
 
 1. Miben lebegett Bluem először a saját csillogásában? Mit csinált épp?
-2. Mi volt a rossz a mailben?
-3. Anyu tényleg ott volt Bluem óráin, vagy a háttérből szervezte?
+2. Mi volt a rossz a mailben? (A félbemaradt mondat és a hiányzó melléklet Claude vázlata.)
+3. Anyu tényleg ott volt Bluem óráin, vagy a háttérből szervezte? (A jelenet most arra épül, hogy az ajtóban áll.)
 4. Bluem felvette valaha a spicc-cipőt, vagy csak nézte?

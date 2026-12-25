@@ -4,12 +4,13 @@ class_name Tancos
 #
 # Póz: minden szög fok, 0 = lefelé, + = előre (amerre néz).
 #   t: törzs dőlése, hd: fej, k/a: felkar/alkar, c/l/s: comb/lábszár/lábfej (1: közeli, 2: távoli oldal)
+#   hf: a fej elfordulása a testhez képest (0: előre, 1: hátranéz)
 #   f: fordulat a függőleges tengely körül, x: hely, e: ugrás magassága, r: 0 = a támasztó láb hegye áll, 1 = a csípő
 
 const M := 144
 const TALP := 126
 const KOZ := 72
-const ALAP := {"t": 0.0, "hd": 0.0, "k1": 14.0, "a1": 24.0, "k2": 6.0, "a2": 20.0, "c1": 2.0, "l1": 0.0, "s1": 88.0, "c2": -3.0, "l2": -2.0, "s2": 88.0, "f": 0.0, "x": 0.0, "e": 0.0, "r": 0.0}
+const ALAP := {"t": 0.0, "hd": 0.0, "k1": 14.0, "a1": 24.0, "k2": 6.0, "a2": 20.0, "c1": 2.0, "l1": 0.0, "s1": 88.0, "c2": -3.0, "l2": -2.0, "s2": 88.0, "f": 0.0, "x": 0.0, "e": 0.0, "r": 0.0, "hf": 0.0}
 
 # Hosszak és vastagságok képpontban; színek: [árnyék, alap, fény]
 const TANCOSNO := {"torzs": 23.0, "nyak": 5.0, "fej": 5.0, "comb": 22.0, "lab": 21.0, "lf": 8.5, "kar": 14.0, "alk": 13.0, "kez": 5.0,
@@ -18,6 +19,24 @@ const TANCOSNO := {"torzs": 23.0, "nyak": 5.0, "fej": 5.0, "comb": 22.0, "lab": 
 const BLUEM := {"torzs": 14.5, "nyak": 3.0, "fej": 5.0, "comb": 11.0, "lab": 10.5, "lf": 5.5, "kar": 7.6, "alk": 7.0, "kez": 3.0,
 	"wt": [8.0, 6.8, 7.0], "wc": [5.0, 4.0], "wl": [4.0, 2.8], "wk": [3.2, 2.6], "haj": "copf", "szoknya": 0.55,
 	"bor": ["9a644c", "daa07c", "e8b896"], "ruha": ["6e1a2c", "c23446", "dc5660"], "harisnya": ["9a644c", "daa07c", "e8b896"], "cipo": ["8e9c98", "d2d7cc", "fffbe6"], "hajsz": ["8c7a52", "b8a172", "d8c596"]}
+
+# Egy csontvázas figura a jelenetben; a talpa a csomópont helyén áll
+class Alak extends Node2D:
+	var tex: ImageTexture
+	var kep := Sprite2D.new()
+	func _init(m: Material, z: int) -> void:
+		kep.centered = false
+		kep.offset = Vector2(-Tancos.KOZ, -Tancos.TALP - 1)
+		kep.material = m
+		z_index = z
+		add_child(kep)
+	func rajz(p: Dictionary, a: Dictionary) -> void:
+		var im := Tancos.kep(p, a)
+		if tex == null:
+			tex = ImageTexture.create_from_image(im)
+			kep.texture = tex
+		else:
+			tex.update(im)
 
 static func _i(fok: float) -> Vector2:
 	var a := deg_to_rad(fok)
@@ -111,7 +130,10 @@ static func kep(p: Dictionary, a: Dictionary) -> Image:
 	_tag(im, q.mell, q.nyak.lerp(q.fej, 0.4), 3.4, 2.8, bor)
 	_tag(im, q.csipo, q.derek, float(a.wt[0]) * kes, float(a.wt[1]) * kes, ruha)
 	_tag(im, q.derek, q.mell, float(a.wt[1]) * kes, float(a.wt[2]) * kes, ruha)
-	_fej(im, q, a, ir, absf(sx), hatul, bor)
+	var fx := cos(deg_to_rad(float(p.f) + float(p.hf) * 180.0))
+	if p.hf > 0.05:
+		hatul = false
+	_fej(im, q, a, 1.0 if fx >= 0.0 else -1.0, absf(fx), hatul, bor)
 	kar.call(elol, false)
 	return im
 
@@ -122,7 +144,13 @@ static func _fej(im: Image, q: Dictionary, a: Dictionary, ir: float, sz: float, 
 	var fel: Vector2 = (q.fej - q.nyak).normalized()
 	var elo := Vector2(-fel.y, fel.x) * ir
 	var hat := f - elo * r * 0.8 * maxf(sz, 0.2)
-	if a.haj == "copf":
+	var szembol := sz < 0.4 and not hatul      # szemből a haj kétoldalt, az arc mögött látszik
+	if szembol and a.haj == "bob":
+		for o in [-1.0, 1.0]:
+			_tag(im, f + Vector2(o * r * 0.72, -1.0), f + Vector2(o * r * 0.86, r + 1.0), 3.4, 2.6, haj)
+	elif a.haj == "bob":      # állig érő haj, a tarkót és a nyak hátulját takarja
+		_tag(im, f - elo * r * 0.45 * maxf(sz, 0.1) + fel, f - elo * r * 0.6 * maxf(sz, 0.1) - fel * (r + 2.5), 5.6, 5.0, haj)
+	if a.haj == "copf" and not szembol:
 		var veg := hat - elo * 3.0 + Vector2(0, 8.0)
 		_tag(im, hat + fel * 1.5, veg, 3.6, 1.6, haj)
 	for y in range(floori(f.y - r - 1), ceili(f.y + r + 1) + 1):
@@ -142,7 +170,7 @@ static func _fej(im: Image, q: Dictionary, a: Dictionary, ir: float, sz: float, 
 			im.set_pixel(x, y, s[2] if fe > 0.5 else s[0] if fe < -0.55 else s[1])
 	if a.haj == "konty":
 		_tag(im, hat + fel * 3.2, hat + fel * 3.8 - elo * 0.8, 4.8, 4.4, haj)
-	elif a.haj == "copf":
+	elif a.haj == "copf" and not szembol:
 		im.set_pixelv(Vector2i((hat + fel * 1.5).round()).clamp(Vector2i.ZERO, Vector2i(M - 1, M - 1)), Color("dc5660"))
 
 # --- koreográfia: [idő, eltérés az alappóztól] ---
@@ -210,6 +238,10 @@ static func kever(a: Dictionary, b: Dictionary, u: float) -> Dictionary:
 	for n in ALAP:
 		k[n] = lerpf(a[n], b[n], u)
 	return k
+
+const ANYU := {"torzs": 23.0, "nyak": 4.6, "fej": 5.6, "comb": 21.0, "lab": 20.0, "lf": 8.0, "kar": 13.6, "alk": 12.4, "kez": 4.6,
+	"wt": [12.0, 10.4, 11.4], "wc": [10.0, 7.0], "wl": [6.8, 5.0], "wk": [5.6, 4.4], "haj": "bob", "szoknya": 0.0,
+	"bor": ["9a644c", "daa07c", "e8b896"], "ruha": ["26384a", "2e4452", "3e5a6a"], "harisnya": ["222a3e", "2e3a54", "3e4c6a"], "cipo": ["8e9c98", "d2d7cc", "fffbe6"], "hajsz": ["8c7a52", "b8a172", "d8c596"]}
 
 const ALL := {"hd": 22.0}
 const SZOLO := [
