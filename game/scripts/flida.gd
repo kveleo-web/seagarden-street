@@ -30,7 +30,7 @@ func _ready() -> void:
 	bluem = figura("bluem", 66, TALP)
 	bluem.z_index = 2
 	_alakok = [orseg, va, vb, anyu, bluem]
-	_tukor()
+	tukor(720.0, 213.0, 168.0)
 	cetli = Szocetli.new()
 	ui.add_child(cetli)
 	kamerat(1.0, 135.0, bluem, 720)
@@ -46,18 +46,6 @@ func _ready() -> void:
 	_vasarlo(vb, 400, 530)
 	_or_all()
 	_indul()
-
-# a nedves aszfalt és a fényes padló tükrözi a boltot és a figurákat
-func _tukor() -> void:
-	var r := ColorRect.new()
-	r.position = Vector2(0, 213)
-	r.size = Vector2(720, 57)
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	r.z_index = 5
-	var m := ShaderMaterial.new()
-	m.shader = load("res://shaders/tukor.gdshader")
-	r.material = m
-	add_child(r)
 
 # a vásárlók lassan járnak a polcok közt, meg-megállnak
 func _vasarlo(f: AnimatedSprite2D, a: float, b: float) -> void:

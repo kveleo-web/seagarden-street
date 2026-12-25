@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – A pláza újra: sötét folyosó, világító BOMIDO, naplemente a kijáratnál
+
+- **Mit:** új, széles plázaháttér: mozgólépcső, bezárt Möblus egy égve hagyott lámpával, a kivilágított BOMIDO korall plakáttal, a kijáratnál naplemente. A tesztereken itt mindegyiknek van kártyája. A padló tükröz, Bluem fénye a helyhez igazodik, néha elmegy egy-egy járókelő. Mindhárom vég az új helyekhez igazítva.
+- **Miért:** Virág referenciái (The Drifter, Milkmaid of the Milky Way), és hogy a pláza a FLIDA párja legyen: ugyanaz a nyúlás, ma.
+- **Nyom:** `game/art/fejezet1/plaza_este.png`, `plaza_uveg.png` (Pixelwright), `game/scripts/jelen.gd`, `game/scripts/jelenet.gd` (`tukor()` közös lett), `flida.gd`.
+- **Ellenőrzés:** böngészőben mindhárom vég megnézve. Elöl elhaladó fekete sziluetteket is próbáltam, kísértetiesek voltak, kikerültek. A kantin háttere még a régi. Az átcsúszáshoz félretett referencia: fény és szálló színfoltok egyetlen alak körül (Milkmaid of the Milky Way).
+
 ## 2026-12-25 – Az ovi újra: őszi reggel, nagy fa az ablakban
 
 - **Mit:** új ovis háttér: széles ablak, mögötte egy nagy őszi fa, bent hűvös félhomály, a padlón és a szőnyegen beeső reggeli fény. Elöl sötét sziluettek (fikusz, kisszékek), a fényben lassan szálló por, odakint hulló levelek. A kamera kijjebb van, a teljes terem látszik. A FLIDA-vitrin fölső polcáról is lekerült a maradék körvonal.

@@ -57,6 +57,21 @@ func hatter(tex: Texture2D, meret := 1, z := -10) -> Sprite2D:
 	add_child(s)
 	return s
 
+# fényes padló vagy nedves aszfalt a kép aljától a megadott sorig; hatar: ettől balra kint van
+func tukor(szel: float, vonal := 213.0, hatar := 0.0, ero := 0.55) -> void:
+	var r := ColorRect.new()
+	r.position = Vector2(0, vonal)
+	r.size = Vector2(szel, 270.0 - vonal)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.z_index = 7
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/tukor.gdshader")
+	m.set_shader_parameter("vonal", vonal)
+	m.set_shader_parameter("hatar", hatar)
+	m.set_shader_parameter("ero", ero)
+	r.material = m
+	add_child(r)
+
 func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprite2D:
 	var f := AnimatedSprite2D.new()
 	f.sprite_frames = load(ALAK[nev][0])
