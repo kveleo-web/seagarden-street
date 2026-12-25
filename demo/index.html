@@ -2,8 +2,261 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#100f22;color:#ffe4bd;font:16px system-ui;min-height:100svh;display:grid;place-items:center}main{width:min(1200px,100%)}header,footer{display:flex;align-items:center;justify-content:space-between;padding:15px 3%;gap:10px}h1{font:italic 28px Georgia;margin:0}small{letter-spacing:3px;text-transform:uppercase;font-size:11px}section{position:relative;overflow:hidden}canvas{display:block;width:100%;touch-action:none;cursor:pointer}button{background:#27223e;border:1px solid #73607b;color:inherit;border-radius:6px;padding:10px 16px;font:inherit;cursor:pointer;touch-action:none;user-select:none}button:hover,button:focus{border-color:#ffbb83}#story{position:absolute;top:7%;left:50%;transform:translateX(-50%);width:min(500px,92%);background:#18142af7;padding:20px 26px;border-top:2px solid #ff996c;box-shadow:0 10px 45px #140b2544}p{font:22px/1.35 Georgia;margin:12px 0}#next{float:right}footer{font-size:14px;color:#cbbcd0}#act{color:#ffd39e} @media(max-width:720px){canvas{height:60svh;object-fit:cover}footer span{display:none}h1{font-size:22px}small{font-size:9px;letter-spacing:1px}p{font-size:18px}button{padding:10px}#story{padding:14px}}
 </style>
-<main><header><a id="language" style="color:#ffce93;font:16px monospace" target="_blank" rel="noopener" href="Seagarden-EN.html">EN</a><h1>Seagarden Street</h1><small id=count></small></header><section><canvas width=1100 height=600></canvas><div id=story hidden><small id=title></small><p id=line></p><button id=next>Tovább</button></div></section><footer><div><button id=l aria-label=Balra>←</button> <button id=r aria-label=Jobbra>→</button></div><span>← → séta　·　E körülnézés　·　Esc vissza</span><button id=act></button></footer></main>
+<main><header><button id="language" class="lang" type="button">EN</button><h1>Seagarden Street</h1><small id=count></small></header><section><canvas width=1100 height=600></canvas><div id=story hidden><small id=title></small><p id=line></p><button id=next>Tovább</button></div></section><footer><div><button id=l aria-label=Balra>←</button> <button id=r aria-label=Jobbra>→</button></div><span>← → séta　·　E körülnézés　·　Esc vissza</span><button id=act></button></footer></main>
 <script>
+const translations={
+ "A nyaraló": "Summer house",
+ "A vendégek": "The guests",
+ "A szakácskönyv": "The cookbook",
+ "Nagypapa íróasztala": "Grandpa’s desk",
+ "Ceruza": "Pencil",
+ "Radír": "Eraser",
+ "Visszavonás": "Undo",
+ "Újra": "Redo",
+ "Rajz mentése": "Save drawing",
+ "Megmutatom": "Show them",
+ "Odaadom a vendégeknek": "Give it to the guests",
+ "< >  Séta    E  Megnézem    Esc  Vissza": "< >  Walk    E  Look    Esc  Back",
+ "< >  Séta    E  Megnézem": "< >  Walk    E  Look",
+ "< >  Séta    E  Belépés": "< >  Walk    E  Enter",
+ "Gyerekkor  4 / 4": "Childhood  4 / 4",
+ "Iskola": "School",
+ "Drogéria": "Drugstore",
+ "Stúdió": "Studio",
+ "Nem kérünk": "We never ask",
+ "idegenektől.": "strangers for things.",
+ "Érdekelne ez téged": "Would you even",
+ "egyáltalán?": "want that?",
+ "Még világos": "Still pale",
+ "Aranybarna": "Golden brown",
+ "Megégett": "Burnt",
+ "Cserélj két darabot": "Swap two pieces",
+ "Húzd vagy koppints": "Drag or tap",
+ "Melyikkel cseréled?": "Which piece goes here?",
+ "Kész.": "Done.",
+ "Így is elviheted.": "You can keep it as is.",
+ "Szaggass csillagokat": "Cut out stars",
+ "Ketten várnak.": "Both are waiting.",
+ "Még ott ül.": "She’s still there.",
+ "Nagypapának sütök.": "Baking for Grandpa.",
+ "Koppints a tésztára": "Tap the dough",
+ "Mikor veszed ki?": "Take them out yet?",
+ "A tepsin hagyod.": "Still on the tray.",
+ "Másnap reggel": "The next morning",
+ "Visszainteget.": "A wave back.",
+ "Ő is mutat egy rajzot.": "A drawing in return.",
+ "Nagypapa melléd ül.": "Grandpa sits by you.",
+ "Töröld le a párát": "Wipe the window",
+ "Mi kerül az ablakba?": "What goes on the sill?",
+ "Az utcáról is látszik.": "Visible from the street.",
+ "Az asztalon marad.": "It stays on the desk.",
+ "A széle túl közel van": "Too close to the edge",
+ "Itt már van egy": "That spot is taken",
+ "Kamaszkor": "Teen years",
+ "Odasétálok": "Walk over",
+ "Elköszönök": "Say goodbye",
+ "Viszem": "Take it",
+ "Visszaviszem": "Serve them",
+ "Csomagolok": "Pack a box",
+ "Kirakom": "Puzzle",
+ "Kinyitom": "Open it",
+ "Elteszem": "Keep it",
+ "Megsütöm": "Bake",
+ "Kiveszem": "Take out",
+ "Így marad": "Leave it",
+ "Kamaszkor próba": "Teen demo",
+ "Másnap": "Next day",
+ "Koppints a rajzra": "Tap the drawing",
+ "Elteszem a rajzot": "Keep my drawing",
+ "Még mindketten várnak.": "Both are still here.",
+ "Csak ő maradt itt.": "Only she stayed.",
+ "Kínáld meg sütivel": "Offer a cookie",
+ "Kínáld meg teával": "Offer tea",
+ "Ő is rajzol neked.": "A drawing for you.",
+ "Még teáznak.": "Still drinking tea.",
+ "Még teázik.": "She sips her tea.",
+ "Elfogyott": "All gone",
+ "Nagypapának": "For Grandpa",
+ "Tele a doboz.": "The box is full.",
+ "Tedd el a sütit.": "Pack the cookies.",
+ "A tea is mehet.": "Tea is ready.",
+ "Akkor inkább tea.": "Tea instead.",
+ "Nagypapa asztalánál": "At Grandpa’s desk",
+ "Elvitték a rajzodat.": "They took your drawing.",
+ "Ezt hagyták helyette.": "They left you this.",
+ "A kirakó itt maradt.": "They left the puzzle.",
+ "Nagypapa megfordítja": "Grandpa turns",
+ "a lapod.": "the paper over.",
+ "Nagypapa is rajzol.": "Grandpa draws",
+ "Kiteszem az ablakba.": "On the sill",
+ "Kiteszem a képet": "Put it up",
+ "Kirakjuk együtt.": "Solve together",
+ "A hátsó pad": "The back row",
+ "Táncpróba": "Rehearsal",
+ "Hazafelé": "Going home",
+ "Leülök": "Sit down",
+ "Odacsúsztatom": "Slide it over",
+ "Mutatom": "Show her",
+ "Indulok": "Let’s go",
+ "Próba": "Rehearse",
+ "Eltáncolom": "Dance",
+ "Egyetem": "University",
+ "Az a vitorlás nálatok...": "That boat at your place.",
+ "Az a kép nálatok...": "That picture I saw...",
+ "Te raktad ki?": "Did you put it up?",
+ "Lara. Psszt.": "Lara. Psst.",
+ "Tiéd a sapkás.": "Draw the guy in the cap.",
+ "Törlés": "Clear",
+ "Lara, kijössz?": "Lara, coming out?",
+ "Laránál": "With Lara",
+ "Nálam": "With me",
+ "Várjál már!": "Wait up!",
+ "Menj csak.": "Go ahead.",
+ "Fújjál nekem is.": "Spray some for me.",
+ "Teszterek": "Testers",
+ "Ezt nekem adod?": "Can I have that one?",
+ "A lapokhoz": "In the mag",
+ "Larának": "For Lara",
+ "A zsebbe": "Pocket",
+ "Mikor kezdődik a próba?": "What time is rehearsal?",
+ "Musical stúdió": "Musical theatre studio",
+ "Anya tánccsoportja": "Mum’s dance class",
+ "Négy mozdulat.": "Four moves.",
+ "Anyához": "With Mum",
+ "Stúdióba": "Studio",
+ "Fent törölhetsz.": "Tap above to undo.",
+ "Várj, melyik lábbal?": "Wait, which foot?",
+ "Még mindig érzem.": "I can still smell it.",
+ "A kabátom is ilyen.": "It’s on my coat too.",
+ "ELTE német szak": "German at ELTE",
+ "Táncóra": "Dance class",
+ "Kirakatok": "Shop windows",
+ "Egyetem próba": "University demo",
+ " éves": " years old",
+ "32 évesen": "At 32",
+ "Becsukom": "Close",
+ "Tovább": "Next",
+ "A füzet hátulja": "Back of my notebook",
+ "26 évesen": "At 26",
+ "Hétfő": "Monday",
+ "Szerda": "Wednesday",
+ "Csütörtök": "Thursday",
+ "Kedd": "Tuesday",
+ "Péntek": "Friday",
+ "Nyelvóra": "German",
+ "Nyelvtan": "Grammar",
+ "Irodalom": "Literature",
+ "Nyelvészet": "Linguistics",
+ "Szeminárium": "Seminar",
+ "Szórend": "Word order",
+ "Visszavon": "Undo",
+ "Másik lépéssel kezdjük.": "Start on another step.",
+ "A régi négy lépés.": "Those four steps again.",
+ "Még egyszer együtt.": "Once more together.",
+ "Másik bal.": "Your other left.",
+ "Újrakezdem": "Try again",
+ "Pont jó.": "Just right.",
+ "A tükörképemre.": "Drag onto my reflection.",
+ "Itt a helyed.": "Saved you a seat.",
+ "Te melyik vagy?": "Which one are you?",
+ "Balra": "Left",
+ "Jobbra": "Right",
+ "Mutasd azt a lépést.": "Show us that move.",
+ "Még egy kört?": "Another round?",
+ "Ki eteti a tevédet?": "Who feeds your camel?",
+ "Koppints a felirat helyére.": "Tap where you want the text.",
+ "Koppints a kép helyére.": "Tap to place the picture.",
+ "A háttér gomb a papír színét váltja.": "Use Background to change the paper color.",
+ "Most magamnak rajzolok": "Draw something for myself",
+ "Elvállalom a plakátot": "Take the poster job",
+ "Az utca túloldaláról is látszik.": "You can see it from across the street.",
+ "Otthon.": "At home.",
+ "Szabad rajz": "Free drawing",
+ "Még igazítok rajta": "Keep editing",
+ "Kiragasztom": "Put it up",
+ "Kiteszem a falra": "Hang on my wall",
+ "Jelenet mentése": "Save scene",
+ "PNG mentése": "Save PNG",
+ "Vissza az utcára": "Back to the street",
+ "Vissza": "Back",
+ "Felnőttkor": "Adulthood",
+ "„Megcsinálnád a plakátot?”": "“Could you design the poster?”",
+ "Háttér": "Background",
+ "Saját felirat": "Your text",
+ "Szöveg": "Text",
+ "Gyerekkor": "Childhood",
+ "Hátsó pad": "Back row",
+ "Üres lap": "Blank page",
+ "Új séta": "New walk",
+ "Füzet": "Notebook",
+ "Az utcán válassz.": "Choose on the street.",
+ "← → séta　·　E körülnézés　·　Esc vissza": "← → walk　·　E look　·　Esc back",
+ "Mentés": "Save",
+ "A sapkás szerint én rajzoltam. Megmutassam neki a másik oldalát is?": "The guy in the cap thinks I drew it. Should I show him the other side too?",
+ "Ne gyűrd már össze. A sapkás látni akarja. Megmutassam neki?": "Don’t crumple it up. The guy in the cap wants to see it. Can I show him?",
+ "Mutasd. A sapkát én rajzoltam.": "Go on. Tell him I drew the cap.",
+ "Csak neked rajzoltam.": "I drew it just for you.",
+ "A sapkás": "The guy in the cap",
+ "Nem is ilyen a fülem. Na, mutasd, hogy kell ezt a lépést.": "My ears don’t look like that. Go on then, show me that step.",
+ "Állj mellém.": "Stand next to me.",
+ "Előbb hozd vissza a lapot.": "Bring the drawing back first.",
+ "A rajz a táskámban van. Ha elrontom, úgy teszel, mintha így találtuk volna ki?": "It’s in my bag. If I mess up, will you pretend we meant to do it that way?",
+ "Akkor én is elrontom.": "I’ll mess up too.",
+ "Én számolok. Nézz rám.": "I’ll count. Watch me.",
+ "Próbaterem": "Rehearsal room",
+ "Anya": "Mum",
+ "Van még egy hely az első sorban.": "There’s one spot left in the front row.",
+ "Mutasd meg nekik, honnan indulunk. Addig megkeresem a kazettát.": "Show them where to start while I find the tape.",
+ "A tükör elé állok.": "I’ll stand by the mirror.",
+ "Hátulról jobban látom.": "I can see better from the back.",
+ "Bekereteztük. Jó, csak két söralátét közé, de nem ázott el.": "We framed it. Well, between two beer mats. At least it stayed dry.",
+ "Elhoztad a szalvétát? A többiek nem hiszik el, hogy egy tollal csináltad.": "Did you bring the napkin? They don’t believe you did it all with one pen.",
+ "Még rajzolok hozzá.": "Let me add something.",
+ "Most inkább leülök.": "I’ll just sit down.",
+ "Tánc után mindig ide jössz? Rajzold már le azt a fordulást. Itt egy szalvéta.": "Do you always come here after dance class? Draw that turn for me. Here’s a napkin.",
+ "A neten egy tevéről ismerlek fel. Most hogy foglak? Rajzolj valamit a szalvétára.": "Online I know you by your camel. How am I supposed to recognise you here? Draw something on this napkin.",
+ "Kérek egy tollat.": "Pass me a pen.",
+ "Jövő héten is ide ülök.": "I’ll sit here next week.",
+ "Az ajtóban": "In the doorway",
+ "Akkor most bejöhetek? Átöltöztem a mosdóban.": "Can I come in now? I got changed in the bathroom.",
+ "Gyere. Mutatom lassan.": "Come on. I’ll show you slowly.",
+ "Ma csak nézni lehet.": "Just watch today.",
+ "Öltöző": "Changing room",
+ "Te vagy az a lány a musical stúdióból? Aki mindig szemüvegben táncolt?": "Were you at the musical theatre studio? The girl who danced in her glasses?",
+ "Ezt a négy lépést te tanítottad anyukád csoportjában, ugye?": "You taught those four steps in your mum’s class, didn’t you?",
+ "Megmutatom jövő héten.": "I’ll show you next week.",
+ "Mindjárt kezdődik a németem.": "My German class is about to start.",
+ "A mellettem ülő lány": "The girl next to me",
+ "Kell a jegyzet? A múltkor is üres volt mellettem a szék.": "Want my notes? That seat was empty last time too.",
+ "Neked is megvan ez a mondat? Az utolsó szót nem értem.": "Did you catch that sentence? I missed the last word.",
+ "Tessék, itt a füzetem.": "Here’s my notebook.",
+ "Én is csak a dátumot írtam fel.": "All I wrote was the date.",
+ "A kirakat előtt": "By the shop window",
+ "Lara a kirakatban veszi észre a tükörképem. „Még megvan az a parfümös papírcsík.”": "Lara spots my reflection in the glass. “I still have that perfume strip.”",
+ "Az üvegben látom, ahogy nyílik a próbaterem ajtaja a túloldalon.": "In the glass I see the studio door swing open across the street.",
+ "Megjegyzem ezt a színt.": "I’ll remember this colour.",
+ "Megvárom, amíg kigyulladnak a fények.": "Wait for the lights to come on.",
+ "Szalvéta": "Napkin",
+ "„A hátuljára. Az elején van a telefonszám.”": "“On the back. There’s a phone number on the front.”",
+ "Itt hagyom az asztalon.": "Leave it on the table.",
+ "Becsúsztatom a füzetembe.": "Slip it into my notebook.",
+ "„Megvan a szalvétád a Rádayból. Lehet ebből plakát?”": "“I’ve still got your napkin from Ráday. Can we turn it into a poster?”",
+ "„Azt a kis rajzot a füzetedben megcsinálod nagyban?”": "“Can you make a bigger version of that little sketch in your notebook?”",
+ "„Most én tanítom azt a négy lépést. Csinálsz plakátot a csoportnak?”": "“I teach those four steps now. Will you make a poster for the class?”",
+ "„Én ültem melletted németen. Megcsinálnád a plakátunkat?”": "“I sat next to you in German. Would you make our poster?”",
+ "„A sapkát megint te rajzolod?”": "“Will you draw the cap again?”",
+ "Itt a lapod.": "Here’s your drawing.",
+ "Neked foglaltuk.": "Saved this one for you.",
+ "Mutatom lassan.": "Let’s take it slowly.",
+ "Közös próba": "Dance together",
+ "32 évesen　/　Pest": "At 32　/　Pest",
+ "Milyen tehetséges a gyerek.": "Such a talented kid."
+}
+let english=location.pathname.endsWith('Seagarden-EN.html')
+try{if(!english)english=localStorage.getItem('seagarden.language')==='en'}catch{}
+function tr(s){return english?(translations[s]??s):s}
+function pair(hu,en){return english?en:hu}
+
 const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),c=cv.getContext('2d'),story=$('story'),
 places=[
 [360,'A nyaraló','','„Nem kérünk idegenektől.”'],
@@ -16,7 +269,7 @@ let seed=42;function rand(){return (seed=seed*16807%2147483647)/2147483647}
 function closeStory(){strokeNow=null;drag=null;pressed=-1;opened=null;story.hidden=true;held=0;target=null}
 $('next').onclick=$('act').onclick=act
 for(let [id,v] of [['l',-1],['r',1]]){$(id).onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);held=v;target=null};$(id).onlostpointercapture=()=>held=0}
-onkeydown=e=>{if(uni&&e.key==='Escape'){leaveVisit();return}if(e.key==='Escape'&&!end&&(!teen||chapter<3))closeStory();if(['KeyE','Space','Enter'].includes(e.code)){e.preventDefault();if(!e.repeat)act()}if(['ArrowLeft','ArrowRight'].includes(e.key)){held=e.key==='ArrowLeft'?-1:1;target=null;e.preventDefault()}}
+onkeydown=e=>{if(e.target.closest?.('.lang'))return;if(uni&&e.key==='Escape'){leaveVisit();return}if(e.key==='Escape'&&!end&&(!teen||chapter<3))closeStory();if(['KeyE','Space','Enter'].includes(e.code)){e.preventDefault();if(!e.repeat)act()}if(['ArrowLeft','ArrowRight'].includes(e.key)){held=e.key==='ArrowLeft'?-1:1;target=null;e.preventDefault()}}
 onkeyup=e=>{if(e.key.startsWith('Arrow'))held=0};onblur=()=>held=0
 cv.onclick=e=>{if(uni)return;if(opened){if(!teen&&!mini())act();return}let b=cv.getBoundingClientRect(),a=x+(e.clientX-b.left-b.width*.43)*W/b.width/.32;if(near&&Math.abs(a-near[0])<100)act();else target=a}
 let last=0;function frame(t){if(document.getElementById("studio")?.open){last=t;requestAnimationFrame(frame);return}if(!teen&&opened===places[1]){last=t;requestAnimationFrame(frame);return}let dt=Math.min(.05,(t-last)/1000);last=t
@@ -50,7 +303,7 @@ hud();if(!opened)draw(t);else if(mini())playDetail(t);else detail(t);requestAnim
 .showing #hands{opacity:1}
 @media(max-aspect-ratio:3/4){#room{height:34%}#desk{top:29%}#sheet{margin-top:3vh}#tools{margin-top:5vh}}
 </style>
-<div id="guests" hidden>
+<div id="guests" hidden><button class="lang" type="button">EN</button>
 <canvas id="room" width="600" height="84"></canvas>
 <div id="desk"></div>
 <div id="sheet"><canvas id="paper" width="284" height="200"></canvas>
@@ -75,7 +328,7 @@ room.classList.toggle('showing',shown)
 $('pencil').classList.toggle('selected',!eraser);$('rubber').classList.toggle('selected',eraser)
 $('undo').disabled=!strokes.length;$('redo').disabled=!future.length
 $('finish').disabled=$('save').disabled=!strokes.length
-$('finish').ariaLabel=shown?'Odaadom a vendégeknek':'Megmutatom'
+$('finish').ariaLabel=tr(shown?'Odaadom a vendégeknek':'Megmutatom')
 $('finish').querySelector('path').setAttribute('d',shown?'M3 12H21M14 5L21 12L14 19':arrow)
 buttons();paper.style.cursor=shown?'default':eraser?'cell':'crosshair'}
 function segment(s,a,b){
@@ -90,7 +343,7 @@ paper.onpointermove=e=>{if(active?.id===e.pointerId){let pts=e.getCoalescedEvent
 paper.onlostpointercapture=paper.onpointercancel=paper.onpointerup=e=>{if(active?.id===e.pointerId)active=null}
 function enterRoom(){guestStart=performance.now();shown=false;eraser=false;story.hidden=true;room.hidden=false;sync()}
 $('leave').onclick=()=>{if(shown){shown=false;sync()}else{room.hidden=true;closeStory()}}
-window.addEventListener('keydown',e=>{if(room.hidden)return;e.stopImmediatePropagation();if(e.key==='Escape')$('leave').click();if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}},true)
+window.addEventListener('keydown',e=>{if(room.hidden||e.target.closest?.('.lang'))return;e.stopImmediatePropagation();if(e.key==='Escape')$('leave').click();if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}},true)
 </script>
 <style>
 #guests{background:#452237}
@@ -183,7 +436,7 @@ let [k,accent]=ch.normalize('NFD')
 if(accent){ctx.fillRect(u+2,v-2,1,1);ctx.fillRect(u+3,v-3,1,1);if(accent!=='́')ctx.fillRect(u,v-2,1,1)}
 let g=chars[k];if(g)for(let j=0;j<7;j++)for(let i=0;i<5;i++)if(parseInt(g[j],32)&16>>i)ctx.fillRect(u+i,v+j,1,1)
 u+=6}}
-function caption(el,str,size=2){
+function caption(el,str,size=2){str=tr(str);
 if(el.dataset.label===str&&el.firstElementChild)return;el.dataset.label=str;el.ariaLabel=str
 let v=document.createElement('canvas');v.width=str.length*6;v.height=11;v.style.width=v.width*size+'px';letters(v.getContext('2d'),str,0,3);el.replaceChildren(v)}
 caption(document.querySelector('h1'),'Seagarden Street');caption($('l'),'<',2);caption($('r'),'>',2)
@@ -250,7 +503,7 @@ for(let k=0;k<10;k++)shrub(u+Math.floor(rand()*52)-26,54+Math.floor(rand()*50),1
 box(u+19,83,3,67,dark);box(u+17,80,7,10,dark);box(u+18,82,5,6,light);box(u+19,83,3,3,Y)
 for(let q=0;q<39;q++)box(u+q*2-34,136+q%3,1,14,dark);box(u-34,141,76,2,dark)}
 places.forEach(([p],i)=>{home(Math.round(p*.32),i);if(teen&&i<3){
-let u=Math.round(p*.32);let name=['Iskola','Drogéria','Stúdió'][i]
+let u=Math.round(p*.32);let name=tr(['Iskola','Drogéria','Stúdió'][i])
 box(u-30,90,60,15,dark);box(u-29,91,58,12,['#3d716e','#9f4257','#67538e'][i]);letters(c,name,u-3*name.length,95,Y)
 box(u-12,106,24,40,plum);box(u-10,108,20,36,B);box(u-9,109,8,22,L);box(u+1,109,8,22,F);box(u-15,146,30,3,blue);box(u+4,134,3,2,Y)
 }})
@@ -289,7 +542,7 @@ for(let k of [-1,1]){let u=-24+k*10;oval(u,44,8,19,L);oval(u,44,6,17,F);for(let 
 box(0,29,69,34,blue);box(2,29,65,30,Y);oval(50,37,5,5,F)
 for(let j=0;j<22;j++){box(28-j,37+j,2*j+1,1,mint);box(46-j,41+j,2*j,1,'#335067')}
 box(0,57,69,9,'#354576');letters(c,'Ravensburger',1,58,Y)
-if(s){scene.scale(.5,.5);scene.translate(0,38);box(-76,52,152,24,dark);letters(c,'Nem kérünk',-30,55);letters(c,'idegenektől.',-36,66)}
+if(s){scene.scale(.5,.5);scene.translate(0,38);box(-76,52,152,24,dark);tag('Nem kérünk',55);tag('idegenektől.',66)}
 }else if(i===2){
 box(-76,-76,152,152,'#713345')
 if(!s){box(-47,-58,96,123,B);box(-45,-60,93,119,L);box(-47,-62,93,118,'#ac323b');box(-43,-62,2,118,S);letters(c,'Weihnachten',-31,-45,Y)
@@ -302,7 +555,7 @@ box(-74,-51,148,106,B);box(-72,-53,144,104,L);box(-71,-54,142,102,Y);box(-2,-54,
 for(let j=0;j<14;j++)box(-63,-24+4*j,39+j*11%14,1,S)
 oval(36,-1,31,31,'#326574');oval(36,-1,28,28,mint)
 for(let k=0;k<5;k++){let a=36+Math.round(Math.cos(k*1.257)*17),b=Math.round(Math.sin(k*1.257)*17);oval(a,b,8,8,'#b3633f');for(let j=0;j<5;j++)lineP(a-1,b-2,a+Math.round(Math.cos(j*1.257)*7)-1,b+Math.round(Math.sin(j*1.257)*7)-2,Y,3)}
-box(-76,56,152,20,dark);letters(c,'Érdekelne ez téged',-54,58);letters(c,'egyáltalán?',-32,68)}
+box(-76,56,152,20,dark);tag('Érdekelne ez téged',58);tag('egyáltalán?',68)}
 }else{
 box(-76,-76,152,152,'#536686')
 for(let j=0;j<15;j++)oval(-76+j*11,7+Math.floor(8*Math.sin(j)),16,16,'#303654')
@@ -350,7 +603,7 @@ let f=z<1?'#efba78':z<2?'#cf7038':'#602637'
 for(let k=0;k<5;k++){let a=k*1.257-1.57;lineP(u-1,v-1,u+Math.round(r*Math.cos(a))-1,v+Math.round(r*Math.sin(a))-1,f,3)}
 oval(u,v,Math.floor(r*.6),Math.floor(r*.6),f)
 if(z>=1&&z<2){box(u-1,v-1,3,3,Y);box(u-3,v-2,1,1,Y);box(u+2,v-2,1,1,Y)}}
-function tag(str,v,f=Y){letters(scene,str,-3*str.length,v,f)}
+function tag(str,v,f=Y){str=tr(str);letters(scene,str,-3*str.length,v,f)}
 function status(){return heat<1?'Még világos':heat<2?'Aranybarna':'Megégett'}
 function playDetail(t){
 scene=c;c.save();c.imageSmoothingEnabled=false;c.translate(Math.floor(W/2),96)
@@ -522,7 +775,7 @@ if(!served.includes('star')){box(-27,19,54,33,'#793b42');littleCup(0,40)}
 }else{
 box(-70,35,65,33,proposal==='star'?S:plum);box(5,35,65,33,proposal==='tea'?S:plum)
 if(leftCount()){cookie(-51,50,7,heat);letters(c,String(leftCount()),-31,47)}
-else letters(c,'Elfogyott',-64,47,L)
+else letters(c,tr('Elfogyott'),-64,47,L)
 littleCup(38,54)
 }
 }else{
@@ -713,13 +966,13 @@ const restart=$('l'),resume=document.createElement('button')
 resume.id='resume';resume.style.cssText='position:absolute;top:10px;right:10px;z-index:3';document.querySelector('section').append(resume)
 caption(resume,'Kamaszkor')
 const saveKey='seagarden-child-v2'
-try{record=JSON.parse(localStorage.getItem(saveKey))}catch{}
+try{record=JSON.parse(localStorage.getItem(saveKey)||localStorage.getItem('seagarden-child-en-v2'))}catch{}
 resume.hidden=!record
 resume.onclick=()=>{if(!record)record={display:0,back:false,firstWin:true,given:true,reply:true,recipient:0,tiles:[0,1,2,3,4,5],picture:paper.toDataURL(),demo:true};beginTeen(record)}
 function saveChild(){
 record={display:morning.display?.id??-1,back:!!morning.display?.back,given,firstWin,tea,recipient,reply,tiles:[...tiles],picture:paper.toDataURL(),packed}
 try{localStorage.setItem(saveKey,JSON.stringify(record))}catch{}}
-function beginTeen(r){
+function beginTeen(r){clearPlot();
 if(!r)return
 resume.hidden=true;teen=true;end=false;closeStory();seen.clear();chapter=stage=0;x=270;dir=1;walk=0
 publicArt=r.display===0||r.display===1;carried=!r.given?'original':r.reply?'answer':'tiles'
@@ -728,7 +981,7 @@ tiles=r.tiles.slice();firstWin=r.firstWin;recipient=r.recipient;tea=r.tea;given=
 let im=new Image();im.onload=()=>{if(teen){pen.globalCompositeOperation='source-over';pen.clearRect(0,0,paper.width,paper.height);pen.drawImage(im,0,0)}};im.src=r.picture
 sx.clearRect(0,0,144,72);$('l').hidden=$('r').hidden=false
 }
-function fullReset(){uni=false;book.hidden=true;
+function fullReset(){clearPlot();uni=false;book.hidden=true;
 teen=false;end=true;restarting=true;act();restarting=false;resume.hidden=false;caption(document.querySelector('h1'),'Seagarden Street');caption($('r'),'>');caption($('l'),'<')
 }
 function tlabel(){
@@ -750,9 +1003,10 @@ if(chapter===3){beginUni();return}
 if(chapter===0&&stage===0){partner=true;stage++;return}
 if(chapter===0&&stage===1){stage++;return}
 if(chapter===1&&!stage){stage=1;return}
-if(chapter===2&&stage===0){stage++;return}
+if(chapter===2&&stage===0){rehearsalTurn();return}
 if(chapter===2&&stage===1){stage=2;playing=performance.now();return}
-chapter++;stage=0;closeStory();near=null;goal=places[chapter]
+if(chapter===0){schoolTurn();return}nextTeen()}
+function nextTeen(){chapter++;stage=0;closeStory();near=null;goal=places[chapter]
 if(chapter===3)opened=goal}
 function teenHud(){
 resume.hidden=true
@@ -783,8 +1037,8 @@ box(4,-36,2,2,dark)
 if(who===0){box(-2,-37,10,1,dark);box(2,-34,6,1,dark);box(2,-36,1,2,dark);box(7,-36,1,2,dark);box(0,-32,1,1,S)}
 if(who===2){box(-8,-44,14,6,blue);box(2,-40,10,2,blue)}costume(who,pose,performance.now())
 scene.restore()}
-function note(str,y,color=Y){let w=str.length*6+8;box(-w/2,y-4,w,14,'#19152bad');tag(str,y,color)}
-function slot(u,v,w,label,chosen=false){
+function note(str,y,color=Y){str=tr(str);let w=str.length*6+8;box(-w/2,y-4,w,14,'#19152bad');tag(str,y,color)}
+function slot(u,v,w,label,chosen=false){label=tr(label);
 box(u-Math.floor(w/2),v-4,w,18,chosen?L:blue);letters(c,label,u-label.length*3,v+2,chosen?dark:Y)}
 function oldPage(){
 if(carried==='original')smallDrawing(-36,8)
@@ -846,13 +1100,15 @@ else{let n=j-1;lineP(u+n*6,v,u,v-6,f,2);lineP(u+n*6,v,u,v+6,f,2);box(u-6,v,14,2,
 function teenDance(t){hall(t);
 let together=shared&&buddy, beat=stage===2?Math.floor((t-playing)/[600,520,700][smell])%4:Math.max(0,steps.length-1)
 note(solo?'Musical stúdió':'Anya tánccsoportja',-85)
-if(stage===1)note('Négy mozdulat.',-69)
+if(stage===1&&!plot.returned)note('Négy mozdulat.',-69)
 
 
 let pose=steps[beat]??-1
 if(!solo){person(-30,7,3,pose);person(36,7,2,pose);if(together)person(59,12,1,pose,-1)}
 else if(together)person(47,7,1,stage===2?steps[(beat+3)%4]:-1,-1)
-person(0,18,0,pose)
+if(plot.dancer&&stage)person(-62,16,2,pose,-1)
+if(plot.returned&&stage)note('Itt a lapod.',-69)
+person(0,plot.front===false?6:18,0,plot.mirror&&stage===2?steps[(beat+3)%4]:pose)
 if(!stage){slot(-36,54,69,'Anyához',!solo);slot(36,54,69,'Stúdióba',solo)}
 else{
 for(let j=0;j<4;j++){box(-50+j*26,28,22,12,beat===j?F:plum);if(j<steps.length)letters(c,['<','F','>','O'][steps[j]],-42+j*26,31,Y)}
@@ -866,6 +1122,8 @@ else if(chapter===1)teenShop(t)
 else if(chapter===2)teenDance(t)
 else{
 sunset(t);note('Hazafelé',-83);
+if(plot.dancer)person(-49,20,2,steps[Math.floor(t/700)%4])
+if(plot.returned){box(-65,-42,49,38,Y);c.drawImage(sketchpad,52,0,92,72,-65,-42,49,38)}
 person(-14,24,0,steps[Math.floor(t/700)%4]);if(shared&&buddy)person(18,24,1,steps[(Math.floor(t/700)+3)%4],-1)
 
 if(!buddy){box(-23,40,47,37,L);box(-21,39,44,36,R);letters(c,'Wienerin',-24,47,Y);box(8,33,6,12,Y)}else if(shared)note('Még mindig érzem.',53)
@@ -925,7 +1183,7 @@ box(n*79-2,94,5,56,wall)}
 box(-18,101,36,49,dark);box(-14,105,28,43,B)
 for(let k of [-1,1])box(k*7-5,109,10,24,door===i?Y:F)
 box(2,136,4,2,Y);box(-19,147,38,3,plum)
-let str=uNames[i],w=6*str.length+10
+let str=tr(uNames[i]),w=6*str.length+10
 box(-w/2,85,w,16,dark);box(-w/2+1,86,w-2,14,door===i?'#963a43':plum);letters(c,str,-3*str.length,90,Y)
 if(door===i){let y=73+Math.round(Math.sin(t/300));oval(0,y,7,7,dark);lineP(-3,y-1,0,y+2,Y);lineP(0,y+2,3,y-1,Y)}
 c.restore()}
@@ -933,7 +1191,7 @@ function pestStreet(t){
 scene=c;c.save();seed=118
 let a=Math.floor(W*.43),offset=a-Math.round(x*.32)
 for(let j=0;j<9;j++)box(0,j*15,W,15,['#30294b','#513b69','#8a5073','#bf676d','#dc7965','#ffaf75','#ffcd83','#bf6785','#784456'][j])
-oval(Math.round(W*.82-x*.04),27,13,13,L)
+if(plot.night)box(0,0,W,110,'#121531a8');oval(Math.round(W*.82-x*.04),27,13,13,plot.night?Y:L)
 for(let j=0;j<28;j++)box(j*83%W,j*11%41,1,1,Y)
 for(let j=-4;j<25;j++){let u=j*32-Math.floor(x*.08),y=66+Math.floor(rand()*25);box(u,y,33,90,blue);box(u+5,y-7,6,10,blue)}
 c.save();c.translate(offset,0)
@@ -963,13 +1221,13 @@ function beginUni(){
 uni=true;browsing=false;door=-1;x=688;walk=0;dir=1;year=0;route=-1;logbook=[];uniDone=false;chapter=3;opened=places[3];target=null;held=0;uDemo.hidden=resume.hidden=true;resetVisit()}
 function resetVisit(){answers=[];picked=-1;matchX=-60;chair=0;uniTime=performance.now();readyAt=0;dragWindow=false}
 function leaveVisit(){if(!uniDone){browsing=false;route=-1;held=0;target=null;resetVisit()}}
-function sequence(){return steps.map((v,j)=>steps[(j+visits())%4])}
+function sequence(){if(plot.duet)return steps;return steps.map((v,j)=>steps[(j+visits())%4])}
 function correct(){return answers.length===4&&(answers.join('')==='0123'||year===0&&answers.join('')==='2103')}
 function uReady(){
 if(uniDone)return true
 if(route<0)return true
 if(route===0)return answers.length===4
-if(route===1)return answers.length===4&&performance.now()-readyAt>1800
+if(route===1)return answers.length===4&&performance.now()-readyAt>(plot.duet?2800:1800)
 if(route===2)return Math.abs(matchX)<6
 return chair!==0}
 function uAct(){
@@ -977,11 +1235,10 @@ if(!uReady())return
 if(uniDone){adult();return}
 if(route===-1){if(browsing){browsing=false;return}if(door<0){target=places[dir<0?[3,2,1,0].find(i=>places[i][0]<x)??0:places.findIndex(o=>o[0]>x)]?.[0]??2085;return}
 route=door;held=0;target=null;resetVisit();if(route===2)picked=year%3;return}
-logbook.push({where:route,answer:answers.slice(),seat:chair,style:picked,ok:correct()})
-year++;route=-1;held=0;target=null;resetVisit();if(year===5)uniDone=true}
+afterUni()}
 function uHud(){
 caption(document.querySelector('h1'),'ELTE német szak',innerWidth<470?1.5:2)
-caption($('count'),(18+Math.min(year,4)*2)+' éves')
+caption($('count'),(18+Math.min(year,4)*2)+tr(' éves'),innerWidth<470?1.5:2)
 book.hidden=route>=0||uniDone||browsing;caption(book,'Füzet',1.5)
 $('l').hidden=uniDone;$('r').hidden=!outside()
 caption($('l'),outside()?'<':'Vissza');caption($('r'),'>')
@@ -998,17 +1255,17 @@ for(let j=0;j<15;j++){box(-72,j*10-67,143,1,'#e7bb8d');box(-75,j*10-70,6,3,plum)
 box(-58,-75,1,149,'#eb9677')
 if(uniDone){
 tag('A füzet hátulja',-63,B)
-logbook.forEach((v,j)=>{let y=-39+j*20;letters(c,''+(18+2*j),-64,y,B);letters(c,v.where===0?phrases[j].map(k=>k[0]).join(' '):uNames[v.where],-44,y,blue)
+logbook.forEach((v,j)=>{let y=-39+j*20;letters(c,''+(18+2*j),-64,y,B);letters(c,v.where===0?phrases[j].map(k=>k[0]).join(' '):tr(uNames[v.where]),-44,y,blue)
 if(v.where===0)letters(c,v.ok?'Ja':'?',44,y,R)
 if(v.where===1)v.answer.forEach((a,i)=>letters(c,['<','F','>','O'][a],30+i*8,y,B))
 if(v.where===2)outfit(48,y+4,v.style,.38)
 if(v.where===3)littleCup(46,y+6)})
 tag('26 évesen',61,R);return}
 tag(['Hétfő','Szerda','Csütörtök','Kedd','Péntek'][year],-62,B)
-tag('14.00   '+['Nyelvóra','Nyelvtan','Irodalom','Nyelvészet','Szeminárium'][year],-47,R)
+tag('14.00   '+tr(['Nyelvóra','Nyelvtan','Irodalom','Nyelvészet','Szeminárium'][year]),-47,R)
 for(let i=0;i<4;i++){let y=-24+i*24
 if(i===door)box(-55,y-5,122,18,plum)
-letters(c,uNames[i],-48,y,i===door?Y:B)
+letters(c,tr(uNames[i]),-48,y,i===door?Y:B)
 if(i===door)letters(c,'>',-65,y,R)
 if(i===0){box(49,y-3,13,13,blue);box(51,y-1,12,11,L);box(52,y+2,8,1,B)}
 if(i===1){lineP(45,y-4,38,y+7,R,3);box(39,y+6,10,3,R);lineP(55,y-4,49,y+7,rose,3);box(49,y+6,10,3,rose)}
@@ -1034,11 +1291,11 @@ else note('Szórend',-83)
 for(let i=0;i<4;i++){let j=[2,0,3,1][i];if(!answers.includes(j))slot(i%2?34:-34,Math.floor(i/2)*25+4,65,phrases[year][j])}
 if(answers.length)slot(0,55,80,'Visszavon')}
 function uDance(t){
-hall(t);let k=answers.length===4?Math.floor((t-readyAt)/450)%4:answers.length-1
+hall(t);let k=answers.length===4?Math.floor((t-readyAt)/(plot.duet?700:450))%4:answers.length-1
 let follow=answers.length===4&&answers.every((v,j)=>sequence()[j]===v)
-note(visits()?'Másik lépéssel kezdjük.':'A régi négy lépés.',-80)
+note(plot.duet?'Mutatom lassan.':visits()?'Másik lépéssel kezdjük.':'A régi négy lépés.',-80)
 for(let n of [-1,1])person(n*45,14,n===1?1:3,k<0?-1:sequence()[k])
-person(0,18,0,k<0?-1:answers[k])
+if(plot.duet)person(-22,18,1,k<0?-1:answers[k]);person(0,18,0,k<0?-1:answers[k])
 for(let i=0;i<4;i++){stepButton(i,55,false);let u=-54+i*36;box(u-12,22,25,14,plum);letters(c,['<','F','>','O'][sequence()[i]],u-3,26,L);if(i<answers.length)box(u-8,37,17,2,answers[i]===sequence()[i]?mint:F)}
 note(answers.length===4?(follow?'Még egyszer együtt.':'Másik bal.'): 'Újrakezdem',78)}
 function windowScene(t){
@@ -1066,7 +1323,9 @@ box(-W,20,W*2,76,'#693245');box(-W,21,W*2,3,S)
 for(let n of [-50,48]){box(n-6,9,12,19,L);box(n-5,12,10,15,'#ce6c38');box(n-5,11,10,4,Y)}
 grain(-W/2,24,W,65,112,'#96505a');box(-16,28,32,16,L);oval(-3,34,4,3,R);oval(2,34,4,3,R);lineP(4,36,7,31,R,2);box(7,30,4,2,R);box(-5,36,2,5,R);box(3,36,2,5,R)
 note('Ráday Klub',-84)
-note(visits()?'Itt a helyed.':'Te melyik vagy?',-69)
+note(plot.seat?'Neked foglaltuk.':visits()?'Itt a helyed.':'Te melyik vagy?',-69)
+if(plot.napkin&&plot.left){box(-26,22,52,26,Y);c.drawImage(nap,-26,22,52,26)}
+if(plot.seat&&!chair)box(plot.seat*20-7,7,14,7,L)
 if(!chair){slot(-37,60,67,'Balra');slot(37,60,67,'Jobbra')}
 else note(chair<0?(logbook.some(o=>o.where===1)?'Mutasd azt a lépést.':'Még egy kört?'):'Ki eteti a tevédet?',65)
 if(chair<0&&logbook.some(o=>o.where===1))person(-78,24,1,logbook.findLast(o=>o.where===1).answer[Math.floor(t/520)%4])}
@@ -1117,14 +1376,14 @@ document.getElementById("act").onclick=act
 @media(max-width:680px){#studio .bench{grid-template-columns:1fr}#studio #board{height:min(42dvh,94vw)}#studio #easel{padding:10px}#studio aside{gap:7px;padding:10px}#studio button{font-size:13px;padding:7px}#studio #palette button{width:22px;height:22px}#studio header,#studio footer{padding:8px}}
 </style>
 <dialog id="studio" aria-label="Felnőttkor">
-<header><strong>32 évesen　/　Pest</strong><span id="brief">„Megcsinálnád a plakátot?”</span><button id="switchJob">Most magamnak rajzolok</button></header>
+<header><button class="lang" type="button">EN</button><strong>32 évesen　/　Pest</strong><span id="brief">„Megcsinálnád a plakátot?”</span><button id="switchJob">Most magamnak rajzolok</button></header>
 <div class="bench"><div id="easel"><canvas id="board" width="216" height="288"></canvas><canvas id="wall" width="384" height="216"></canvas></div>
 <aside>
 <div class="strip" id="palette"></div>
 <div class="strip"><button id="brush">Ceruza</button><button id="erase">Radír</button><button id="ground">Háttér</button></div>
 <div class="strip" id="widths"></div>
 <input id="words" maxlength="32" placeholder="Saját felirat" aria-label="Saját felirat">
-<div class="strip"><button id="typeBtn">Szöveg</button><button id="oldBtn">Gyerekkor</button><button id="pairBtn">Hátsó pad</button></div>
+<div class="strip"><button id="typeBtn">Szöveg</button><button id="oldBtn">Gyerekkor</button><button id="pairBtn">Hátsó pad</button><button id="napBtn">Szalvéta</button></div>
 <div class="strip"><button id="backEdit">↶</button><button id="redoEdit">↷</button><button id="clean">Üres lap</button></div>
 <small id="hint"></small>
 </aside></div>
@@ -1137,13 +1396,13 @@ const colors=['#271931','#fff0cb','#f39469','#ce4756','#824064','#55427b','#3885
 function palette(){
 for(let b of $('palette').children)b.classList.toggle('active',b.dataset.value===color)
 for(let b of $('widths').children)b.classList.toggle('active',+b.dataset.value===weight)
-for(let name of ['brush','erase','typeBtn','oldBtn','pairBtn'])$(name).classList.toggle('active',name===tool)
+for(let name of ['brush','erase','typeBtn','oldBtn','pairBtn','napBtn'])$(name).classList.toggle('active',name===tool)
 $('backEdit').disabled=!undoArt.length;$('redoEdit').disabled=!redoArt.length
-$('hint').textContent=tool==='typeBtn'?'Koppints a felirat helyére.':tool==='oldBtn'||tool==='pairBtn'?'Koppints a kép helyére.':'A háttér gomb a papír színét váltja.'
+$('hint').textContent=tr(tool==='typeBtn'?'Koppints a felirat helyére.':tool==='oldBtn'||tool==='pairBtn'||tool==='napBtn'?'Koppints a kép helyére.':'A háttér gomb a papír színét váltja.')
 }
 for(let col of colors){let b=document.createElement('button');b.style.background=col;b.dataset.value=col;b.ariaLabel=col;b.onclick=()=>{color=col;if(tool==='erase')tool='brush';palette()};$('palette').append(b)}
 for(let n of [1,2,4,8]){let b=document.createElement('button');b.dataset.value=n;b.textContent=n+' px';b.onclick=()=>{weight=n;palette()};$('widths').append(b)}
-for(let name of ['brush','erase','typeBtn','oldBtn','pairBtn'])$(name).onclick=()=>{tool=name;palette();if(name==='typeBtn'&&!$('words').value)$('words').focus()}
+for(let name of ['brush','erase','typeBtn','oldBtn','pairBtn','napBtn'])$(name).onclick=()=>{tool=name;palette();if(name==='typeBtn'&&!$('words').value)$('words').focus()}
 function snapshot(){return {pic:art.getImageData(0,0,216,288),base}}
 function rememberArt(){undoArt.push(snapshot());if(undoArt.length>45)undoArt.shift();redoArt=[];palette()}
 function restoreArt(from,to){if(!from.length)return;to.push(snapshot());let a=from.pop();art.putImageData(a.pic,0,0);base=a.base;board.style.background=base;palette()}
@@ -1152,13 +1411,13 @@ $('ground').onclick=()=>{rememberArt();board.style.background=base=color}
 $('clean').onclick=()=>{rememberArt();art.clearRect(0,0,216,288)}
 function refreshJob(){
 studio.classList.toggle('hung',hung);$('newLife').hidden=!hung;$('switchJob').hidden=hung;$('returnTeen').hidden=hung
-$('switchJob').textContent=job?'Most magamnak rajzolok':'Elvállalom a plakátot'
-$('brief').textContent=hung?(job?'Az utca túloldaláról is látszik.':'Otthon.'):job?'„Megcsinálnád a plakátot?”':'Szabad rajz'
-$('hang').textContent=hung?'Még igazítok rajta':job?'Kiragasztom':'Kiteszem a falra'
-$('exportArt').textContent=hung?'Jelenet mentése':'PNG mentése'
+$('switchJob').textContent=tr(job?'Most magamnak rajzolok':'Elvállalom a plakátot')
+$('brief').textContent=tr(jobBrief())
+$('hang').textContent=tr(hung?'Még igazítok rajta':job?'Kiragasztom':'Kiteszem a falra')
+$('exportArt').textContent=tr(hung?'Jelenet mentése':'PNG mentése')
 }
 function adult(){
-if(!started){job=true;hung=false;started=true;tool='brush';weight=2;color=colors[0];base=colors[11];undoArt=[];redoArt=[];art.clearRect(0,0,216,288);$('words').value='';board.style.background=base}
+$('napBtn').hidden=!plot.napkin;if(!started){job=true;hung=false;started=true;tool='brush';weight=2;color=[colors[3],colors[6],colors[5]][plot.color]||colors[0];base=colors[11];undoArt=[];redoArt=[];art.clearRect(0,0,216,288);$('words').value='';board.style.background=base}
 refreshJob();palette();studio.showModal()
 }
 $('switchJob').onclick=()=>{job=!job;refreshJob()}
@@ -1184,7 +1443,7 @@ else{art.font='9px monospace';art.fillStyle=color;art.fillText(str,0,7)}
 art.restore();return}
 let w=weight===1?60:weight===2?108:weight===4?156:212,h=Math.round(w*.7)
 x=Math.max(0,Math.min(216-w,x-Math.floor(w/2)));y=Math.max(0,Math.min(288-h,y-Math.floor(h/2)))
-if(tool==='pairBtn'){art.drawImage(sketchpad,52,0,92,72,x,y,w,h)}
+if(tool==='napBtn'){art.drawImage(nap,x,y,w,Math.floor(w/2))}else if(tool==='pairBtn'){art.drawImage(sketchpad,52,0,92,72,x,y,w,h)}
 else if(carried==='original'){art.imageSmoothingEnabled=true;art.imageSmoothingQuality='high';art.drawImage(paper,x,y,w,h)}
 else if(carried==='tiles'){for(let j=0;j<6;j++){let i=tiles[j];art.drawImage(lake,i%3*44,Math.floor(i/3)*44,44,44,x+j%3*w/3,y+Math.floor(j/3)*w/3,w/3,w/3)}}
 else{let prev=scene;scene=art;art.save();art.translate(x+w/2,y+h/2);art.scale(w/52,h/36);sketch(0,0,record.recipient===0&&record.firstWin?'boat':'cat');art.restore();scene=prev}}
@@ -1207,6 +1466,119 @@ if(job)for(let u of [142,241]){box(u,15,4,4,R);box(u,159,4,4,R)}
 scene=prev}
 $('hang').onclick=()=>{hung=!hung;if(hung)hangArt();refreshJob()}
 $('exportArt').onclick=()=>{let img=hung?wall:picture(),v=layer(img.width*5,img.height*5),z=v.getContext('2d');z.imageSmoothingEnabled=false;z.drawImage(img,0,0,v.width,v.height);let a=document.createElement('a');a.href=v.toDataURL();a.download='Seagarden-'+(hung?'fal':'rajz')+'.png';a.click()}
+</script>
+<style>
+.lang,#guests .lang,#studio .lang{font:bold 14px monospace;color:#ffe0ad;background:#37233e;border:1px solid #996179;padding:7px 10px;width:auto;height:auto;box-shadow:none;border-radius:0}
+#guests .lang{position:absolute;z-index:5;right:3%;top:3%}
+@media(max-height:520px){main header .lang{position:fixed;left:8px;top:7px;z-index:5}main header{display:contents}main header h1,main header small{display:none}}
+#talk{background:#201a32;color:#ffe3be;position:fixed;bottom:5vh;top:auto;border:2px solid #d48263;box-shadow:6px 6px #160f25;padding:16px 20px;width:min(94vw,560px);margin:0 auto;max-height:88dvh}
+#talk::backdrop{background:#140e2238}
+#talk nav{display:flex;align-items:center;justify-content:space-between}
+#talk p{font:18px/1.35 Georgia,serif;margin:9px 0 16px}
+#talk small{color:#ffb277}
+#options{display:flex;flex-wrap:wrap;gap:8px}
+#options button{border-radius:0;flex:1 1 155px;text-align:left;background:#422842;font-size:15px;line-height:1.35}
+#options button:hover,#options button:focus-visible{background:#733751}
+#napkin{background:#ffe5b6;width:min(100%,300px);height:auto;aspect-ratio:2;margin:0 auto 15px;image-rendering:pixelated;touch-action:none;cursor:crosshair}
+#napkin[hidden]{display:none}
+@media(max-width:500px){main header{gap:4px}main header h1{max-width:51%}#talk p{font-size:16px}#talk{bottom:2vh;padding:12px}}
+</style>
+<dialog id="talk" aria-labelledby="speaker"><nav><small id="speaker"></small><button class="lang">EN</button></nav><p id="speech"></p><canvas id="napkin" hidden width="172" height="86"></canvas><div id="options"></div></dialog>
+<script>
+const talk=$('talk'),nap=$('napkin'),nc=nap.getContext('2d')
+let exchange=null,plot={},napStroke=null
+function clearPlot(){plot={};napStroke=null;nc.clearRect(0,0,172,86)}
+function ask(who,line,choices,ink=false){
+held=0;target=null;exchange={who,line,choices,ink};renderTalk()
+if(!talk.open)talk.showModal()
+}
+function renderTalk(){
+if(!exchange)return
+const {who,line,choices,ink}=exchange
+$('speaker').textContent=tr(who);$('speech').textContent=tr(line)
+nap.hidden=!ink;$('options').replaceChildren()
+for(let [label,action] of choices){
+let b=document.createElement('button');b.textContent=tr(label)
+b.onclick=()=>{talk.close();exchange=null;action()};$('options').append(b)}
+}
+talk.oncancel=e=>e.preventDefault()
+talk.onkeydown=e=>e.stopPropagation()
+function markNap(e){
+let r=nap.getBoundingClientRect(),a=(e.clientX-r.left)*172/r.width,b=(e.clientY-r.top)*86/r.height
+nc.strokeStyle='#432838';nc.lineWidth=1.6;nc.lineCap='round';nc.beginPath();nc.moveTo(napStroke?.a??a,napStroke?.b??b);nc.lineTo(a+.1,b+.1);nc.stroke();napStroke={a,b};plot.napkin=true}
+nap.onpointerdown=e=>{if(e.isPrimary){nap.setPointerCapture(e.pointerId);markNap(e)}}
+nap.onpointermove=e=>{if(e.isPrimary&&napStroke)markNap(e)}
+nap.onlostpointercapture=nap.onpointerup=nap.onpointercancel=()=>napStroke=null
+function schoolTurn(){
+ask('Lara',shared?'A sapkás szerint én rajzoltam. Megmutassam neki a másik oldalát is?':'Ne gyűrd már össze. A sapkás látni akarja. Megmutassam neki?',[
+['Mutasd. A sapkát én rajzoltam.',()=>{plot.show=true;nextTeen()}],
+['Csak neked rajzoltam.',()=>{plot.show=false;nextTeen()}]])}
+function rehearsalTurn(){
+let finish=()=>{stage=1}
+if(plot.show){
+ask('A sapkás','Nem is ilyen a fülem. Na, mutasd, hogy kell ezt a lépést.',[
+['Állj mellém.',()=>{plot.dancer=true;finish()}],
+['Előbb hozd vissza a lapot.',()=>{plot.returned=true;finish()}]])
+}else if(shared&&buddy){
+ask('Lara','A rajz a táskámban van. Ha elrontom, úgy teszel, mintha így találtuk volna ki?',[
+['Akkor én is elrontom.',()=>{plot.mirror=true;finish()}],
+['Én számolok. Nézz rám.',finish]])
+}else{
+ask(solo?'Próbaterem':'Anya',solo?'Van még egy hely az első sorban.':'Mutasd meg nekik, honnan indulunk. Addig megkeresem a kazettát.',[
+['A tükör elé állok.',()=>{plot.front=true;finish()}],
+['Hátulról jobban látom.',()=>{plot.front=false;finish()}]])}}
+function endAfternoon(){
+logbook.push({where:route,answer:answers.slice(),seat:chair,style:picked,ok:correct()})
+year++;route=-1;held=0;target=null;resetVisit();if(year===5)uniDone=true}
+function afterUni(){
+let old=visits()
+if(route===3){
+if(plot.napkin)return ask('Ráday Klub',plot.left?'Bekereteztük. Jó, csak két söralátét közé, de nem ázott el.':'Elhoztad a szalvétát? A többiek nem hiszik el, hogy egy tollal csináltad.',[
+['Még rajzolok hozzá.',napkinTurn],['Most inkább leülök.',endAfternoon]])
+return ask('Ráday Klub',logbook.some(o=>o.where===1)?'Tánc után mindig ide jössz? Rajzold már le azt a fordulást. Itt egy szalvéta.':'A neten egy tevéről ismerlek fel. Most hogy foglak? Rajzolj valamit a szalvétára.',[
+['Kérek egy tollat.',napkinTurn],['Jövő héten is ide ülök.',()=>{plot.seat=chair;endAfternoon()}]])}
+if(route===1){
+if(plot.promised&&!plot.duet)return ask('Az ajtóban','Akkor most bejöhetek? Átöltöztem a mosdóban.',[
+['Gyere. Mutatom lassan.',()=>{plot.duet=true;answers=[];readyAt=0}],
+['Ma csak nézni lehet.',()=>{plot.promised=false;endAfternoon()}]])
+if(!old&&!plot.duet)return ask('Öltöző',solo?'Te vagy az a lány a musical stúdióból? Aki mindig szemüvegben táncolt?':'Ezt a négy lépést te tanítottad anyukád csoportjában, ugye?',[
+['Megmutatom jövő héten.',()=>{plot.promised=true;endAfternoon()}],['Mindjárt kezdődik a németem.',endAfternoon]])}
+if(route===0&&!old)return ask('A mellettem ülő lány',year?'Kell a jegyzet? A múltkor is üres volt mellettem a szék.':'Neked is megvan ez a mondat? Az utolsó szót nem értem.',[
+['Tessék, itt a füzetem.',()=>{plot.notes=true;endAfternoon()}],['Én is csak a dátumot írtam fel.',endAfternoon]])
+if(route===2&&!old)return ask('A kirakat előtt',shared&&buddy?'Lara a kirakatban veszi észre a tükörképem. „Még megvan az a parfümös papírcsík.”':'Az üvegben látom, ahogy nyílik a próbaterem ajtaja a túloldalon.',[
+['Megjegyzem ezt a színt.',()=>{plot.color=picked;endAfternoon()}],['Megvárom, amíg kigyulladnak a fények.',()=>{plot.night=true;endAfternoon()}]])
+endAfternoon()}
+function napkinTurn(){
+ask('Szalvéta','„A hátuljára. Az elején van a telefonszám.”',[
+['Itt hagyom az asztalon.',()=>{plot.left=true;endAfternoon()}],
+['Becsúsztatom a füzetembe.',()=>{plot.left=false;endAfternoon()}]],true)}
+function jobBrief(){
+if(hung)return job?'Az utca túloldaláról is látszik.':'Otthon.'
+if(!job)return 'Szabad rajz'
+if(plot.napkin)return plot.left?'„Megvan a szalvétád a Rádayból. Lehet ebből plakát?”':'„Azt a kis rajzot a füzetedben megcsinálod nagyban?”'
+if(plot.duet)return '„Most én tanítom azt a négy lépést. Csinálsz plakátot a csoportnak?”'
+if(plot.notes)return '„Én ültem melletted németen. Megcsinálnád a plakátunkat?”'
+if(plot.show)return '„A sapkát megint te rajzolod?”'
+return '„Megcsinálnád a plakátot?”'}
+</script>
+
+<script>
+const staticText=[...document.querySelectorAll('#studio strong,#studio button:not(.lang),#next')].filter(el=>el.textContent&&translations[el.textContent]).map(el=>[el,el.textContent])
+const staticAria=[...document.querySelectorAll('#guests [aria-label],#studio[aria-label],#words')].map(el=>[el,el.getAttribute('aria-label')])
+function languageUI(){
+document.documentElement.lang=english?'en':'hu'
+for(let b of document.querySelectorAll('.lang')){
+ b.textContent=english?'HU':'EN'
+ b.ariaLabel=english?'Magyar':'English'
+ b.onclick=()=>{english=!english;try{localStorage.setItem('seagarden.language',english?'en':'hu')}catch{};languageUI();b.blur()}
+}
+for(let [el,h] of staticText)el.textContent=tr(h)
+for(let [el,h] of staticAria)el.setAttribute('aria-label',tr(h))
+$('words').placeholder=tr('Saját felirat')
+caption(uDemo,'Egyetem próba',1.5)
+sync();palette();refreshJob();renderTalk()
+}
+languageUI()
 </script>
 </html>
 
