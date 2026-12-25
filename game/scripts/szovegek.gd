@@ -28,6 +28,8 @@ const T := {
 	# súgók (billentyű / kontroller)
 	"sug_seta_k": ["Nyilak: séta    Space: megnéz", "Arrows: walk    Space: look"],
 	"sug_seta_p": ["Kar: séta    A: megnéz", "Stick: walk    A: look"],
+	"sug_falat_k": ["Space: egy falat", "Space: take a bite"],
+	"sug_falat_p": ["A: egy falat", "A: take a bite"],
 	"sug_megnez_k": ["Space: megnézi", "Space: look"],
 	"sug_megnez_p": ["A: megnézi", "A: look"],
 	"sug_szolj_k": ["Space: megszólal", "Space: speak up"],

@@ -18,6 +18,7 @@ var _allas := {"ido": 0.0}
 var _or_lep := 0.0
 var _alakok: Array = []
 var _kiirt := ""
+var _neon: Neon
 
 func _ready() -> void:
 	super._ready()
@@ -31,6 +32,8 @@ func _ready() -> void:
 	bluem.z_index = 2
 	_alakok = [orseg, va, vb, anyu, bluem]
 	tukor(720.0, 213.0, 168.0)
+	_neon = Neon.uj(Rect2(146, 49, 17, 79), Color("ff3d92"), 0.34)
+	add_child(_neon)
 	cetli = Szocetli.new()
 	ui.add_child(cetli)
 	kamerat(1.0, 135.0, bluem, 720)
@@ -74,6 +77,8 @@ func _process(delta: float) -> void:
 	# kint hideg, bent meleg a fény: az ajtóban vált át
 	for f in _alakok:
 		f.modulate = KINT.lerp(BENT, smoothstep(AJTO - 26.0, AJTO + 14.0, f.position.x))
+		if f.position.x < AJTO:
+			f.modulate = f.modulate.lerp(Color(1.0, 0.56, 0.8), _neon.hat(f.position.x) * 0.6)
 	_megnez()
 	_kovet_or(delta)
 

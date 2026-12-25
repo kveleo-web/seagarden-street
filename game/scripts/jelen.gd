@@ -16,6 +16,7 @@ func _ready() -> void:
 	hatter(load("res://art/fejezet1/plaza_uveg.png"), 1, 5)
 	bluem = figura("felnott", -20, KINT)
 	tukor(720.0, 213.0, 0.0, 0.5)
+	add_child(Neon.uj(Rect2(362, 63, 86, 17), Color("ff5a48"), 0.12))
 	kamerat(1.0, 135.0, bluem, 720)
 	Beall.hatterhang("plaza", -6.0)
 	hely(340, 480, _bejarat, false, true)

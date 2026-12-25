@@ -1,14 +1,13 @@
-extends Node2D
+extends Jelenet
 # Az 1. fejezet nyitánya: a multis étkező, egy esős őszi hétfő. Bluem egyedül eszik, sietve.
-# A stressz a tempóban látszik: a falatok egyre gyorsabban jönnek, a terem falatonként sötétedik körülötte.
+# Minden falatot a játékos ad (Virág, 2026-12-25). A mozdulat falatról falatra gyorsabb, és a terem
+# falatonként sötétedik Bluem körül. Aki előre nyom, annak a következő falata rögtön jön.
 # Szöveg nincs. Az utolsó falatnál (harsanás) az ablak.gd veszi át a képet.
-
-signal vege
 
 # minden kép egy egész figura: tányérnál, félúton, szájnál
 const KEP := [preload("res://art/kantin/bluem_ul_0.png"), preload("res://art/kantin/bluem_ul_1.png"), preload("res://art/kantin/bluem_ul_2.png")]
-# [szünet a tányérnál, egy mozdulat ideje] falatonként: egyre sietősebb
-const FALATOK := [[1.8, 0.16], [1.0, 0.13], [0.55, 0.11], [0.35, 0.1]]
+# falatonként: [egy mozdulat ideje, amíg rág, mielőtt a keze visszamegy]
+const FALATOK := [[0.2, 0.75], [0.17, 0.6], [0.14, 0.45], [0.12, 0.33], [0.1, 0.24], [0.09, 0.2]]
 const VONAL := 213.0
 
 var sotet: ShaderMaterial
@@ -17,6 +16,7 @@ var _tukor: ColorRect
 var _tm: ShaderMaterial
 
 func _ready() -> void:
+	super._ready()
 	_kep(preload("res://art/kantin/kantin_uj.png"), Vector2.ZERO)
 	add_child(Hatas.uj("zapor", [Rect2(0, 64, 350, 108)], 70, [Color(0.75, 0.83, 0.92, 0.32), Color(0.85, 0.9, 0.97, 0.22)]))
 	_osztas()
@@ -43,7 +43,8 @@ func _ready() -> void:
 	add_child(_tukor)
 	_run()
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
+	super._process(dt)
 	# közelítéskor a tükörvonal együtt mozog a képpel
 	_tm.set_shader_parameter("vonal", roundf(position.y + VONAL * scale.y))
 	_tm.set_shader_parameter("mely", 57.0 * scale.y)
@@ -83,22 +84,38 @@ func _lampafeny() -> void:
 				y += 1.0)
 	add_child(o)
 
-func _wait(t: float) -> void:
-	await get_tree().create_timer(t, false).timeout
+# egy nyomás előre is eltárolódik, így lehet kapkodni
+var _kert := false
+var _figyel := false
+
+func _input(e: InputEvent) -> void:
+	if _figyel and not e.is_echo() and (e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)):
+		_kert = true
+		get_viewport().set_input_as_handled()
 
 func _run() -> void:
+	await var_(1.4)
+	_figyel = true
+	sugo("sug_falat")
 	for i in FALATOK.size():
+		while not _kert:
+			await get_tree().process_frame
+		_kert = false
+		if i == 0:
+			sugo("")
 		var f: Array = FALATOK[i]
-		create_tween().tween_method(func(v: float): sotet.set_shader_parameter("mennyi", v), i * 0.13, (i + 1) * 0.13, f[0] + 0.3)
-		await _wait(f[0])
+		var lep := 0.52 / FALATOK.size()
+		create_tween().tween_method(func(v: float): sotet.set_shader_parameter("mennyi", v), i * lep, (i + 1) * lep, 0.7)
 		_bluem.texture = KEP[1]
-		await _wait(f[1])
+		await var_(f[0])
 		_bluem.texture = KEP[2]
 		if i == FALATOK.size() - 1:
-			await _wait(0.25)
-			vege.emit()
+			_figyel = false
+			await var_(0.25)
+			vege.emit(null)
 			return
-		await _wait(0.35)
+		await var_(f[1])
 		_bluem.texture = KEP[1]
-		await _wait(f[1])
+		await var_(f[0])
 		_bluem.texture = KEP[0]
+		await var_(0.08)

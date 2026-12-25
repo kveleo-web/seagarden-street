@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – Neon akcentusként, és a játékos adja a falatokat
+
+- **Mit:** a FLIDA doboztáblája helyett függőleges, rózsaszín neoncégér az utca fölött, a fénye a vizes járdán és az alatta elhaladókon is látszik. A BOMIDO felirata korall neon. A kantinban minden falat egy gombnyomás (hat falat): a mozdulat egyre gyorsabb, a terem sötétedik, az utolsó falat indítja az átcsúszást.
+- **Miért:** Virág: „Nem tilos a neon már, akcentusként” és „Adom a falatokat”. A szabály a CLAUDE.md-ben is átírva.
+- **Nyom:** `game/scripts/neon.gd` (új), `kantin.gd`, `flida.gd`, `jelen.gd`, `szovegek.gd` (`sug_falat`), `game/art/fejezet1/flida_este.png`, `plaza_este.png`.
+- **Ellenőrzés:** böngészőben mindhárom jelenet végigjátszva az érintett részig, hiba nélkül.
+
 ## 2026-12-25 – Új kantin, új átcsúszás, esti kék autós képek
 
 - **Mit:** a kantin a többi helyszín stílusában: üvegfal esős várossal, őszi fák, narancs lámpák, zöldeskék pult, kollégák az ablaknál. Bluem oldalról ül az asztalnál (felnőtt figura, új `ul` mozdulat). A terem falatonként sötétedik. Az utolsó falatnál minden elsötétül, csak Bluem és az esős ablaktábla marad, az uborkaszeletek felszállnak, a kép az ablakba közelít, abból lesz a szélvédő. A szélvédő és a kocsis táj esti kék, a féklámpa piros maradt.
