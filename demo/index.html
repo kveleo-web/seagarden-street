@@ -276,7 +276,7 @@ let last=0;function frame(t){if(document.getElementById("studio")?.open){last=t;
 if(!opened||outside()){let m=held*dt*240;if(target!==null){m=Math.sign(target-x)*Math.min(dt*260,Math.abs(target-x));if(Math.abs(target-x)<1)target=null}
 x=Math.max(100,Math.min(2220,x+m));if(m){dir=Math.sign(m);walk+=Math.abs(m)*.066}else walk=0
 if(Math.abs(cat-x)>57)cat+=Math.sign(x-cat)*Math.min(dt*285,Math.abs(cat-x)-57)}
-uDemo.hidden=teen||end||!!opened||seen.size!==0||x>460;if(uni){door=places.findIndex(o=>Math.abs(x-o[0])<96);uHud();if(outside())pestStreet(t);else uScene(t);requestAnimationFrame(frame);return}if(teen){goal=places[chapter];near=Math.abs(goal[0]-x)<102?goal:null;teenHud();if(opened)teenScene(t);else draw(t);requestAnimationFrame(frame);return}
+crossing.hidden=uDemo.hidden=teen||end||!!opened||seen.size!==0||x>460;caption(crossing,pair('26 - 32 próba','26 - 32 demo'),1.5);if(uni){door=places.findIndex(o=>Math.abs(x-o[0])<96);uHud();if(outside())pestStreet(t);else uScene(t);requestAnimationFrame(frame);return}if(teen){goal=places[chapter];near=Math.abs(goal[0]-x)<102?goal:null;teenHud();if(opened)teenScene(t);else draw(t);requestAnimationFrame(frame);return}
 near=places.find(a=>a===places[seen.size]&&Math.abs(a[0]-x)<102);goal=places.find(a=>!seen.has(a))||places[0]
 hud();if(!opened)draw(t);else if(mini())playDetail(t);else detail(t);requestAnimationFrame(frame)}
 </script><style>
@@ -981,7 +981,7 @@ tiles=r.tiles.slice();firstWin=r.firstWin;recipient=r.recipient;tea=r.tea;given=
 let im=new Image();im.onload=()=>{if(teen){pen.globalCompositeOperation='source-over';pen.clearRect(0,0,paper.width,paper.height);pen.drawImage(im,0,0)}};im.src=r.picture
 sx.clearRect(0,0,144,72);$('l').hidden=$('r').hidden=false
 }
-function fullReset(){clearPlot();uni=false;book.hidden=true;
+function fullReset(){bridge=null;portfolio=[];commission=false;identityFont=0;clearPlot();uni=false;book.hidden=true;
 teen=false;end=true;restarting=true;act();restarting=false;resume.hidden=false;caption(document.querySelector('h1'),'Seagarden Street');caption($('r'),'>');caption($('l'),'<')
 }
 function tlabel(){
@@ -1020,7 +1020,7 @@ function person(u,v,who,pose=-1,facing=1){if(chapter===2&&opened&&v<16)v=16;
 scene.save();scene.translate(u,v);scene.scale(facing,1)
 let hair=[dark,'#813045',B,'#572943'][who],top=['#446889','#c04b58',mint,'#91516c'][who],skin=who===2?F:L
 let p=pose===0?-7:pose===2?7:0
-oval(0,0,10,2,plum)
+if(typeof bridge!=='undefined'&&bridge&&who===0&&bridge.ink!==undefined)top=[rose,mint,blue][bridge.ink];oval(0,0,10,2,plum)
 for(let n of [-1,1]){
 let k=pose===3&&n<0?6:0;if(pose===-1&&teen&&(!opened||outside()))p=Math.round(n*3*Math.sin(walk))
 lineP(n*2-2,-16,n*4-2+p,-4-k,dark,4);box(n*4-2+p,-2-k,6,2,Y)}
@@ -1154,7 +1154,7 @@ function streetInput(e){
 if(!outside())return
 let b=cv.getBoundingClientRect(),at=x+((e.clientX-b.left)*W/b.width-Math.floor(W*.43))/.32
 let i=places.findIndex(o=>Math.abs(at-o[0])<95)
-if(i>=0&&i===door){uAct();return}
+if(i>=0&&i===door&&(!bridge||bridge.i===i)){uAct();return}
 target=Math.max(100,Math.min(2220,i<0?at:places[i][0]));held=0}
 function pestBlock(a,i,t){
 c.save();c.translate(a,0)
@@ -1174,7 +1174,7 @@ for(let n of [-1,1]){
 let u=n*49
 box(u-25,102,50,41,dark);box(u-23,104,46,36,blue)
 for(let j=0;j<35;j++)box(u-10-Math.floor(j/3),104+j,20+Math.floor(j/3)*2,1,'#ffb25d33')
-if(i===0){box(u-18,109,35,26,'#255359');box(u-15,113,29,2,Y);for(let k=0;k<4;k++)box(u-14,118+k*4,15+k*2,1,L)}
+if(bridge&&i===3){box(u-12,106,24,33,Y);if(bridge.dots.length===4)pathInk(c,u-10,111,20,20,R,!bridge.trace)}else if(bridge||i===1){c.save();c.translate(u,137);c.scale(.65,.65);person(0,0,n===1?1:3,(bridge?.seq||steps)[Math.floor(t/700)%4]);c.restore();box(u-22,127,44,2,B)}else if(i===0){box(u-18,109,35,26,'#255359');box(u-15,113,29,2,Y);for(let k=0;k<4;k++)box(u-14,118+k*4,15+k*2,1,L)}
 if(i===1){c.save();c.translate(u,137);c.scale(.65,.65);person(0,0,n===1?1:3,steps[Math.floor(t/700)%4]);c.restore();box(u-22,127,44,2,B)}
 if(i===2){outfit(u,120,n===1?year%3:(year+1)%3,.95)}
 if(i===3){oval(u,121,15,15,dark);oval(u,121,11,11,B);oval(u,121,5,5,n===1?mint:F);box(u,121,1,1,Y)}
@@ -1183,9 +1183,9 @@ box(n*79-2,94,5,56,wall)}
 box(-18,101,36,49,dark);box(-14,105,28,43,B)
 for(let k of [-1,1])box(k*7-5,109,10,24,door===i?Y:F)
 box(2,136,4,2,Y);box(-19,147,38,3,plum)
-let str=tr(uNames[i]),w=6*str.length+10
+let str=tr(placeName(i)),w=6*str.length+10
 box(-w/2,85,w,16,dark);box(-w/2+1,86,w-2,14,door===i?'#963a43':plum);letters(c,str,-3*str.length,90,Y)
-if(door===i){let y=73+Math.round(Math.sin(t/300));oval(0,y,7,7,dark);lineP(-3,y-1,0,y+2,Y);lineP(0,y+2,3,y-1,Y)}
+if((bridge?bridge.i:door)===i){let y=73+Math.round(Math.sin(t/300));oval(0,y,7,7,dark);lineP(-3,y-1,0,y+2,Y);lineP(0,y+2,3,y-1,Y)}
 c.restore()}
 function pestStreet(t){
 scene=c;c.save();seed=118
@@ -1204,8 +1204,9 @@ grain(-310,169,1450,20,410,'#945267')
 for(let y of [177,188]){box(-500,y,1800,3,dark);box(-500,y,1800,1,'#bd8181')}
 c.restore()
 c.save();c.translate(a,161);c.scale(1.13,1.13);person(0,0,0,-1,dir);c.restore()
-if(door>0||door===-1&&x>360)letters(c,'<',5,175,Y)
-if(door<3&&x<2085)letters(c,'>',W-11,175,Y)
+if(bridge){let delta=places[bridge.i][0]-x;if(Math.abs(delta)>96)letters(c,delta>0?'>':'<',delta>0?W-12:5,175,Y)}
+else if(door>0||door===-1&&x>360)letters(c,'<',5,175,Y)
+if(!bridge&&door<3&&x<2085)letters(c,'>',W-11,175,Y)
 c.restore();scene=$('room').getContext('2d')}
 
 let uni=false,year=0,route=-1,logbook=[],answers=[],picked=-1,matchX=-60,chair=0,uniTime=0,readyAt=0,dragWindow=false,uniDone=false
@@ -1217,13 +1218,13 @@ uDemo.style.cssText='position:absolute;right:10px;top:58px;z-index:3';uDemo.id='
 uDemo.onclick=()=>{
 if(!record)record={display:-1,back:false,firstWin:true,given:true,reply:true,recipient:0,tiles:[0,1,2,3,4,5],picture:paper.toDataURL(),demo:true}
 beginTeen(record);steps=[0,3,2,1];smell=1;beginUni()}
-function beginUni(){
+function beginUni(){bridge=null;
 uni=true;browsing=false;door=-1;x=688;walk=0;dir=1;year=0;route=-1;logbook=[];uniDone=false;chapter=3;opened=places[3];target=null;held=0;uDemo.hidden=resume.hidden=true;resetVisit()}
 function resetVisit(){answers=[];picked=-1;matchX=-60;chair=0;uniTime=performance.now();readyAt=0;dragWindow=false}
-function leaveVisit(){if(!uniDone){browsing=false;route=-1;held=0;target=null;resetVisit()}}
+function leaveVisit(){if(bridge)bridge.running=false;if(!uniDone){browsing=false;route=-1;held=0;target=null;resetVisit()}}
 function sequence(){if(plot.duet)return steps;return steps.map((v,j)=>steps[(j+visits())%4])}
 function correct(){return answers.length===4&&(answers.join('')==='0123'||year===0&&answers.join('')==='2103')}
-function uReady(){
+function uReady(){if(bridge)return townReady();
 if(uniDone)return true
 if(route<0)return true
 if(route===0)return answers.length===4
@@ -1232,18 +1233,18 @@ if(route===2)return Math.abs(matchX)<6
 return chair!==0}
 function uAct(){
 if(!uReady())return
-if(uniDone){adult();return}
+if(bridge){townAct();return}if(uniDone){startBridge();return}
 if(route===-1){if(browsing){browsing=false;return}if(door<0){target=places[dir<0?[3,2,1,0].find(i=>places[i][0]<x)??0:places.findIndex(o=>o[0]>x)]?.[0]??2085;return}
 route=door;held=0;target=null;resetVisit();if(route===2)picked=year%3;return}
 afterUni()}
-function uHud(){
+function uHud(){if(bridge){townHud();return}
 caption(document.querySelector('h1'),'ELTE német szak',innerWidth<470?1.5:2)
 caption($('count'),(18+Math.min(year,4)*2)+tr(' éves'),innerWidth<470?1.5:2)
 book.hidden=route>=0||uniDone||browsing;caption(book,'Füzet',1.5)
 $('l').hidden=uniDone;$('r').hidden=!outside()
 caption($('l'),outside()?'<':'Vissza');caption($('r'),'>')
 caption(document.querySelector('footer span'),outside()?'< >  Séta    E  Belépés':route===-1?'18 - 26':uNames[route],1.5)
-caption($('act'),uniDone?'32 évesen':browsing?'Becsukom':route<0?(door>=0?uNames[door]:'Odasétálok'):year===4?'Becsukom':'Tovább')
+caption($('act'),uniDone?'Pesti évek':browsing?'Becsukom':route<0?(door>=0?uNames[door]:'Odasétálok'):year===4?'Becsukom':'Tovább')
 $('act').disabled=!uReady();$('act').style.opacity=uReady()?1:.48}
 function notebook(t){
 box(-W,-96,W*2,192,'#633245')
@@ -1329,12 +1330,12 @@ if(plot.seat&&!chair)box(plot.seat*20-7,7,14,7,L)
 if(!chair){slot(-37,60,67,'Balra');slot(37,60,67,'Jobbra')}
 else note(chair<0?(logbook.some(o=>o.where===1)?'Mutasd azt a lépést.':'Még egy kört?'):'Ki eteti a tevédet?',65)
 if(chair<0&&logbook.some(o=>o.where===1))person(-78,24,1,logbook.findLast(o=>o.where===1).answer[Math.floor(t/520)%4])}
-function uScene(t){
+function uScene(t){if(bridge){townScene(t);return}
 scene=c;c.save();c.translate(Math.floor(W/2),96);seed=65
 box(-W,-96,2*W,192,dark)
 if(route===-1)notebook(t);else if(route===0)uClass(t);else if(route===1)uDance(t);else if(route===2)windowScene(t);else pub(t)
 c.restore();scene=$('room').getContext('2d')}
-function uTap(p){
+function uTap(p){if(bridge){townTap(p);return}
 if(uniDone)return
 if(route<0)return
 else if(route===0){
@@ -1349,7 +1350,6 @@ else{dragWindow=true;matchX=p.x}}
 else chair=p.x<0?-1:1}
 
 
-requestAnimationFrame(frame)
 document.getElementById("act").onclick=act
 </script>
 <style>
@@ -1376,14 +1376,14 @@ document.getElementById("act").onclick=act
 @media(max-width:680px){#studio .bench{grid-template-columns:1fr}#studio #board{height:min(42dvh,94vw)}#studio #easel{padding:10px}#studio aside{gap:7px;padding:10px}#studio button{font-size:13px;padding:7px}#studio #palette button{width:22px;height:22px}#studio header,#studio footer{padding:8px}}
 </style>
 <dialog id="studio" aria-label="Felnőttkor">
-<header><button class="lang" type="button">EN</button><strong>32 évesen　/　Pest</strong><span id="brief">„Megcsinálnád a plakátot?”</span><button id="switchJob">Most magamnak rajzolok</button></header>
+<header><button class="lang" type="button">EN</button><strong id="ageTitle"></strong><span id="brief"></span><button id="switchJob"></button></header>
 <div class="bench"><div id="easel"><canvas id="board" width="216" height="288"></canvas><canvas id="wall" width="384" height="216"></canvas></div>
 <aside>
 <div class="strip" id="palette"></div>
 <div class="strip"><button id="brush">Ceruza</button><button id="erase">Radír</button><button id="ground">Háttér</button></div>
 <div class="strip" id="widths"></div>
 <input id="words" maxlength="32" placeholder="Saját felirat" aria-label="Saját felirat">
-<div class="strip"><button id="typeBtn">Szöveg</button><button id="oldBtn">Gyerekkor</button><button id="pairBtn">Hátsó pad</button><button id="napBtn">Szalvéta</button></div>
+<div class="strip"><button id="typeBtn">Szöveg</button><button id="oldBtn">Gyerekkor</button><button id="pairBtn">Hátsó pad</button><button id="napBtn">Szalvéta</button><button id="pathBtn">Lépések</button></div>
 <div class="strip"><button id="backEdit">↶</button><button id="redoEdit">↷</button><button id="clean">Üres lap</button></div>
 <small id="hint"></small>
 </aside></div>
@@ -1396,13 +1396,13 @@ const colors=['#271931','#fff0cb','#f39469','#ce4756','#824064','#55427b','#3885
 function palette(){
 for(let b of $('palette').children)b.classList.toggle('active',b.dataset.value===color)
 for(let b of $('widths').children)b.classList.toggle('active',+b.dataset.value===weight)
-for(let name of ['brush','erase','typeBtn','oldBtn','pairBtn','napBtn'])$(name).classList.toggle('active',name===tool)
+for(let name of ['brush','erase','typeBtn','oldBtn','pairBtn','napBtn','pathBtn'])$(name).classList.toggle('active',name===tool)
 $('backEdit').disabled=!undoArt.length;$('redoEdit').disabled=!redoArt.length
-$('hint').textContent=tr(tool==='typeBtn'?'Koppints a felirat helyére.':tool==='oldBtn'||tool==='pairBtn'||tool==='napBtn'?'Koppints a kép helyére.':'A háttér gomb a papír színét váltja.')
+$('hint').textContent=tr(tool==='typeBtn'?'Koppints a felirat helyére.':tool==='oldBtn'||tool==='pairBtn'||tool==='napBtn'||tool==='pathBtn'?'Koppints a kép helyére.':'A háttér gomb a papír színét váltja.')
 }
 for(let col of colors){let b=document.createElement('button');b.style.background=col;b.dataset.value=col;b.ariaLabel=col;b.onclick=()=>{color=col;if(tool==='erase')tool='brush';palette()};$('palette').append(b)}
 for(let n of [1,2,4,8]){let b=document.createElement('button');b.dataset.value=n;b.textContent=n+' px';b.onclick=()=>{weight=n;palette()};$('widths').append(b)}
-for(let name of ['brush','erase','typeBtn','oldBtn','pairBtn','napBtn'])$(name).onclick=()=>{tool=name;palette();if(name==='typeBtn'&&!$('words').value)$('words').focus()}
+for(let name of ['brush','erase','typeBtn','oldBtn','pairBtn','napBtn','pathBtn'])$(name).onclick=()=>{tool=name;palette();if(name==='typeBtn'&&!$('words').value)$('words').focus()}
 function snapshot(){return {pic:art.getImageData(0,0,216,288),base}}
 function rememberArt(){undoArt.push(snapshot());if(undoArt.length>45)undoArt.shift();redoArt=[];palette()}
 function restoreArt(from,to){if(!from.length)return;to.push(snapshot());let a=from.pop();art.putImageData(a.pic,0,0);base=a.base;board.style.background=base;palette()}
@@ -1410,17 +1410,22 @@ $('backEdit').onclick=()=>restoreArt(undoArt,redoArt);$('redoEdit').onclick=()=>
 $('ground').onclick=()=>{rememberArt();board.style.background=base=color}
 $('clean').onclick=()=>{rememberArt();art.clearRect(0,0,216,288)}
 function refreshJob(){
-studio.classList.toggle('hung',hung);$('newLife').hidden=!hung;$('switchJob').hidden=hung;$('returnTeen').hidden=hung
-$('switchJob').textContent=tr(job?'Most magamnak rajzolok':'Elvállalom a plakátot')
-$('brief').textContent=tr(jobBrief())
-$('hang').textContent=tr(hung?'Még igazítok rajta':job?'Kiragasztom':'Kiteszem a falra')
-$('exportArt').textContent=tr(hung?'Jelenet mentése':'PNG mentése')
+ const finished=portfolio.length===5&&!commission
+ studio.classList.toggle('hung',hung);$('newLife').hidden=!commission||!hung;$('switchJob').hidden=finished;$('returnTeen').hidden=hung
+ $('ageTitle').textContent=(commission?39:32+portfolio.length)+tr(' éves')
+ $('brief').textContent=commission?pair('Első megbízás · Kis filmfesztivál','First commission · Small film festival'):finished?tr('Öt év grafika'):tr(getStudyTitle())+'   '+(portfolio.length+1)+' / 5'
+ $('words').placeholder=commission?pair('A fesztivál neve','Festival name'):tr('Saját felirat')
+ $('words').ariaLabel=$('words').placeholder
+ $('switchJob').textContent=commission?pair('Betűváltás','Change typeface'):pair('Mappába teszem','Save to folder')
+ $('hang').textContent=finished?pair('39 évesen','At 39'):hung?pair('Vissza a laphoz','Keep editing'):commission?pair('Arculat','Identity preview'):pair('Megnézem a falon','View on wall')
+ $('exportArt').textContent=tr(hung?'Jelenet mentése':'PNG mentése')
 }
 function adult(){
-$('napBtn').hidden=!plot.napkin;if(!started){job=true;hung=false;started=true;tool='brush';weight=2;color=[colors[3],colors[6],colors[5]][plot.color]||colors[0];base=colors[11];undoArt=[];redoArt=[];art.clearRect(0,0,216,288);$('words').value='';board.style.background=base}
-refreshJob();palette();studio.showModal()
+ $('napBtn').hidden=!plot.napkin
+ if(!started){job=false;hung=false;started=true;color=[colors[3],colors[6],colors[5]][bridge.ink]||colors[0];$('words').value='';studyPaper()}
+ refreshJob();palette();studio.showModal()
 }
-$('switchJob').onclick=()=>{job=!job;refreshJob()}
+$('switchJob').onclick=()=>archivePage()
 $('returnTeen').onclick=()=>studio.close()
 $('newLife').onclick=()=>{studio.close();started=false;fullReset()}
 studio.addEventListener('keydown',e=>{e.stopPropagation();if(e.target!==$('words')&&e.ctrlKey&&e.key==='z'){e.preventDefault();$('backEdit').click()}})
@@ -1443,14 +1448,14 @@ else{art.font='9px monospace';art.fillStyle=color;art.fillText(str,0,7)}
 art.restore();return}
 let w=weight===1?60:weight===2?108:weight===4?156:212,h=Math.round(w*.7)
 x=Math.max(0,Math.min(216-w,x-Math.floor(w/2)));y=Math.max(0,Math.min(288-h,y-Math.floor(h/2)))
-if(tool==='napBtn'){art.drawImage(nap,x,y,w,Math.floor(w/2))}else if(tool==='pairBtn'){art.drawImage(sketchpad,52,0,92,72,x,y,w,h)}
+if(tool==='pathBtn'){pathInk(art,x,y,w,h,color,!bridge.trace)}else if(tool==='napBtn'){art.drawImage(nap,x,y,w,Math.floor(w/2))}else if(tool==='pairBtn'){art.drawImage(sketchpad,52,0,92,72,x,y,w,h)}
 else if(carried==='original'){art.imageSmoothingEnabled=true;art.imageSmoothingQuality='high';art.drawImage(paper,x,y,w,h)}
 else if(carried==='tiles'){for(let j=0;j<6;j++){let i=tiles[j];art.drawImage(lake,i%3*44,Math.floor(i/3)*44,44,44,x+j%3*w/3,y+Math.floor(j/3)*w/3,w/3,w/3)}}
 else{let prev=scene;scene=art;art.save();art.translate(x+w/2,y+h/2);art.scale(w/52,h/36);sketch(0,0,record.recipient===0&&record.firstWin?'boat':'cat');art.restore();scene=prev}}
 board.onpointermove=e=>{if(drawing&&e.isPrimary)paint(...pos(e))}
 board.onpointerup=board.onpointercancel=board.onlostpointercapture=()=>drawing=null
 function picture(){let temp=layer(216,288),a=temp.getContext('2d');a.fillStyle=base;a.fillRect(0,0,216,288);a.drawImage(board,0,0);return temp}
-function hangArt(){
+function hangArt(){if(commission){identity();return}if(portfolio.length===5){drawCollection();return}
 let prev=scene;scene=wall.getContext('2d');scene.imageSmoothingEnabled=false;seed=72
 box(0,0,384,216,job?'#65435a':'#8c4654')
 if(job){for(let j=0;j<20;j++){for(let i=-1;i<17;i++){let x=i*26+(j%2)*13;box(x,j*11,25,10,rand()<.5?'#79485b':'#74435a')}}
@@ -1464,7 +1469,7 @@ leafpot(321,170);littleCup(276,178);box(55,171,70,26,Y);lineP(69,199,112,175,B,2
 box(134,12,120,158,dark);box(136,14,115,153,job?Y:F);scene.drawImage(picture(),140,18,108,144)
 if(job)for(let u of [142,241]){box(u,15,4,4,R);box(u,159,4,4,R)}
 scene=prev}
-$('hang').onclick=()=>{hung=!hung;if(hung)hangArt();refreshJob()}
+$('hang').onclick=()=>{if(portfolio.length===5&&!commission){openBrief();return}hung=!hung;if(hung)hangArt();refreshJob()}
 $('exportArt').onclick=()=>{let img=hung?wall:picture(),v=layer(img.width*5,img.height*5),z=v.getContext('2d');z.imageSmoothingEnabled=false;z.drawImage(img,0,0,v.width,v.height);let a=document.createElement('a');a.href=v.toDataURL();a.download='Seagarden-'+(hung?'fal':'rajz')+'.png';a.click()}
 </script>
 <style>
@@ -1552,17 +1557,225 @@ function napkinTurn(){
 ask('Szalvéta','„A hátuljára. Az elején van a telefonszám.”',[
 ['Itt hagyom az asztalon.',()=>{plot.left=true;endAfternoon()}],
 ['Becsúsztatom a füzetembe.',()=>{plot.left=false;endAfternoon()}]],true)}
-function jobBrief(){
-if(hung)return job?'Az utca túloldaláról is látszik.':'Otthon.'
-if(!job)return 'Szabad rajz'
-if(plot.napkin)return plot.left?'„Megvan a szalvétád a Rádayból. Lehet ebből plakát?”':'„Azt a kis rajzot a füzetedben megcsinálod nagyban?”'
-if(plot.duet)return '„Most én tanítom azt a négy lépést. Csinálsz plakátot a csoportnak?”'
-if(plot.notes)return '„Én ültem melletted németen. Megcsinálnád a plakátunkat?”'
-if(plot.show)return '„A sapkát megint te rajzolod?”'
-return '„Megcsinálnád a plakátot?”'}
 </script>
 
 <script>
+// The same street leads through the rehearsal years.
+let bridge=null
+const crossing=document.createElement('button')
+crossing.id='crossing';crossing.style.cssText='position:absolute;right:10px;top:106px;z-index:3';uDemo.after(crossing)
+crossing.onclick=()=>{
+ uDemo.onclick()
+ logbook=[{where:0,ok:true},{where:1,answer:[0,1,3,2]},{where:2,style:1},{where:3,seat:-1},{where:1,answer:[1,0,2,3]}]
+ plot.notes=plot.duet=true;plot.color=1;year=5;startBridge()}
+function startBridge(){
+ const danced=logbook.filter(a=>a.where===1),shop=logbook.filter(a=>a.where===2).at(-1)
+ bridge={i:0,seq:[...(danced.at(-1)?.answer||steps)],classes:danced.length,ink:plot.color??shop?.style,study:logbook.some(a=>a.where===0),club:logbook.some(a=>a.where===3),dots:[],play:0,row:0,look:0,rotation:0,turns:0,done:false}
+ x=140;dir=1;walk=0;uniDone=browsing=false;leaveVisit()
+}
+function placeName(i){return bridge?['Táncképzés','Fellépés','Felvételi','Grafika'][i]:uNames[i]}
+function townReady(){
+ const b=bridge
+ if(route<0)return true
+ if(b.i===0)return b.turns>0
+ if(b.i===1)return b.gig?!!b.cast&&(!b.take||performance.now()-b.play>4760):!b.running&&b.dots.length===4
+ if(b.i===2)return !!b.row&&performance.now()-b.play>2750
+ return true}
+function townHud(){
+ const b=bridge,street=route<0
+ book.hidden=true
+ caption(document.querySelector('h1'),b.i===1&&b.gig?pair('Fellépés','On stage'):pair('Pesti évek','Budapest'),innerWidth<470?1.5:2)
+ caption($('count'),b.i===1?(b.gig?'Pápa':'26 - 32'):[26,26,32,32][b.i]+tr(' éves'),1.5)
+ $('l').hidden=false;$('r').hidden=!street
+ caption($('l'),street?'<':'Vissza');caption($('r'),'>')
+ caption(document.querySelector('footer span'),street?'< >  Séta    E  Belépés':placeName(b.i),1.5)
+ let label=street?(door===b.i?placeName(b.i):pair('Odasétálok','Walk over')):[pair('Elpróbálom','Rehearse'),pair('Mutatom','Show them'),pair('Az öltözőbe','Backstage'),pair('Rajzasztal','Drawing desk')][b.i]
+ if(!street&&b.i===1&&b.gig)label=b.take?'Vissza Pestre':'Fellépek';caption($('act'),label);$('act').disabled=!townReady();$('act').style.opacity=townReady()?1:.5}
+function changeStop(){bridge.i++;bridge.play=0;dir=1;leaveVisit()}
+function townAct(){
+ const b=bridge
+ if(route===-1){
+ if(door!==b.i){target=places[b.i][0];held=0;return}
+ target=null;held=0;route=b.i;return}
+ if(!townReady())return
+ if(b.i===0){
+ let after=()=>ask(pair('Próba után','After rehearsal'),pair('„Nem tudom eldönteni, hogy nagyon szar vagy nagyon jó vagy.”','“I can’t tell if you’re really shit or really good.”'),[
+ [pair('Még egyszer, zenére.','Once more, with music.'),()=>{b.count=false;changeStop()}],
+ [pair('Leírom, amíg emlékszem.','Write it down while I remember.'),()=>{b.count=true;changeStop()}]])
+ if(plot.duet||plot.promised)ask(pair('Az ajtóban','In the doorway'),plot.duet?pair('„Várj, ezt tudom. A németóra helyett jártunk ide. A második részt még mindig fordítva csinálom.”','“Wait, I know this one. We used to skip German for this. I still do the second part backwards.”'):pair('„Még tartozol nekem azzal a négy lépéssel.”','“You still owe me those four steps.”'),[
+ [pair('Állj be mellém.','Join me.'),()=>{b.partner=true;after()}],[pair('Most egyedül.','On my own this time.'),after]])
+ else after()
+ return}
+ if(b.i===1){if(b.gig){if(b.take){changeStop();return}b.take=true;b.play=performance.now();return}b.play=performance.now();b.running=true;return}
+ if(b.i===2){
+ let line=plot.napkin?pair('A füzetből kiesik a Rádayban telerajzolt szalvéta.','The napkin I drew on at Ráday falls out of the notebook.'):plot.notes?pair('A lépések alatt még átüt a német szórend.','Beneath the steps I can still make out the German word order.'):b.club?pair('A táskám alján egy söralátét. Az egyik oldalán egy teve.','A beer mat at the bottom of my bag. A camel on one side.'):pair('Kiveszem a próbán összefirkált lapot.','I take out the page I scribbled on at rehearsal.')
+ ask(pair('Öltöző','Dressing room'),line,[[pair('Átrajzolom az útvonalat.','Trace my path.'),()=>{b.trace=true;changeStop()}],[pair('A pózokat rajzolom le.','Sketch the poses.'),()=>{b.trace=false;changeStop()}]])
+ return}
+ adult()}
+function townTap(p){
+ let b=bridge
+ if(b.running||route<0)return
+ if(b.i===0&&p.y>31&&p.y<80){
+ let k=Math.min(3,Math.max(0,Math.floor((p.x+72)/36)))
+ b.seq[k]=(b.seq[k]+1)%4;b.turns++;b.look=k
+ }else if(b.i===1){
+ if(b.gig){if(p.y>52&&p.y<86&&(!b.take||performance.now()-b.play>4760)){b.cast=p.x<0?1:2;b.take=false}return}
+ if(p.y>58){b.dots.pop();return}
+ if(Math.abs(p.x)<70&&p.y>-53&&p.y<51&&b.dots.length<4){
+ if(b.dots.every(d=>Math.hypot(d.x-p.x,d.y-p.y)>13))b.dots.push({x:p.x,y:p.y})}}
+ else if(b.i===2&&p.y>40&&p.y<84){b.row=p.x<0?-1:1;b.play=performance.now()}
+ else if(b.i===3){b.rotation=(b.rotation+1)%4}}
+function pathInk(ctx,x,y,w,h,solid,poses=false){
+ let b=bridge,prev=scene;scene=ctx
+ let points=b.dots.map(d=>[Math.round(x+w*(d.x+70)/140),Math.round(y+h*(d.y+53)/105)])
+ points.forEach(([u,v],k)=>{
+ if(k){let [a,z]=points[k-1];lineP(a,z,u,v,solid,Math.max(1,Math.floor(w/34)))}
+ if(!poses)oval(u,v,Math.max(2,Math.floor(w/20)),Math.max(2,Math.floor(w/20)),solid)
+ else{ctx.save();ctx.translate(u,v);ctx.scale(w/180,w/180);let p=b.seq[k];oval(0,-10,3,3,solid);lineP(0,-7,0,4,solid,2)
+ for(let n of [-1,1]){lineP(0,-6,9*n,p===1?-15:p===3?-6:p===0?n*8-5:-n*8-5,solid,2);lineP(0,4,n*5,p===3&&n<0?5:13,solid,2)}ctx.restore()}})
+ scene=prev}
+function townScene(t){
+ const b=bridge,beat=Math.floor(t/600)%4
+ scene=c;c.save();c.translate(Math.floor(W/2),96);seed=32
+ hall(t)
+ if(b.i===1&&b.gig){gigScene(t,b);c.restore();scene=$('room').getContext('2d');return}
+ if(b.i===0){
+ note('Táncos-próbavezető',-83)
+ note(b.classes?'A legutóbbi táncóráról':'A régi négy lépés.',-69)
+ for(let k=0;k<4;k++){
+ let u=-54+k*36
+ person(u,14,k===beat?0:3,b.seq[k])
+ c.save();c.translate(u-(-54+b.seq[k]*36),0);stepButton(b.seq[k],54,k===beat);c.restore()}
+ note('Cserélj egy mozdulatot',79)
+ }else if(b.i===1){
+ box(-W,-96,W*2,192,'#41233a')
+ box(-75,-56,150,112,plum);box(-71,-53,142,105,'#bd7355')
+ for(let j=0;j<10;j++){box(-71,-53+j*11,142,1,'#874557');grain(-70,-50+j*11,138,6,9,'#efa767')}
+ for(let n of [-1,1]){box(n*73-1,-55,3,112,R);box(n*67,48,5,2,L)}
+ if(b.study||b.count){box(-66,-48,132,90,'#ffe3bd');for(let j=0;j<9;j++)box(-66,-44+j*10,132,1,'#dda578')
+ if(b.study)letters(c,phrases[logbook.findIndex(o=>o.where===0)].join(' '),-63,-40,'#b67e68')}
+ pathInk(c,-70,-53,140,105,dark)
+ b.dots.forEach((p,k)=>{oval(p.x,p.y,6,6,dark);letters(c,''+(k+1),p.x-2,p.y-3,Y)})
+ if(!b.running){note('Négy hely a színpadon',-82);note('Koppints a padlóra.',-68);if(b.dots.length)slot(0,68,82,'Visszavon')}
+ else{
+ let r=Math.max(0,Math.min(3,(t-b.play)/820)),j=Math.floor(r),f=r-j,a=b.dots[j],d=b.dots[Math.min(3,j+1)],u=Math.round(a.x+(d.x-a.x)*f),v=Math.round(a.y+(d.y-a.y)*f)
+ c.save();c.translate(u,v);c.scale(.66,.66);person(0,0,0,b.seq[j]);if(b.partner)person(u>0?-32:32,0,1,b.seq[j],-1);c.restore()
+ note(b.partner?'Most egyszerre.':'Egyedül a teremben.',73)
+ if(t-b.play>3200){b.running=false;b.gig=true;b.take=false;b.cast=0}}
+ }else if(b.i===2){
+ let elapsed=Math.max(0,t-b.play),k=Math.min(3,Math.floor(elapsed/670)),d=b.row?b.dots[k]:{x:0,y:0}
+ note('Felvételi',-83);note('Húszévesek között',-69)
+ for(let n of [-2,-1,1,2])person(n*33,17+(Math.abs(n)%2)*7,n<0?3:1,b.row?b.seq[k]:-1,n<0?1:-1)
+ person(Math.round(d.x*.35),b.row===1?16:35,0,b.row?b.seq[k]:-1)
+ slot(-37,54,67,'Előre',b.row<0);slot(37,54,67,'Hátra',b.row>0)
+ if(b.row&&elapsed>2700)note('Még egyszer?',81)
+ }else{
+ box(-W,-96,2*W,192,'#743949')
+ for(let k=-6;k<=6;k++){box(-W,k*18,2*W,2,B);grain(-W/2,k*18+2,W,14,32,'#99515c')}
+ littleCup(89,-36);box(-56,-68,117,144,B);box(-59,-71,116,143,'#ffe7bc')
+ c.save();c.rotate(b.rotation*Math.PI/2);pathInk(c,-46,-43,92,86,[rose,mint,blue][b.ink]||plum,!b.trace);c.restore()
+ note('Grafika',-84);note('Koppints a forgatáshoz.',82)
+ }
+ c.restore();scene=$('room').getContext('2d')}
+function getStudyTitle(){
+ return ['Vonal','Folt','Betű','Szín','Kompozíció'][portfolio.length]}
+let portfolio=[],commission=false,identityFont=0
+function studyPaper(){
+ $('words').value=''
+ art.clearRect(0,0,216,288);base=colors[11];board.style.background=base
+ undoArt=[];redoArt=[];tool='brush';weight=2;drawing=null
+ if(!commission){populateStudy()}else if(portfolio.length){
+ let accent=[rose,mint,blue][bridge.ink]||'#cb514b'
+ art.fillStyle=accent;art.beginPath();art.arc(110,123,88,0,7);art.fill()
+ art.save();art.translate(108,144);art.rotate(bridge.rotation*Math.PI/2)
+ pathInk(art,-87,-105,174,210,dark,!bridge.trace);art.restore()
+ if(plot.napkin)art.drawImage(nap,22,178,172,86)
+ art.fillStyle=dark;for(let j=0;j<12;j++){art.fillRect(4,5+j*24,7,10);art.fillRect(205,5+j*24,7,10)}
+ }
+ palette();refreshJob()}
+function archivePage(){
+ if(commission){identityFont=(identityFont+1)%3;if(hung)hangArt();refreshJob();return}
+ portfolio.push(snapshot())
+ if(portfolio.length===5){hung=true;hangArt();refreshJob();return}
+ studyPaper()}
+function openBrief(){commission=true;hung=false;job=true;$('words').value='';studyPaper()}
+function drawCollection(){
+ let z=wall.getContext('2d');z.fillStyle='#372036';z.fillRect(0,0,384,216)
+ for(let [k,item] of portfolio.entries()){
+ let a=layer(216,288);a.getContext('2d').putImageData(item.pic,0,0)
+ let u=10+k*74;z.fillStyle=item.base;z.fillRect(u,54,67,90);z.drawImage(a,u,54,67,90);letters(z,''+(32+k),u+26,154,Y)}
+ letters(z,tr('Öt év grafika'),145,24,Y)}
+function identity(){
+ let z=wall.getContext('2d'),img=picture(),name=$('words').value.trim()||pair('Filmfesztivál','Film Festival'),accent=color===base?dark:color
+ z.fillStyle='#271930';z.fillRect(0,0,384,216)
+ function titleAt(u,v,max,size,fill){
+ z.save();z.fillStyle=fill;z.textAlign='center';z.font=['bold '+size+'px sans-serif','italic '+size+'px Georgia','bold '+size+'px monospace'][identityFont]
+ z.fillText(name,u,v,max);z.restore()}
+ z.fillStyle=base;z.fillRect(12,13,128,189);z.drawImage(img,17,17,118,157)
+ z.fillStyle=accent;z.fillRect(12,174,128,28);titleAt(76,192,118,15,base)
+ z.fillStyle=base;z.fillRect(154,13,217,122);z.drawImage(img,162,28,69,92)
+ titleAt(299,76,127,17,accent)
+ z.fillStyle=accent;z.fillRect(244,86,111,2)
+ z.fillStyle=base;z.fillRect(154,150,217,52);z.drawImage(img,157,152,36,48)
+ titleAt(257,181,119,14,accent)
+ z.fillStyle=accent;for(let j=0;j<10;j++)z.fillRect(322,152+j*5,1,3)
+ z.fillStyle=base;z.fillRect(326,155,42,44)
+ z.fillStyle=accent;z.font='bold 12px monospace';z.textAlign='center';z.fillText('001',346,179);z.textAlign='left'}
+
+
+Object.assign(translations,{'Pesti évek':'Budapest','26 és 32 próba':'26 - 32 demo','Képzés':'Training','Próbavezetés':'Rehearsal','Felvételi':'Audition','Grafika':'Design','Táncos és próbavezető':'Dance training','A legutóbbi táncóráról':'From your last class','Cserélj egy mozdulatot':'Change a move','Négy hely a színpadon':'Four marks on stage','Koppints a padlóra.':'Tap the floor.','Most egyszerre.':'Together this time.','Egyedül a teremben':'Alone in the studio','Húszévesek között':'Among twenty-year-olds','Előre':'Front','Hátra':'Back','Még egyszer?':'Once more?','Grafika':'Design','Koppints a forgatáshoz.':'Tap to rotate.','Öt év grafika':'Five years of design','Vonal':'Line','Folt':'Shape','Betű':'Type','Szín':'Colour','Kompozíció':'Composition','Lépések':'Steps'})
+function gigScene(t,b){
+ const age=Math.max(0,t-b.play),playing=b.take&&age<4760
+ box(-W,-96,2*W,192,'#231c37')
+ for(let j=0;j<12;j++)box(-W,-68+j*8,2*W,8,['#413152','#594065','#734667','#874969','#ad5968','#db7061','#f28e68','#ffab65','#c97765','#72405a','#493350','#321f3a'][j])
+ oval(62,-31,10,10,L)
+ for(let j=-14;j<=14;j++){
+ let a=j*22,v=-20+Math.floor(rand()*16)
+ box(a,v,22,44,'#4e324e')
+ for(let k=0;k<8;k++)box(a+k,v-k,22-2*k,1,B)
+ for(let k=0;k<3;k++)box(a+3+k*6,v+4,3,6,rand()<.4?F:plum)}
+ for(let n of [-1,1]){
+ let a=n*93;box(a-7,-69,14,106,dark)
+ for(let k=0;k<11;k++)lineP(a-5,-67+k*9,a+5,-59+k*9,blue,2)
+ box(a-17,6,34,32,dark);oval(a,21,12,12,blue);oval(a,21,9,9,plum);oval(a,21,5,5,B)}
+ box(-W,-68,2*W,5,dark)
+ for(let j=-5;j<=5;j++){
+ let a=33*j;box(a-4,-65,9,6,dark);box(a-3,-59,7,2,j%2?F:Y)
+ for(let y=0;y<91;y++){let w=3+Math.floor(y/5);box(a-w,-57+y,2*w,1,j%2?'#fda36c19':'#a2b9fc18')}}
+ box(-W,24,W*2,36,'#9b5654')
+ for(let j=-10;j<=10;j++)lineP(j*14,24,j*21,60,'#783841')
+ box(-W,57,W*2,39,plum);box(-W,57,W*2,2,L)
+ for(let k=-13;k<=13;k++){let a=k*17,y=69+Math.floor(rand()*13);oval(a,y,9,10,dark);oval(a,y+17,15,12,dark)}
+ note('Pápai fellépés',-86)
+ let group=b.cast===2,delay=b.partner?0:340
+ function poseAt(ms){return ms<0||ms>3670?-1:b.seq[Math.min(3,Math.floor(ms/810))]}
+ let r=Math.min(3,age/810),j=Math.floor(r),f=r-j,pt=b.dots[j],next=b.dots[Math.min(3,j+1)],u=playing?Math.round((pt.x*(1-f)+next.x*f)*.35):0
+ if(group){person(-49,31,3,playing?poseAt(age-delay):-1);person(49,31,1,playing?poseAt(age+170):-1,-1)}
+ person(u,42,0,playing?(group?poseAt(age):poseAt(Math.min(age,3240))):-1)
+ if(!playing){
+ slot(-37,66,64,'Szóló',b.cast===1);slot(37,66,68,'Csoport',group)
+ if(b.take)note('Még egyszer?',-52)
+ }else if(age>3700){box(-26,49,52,1,L)}
+}
+function populateStudy(){
+ const n=portfolio.length,accent=[rose,mint,blue][bridge.ink]||plum
+ art.save();art.translate(108,144);art.rotate(bridge.rotation*Math.PI/2)
+ if(n===0)pathInk(art,-85,-83,170,166,accent,!bridge.trace)
+ if(n===1){for(let [k,d] of bridge.dots.entries()){art.fillStyle=k%2?accent:'#291c36';art.fillRect(Math.round(d.x*1.12)-29,Math.round(d.y*1.65)-29,58,58)}}
+ if(n===2){
+ art.rotate(-bridge.rotation*Math.PI/2)
+ let word=bridge.cast===1?['SO','LO']:['PÁ','PA']
+ 
+ art.scale(12,12)
+ for(let j=0;j<2;j++)letters(art,word[j],-6,-8+j*10,j?dark:accent)
+ }
+ if(n===3){for(let [i,v] of [accent,'#eba057','#542e50'].entries()){art.fillStyle=v;art.fillRect(-75+i*50,-66,50,132)}}
+ if(n===4){art.restore()
+ for(let [i,v] of portfolio.entries()){let tmp=layer(216,288);tmp.getContext('2d').putImageData(v.pic,0,0);let x=10+i%2*100,y=14+Math.floor(i/2)*134;art.fillStyle=v.base;art.fillRect(x,y,95,126);art.drawImage(tmp,x,y,95,126)}return}
+ art.restore()}
+
+
+Object.assign(translations,{'Pápai fellépés':'On stage in Pápa','Szóló':'Solo','Csoport':'Group','Fellépés':'Show','Táncképzés':'Dance course','Táncos és próbavezető':'Dance and rehearsal','Próba':'Rehearse','Táncos-próbavezető':'Dance rehearsal leader','Fellépek':'Perform','Vissza Pestre':'Back to Pest'})
 const staticText=[...document.querySelectorAll('#studio strong,#studio button:not(.lang),#next')].filter(el=>el.textContent&&translations[el.textContent]).map(el=>[el,el.textContent])
 const staticAria=[...document.querySelectorAll('#guests [aria-label],#studio[aria-label],#words')].map(el=>[el,el.getAttribute('aria-label')])
 function languageUI(){
@@ -1576,9 +1789,9 @@ for(let [el,h] of staticText)el.textContent=tr(h)
 for(let [el,h] of staticAria)el.setAttribute('aria-label',tr(h))
 $('words').placeholder=tr('Saját felirat')
 caption(uDemo,'Egyetem próba',1.5)
-sync();palette();refreshJob();renderTalk()
+sync();palette();refreshJob();renderTalk();if(hung)hangArt()
 }
-languageUI()
+languageUI();requestAnimationFrame(frame)
 </script>
 </html>
 
