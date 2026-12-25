@@ -215,6 +215,32 @@ static func kerek(n: CanvasItem, k: Vector2, r: float, f: float) -> void:
 func _lo(r: Rajz, tex: Texture2D, sor: float, faz: float, hol: Vector2, szin := Color.WHITE) -> void:
 	r.draw_texture_rect_region(tex, Rect2(hol.round(), Vector2(110, 90)), Rect2(int(fposmod(faz, 1.0) * 8.0) * 110, sor, 110, 90), szin)
 
+# Megálláskor négy lábon áll: a test és a közeli hátsó láb a vágta első képkockája, a másik három láb itt készül.
+# Egy láb: [[y, bal, jobb], …] csukló- és térdpontok, köztük egyenletesen vékonyodik.
+const LABAK := [
+	[[52, 25, 33], [64, 27, 32], [70, 28, 33], [79, 29, 32], [80, 28, 34], [84, 27, 36]],
+	[[50, 72, 82], [64, 74, 80], [68, 74, 80], [79, 76, 79], [80, 75, 81], [84, 74, 83]],
+	[[54, 65, 78], [64, 67, 75], [68, 67, 75], [77, 68, 73], [80, 67, 74], [85, 66, 77]]]
+func _poni_all(r: Rajz, hol: Vector2) -> void:
+	for i in 3:
+		if i == 2:
+			for f in [Rect2(0, 0, 54, 90), Rect2(54, 0, 23, 63), Rect2(77, 0, 33, 53)]:
+				r.draw_texture_rect_region(PONI, Rect2(hol + f.position, f.size), f)
+		var l: Array = LABAK[i]
+		for k in l.size() - 1:
+			for y in range(l[k][0], l[k + 1][0]):
+				var u: float = float(y - l[k][0]) / (l[k + 1][0] - l[k][0])
+				var b := roundf(lerpf(l[k][1], l[k + 1][1], u))
+				var j := roundf(lerpf(l[k][2], l[k + 1][2], u))
+				var c := Color("4a2e1e") if i < 2 else Color("8a5632")
+				if y >= 80:
+					c = Color("1e1520")
+				elif y >= 76 and i == 2:
+					c = Color("fffbe6")
+				r.p(hol.x + b, hol.y + y, j - b, 1, c)
+				if y < 76 and i == 2:      # a hátsó éle árnyékban
+					r.p(hol.x + b, hol.y + y, 3, 1, Color("6a4026"))
+
 # égbolt, föld, távoli dolgok
 func _tavol(r: Rajz) -> void:
 	r.draw_texture_rect_region(KEP, Rect2(0, 0, 480, 180), Rect2(0, 0, 480, 180))
@@ -263,10 +289,29 @@ func _kozel(r: Rajz) -> void:
 		for y in 5:
 			var w := (38.0 - absf(y - 2) * 9.0) * a
 			r.p(162 - w, 222 + y, w * 2, 1, Color(0.2, 0.12, 0.16, 0.35))
-		_lo(r, PONI, 0.0, _faz if _emel <= 0.0 else 0.9, Vector2(108, 140 - _emel))
+		if _seb2 < 14.0 and _emel <= 0.0:
+			_poni_all(r, Vector2(108, 140))
+		else:
+			_lo(r, PONI, 0.0, _faz if _emel <= 0.0 else 0.9, Vector2(108, 140 - _emel))
+	_puli(r)
 	for d in _dolgok:
 		if d.sav > 0:
 			_dolog_rajz(r, d)
+
+# Egy puli szegődik Bluem mellé; ő az egyetlen, aki hozzá igazodik: ha a póni megáll, ő is leül mellé és felnéz.
+const PULI := [
+	["....aa......aaaaa...", "..aaba.....aababaa..", ".aabaa....aabaabaaa.", ".aba.aaaaaaabaaaeaad", ".aa.aabaabaabaabaaac", "...aabaabaabaabaaff.", "..aabaabaabaabaa.f..", "..abaabaabaabaab....", ".aabaabaabaabaaba...", ".abaabaabaabaabaa...", ".ab.ab..ab..aab.ab..", "aa...a...a...ab..aa."],
+	["....aa......aaaaa...", "..aaba.....aababaa..", ".aabaa....aabaabaaa.", ".aba.aaaaaaabaaaeaad", ".aa.aabaabaabaabaaac", "...aabaabaabaabaaff.", "..aabaabaabaabaa....", "..abaabaabaabaab....", "..abaabaabaabaaba...", "...baabaabaabaab....", "...ab.ab.ab.aab.....", "....aab...aab......."],
+	["............aaaaa...", "...........aabeaad..", "..........aabaabaac.", "..........abaabaff..", ".........aabaabaaf..", "........aabaabaab...", ".......aabaabaaba...", "......aabaabaabaa...", ".aa..aabaabaabaab...", "aabaaabaabaabaaba...", ".abaabaabaabaabab...", "..aabaabaabaab.aab.."]]
+func _puli(r: Rajz) -> void:
+	if fogat or _ut < 90.0:
+		return
+	var be := smoothstep(90.0, 420.0, _ut)
+	var ul := _seb2 < 14.0
+	var kep: Array = PULI[2] if ul else PULI[int(_faz * 4.0) % 2]
+	var ugras := 0.0 if ul else absf(sin(_faz * TAU)) * 3.0
+	r.p(lerpf(-26.0, 66.0, be) + 1.0, 226, 18, 1, Color(0.2, 0.12, 0.16, 0.35))
+	r.minta(kep, Vector2(roundf(lerpf(-26.0, 66.0, be)), roundf(214.0 - ugras)), {"a": Color("2a1c2a"), "b": Color("5c4152"), "c": Color("120c14"), "d": Color("2a1c2a"), "e": Color("f0c890"), "f": Color("e06a72")})
 
 # por, víz, előtéri fű, esteledés
 func _elol(r: Rajz) -> void:

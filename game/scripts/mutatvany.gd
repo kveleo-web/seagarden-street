@@ -30,6 +30,7 @@ static func szor(j: Node, z: int, db: int, honnan: Rect2, vx: Vector2, vy: Vecto
 const CICA := [["..........a.a", "a.........aaa", ".a........aaa", ".aaaaaaaaaaa.", "..aaaaaaaaa..", "..a.a...a.a..", ".a...a.a...a."],
 	["..........a.a", "a.........aaa", ".a........aaa", ".aaaaaaaaaaa.", "..aaaaaaaaa..", "...aa....aa..", "...aa....aa.."]]
 
+const KUTYA := ["......aaaa....", ".....aaaaada..", "....bbaaaaaacd", "....bbaaaaacc.", "....bb.aaac...", ".....eeeee....", "....aaaaac....", "...aaaaaacc...", "..aaaaaaacc...", "..aaaaaaacc...", ".aaaaaabacc...", ".aaaaabbac....", ".aaaaab.ac....", ".aabbbb.ac....", ".aaaaac.acc..."]
 static func flida(j: Jelenet) -> void:
 	# a sövényben két szem; ha valaki megrázza a fát, egy macska elszalad
 	var cica := {"x": 92.0, "fut": false}
@@ -46,6 +47,28 @@ static func flida(j: Jelenet) -> void:
 		Beall.hang("lepes", -8.0, 0.6)
 		szor(j, 1, 46, Rect2(8, 84, 74, 60), Vector2(-12, 14), Vector2(6, 26), 16.0, 5.0, [Color("c25e36"), Color("a44228"), Color("e08a2a")], 206.0, 2.0)
 		cica.fut = true), Rect2(8, 78, 76, 74), Vector2(44, 128))
+	# Egy kutya a fához kötve, az esőben. A bolt ajtaját nézi. Ha Bluem megsimogatja, megrázza magát, és egy darabig őt nézi.
+	var ku := {"i": 99.0}
+	Rajz.uj(j, -7, func(n: Rajz):
+		n.d.i += n.dt
+		var i: float = n.d.i
+		var raz: bool = i > 1.1 and i < 1.9
+		var orul: bool = i < 9.0
+		var balra: bool = orul and j.bluem != null and j.bluem.position.x < 58.0
+		var sz := {"a": Color("8a5a3a"), "b": Color("64402c"), "c": Color("b88a5c"), "d": Color("1d1520"), "e": Color("c23446")}
+		for k in 22:      # a póráz lazán lóg a fa és a nyaka között
+			n.p(43 + k * 0.6, 196.0 + sin(k / 21.0 * PI) * 7.0 - k * 0.1, 1, 1, Color("5a3038"))
+		var x := 52.0 + (1.0 if raz and int(i * 22.0) % 2 else 0.0)
+		n.p(x, 210, 15, 1, Color(0.03, 0.02, 0.07, 0.5))
+		n.minta(KUTYA, Vector2(x, 194 + (1 if fposmod(n.t, 2.6) < 0.5 and not raz else 0)), sz, balra)
+		var fk := int(n.t * (9.0 if orul else 0.8)) % 2 if orul or fposmod(n.t, 7.0) < 1.5 else 0
+		n.p((x + 13 if balra else x - 2), 207 - fk * 2, 3, 1, sz.b), ku)
+	j.targy(58, 84, func(): await _nyul(j, func():
+		j.bluem.flip_h = true
+		ku.i = 0.0
+		await j.var_(1.1)
+		Beall.hang("eso", -14.0, 1.9)
+		szor(j, 1, 34, Rect2(52, 194, 14, 10), Vector2(-46, 46), Vector2(-44, -6), 130.0, 0.9, [Color("9aa2d0"), Color("c8ccec")], 210.0)), Rect2(46, 190, 24, 21), Vector2(60, 190))
 	# bicikli: csenget, és a lámpája felvillan
 	var bici := {"i": 9.0}
 	Rajz.uj(j, -8, func(n: Rajz):
@@ -182,6 +205,47 @@ static func ovi_kint(j: Jelenet) -> void:
 		Beall.hang("kattan", -10.0, 1.3)
 		if ab.i > 5.5:
 			ab.i = 0.0), Rect2(306, 138, 66, 52), Vector2(338, 146))
+
+	# a másik ablakban egyetlen gyerek áll, háttal a többieknek. Arra megy, amerre Bluem, és azt csinálja, amit ő.
+	var tk := {"x": 256.0, "a": 0.0, "kez": 0.0, "nyom": Vector2.ZERO, "ny": 0.0}
+	Rajz.uj(j, -8, func(n: Rajz):
+		if j.bluem == null:
+			return
+		var b: Dictionary = n.d
+		var kozel: bool = absf(j.bluem.position.x - 256.0) < 52.0
+		b.a = move_toward(b.a, 1.0 if kozel else 0.0, n.dt * 1.4)
+		b.x = move_toward(b.x, clampf(j.bluem.position.x, 240.0, 272.0), n.dt * 30.0)
+		b.kez = maxf(0.0, b.kez - n.dt)
+		b.ny = maxf(0.0, b.ny - n.dt * 0.12)
+		var c := Color("4e3440")
+		var fel: float = roundf(smoothstep(0.0, 1.0, b.a) * 19.0)
+		for q in int(fel):
+			var w: int = [3, 5, 7, 7, 7, 7, 5, 3, 7, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9][q]
+			_uveg(n, b.x - floorf(w / 2.0), 172.0 - fel + q, w, c)
+		if b.kez > 0.0 and fel > 17.0:      # a tenyere az üvegen, ott, ahol Bluemé
+			_uveg(n, b.x + 6, 158, 3, c)
+			_uveg(n, b.x + 5, 159, 5, c)
+			_uveg(n, b.x + 5, 160, 4, c)
+			for q in 5:
+				_uveg(n, b.x + 5, 161 + q, 2, c)
+		elif b.ny > 0.0:                    # a lenyomata még ott van egy ideig
+			for y in 4:
+				for x in 5:
+					if (x + y) % 2 == 0:
+						_uveg(n, b.nyom.x + x, b.nyom.y + y, 1, Color(1, 1, 1, 0.75 * b.ny)), tk)
+	j.targy(222, 246, func(): await _nyul(j, func():
+		tk.kez = 1.6
+		tk.ny = 1.0
+		tk.nyom = Vector2(roundf(tk.x) + 5, 157)), Rect2(224, 138, 62, 38), Vector2(240, 146))
+
+# csak az üvegtáblák területére rajzol: a keretre és az osztóra nem lóg rá semmi
+static func _uveg(n: Rajz, x: float, y: float, w: float, c: Color) -> void:
+	if y < 140.0 or y > 171.0 or (y >= 150.0 and y < 151.0):
+		return
+	for i in int(w):
+		var px := roundf(x) + i
+		if (px >= 233.0 and px < 245.0) or (px >= 247.0 and px < 265.0) or (px >= 267.0 and px < 279.0):
+			n.p(px, y, 1, 1, c)
 
 # --- az oviban, a kör előtt ---
 static func ovi(j: Jelenet) -> void:
@@ -488,3 +552,42 @@ static func bolt(j: Jelenet) -> void:
 				e.a = 0.85 * (1.0 - smoothstep(3.4, 4.8, n.t))
 				n.p(q.x, q.y, 1, 1, e))
 		j.get_tree().create_timer(5.0, false).timeout.connect(func(): if is_instance_valid(n): n.queue_free())), Rect2(90, 96, 90, 108), Vector2(134, 112))
+	# a lopásgátló kapu: jelez, pedig Bluemnél nincs semmi. Az őr odanéz, és ezután közelebb áll.
+	var ka := {"i": 99.0}
+	Rajz.uj(j, -8, func(n: Rajz):
+		n.d.i += n.dt
+		if n.d.i < 2.4 and fposmod(n.d.i, 0.6) < 0.34:
+			n.p(74, 149, 4, 4, Color("ff6a62"))
+			n.p(75, 150, 2, 2, Color("fff0d0")), ka)
+	j.targy(62, 90, func(): await _nyul(j, func():
+		ka.i = 0.0
+		for i in 4:
+			Beall.hang("csippan", -9.0, 0.7)
+			await j.var_(0.6)
+		if j.orseg and not j._kesz:
+			await j.setal(j.orseg, clampf(j.bluem.position.x + 34.0, 100.0, 118.0), 24)
+			j.orseg.flip_h = true), Rect2(70, 144, 14, 64), Vector2(76, 151))
+	# a krémek összevissza állnak: Bluem egyenlő közökre igazítja őket. Egy a végén mégis visszacsúszik.
+	var darab := [[294, 7], [302, 6], [310, 7], [318, 7], [333, 5], [343, 7], [359, 7]]
+	var po := {"u": 0.0, "cel": 0.0, "v": 0.0}
+	var tex: Texture2D = load("res://art/bolt/bomido_bent.png")
+	Rajz.uj(j, -9, func(n: Rajz):
+		n.d.u = move_toward(n.d.u, n.d.cel, n.dt * 0.55)
+		if n.d.u <= 0.0:
+			return
+		n.p(294, 145, 73, 15, Color("45303e"))
+		n.d.v = n.d.v + n.dt if n.d.u >= 1.0 else 0.0
+		var x := 294.0
+		for i in darab.size():
+			var u: float = smoothstep(i * 0.12, i * 0.12 + 0.28, n.d.u)
+			var hol := roundf(lerpf(darab[i][0], x, u))
+			if i == 4:
+				hol += roundf(smoothstep(1.6, 1.9, n.d.v) * 2.0)
+			n.draw_texture_rect_region(tex, Rect2(hol, 145, darab[i][1], 15), Rect2(darab[i][0], 145, darab[i][1], 15))
+			x += darab[i][1] + 4.33, po)
+	j.targy(304, 368, func(): await _nyul(j, func():
+		j.bluem.flip_h = false
+		po.cel = 1.0 - po.cel
+		for i in 7:
+			Beall.hang("kattan", -20.0, 1.5 + i * 0.06)
+			await j.var_(0.2)), Rect2(290, 98, 80, 108), Vector2(330, 142))

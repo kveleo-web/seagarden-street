@@ -2,6 +2,19 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 · Kedves és nyomasztó apróságok mindenhova
+
+- **Mit:** új piszkálható vagy magától élő részletek.
+  - Az ovi bal ablakában egy magányos gyerek arra megy, amerre Bluem; ha Bluem az üveghez nyúl, ő is odateszi a tenyerét, és a lenyomata ott marad egy ideig.
+  - FLIDA, 1988: fához kötött, ázó kutya az ajtó felé néz; simogatásra megrázza magát, és egy darabig Bluemet nézi.
+  - BOMIDO, ma: a lopásgátló kapu ok nélkül jelez, az őr közelebb jön. A krémes polcon Bluem egyenlő közökre igazítja a tégelyeket; egy mindig visszacsúszik.
+  - Puszta: puli szegődik Bluem mellé, vele fut, és ha a póni megáll, leül. A póni megálláskor négy lábon áll (eddig vágta közben dermedt meg).
+  - Német hívás: átázott veréb a párkányon; amikor Bluem az üvegre rajzol, elrepül. A második kérdéskörnél a fénycső is akadozik.
+  - Homokvár: katica mászik az ásó nyelén; felrebben, ha Bluem hozzányúl, és átül a toronyra, amíg az áll.
+- **Miért:** Virág: „gazdagítsd kedves és nyomasztó részletekkel”, „ilyenek bőven mehetnek mindenhova”. Egyiket sem magyarázza szöveg, egyik sem kell a továbbjutáshoz.
+- **Nyom:** `mutatvany.gd` (ovi_kint, flida, bolt), `puszta.gd` (`_puli`, `_poni_all`), `nemet.gd` (`_vereb_rajz`, `_cso`), `homokvar.gd` (`_katica_rajz`).
+- **Ellenőrzés:** mindegyik képen megnézve a futó játékban, kivéve a csőfény akadozását a hívásban és a kész toronyra ülő katicát.
+
 ## 2026-12-25 – Élfény, mélységi járás, Bluem mérete az étkezőben
 
 **Mit:**

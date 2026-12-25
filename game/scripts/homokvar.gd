@@ -311,6 +311,32 @@ func _homok() -> void:
 		elif (i * 29) % 13 == 0 and m > 8.0:
 			draw_rect(Rect2(x, also - m + 3 + (i * 17) % int(m - 5.0), 2, 1), Color("86775a"))
 
+# Katica: az ásó nyelén mászik. Ha Bluem az ásóhoz nyúl, felrebben; a kész toronyra átül, amíg az áll.
+var _katica := Vector2(-10, 60)
+var _kat_u := 0.0
+func _katica_rajz() -> void:
+	var dt := minf(get_process_delta_time(), 0.05)
+	_kat_u += dt
+	var otthon: bool = _nagy.distance_to(Vector2(338, 132)) < 2.0
+	var cel := _nagy + Vector2(66, 69).lerp(Vector2(98, 33), 0.5 + 0.5 * sin(_kat_u * 0.22))
+	if _all > 0.6:
+		cel = Vector2(_omlas_x + (24.0 if _omlas_x < 224.0 else -24.0), FOLD - _magas(_omlas_x + (24.0 if _omlas_x < 224.0 else -24.0)) + 4.0)
+	elif not otthon:
+		cel = Vector2(330.0 + sin(_kat_u * 1.3) * 40.0, 60.0 + cos(_kat_u * 1.9) * 14.0)
+	if _letette:
+		cel = Vector2(500, 20)
+	var szall := _katica.distance_to(cel) > 2.0
+	_katica = _katica.move_toward(cel, dt * (90.0 if szall else 12.0))
+	var p := (_katica + (Vector2(sin(_kat_u * 9.0) * 2.0, cos(_kat_u * 7.0) * 2.0) if szall else Vector2.ZERO)).round()
+	if szall:
+		var f := 1.0 if int(_kat_u * 24.0) % 2 else 0.0
+		draw_rect(Rect2(p.x - 2, p.y - 1 - f, 2, 1), Color("fffbe6"))
+		draw_rect(Rect2(p.x + 3, p.y - 1 - f, 2, 1), Color("fffbe6"))
+	draw_rect(Rect2(p.x, p.y, 3, 2), Color("e0303c"))
+	draw_rect(Rect2(p.x + 1, p.y - 1, 2, 1), Color("ff6a62"))
+	draw_rect(Rect2(p.x + (3 if cos(_kat_u * 0.22) > 0.0 else -1), p.y, 1, 2), Color("1d1520"))
+	draw_rect(Rect2(p.x + 1, p.y, 1, 1), Color("1d1520"))
+
 func _draw() -> void:
 	draw_texture(_hatter, Vector2.ZERO)
 	# a víz csillog
@@ -337,6 +363,7 @@ func _draw() -> void:
 				var w := (24.0 - absf(y - 2) * 5.0) * _viz
 				draw_rect(Rect2(_vodor.x + 35 - w, _vodor.y + billeg.y + 22 + y, w * 2, 1), Color("4aa4aa") if y else Color("94d2c8"))
 	_kep(_nagy, Rect2(270, 0, 130, 130))
+	_katica_rajz()
 	for s in _szemek:
 		draw_rect(Rect2((s.p as Vector2).round(), Vector2(2 if int(s.p.x) % 3 == 0 else 1, 1)), s.c)
 	if _letette:      # a kis lapát ott marad a kupac mellett, a kéz nincs

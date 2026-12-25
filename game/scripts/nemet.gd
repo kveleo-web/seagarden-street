@@ -13,6 +13,8 @@ var _esett: Array = []        # az automatából kiguruló doboz
 var _bolya := 0.0
 var _lap := 0.0
 var _csus := false
+var _cso: Villodzas
+var _vereb := 0.0            # a veréb a párkányon: 0 ül, utána repül
 var _szamol := 0
 var _lk: ShaderMaterial
 
@@ -36,6 +38,8 @@ func _ready() -> void:
 	targy(290, 380, _tabla, Rect2(300, 95, 84, 56), Vector2(366, 104))
 	targy(140, 200, _ablak, Rect2(138, 92, 64, 72), Vector2(170, 124))
 	targy(462, 516, _noveny, Rect2(470, 150, 34, 56), Vector2(488, 158))
+	_cso = Villodzas.uj([Rect2(286, 52, 60, 4)], Rect2(256, 50, 120, 158), 0.3)
+	add_child(_cso)
 	if Tuske.van:
 		Tuske.ra(bluem)
 	valasz_x = 14.0
@@ -101,6 +105,8 @@ func _hivas() -> void:
 		["d_h3", ["de_e4", "de_e3", "de_e1"], ["de_v5", "de_v1", "de_v4"], 0.68, 1.6, 10.0, "d_h3b"],
 	]
 	for k in korok:
+		if k == korok[1]:
+			_cso.indul()      # a fénycső akadozni kezd, ahogy a szavak is
 		await mond(null, k[0], {"hol": hol, "idegen": true, "auto": 1.4})
 		var siet: String = k[6]
 		var v: Array = await Akado.fut(self, bluem, k[1], k[2], {"hossz": k[5], "hianyzik": k[3], "rag": k[4],
@@ -195,6 +201,21 @@ func _lyukas(s: String) -> String:
 func _fenyek() -> void:
 	fenyforras([[Vector2(208, 126), 210.0, Color(0.78, 0.88, 1.0, 0.6).lerp(Color(1.0, 0.74, 0.42, 1.0), _to)], [Vector2(255, 54), 230.0, Color(1.0, 0.98, 0.9, 0.55)], [Vector2(435, 130), 90.0, Color(0.9, 0.6, 0.7, 0.4)]])
 
+# Egy átázott veréb a párkányon. Ha Bluem lassan közelít, marad; ha megmozdul valami mellette, elrepül.
+const VEREB := [["..aa..", ".aaab.", "aacc..", ".ccc..", "..d..."], ["..aa..", "aaaab.", ".acc..", ".ccc..", "..d..."], ["a....a", ".aaaab", "..cc..", "......", "......"]]
+func _vereb_rajz(r: Rajz) -> void:
+	if _to > 0.5:
+		return
+	if _vereb == 0.0 and _lap > 0.0:
+		_vereb = 0.01
+		Beall.hang("harsanas", -20.0, 2.6)
+	if _vereb > 0.0:
+		_vereb += r.dt
+	if _vereb > 2.0:
+		return
+	var k := 2 if _vereb > 0.0 and fposmod(_vereb * 7.0, 1.0) < 0.5 else 1 if fposmod(r.t, 3.1) < 0.35 else 0
+	r.minta(VEREB[k], Vector2(roundf(186.0 + _vereb * 46.0), roundf(156.0 - _vereb * 70.0)), {"a": Color("6a4026"), "b": Color("3a2a26"), "c": Color("b8a172"), "d": Color("3a2a26")})
+
 func _rajz(r: Rajz) -> void:
 	_fenyek()
 	if _to > 0.0:      # a két ablakban a tó, belül a keretnek
@@ -203,6 +224,7 @@ func _rajz(r: Rajz) -> void:
 				var x := [[141, 172], [217, 248]][i][q] as int
 				var f := Rect2(x, 96, 28, 64)
 				r.draw_texture_rect_region(NYAR, f, Rect2(206 + (i * 2 + q) * 9 + (8 if i else 0), 84, 28, 64), Color(1, 1, 1, _to))
+	_vereb_rajz(r)
 	if _lap > 0.0:      # ló, egy vonallal
 		var v := [Vector2(147, 140), Vector2(150, 128), Vector2(158, 126), Vector2(163, 118), Vector2(166, 114), Vector2(168, 118), Vector2(166, 122), Vector2(163, 130), Vector2(164, 142), Vector2(161, 134), Vector2(152, 134), Vector2(151, 143)]
 		var u := _lap * (v.size() - 1)
