@@ -24,6 +24,8 @@ var _csend := false
 var _elmdb := 0
 var _okt: Oktatas             # a kötelező oktatás, ha épp fut
 var _oktdb := 0
+var _pfok := 0                 # a próbalevél: 0 átveszi, 1 jelenti
+var _pt := 0.0
 var _sotet: ColorRect
 var _hatso: ColorRect
 var _also: ColorRect
@@ -95,8 +97,11 @@ func _ready() -> void:
 	Beall.hatterhang("eso", -26.0, true)
 	bemenet = _bem
 	sugo("sug_level")
-	if tuzes:
+	if halas:
 		_oktdb = 1
+		_irt = int(_csapda * 0.6) - 1
+	if tuzes:
+		_oktdb = 2
 		_elmdb = 2
 		_irt = int(_szoveg.length() * 0.88)
 		_oktat()
@@ -108,12 +113,12 @@ static func kollega(i: int) -> Dictionary:
 	a.ruha = [["2e3a54", "3e4c6a", "52628a"], ["b2b2bc", "d2d7cc", "fffbe6"], ["26483e", "34584a", "4a6c5a"], ["57534e", "78716a", "9a928a"], ["5c2034", "9c2438", "b8434e"], ["2e4452", "3e5a6a", "527484"]][i]
 	return a
 
-# a levél kétszer szakad félbe egy kötelező oktatás miatt; közben megy az idő
+# a levél háromszor szakad félbe egy kötelező oktatás miatt; közben megy az idő
 func _oktat() -> void:
 	_allapot = "okt"
 	_fok = 0
 	sugo("sug_okt")
-	_okt = Oktatas.nyit(self, ["meg", "tuz"][_oktdb])
+	_okt = Oktatas.nyit(self, ["meg", "hal", "tuz"][_oktdb])
 	_oktdb += 1
 	await _okt.kesz
 	_okt = null
@@ -121,9 +126,47 @@ func _oktat() -> void:
 	_villan = 0.0
 	sugo("sug_level")
 
+# a cég próbalevele: gépelés közben ugrik föl, és a szóköz épp az „Átveszem” gombon van. Az oktatás a jelentésért is jár.
+func _proba() -> void:
+	_allapot = "proba"
+	_fok = 0
+	_pfok = 0
+	_pt = _t
+	Beall.hang("ding", -8.0, 1.15)
+	sugo("sug_valaszt")
+
+func _probal(jelent: bool) -> void:
+	_allapot = "probavege"
+	_pfok = 1 if jelent else 0
+	sugo("")
+	Beall.hang("ding" if jelent else "harsanas", -10.0, 1.6 if jelent else 0.7)
+	await var_(2.6)
+	_oktat()
+
+func _pgomb(i: int) -> Rect2:
+	return Rect2(KEPER.x + 40 + i * 86, KEPER.y + 78, 78, 14)
+
+func _probabem(e: InputEvent) -> void:
+	if _allapot != "proba" or _t - _pt < 0.12:
+		return
+	if e is InputEventMouseButton:
+		if e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			for i in 2:
+				if _pgomb(i).has_point(e.position):
+					_probal(i == 1)
+					return
+	elif e.is_action_pressed("balra") or e.is_action_pressed("jobbra"):
+		_pfok = 1 - _pfok
+		Beall.hang("betu", -16.0, 0.8)
+	elif e.is_action_pressed("ok") and not e.is_echo():
+		_probal(_pfok == 1)
+
 func _bem(e: InputEvent) -> void:
 	if _okt:
 		_okt.bem(e)
+		return
+	if _allapot.begins_with("proba"):
+		_probabem(e)
 		return
 	var kat: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
 	if kat:
@@ -156,7 +199,7 @@ func _bem(e: InputEvent) -> void:
 	match _allapot:
 		"ir":
 			var elott := _irt
-			_irt = mini(_irt + 4, _szoveg.length())
+			_irt = mini(_irt + 3, _szoveg.length())
 			_villan = 0.0
 			Beall.hang("betu", -8.0, randf_range(0.85, 1.15))
 			var hatar: int = [_csapda, int(_szoveg.length() * 0.72)][mini(_elmdb, 1)]
@@ -165,8 +208,11 @@ func _bem(e: InputEvent) -> void:
 				_elmdb += 1
 				_allapot = "elm"
 				Beall.hang("ding", -9.0, 1.3)
-			elif _oktdb < 2 and _irt >= int(_szoveg.length() * [0.5, 0.88][_oktdb]):
-				_oktat()
+			elif _oktdb < 3 and _irt >= [int(_csapda * 0.3), int(_csapda * 0.6), int(_szoveg.length() * 0.88)][_oktdb]:
+				if _oktdb == 1:
+					_proba()
+				else:
+					_oktat()
 			elif _irt >= _szoveg.length():
 				_allapot = "kuld"
 		"elm":
@@ -254,14 +300,14 @@ func _process(dt: float) -> void:
 # --- a képernyő ---
 func _kepernyo(r: Rajz) -> void:
 	var o := KEPER
-	var a := AKT if _allapot in ["ir", "elm", "kuld", "okt"] else HAT
+	var a := AKT if _allapot in ["ir", "elm", "kuld", "okt", "proba", "probavege"] else HAT
 	if _allapot == "vege":
 		return
 	r.p(o.x, o.y, 246, 114, Color("30354c"))
 	r.p(o.x + 6, o.y + 4, 234, 106, LAP)
 	r.p(o.x + 6, o.y + 4, 234, 12, Color("3e5a6a"))
 	Iras.rajzol(r, Beall.t("lv_uj" if a == AKT else "lv_elkuldve"), o + Vector2(11, 6), LAP)
-	var ido := Beall.t(["lv_ido", "lv_ido2", "lv_ido3"][_oktdb if _okt == null else _oktdb - 1])
+	var ido := Beall.t(["lv_ido", "lv_ido2", "lv_ido3", "lv_ido4"][_oktdb if _okt == null else _oktdb - 1])
 	Iras.rajzol(r, ido, o + Vector2(235 - Iras.szeles(ido), 6), Color("a1ada6"))
 	var x := o.x + 11
 	Iras.rajzol(r, Beall.t("lv_cim"), Vector2(x, o.y + 20), Color("78716a"))
@@ -306,6 +352,12 @@ func _kepernyo(r: Rajz) -> void:
 	if _allapot == "elm":
 		_ablak(r, Rect2(o.x + 8, o.y + 50, 170, 60), "lv_elm", ["lv_elm2"])
 		_gomb(r, Rect2(o.x + 11, o.y + 93, 62, 14), Beall.t("lv_rendben"), true)
+	if _allapot == "proba":
+		_ablak(r, Rect2(o.x + 32, o.y + 34, 180, 64), "lv_pr", ["lv_pr1", "lv_pr2"])
+		for i in 2:
+			_gomb(r, _pgomb(i), Beall.t(["lv_pr_be", "lv_pr_nem"][i]), _pfok == i)
+	if _allapot == "probavege":
+		_ablak(r, Rect2(o.x + 32, o.y + 34, 180, 46), "ok_fej", ["lv_pr3", ["lv_pr4", "lv_pr5"][_pfok]])
 	if _allapot == "vissza" and _t > 0.0:
 		_ablak(r, Rect2(o.x + 30, o.y + 28, 200, 48), "lv_visszahivva", Array(Betuk.tord(Beall.t("lv_visszahivva2"), 186)))
 
@@ -333,6 +385,7 @@ func _noveny() -> void:
 
 var _patko_t := 9.0
 var patkos := false      # próbához
+var halas := false       # próbához: rögtön a próbalevél előtt
 var tuzes := false       # próbához: rögtön a tűzvédelmi oktatás
 func _patko_szol() -> void:
 	_patko_t = 0.0

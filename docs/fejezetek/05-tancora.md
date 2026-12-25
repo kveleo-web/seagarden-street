@@ -49,4 +49,4 @@ A játékban: a balettiskola városa nem hangzik el. Filmcím, filmkép és az e
 
 - A tábor kisvárosi színházteremben volt, fekete linóval. A teremből a valóságban is tornaterem lett; az évek jelenete két évad alatt kopik át, három színházi szék marad.
 - Az iskolás Bluem idején már nincs szocializmus: angol és német hirdetés, szótárak, sötét őrbódé fölhúzott sorompóval az ablakban.
-- A levelet kétszer szakítja félbe a Bleibe kötelező oktatása.
+- A levelet háromszor szakítja félbe a Bleibe kötelező oktatása: Sonka Ottó, adathalászat, tűzvédelem. Az adathalászat előtt a cég próbalevele ugrik föl („Megérkezett a sonkája.”); az oktatás a jelentésért is jár.

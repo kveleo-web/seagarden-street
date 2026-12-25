@@ -54,7 +54,7 @@ func _ready() -> void:
 					n.csendes = true
 				elif p[1] == "nemkoszont":
 					n.koszont = false
-				elif p[1] in ["fogat", "vissza", "gyorsan", "evek", "patkos", "tuzes"]:
+				elif p[1] in ["fogat", "vissza", "gyorsan", "evek", "patkos", "tuzes", "halas"]:
 					n.set(p[1], true)
 				elif p[1] == "homok":
 					n.csak_homok = true

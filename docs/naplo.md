@@ -2,6 +2,14 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Bleibe: adathalász-oktatás, előtte próbalevél
+
+- **Mit:** írás közben levél jön: „Sonka Ottó, b1eibe. Megérkezett a sonkája.” Két gomb: Átveszem, Jelentem. A szóköz, amivel a játékos épp ír, az Átveszem gombon van. Ez a cég próbalevele, és mindkét válasz után oktatás jön: Horgász Huba, Kattint Kati, egy kérdés, oklevél. A levelet így három oktatás szakítja félbe, az óra 9:41-től 10:51-ig megy.
+- **Miért:** Virág: „Adathalász”. A hang a Sonka Ottó-modulé. A próbalevél ugyanazzal a csapdával dolgozik, mint később a Küldés gomb.
+- **Nyom:** `game/scripts/oktatas.gd` (`_hal`), `game/scripts/level.gd` (`_proba`), `szovegek.gd` (`ok_hal_*`, `lv_pr*`). Próba: `level=halas`.
+- **Sorrend:** az első két oktatás a Küldés csapdája elé került, mert aki beleesett, eddig egyet sem látott. A tűzvédelem csak annak jön, aki végigírja a levelet. Egy leütés most három betű, eddig négy volt.
+- **Ellenőrzés:** az új oktatás böngészőben végignézve magyarul; a Jelentem gomb billentyűvel és egérrel is jó. Scripttel végigjátszva a levél mindkét útja, magyarul és angolul, hiba nélkül; az új angol sorok kiférnek. Kontrollerrel nincs kipróbálva.
+
 ## 2026-12-25 — Kisebb határőr, egységes stílus, élőbb mondatok
 
 - **Mit:**

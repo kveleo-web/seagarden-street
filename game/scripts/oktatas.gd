@@ -8,7 +8,7 @@ signal kesz
 const O := Vector2(172, 102)          # a monitor bal felső sarka, 246×114
 const TINTA := Color("22283e")
 const NAR := Color("f8b85a")
-const JO := {"meg": 1, "tuz": 2}      # a helyes válasz sorszáma
+const JO := {"meg": 1, "tuz": 2, "hal": 0}      # a helyes válasz sorszáma
 const HOSSZ := 11.4                   # a videó hossza
 
 var tan := "meg"
@@ -145,8 +145,10 @@ func _video() -> void:
 	var t := ido - j * HOSSZ / 3.0
 	if tan == "meg":
 		_meg(j, t)
-	else:
+	elif tan == "tuz":
 		_tuz(j, t)
+	else:
+		_hal(j, t)
 	var sor := _s("v%d" % (j + 1))
 	p(O.x + 6, O.y + 84, 234, 14, TINTA)
 	_kozep(sor, 87, Color("fff0d0"))
@@ -206,6 +208,74 @@ func _tuz(j: int, t: float) -> void:
 			p(O.x + 22, y - 16, 2, 2, TINTA)
 			_lang(Vector2(O.x + 157, y - 32), t)
 			_kabala(Vector2(O.x + 76, y), t)
+
+# adathalászat: Huba horgászik, Kati segítőkész, a végén Huba ül Kati helyén, Kati hajával
+func _hal(j: int, t: float) -> void:
+	var y := O.y + 78
+	var zold := Color("5e664c")
+	var kek := Color("b8434e")
+	var szoke := Color("d8c596")
+	match j:
+		0:
+			var h := Vector2(O.x + 92, y)
+			_ember(h, zold, Color("43362a"), 1, 1.35, 0.0)
+			_kalap(h)
+			var veg := h + Vector2(46, -52 + roundf(sin(t * 3.0) * 2.0))
+			_tag(h + Vector2(13, -27), veg, 2, Color("8a5632"))
+			var csali := Vector2(veg.x + roundf(sin(t * 2.2) * 3.0), y - 26)
+			_tag(veg, csali, 1, TINTA)
+			_boritek(csali)
+			_csillag(csali + Vector2(12, -2), t)
+		1:
+			_asztal(Vector2(O.x + 150, y))
+			var le := clampf(t / 1.2, 0.0, 1.0)
+			var vissza := clampf((t - 2.3) / 1.1, 0.0, 1.0)      # Kati elvette a levelet; a horgon a jelszava megy föl
+			var fogja := t > 1.4
+			_ember(Vector2(O.x + 104, y), kek, szoke, 1, 1.35 if fogja else 0.5, 0.0)
+			_hosszu(Vector2(O.x + 104, y), szoke, 1)
+			var hy := lerpf(O.y + 18, y - 28, le) if vissza == 0.0 else lerpf(y - 28, O.y + 18, vissza)
+			p(O.x + 120, O.y + 16, 1, maxf(hy - O.y - 16, 1), TINTA)
+			if t < 2.3:
+				_boritek(Vector2(O.x + 120, hy))
+			else:
+				_boritek(Vector2(O.x + 120, y - 26))
+				p(O.x + 122, hy, 28, 9, Color("fff0d0"))
+				for i in 5:
+					p(O.x + 125 + i * 5, hy + 3, 3, 3, TINTA)
+		2:
+			_asztal(Vector2(O.x + 150, y))
+			var h := Vector2(O.x + 130, y)
+			_ember(h, zold, szoke, 1, 1.2 + 0.12 * sin(t * 12.0), 0.0)
+			_hosszu(h, szoke, 1)
+			_tag(Vector2(O.x + 112, y - 1), Vector2(O.x + 116, y - 46), 2, Color("8a5632"))      # a bot a falnak támasztva
+			_ember(Vector2(O.x + 76, y), kek, szoke, 1, 0.0, 0.0)
+			_hosszu(Vector2(O.x + 76, y), szoke, 1)
+			_kabala(Vector2(O.x + 212, y), t)
+
+func _asztal(h: Vector2) -> void:
+	p(h.x, h.y - 18, 38, 3, Color("8a5632"))
+	p(h.x + 2, h.y - 15, 3, 15, Color("6a4026"))
+	p(h.x + 33, h.y - 15, 3, 15, Color("6a4026"))
+	p(h.x + 12, h.y - 32, 18, 12, TINTA)
+	p(h.x + 14, h.y - 30, 14, 8, Color("94d2c8"))
+	p(h.x + 18, h.y - 20, 6, 2, TINTA)
+
+func _boritek(h: Vector2) -> void:
+	h = h.round()
+	p(h.x - 7, h.y, 14, 10, Color("fff0d0"))
+	p(h.x - 7, h.y + 9, 14, 1, Color("bcb3a8"))
+	for i in 7:
+		var m := mini(i, 13 - i)
+		p(h.x - 7 + i, h.y + m * 0.7, 1, 1, Color("a46c3e"))
+		p(h.x + 6 - i, h.y + m * 0.7, 1, 1, Color("a46c3e"))
+
+func _kalap(h: Vector2) -> void:
+	p(h.x - 3, h.y - 41, 7, 4, Color("78805e"))
+	p(h.x - 6, h.y - 37, 13, 2, Color("474e3a"))
+
+func _hosszu(h: Vector2, haj: Color, ir: int) -> void:
+	p(h.x - 5 if ir > 0 else h.x + 3, h.y - 38, 3, 14, haj)
+	p(h.x - 5 if ir > 0 else h.x + 5, h.y - 36, 1, 12, haj.darkened(0.18))
 
 func _kviz() -> void:
 	var sorok := Betuk.tord(_s("k"), 224)
