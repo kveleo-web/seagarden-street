@@ -15,7 +15,7 @@
 - `game/`: a Godot 4.8-projekt (`project.godot`, 480×270, Compatibility renderer).
   - `game/art/`: a játékba került képek (Virág rajzai az `art/referencia/`-ból másolva).
   - `game/art/szereplok/`: a figurák (`bluem_felnott.png` 32×64 Virág rajza, `bluem_felnott_2.png` 32×64 átrajzolva, `bluem_ovis.png` 24×40)
-  - `game/art/kantin/`: a kantinjelenet (`hatter.png`, `asztal.png`, `bluem_ul_0..2.png`)..
+  - `game/art/kantin/`: a kantinjelenet (`kantin_uj.png`, `kantin_asztal.png`, `bluem_ul_0..2.png`)..
   - `game/scenes/`, `game/scripts/`, `game/shaders/`: jelenetek, scriptek, shaderek. Az átcsúszás a `game/scripts/ablak.gd` (kantin ablaka → szélvédő, ablaktörlő). A fő jelenet a `jatek.tscn`: címkép, menü és az 1. fejezet sorrendje. A `nyitany_01.tscn` a régi, önálló nyitány-előnézet.
   - `game/tools/export_web.sh`: böngészős export artifacthoz.
   - `game/art/fejezet1/`: az 1. fejezet hátterei (FLIDA, ovi, konyha, pláza két rétegben, az autós kép tája és kocsija külön) és figuralapjai (`*.png` + `*.tres` SpriteFrames).
@@ -30,7 +30,7 @@
   - `game/tools/auto_esos.py`: az autós kép esős borúra festve; a naplementés eredeti: `*_naplemente.png`.
   - `game/tools/atszinez.py`: a meglévő figuralapokból átszínezéssel új szereplőket készít (felnőtt Bluem, óvónő, ovis gyerekek).
   - `game/tools/bluem_rajz.py`: az álló Bluem (az ülő képek forrása a Pixelwright `bluem_ul` sprite-ja), pixelenként és újragenerálhatóan rajzolva.
-  - `game/art/kantin/`: a kantin háttere (`hatter.png`) és Bluem asztala (`asztal.png`). A forrásuk a Pixelwright „Sea Garden” projektjének `kantin_hatter` és `kantin_asztal` sprite-ja, rétegekkel.
+  - `game/art/kantin/`: a kantin háttere (`kantin_uj.png`) és Bluem asztala (`kantin_asztal.png`). A forrásuk a Pixelwright „Sea Garden” projektjének `kantin_uj` és `kantin_asztal_uj` sprite-ja.
   - `game/art/atcsuszas_pa/`: az átcsúszás pixelart képei (uborka, tavacska, szelvedo) és a hozzájuk tartozó `*_folt.png` és `*_sorrend.png` térképek. A tavacska és a szélvédő forrása a Pixelwright „Sea Garden” projektje (sprite-ok rétegekkel), innen PNG-ként exportálva.
   - `game/tools/kep_uborka.py`: az uborka-közelit rajzolja pixelartként, a kimenete a `game/art/atcsuszas_pa/uborka.png`.
   - `game/tools/rajzolasi_sorrend.py`: egy rajzból elkészíti az átcsúszás segédképeit (`*_sorrend.png`, `*_folt.png`), ezek a rajz mellett vannak a `game/art/`-ban.
