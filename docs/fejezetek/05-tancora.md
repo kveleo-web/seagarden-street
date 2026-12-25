@@ -6,30 +6,31 @@ Kártyák: „Anyukám szervezte a gyerek- és kamasz tánccsoportokat, és én 
 
 Időrendben a kirakat (04) után jön. Ami lent „javaslat”, az Claude ötlete, nem Virág élménye.
 
-## 1. A mail (jelen, hétfő) – javaslat
+## Virág emlékei (2026-12-25, második üzenet)
 
-- A játékos írja és küldi el. A hiba az ő kezében történik meg, nem átvezetőben: a levél jó, valami mégis rosszul megy ki.
-- Elküldés után a címzettek nevei egymás alatt állnak. A nevek szétcsúsznak, egyenlő közökkel sorba állnak, és lányok lesznek belőlük egy tornaterem csíkjain. Csendes átmenet: a monitor kékje a terem fénycsöve lesz.
+- Moderntáncról, kortárstáncról van szó, de Bluem ezt huszonéves koráig nem látta át. Úgy hívták: színpadi tánc, művészi tánc.
+- A mozdulatok anyu retró gyerektornaóráiról és a gyerekkori alkotótáborokból maradtak meg. Többrétegű visszaemlékezés.
+- Az alkotótábor délelőttje: táncórák, készülés a táborvégi előadásra. Délután jó időben strand, közepes időben számháború, rossz időben videó: mindig a Reszkessetek, betörők! és még annál is többször a Több mint testőr.
+- Bluem sosem volt túl ügyes, és nem volt hajlékony.
+- Néhány nyáron át egy balettiskolás lány balettalapokat tartott, és hozta a spicc-cipőjét is. Néhány ügyes lány szerepelhetett vele egy balettos, akrobatikus koreográfiában. Bluem nem tartozott közéjük.
+- Ez a lány akkor táncolt a legszívszorítóbban és leggyönyörűbben, amikor a Twin Peaks főcímdalára szólózott. Bluem akkor tudat alatt eldöntötte, hogy ő is „ÁTSZANI szeretne, MÉG EBBEN AZ ÉLETBEN” (Virág szava szerint idézve; lehet, hogy elütés, tisztázni).
 
-## 2. Az óra – a fejezet játéka (javaslat)
+A játékban: a balettiskola városa nem hangzik el. Filmcím, filmkép és az eredeti zene nem kerül be; a szólóhoz saját, lassú zene készül.
 
-- Bluem elöl áll, háttal a játékosnak. A játékos mozdulatokat ad (négy irány, egér: húzás), a lányok fél ütemmel utána csinálják. Pontszám, találatjelző nincs; a sor együtt mozog vagy szétesik.
-- Az ajtóban anyu áll a táskájával. A lányok nem Bluemet nézik, hanem az ajtót: a fejük néha arra fordul. Ha anyu kimegy telefonálni, a mozdulatok egyenként kisebbek lesznek, egy lány a cipőjét köti, egy leül. Ha anyu visszajön, mindenki folytatja. Szó nem esik róla.
-- A játékos elsőre azt hiszi, ő rontotta el. Másodszorra veszi észre, hogy bármit nyom, az ajtó számít.
+## Szerkezet: visszafelé a rétegekben (javaslat)
 
-## 3. Ugyanaz az óra, évekig (javaslat)
-
-- Ugyanaz a terem, ugyanaz a sor, ugyanazok a csíkok a padlón. Minden kör végén egy lépés, és Bluem idősebb: tizenéves, húsz, huszonöt, huszonhat. Változik a haja, a magnóból CD-lejátszó lesz, az ablakban az évszak. A csoport megvan.
-- A humor a makacs állandóságból jön: a szekrényen álló kupa, a padon felejtett pulóver huszonhatig ott marad. Évszám és korfelirat nincs.
-- **Egy siker is kell bele:** egyszer anyu kint van, és a sor mégis együtt mozdul, néhány ütemig. Bluem ezt háttal állva nem látja; a tükörben a játékos igen.
-
-## 4. Vissza a mailhez
-
-- Jön egy válasz. Hogy ki írta és mit, Virág dönti el.
+1. **A mail (jelen, hétfő).** A levelet a játékos küldi el, a hiba az ő kezében történik. A címzettek nevei egyenlő közökkel sorba állnak, és lányok lesznek belőlük egy terem padlócsíkjain.
+2. **Bluem órát tart.** A játékos mozdulatokat ad, a lányok fél ütemmel utána csinálják, de az ajtó felé néznek, ahol anyu áll. Ha anyu kimegy, a mozdulatok egyenként kisebbek lesznek. Egy lány megkérdezi, ez milyen tánc. „Színpadi.”
+3. **Honnan van a mozdulat?** Bluem egy karkörzésnél megáll, és ugyanaz a karkörzés egy kisebb testben folytatódik: anyu gyerektornája, aztán a tábor. A mozdulat végig folyamatos, csak a terem, a ruha és a kor cserélődik körülötte. Ez az átmenet a fejezet nagy látványa.
+4. **A tábor délutánjai.** Az ég dönt, nem a játékos: strand, számháború (szám a homlokon) vagy videó. Esőben ugyanaz a kazetta megy újra; a gyerekek a szereplőkkel együtt mozgatják a szájukat.
+5. **Az ügyesek koreográfiája.** Bluem nyújt: az ujja mindig egy tenyérnyivel a lábujja előtt áll meg, akárhogy nyomja a játékos. Közben a többieket a lány mellé állítják.
+6. **A szóló.** Elsötétül a terem, egyetlen fény marad. A játékosnak nincs dolga, a súgósor is eltűnik. Ha mégis nyom valamit, Bluem lábfeje mozdul a pad alatt, a zenére. A fejezet legszebb pillanata, itt mehet a látványosság.
+7. **Vissza az órára, évekig.** Ugyanaz a sor, Bluem egyre idősebb, huszonhatig. Egyszer anyu kint van, és Bluem a szóló egyik karmozdulatát csinálja. A sor vele mozdul. Ő háttal áll, nem látja; a játékos a tükörben igen. Ez a fejezet sikere.
+8. **Vissza a mailhez.** Válasz jön, vagy nem.
 
 ## Kérdések Virágnak
 
-1. Mi volt a rossz a mailben: rossz embernek ment, mindenkinek ment, hiányzott belőle valami, vagy a hangja volt rossz?
-2. Hol voltak az órák (tornaterem, művház, iskola), és milyen zenére?
-3. Anyu tényleg ott volt az órákon, vagy csak szervezte, és a háttérből működött?
-4. Volt olyan pillanat, amikor tényleg jó volt?
+1. „Átszani”: táncolni, játszani vagy valami más?
+2. Mi volt a rossz a mailben?
+3. Anyu tényleg ott volt Bluem óráin, vagy a háttérből szervezte?
+4. Bluem felvette valaha a spicc-cipőt, vagy csak nézte?

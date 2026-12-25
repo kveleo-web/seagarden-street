@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 · A tánccsoport fejezet: a tábor és a szóló
+
+- **Mit:** `docs/fejezetek/05-tancora.md` kibővítve Virág tábori emlékeivel és nyolclépéses szerkezettel.
+- **Miért:** a visszaemlékezés többrétegű; az összekötő szál egyetlen mozdulat, amely testről testre és korról korra megy tovább.
+- **Nyom:** csak jegyzet, még nincs megépítve.
+- **Ellenőrzés:** az emlékek Virág üzenetéből valók, a szerkezet javaslatként van jelölve.
+
 ## 2026-12-25 · Új fejezet ötlete: a tánccsoport
 
 - **Mit:** `docs/fejezetek/05-tancora.md`: Virág története a rosszul kiküldött mailről és a vidéki táncórákról, két kártyájával összevetve, játékjavaslattal és négy kérdéssel.
