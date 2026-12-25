@@ -13,7 +13,10 @@ Időrendben a kirakat (04) után jön. Ami lent „javaslat”, az Claude ötlet
 - Az alkotótábor délelőttje: táncórák, készülés a táborvégi előadásra. Délután jó időben strand, közepes időben számháború, rossz időben videó: mindig a Reszkessetek, betörők! és még annál is többször a Több mint testőr.
 - Bluem sosem volt túl ügyes, és nem volt hajlékony.
 - Néhány nyáron át egy balettiskolás lány balettalapokat tartott, és hozta a spicc-cipőjét is. Néhány ügyes lány szerepelhetett vele egy balettos, akrobatikus koreográfiában. Bluem nem tartozott közéjük.
-- Ez a lány akkor táncolt a legszívszorítóbban és leggyönyörűbben, amikor a Twin Peaks főcímdalára szólózott. Bluem akkor tudat alatt eldöntötte, hogy ő is „ÁTSZANI szeretne, MÉG EBBEN AZ ÉLETBEN” (Virág szava szerint idézve; lehet, hogy elütés, tisztázni).
+- Ez a lány akkor táncolt a legszívszorítóbban és leggyönyörűbben, amikor a Twin Peaks főcímdalára szólózott. Bluem akkor tudat alatt eldöntötte, hogy ő is LÁTSZANI szeretne, még ebben az életben. (Virág pontosította: látszani.) Ez a fejezet kulcsszava; a játékban nem hangzik el, a fény mutatja.
+
+- Virág pontosította: absztrakt értelemben látszani, valamilyen különlegesebb képesség révén.
+- Bluem ezután másfél évtizedet áldozott a balettnövendék aurájának utánzására, ahelyett hogy azt kereste volna, ő maga miben tud olyan mágikus csillogásban lebegni, mint az a lány a zenére. **Ez a fejezet íve.**
 
 A játékban: a balettiskola városa nem hangzik el. Filmcím, filmkép és az eredeti zene nem kerül be; a szólóhoz saját, lassú zene készül.
 
@@ -24,13 +27,14 @@ A játékban: a balettiskola városa nem hangzik el. Filmcím, filmkép és az e
 3. **Honnan van a mozdulat?** Bluem egy karkörzésnél megáll, és ugyanaz a karkörzés egy kisebb testben folytatódik: anyu gyerektornája, aztán a tábor. A mozdulat végig folyamatos, csak a terem, a ruha és a kor cserélődik körülötte. Ez az átmenet a fejezet nagy látványa.
 4. **A tábor délutánjai.** Az ég dönt, nem a játékos: strand, számháború (szám a homlokon) vagy videó. Esőben ugyanaz a kazetta megy újra; a gyerekek a szereplőkkel együtt mozgatják a szájukat.
 5. **Az ügyesek koreográfiája.** Bluem nyújt: az ujja mindig egy tenyérnyivel a lábujja előtt áll meg, akárhogy nyomja a játékos. Közben a többieket a lány mellé állítják.
-6. **A szóló.** Elsötétül a terem, egyetlen fény marad. A játékosnak nincs dolga, a súgósor is eltűnik. Ha mégis nyom valamit, Bluem lábfeje mozdul a pad alatt, a zenére. A fejezet legszebb pillanata, itt mehet a látványosság.
+6. **A szóló (KÉSZ, `game/scripts/szolo.gd`).** Elsötétül a terem, egyetlen fény marad, a széle Bluem cipője előtt van. Nincs súgó; ha a játékos mégis nyom valamit, Bluem lába a fénybe csúszik, a karja a lányét követi, és a mellette ülő gyerek odanéz. Amikor mindenki elment, Bluem beáll a fénybe. A falon az árnyéka átvált a lányéra. Bluem utánozza, késve és kisebben, és közben felnő: másfél évtized egyetlen szóló alatt. Az árnyék végig ugyanaz. Ha a lámpa elalszik, a lány árnyéka még egy pillanatig ott marad.
 7. **Vissza az órára, évekig.** Ugyanaz a sor, Bluem egyre idősebb, huszonhatig. Egyszer anyu kint van, és Bluem a szóló egyik karmozdulatát csinálja. A sor vele mozdul. Ő háttal áll, nem látja; a játékos a tükörben igen. Ez a fejezet sikere.
 8. **Vissza a mailhez.** Válasz jön, vagy nem.
+9. **Bluem saját árnyéka (nyitott).** Egyszer valamiben, ami tényleg az övé, a saját árnyéka jelenik meg a falon, nem a lányé. Hogy mi ez, azt Virág mondja meg.
 
 ## Kérdések Virágnak
 
-1. „Átszani”: táncolni, játszani vagy valami más?
+1. Miben lebegett Bluem először a saját csillogásában? Mit csinált épp?
 2. Mi volt a rossz a mailben?
 3. Anyu tényleg ott volt Bluem óráin, vagy a háttérből szervezte?
 4. Bluem felvette valaha a spicc-cipőt, vagy csak nézte?

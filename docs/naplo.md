@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 · A szóló megépült, és van fejezetválasztó
+
+- **Mit:** a 3. fejezet közepe játszható. A lány szólója (kb. 45 mp, saját zene), utána Bluem áll a fényben és utánozza, miközben tízévesből huszonhat éves lesz; a falon végig a lány árnyéka táncol. Apróságok: a lepke, akinek az árnyéka gyerek nagyságú; a füzérről leváló papírcsillag, ami évekig a padlón marad; a gyerek, aki észreveszi Bluem lábát; a szalag, ami lenyúlik, ha a játékos elengedi a gombot. A címképen „Fejezetek” menü.
+- **Miért:** Virág: „Bluem ezután másfél évtizedet áldozott a balettnövendék aurájának utánzására…”. Az eredeti ötletben Bluem saját árnyéka táncolt szépen; az új mondat után az árnyék a lányé lett. „Jöhetnek az apró meglepetések.”
+- **Nyom:** `szolo.gd`, `tancos.gd`, `szolo.gdshader`, `szolo_zene.py`, `menu.gd`, `jatek.gd`, `docs/fejezetek/05-tancora.md`.
+- **Ellenőrzés:** böngészőben az elejétől a végéig, képernyőképekkel; a menüből a 2. és a 3. fejezet indul. Nem próbált: a zene füllel, kontroller, angol felirat, csak egérrel végigjátszva.
+
 ## 2026-12-25 · A tánccsoport fejezet: a tábor és a szóló
 
 - **Mit:** `docs/fejezetek/05-tancora.md` kibővítve Virág tábori emlékeivel és nyolclépéses szerkezettel.

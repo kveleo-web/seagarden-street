@@ -13,6 +13,7 @@ const PASSZIV := Color("8e887c")
 const ARNYEK := Color(0.03, 0.03, 0.05, 0.7)
 
 var mod := "cim"     # cim | szunet | beall
+var honnan := 1       # melyik fejezettel induljon
 var _elozo := "cim"
 var _val := 0
 var _y0 := 150
@@ -34,10 +35,13 @@ func nyit(m: String) -> void:
 func _epit() -> void:
 	match mod:
 		"cim":
-			_tetelek = ["inditas", "beall"]
+			_tetelek = ["inditas", "fejezetek", "beall"]
 			if not OS.has_feature("web"):
 				_tetelek.append("kilepes")
-			_y0 = 214
+			_y0 = 206
+		"fejezetek":
+			_tetelek = ["fejezet1", "fejezet2", "fejezet3", "vissza"]
+			_y0 = 190
 		"szunet":
 			_tetelek = ["folytatas", "beall", "fomenu"]
 			_y0 = 104
@@ -69,7 +73,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("ok"):
 		_valaszt()
 	elif e.is_action_pressed("vissza"):
-		if mod == "beall":
+		if mod in ["beall", "fejezetek"]:
 			_vissza_beall()
 		elif mod == "szunet":
 			folytatas.emit()
@@ -125,7 +129,15 @@ func _allit(d: int) -> void:
 func _valaszt() -> void:
 	_hang()
 	match _tetelek[_val]:
-		"inditas": inditas.emit()
+		"inditas":
+			honnan = 1
+			inditas.emit()
+		"fejezetek":
+			_elozo = mod
+			mod = "fejezetek"; _val = 0; _epit()
+		"fejezet1", "fejezet2", "fejezet3":
+			honnan = int(_tetelek[_val].right(1))
+			inditas.emit()
 		"folytatas": folytatas.emit()
 		"fomenu": fomenu.emit()
 		"kilepes": get_tree().quit()
@@ -144,7 +156,7 @@ func _vissza_beall() -> void:
 func _draw() -> void:
 	if mod == "szunet" or (mod == "beall" and _elozo == "szunet"):
 		draw_rect(Rect2(0, 0, 480, 270), Color(0.04, 0.04, 0.07, 0.72))
-	if mod == "cim":
+	if mod in ["cim", "fejezetek"]:
 		var cim := "Sea Garden"
 		var w := Iras.szeles(cim, 3)
 		Iras.rajzol(self, cim, Vector2(240 - w / 2, 54), AKTIV, 3, ARNYEK)

@@ -63,6 +63,7 @@
 
 - `game/scripts/homokvar.gd`: homokvár egyedül, belső nézetből. `game/art/intermezzo/homokvar.png`, `homok_targyak.png`: a strand és a szerszámok.
 - `game/art/fejezet2/`: a nyaraló, a holmik, a kirakó és a kifestő képe, a puszta, a pónik (Pixelwright, azonos nevű sprite-ok).
+- `game/scripts/szolo.gd`: a 3. fejezet szóló-jelenete. `tancos.gd`: szögekből rajzolt, folyamatosan mozgó figurák és a koreográfia. `game/shaders/szolo.gdshader`: a lámpa fénye és az árnyék. `game/art/fejezet3/tabor_terem.png`: a terem (Pixelwright). `game/tools/szolo_zene.py`: a zene forrása (`hang/szolo.wav`).
 - `game/scripts/nyaralo.gd`, `puszta.gd`, `nemet.gd`: a 2. fejezet jelenetei. `kozeli.gd`: a nyaraló közelképei.
 - `game/scripts/akado.gd`: az elakadó mondat. `game/scripts/tuske.gd`: a Bluemen maradó fehér pont.
 - `game/scripts/targy.gd`, `rajz.gd`, `mutatvany.gd`, `piszka.gd`: megpiszkálható apróságok, sétálós és álló jelenetekben.
