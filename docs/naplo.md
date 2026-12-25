@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Álnevek a sztorileírásban
+
+- **Mit:** a `docs/sztori-a-kartyakbol.md`-ben a kollégák álnevet kaptak. Melyik álnév kié, az szándékosan nincs leírva a repóban. A „Figyelni kell” rész már nem sorolja fel a neveket. Más fájl nem változott.
+- **Miért:** a repó Virág döntése szerint nyilvános marad, és ő kérte, hogy csak a sztorileírásban legyenek álnevek.
+- **Nyom:** `docs/sztori-a-kartyakbol.md`, a Plum Street chatből. Ugyanez a csere a `main` ágon is.
+- **Ellenőrzés:** a fájlban már nincs valódi kollégák neve. A korábbi commitokban és a többi fájlban megmaradtak.
+
 ## 2026-12-25 — Az otthoni konyha újrafestve; a figurák arányai az antigravity-figurák felé
 
 - **Mit:**
