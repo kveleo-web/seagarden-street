@@ -2,6 +2,14 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – A konyha festve: ne látsszon rajta, hogy gép rajzolta
+
+- **Mit:** a konyha még aznap újra készült. A fényt a lámpa adja, a széle sötétbe vész. Szabályos pöttyminta helyett ecsetvonásszerű foltok, kissé egyenetlen élek, használt tárgyak: résnyire nyitott ajtó, hiányzó csempe, rozsda, egymásnak dőlő tányérok, ráncos terítő, muskátli, rongyszőnyeg.
+- **Miért:** Virág: „ne úgy nézzen ki, mintha a Claude csinálná, olyan legyen, mintha rendes art lenne”. Ami bejött nála: a rakétás mászóka, vagyis egy konkrét tárgy erős formával.
+- **Módszer a többi képhez:** minden felületnek saját, kilencfokú színsora van (a sötétje lila felé megy), a fokot a fény és egy vízszintesen nyújtott, foltos zaj adja. Forrás: Pixelwright `konyha_festett`.
+- **Nyom:** `game/art/fejezet1/konyha_este.png`, `game/scripts/otthon.gd`, `CLAUDE.md`.
+- **Ellenőrzés:** böngészőben megnézve. A többi helyszín még a régi, laposabb módon készült.
+
 ## 2026-12-25 – Új autó, új konyha, és több történés a fejezetben
 
 - **Mit:**

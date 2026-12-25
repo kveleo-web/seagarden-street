@@ -16,11 +16,11 @@ const ROSSZ := ["w_lopni", "w_akartunk", "w_a_magyarok", "w_ilyet", "w_mit_gondo
 func _ready() -> void:
 	super._ready()
 	hatter(load("res://art/fejezet1/konyha_este.png"))
-	add_child(Hatas.uj("eso", [Rect2(48, 90, 30, 46), Rect2(82, 90, 30, 46)], 12, [Color(0.6, 0.68, 0.85, 0.4)]))
-	add_child(Hatas.uj("goz", [Rect2(168, 128, 16, 14)], 9, [Color(0.95, 0.93, 0.88, 0.4)]))
+	add_child(Hatas.uj("eso", [Rect2(48, 90, 30, 46), Rect2(82, 90, 30, 46)], 12, [Color(0.6, 0.68, 0.85, 0.22)]))
+	add_child(Hatas.uj("goz", [Rect2(168, 128, 16, 14)], 9, [Color(0.95, 0.88, 0.8, 0.25)]))
 	anyu = figura("anyu", 84, 212, true)
 	bluem = figura("bluem", 446, 213, true)
-	tukor(480.0, 214.0, 0.0, 0.3)
+	tukor(480.0, 214.0, 0.0, 0.14)
 	kamerat(1.0, 135.0, bluem)
 	Beall.hatterhang("csepp", -8.0)
 	Beall.hatterhang("eso", -22.0, true)
@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 	if bluem == null:
 		return
 	for f in [anyu, bluem]:
-		f.modulate = Color(0.7, 0.74, 0.84).lerp(Color(1.0, 0.94, 0.84), 1.0 - smoothstep(30.0, 190.0, absf(f.position.x - 288.0)))
+		f.modulate = Color(0.66, 0.66, 0.8).lerp(Color(1.0, 0.94, 0.84), 1.0 - smoothstep(30.0, 190.0, absf(f.position.x - 288.0)))
 	if jatekos == null or _foglalt:
 		return
 	var k := "sug_jar" if bluem.position.x > 414 else ""
