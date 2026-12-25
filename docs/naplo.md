@@ -10,7 +10,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 - **Miért:** Virág: „Konyha legyen az első.” A mérce a `docs/kepi-irany.md` hat pontja. Az eső most csak a függöny résében látszik, mert az árnyéknak világosabb felület kellett.
 - **Nyom:** Pixelwright `konyha_lampa`, `konyha_elol`; `game/tools/figurak_nagy.js`, `figura_nagy_lapok.py`; `game/shaders/falarnyek.gdshader`; `otthon.gd`, `jelenet.gd`, `arnyek.gd`. A régi `konyha_este.png` megmaradt, a játék nem használja.
 - **Kitöltő tárgyak, nem Virág emlékei:** paprikafüzér, falióra, fűszeres polc, rádió, szódásszifon, kenyértartó, muskátli, konyharuha. Virág cserélheti őket. A többi helyszínen még a régi, kisebb figurák vannak.
-- **Ellenőrzés:** böngészőben megnézve a séta, a hűtő, a könyv, a saláta, és a beszélgetés a „Tessék?”-től a feloldásig, meg a „nem köszönt” változat eleje. Leváló testrész nincs, a talp nem csúszik (script). Kontrollerrel és angolul nincs végigjátszva.
+- **Ellenőrzés:** böngészőben megnézve a séta, a hűtő, a könyv, a saláta, és a beszélgetés a „Tessék?”-től a feloldásig, meg a „nem köszönt” változat eleje. Egy script a fejezetet az elejétől a végéig lejátszotta, hiba nélkül (a szövegbuborék eltolása előtti változaton). Leváló testrész nincs, a talp nem csúszik (script). Kontrollerrel és angolul nincs végigjátszva.
 - **Új referenciák:** Virág tizenegy képe közben jött, a tanulságuk a `docs/kepi-irany.md` végén van.
 
 ## 2026-12-25 – Rendes járás, félmondatok, a bolt belül, és az 1987-es közjáték
