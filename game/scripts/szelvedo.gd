@@ -7,14 +7,14 @@ const PV := [Vector2(178, 186), Vector2(305, 186)]
 const HOSSZ := 125.0
 const A0 := 3.08     # parkoló állás
 const A1 := 0.55     # a legfelső állás
-const FELHOMALY := Color(0.56, 0.56, 0.68)
+const FELHOMALY := Color(0.64, 0.64, 0.76)
 const FENYBEN := Color(1.0, 0.97, 0.98)
 # hol ülnek a képen
 const HELY := {
-	"nagyi": Rect2(0, 108, 75, 162),
-	"apu": Rect2(79, 108, 114, 162),
-	"anyu": Rect2(289, 108, 114, 162),
-	"papa": Rect2(406, 108, 74, 162),
+	"nagyi": [Vector2(0, 70), Vector2(81, 70), Vector2(81, 176), Vector2(89, 200), Vector2(93, 236), Vector2(95, 270), Vector2(0, 270)],
+	"apu": [Vector2(82, 90), Vector2(204, 90), Vector2(204, 248), Vector2(196, 249), Vector2(196, 270), Vector2(95, 270), Vector2(93, 236), Vector2(89, 200), Vector2(82, 177)],
+	"anyu": [Vector2(276, 86), Vector2(397, 86), Vector2(397, 180), Vector2(394, 204), Vector2(390, 238), Vector2(388, 270), Vector2(285, 270), Vector2(285, 249), Vector2(276, 248)],
+	"papa": [Vector2(398, 70), Vector2(480, 70), Vector2(480, 270), Vector2(388, 270), Vector2(390, 238), Vector2(394, 204), Vector2(398, 180)],
 }
 
 var ritmus := 0.0        # ennyi másodpercenként söpör; 0: nem
@@ -50,12 +50,9 @@ func _ready() -> void:
 	add_child(csalad)
 	# akire Bluem ránéz, az egy kicsit világosabb lesz
 	for k in HELY:
-		var s := Sprite2D.new()
+		var s := Polygon2D.new()
 		s.texture = tex
-		s.centered = false
-		s.region_enabled = true
-		s.region_rect = HELY[k]
-		s.position = HELY[k].position
+		s.polygon = PackedVector2Array(HELY[k])
 		s.modulate = Color(FENYBEN, 0.0)
 		add_child(s)
 		_fenyek[k] = s

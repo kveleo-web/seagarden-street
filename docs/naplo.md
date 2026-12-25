@@ -13,9 +13,10 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
   - *Több, a pára-rajzoláshoz hasonló dolog:* krém elkenése, uborkaszeletek tologatása a tányéron, tócsák az ovi előtt.
   - *Tovább a történettel:* zsúfolt lift rántott hússal, a badacsonyi halasbódé 1987-ben, folyosó, belépőkártya.
   - *Autós képek:* mind új. A papa, a nagyi és a párás ablak mögött ugyanaz az autóbelső van: egy régi szedán, vékony vonalakkal, kint a határral, illetve egy faluval.
+  - *Hátulról nézve:* új apu, anyu, nagyi, papa, két kárpitozott első ülés, műszerfal és tetőkárpit. A szélvédőn kívüli kép maradt.
   - *Halasbódé:* mindenki ellenfényben áll, sötét alakként, a nap felőli szélén egy pixelnyi fénycsíkkal (`ellenfeny.gdshader`).
 - **Miért:** Virág kilenc pontja, és amit közben a képekről írt: „összefüggő, kézszerű kéz”, „támaszkodj a referenciákra”, „miért van külön a kéz a kartól”, „a szemüvege ne tegye gengszterré”, „a dacia nem busz”, „kifolyt az ősz szemöldök”, „a környezet legyen lightosabb kontúrú és precízebb”, „mindenki legyen ellenfényben”. A tanulság a `CLAUDE.md`-ben van.
-- **Nyom:** `jelenet.gd`, `mondat.gd`, `hatul.gd`, `auto.gd`, `bolt.gd`, `krem.gd`, `uborka.gd`, `tocsa.gd`, `lift.gd`, `halasbode.gd`, `folyoso.gd`, `szovegek.gd`; `game/tools/figurak.js`, `figura_lapok.py`; képek: Pixelwright (`auto_belso`, `auto_belso_bal`, rá a `papa_kozel` és a `nagyi_kozel` alakja). Javaslat a folytatáshoz: `docs/csaladi-dinamika-javaslat.md`.
+- **Nyom:** `jelenet.gd`, `mondat.gd`, `hatul.gd`, `auto.gd`, `bolt.gd`, `krem.gd`, `uborka.gd`, `tocsa.gd`, `lift.gd`, `halasbode.gd`, `folyoso.gd`, `szovegek.gd`; `game/tools/figurak.js`, `figura_lapok.py`; képek: Pixelwright (`auto_elol`, `auto_hatulrol`, `auto_belso`, `auto_belso_bal`, rá a `papa_kozel` és a `nagyi_kozel` alakja). Javaslat a folytatáshoz: `docs/csaladi-dinamika-javaslat.md`.
 - **Vázlat, Virág átírja:** papa és nagyi mondatai, a szendvics mint tárgy, a félmondatok, a boltbeli három rövid párbeszéd. A sörhab nem játszható, a korsó csak a képen van ott.
 - **Ellenőrzés:** a járás, a félmondatok, a krém, a tányér, a bolt mindhárom változata, a határ, a lift, a halasbódé és a folyosó böngészőben megnézve. Kontrollerrel és angolul nincs végigjátszva.
 

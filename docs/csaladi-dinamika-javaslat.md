@@ -29,3 +29,22 @@ Négy kép egy sötét, nagy pixeles kalandjátékból (temető, könyvtár, pin
 - Egy fényforrás van, és csak az látszik jól, amit elér. A kép nagy része sötét marad.
 - A háttér vízszintes, törött foltokból áll, a részlet a fényben sűrűsödik.
 - Az alak két-három folt, az arca egyetlen világos folt.
+
+Három további kép (The Plague Doctor of Wippra, szöveg nélkül):
+
+- A figura a képmagasság negyede-harmada (nálunk most nagyjából az ötöde), kevés, nagy folttal. A testtartás mondja el, ki kicsoda.
+- Meleg, törött barnák, és képenként egy élénkebb szín: rózsaszín ég, sárgászöld takaró.
+- Minden tárgy használt és szabálytalan: egyenetlen deszka, lelógó ruha, szalma a padlón.
+
+Metaphobia és Kathy Rain (szöveg nélkül, az elsőnél egy <3):
+
+- A szobát sarokból látjuk: oldalfal, mennyezet, padló is van, nem csak egy szemközti fal.
+- Egy fénypászma jelöli ki, hol történik valami. Az előtérben sötét, felismerhető tárgyak állnak.
+- Minden falnak és asztalnak gazdája van: képek, lemezek, kabátok, telefon. A tárgyakból derül ki, ki lakik ott.
+- Pöttyös átmenet a falon és a tetőn, éles forma a tárgyakon. Ezt a módszert kapta most az autóbelső.
+
+Cats and the Other Lives (Virág: „nézd <3”) – a konyhához és a családhoz ez a legközelebbi minta:
+
+- **Mindenki egy asztalnál ül**, van, aki háttal. A csillár csak az asztalt világítja meg, a szoba széle sötét. Arc nincs, a testtartás beszél.
+- **A felnőtt árnyéka óriási a falon**, a gyerek kicsi, és lent van. Ötlet: otthon az árnyék mérete mutatja, milyen kedvében van, aki hazajött. Szöveg nélkül működik, és Bluem hangból meg árnyékból olvas.
+- Mintás tapéta pöttyös fényeséssel, egyetlen erős fényforrás.
