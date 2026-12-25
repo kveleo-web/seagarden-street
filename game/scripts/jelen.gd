@@ -7,6 +7,7 @@ extends Jelenet
 
 var feloldas := 1
 var bluem: AnimatedSprite2D
+var _cso: Villodzas
 const KINT := 212.0     # a folyosón
 const BENT := 204.0     # a boltban, az üveg mögött
 
@@ -16,6 +17,8 @@ func _ready() -> void:
 	hatter(load("res://art/fejezet1/plaza_uveg.png"), 1, 5)
 	bluem = figura("felnott", -20, KINT)
 	tukor(720.0, 213.0, 0.0, 0.5)
+	_cso = Villodzas.uj([Rect2(361, 62, 88, 19)], Rect2(236, 56, 344, 214), 0.16)
+	add_child(_cso)
 	add_child(Neon.uj(Rect2(362, 63, 86, 17), Color("ff5a48"), 0.12))
 	kamerat(1.0, 135.0, bluem, 720)
 	Beall.hatterhang("plaza", -6.0)
@@ -93,11 +96,13 @@ func _bejarat() -> void:
 			vege.emit(null)
 		3:
 			# megáll a bejárat előtt, visszanéz, aztán megy tovább
+			_cso.indul()
 			await var_(1.2)
 			bluem.flip_h = true
 			await var_(0.9)
 			bluem.flip_h = false
 			await var_(0.4)
+			_cso.megall()
 
 func _be(ido: float) -> void:
 	bluem.play("walk")

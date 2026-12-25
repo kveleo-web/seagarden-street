@@ -1,5 +1,5 @@
 extends Jelenet
-# Ovi, másnap, őszi reggel. Kör a szőnyegen, az ablakban a nagy fa; az óvónő a hétvégéről kérdez.
+# Panelovi, másnap, borús reggel: alacsony födém, neoncső, műanyag játékok. Kör a szőnyegen; az óvónő a hétvégéről kérdez.
 # Bluem a saját szavaiból rakja össze, amit mond (Mondat). A második mondatnál csak azok a szavak
 # vannak a fejében, amiket hallott: így ferdül ki. A harmadiknál megvannak a saját szavai, de a
 # többiek beszéde közbe-közbeszól, és kiszorítja őket. Ha helyre teszi, ez az 1. feloldás.
@@ -10,6 +10,8 @@ var a: AnimatedSprite2D
 var b: AnimatedSprite2D
 var c: AnimatedSprite2D
 
+var _cso: Villodzas
+
 # amit Bluem a FLIDA-ban észrevett; ezekből tudja elmagyarázni, mi történt
 var szavak: Array = []
 const MAGYARAZAT := ["w_nyitva", "w_egyforma", "w_sok_betu"]
@@ -19,10 +21,12 @@ const ROSSZ := ["w_lopni", "w_rendor", "w_nem_szabad", "w_tolvajok", "w_loptak",
 
 func _ready() -> void:
 	super._ready()
-	hatter(load("res://art/fejezet1/ovi_reggel.png"))
+	hatter(load("res://art/fejezet1/ovi_panel.png"))
 	hatter(load("res://art/fejezet1/ovi_eloter.png"), 1, 8)
-	add_child(Hatas.uj("level", [Rect2(40, 118, 76, 48), Rect2(124, 118, 78, 48), Rect2(210, 118, 76, 48)], 12, [Color("c25e36"), Color("e08a2a"), Color("a44228")]))
-	add_child(Fenykeve.uj([[42, 114], [126, 200], [212, 284]], 176, 246))
+	add_child(Hatas.uj("zapor", [Rect2(52, 121, 64, 43), Rect2(126, 121, 74, 43), Rect2(210, 121, 64, 43)], 26, [Color(0.85, 0.9, 0.97, 0.22)]))
+	_cso = Villodzas.uj([Rect2(220, 90, 61, 8)], Rect2(0, 64, 480, 206))
+	add_child(_cso)
+	alak_feny = Color(0.86, 0.9, 0.95)   # hideg csőfény
 	ovono = figura("ovono", 128, 214)
 	a = figura("ovis_a", 192, 218, true)
 	b = figura("ovis_b", 240, 212, true)
@@ -72,6 +76,7 @@ func _fut() -> void:
 		if not MAGYARAZAT[i] in szavak:
 			k3.append(masok[i])
 	k3.shuffle()
+	_cso.indul()   # a többiek szavai kiszorítják az övét
 	var m3 := await Mondat.fut(self, bluem, k3, 13.0, [
 		[1.0, b, "o_z1", "w_loptak"],
 		[3.6, a, "o_z2", "w_rendor"],
@@ -80,6 +85,7 @@ func _fut() -> void:
 		[9.4, ovono, "o_z5", ""],
 		[11.0, c, "o_z6", "w_tolvajok"],
 	])
+	_cso.megall()
 	# akkor sikerül, ha legalább egy saját megfigyelés is benne van
 	var siker := Mondat.helyre_tette(m3, ROSSZ) and m3.any(func(k): return k in MAGYARAZAT)
 	if m3.is_empty():

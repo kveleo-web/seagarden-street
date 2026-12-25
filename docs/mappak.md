@@ -42,4 +42,5 @@
 - `game/scripts/szocetli.gd`: a boltban szerzett szavak papírcetlijei a kép tetején.
 - `game/scripts/fenykeve.gd`: ablakon beeső fénysávok és szálló por.
 - `game/scripts/neon.gd`: egy neoncégér derengése és tükröződése (jelenetenként legfeljebb egy).
+- `game/scripts/villodzas.gd`: hibás fénycső baljós pillanatokra. `game/scripts/ovi_kint.gd`: út az oviba.
 - `game/shaders/tukor.gdshader`: tükröződés a nedves aszfalton és a bolt padlóján.

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2fqevbi3yfj0"
-path="res://.godot/imported/ovi_reggel.png-6ec773763b8509360627306114c366f0.ctex"
+uid="uid://1gjtgwikmb2l"
+path="res://.godot/imported/ovi_kint.png-6ec1f0f0fb008836082d748b3c4ba8b0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/fejezet1/ovi_reggel.png"
-dest_files=["res://.godot/imported/ovi_reggel.png-6ec773763b8509360627306114c366f0.ctex"]
+source_file="res://art/fejezet1/ovi_kint.png"
+dest_files=["res://.godot/imported/ovi_kint.png-6ec1f0f0fb008836082d748b3c4ba8b0.ctex"]
 
 [params]
 

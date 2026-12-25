@@ -1,8 +1,8 @@
 class_name Neon
 extends Node2D
 # Egy neoncégér fénye: lépcsős derengés a betűk körül, és hosszú, megtört csík a fényes talajon.
-# A csövet magát a háttérkép rajzolja. Jelenetenként legfeljebb egy van belőle, egyenletesen világít,
-# nem villog (Virág, 2026-12-25: neon mehet, akcentusként).
+# A csövet magát a háttérkép rajzolja. Jelenetenként legfeljebb egy van belőle, egyenletesen világít.
+# A baljós pillanatok villódzása külön van: villodzas.gd.
 
 var tabla: Rect2          # a cégér helye
 var szin: Color

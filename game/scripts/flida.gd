@@ -19,6 +19,7 @@ var _or_lep := 0.0
 var _alakok: Array = []
 var _kiirt := ""
 var _neon: Neon
+var _cso: Villodzas
 
 func _ready() -> void:
 	super._ready()
@@ -34,6 +35,9 @@ func _ready() -> void:
 	tukor(720.0, 213.0, 168.0)
 	_neon = Neon.uj(Rect2(146, 49, 17, 79), Color("ff3d92"), 0.34)
 	add_child(_neon)
+	# a vitrin fölötti csövek: csak akkor hibásodnak meg, amikor az őr elindul
+	_cso = Villodzas.uj([Rect2(530, 106, 60, 3), Rect2(616, 106, 60, 3)], Rect2(168, 88, 552, 182), 0.26)
+	add_child(_cso)
 	cetli = Szocetli.new()
 	ui.add_child(cetli)
 	kamerat(1.0, 135.0, bluem, 720)
@@ -157,6 +161,7 @@ func _krem(i: int) -> void:
 	anyu.play("nyul")
 	await var_(0.9)
 	Beall.hang("kattan", -6.0)
+	_cso.indul()
 	await var_(0.8)
 	kovet = orseg
 	await setal(orseg, 540, 44)

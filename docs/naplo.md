@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – Panelovi kintről és bentről, baljós villódzás
+
+- **Mit:** új rövid jelenet az ovi előtt: szürke, esős lakótelep, kétszintes panelovi, rakétás mászóka, a játékos Bluemet az ajtóig viszi. Bent alacsony födém, neoncsövek, olajlábazat, műanyag játékok (dömper, gyűrűpiramis, pöttyös labda, búgócsiga, kacsa, vonat, kockák), az ablakban lakótelep. A napfény kikerült. A fény villódzik, amikor a FLIDÁBAN elindul az őr, amikor az oviban a többiek szavai kiszorítják Bluemét, és amikor a plázában megtorpan (3. vég).
+- **Miért:** Virág: „Legyen az ovin kívül is igen gloomy a hangulat, az ovi is panelovi, viszonylag alacsony mennyezettel, műanyag szocreál játékokkal” és „A neon és a világítás flickerelhet baljósan, ha a jelenet indokolja”. A szabály a CLAUDE.md-ben átírva.
+- **Nyom:** `game/art/fejezet1/ovi_kint.png`, `ovi_panel.png` (Pixelwright), `game/scripts/ovi_kint.gd`, `villodzas.gd`, `ovi.gd`, `flida.gd`, `jelen.gd`, `jatek.gd`. A régi `ovi_reggel.png` kikerült.
+- **Ellenőrzés:** böngészőben az utca végigjátszva, az ovi a harmadik mondatig; a villódzás mindhárom helyen képsorozaton lemérve. Két kihagyás közt legalább 0,45 mp van (szemkímélés).
+
 ## 2026-12-25 – Neon akcentusként, és a játékos adja a falatokat
 
 - **Mit:** a FLIDA doboztáblája helyett függőleges, rózsaszín neoncégér az utca fölött, a fénye a vizes járdán és az alatta elhaladókon is látszik. A BOMIDO felirata korall neon. A kantinban minden falat egy gombnyomás (hat falat): a mozdulat egyre gyorsabb, a terem sötétedik, az utolsó falat indítja az átcsúszást.

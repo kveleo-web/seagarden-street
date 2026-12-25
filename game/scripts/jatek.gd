@@ -115,6 +115,7 @@ func _fejezet() -> void:
 	await _jelenet(_uj("auto"))
 	var szavak: Array = await _jelenet(_uj("flida"))
 	var feloldas := 1
+	await _jelenet(_uj("ovi_kint"))
 	var o = _uj("ovi")
 	o.szavak = szavak
 	var ovi = await _jelenet(o)
