@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Javítókör a rajzokon
+
+- **Mit:**
+  - **FLIDA:** a bal oldali üres, zajos fal nyugodt sík lett, lábazattal. A pult fölé rózsás plakát került, ugyanaz a rózsa, mint a vitrin tégelyén. A fekete pacás padló helyett világos kőpadló van fugákkal, az ajtónál nedves lábtörlővel és halvány lábnyomokkal. A jobb szélen a fekete csík helyett falpillér áll. A mennyezet szemcséi is eltűntek.
+  - **Ovi:** a fal szemcséi el. Az ablakon túl a terepmintás foltok helyett ködös őszi fák látszanak törzzsel és lombbal, kevés részlettel (rövidlátás).
+  - **Figurák:** hogy ne legyen mind egyforma, a fej kapott részleteket. Az óvónőnek konty, az őrnek tányérsapka ellenzővel és jelvénnyel, az ősz hajú néninek kalap, az egyik ovisnak copf hajgumival. Képkockánként a haj helyéhez igazodnak, így a fejjel együtt mozognak, és sosem válnak le.
+- **Miért:** Virág: „próbáljunk meg egy kör javítást az összes rajzon”. Ha ez nem elég, Virág rajzol néhány sprite-ot és környezeti mintát, és azokhoz igazítom a rajzaimat.
+- **Nyom:** `game/tools/flida_javit.py`, `game/tools/ovi_javit.py` (az `*_alap.png` eredetikből indulnak), `game/tools/fejek.py` (az `atszinez.py` után fut; az őr az `or_alap.png`-ből).
+- **Ellenőrzés:** webes export, képernyőképek a FLIDA-ból, az oviból és a konyhából, közeli kamerával.
+
 ## 2026-12-24 — Újra: a teszterkeresés és a mondat kiferdülése lett a játék
 
 - **Mit:**

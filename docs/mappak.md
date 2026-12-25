@@ -21,6 +21,7 @@
   - `game/art/fejezet1/`: az 1. fejezet hátterei (FLIDA, ovi, konyha, pláza két rétegben, az autós kép tája és kocsija külön) és figuralapjai (`*.png` + `*.tres` SpriteFrames).
   - `game/hang/`: halk, szintetizált hangok; a forrásuk a `game/tools/hangok.py`.
   - `game/scripts/mondat.gd`: a mondat-összerakás (szócetlik, mások szavai belekeverednek); `game/scripts/vitrin.gd`: a FLIDA krémes vitrinje közelről.
+  - `game/tools/fejek.py`: fejrészletek a sablonfigurákra (konty, sapka, kalap, copf), az `atszinez.py` után fut. `game/tools/flida_javit.py`, `game/tools/ovi_javit.py`: javítókör a hátereken, az `*_alap.png` eredetikből.
   - `game/tools/atszinez.py`: a meglévő figuralapokból átszínezéssel új szereplőket készít (felnőtt Bluem, óvónő, ovis gyerekek).
   - `game/tools/bluem_rajz.py`: az álló Bluem (az ülő képek forrása a Pixelwright `bluem_ul` sprite-ja), pixelenként és újragenerálhatóan rajzolva.
   - `game/art/kantin/`: a kantin háttere (`hatter.png`) és Bluem asztala (`asztal.png`). A forrásuk a Pixelwright „Sea Garden” projektjének `kantin_hatter` és `kantin_asztal` sprite-ja, rétegekkel.
