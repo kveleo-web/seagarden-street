@@ -8,6 +8,7 @@ var feloldas := 1
 var bluem: AnimatedSprite2D
 var orseg: AnimatedSprite2D
 var elado: AnimatedSprite2D
+var arnyek: Sprite2D      # az eladó árnyéka a falon
 var _cso: Villodzas
 var _kiirt := ""
 var _kesz := false
@@ -16,7 +17,8 @@ const TALP := 212.0
 func _ready() -> void:
 	super._ready()
 	hatter(load("res://art/bolt/bomido_bent.png"))
-	elado = figura("elado", 430, 206, true)
+	elado = figura("elado", 426, 191, true)      # dobogón áll: a pult a derekáig ér
+	arnyek = falarnyek({"demon": 0.0, "ero": 0.62, "suru": 0.98, "fogy": Vector2(120, 206), "szin": Color(0.13, 0.02, 0.06)})
 	# a kassza az eladó előtt
 	var k := Sprite2D.new()
 	k.texture = load("res://art/bolt/bomido_bent.png")
@@ -35,7 +37,7 @@ func _ready() -> void:
 	legkor({"feny": Vector2(240, 150), "sugar": Vector2(260, 160), "sotet": 0.45, "por": 0.4, "szin": Color(0.16, 0.03, 0.08)})
 	kamerat(1.0, 135.0, bluem)
 	Beall.hatterhang("plaza", -12.0)
-	hely(186, 288, _asztal, false, true)
+	hely(186, 288, _asztal, false, true, Vector2(237, 142))
 	hely(0, 18, _ki, true, true)
 	_nezelodo(v)
 	_indul()
@@ -56,6 +58,7 @@ func _process(delta: float) -> void:
 	if bluem == null or orseg == null:
 		return
 	bluem.z_index = 1
+	arnyek_kovet(arnyek, elado, Vector2(392, 205), 1.75)
 	if jatekos and not _foglalt:
 		# az őr utánafordul
 		orseg.flip_h = bluem.position.x < orseg.position.x
@@ -72,8 +75,10 @@ func _asztal() -> void:
 		1:
 			await setal(bluem, 218, 34)
 			bluem.flip_h = false
+			demon(arnyek, 1.0, -1.0)          # ahogy Bluem hallja; a nyugodt válaszra visszahúzódik
 			await mond(elado, "b_elado")
 			await mond(bluem, "b_1")
+			create_tween().tween_property(arnyek.material, "shader_parameter/demon", 0.0, 1.0)
 			bluem.play("nyul")
 			await var_(1.4)
 			await Krem.nyit(self)
@@ -86,6 +91,7 @@ func _asztal() -> void:
 			bluem.play("nyul")
 			await var_(0.5)
 			await setal(bluem, 384, 84)
+			demon(arnyek, 0.7, 2.0)
 			await mond(elado, "b_2a")
 			await mond(bluem, "b_2b")
 			Beall.hang("csippan", -10.0, 0.9)
@@ -106,6 +112,7 @@ func _asztal() -> void:
 			bluem.flip_h = true
 			await var_(0.5)
 			_cso.megall()
+			demon(arnyek, 0.8, -1.0)          # itt nem húzódik vissza
 			await mond(elado, "b_elado")
 			bluem.flip_h = false
 			await mond(bluem, "b_3")

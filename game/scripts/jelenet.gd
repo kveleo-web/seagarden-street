@@ -27,6 +27,7 @@ const ALAK := {
 	"anyu_nyar": ["res://art/fejezet1/anyu_nyar.tres", FELNOTT],
 	"kollega": ["res://art/fejezet1/kollega.tres", FELNOTT],
 	"elado": ["res://art/fejezet1/elado.tres", FELNOTT],
+	"or_arny": ["res://art/fejezet1/or_arny.tres", 160, 130, 48.0 * 1.36],
 	"anyu_nagy": ["res://art/fejezet1/anyu_nagy.tres", NAGY, 84, 48.0],
 	"bluem_nagy": ["res://art/fejezet1/bluem_nagy.tres", NAGY, 52, 32.0],
 }
@@ -53,6 +54,7 @@ func _ready() -> void:
 	add_child(ui)
 	_sugo = Node2D.new()
 	_sugo.draw.connect(_sugo_rajz)
+	_sugo.z_index = 20       # semmi nem takarhatja el
 	ui.add_child(_sugo)
 	var jz := Jelzo.new()
 	jz.j = self
@@ -172,22 +174,22 @@ func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprit
 	f.sprite_frames = load(ALAK[nev][0])
 	var fh: int = ALAK[nev][1]
 	# a lapok talpra vannak állítva (tools/talpra.py): a legalsó festett sor felnőttnél a 60., gyereknél a 45.
-	var talp_sor := 45 if fh == GYEREK else 90 if fh == NAGY else 60
+	var talp_sor := 45 if fh == GYEREK else 90 if fh == NAGY else 150 if fh == 160 else 60
 	f.offset = Vector2(0, fh / 2.0 - (talp_sor + 1))
 	f.position = Vector2(x, talp)
 	f.flip_h = balra
 	f.modulate = alak_feny
-	f.set_meta("mag", ALAK[nev][2] if fh == NAGY else 39 if fh == GYEREK else 57)
+	f.set_meta("mag", ALAK[nev][2] if fh >= NAGY else 39 if fh == GYEREK else 57)
 	# mindenki kicsit más ütemben lélegzik és lép, hogy ne mozogjanak egyszerre
 	f.set_meta("tempo", randf_range(0.93, 1.07))
 	f.speed_scale = f.get_meta("tempo")
 	f.play("idle")
 	f.frame = randi() % 2
-	f.set_meta("kor", ALAK[nev][3] if fh == NAGY else KOR_GYEREK if fh == GYEREK else KOR_FELNOTT)
+	f.set_meta("kor", ALAK[nev][3] if fh >= NAGY else KOR_GYEREK if fh == GYEREK else KOR_FELNOTT)
 	f.set_meta("kor_alap", f.get_meta("kor"))
 	f.set_meta("faz", ALLO)
 	f.set_meta("hol", f.position)
-	f.add_child(Arnyek.new(fh == GYEREK, 0 if fh != NAGY else 7 if f.get_meta("mag") > 60 else 2))
+	f.add_child(Arnyek.new(fh == GYEREK, 0 if fh < NAGY else 7 if f.get_meta("mag") > 60 else 2))
 	add_child(f)
 	_figurak.append(f)
 	return f
@@ -324,6 +326,8 @@ func _sugo_rajz() -> void:
 	var w := Betuk.szelesseg(_sugo_szoveg)
 	var c := Color("e8e2d4"); c.a = 0.95 * _sugo_a
 	var a := Color(0.05, 0.04, 0.06, 0.8 * _sugo_a)
+	if _sugo_kulcs == "sug_kinal":      # a világos fólia fölött is olvasható
+		_sugo.draw_rect(Rect2(480 - w - 13, 252, w + 13, 15), Color(0.05, 0.04, 0.08, 0.75 * _sugo_a))
 	Iras.rajzol(_sugo, _sugo_szoveg, Vector2(480 - w - 8, 256), c, 1, a)
 
 # --- játékos-irányítás ---
@@ -439,8 +443,10 @@ func _hely(h: Dictionary) -> void:
 	await h.fn.call()
 	_foglalt = false
 
-func hely(x0: float, x1: float, fn: Callable, erint := false, egyszer := false) -> void:
-	helyek.append({"x0": x0, "x1": x1, "fn": fn, "erint": erint, "egyszer": egyszer, "volt": false})
+# jel: e fölé a pont fölé kerül a kis nyíl (világkoordináta)
+var jelek: Array = []      # nyilak olyan jelenetben, ahol Bluem nem sétál (képernyő-koordináta)
+func hely(x0: float, x1: float, fn: Callable, erint := false, egyszer := false, jel := Vector2.ZERO) -> void:
+	helyek.append({"jel": jel if jel != Vector2.ZERO else Vector2((x0 + x1) / 2.0, 140.0), "x0": x0, "x1": x1, "fn": fn, "erint": erint, "egyszer": egyszer, "volt": false})
 
 # Várakozás egy gombnyomásra (Space / A / kattintás).
 signal _nyomas

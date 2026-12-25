@@ -26,7 +26,7 @@ func _ready() -> void:
 	_akciok()
 	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
-	for n in ["betu", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding"]:
+	for n in ["betu", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio"]:
 		_hangok[n] = load("res://hang/%s.wav" % n)
 	for i in 6:
 		var p := AudioStreamPlayer.new()

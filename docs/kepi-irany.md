@@ -82,6 +82,12 @@ További tizenöt kép (2026-12-25). Virág közben ezt írta: „legyen misztik
 - **Gombák sötétben:** csak a megvilágított oldal látszik, a szár elvész a feketében. Kis tárgyakhoz esti jelenetben.
 - **Ló és lovas két színből, repedt oszlop:** a mozgást a körvonal adja; a repedés a felület formáját követi, nem lóg le róla.
 - **Oszlop a lomb előtt:** a fény felőli oldal világos, a másik három lépésben sötétedik; a háttér lombja egyetlen sötét folt, csak a széle leveles.
+- **Rönkház kopasz fák közt:** hideg, üres ég, a tető zsindelye szabálytalan, a fű széle az előtérben eltakarja a ház alját; a fák ága vékony és színes szürke. Országúti őszhöz.
+- **Virágos rét:** a virágok közelről nagyok, távolabb egy-egy pötty; ettől mély a kép. Nyári tájhoz.
+- **Oszlop pöttyös ég előtt, kapu:** az égen kétféle pöttyözés váltja egymást; a kapu sötét közepe viszi be a szemet. A kapu díszítése nem ide való.
+- **Vörös lombos hegyoldal:** a levelek nagy, ferde foltok, vékony sötét ág tartja őket; mögötte három-négy kék hegysor. Az őszi úthoz.
+- **Négy zöldből festett kép** (vízesés, borostyános kő, loboncos állat): kevés árnyalattal is olvasható, ha a legvilágosabb csak a lényegre kerül. Emlékképhez, álomhoz.
+- **Kazettás magnó, régi számítógép:** ferde nézet, tömör lapok, pár kopott jel. Mintának a nyolcvanas évekbeli tárgyakhoz.
 - Nem veszünk át: kártyakeret, sebzésszöveg.
 
 ## Emberforma, 1. rész (Virág, 2026-12-25)

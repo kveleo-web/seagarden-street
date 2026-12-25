@@ -6,7 +6,7 @@ extends Jelenet
 # ablak előtt egy zseblámpával. Nem történik semmi, elmegy. Utána Bluem elalszik.
 # A család tagjai: docs/fejezetek/01-ovi-1988.md. A mondatok vázlatok.
 
-const SOR := ["ablak", "nagyi", "apu", "anyu", "papa"]
+const SOR := ["ablak", "nagyi", "apu", "radio", "anyu", "papa"]
 const FEJ := {"nagyi": Vector2(30, 122), "apu": Vector2(135, 110), "anyu": Vector2(345, 108), "papa": Vector2(456, 116)}
 
 var szel: Szelvedo       # az átcsúszásból jön; közvetlen indításnál maga hozza létre
@@ -27,7 +27,8 @@ var _kinalt := 0           # hányszor kínálta nagyi
 var _evett := false
 var _var_dontes := false
 signal _dontes(elveszi)
-var _kez: Sprite2D
+var _kez: Kar
+var _radio: Radio
 var _kez_tex: Array = []   # [egész, megharapott]
 var _arny: Array = []      # a határőr: a pára mögött és rajta átderengve
 var _feny: Sprite2D
@@ -101,13 +102,15 @@ func _oldalt() -> void:
 				if y >= 0 and y < 68 and Vector2(x, y).distance_to(Vector2(h.x, h.y)) <= h.z:
 					harapott.set_pixel(x, y, Color(0, 0, 0, 0))
 	_kez_tex = [ImageTexture.create_from_image(egesz), ImageTexture.create_from_image(harapott)]
-	_kez = Sprite2D.new()
-	_kez.centered = false
-	_kez.texture = _kez_tex[0]
+	_kez = Kar.new(_kez_tex[0])
 	_kez.modulate = Color(0.86, 0.84, 0.92)
 	_kez.visible = false
 	_kez.z_index = 2
 	ui.add_child(_kez)
+	_radio = Radio.new()
+	_radio.skala = Rect2(212, 203, 56, 9)
+	_radio.hol = Vector2(240, 192)
+	_tarto.add_child(_radio)
 
 # a zseblámpa a párán: kerek, pöttyösen felbomló folt
 func _fenyfolt() -> ImageTexture:
@@ -128,6 +131,7 @@ func _process(dt: float) -> void:
 	_tajx = fmod(_tajx + v * dt, 480.0)
 	_taj.region_rect.position.x = -floorf(_tajx)
 	_szem.queue_redraw()
+	_nyilak()
 
 func _indul() -> void:
 	await var_(1.0)
@@ -139,11 +143,41 @@ func _indul() -> void:
 	if _nezelodik and not _beszel and _volt.is_empty():
 		_megszolal("anyu")
 
+const NYIL := {"nagyi": Vector2(38, 70), "apu": Vector2(241, 33), "radio": Vector2(240, 196), "anyu": Vector2(344, 88), "papa": Vector2(444, 74)}
+
+# kit vagy mit talál el az egér: a tükörből apa néz vissza
+func _kire(p: Vector2) -> String:
+	if p.x < 62.0 and p.y < 78.0:
+		return "ablak"      # az oldalablak nagyi feje mellett
+	for k in Szelvedo.TARGY:
+		if Szelvedo.TARGY[k].grow(5).has_point(p):
+			return "apu" if k == "tukor" else k
+	for k in Szelvedo.HELY:
+		if Geometry2D.is_point_in_polygon(p, PackedVector2Array(Szelvedo.HELY[k])):
+			return k
+	return ""
+
+func _nyilak() -> void:
+	jelek = []
+	if not _nezelodik or _beszel or _var_dontes:
+		return
+	for k in NYIL:
+		if not _volt.has(k) and not (k == "papa" and _volt.has("anyu")) and not (k == "radio" and _radio.be):
+			jelek.append(NYIL[k])
+
 func _nez(e: InputEvent) -> void:
+	if e is InputEventMouseMotion:
+		# akire az egér mutat, kivilágosodik
+		if _nezelodik and not _beszel and not _var_dontes:
+			var i := SOR.find(_kire(e.position))
+			if i > 0 and i != _hol:
+				_hol = i
+				szel.ranez(SOR[i])
+		return
 	if _var_dontes:
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			_var_dontes = false      # a szendvicsre kattint: elveszi; máshova: elfordul
-			_dontes.emit(_kez.get_rect().grow(8).has_point(_kez.get_transform().affine_inverse() * e.position))
+			_dontes.emit(_kez.kez.get_rect().grow(8).has_point(_kez.kez.get_transform().affine_inverse() * e.position))
 		elif e.is_action_pressed("ok"):
 			_var_dontes = false
 			_dontes.emit(true)
@@ -156,18 +190,17 @@ func _nez(e: InputEvent) -> void:
 	if e.is_action_pressed("balra"):
 		_ranez(maxi(_hol - 1, 0) if _hol >= 0 else 2)
 	elif e.is_action_pressed("jobbra"):
-		_ranez(mini(_hol + 1, SOR.size() - 1) if _hol >= 0 else 3)
+		_ranez(mini(_hol + 1, SOR.size() - 1) if _hol >= 0 else 4)
 	elif _beszel:
 		return
 	elif e.is_action_pressed("ok") and _hol > 0:
 		_megszolal(SOR[_hol])
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-		for i in range(1, SOR.size()):
-			if Szelvedo.HELY[SOR[i]].has_point(e.position):
-				_megszolal(SOR[i])
-				return
-		if e.position.x < 80:
+		var ki := _kire(e.position)
+		if ki == "ablak":
 			_ranez(0)
+		elif ki != "":
+			_megszolal(ki)
 
 func _ranez(i: int) -> void:
 	if i == _hol:
@@ -181,10 +214,13 @@ func _ranez(i: int) -> void:
 		szel.ranez(SOR[i])
 
 func _megszolal(ki: String) -> void:
-	_beszel = true
-	sugo("")
 	_hol = SOR.find(ki)
 	szel.ranez(ki)
+	if ki == "radio":
+		_radio.kapcsol()
+		return
+	_beszel = true
+	sugo("")
 	# a buborékok maguktól lépnek tovább, mert itt a bemenet a nézelődésé
 	match ki:
 		"anyu", "papa":
@@ -203,9 +239,14 @@ func _megszolal(ki: String) -> void:
 		"nagyi":
 			await _kinal()
 		"apu":
+			szel.pislog()
 			if not _volt.has("apu"):
-				await _mond("apu", "a_apu1")
 				_volt["apu"] = true
+				await _mond("apu", "a_apu1")
+			else:
+				await _mond("apu", "a_apu3" if _radio.be and not _volt.has("halk") else "a_apu2")
+				if _radio.be:
+					_volt["halk"] = true
 	# nagyi akkor is kínál, amikor Bluem mást néz
 	if ki != "nagyi" and not _evett and _kinalt < 4:
 		await var_(0.5)
@@ -246,9 +287,9 @@ func _kep(ki: String) -> Sprite2D:
 
 func _kez_megy(p: Vector2, t: float) -> void:
 	var tw := create_tween()
-	tw.tween_property(_kez, "position", p, t).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_kez, "hova", p, t).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	await tw.finished
-	_kez.position = p
+	_kez.hova = p
 
 func _kinal() -> void:
 	if _evett:
@@ -265,23 +306,28 @@ func _kinal() -> void:
 	_kinalt += 1
 	_volt["nagyi"] = true
 	var arc: Sprite2D = null
-	var ki := Vector2(140, 280)
-	var be := Vector2(134, 126)
-	_kez.flip_h = false
-	if _kinalt in [1, 3]:
-		arc = _kep("nagyi")
-		var tw := create_tween()
-		tw.tween_property(arc, "modulate:a", 1.0, 0.25)
-		await tw.finished
-	else:
-		# előre néz, de a kéz balról bejön elé, egyre beljebb
-		_kez.flip_h = true
-		ki = Vector2(-200, 230)
-		be = Vector2(-10 + _kinalt * 14, 112)
-	_kez.texture = _kez_tex[0]
-	_kez.position = ki
+	_kez.kez.texture = _kez_tex[0]
+	_kez.modulate = Color(0.9, 0.88, 0.95, 0.0)
 	_kez.visible = true
-	_kez_megy(be, 0.8)
+	var be := Vector2(134, 122)
+	var ki := Vector2(150, 200)
+	if _kinalt in [1, 3]:
+		# szemből: a szendvics már ott van a kezében, az ölében; onnan emeli fel
+		_kez.beallit(false, Vector2(333, 196), Vector2(376, 282), ki)
+		arc = _kep("nagyi")
+		var tw := create_tween().set_parallel()
+		tw.tween_property(arc, "modulate:a", 1.0, 0.25)
+		tw.tween_property(_kez, "modulate:a", 1.0, 0.25)
+		await tw.finished
+		await var_(0.7)
+	else:
+		# Bluem előre néz, de nagyi karja a bal oldali ülésről elé nyúlik
+		szel.ranez("nagyi")
+		ki = Vector2(-150, 214)
+		be = Vector2(92 + _kinalt * 6, 104)
+		_kez.beallit(true, Vector2(52, 196), Vector2(62, 262), ki, 0.86)
+		_kez.modulate = Color(0.74, 0.73, 0.86)
+	_kez_megy(be, 1.0)
 	await mond(null, "a_nagyi%d" % _kinalt, {"hol": Vector2(392, 92) if arc else FEJ["nagyi"], "auto": 0.7})
 	sugo("sug_kinal")
 	_var_dontes = true
@@ -291,14 +337,19 @@ func _kinal() -> void:
 	if elveszi:
 		_evett = true
 		Beall.hang("harsanas", -14.0, 1.25)
-		_kez.texture = _kez_tex[1]
+		_kez.kez.texture = _kez_tex[1]
 		await var_(0.7)
 		await mond(null, "a_nagyi_na", {"hol": Vector2(392, 92) if arc else FEJ["nagyi"], "auto": 1.3})
 	else:
 		await mond(null, "a_bluem%d" % mini(_kinalt, 3), {"hol": Vector2(240, 250), "auto": 0.9})
 	if arc:
-		create_tween().tween_property(arc, "modulate:a", 0.0, 0.4)
-	await _kez_megy(ki, 0.7)
+		await _kez_megy(ki, 0.7)       # visszateszi az ölébe
+		var tw3 := create_tween().set_parallel()
+		tw3.tween_property(arc, "modulate:a", 0.0, 0.35)
+		tw3.tween_property(_kez, "modulate:a", 0.0, 0.35)
+		await tw3.finished
+	else:
+		await _kez_megy(ki, 0.8)
 	_kez.visible = false
 	if arc:
 		arc.queue_free()
@@ -309,7 +360,7 @@ func _siet(be: Vector2) -> void:
 		await var_(2.2)
 		if not _var_dontes:
 			return
-		await _kez_megy(be + Vector2(8 if _kez.flip_h else 0, -9) * (i + 1), 0.5)
+		await _kez_megy(be + Vector2(8 if _kez.tukrozve else 0, -9) * (i + 1), 0.5)
 
 func _mond(ki: String, kulcs: String, idegen := false) -> void:
 	await mond(null, kulcs, {"hol": FEJ[ki], "auto": 1.5, "idegen": idegen})
@@ -354,24 +405,27 @@ func _ablakhoz() -> void:
 
 # nagyi a rajzoláshoz is odanyújtja; ott is tartja
 func _letesz() -> void:
-	_kez.flip_h = false
-	_kez.texture = _kez_tex[0]
-	_kez.position = Vector2(490, 170)
+	# mellette ül, bal felől: a karja alulról nyúlik be
+	_kez.kez.texture = _kez_tex[0]
+	_kez.modulate = Color(0.8, 0.79, 0.9)
+	_kez.beallit(true, Vector2(-40, 250), Vector2(-14, 300), Vector2(-150, 250))
 	_kez.visible = true
-	_kez_megy(Vector2(318, 128), 1.0)
-	await mond(null, "a_nagyi5", {"hol": Vector2(420, 128), "auto": 1.1})
+	_kez_megy(Vector2(-18, 150), 1.0)
+	await mond(null, "a_nagyi5", {"hol": Vector2(110, 128), "auto": 1.1})
 
 # Leáll a motor, a táj megáll. Odakint lépések, egy zseblámpa fénye a párán, aztán valaki az ablak előtt.
 # Senki nem szól. Nincs semmi baj, és ezt senki nem mondja ki.
 func _megallnak() -> void:
 	sugo("")
 	_all = true
+	if _radio.be:
+		_radio.kapcsol()                       # apa kikapcsolja
 	Beall.hatterhang("", 0)
 	Beall.hatterhang("eso", -30.0, true)
 	await var_(1.6)
 	_para.aktiv = false
 	if _kez.visible:
-		_kez_megy(Vector2(490, 180), 1.8)      # nagyi is visszahúzza a kezét
+		_kez_megy(Vector2(-160, 250), 1.6)      # nagyi is visszahúzza a kezét
 	_feny.visible = true
 	for a in _arny:
 		a.visible = true

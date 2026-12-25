@@ -5,6 +5,7 @@ extends Jelenet
 
 var bluem: AnimatedSprite2D
 var anyu: AnimatedSprite2D
+var radio: Radio
 var arnyek: Sprite2D      # anyu árnyéka a falon: akkora, amekkorának Bluem érzi
 var arnyek_nagy := 1.45
 
@@ -31,12 +32,18 @@ func _ready() -> void:
 	kamerat(1.0, 135.0, bluem)
 	Beall.hatterhang("csepp", -8.0)
 	Beall.hatterhang("eso", -22.0, true)
-	hely(362, 412, _huto)
-	hely(298, 342, _konyv, false, true)
-	hely(238, 290, _salata)
+	hely(362, 412, _huto, false, false, Vector2(388, 126))
+	hely(298, 342, _konyv, false, true, Vector2(314, 170))
+	hely(238, 290, _salata, false, false, Vector2(264, 152))
 	if "w_piros" in szavak:
-		hely(199, 228, func(): await mond(bluem, "h_labas"))
-	hely(180, 195, _beszelget, true, true)
+		hely(196, 211, func(): await mond(bluem, "h_labas"), false, false, Vector2(180, 124))
+	radio = Radio.new()
+	radio.skala = Rect2(223, 139, 9, 4)
+	radio.hol = Vector2(240, 124)
+	radio.z_index = 9
+	add_child(radio)
+	hely(212, 236, func(): radio.kapcsol(), false, false, Vector2(226, 130))
+	hely(180, 195, _beszelget, true, true, Vector2(124, 114))
 	_indul()
 
 # a lámpa alatt világosabbak, a sarkokban sötétebbek
@@ -131,6 +138,11 @@ func _mondja(m: Array) -> void:
 
 func _beszelget() -> void:
 	elenged()
+	if radio.be:
+		_odafordul()
+		await var_(0.4)
+		radio.kapcsol()          # anyu kikapcsolja, ha beszélni akar
+		_mosogat()
 	sugo("")
 	bluem.flip_h = true
 	bluem.set_meta("buborek_x", 34.0)

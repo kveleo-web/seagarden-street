@@ -39,8 +39,8 @@ func _ready() -> void:
 	_orias = falarnyek({"szin": Color(0.5, 0.56, 0.72), "ero": 0.5, "suru": 0.0, "demon": 0.0, "fogy": Vector2(20, 150)}, -9)
 	kamerat(1.0, 135.0, bluem)
 	Beall.hatterhang("eso", -14.0)
-	hely(NENI - 44.0, NENI + 26.0, _koszon, false, true)
-	hely(AJTO - 8.0, 480, _be, true)
+	hely(NENI - 44.0, NENI + 26.0, _koszon, false, true, Vector2(NENI, 148))
+	hely(AJTO - 8.0, 480, _be, true, false, Vector2(452, 128))
 	_indul()
 
 func _process(delta: float) -> void:

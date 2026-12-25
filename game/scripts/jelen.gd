@@ -24,7 +24,7 @@ func _ready() -> void:
 	Beall.hatterhang("plaza", -6.0)
 	if feloldas == 3:
 		hely(330, 480, _megtorpan, true, true)
-	hely(340, 470, _bejarat)
+	hely(340, 470, _bejarat, false, false, Vector2(405, 84))
 	hely(690, 720, func(): await _el(), true, true)
 	_jarokelok()
 	_indul()

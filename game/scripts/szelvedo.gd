@@ -17,6 +17,12 @@ const HELY := {
 	"papa": [Vector2(398, 70), Vector2(480, 70), Vector2(480, 270), Vector2(388, 270), Vector2(390, 238), Vector2(394, 204), Vector2(398, 180)],
 }
 
+# amit ránézésre a szélvédő rajzából világosítunk ki: a rádió, apunál a tükör is
+const TARGY := {"radio": Rect2(206, 198, 68, 30), "tukor": Rect2(213, 36, 55, 16)}
+const SZEMEK := [Rect2(228, 42, 8, 7), Rect2(246, 42, 8, 7)]
+var _pislog := 0.0
+var _kov := 3.0
+
 var ritmus := 0.0        # ennyi másodpercenként söpör; 0: nem
 var _mat: ShaderMaterial
 var _torlo: Node2D
@@ -42,6 +48,25 @@ func _ready() -> void:
 	_torlo = Node2D.new()
 	_torlo.draw.connect(_torlo_rajz)
 	add_child(_torlo)
+	for k in TARGY:
+		var r := Sprite2D.new()
+		r.texture = load("res://art/auto/szelvedo.png")
+		r.centered = false
+		r.region_enabled = true
+		r.region_rect = TARGY[k]
+		r.position = TARGY[k].position
+		r.modulate = Color(1.35, 1.3, 1.25, 0.0)
+		add_child(r)
+		_fenyek[k] = r
+	# apa szeme a tükörben néha pislog
+	var sz := Node2D.new()
+	sz.draw.connect(func():
+		if _pislog > 0.0:
+			for r in SZEMEK:
+				sz.draw_rect(r, Color("b07a5e"))
+				sz.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 2), Vector2(r.size.x, 1)), Color("6b4636")))
+	add_child(sz)
+	_szemek = sz
 	var tex: Texture2D = load("res://art/auto/alakok.png")
 	var csalad := Sprite2D.new()
 	csalad.texture = tex
@@ -60,7 +85,11 @@ func _ready() -> void:
 func ranez(kit: String) -> void:
 	var tw := create_tween().set_parallel()
 	for k in _fenyek:
-		tw.tween_property(_fenyek[k], "modulate:a", 1.0 if k == kit else 0.0, 0.3)
+		tw.tween_property(_fenyek[k], "modulate:a", 1.0 if k == kit or (k == "tukor" and kit == "apu") else 0.0, 0.3)
+
+var _szemek: Node2D
+func pislog() -> void:
+	_pislog = 0.16
 
 func sopor(d := 0.9) -> void:
 	_t0 = _ido
@@ -75,6 +104,12 @@ func _process(dt: float) -> void:
 	if ritmus > 0.0 and _ido - _t0 > 2.0 * _d + ritmus:
 		sopor(_d)
 	_torlo.queue_redraw()
+	_kov -= dt
+	if _kov <= 0.0:
+		_kov = randf_range(2.5, 6.0)
+		pislog()
+	_pislog -= dt
+	_szemek.queue_redraw()
 
 func _torlo_rajz() -> void:
 	var t := _ido - _t0
