@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Az autó kívülről: esős borúban
+
+- **Mit:** a naplementés autós kép esős borúra festve, a szélvédő szürkészöld színeivel. A fakó okker FranChia az egyetlen meleg folt a képen. Az úton nedves fény csillan, hulló eső és esőhang szól. A címkép is ezt a képet használja.
+- **Miért:** az átcsúszásban esik az eső a szélvédőn, utána a naplemente ütközött vele. Virág: „Legyen esős”.
+- **Nyom:** `game/tools/auto_esos.py` (az `auto_taj_naplemente.png` és az `auto_kocsi_naplemente.png` eredetikből), `game/scripts/auto.gd`.
+- **Ellenőrzés:** webes export, képernyőkép a jelenet közepéről.
+
 ## 2026-12-25 — Új átcsúszás: a kantin ablakából szélvédő; gördülékenyebb séta
 
 - **Mit:**
