@@ -21,7 +21,7 @@
   - `game/art/fejezet1/`: az 1. fejezet hátterei (FLIDA, ovi, konyha, pláza két rétegben) és figuralapjai (`*.png` + `*.tres` SpriteFrames).
   - `game/art/auto/`: a FranChia belülről és kívülről (szélvédő tisztán és esőben, a család hátulról, oldalablak, esti táj, határ, kocsi). Forrás: Pixelwright; az esős szélvédő: `game/tools/szelvedo_eso.py`. A család: Pixelwright `auto_csalad`. A hűtőn lévő prospektus: `game/art/fejezet1/prospektus.png`.
   - `game/hang/`: halk, szintetizált hangok; a forrásuk a `game/tools/hangok.py`.
-  - `game/scripts/mondat.gd`: a mondat-összerakás (szócetlik, mások szavai belekeverednek); `game/scripts/vitrin.gd`: a FLIDA krémes vitrinje közelről.
+  - `game/scripts/mondat.gd`: a félmondat-választás (kezdés, aztán befejezés; mások szavai kiszorítják a sajátot); `game/scripts/vitrin.gd`: a FLIDA krémes vitrinje közelről.
   - `game/tools/festo.py`: közös festőkészlet (anyag, tónus, fény, dither). `game/tools/konyha_fest.py`: az otthoni konyha.
   - `game/tools/fenyek.py`: fény és hangulat a háttereken, a `*_rajz.png` fájlokból.
   - Az 1. fejezet tíz figurája (`game/art/fejezet1/*.png`) kézi rajz a Pixelwrightban, a „Sea Garden” projekt „… (kézi)” karakterei. Exportálás png-frames-ként, a képkockák sorrendje: séta 11, állás 2, nyúlás 6 (őr és gyerekek: séta 11, állás 2).
@@ -41,6 +41,12 @@
 - `game/tools/talpra.py`: a figuralapok talpra állítása (minden képkocka alja egy sorba). `game/scripts/arnyek.gd`: árnyék a figurák talpa alatt.
 - `game/tools/lagyit.py`: a fekete körvonalat a szomszédos szín sötétebb árnyalatára cseréli (minden új export után, a `talpra.py` után futtatandó).
 - `game/tools/kontur_nelkul.py`: a `lagyit.py` után fut, és teljesen kiveszi a körvonalat.
+- `game/tools/figurak.js` + `game/tools/figura_lapok.py`: a 18 járó figura rajzolása és lapokra vágása (`node tools/figurak.js /tmp/figurak.json && python3 tools/figura_lapok.py /tmp/figurak.json`). A korábbi, kézi figurákat ezek váltották le.
+- `game/art/bolt/`, `game/scripts/bolt.gd`, `krem.gd`: a BOMIDO belül és a krém elkenése.
+- `game/art/intermezzo/`, `game/scripts/lift.gd`, `halasbode.gd`, `folyoso.gd`: az 1987-es közjáték és a kerete.
+- `docs/csaladi-dinamika-javaslat.md`: javaslat a családi dinamikához és Virág fényreferenciáinak tanulsága. `game/shaders/ellenfeny.gdshader`: ellenfény a halasbódénál.
+- `game/scripts/uborka.gd`: a tányér a konyhaasztalon. `game/scripts/tocsa.gd`: tócsák.
+- Az autó közelképei: `game/art/auto/papa_kozel.png`, `nagyi_kozel.png`, `nagyi_kez.png`, `hatar_arny.png` (Pixelwright, azonos vagy hasonló nevű sprite-ok).
 - `game/scripts/szocetli.gd`: a boltban szerzett szavak papírcetlijei a kép tetején.
 - `game/scripts/fenykeve.gd`: ablakon beeső fénysávok és szálló por.
 - `game/scripts/neon.gd`: egy neoncégér derengése és tükröződése (jelenetenként legfeljebb egy).

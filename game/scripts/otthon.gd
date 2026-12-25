@@ -1,7 +1,7 @@
 extends Jelenet
 # Otthon, este, a konyhában. Anyu mosogat. Bluem odamegy, és elmondja, mit mesélt az oviban.
-# Ugyanúgy rakja össze a mondatait, mint az oviban; a harmadiknál anyu közbe-közbeszól,
-# és az ő szavai is belekeverednek. Ha helyre teszi: 2. feloldás. Ha nem: anyu magyarázza el neki (3.).
+# Ugyanúgy két félből rakja össze a mondatait, mint az oviban; a harmadiknál anyu közbe-közbeszól,
+# és az ő szavai is odaállnak a sajátjai helyére. Ha helyre teszi: 2. feloldás. Ha nem: anyu magyarázza el neki (3.).
 
 var bluem: AnimatedSprite2D
 var anyu: AnimatedSprite2D
@@ -11,7 +11,7 @@ var koszont := true      # köszönt-e reggel a sarki néninek
 var csendes := false     # az oviban már sikerült elmondania: itt nincs mit helyre tenni
 var szavak: Array = []   # amit Bluem a FLIDA-ban észrevett
 
-const ROSSZ := ["w_lopni", "w_akartunk", "w_a_magyarok", "w_ilyet", "w_mit_gondolnak", "w_ovoneni", "w_tolvajok", "w_loptak"]
+const JO := ["v_melyik", "v_nyitva", "v_egyforma", "v_sokbetu", "v_nemtudod"]
 
 func _ready() -> void:
 	super._ready()
@@ -26,7 +26,7 @@ func _ready() -> void:
 	Beall.hatterhang("eso", -22.0, true)
 	hely(370, 410, _huto)
 	hely(298, 340, _konyv, false, true)
-	hely(244, 292, func(): await mond(bluem, "h_asztal"))
+	hely(244, 292, _salata)
 	if "w_piros" in szavak:
 		hely(156, 206, func(): await mond(bluem, "h_labas"))
 	hely(100, 122, _beszelget, true, true)
@@ -51,7 +51,7 @@ func _process(delta: float) -> void:
 
 func _indul() -> void:
 	await var_(0.5)
-	iranyit(bluem, 104, 450, 46)
+	iranyit(bluem, 104, 450, 40)
 
 # A hűtőn a Pusztafahrt prospektusa: Bluem szívesen menne a német ismerősökkel. Anyu visszakérdez, és ennyi.
 # (Virág, 2026-12-25: az „érdekelne ez téged egyáltalán?” a Pusztafahrtra vonatkozik.) Másodszorra a saját rajza.
@@ -72,6 +72,12 @@ func _huto() -> void:
 # A német karácsonyi szakácskönyv: csak nézi.
 func _konyv() -> void:
 	await _kozelrol("res://art/fejezet1/szakacskonyv.png")
+
+# Az uborkasaláta: a szeleteket el lehet tologatni a tányéron, vagy meg lehet enni.
+func _salata() -> void:
+	sugo("")
+	_kiirt = ""
+	await Uborka.nyit(self)
 
 func _kozelrol(kep: String) -> void:
 	sugo("")
@@ -111,23 +117,33 @@ func _beszelget() -> void:
 		await var_(1.4)
 		vege.emit("jo")
 		return
-	var m1 := await Mondat.fut(self, bluem, ["w_elmeseltem", "w_a_boltot", "w_es", "w_odajott", "w_egy_or", "w_nem_tudom"], 14.0)
+	var m1 := await Mondat.fut(self, bluem, [
+		["s_elmeseltem", ["v_hogyor", "v_kosarat"]],
+		["s_semmi", ["v_csakbolt", "v_mindenki"]],
+	], 20.0)
 	await _mondja(m1)
 	await mond(anyu, "h_3")
-	var m2 := await Mondat.fut(self, bluem, ["w_hogy", "w_mi", "w_lopni", "w_akartunk", "w_a_magyarok", "w_nem_tudom"], 12.0)
+	var m2 := await Mondat.fut(self, bluem, [
+		["s_hogymi", ["v_lopniakartunk", "v_nemislop"]],
+		["s_hogymagy", ["v_lopni", "v_kremet_ak"]],
+		["s_aztmondtak", ["v_loptunk", "v_tolvajok"]],
+	], 18.0)
 	await _mondja(m2)
 	await var_(0.4)
 	anyu.flip_h = false
 	await mond(anyu, "h_5")
-	var k3: Array = ["w_rosszul", "w_nem_loptunk", "w_csak", "w_nem_tudtuk", "w_melyik"]
-	k3.append_array(szavak.filter(func(k): return k in ["w_nyitva", "w_egyforma", "w_sok_betu"]))
-	var m3 := await Mondat.fut(self, bluem, k3, 9.0, [
-		[1.2, anyu, "h_z1", "w_ilyet"],
-		[3.4, anyu, "h_z2", "w_mit_gondolnak"],
-		[5.6, anyu, "h_z3", "w_ovoneni"],
-		[7.6, anyu, "h_z4", ""],
+	var latta: Array = Ovi.MAGYARAZAT.filter(func(k): return k in szavak).slice(0, 2).map(func(k): return Ovi.VEG[k])
+	var m3 := await Mondat.fut(self, bluem, [
+		["s_rosszul", ["v_melyik", "v_beszeltek"], ["x_nemmondunk", "x_hallotta"]],
+		["s_nem", ["v_melyik"] + latta, ["x_mondtam", "x_tudja"]],
+		["s_teis", ["v_nemtudod", "v_entsch"], ["x_hogynem", "x_istenem"]],
+	], 15.0, [
+		[1.6, anyu, "h_z1", -1],
+		[5.0, anyu, "h_z2", 0],
+		[8.6, anyu, "h_z3", 1],
+		[12.0, anyu, "h_z4", -1],
 	])
-	var siker := Mondat.helyre_tette(m3, ROSSZ)
+	var siker: bool = m3.size() == 2 and m3[1] in JO
 	if m3.is_empty():
 		await mond(bluem, "h_nem", {"auto": 1.2})
 	else:

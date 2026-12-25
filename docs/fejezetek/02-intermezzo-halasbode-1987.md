@@ -36,6 +36,11 @@ A festői stílus marad. A meghittség itt nem édes, hanem meleg, és alatta fe
 - Nincs kiírt szöveg és nincs belső monológ. A sörhab kommentár nélkül, úgy, ahogy volt.
 - Az uborka visszatér (az 1. fejezet átcsúszásában ecetes saláta, itt kovászos): ugyanaz a harsanás, ez a motívum köti össze a jelent és az emlékeket.
 
+## Ami elkészült (2026-12-25)
+
+Lift → halasbódé → folyosó, a demó végén. A falatokat a játékos eszi meg (Space), választás nincs. A vitából csak „forma-1” és „mindig” hallatszik.
+
 ## Nyitott
 
-Jelenleg nincs.
+- A sörhab megkóstolása még nem játszható.
+- Bluem maszatos arca nem látszik (a kis figuráknak nincs arca).

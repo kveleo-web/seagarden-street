@@ -3,7 +3,7 @@ extends Node2D
 # A párás oldalablak. Ahol Bluem ujja végighúz, ott kilátszik az esti táj; a vonalak végéből
 # néha lefut egy csepp. Nyilak vagy kar: az ujj mozog. Egér: lenyomva rajzol. Nincs értékelve, nincs cél.
 
-const UVEG := [Vector2(42, 38), Vector2(56, 28), Vector2(406, 28), Vector2(438, 64), Vector2(444, 192), Vector2(36, 192)]
+const UVEG := [Vector2(34, 193), Vector2(91, 58), Vector2(107, 41), Vector2(140, 32), Vector2(429, 32), Vector2(439, 193)]
 const SZIN := Color(0.36, 0.44, 0.56)
 const BAYER := [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 
@@ -20,7 +20,7 @@ func _ready() -> void:
 	_kep = Image.create(480, 270, false, Image.FORMAT_RGBA8)
 	var pol := PackedVector2Array(UVEG)
 	for y in range(28, 193):
-		for x in range(36, 445):
+		for x in range(32, 445):
 			if Geometry2D.is_point_in_polygon(Vector2(x, y), pol):
 				# a szélek felé sűrűbb a pára
 				var d := Vector2((x - 240) / 230.0, (y - 112) / 100.0).length()

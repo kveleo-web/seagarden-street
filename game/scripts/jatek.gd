@@ -1,6 +1,7 @@
 extends Node
 # A demó gyökere: címkép, menü, szünet, és az 1. fejezet sorrendje.
-# kantin -> átcsúszás -> hátul az autóban -> a határ -> FLIDA -> az ovi előtt -> ovi -> otthon -> ma, a plázában -> vége.
+# kantin -> átcsúszás -> hátul az autóban -> a határ -> FLIDA -> az ovi előtt -> ovi -> otthon -> ma, a plázában (és a boltban)
+# -> intermezzo: lift, halasbódé 1987, folyosó -> vége.
 # Esc / B: szünetmenü. „Vissza a címképhez”: újratölti a jelenetet.
 
 const KANTIN := preload("res://scenes/kantin_01.tscn")
@@ -138,7 +139,13 @@ func _fejezet() -> void:
 		feloldas = 2 if otthon == "jo" else 3
 	var j = _uj("jelen")
 	j.feloldas = feloldas
-	await _jelenet(j)
+	if await _jelenet(j):
+		var b = _uj("bolt")
+		b.feloldas = feloldas
+		await _jelenet(b)
+	await _jelenet(_uj("lift"))
+	await _jelenet(_uj("halasbode"))
+	await _jelenet(_uj("folyoso"))
 	_vege()
 
 func _uj(nev: String) -> Node:

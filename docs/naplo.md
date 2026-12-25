@@ -2,6 +2,23 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 – Rendes járás, félmondatok, a bolt belül, és az 1987-es közjáték
+
+- **Mit:**
+  - *Járás:* a figurák lépnek. A képkockát a megtett út adja, a talpon lévő láb áll; indulásnál nekilendülnek, megálláskor befejezik a lépést. Minden figura új lapot kapott, arc nélkül, lazább foltokkal.
+  - *Félmondatok:* a szavankénti rakosgatás helyett Bluem mondatának először a kezdetét, aztán a végét választja a játékos. Közben a többiek szavai kiszorítják a sajátjait. Vissza lehet lépni.
+  - *Papa:* közelről látszik, amikor anyu németjét bántja; a végén anyu elhallgat. *Nagyi:* szendviccsel kínál, egyre közelebb tolja, akkor is, ha Bluem mást néz.
+  - *A határ:* a kocsiban kívülről csak szürke profilok, mellettük tömör árnyfigura. Bent leáll a motor, a párás ablakon zseblámpa fénye mozog, valaki megáll a túloldalon, aztán elmegy. Szöveg nincs.
+  - *BOMIDO belül:* be lehet menni (vagy el lehet menni mellette). A három feloldás szerint Bluem kipróbálja a krémet és elkeni a kezén; gyorsan fizet és megy; vagy visszahúzza a kezét.
+  - *Több, a pára-rajzoláshoz hasonló dolog:* krém elkenése, uborkaszeletek tologatása a tányéron, tócsák az ovi előtt.
+  - *Tovább a történettel:* zsúfolt lift rántott hússal, a badacsonyi halasbódé 1987-ben, folyosó, belépőkártya.
+  - *Autós képek:* mind új. A papa, a nagyi és a párás ablak mögött ugyanaz az autóbelső van: egy régi szedán, vékony vonalakkal, kint a határral, illetve egy faluval.
+  - *Halasbódé:* mindenki ellenfényben áll, sötét alakként, a nap felőli szélén egy pixelnyi fénycsíkkal (`ellenfeny.gdshader`).
+- **Miért:** Virág kilenc pontja, és amit közben a képekről írt: „összefüggő, kézszerű kéz”, „támaszkodj a referenciákra”, „miért van külön a kéz a kartól”, „a szemüvege ne tegye gengszterré”, „a dacia nem busz”, „kifolyt az ősz szemöldök”, „a környezet legyen lightosabb kontúrú és precízebb”, „mindenki legyen ellenfényben”. A tanulság a `CLAUDE.md`-ben van.
+- **Nyom:** `jelenet.gd`, `mondat.gd`, `hatul.gd`, `auto.gd`, `bolt.gd`, `krem.gd`, `uborka.gd`, `tocsa.gd`, `lift.gd`, `halasbode.gd`, `folyoso.gd`, `szovegek.gd`; `game/tools/figurak.js`, `figura_lapok.py`; képek: Pixelwright (`auto_belso`, `auto_belso_bal`, rá a `papa_kozel` és a `nagyi_kozel` alakja). Javaslat a folytatáshoz: `docs/csaladi-dinamika-javaslat.md`.
+- **Vázlat, Virág átírja:** papa és nagyi mondatai, a szendvics mint tárgy, a félmondatok, a boltbeli három rövid párbeszéd. A sörhab nem játszható, a korsó csak a képen van ott.
+- **Ellenőrzés:** a járás, a félmondatok, a krém, a tányér, a bolt mindhárom változata, a határ, a lift, a halasbódé és a folyosó böngészőben megnézve. Kontrollerrel és angolul nincs végigjátszva.
+
 ## 2026-12-25 – Új figurák, tiszta konyha, Szigliget a hűtőn
 
 - **Mit:**

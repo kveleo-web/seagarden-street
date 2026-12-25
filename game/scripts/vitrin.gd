@@ -102,7 +102,7 @@ func _tukorkep() -> void:
 	var kz := _kozel()
 	var nev := "walk" if _jon() and not _szol else "idle"
 	var n := _or.get_frame_count(nev)
-	var t := _or.get_frame_texture(nev, int(allas.ido * (9.0 if nev == "walk" else 0.8)) % n)
+	var t := _or.get_frame_texture(nev, int(allas.ido * (24.0 if nev == "walk" else 0.8)) % n)
 	draw_texture_rect_region(t, Rect2(roundf(lerpf(-70.0, 190.0, kz)), 92, 128, 104), Rect2(0, 3, 64, 52), Color(0.5, 0.34, 0.42, lerpf(0.3, 0.75, kz)))
 
 func _unhandled_input(e: InputEvent) -> void:

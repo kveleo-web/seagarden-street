@@ -20,6 +20,12 @@ const ALAK := {
 	"vevo_a": ["res://art/fejezet1/vevo_a.tres", FELNOTT],
 	"neni": ["res://art/fejezet1/neni.tres", FELNOTT],
 	"vevo_b": ["res://art/fejezet1/vevo_b.tres", FELNOTT],
+	"apu_nyar": ["res://art/fejezet1/apu_nyar.tres", FELNOTT],
+	"papa_nyar": ["res://art/fejezet1/papa_nyar.tres", FELNOTT],
+	"nagyi_nyar": ["res://art/fejezet1/nagyi_nyar.tres", FELNOTT],
+	"anyu_nyar": ["res://art/fejezet1/anyu_nyar.tres", FELNOTT],
+	"kollega": ["res://art/fejezet1/kollega.tres", FELNOTT],
+	"elado": ["res://art/fejezet1/elado.tres", FELNOTT],
 }
 
 var ui: CanvasLayer
@@ -34,7 +40,7 @@ var _xmin := 0.0
 var _xmax := 480.0
 var _seb := 40.0
 var _cel := -1.0
-var _lepes_ido := 0.0
+var _v := 0.0                  # a játékos pillanatnyi sebessége
 var _foglalt := false
 var helyek: Array = []   # [{x0, x1, fn: Callable, erint: bool, egyszer: bool, volt: bool}]
 
@@ -89,16 +95,50 @@ func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprit
 	f.speed_scale = f.get_meta("tempo")
 	f.play("idle")
 	f.frame = randi() % 2
+	f.set_meta("kor", KOR_GYEREK if fh == GYEREK else KOR_FELNOTT)
+	f.set_meta("faz", ALLO)
+	f.set_meta("hol", f.position)
 	f.add_child(Arnyek.new(fh == GYEREK))
 	add_child(f)
+	_figurak.append(f)
 	return f
 
-# A feje fölötti pont képernyő-koordinátában (kamerával is).
-# A séta képkockái a haladás sebességéhez igazodnak, hogy a láb ne csússzon (a gyerek lépése rövidebb).
-func lepes_tempo(f: Node2D, seb: float) -> float:
-	var hossz := 19.0 if float(f.get_meta("mag")) < 48.0 else 24.0
-	return clamp(seb / hossz, 0.85, 2.4) * float(f.get_meta("tempo", 1.0))
+# --- séta: a képkockát a megtett út adja, nem az idő ---
+# Egy teljes kör (két lépés) hossza képpontban; a rajzok ehhez készültek (tools/figurak.js), így a talpon lévő láb áll.
+const KOR_FELNOTT := 32.0
+const KOR_GYEREK := 64.0 / 3.0
+const LEPES_KEP := 16
+const ALLO := 0.3        # itt (és 0.8-nál) ér össze a két láb: innen indul és itt áll meg
+signal lepett(f)         # valaki letette a lábát
+var _figurak: Array = []
 
+func _leptet() -> void:
+	for f in _figurak.duplicate():
+		if not is_instance_valid(f):
+			_figurak.erase(f)
+			continue
+		var ut: float = f.position.distance_to(f.get_meta("hol"))
+		f.set_meta("hol", f.position)
+		if f.animation != "walk":
+			f.set_meta("faz", ALLO)
+			continue
+		f.pause()
+		var elott: float = f.get_meta("faz")
+		var utan: float = elott + ut / float(f.get_meta("kor"))
+		f.set_meta("faz", utan)
+		f.frame = int(fposmod(utan, 1.0) * LEPES_KEP) % LEPES_KEP
+		# sarokérintés: a kör elején és felénél
+		if floorf(utan * 2.0 - 0.1) > floorf(elott * 2.0 - 0.1):
+			lepett.emit(f)
+			var ero: float = f.get_meta("hang", -18.0)
+			if ero > -40.0:
+				Beall.hang("lepes", ero, randf_range(0.9, 1.1))
+
+func allj(f: AnimatedSprite2D) -> void:
+	f.speed_scale = float(f.get_meta("tempo", 1.0))
+	f.play("idle")
+
+# A feje fölötti pont képernyő-koordinátában (kamerával is).
 func fej(f: Node2D) -> Vector2:
 	var v := get_viewport().get_canvas_transform() * (f.position + Vector2(0, -float(f.get_meta("mag"))))
 	return v + Vector2(0, -3)
@@ -139,26 +179,39 @@ func mond(f: Node2D, kulcs: String, opt := {}) -> void:
 	ui.add_child(b)
 	await b.mond(Beall.t(kulcs), fej(f) if f else opt.get("hol", Vector2(240, 60)), opt)
 
+# Odasétál: nekilendül, lassít, és összezárt lábbal áll meg (a lépéshossz az útra igazodik).
 func setal(f: AnimatedSprite2D, x: float, seb := 32.0, hangos := true) -> void:
-	if abs(x - f.position.x) < 1.0:
-		return
-	f.flip_h = x < f.position.x
-	f.play("walk")
-	f.speed_scale = lepes_tempo(f, seb)
-	var tw := create_tween()
 	var tav: float = abs(x - f.position.x)
-	# hosszabb úton elindul és megáll, nem egyenletes gépi csúszás
-	tw.tween_property(f, "position:x", x, tav / seb * (1.12 if tav > 40.0 else 1.0)).set_trans(Tween.TRANS_SINE if tav > 40.0 else Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)
-	var ido := 0.0
-	while tw.is_running():
+	if tav < 1.0:
+		return
+	var alap: float = KOR_GYEREK if float(f.get_meta("mag")) < 48.0 else KOR_FELNOTT
+	f.set_meta("kor", tav / maxf(0.5, roundf(tav / alap * 2.0) / 2.0))
+	f.set_meta("faz", ALLO)
+	var regi: float = f.get_meta("hang", -18.0)
+	if not hangos:
+		f.set_meta("hang", -80.0)
+	var ir := signf(x - f.position.x)
+	f.flip_h = ir < 0.0
+	f.play("walk")
+	var v := 10.0
+	while is_instance_valid(f):
 		await get_tree().process_frame
-		ido += get_process_delta_time()
-		if ido > 0.34 / f.speed_scale and hangos:
-			ido = 0.0
-			Beall.hang("lepes", -18.0, randf_range(0.9, 1.1))
+		if not is_inside_tree() or not is_instance_valid(f):
+			return
+		if get_tree().paused:
+			continue
+		var dt := minf(get_process_delta_time(), 0.05)
+		var maradt: float = abs(x - f.position.x)
+		v = minf(minf(v + 130.0 * dt, seb), maxf(sqrt(2.0 * 130.0 * maradt), 9.0))
+		if maradt <= v * dt:
+			f.position.x = x
+			break
+		f.position.x += ir * v * dt
+	await get_tree().process_frame
 	if is_instance_valid(f):
-		f.speed_scale = float(f.get_meta("tempo", 1.0))
-		f.play("idle")
+		f.set_meta("kor", alap)
+		f.set_meta("hang", regi)
+		allj(f)
 
 # --- súgó: halvány sor a kép alján, a saját betűkkel ---
 func sugo(kulcs: String) -> void:
@@ -184,13 +237,16 @@ func iranyit(f: AnimatedSprite2D, xmin: float, xmax: float, seb := 40.0) -> void
 
 func elenged() -> void:
 	if jatekos:
-		jatekos.play("idle")
+		allj(jatekos)
 	jatekos = null
+	_v = 0.0
 
 func _process(delta: float) -> void:
+	_leptet()
 	if kamera and kovet:
 		kamera.position = Vector2(round(kovet.position.x), _kam_y)
 	if jatekos == null or _foglalt:
+		_v = 0.0
 		return
 	var irany := Input.get_axis("balra", "jobbra")
 	if abs(irany) > 0.1:
@@ -201,28 +257,37 @@ func _process(delta: float) -> void:
 			_cel = -1.0
 			irany = 0.0
 	if irany != 0.0:
-		var x: float = clamp(jatekos.position.x + irany * _seb * delta, _xmin, _xmax)
-		if x != jatekos.position.x:
-			jatekos.position.x = x
-			jatekos.flip_h = irany < 0
-			if jatekos.animation != "walk":
-				jatekos.play("walk")
-			jatekos.speed_scale = lepes_tempo(jatekos, _seb)
-			_lepes_ido += delta
-			if _lepes_ido > 0.34 / jatekos.speed_scale:
-				_lepes_ido = 0.0
-				Beall.hang("lepes", -18.0, randf_range(0.9, 1.1))
+		if _v * irany < 0.0:
+			_v = 0.0
+		_v = move_toward(_v, irany * _seb, 260.0 * delta)
+		_megy(delta)
+	elif _v != 0.0:
+		# befejezi a lépést: összezárt lábbal áll meg, nem félúton
+		var hatra: float = fposmod(ALLO - float(jatekos.get_meta("faz")), 0.5) * float(jatekos.get_meta("kor"))
+		_v = move_toward(_v, signf(_v) * 30.0, 300.0 * delta)
+		if hatra > 9.0 or hatra < absf(_v) * delta * 1.5:
+			_v = 0.0
+			allj(jatekos)
 		else:
-			jatekos.speed_scale = float(jatekos.get_meta("tempo", 1.0))
-			jatekos.play("idle")
-	elif jatekos.animation != "idle" and jatekos.animation != "nyul":
-		jatekos.speed_scale = float(jatekos.get_meta("tempo", 1.0))
-		jatekos.play("idle")
+			_megy(delta)
+	elif jatekos.animation == "walk":
+		allj(jatekos)
 	# érintésre induló helyek
 	for h in helyek:
 		if h.erint and not h.volt and jatekos.position.x >= h.x0 and jatekos.position.x <= h.x1:
 			_hely(h)
 			return
+
+func _megy(delta: float) -> void:
+	var x: float = clamp(jatekos.position.x + _v * delta, _xmin, _xmax)
+	if x == jatekos.position.x:
+		_v = 0.0
+		allj(jatekos)
+		return
+	jatekos.position.x = x
+	jatekos.flip_h = _v < 0.0
+	if jatekos.animation != "walk":
+		jatekos.play("walk")
 
 func _unhandled_input(e: InputEvent) -> void:
 	if jatekos == null or _foglalt:
@@ -246,7 +311,7 @@ func _unhandled_input(e: InputEvent) -> void:
 func _hely(h: Dictionary) -> void:
 	_foglalt = true
 	h.volt = true
-	jatekos.play("idle")
+	allj(jatekos)
 	await h.fn.call()
 	_foglalt = false
 

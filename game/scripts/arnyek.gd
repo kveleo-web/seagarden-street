@@ -12,7 +12,13 @@ func _init(gyerek := false) -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 func _draw() -> void:
-	var w := 10 if _gyerek else 14
-	var c := Color(0.06, 0.05, 0.08, 0.32)
-	draw_rect(Rect2(-w / 2 + 1, -1, w, 2), c)
-	draw_rect(Rect2(-w / 2 + 3, 1, w - 4, 1), Color(c, 0.2))
+	# szabálytalan, pöttyös folt: középen tömör, a széle felbomlik
+	var w := 11 if _gyerek else 15
+	var c := Color(0.06, 0.05, 0.08, 0.36)
+	draw_rect(Rect2(-w / 2 + 2, -1, w - 2, 1), c)
+	draw_rect(Rect2(-w / 2, 0, w + 1, 1), c)
+	draw_rect(Rect2(-w / 2 + 3, 1, w - 5, 1), c)
+	for x in range(-w / 2 - 3, w / 2 + 5, 2):
+		draw_rect(Rect2(x, -1 if absi(x) % 4 < 2 else 1, 1, 1), c)
+	for x in range(-w / 2 + 2, w / 2, 3):
+		draw_rect(Rect2(x, 2, 1, 1), c)

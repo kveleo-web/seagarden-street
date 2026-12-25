@@ -7,8 +7,8 @@ const PV := [Vector2(178, 186), Vector2(305, 186)]
 const HOSSZ := 125.0
 const A0 := 3.08     # parkoló állás
 const A1 := 0.55     # a legfelső állás
-const FELHOMALY := Color(0.42, 0.46, 0.58)
-const FENYBEN := Color(0.86, 0.84, 0.88)
+const FELHOMALY := Color(0.56, 0.56, 0.68)
+const FENYBEN := Color(1.0, 0.97, 0.98)
 # hol ülnek a képen
 const HELY := {
 	"nagyi": Rect2(0, 108, 75, 162),

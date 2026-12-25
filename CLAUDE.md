@@ -17,6 +17,16 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - **Rajzminőség (Virág, 2026-12-24):** minden figura és tárgy Bluem-minőségű: éles pixelek, körvonal, anyagonként néhány árnyalat, elmosott pacák nélkül. Normálisan nézzen ki: normális arányok, felismerhető környezet. A végtagok (és a fej) sosem válhatnak külön a testtől, egyetlen képkockán sem. A Claude rajzolta figurákat a festő-scriptek ellenőrzik is.
 - **Ember csinálta, szabályos pixelart (Virág, 2026-12-25):** tiszta élek, tömör színfoltok, tárgyanként három-négy árnyalat; a fény átmenete lehet pöttyös (dither). Ne essen szét ecsetfoltokra, és ne legyen vonalzós, egyforma téglalapok sora sem. A tárgyak konkrétak és használtak. Minta: a konyha (`konyha_tiszta`) és a rakétás mászóka.
 - **Figurák (Virág, 2026-12-25):** a nyak mindig a ruha gallérjába fut. Az orr lágy ív, nem kiálló pálcika. Rendes testforma, elölről-hátulról is váll, tarkó, nyak.
+- **Kéz, arc, közelkép (Virág, 2026-12-25):** a referenciái szerint rajzolunk, nem fejből: nagy, lapos, sima szélű foltok, egy fénycsík a megvilágított szélen, egy árnyékforma, kevés vonal. Nincs fogazott árnyék, ránc- és körömhalmozás.
+  - A kéz, a csukló és a kar mindig egyben van: a csukló a mandzsettából jön ki, sosem levágott darab. Ez soha, sehol nem fordulhat elő másképp.
+  - A fej folyamatosan fut fel a kalap alá; a haj a kalap alól jön ki.
+  - Az árnyék nem szakad meg: az állkapocs alól a gallérig végigfut a nyakon.
+  - A dauer laza, szabálytalan hullám, nem egyforma csigák sora.
+  - Az idős nő szemüvege vékony, világos keret, átlátszó lencsével, látszik mögötte a szeme (ne legyen „gengszter”).
+  - Az autó belseje személyautóé (a kocsi egy régi szedán, „nem busz”): hátrafelé ferdén levágott, trapéz ajtóablak vékony krómkerettel, alacsony, hátul lejtő tető, rövid ajtólap tekerővel, B oszlop övvel, elöl az első ülés háta, hátul a pad. Ne legyen lekerekített buszablak, szobafal vagy szekrény.
+- **Művészibb, kevésbé kidolgozott, véletlenszerűbb (Virág, 2026-12-25):** kevés aprólékos részlet, szabálytalan, kézzel rakott foltok. A kis figuráknak nincs arca. Kívülről nézve az autóban csak szürke profilok látszanak, a határőr egybefüggő árnyfigura.
+- **Járás (Virág, 2026-12-25):** a figurák lépnek, nem csúsznak: a képkockát a megtett út adja, a talpon lévő láb áll.
+- **Mondatok (Virág, 2026-12-25):** félmondatokból választ a játékos, nem szavakból rakosgat.
 - **Változatlanul érvényes:** nincs terapeuta-hang, nincs munkafüzet-döntés, nincs játékgépes csecsebecse és pontszám, nincs funkció a funkció kedvéért, és a felismerhető valódi embereket át kell írni.
 
 ## Tartalom

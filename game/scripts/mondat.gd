@@ -1,101 +1,108 @@
 class_name Mondat
 extends Node2D
-# „Összerakod, amit mondasz.” Bluem fejében szócetlik vannak, a kép tetején. A játékos sorban
-# kiválasztja őket, és a mondat a kép alján, Bluem alatt áll össze. A pont lezárja a mondatot.
-# Közben a többiek beszélnek, és az ő szavaik belekeverednek: egy-egy cetlit kiszorítanak.
-# Egyik szó sincs kiemelve „helyesként”. Ha lejár az idő, Bluem azt mondja, ami addig összeállt.
-# Nincs számláló: az időt a többiek beszéde méri.
+# Bluem mondata két félből áll össze (Virág, 2026-12-25: a szavankénti rakosgatás túl kusza volt).
+# Először azt választja ki a játékos, hogyan kezdi, aztán azt, hogyan fejezi be. Az egész mondat olvasható
+# Bluem alatt, a még ki nem mondott fele halványan. Vissza lehet lépni az elejére.
+# Közben a többiek beszélnek: amíg Bluem habozik, az ő szavaik egy-egy saját befejezés helyére állnak.
+# Amelyiken éppen ott van a játékos, azt nem veszik el. Egyik sincs kiemelve „helyesként”.
 
 signal _vege
 
 const PAPIR := Color("ece5d3")
+const MASE := Color("b9b4c0")        # a többiek szava: szürkébb papír
 const TINTA := Color("2a2430")
+const HALVANY := Color("8d8690")
 const ARNYEK := Color(0.05, 0.04, 0.06, 0.35)
-const PONT := "."
+const SOR := 18.0
 
 var j: Jelenet
 var bluem: Node2D
-var cetlik: Array = []      # [{k: kulcs, a: alpha, cel_a: alpha, hasznalt: bool}]
-var mondat: Array = []      # kulcsok
+var _elejek: Array = []     # [{k, vegek: [{k, a, uj, mase}], mase: [kulcs, …]}]
+var _eleje := -1            # a kiválasztott kezdés; -1: még nincs
 var sel := 0
-var _rect: Array = []       # minden cetli téglalapja (a ponté is)
+var _rect: Array = []
 var _ido := 0.0
 var _hossz := 10.0
 var _esemenyek: Array = []
 var _kesz := false
-var _vill := 0.0
+var _be := 0.0
+var _ki: Array = []
 
-# kulcsok: Bluem saját szavai; esemenyek: [[mp, figura, buborék-kulcs, beszúrt szó-kulcs vagy ""]]
-static func fut(jel: Jelenet, bl: Node2D, kulcsok: Array, hossz: float, esemenyek: Array = []) -> Array:
+# elejek: [[kezdés, [befejezések], [a többiek befejezései]], …]
+# esemenyek: [[mp, figura, buborék-kulcs, a többiek hányadik befejezése lép be (-1: egyik sem)], …]
+# Visszaadja a két kulcsot; ha lejárt az idő, csak azt, ami megvan.
+static func fut(jel: Jelenet, bl: Node2D, elejek: Array, hossz: float, esemenyek: Array = []) -> Array:
 	var m := Mondat.new()
 	m.j = jel
 	m.bluem = bl
 	m._hossz = hossz
 	m._esemenyek = esemenyek.duplicate(true)
-	for k in kulcsok:
-		m.cetlik.append({"k": k, "a": 0.0, "cel_a": 1.0, "hasznalt": false})
+	for e in elejek:
+		var vegek: Array = []
+		for k in e[1]:
+			vegek.append({"k": k, "a": 1.0, "uj": "", "mase": false})
+		m._elejek.append({"k": e[0], "vegek": vegek, "mase": e[2] if e.size() > 2 else []})
 	jel.ui.add_child(m)
 	jel.bemenet = m._bem
 	await m._vege
 	jel.bemenet = Callable()
-	var eredmeny: Array = m.mondat.duplicate()
+	var eredmeny: Array = m._ki
 	m.queue_free()
 	return eredmeny
 
 static func szoveg(kulcsok: Array) -> String:
-	var r := PackedStringArray()
-	for k in kulcsok:
-		r.append(Beall.t(k))
-	var s := " ".join(r)
-	if s == "":
+	if kulcsok.is_empty():
 		return "…"
-	return s.substr(0, 1).to_upper() + s.substr(1) + "."
-
-# jó-e a mondat: nincs benne a „rossz” szavak közül, és legalább két saját, értelmes szó van benne
-static func helyre_tette(m: Array, rossz: Array, toltelek: Array = ["w_csak", "w_es"]) -> bool:
-	var jo := 0
-	for k in m:
-		if k in rossz:
-			return false
-		if not (k in toltelek):
-			jo += 1
-	return jo >= 2
+	var s := Beall.t(kulcsok[0])
+	if kulcsok.size() == 1:
+		return s.trim_suffix(",") + "…"
+	return s + " " + Beall.t(kulcsok[1])
 
 func _ready() -> void:
 	z_index = 40
+
+func _lista() -> Array:
+	return _elejek if _eleje < 0 else _elejek[_eleje].vegek
 
 func _process(dt: float) -> void:
 	if _kesz:
 		return
 	_ido += dt
-	_vill += dt
-	for c in cetlik:
-		c.a = move_toward(c.a, c.cel_a, dt * 3.0)
-	# eltűnt cetlik kiszedése
-	for i in range(cetlik.size() - 1, -1, -1):
-		if cetlik[i].cel_a == 0.0 and cetlik[i].a == 0.0:
-			cetlik.remove_at(i)
-			sel = clampi(sel if sel <= i else sel - 1, 0, cetlik.size())
+	_be = move_toward(_be, 1.0, dt * 5.0)
+	for e in _elejek:
+		for v in e.vegek:
+			if v.uj != "":
+				v.a = move_toward(v.a, 0.0, dt * 3.0)
+				if v.a == 0.0:
+					v.k = v.uj
+					v.uj = ""
+					v.mase = true
+			else:
+				v.a = move_toward(v.a, 1.0, dt * 3.0)
 	while _esemenyek.size() > 0 and _ido >= float(_esemenyek[0][0]):
 		var e: Array = _esemenyek.pop_front()
 		if e[1] != null:
-			j.mond(e[1], e[2], {"auto": 1.5, "idegen": false})
-		if e[3] != "":
-			_besuro(e[3])
+			j.mond(e[1], e[2], {"auto": 1.5})
+		if e[3] >= 0:
+			_kiszorit(e[3])
 	if _ido >= _hossz:
+		if _eleje >= 0:
+			_ki = [_elejek[_eleje].k]
 		_lezar()
 	queue_redraw()
 
-# a többiek szava kiszorít egy még nem használt cetlit
-func _besuro(k: String) -> void:
-	var szabad: Array = []
-	for i in cetlik.size():
-		if not cetlik[i].hasznalt and cetlik[i].cel_a > 0.0 and i != sel:
-			szabad.append(i)
-	if szabad.size() > 0 and cetlik.size() >= 7:
-		var i: int = szabad[randi() % szabad.size()]
-		cetlik[i].cel_a = 0.0
-	cetlik.insert(randi() % (cetlik.size() + 1), {"k": k, "a": 0.0, "cel_a": 1.0, "hasznalt": false})
+# a többiek szava egy-egy saját befejezés helyére áll, alulról fölfelé
+func _kiszorit(n: int) -> void:
+	for i in _elejek.size():
+		var e: Dictionary = _elejek[i]
+		if n >= e.mase.size():
+			continue
+		for q in range(e.vegek.size() - 1, -1, -1):
+			var v: Dictionary = e.vegek[q]
+			if v.mase or v.uj != "" or (i == _eleje and q == sel):
+				continue
+			v.uj = e.mase[n]
+			break
 
 func _lezar() -> void:
 	if _kesz:
@@ -105,115 +112,89 @@ func _lezar() -> void:
 	_vege.emit()
 
 func _valaszt(i: int) -> void:
-	if i == cetlik.size():
-		if mondat.size() > 0:
-			_lezar()
+	if _eleje < 0:
+		_eleje = i
+		sel = 0
+		_be = 0.0
+		Beall.hang("betu", -10.0, 1.2)
 		return
-	var c: Dictionary = cetlik[i]
-	if c.hasznalt or c.cel_a == 0.0:
+	var v: Dictionary = _elejek[_eleje].vegek[i]
+	if v.uj != "":
 		return
-	c.hasznalt = true
-	mondat.append(c.k)
-	Beall.hang("betu", -10.0, 1.2)
-	if mondat.size() >= 6:
-		_lezar()
+	_ki = [_elejek[_eleje].k, v.k]
+	_lezar()
 
-func _visszavon() -> void:
-	if mondat.is_empty():
+func _vissza() -> void:
+	if _eleje < 0:
 		return
-	var k: String = mondat.pop_back()
-	for c in cetlik:
-		if c.k == k and c.hasznalt:
-			c.hasznalt = false
-			break
+	sel = _eleje
+	_eleje = -1
+	_be = 0.0
 	Beall.hang("betu", -12.0, 0.8)
 
 func _bem(e: InputEvent) -> void:
 	if _kesz:
 		return
-	var n := cetlik.size() + 1
-	if e.is_action_pressed("balra"):
+	var n := _lista().size()
+	if e.is_action_pressed("fel") or e.is_action_pressed("balra"):
 		sel = (sel - 1 + n) % n
-	elif e.is_action_pressed("jobbra"):
+	elif e.is_action_pressed("le") or e.is_action_pressed("jobbra"):
 		sel = (sel + 1) % n
-	elif e.is_action_pressed("fel") or e.is_action_pressed("le"):
-		# soron belül nagyjából függőlegesen lép
-		if _rect.size() == n:
-			var r: Rect2 = _rect[sel]
-			var best := sel
-			var bd := 1e9
-			for i in n:
-				var q: Rect2 = _rect[i]
-				var dy := q.position.y - r.position.y
-				if (e.is_action_pressed("fel") and dy < -2) or (e.is_action_pressed("le") and dy > 2):
-					var d: float = abs(q.get_center().x - r.get_center().x) + abs(dy) * 0.5
-					if d < bd:
-						bd = d
-						best = i
-			sel = best
 	elif e.is_action_pressed("ok"):
 		_valaszt(sel)
 	elif e.is_action_pressed("megse"):
-		_visszavon()
+		_vissza()
 	elif e is InputEventMouseMotion:
 		for i in _rect.size():
-			if _rect[i].grow(1).has_point(e.position):
+			if _rect[i].grow(2).has_point(e.position):
 				sel = i
 	elif e is InputEventMouseButton and e.pressed:
 		if e.button_index == MOUSE_BUTTON_RIGHT:
-			_visszavon()
+			_vissza()
 			return
 		for i in _rect.size():
-			if _rect[i].grow(1).has_point(e.position):
+			if _rect[i].grow(2).has_point(e.position):
 				sel = i
 				_valaszt(i)
 				return
 
 func _draw() -> void:
-	# cetlik a kép tetején, sorokba tördelve
 	_rect.clear()
-	var x := 14.0
-	var y := 10.0
-	var elemek: Array = []
-	for c in cetlik:
-		elemek.append([Beall.t(c.k), c])
-	elemek.append([PONT, null])
-	for i in elemek.size():
-		var t: String = elemek[i][0]
-		var w := Iras.szeles(t) + (8 if t != PONT else 10)
-		if x + w > 466:
-			x = 14.0
-			y += 18.0
-		_rect.append(Rect2(x, y, w, 13))
-		x += w + 5
-	for i in elemek.size():
-		var r: Rect2 = _rect[i]
-		var c = elemek[i][1]
-		var a := 1.0 if c == null else float(c.a)
-		var hasznalt: bool = c != null and c.hasznalt
-		if c == null and mondat.is_empty():
-			a = 0.4
-		if hasznalt:
-			a *= 0.35
-		var fel := 2.0 if i == sel else 0.0
-		var rr := Rect2(r.position + Vector2(0, -fel), r.size)
-		Szocetli.rajzol(self, rr, elemek[i][0], a, PAPIR if i != sel else Color("fffaf0"))
+	var l := _lista()
+	var y := 8.0
+	var x0 := 14.0
+	if _eleje >= 0:
+		# a kiválasztott kezdés fönt marad, alatta behúzva a befejezések
+		var t := Beall.t(_elejek[_eleje].k)
+		Szocetli.rajzol(self, Rect2(x0, y, Iras.szeles(t) + 8, 13), t, 0.75)
+		y += SOR
+		x0 = 32.0
+	for i in l.size():
+		var t := Beall.t(l[i].k) + (" …" if _eleje < 0 else "")
+		t = t.replace(", …", " …")
+		var a: float = _be * (float(l[i].a) if _eleje >= 0 else 1.0)
+		var r := Rect2(x0 + (3.0 if i == sel else 0.0), y, Iras.szeles(t) + 8, 13)
+		_rect.append(r)
+		Szocetli.rajzol(self, r, t, a, MASE if _eleje >= 0 and l[i].mase else (Color("fffaf0") if i == sel else PAPIR))
 		if i == sel:
-			draw_rect(Rect2(rr.position + Vector2(0, rr.size.y), Vector2(rr.size.x, 2)), Color("e08a2a"))
-	# súgó a cetlik alatt, halványan
-	if _rect.size() > 0:
-		var sy: float = _rect[_rect.size() - 1].position.y + 18
-		Iras.rajzol(self, Beall.sugo("sug_mondat"), Vector2(14, sy), Color(0.95, 0.92, 0.86, 0.8), 1, Color(0.05, 0.04, 0.06, 0.6))
-	# a mondat Bluem alatt
-	var s := szoveg(mondat) if mondat.size() > 0 else ""
-	var vill := "_" if fmod(_vill, 1.0) < 0.55 else " "
-	var latszik := (s.trim_suffix(".") + " " + vill) if s != "" else vill
-	var w2 := Iras.szeles(latszik) + 12
+			draw_rect(Rect2(r.position - Vector2(5, 0), Vector2(3, 13)), Color(Color("e08a2a"), _be))
+		y += SOR
+	Iras.rajzol(self, Beall.sugo("sug_mondat2" if _eleje >= 0 else "sug_mondat"), Vector2(14, y + 1), Color(0.95, 0.92, 0.86, 0.8), 1, Color(0.05, 0.04, 0.06, 0.6))
+	# a mondat Bluem alatt: ami megvan, sötét; ahogy folytatódna, halvány
+	var biztos := Beall.t(_elejek[_eleje].k) if _eleje >= 0 else ""
+	var lehet := Beall.t(l[sel].k)
+	if _eleje < 0:
+		lehet = lehet.trim_suffix(",") + "…"
+	else:
+		biztos += " "
+	var w1 := Iras.szeles(biztos) + (2 if biztos != "" else 0)
+	var w := w1 + Iras.szeles(lehet) + 12
 	var p: Vector2 = j.kepernyo(bluem.position)
-	var bx: float = clamp(p.x - w2 / 2.0, 4.0, 476.0 - w2)
-	var by: float = min(p.y + 5.0, 255.0)
-	draw_rect(Rect2(bx + 1, by + 1, w2, 13), ARNYEK)
-	draw_rect(Rect2(bx, by, w2, 13), Color("f2ecdc"))
-	var fx: float = clamp(p.x, bx + 4, bx + w2 - 5)
+	var bx: float = roundf(clampf(p.x - w / 2.0, 4.0, 476.0 - w))
+	var by: float = roundf(minf(p.y + 6.0, 254.0))
+	draw_rect(Rect2(bx + 1, by + 1, w, 13), ARNYEK)
+	draw_rect(Rect2(bx, by, w, 13), Color("f2ecdc"))
+	var fx: float = clampf(p.x, bx + 4, bx + w - 5)
 	draw_rect(Rect2(fx - 1, by - 2, 3, 2), Color("f2ecdc"))
-	Iras.rajzol(self, latszik, Vector2(bx + 6, by + 3), TINTA)
+	Iras.rajzol(self, biztos, Vector2(bx + 6, by + 3), TINTA)
+	Iras.rajzol(self, lehet, Vector2(bx + 6 + w1, by + 3), HALVANY)

@@ -65,3 +65,8 @@ ment('plaza', hurok(x), 0.12)
 # csavarás: kis kattanás
 n = int(0.05 * SR); ment('kattan', rng.normal(size=n) * env(n, 0.0005, 0.006), 0.35)
 print('kész')
+
+# belépőkártya: két rövid csippanás; lift: egy lágy gong
+n = int(0.09 * SR); x = np.sin(2 * np.pi * 1760 * t(0.09)) * env(n, 0.002, 0.2)
+ment('csippan', np.concatenate([x, np.zeros(int(0.05 * SR)), np.sin(2 * np.pi * 2217 * t(0.09)) * env(n, 0.002, 0.2), np.zeros(200)]), 0.3)
+n = int(1.6 * SR); ment('ding', (np.sin(2 * np.pi * 660 * t(1.6)) + 0.4 * np.sin(2 * np.pi * 1322 * t(1.6))) * env(n, 0.003, 0.45), 0.4)

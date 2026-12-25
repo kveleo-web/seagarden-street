@@ -9,9 +9,9 @@ out = im.copy(); op = out.load()
 H = lambda s: tuple(int(s[i:i+2], 16) for i in (0, 2, 4))
 FENY, EL, SOT = H('b2b2bc'), H('4c7490'), H('141a2a')
 def uveg(x, y):   # az üveg trapéza
-    return 38 <= y <= 180 and 92 - (y - 34) * 0.28 < x < 388 + (y - 34) * 0.28
-def szabad(x, y): # a visszapillantó tükör nem vizes
-    return not (209 <= x <= 271 and y <= 59)
+    return 34 <= y <= 176 and 86 - (y - 28) * 0.21 < x < 394 + (y - 28) * 0.21
+def szabad(x, y): # ami az üveg előtt van, az nem vizes: napellenzők, tükör, illatosító, zsebkendő
+    return not (y <= 50 and (94 <= x <= 200 or 280 <= x <= 386)) and not (208 <= x <= 272 and y <= 56) and not (230 <= x <= 250 and y <= 80) and not (172 <= x <= 196 and y >= 172)
 hely = []
 for _ in range(900):
     r = random.choice([1, 1, 1, 2, 2, 3])

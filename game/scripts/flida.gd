@@ -15,7 +15,6 @@ const BENT := Color(1.0, 0.95, 0.88)     # a bolt meleg fénye
 var _el := true
 var cetli: Szocetli
 var _allas := {"ido": 0.0}
-var _or_lep := 0.0
 var _alakok: Array = []
 var _kiirt := ""
 var _neon: Neon
@@ -26,6 +25,7 @@ func _ready() -> void:
 	hatter(load("res://art/fejezet1/flida_este.png"))
 	add_child(Hatas.uj("zapor", [Rect2(0, 0, 168, 206), Rect2(168, 0, 276, 88), Rect2(444, 0, 276, 88)], 150, [Color(0.62, 0.66, 0.9, 0.22), Color(0.75, 0.78, 0.95, 0.14)]))
 	orseg = figura("or", 240, TALP)
+	orseg.set_meta("hang", -24.0)
 	var va := figura("vevo_a", 330, TALP - 2)
 	var vb := figura("vevo_b", 470, TALP + 1, true)
 	anyu = figura("anyu", 92, TALP)
@@ -108,13 +108,8 @@ func _kovet_or(delta: float) -> void:
 		orseg.flip_h = false
 		if orseg.animation != "walk":
 			orseg.play("walk")
-			orseg.speed_scale = lepes_tempo(orseg, 30.0)
-		_or_lep += delta
-		if _or_lep > 0.42:
-			_or_lep = 0.0
-			Beall.hang("lepes", -24.0, 0.8)
 	elif orseg.animation == "walk":
-		orseg.play("idle")
+		allj(orseg)
 
 func _polc(x: float, cimke: String, mondat: String, szo: String) -> void:
 	bluem.flip_h = false
@@ -124,7 +119,7 @@ func _polc(x: float, cimke: String, mondat: String, szo: String) -> void:
 
 func _indul() -> void:
 	await var_(0.6)
-	iranyit(bluem, 16, 690, 56)
+	iranyit(bluem, 16, 690, 44)
 	await setal(anyu, 600, 48)
 	anyu.flip_h = false
 	if not _el:
@@ -144,7 +139,7 @@ func _vitrin() -> void:
 	bluem.flip_h = false
 	var i: int = await Vitrin.nyit(self, cetli, _allas)
 	if i == -1:
-		iranyit(bluem, 16, 690, 56)
+		iranyit(bluem, 16, 690, 44)
 		return
 	await _krem(i)
 
@@ -164,6 +159,7 @@ func _krem(i: int) -> void:
 	_cso.indul()
 	await var_(0.8)
 	kovet = orseg
+	orseg.set_meta("hang", -10.0)
 	await setal(orseg, 540, 44)
 	orseg.flip_h = false
 	bluem.flip_h = true

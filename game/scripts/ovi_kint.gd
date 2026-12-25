@@ -1,6 +1,7 @@
 extends Jelenet
 # Másnap reggel, a panelovi előtt. Szürke, szitáló eső, lakótelep a ködben. Anyu megy elöl,
 # Bluem utána, el a rakétás mászóka mellett, be az egyetlen világos ajtón.
+# Az úton tócsák: bele lehet lépni.
 # A sarki néni ott áll az úton, és mindent lát. Ha Bluem nem köszön neki, este anyu már tudja (otthon.gd).
 
 const TALP := 212.0
@@ -23,6 +24,7 @@ func _ready() -> void:
 	bluem.z_index = 2
 	neni = figura("neni", NENI, TALP - 2, true)
 	tukor(480.0, 213.0, 480.0, 0.6)
+	add_child(Tocsa.uj(self, [[112, 211, 46], [196, 214, 30], [330, 211, 54]]))
 	kamerat(1.0, 135.0, bluem)
 	Beall.hatterhang("eso", -14.0)
 	hely(NENI - 44.0, NENI + 26.0, _koszon, false, true)
@@ -57,7 +59,7 @@ func _koszon() -> void:
 
 func _indul() -> void:
 	await var_(0.8)
-	iranyit(bluem, 14, 430, 52)
+	iranyit(bluem, 14, 430, 44)
 	sugo("sug_jar")
 	await setal(anyu, AJTO + 8.0, 42)
 	anyu.flip_h = true
