@@ -44,7 +44,7 @@
 - `game/tools/figurak.js` + `game/tools/figura_lapok.py`: a 18 járó figura rajzolása és lapokra vágása (`node tools/figurak.js /tmp/figurak.json && python3 tools/figura_lapok.py /tmp/figurak.json`). A korábbi, kézi figurákat ezek váltották le.
 - `game/art/bolt/`, `game/scripts/bolt.gd`, `krem.gd`: a BOMIDO belül és a krém elkenése.
 - `game/art/intermezzo/`, `game/scripts/lift.gd`, `halasbode.gd`, `folyoso.gd`: az 1987-es közjáték és a kerete.
-- `docs/csaladi-dinamika-javaslat.md`: javaslat a családi dinamikához és Virág fényreferenciáinak tanulsága. `game/shaders/ellenfeny.gdshader`: ellenfény a halasbódénál.
+- `docs/csaladi-dinamika-javaslat.md`: javaslat a családi dinamikához. `docs/kepi-irany.md`: a képi irány az egész játékhoz, Virág referenciái alapján. `game/shaders/ellenfeny.gdshader`: ellenfény a halasbódénál.
 - `game/scripts/uborka.gd`: a tányér a konyhaasztalon. `game/scripts/tocsa.gd`: tócsák.
 - Az autó közelképei: `game/art/auto/papa_kozel.png`, `nagyi_kozel.png`, `nagyi_kez.png`, `hatar_arny.png` (Pixelwright, azonos vagy hasonló nevű sprite-ok).
 - `game/scripts/szocetli.gd`: a boltban szerzett szavak papírcetlijei a kép tetején.

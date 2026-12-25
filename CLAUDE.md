@@ -25,6 +25,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - Az idős nő szemüvege vékony, világos keret, átlátszó lencsével, látszik mögötte a szeme (ne legyen „gengszter”).
   - Az autó belseje személyautóé (a kocsi egy régi szedán, „nem busz”): hátrafelé ferdén levágott, trapéz ajtóablak vékony krómkerettel, alacsony, hátul lejtő tető, rövid ajtólap tekerővel, B oszlop övvel, elöl az első ülés háta, hátul a pad. Ne legyen lekerekített buszablak, szobafal vagy szekrény.
 - **Művészibb, kevésbé kidolgozott, véletlenszerűbb (Virág, 2026-12-25):** kevés aprólékos részlet, szabálytalan, kézzel rakott foltok. A kis figuráknak nincs arca. Kívülről nézve az autóban csak szürke profilok látszanak, a határőr egybefüggő árnyfigura.
+- **Képi irány az egész játékhoz (Virág, 2026-12-25):** `docs/kepi-irany.md`. Egy erős fényforrás, tárgyakkal teli szoba, arc nélküli, nagyobb alakok, akiket a tartásuk és az árnyékuk mesél el.
 - **Járás (Virág, 2026-12-25):** a figurák lépnek, nem csúsznak: a képkockát a megtett út adja, a talpon lévő láb áll.
 - **Mondatok (Virág, 2026-12-25):** félmondatokból választ a játékos, nem szavakból rakosgat.
 - **Változatlanul érvényes:** nincs terapeuta-hang, nincs munkafüzet-döntés, nincs játékgépes csecsebecse és pontszám, nincs funkció a funkció kedvéért, és a felismerhető valódi embereket át kell írni.
