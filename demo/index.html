@@ -369,11 +369,48 @@ let scene=$('room').getContext('2d'),D='#25182e',B='#452038',R='#883543',S='#ce6
 function box(x,y,w,h,f){scene.fillStyle=f;scene.fillRect(Math.floor(x),Math.floor(y),w,h)}
 function oval(x,y,w,h,f){for(let j=-h;j<=h;j++){let a=Math.round(w*Math.sqrt(1-(j/(h+.35))**2));box(x-a,y+j,2*a+1,1,f)}}
 function lineP(x,y,u,v,f,n=1){let k=Math.max(Math.abs(u-x),Math.abs(v-y),1);for(let j=0;j<=k;j++)box(Math.round(x+(u-x)*j/k),Math.round(y+(v-y)*j/k),n,n,f)}
+
+const sets=new WeakMap()
+function stageArt(src,i,cols=2){
+ if(!sets.has(src))sets.set(src,[])
+ const set=sets.get(src)
+ if(set[i])return set[i]
+ const w=192,h=108,p=document.createElement('canvas')
+ p.width=w;p.height=h
+ const g=p.getContext('2d',{willReadFrequently:true}),a=src.width/cols,b=src.height/cols
+ g.imageSmoothingQuality='high'
+ g.drawImage(src,i%cols*a+3,Math.floor(i/cols)*b+3,a-6,b-6,0,0,w,h)
+ const img=g.getImageData(0,0,w,h),pixels=img.data
+ const colors=['30273e','43304a','52384c','704152','93535b','b76760','d78468','efab77','ffcf8a','fce2ad','704456','815669','a5717c','cd8b88','ecaa95','383550','4c4866','655e7d','81758e','a28da0','c19fa9','344054','46576b','607588','82909a','354245','515446','726349','997451','ba9058','ceac76','866255','63454a'].map(c=>c.match(/../g).map(x=>parseInt(x,16)))
+ let ids=new Uint8Array(w*h)
+ for(let k=0;k<ids.length;k++){
+ let r=pixels[k*4]*.87+19,g=pixels[k*4+1]*.83+18,b=pixels[k*4+2]*.83+28,best=1e8
+ for(let j=0;j<colors.length;j++){
+ let q=colors[j],d=(r-q[0])**2+1.5*(g-q[1])**2+(b-q[2])**2
+ if(d<best){best=d;ids[k]=j}
+ }}
+ for(let pass=0;pass<2;pass++){
+ let prev=ids.slice()
+ for(let k=w+1;k<ids.length-w-1;k++){
+ let c=prev[k],n=0,lo=255,hi=0,mid=0
+ for(let d of [-w,-1,1,w]){let m=prev[k+d];if(c===m)n++;let y=colors[m][1];lo=Math.min(lo,y);hi=Math.max(hi,y);mid+=y}
+ if(n>0)continue
+ let dist=1e4
+ for(let d of [-w,-1,1,w]){let m=prev[k+d],v=Math.abs(colors[m][1]-(mid-lo-hi)/2);if(v<dist){dist=v;ids[k]=m}}
+ }}
+ for(let k=0;k<ids.length;k++)pixels.set(colors[ids[k]],4*k)
+ g.putImageData(img,0,0);set[i]=p;return p
+}
+function backdrop(ctx,src,i,n,x,y,w,h){
+ if(!src.naturalWidth)return
+ ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(stageArt(src,i,n),x,y,w,h);ctx.restore()
+}
+
 const interiors=new Image()
 function roomPic(g,i,x,y,w,h){
  if(!interiors.naturalWidth)return
  let a=interiors.width/3,b=interiors.height/3
- g.drawImage(interiors,i%3*a+3,Math.floor(i/3)*b+3,a-6,b-6,x,y,w,h)
+ backdrop(g,interiors,i,3,x,y,w,h)
 }
 function interior(i){
  let w=Math.max(W,288)
@@ -538,7 +575,7 @@ atlas.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABogAAAOtCAIAAAA95HBeAAB
 function panel(i,u,v,w,h){
  if(!atlas.naturalWidth)return
  const sw=atlas.width/2,sh=atlas.height/2
- scene.drawImage(atlas,i%2*sw+3,Math.floor(i/2)*sh+3,sw-6,sh-6,u,v,w,h)
+ backdrop(scene,atlas,i,2,u,v,w,h)
 }
 function road(t,city){
  scene=c;c.save()
@@ -960,7 +997,7 @@ for(let n of [-1,1]){lineP(u+14*n,v-4,u,v+13,'#adf1ec');lineP(u+n*5,v-12,u,v+13,
 box(u-14,v-4,28,1,'#91d5f3')}
 else{oval(u,v,15,15,edge);oval(u-2,v-2,12,12,col);oval(u+3,v+4,9,8,'#a4529e');lineP(u,v-13,u+8,v-23,L,2);oval(u+10,v-21,4,2,mint);lineP(u+12,v-8,u+4,v+5,L);box(u+5,v+4,4,2,F)}
 box(u-7,v-7,2,6,'#ebfbff');box(u-5,v-9,3,2,Y);box(u-6,v+11,8,1,'#ffffff77')}
-function hall(t){let w=Math.max(W,288);roomPic(scene,5,-w/2,-96,w,143);let a=interiors.width/3,b=interiors.height/3;if(a)scene.drawImage(interiors,2*a+5,b*1.82,a-10,b*.165,-w/2,46,w,50)}
+function hall(t){let w=Math.max(W,288);roomPic(scene,5,-w/2,-96,w,143);let a=interiors.width/3,b=interiors.height/3;if(a)scene.drawImage(stageArt(interiors,5,3),0,88,192,20,-w/2,46,w,50)}
 function costume(who,pose,t){
 let h=who===0?'#312239':who===1?'#782742':B
 if(who===0){box(-8,-28,3,10,'#283a5d');lineP(-4,-29,3,-18,'#8ab6be');box(-3,-21,8,1,'#294462');box(-4,-16,9,1,light);box(-5,-42,6,1,'#67405a');box(-3,-35,3,2,'#92a2a3');box(-4,-33,2,1,F)}
@@ -2013,7 +2050,7 @@ function otherSide(data){
  if(dest!==u){dirL=Math.sign(dest-u);u+=dirL*Math.min(step,Math.abs(dest-u));pace+=step*.18}
  if(dest===u&&action){let fn=action;action=null;fn()}
  let old=scene;scene=z
- if(garden.naturalWidth){let w=garden.width/2,h=garden.height/2;z.drawImage(garden,j%2*w+3,Math.floor(j/2)*h+3,w-6,h-6,0,0,320,180)}
+ if(garden.naturalWidth){let w=garden.width/2,h=garden.height/2;backdrop(z,garden,j,2,0,0,320,180)}
  if(j===0)r.tiles.forEach((n,i)=>z.drawImage(lake,n%3*44,Math.floor(n/3)*44,44,44,241+i%3*12,74+Math.floor(i/3)*12,12,12))
  if(j===1&&look&&!r.demo){box(34,56,60,40,'#ffefcc');if(drawn.naturalWidth)z.drawImage(drawn,36,58,56,36);if(!r.given)box(64,56,30,40,'#dcc6a1')}
  if(j===3&&r.display===1){box(201,67,20,14,Y);if(drawn.naturalWidth&&!r.given)z.drawImage(drawn,202,68,18,12);else{oval(211,75,4,3,dark);box(208,70,2,4,dark);box(213,70,2,4,dark)}}
