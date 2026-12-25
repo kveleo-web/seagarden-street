@@ -98,3 +98,24 @@ for y in range(0,270):
     px[x,y]=c
 im.save('art/fejezet1/flida_bolt.png')
 
+# 5) a polcáru: a dobozok egy része flakon lesz, kupakkal (ne legyen minden egyforma tégla)
+HATTER = {H('ece6d8'), H('d8d0c2'), H('bcb3a8'), H('9a928a')}
+KUPAK = [H('3c3a38'), H('57534e'), H('ece6d8'), H('c85690')]
+for y in range(100, 232):
+    x = 250
+    while x < 464:
+        p = px[x, y]
+        if p in HATTER or px[x, y - 1] not in HATTER or px[x, y - 2] not in HATTER:
+            x += 1; continue
+        x0 = x
+        while x < 464 and px[x, y] == p and px[x, y - 1] in HATTER: x += 1
+        w = x - x0
+        if 3 <= w <= 8 and (x0 * 7 + y * 3) % 5 < 3:
+            kw = max(1, w // 3); kx = x0 + (w - kw) // 2
+            kc = KUPAK[(x0 + y) % len(KUPAK)]
+            for yy in (y - 1, y - 2):
+                for xx in range(kx, kx + kw): px[xx, yy] = kc
+            if w >= 5:   # váll
+                px[x0, y] = px[x0, y - 1] if False else px[x0 - 1, y] if px[x0 - 1, y] in HATTER else px[x0, y]
+                px[x - 1, y] = px[x, y] if px[x, y] in HATTER else px[x - 1, y]
+im.save('art/fejezet1/flida_bolt.png')

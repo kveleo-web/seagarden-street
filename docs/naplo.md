@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-25 — Formák: más sziluettek, konyha, pláza, polcáru
+
+- **Mit:**
+  - **Figurák:** ne csak a színük különbözzön. Az óvónő térdig érő világos köpenyruhát kapott sötét harisnyával, az ősz hajú néni térd alá érő teveszőr kabátot, az egyik ovis kislány ruhát. A kabát alját képkockánként A-vonalban húzza le a lábak fölé, a lelógó kéz elöl marad, a láb a szegély alól folytatódik.
+  - **Konyha:** a sakktáblás csipke helyett redőzött vitrázsfüggöny van, felül a karnison összehúzva, alul csipkés szegéllyel. Alatta átlátszik az esti ablak.
+  - **Pláza:** a kockás, torz arcú plakát helyett egy parfümös üveg van rajta.
+  - **FLIDA:** a polcon a dobozok egy része kupakos flakon lett, hogy ne legyen minden egyforma tégla.
+- **Miért:** Virág: „a rajzok formáin is dolgozz és a környezeten is”.
+- **Nyom:** `game/tools/formak.py` (sorrend: `atszinez.py` → `formak.py` → `fejek.py`), `game/tools/kornyezet_javit.py` (a `*_alap.png` eredetikből), `game/tools/flida_javit.py` (5. lépés).
+- **Ellenőrzés:** webes export, képernyőkép a FLIDA-ból és az oviból, közeli kamerával; nagyított lapok a sziluettekről több képkockán.
+
 ## 2026-12-25 — Gyorsabb autó, organikusabb mozgás
 
 - **Mit:**

@@ -21,6 +21,7 @@
   - `game/art/fejezet1/`: az 1. fejezet hátterei (FLIDA, ovi, konyha, pláza két rétegben, az autós kép tája és kocsija külön) és figuralapjai (`*.png` + `*.tres` SpriteFrames).
   - `game/hang/`: halk, szintetizált hangok; a forrásuk a `game/tools/hangok.py`.
   - `game/scripts/mondat.gd`: a mondat-összerakás (szócetlik, mások szavai belekeverednek); `game/scripts/vitrin.gd`: a FLIDA krémes vitrinje közelről.
+  - `game/tools/formak.py`: más sziluett a sablonfiguráknak (köpenyruha, hosszú kabát, kislányruha). `game/tools/kornyezet_javit.py`: konyhai függöny, plázaplakát.
   - `game/tools/fejek.py`: fejrészletek a sablonfigurákra (konty, sapka, kalap, copf), az `atszinez.py` után fut. `game/tools/flida_javit.py`, `game/tools/ovi_javit.py`: javítókör a hátereken, az `*_alap.png` eredetikből.
   - `game/tools/auto_esos.py`: az autós kép esős borúra festve; a naplementés eredeti: `*_naplemente.png`.
   - `game/tools/atszinez.py`: a meglévő figuralapokból átszínezéssel új szereplőket készít (felnőtt Bluem, óvónő, ovis gyerekek).
