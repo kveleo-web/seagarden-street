@@ -25,6 +25,13 @@ Ez az ág egy **önálló, böngészőben azonnal játszható 480×270 pixelart 
 
 A zsúfolt palakék liftből (meleg arany rántotthúsos dobozzal) vízszintes arany napfény-áttűnés nyílik a játszható 1987-es badacsonyi halasbódé stégjére (3 éves Bluem, 3 váltakozó bódé-suttogás, sörhab-kóstolás `„Brrr!”`, kovászos uborka, nagypapa botkoppantása), majd a csendes sötétben egyetlen zöld-borostyán LED villanása és a belépőkártya csippanása zárja a fejezetet.
 
+## 2b. Teljes képernyős (480×270) közelik és ütközésmentes megjelenítés (v5)
+
+- **Külön sávos teljes képernyős motor (`src/fullscreen.js`, `engine.fullscreenMode`):** fejléc `[ Vissza ]` gombbal (`y: 0..17`), tiszta interaktív tér (`y: 18..215`), szöveg-/párbeszédsáv (`y: 216..253`) és alsó vezérlési súgó (`y: 254..270`). A háttérbuborékok ütközésfeloldó algoritmussal (`_drawBubbles`) sosem fedik el egymást.
+- **13 teljes képernyős interaktív közeli:** `POGGEL` póló + élő stream-chat (`@Jottment`), játszható 1 oktávos poros zongora (`1–8`/`A–K`), 2009-ben lejárt jogsi, `BOMIDO ↔ 1988 FLIDA` rövidlátó fókuszcsúszka integető 4 éves Bluemmel, esős táncstúdió-plakát letéphető számokkal, Marci osztott képernyős `inc_tool.html` + élő forráskódja (`TAMPERED WITH`), Nóra `DAY.AI` naptára és háromszög szendvicse, Klára hétfő vs. `NAPLEMENTE` / `PÁRIZS` / `CEO FÉNY` AI avatár stúdiója, Zsófi `Wuggle AI` chatje és átfordítható `30°` mosási címkéje, teljes képernyős 1988-as `FLIDA` pult anya kezével és az őr árnyékával, vitorlás óvodai szekrény, `1988 · OKTÓBER` falinaptár, valamint az 1987-es badacsonyi stégasztal (sült keszeg, kovászos uborka, sörhab).
+- **Szócetlik (`src/timing.js`):** az óvodai és konyhai ritmusjátékban Bluem mondatfoszlányai külön alsó tálcán süllyednek/halványodnak a többiek hangja alatt, majd a szünetben arany kerettel emelkednek fel.
+- **1988-as autóút hátsó ülés suttogásai:** `…határnál sor van…`, `…aludj még, Bluem…`, `…itt már látszik a tábla.`.
+
 ## 3. Újraépítés
 
 ```bash

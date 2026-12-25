@@ -2,6 +2,21 @@
 import { VW, VH, drawPixelText, measureText } from "./engine.js";
 import { runTimingBeat } from "./timing.js";
 import { sound } from "./audio.js";
+import {
+  openPoggelScreen,
+  openPianoScreen,
+  openJogsiScreen,
+  openBomidoFocusScreen,
+  openFlyerScreen,
+  openMarciScreen,
+  openNoraScreen,
+  openKlaraScreen,
+  openZsofiScreen,
+  openFlidaCounterScreen,
+  openOviCubbyScreen,
+  openKonyhaCalScreen,
+  openBadacsonyTableScreen,
+} from "./fullscreen.js";
 
 // Sétálható tér kezelő sima tehetetlenséggel (accel/decel), távolságarányos 6-képkockás lépéssel
 async function explore(engine, player, { minX = 24, maxX = 456, speed = 46, hotspots = [], autoCheck = null, walkAnim = [2, 3, 4, 5, 6, 7], idleAnim = [0, 1], hintKey = "hint_walk" }) {
@@ -122,51 +137,6 @@ async function explore(engine, player, { minX = 24, maxX = 456, speed = 46, hots
   }
 }
 
-// Helper: középkori trombitás macska kártya ("POGGEL") a lakásban
-function drawMedievalCatCard(ctx, ix, iy) {
-  const w = 74, h = 76;
-  ctx.fillStyle = "rgba(14,16,22,0.92)";
-  ctx.fillRect(ix, iy, w, h);
-  ctx.strokeStyle = "#c9a65a";
-  ctx.lineWidth = 1;
-  ctx.strokeRect(ix + 0.5, iy + 0.5, w - 1, h - 1);
-  // Warm parchment background
-  ctx.fillStyle = "#e6d6b0";
-  ctx.fillRect(ix + 3, iy + 3, w - 6, h - 18);
-  // Simple medieval crimson border stripe
-  ctx.strokeStyle = "#984446";
-  ctx.strokeRect(ix + 5.5, iy + 5.5, w - 11, h - 23);
-  // Grumpy cat body & cloak
-  ctx.fillStyle = "#524a52";
-  ctx.fillRect(ix + 24, iy + 36, 22, 18);
-  ctx.fillStyle = "#3c363e";
-  ctx.fillRect(ix + 22, iy + 20, 22, 16);
-  // Pointy ears
-  ctx.fillRect(ix + 22, iy + 15, 5, 5);
-  ctx.fillRect(ix + 39, iy + 15, 5, 5);
-  // Tiny crooked golden crown
-  ctx.fillStyle = "#d8a842";
-  ctx.fillRect(ix + 27, iy + 11, 12, 4);
-  ctx.fillRect(ix + 27, iy + 9, 2, 2);
-  ctx.fillRect(ix + 32, iy + 8, 2, 3);
-  ctx.fillRect(ix + 37, iy + 9, 2, 2);
-  // Grumpy eyes & nose
-  ctx.fillStyle = "#f4dc74";
-  ctx.fillRect(ix + 26, iy + 24, 4, 3);
-  ctx.fillRect(ix + 35, iy + 24, 4, 3);
-  ctx.fillStyle = "#1c181e";
-  ctx.fillRect(ix + 28, iy + 25, 2, 2);
-  ctx.fillRect(ix + 37, iy + 25, 2, 2);
-  ctx.fillRect(ix + 31, iy + 29, 3, 2);
-  // Tiny brass trumpet sticking right
-  ctx.fillStyle = "#cfa03c";
-  ctx.fillRect(ix + 44, iy + 32, 14, 2);
-  ctx.fillRect(ix + 56, iy + 29, 4, 8);
-  // Label
-  const lbl = "POGGEL";
-  drawPixelText(ctx, lbl, ix + Math.floor(w / 2 - measureText(lbl) / 2), iy + h - 12, "#f0dfae");
-}
-
 function drawSparks(ctx, list) {
   for (let i = list.length - 1; i >= 0; i--) {
     const m = list[i];
@@ -183,16 +153,7 @@ function drawSparks(ctx, list) {
   }
 }
 
-async function waitDismiss(engine, maxSec = 2.4) {
-  let wt = 0;
-  engine.clearPendingActions();
-  while (wt < maxSec) {
-    wt += await engine.nextFrame();
-    if (engine.input.consumeAction() || engine.input.consumeClick()) break;
-  }
-}
-
-// --- 1. Lakás · reggel (8 interaktív tárgy: zongora, szarka, POGGEL rajz, Terrence, parfüm, lámpa, farmer, ajtó) ---
+// --- 1. Lakás · reggel (9 interaktív tárgy: zongora, szarka, POGGEL, Terrence, parfüm, lámpa, jogsi, farmer, ajtó) ---
 export async function sceneLakasReggel(engine) {
   engine.clearScene();
   engine.bg = "lakas";
@@ -215,11 +176,9 @@ export async function sceneLakasReggel(engine) {
 
   const motes = [];
   let lampOff = false;
-  let showCatCard = false;
   let crowT = 0; // >0 while hopping crow visits windowsill
-  let pianoHits = 0;
   let perfumeHits = 0;
-  let talkedTerrence = false;
+  let terrenceVisits = 0;
 
   engine.overlays.push((ctx, _t, phase) => {
     if (phase !== "front") return;
@@ -242,7 +201,6 @@ export async function sceneLakasReggel(engine) {
       ctx.fillStyle = "#e8e8e8"; // eye
       ctx.fillRect(cx + 7, cy - 2, 1, 1);
     }
-    if (showCatCard) drawMedievalCatCard(ctx, 198, 72);
     if (motes.length > 0) drawSparks(ctx, motes);
   });
 
@@ -253,27 +211,7 @@ export async function sceneLakasReggel(engine) {
     {
       x: 74, iy: 158, range: 36, done: false,
       onUse: async () => {
-        pianoHits++;
-        bluem.flip = true;
-        bluem.setAnim([8, 9], 4.5);
-        await engine.wait(0.28);
-        if (pianoHits % 2 === 1) {
-          sound.play("knock");
-          for (let i = 0; i < 10; i++) {
-            motes.push({ x: 58 + Math.random() * 32, y: 162 + Math.random() * 6, vx: (Math.random() - 0.5) * 8, vy: -9 - Math.random() * 8, life: 1.2 + Math.random() * 0.6, maxLife: 1.7, col: "#e8dcc4", sz: 1 });
-          }
-        } else {
-          // Magical-realist surprise: silent piano suddenly rings warm & true!
-          sound.play("chord");
-          engine.motifs.add("piano");
-          for (let i = 0; i < 14; i++) {
-            motes.push({ x: 56 + Math.random() * 36, y: 160 + Math.random() * 6, vx: (Math.random() - 0.5) * 14, vy: -14 - Math.random() * 12, life: 1.3 + Math.random() * 0.5, maxLife: 1.8, col: i % 2 === 0 ? "#f8da84" : "#fff4ce", sz: i % 3 === 0 ? 2 : 1 });
-          }
-          terrence.flip = true;
-          if (pianoHits === 2) await engine.say(terrence, "l_piano_t");
-        }
-        await engine.wait(0.5);
-        bluem.setAnim([0, 1], 1.45);
+        await openPianoScreen(engine);
       },
     },
     {
@@ -287,34 +225,31 @@ export async function sceneLakasReggel(engine) {
     {
       x: 248, iy: 186, range: 24, done: false,
       onUse: async () => {
-        sound.play("mew");
-        showCatCard = true;
-        engine.motifs.add("cat_sketch");
-        engine.setHint("hint_next");
-        await waitDismiss(engine, 2.2);
-        engine.setHint("");
-        await engine.say(terrence, "l_cat_t");
-        showCatCard = false;
+        await openPoggelScreen(engine);
       },
     },
     {
       x: 266, iy: 174, range: 28, done: false,
       onUse: async () => {
-        if (!talkedTerrence) {
-          talkedTerrence = true;
+        terrenceVisits++;
+        if (terrenceVisits === 1) {
           await engine.say(terrence, "l_t1");
           await engine.say(bluem, "l_b1");
           await engine.say(terrence, "l_t2");
           await engine.say(terrence, "l_t3");
-        } else {
+        } else if (terrenceVisits === 2) {
           terrence.setAnim([2, 3, 2, 0], 1.5);
           await engine.say(terrence, "l_t_extra");
+          terrence.setTimeline([[0, 2.2, 0.9], [1, 0.85, 0.3], [2, 0.42, 0.1], [3, 0.95, 0.25], [4, 0.12, 0.02]]);
+        } else {
+          terrence.setAnim([2, 3, 2, 0], 1.5);
+          await engine.say(terrence, "l_t_extra2");
           terrence.setTimeline([[0, 2.2, 0.9], [1, 0.85, 0.3], [2, 0.42, 0.1], [3, 0.95, 0.25], [4, 0.12, 0.02]]);
         }
       },
     },
     {
-      x: 306, iy: 158, range: 26, done: false,
+      x: 306, iy: 158, range: 24, done: false,
       onUse: async () => {
         perfumeHits++;
         bluem.flip = false;
@@ -334,7 +269,7 @@ export async function sceneLakasReggel(engine) {
       },
     },
     {
-      x: 326, iy: 146, range: 26, done: false,
+      x: 326, iy: 146, range: 20, done: false,
       onUse: async () => {
         sound.play("click");
         lampOff = !lampOff;
@@ -342,7 +277,13 @@ export async function sceneLakasReggel(engine) {
       },
     },
     {
-      x: 358, iy: 186, range: 26, done: false,
+      x: 344, iy: 186, range: 20, done: false,
+      onUse: async () => {
+        await openJogsiScreen(engine);
+      },
+    },
+    {
+      x: 368, iy: 186, range: 22, done: false,
       onUse: async () => {
         bluem.setAnim([8, 9], 4.5);
         await engine.wait(0.2);
@@ -373,13 +314,11 @@ export async function sceneUtcaReggel(engine) {
   engine.addFx("splash", [{ x: 24, y: 242, w: 432, h: 20 }], 18, ["#c6dce8", "#f0cf88"]);
 
   let echoAlpha = 0;
-  let echoDone = false;
+  let echoHinted = false;
   let shutterShake = 0;
   let shutterHits = 0;
   let catEyesT = 0;
-  let focusGlow = 0;
   let capGlintT = 0;
-  let showFlyer = false;
   const fxBurst = [];
 
   engine.overlays.push((ctx, _t, phase) => {
@@ -387,14 +326,6 @@ export async function sceneUtcaReggel(engine) {
       ctx.save();
       ctx.globalAlpha = echoAlpha;
       ctx.drawImage(engine.assets.utca_flida_echo, 171, 144, 138, 78);
-      // Tiny ghostly silhouette of 4yo Bluem in red dress waving from inside the 1988 reflection!
-      const wave = Math.sin(_t * 8) > 0 ? 0 : 1;
-      ctx.fillStyle = "#d24c50";
-      ctx.fillRect(236, 198, 6, 9);
-      ctx.fillStyle = "#e8c49c";
-      ctx.fillRect(237, 192, 4, 5);
-      ctx.fillStyle = "#e8c49c";
-      ctx.fillRect(242, 196 + wave, 2, 2);
       ctx.restore();
     }
     if (phase === "front") {
@@ -418,31 +349,6 @@ export async function sceneUtcaReggel(engine) {
         ctx.fillStyle = "#62f0de";
         ctx.fillRect(79, 251, 1, 1);
       }
-      if (focusGlow > 0.01) {
-        ctx.save();
-        ctx.globalAlpha = focusGlow * 0.42;
-        ctx.fillStyle = "#081018";
-        ctx.fillRect(0, 0, VW, 130);
-        ctx.fillRect(0, 232, VW, VH - 232);
-        ctx.fillRect(0, 130, 152, 102);
-        ctx.fillRect(328, 130, VW - 328, 102);
-        ctx.restore();
-      }
-      if (showFlyer) {
-        const fx = 286, fy = 92, fw = 116, fh = 68;
-        ctx.fillStyle = "rgba(16,20,26,0.92)";
-        ctx.fillRect(fx, fy, fw, fh);
-        ctx.strokeStyle = "#c9a65a";
-        ctx.strokeRect(fx + 0.5, fy + 0.5, fw - 1, fh - 1);
-        ctx.fillStyle = "#e8dfc6";
-        ctx.fillRect(fx + 4, fy + 4, fw - 8, fh - 18);
-        drawPixelText(ctx, "TÁNCSTÚDIÓ", fx + 24, fy + 14, "#2c2228");
-        drawPixelText(ctx, "19:00 · PÉNTEK", fx + 18, fy + 28, "#8e4246");
-        for (let s = 0; s < 5; s++) {
-          ctx.fillStyle = "#d8cfa8";
-          ctx.fillRect(fx + 8 + s * 20, fy + fh - 12, 14, 10);
-        }
-      }
       if (fxBurst.length > 0) drawSparks(ctx, fxBurst);
     }
   });
@@ -453,19 +359,13 @@ export async function sceneUtcaReggel(engine) {
   });
   await engine.fadeTo(0, 0.65);
 
-  const playEcho = async () => {
-    echoDone = true;
-    engine.motifs.add("glass_echo");
-    sound.play("focus");
-    bluem.setAnim([0, 1], 1.4);
-    for (let i = 0; i < 68; i++) {
+  const hintEcho = async () => {
+    echoHinted = true;
+    for (let i = 0; i < 42; i++) {
       await engine.nextFrame();
-      const k = Math.sin((i / 67) * Math.PI);
-      echoAlpha = k * 0.80;
-      focusGlow = k;
+      echoAlpha = Math.sin((i / 41) * Math.PI) * 0.25;
     }
     echoAlpha = 0;
-    focusGlow = 0;
   };
 
   const hotspots = [
@@ -499,20 +399,15 @@ export async function sceneUtcaReggel(engine) {
       },
     },
     {
-      x: 240, iy: 184, range: 36, done: false,
+      x: 240, iy: 184, range: 38, done: false,
       onUse: async () => {
-        await playEcho();
-        hotspots[2].done = true;
+        await openBomidoFocusScreen(engine);
       },
     },
     {
       x: 368, iy: 190, range: 28, done: false,
       onUse: async () => {
-        sound.play("click");
-        showFlyer = true;
-        engine.setHint("hint_next");
-        await waitDismiss(engine, 2.2);
-        showFlyer = false;
+        await openFlyerScreen(engine);
       },
     },
     {
@@ -537,9 +432,8 @@ export async function sceneUtcaReggel(engine) {
   await explore(engine, bluem, {
     minX: 28, maxX: 458, speed: 48, hotspots,
     autoCheck: (p) => {
-      if (!echoDone && Math.abs(p.x - 240) < 16) {
-        hotspots[2].done = true;
-        playEcho();
+      if (!echoHinted && Math.abs(p.x - 240) < 22) {
+        hintEcho();
       }
       return null;
     },
@@ -566,9 +460,6 @@ export async function sceneIroda(engine, state) {
     x: 72, y: 244, flip: false, z: 22, blinkFrame: 10,
   });
 
-  let marciInset = null;  // { stage: 0..2, row: 0..1, date: "2026-10-12", okFlash: 0 }
-  let klaraInset = null;  // { mode: 0..1, t }
-  let zsofiInset = null;  // { step: 0..1 }
   let liftReadoutT = 0;
   let plantNoteT = 0;
   let noraSlot = 0;
@@ -577,7 +468,7 @@ export async function sceneIroda(engine, state) {
   const noraTimes = ["12:00", "12:17", "12:24", "12:26"];
   const leafBurst = [];
 
-  engine.overlays.push((ctx, time, phase) => {
+  engine.overlays.push((ctx, _time, phase) => {
     if (phase !== "front") return;
 
     // Lift LED readout
@@ -618,118 +509,6 @@ export async function sceneIroda(engine, state) {
     }
     lastKlaraFrame = klara.frame;
 
-    // 1. Marci 2-row interactive inc_tool.html inset
-    if (marciInset) {
-      const w = 166, h = 98;
-      const ix = 64, iy = 34;
-      ctx.fillStyle = "rgba(14,18,24,0.94)";
-      ctx.fillRect(ix, iy, w, h);
-      ctx.strokeStyle = marciInset.stage === 2 ? "#a85c62" : "#6c767d";
-      ctx.strokeRect(ix + 0.5, iy + 0.5, w - 1, h - 1);
-      ctx.fillStyle = "#303840";
-      ctx.fillRect(ix + 1, iy + 1, w - 2, 12);
-      drawPixelText(ctx, "inc_tool.html", ix + 6, iy + 4, "#d0d8de");
-
-      if (marciInset.stage === 2) {
-        ctx.fillStyle = "#402228";
-        ctx.fillRect(ix + 6, iy + 18, w - 12, 54);
-        ctx.strokeStyle = "#b8646a";
-        ctx.strokeRect(ix + 6.5, iy + 18.5, w - 13, 53);
-        const m1 = "TAMPERED WITH";
-        drawPixelText(ctx, m1, ix + Math.floor(w / 2 - measureText(m1) / 2), iy + 34, "#f0bcc0");
-        const m2 = "LOCKED";
-        drawPixelText(ctx, m2, ix + Math.floor(w / 2 - measureText(m2) / 2), iy + 48, "#cc989c");
-      } else {
-        ctx.fillStyle = "#202a32";
-        ctx.fillRect(ix + 6, iy + 18, w - 12, 54);
-        // Selectable Row 0: date field
-        if (marciInset.row === 0) {
-          ctx.fillStyle = "rgba(242,216,150,0.16)";
-          ctx.fillRect(ix + 9, iy + 25, w - 18, 12);
-        }
-        drawPixelText(ctx, "date: " + marciInset.date, ix + 12, iy + 28, marciInset.okFlash > 0 ? "#8cf09a" : "#c8d6dc");
-        if (marciInset.okFlash > 0) {
-          marciInset.okFlash = Math.max(0, marciInset.okFlash - 0.016);
-          drawPixelText(ctx, "OK", ix + w - 28, iy + 28, "#8cf09a");
-        }
-        ctx.fillStyle = "#34424a";
-        ctx.fillRect(ix + 12, iy + 43, 118, 5);
-        ctx.fillRect(ix + 12, iy + 54, 86, 5);
-      }
-
-      // Selectable Row 1: Footer strip
-      ctx.fillStyle = marciInset.stage >= 1 ? "#4c2c34" : (marciInset.row === 1 ? "#3e3c34" : "#2c343c");
-      ctx.fillRect(ix + 1, iy + h - 16, w - 2, 15);
-      const foot = marciInset.stage === 0 ? "© Marci" : (marciInset.stage === 1 ? "Mar" : "___");
-      drawPixelText(ctx, foot, ix + 8, iy + h - 11, marciInset.stage === 2 ? "#e88c92" : "#e2ba64");
-      if (Math.floor(time * 4) % 2 === 0 && marciInset.stage < 2) {
-        ctx.fillStyle = "#f2ecdc";
-        ctx.fillRect(ix + 10 + measureText(foot), iy + h - 12, 1, 8);
-      }
-      if (marciInset.stage === 0 && marciInset.row === 1 && Math.floor(time * 3) % 2 === 0) {
-        ctx.fillStyle = "#f2d896";
-        ctx.fillRect(ix + w - 12, iy + h - 9, 4, 2);
-      }
-    }
-
-    // 2. Klára phone card inset w/ SUNSET / PARIS preset toggle
-    if (klaraInset) {
-      klaraInset.t += 0.016;
-      const w = 68, h = 86;
-      const ix = 336, iy = 66;
-      ctx.fillStyle = "#181c22";
-      ctx.fillRect(ix, iy, w, h);
-      ctx.strokeStyle = "#767e84";
-      ctx.strokeRect(ix + 0.5, iy + 0.5, w - 1, h - 1);
-      for (let y = 0; y < 66; y++) {
-        const k = y / 66;
-        ctx.fillStyle = klaraInset.mode === 0
-          ? `rgb(${Math.round(238 - k * 54)},${Math.round(182 - k * 66)},${Math.round(104 - k * 50)})`
-          : `rgb(${Math.round(92 - k * 34)},${Math.round(112 - k * 46)},${Math.round(168 - k * 44)})`;
-        ctx.fillRect(ix + 4, iy + 5 + y, w - 8, 1);
-      }
-      ctx.fillStyle = klaraInset.mode === 0 ? "#fae4b2" : "#dce8ff";
-      ctx.fillRect(ix + 18, iy + 18, 32, 30);
-      ctx.fillStyle = "#3c2824";
-      ctx.fillRect(ix + 21, iy + 20, 26, 40);
-      ctx.fillStyle = "#eab88e";
-      ctx.fillRect(ix + 25, iy + 24, 18, 22);
-      ctx.fillStyle = "#2e2220";
-      ctx.fillRect(ix + 29, iy + 32, 2, 2);
-      ctx.fillRect(ix + 37, iy + 32, 2, 2);
-      ctx.fillStyle = "#cf6c6e";
-      ctx.fillRect(ix + 31, iy + 40, 6, 1);
-      ctx.fillStyle = "#2c2224";
-      ctx.fillRect(ix + 14, iy + 50, 40, 21);
-      ctx.fillStyle = "#fff8dc";
-      ctx.fillRect(ix + 12, iy + 12, 2, 2);
-      ctx.fillRect(ix + 52, iy + 20, 2, 2);
-      if (klaraInset.mode === 1) ctx.fillRect(ix + 46, iy + 10, 1, 1);
-      const tag = klaraInset.mode === 0 ? "SUNSET" : "PARIS";
-      drawPixelText(ctx, tag, ix + Math.floor(w / 2 - measureText(tag) / 2), iy + h - 11, "#e8e4d4");
-    }
-
-    // 3. Zsófi AI chat inset (dynamically sized, uses '>' and '°' glyphs — ZERO '?'!)
-    if (zsofiInset) {
-      const q = engine.t("i_zsofi_q");
-      const w = Math.max(152, measureText(q) + 16);
-      const h = 58;
-      const ix = Math.min(VW - 6 - w, 304);
-      const iy = 86;
-      ctx.fillStyle = "rgba(14,20,26,0.94)";
-      ctx.fillRect(ix, iy, w, h);
-      ctx.strokeStyle = "#48b6ae";
-      ctx.strokeRect(ix + 0.5, iy + 0.5, w - 1, h - 1);
-      drawPixelText(ctx, q, ix + 8, iy + 10, "#9ad8d4");
-      if (zsofiInset.step >= 1) {
-        ctx.fillStyle = "rgba(72,182,174,0.18)";
-        ctx.fillRect(ix + 8, iy + 28, 42, 16);
-        drawPixelText(ctx, engine.t("i_zsofi_a"), ix + 16, iy + 33, "#f2f8f6");
-      } else {
-        drawPixelText(ctx, "…", ix + 8, iy + 32, "#7ab6b2");
-      }
-    }
-
     if (leafBurst.length > 0) drawSparks(ctx, leafBurst);
   });
 
@@ -749,67 +528,35 @@ export async function sceneIroda(engine, state) {
       onUse: async () => {
         marci.flip = bluem.x < marci.x;
         marci.setAnim([0], 1);
-        marciInset = { stage: 0, row: 1, date: "2026-10-12", okFlash: 0 };
-        engine.setHint("hint_next");
-        engine.clearPendingActions();
-        let wt = 0;
-        let locked = false;
-        while (!locked && wt < 2.4) {
-          const dt = await engine.nextFrame();
-          wt += dt;
-          if (engine.input.consumeUp()) { marciInset.row = 0; sound.play("clink"); wt = 0; }
-          if (engine.input.consumeDown()) { marciInset.row = 1; sound.play("clink"); wt = 0; }
-          const click = engine.input.consumeClick();
-          const act = engine.input.consumeAction();
-          if (click || act) {
-            const pickRow = click ? (click.y < 104 ? 0 : 1) : marciInset.row;
-            if (pickRow === 0 && marciInset.date === "2026-10-12") {
-              marciInset.date = "2026-10-19";
-              marciInset.okFlash = 0.8;
-              sound.play("click");
-              marciInset.row = 1;
-              wt = 0;
-            } else {
-              locked = true;
-            }
+        const res = await openMarciScreen(engine);
+        if (res && res.locked) {
+          marci.setAnim([2], 1);
+          await engine.say(marci, "i_marci_1");
+          const out = await runTimingBeat(engine, {
+            steps: [
+              { type: "speak", actor: marci, key: "i_marci_2", hold: 0.7 },
+              { type: "pause", sec: 1.8 },
+              { type: "speak", actor: marci, key: "i_marci_3", hold: 0.6 },
+              { type: "pause", sec: 1.2 },
+              { type: "speak", actor: marci, key: "i_marci_4", hold: 0.7 },
+            ],
+            bluem,
+            interruptKey: "i_marci_b_sharp",
+            mode: "adult",
+          });
+          state.officeOutcome = out;
+          if (out === "spoke") {
+            await engine.say(bluem, "i_marci_b_pause");
+            await engine.say(marci, "i_marci_after_ok");
+          } else if (out === "sharp") {
+            await engine.say(marci, "i_marci_reply_sharp");
+            await engine.say(bluem, "i_marci_after_sharp");
+          } else {
+            await engine.say(marci, "i_marci_after_silent");
           }
+          hotspots[1].done = true;
         }
-        engine.setHint("");
-        marciInset.stage = 1;
-        sound.play("click");
-        await engine.wait(0.5);
-        marciInset.stage = 2;
-        marci.setAnim([2], 1);
-        sound.play("beep");
-        engine.motifs.add("footer");
-        await engine.wait(0.95);
-
-        await engine.say(marci, "i_marci_1");
-        const out = await runTimingBeat(engine, {
-          steps: [
-            { type: "speak", actor: marci, key: "i_marci_2", hold: 0.7 },
-            { type: "pause", sec: 1.8 },
-            { type: "speak", actor: marci, key: "i_marci_3", hold: 0.6 },
-            { type: "pause", sec: 1.2 },
-            { type: "speak", actor: marci, key: "i_marci_4", hold: 0.7 },
-          ],
-          bluem,
-          interruptKey: "i_marci_b_sharp",
-          mode: "adult",
-        });
-        state.officeOutcome = out;
-        if (out === "spoke") {
-          await engine.say(bluem, "i_marci_b_pause");
-          await engine.say(marci, "i_marci_after_ok");
-        } else if (out === "sharp") {
-          await engine.say(marci, "i_marci_reply_sharp");
-          await engine.say(bluem, "i_marci_after_sharp");
-        } else {
-          await engine.say(marci, "i_marci_after_silent");
-        }
-        marciInset = null;
         marci.setTimeline([[0, 0.35, 0.14], [1, 0.18, 0.06], [0, 1.35, 0.55]]);
-        hotspots[1].done = true;
       },
     },
     {
@@ -827,7 +574,7 @@ export async function sceneIroda(engine, state) {
       x: 256, iy: 170, range: 28, done: false,
       onUse: async () => {
         nora.flip = bluem.x < nora.x;
-        sound.play("click");
+        await openNoraScreen(engine);
         noraSlot = 2;
         await engine.say(nora, "i_nora_1");
         await engine.say(bluem, "i_nora_b");
@@ -842,16 +589,10 @@ export async function sceneIroda(engine, state) {
       onUse: async () => {
         klara.flip = bluem.x < klara.x;
         klara.setAnim([7], 1);
-        sound.play("shutter");
-        klaraInset = { mode: 0, t: 0 };
-        await engine.wait(0.7);
-        klaraInset.mode = 1;
-        sound.play("shutter");
-        await engine.wait(0.55);
+        await openKlaraScreen(engine);
         await engine.say(klara, "i_klara_1");
         await engine.say(bluem, "i_klara_b");
         await engine.say(klara, "i_klara_2");
-        klaraInset = null;
         klara.setTimeline([[6, 1.8, 0.5], [7, 0.72, 0.15], [8, 1.25, 0.35]]);
         hotspots[4].done = true;
       },
@@ -861,18 +602,11 @@ export async function sceneIroda(engine, state) {
       onUse: async () => {
         zsofi.flip = bluem.x < zsofi.x;
         zsofi.setAnim([13], 1);
-        zsofiInset = { step: 0 };
-        sound.play("click");
-        await engine.wait(0.75);
-        zsofiInset.step = 1;
+        await openZsofiScreen(engine);
         zsofi.setAnim([14], 1);
-        sound.play("ding");
-        engine.motifs.add("zsofi_ai");
-        await engine.wait(0.95);
         await engine.say(zsofi, "i_zsofi_1");
         await engine.say(bluem, "i_zsofi_b");
         await engine.say(zsofi, "i_zsofi_2");
-        zsofiInset = null;
         zsofi.setTimeline([[12, 1.3, 0.4], [13, 0.5, 0.15], [14, 0.9, 0.25]]);
         hotspots[5].done = true;
       },
@@ -1000,6 +734,7 @@ export async function sceneAtcsuszas(engine) {
   let wheelT = 0;
   let honkFlareT = 0;
   let radioPlayed = false;
+  let whisperStage = 0;
   const totalDist = 100;
 
   engine.overlays.push((ctx, time, phase) => {
@@ -1113,6 +848,16 @@ export async function sceneAtcsuszas(engine) {
       radioPlayed = true;
       sound.play("radio");
     }
+    if (whisperStage === 0 && dist > 14) {
+      whisperStage = 1;
+      engine.sayHandle(null, "car_w1", { whisper: true, draft: false, anchor: { x: 240, y: 38 }, auto: 2.0 });
+    } else if (whisperStage === 1 && dist > 44) {
+      whisperStage = 2;
+      engine.sayHandle(null, "car_w2", { whisper: true, draft: false, anchor: { x: 240, y: 38 }, auto: 2.0 });
+    } else if (whisperStage === 2 && dist > 72) {
+      whisperStage = 3;
+      engine.sayHandle(null, "car_w3", { whisper: true, draft: false, anchor: { x: 240, y: 38 }, auto: 2.0 });
+    }
 
     wiperPhase += dt * (1.7 + carSpeed * 0.42);
     const cycle = Math.floor(wiperPhase / Math.PI);
@@ -1144,14 +889,6 @@ export async function sceneFlida(engine) {
   let fogPuff = 0;
   let fogKind = 0; // 0 spiral, 1 cat face, 2 sun
   let basketHop = 0;
-  let tray = null; // { sel: 0..4, msg: "", sealedTries: 0, wobble: -1, lidPop: 0 }
-
-  const JARS = [
-    { label: "Tagescreme", kind: "box", col: "#d25a62", cap: "#f0e2c4", sealed: true },
-    { label: "Nachtcreme", kind: "jar", col: "#e4dcd0", cap: "#f2ece0", sealed: false, askew: true },
-    { label: "Handcreme", kind: "bottle", col: "#44a87e", cap: "#d8b464", sealed: true },
-    { label: "Balsam", kind: "jar", col: "#d89c3c", cap: "#4c3c30", sealed: true },
-  ];
 
   engine.overlays.push((ctx, _t, phase) => {
     if (phase !== "front") return;
@@ -1185,86 +922,6 @@ export async function sceneFlida(engine) {
     }
 
     if (scent.length > 0) drawSparks(ctx, scent);
-
-    if (tray) {
-      const tx = 86, ty = 58, tw = 308, th = 142;
-      ctx.fillStyle = "rgba(18,22,28,0.92)";
-      ctx.fillRect(tx, ty, tw, th);
-      ctx.strokeStyle = "#8e8268";
-      ctx.strokeRect(tx + 0.5, ty + 0.5, tw - 1, th - 1);
-      ctx.fillStyle = "#3a322c";
-      ctx.fillRect(tx + 2, ty + 92, tw - 4, 48);
-      ctx.fillStyle = "#52463c";
-      ctx.fillRect(tx + 2, ty + 92, tw - 4, 2);
-
-      // Slot 4: cropped "Tester →" card
-      const cardSel = tray.sel === 4;
-      ctx.fillStyle = cardSel ? "#68563a" : "#483f38";
-      ctx.fillRect(tx + tw - 56, ty + 8, 54, 14);
-      if (cardSel) {
-        ctx.strokeStyle = "#f2d896";
-        ctx.strokeRect(tx + tw - 56.5, ty + 7.5, 55, 15);
-      }
-      drawPixelText(ctx, "Tester →", tx + tw - 50, ty + 12, cardSel ? "#fff2c8" : "#cbb888");
-
-      for (let i = 0; i < JARS.length; i++) {
-        const j = JARS[i];
-        const jx = tx + 44 + i * 68;
-        const jy = ty + 86;
-        const isSel = i === tray.sel;
-        const wob = tray.wobble === i ? Math.round(Math.sin(_t * 40) * 2) : 0;
-        if (isSel) {
-          ctx.fillStyle = "rgba(244,218,144,0.14)";
-          ctx.fillRect(jx - 26, ty + 28, 52, 92);
-          ctx.strokeStyle = "#f2d896";
-          ctx.strokeRect(jx - 26.5, ty + 28.5, 53, 91);
-        }
-        ctx.fillStyle = "rgba(14,12,10,0.45)";
-        ctx.fillRect(jx - 16, jy + 10, 32, 4);
-
-        const cx = jx + wob;
-        if (j.kind === "box") {
-          ctx.fillStyle = j.col;
-          ctx.fillRect(cx - 14, jy - 28, 28, 38);
-          ctx.fillStyle = j.cap;
-          ctx.fillRect(cx - 14, jy - 28, 28, 8);
-          ctx.fillStyle = "#e8c86c";
-          ctx.fillRect(cx - 15, jy - 12, 30, 3);
-        } else if (j.kind === "bottle") {
-          ctx.fillStyle = j.col;
-          ctx.fillRect(cx - 10, jy - 24, 20, 34);
-          ctx.fillRect(cx - 6, jy - 34, 12, 10);
-          ctx.fillStyle = j.cap;
-          ctx.fillRect(cx - 7, jy - 38, 14, 6);
-          ctx.fillRect(cx - 6, jy - 24, 12, 2);
-          ctx.fillStyle = "rgba(255,255,255,0.28)";
-          ctx.fillRect(cx - 7, jy - 20, 2, 24);
-        } else {
-          ctx.fillStyle = j.col;
-          ctx.fillRect(cx - 14, jy - 16, 28, 26);
-          ctx.fillStyle = "rgba(255,255,255,0.24)";
-          ctx.fillRect(cx - 11, jy - 12, 3, 18);
-          const capShift = j.askew ? 2 : 0;
-          const popY = j.askew ? -tray.lidPop : 0;
-          ctx.fillStyle = j.cap;
-          ctx.fillRect(cx - 15 + capShift, jy - 24 + popY, 30, 9);
-          if (j.askew) {
-            ctx.fillStyle = "#2a221c";
-            ctx.fillRect(cx - 14, jy - 16, 12, 2);
-            ctx.fillStyle = "rgba(255,232,210,0.65)";
-            ctx.fillRect(cx + 4, jy - 21 + popY, 5, 3);
-          } else {
-            ctx.fillStyle = "#d86464";
-            ctx.fillRect(cx + 4, jy - 11, 8, 5);
-          }
-        }
-        drawPixelText(ctx, j.label, jx - Math.floor(measureText(j.label) / 2), ty + 104, isSel ? "#f8f0dc" : "#c8c0b4");
-      }
-
-      if (tray.msg) {
-        drawPixelText(ctx, tray.msg, tx + Math.floor(tw / 2 - measureText(tray.msg) / 2), ty + 122, "#e8c882");
-      }
-    }
   });
 
   await engine.fadeTo(0, 0.7);
@@ -1329,62 +986,10 @@ export async function sceneFlida(engine) {
         bluem.flip = false;
         await engine.say(anyu, "f_a2");
 
-        tray = { sel: 1, msg: "", sealedTries: 0, wobble: -1, lidPop: 0 };
-        engine.setHint("hint_flida_tray");
-        engine.clearPendingActions();
-        let picked = false;
-        while (!picked) {
-          await engine.nextFrame();
-          if (engine.input.consumeLeft()) { tray.sel = (tray.sel + 4) % 5; sound.play("clink"); }
-          if (engine.input.consumeRight()) { tray.sel = (tray.sel + 1) % 5; sound.play("clink"); }
-          const click = engine.input.consumeClick();
-          let choose = false;
-          if (click) {
-            for (let i = 0; i < 4; i++) {
-              const jx = 86 + 44 + i * 68;
-              if (click.x >= jx - 28 && click.x <= jx + 28 && click.y >= 84 && click.y <= 184) {
-                tray.sel = i;
-                choose = true;
-                break;
-              }
-            }
-            if (!choose && click.x > 330 && click.y < 86) {
-              tray.sel = 4;
-              choose = true;
-            }
-          } else if (engine.input.consumeAction()) {
-            choose = true;
-          }
-          if (!choose) continue;
-          if (tray.sel === 4) {
-            // Player spotted "Tester →", but Mom already popped Jar 2 ("Hopp…")!
-            tray.sel = 1;
-            tray.lidPop = 4;
-            tray.msg = engine.t("f_oops");
-            sound.play("click");
-            engine.motifs.add("flida_jar");
-            picked = true;
-          } else if (JARS[tray.sel].sealed && tray.sealedTries === 0) {
-            tray.sealedTries++;
-            tray.wobble = tray.sel;
-            sound.play("clink");
-            tray.msg = engine.t("f_sealed");
-            setTimeout(() => { if (tray) tray.wobble = -1; }, 260);
-          } else {
-            tray.lidPop = 4;
-            sound.play("click");
-            engine.motifs.add("flida_jar");
-            picked = true;
-          }
-        }
-        engine.setHint("");
-        await engine.wait(0.45);
-        tray = null;
+        await openFlidaCounterScreen(engine);
 
         anyu.setAnim([5], 1);
-        await engine.wait(0.35);
-        sound.play("click");
-        await engine.wait(0.4);
+        await engine.wait(0.25);
 
         const or = engine.addActor({ id: "or", sheet: "or", fw: 36, fh: 64, x: -18, y: 244, z: 16 });
         await engine.walkTo(or, 326, 50, [0, 1], [2, 3, 4, 3]);
@@ -1426,7 +1031,6 @@ export async function sceneOvi(engine, state) {
 
   let blockState = 0; // 0 normal, 1 extra stacked, 2 toppled!
   let heatT = 0;
-  let showCubby = false;
   const debris = [];
 
   engine.overlays.push((ctx, _t, phase) => {
@@ -1444,32 +1048,6 @@ export async function sceneOvi(engine, state) {
         const y = Math.floor(156 + ((i * 7 - _t * 18) % 24 + 24) % 24);
         ctx.fillRect(322 + i * 7, y, 2, 1);
       }
-    }
-    if (showCubby) {
-      // Crisp 34x34 wooden cubby emblem: blue sailboat on waves (Sea Garden nod!)
-      const cx = 194, cy = 104;
-      ctx.fillStyle = "#3a2e24";
-      ctx.fillRect(cx, cy, 34, 34);
-      ctx.fillStyle = "#e8dfc6";
-      ctx.fillRect(cx + 3, cy + 3, 28, 28);
-      // Waves
-      ctx.fillStyle = "#4896b8";
-      ctx.fillRect(cx + 5, cy + 23, 24, 6);
-      ctx.fillStyle = "#8cd4ec";
-      ctx.fillRect(cx + 7, cy + 24, 6, 1);
-      ctx.fillRect(cx + 18, cy + 25, 6, 1);
-      // Boat hull + mast + sail
-      ctx.fillStyle = "#98503c";
-      ctx.fillRect(cx + 10, cy + 20, 14, 4);
-      ctx.fillStyle = "#5c422c";
-      ctx.fillRect(cx + 16, cy + 9, 2, 11);
-      ctx.fillStyle = "#4482c8";
-      ctx.beginPath();
-      ctx.moveTo(cx + 18, cy + 10);
-      ctx.lineTo(cx + 25, cy + 18);
-      ctx.lineTo(cx + 18, cy + 18);
-      ctx.closePath();
-      ctx.fill();
     }
     if (debris.length > 0) drawSparks(ctx, debris);
   });
@@ -1507,11 +1085,7 @@ export async function sceneOvi(engine, state) {
     {
       x: 210, iy: 162, range: 26, done: false,
       onUse: async () => {
-        sound.play("click");
-        showCubby = true;
-        engine.setHint("hint_next");
-        await waitDismiss(engine, 1.8);
-        showCubby = false;
+        await openOviCubbyScreen(engine);
       },
     },
     {
@@ -1562,6 +1136,7 @@ export async function sceneOvi(engine, state) {
     bluem,
     interruptKey: "o_nem",
     mode: "child",
+    wordTiles: ["tile_ovi_1", "tile_ovi_2", "tile_ovi_3"],
   });
 
   if (out === "spoke") {
@@ -1594,7 +1169,6 @@ export async function sceneKonyha(engine, state) {
   let tableShimmer = 0;
   let potHop = 0;
   let heatT = 0;
-  let showCal = false;
   let stealHits = 0;
   const drops = [];
 
@@ -1623,22 +1197,6 @@ export async function sceneKonyha(engine, state) {
       for (let i = 0; i < 5; i++) {
         ctx.fillRect(262 + i * 7, Math.floor(164 + ((i * 5 - time * 16) % 18 + 18) % 18), 2, 1);
       }
-    }
-    if (showCal) {
-      const cx = 266, cy = 72, cw = 96, ch = 66;
-      ctx.fillStyle = "rgba(18,22,28,0.92)";
-      ctx.fillRect(cx, cy, cw, ch);
-      ctx.strokeStyle = "#b8a684";
-      ctx.strokeRect(cx + 0.5, cy + 0.5, cw - 1, ch - 1);
-      ctx.fillStyle = "#ece2ca";
-      ctx.fillRect(cx + 4, cy + 4, cw - 8, ch - 8);
-      ctx.fillStyle = "#8a3c42";
-      ctx.fillRect(cx + 4, cy + 4, cw - 8, 14);
-      drawPixelText(ctx, "1988 · OKTÓBER", cx + 10, cy + 8, "#f6eedc");
-      drawPixelText(ctx, "23", cx + 38, cy + 28, "#8a282e");
-      ctx.strokeStyle = "#b8363c";
-      ctx.strokeRect(cx + 35.5, cy + 25.5, 16, 12);
-      drawPixelText(ctx, "AUSZTRIA", cx + 22, cy + 46, "#46403c");
     }
     if (drops.length > 0) drawSparks(ctx, drops);
   });
@@ -1679,11 +1237,7 @@ export async function sceneKonyha(engine, state) {
     {
       x: 318, iy: 122, range: 28, done: false,
       onUse: async () => {
-        sound.play("click");
-        showCal = true;
-        engine.setHint("hint_next");
-        await waitDismiss(engine, 2.2);
-        showCal = false;
+        await openKonyhaCalScreen(engine);
       },
     },
     {
@@ -1721,6 +1275,7 @@ export async function sceneKonyha(engine, state) {
           bluem,
           interruptKey: "h_nem",
           mode: "child",
+          wordTiles: ["tile_konyha_1", "tile_konyha_2", "tile_konyha_3"],
         });
 
         if (outcome === "spoke") {
@@ -1897,13 +1452,9 @@ export async function sceneLakasEste(engine) {
   });
 
   let lampOff = false;
-  let showCatCard = false;
-  const sparks = [];
   engine.overlays.push((ctx, _t, phase) => {
     if (phase !== "front") return;
     if (lampOff) { ctx.fillStyle = "rgba(8,14,26,0.45)"; ctx.fillRect(0, 0, VW, VH); }
-    if (showCatCard) drawMedievalCatCard(ctx, 198, 72);
-    if (sparks.length > 0) drawSparks(ctx, sparks);
   });
 
   await engine.fadeTo(0, 0.85);
@@ -1914,25 +1465,18 @@ export async function sceneLakasEste(engine) {
   await engine.say(terrence, "l_t_p3_2");
   await engine.say(bluem, "l_b_p3_2");
 
-  // Cozy playable evening moment: piano chord, cat sketch, lamp toggle, honey tea, or rest!
+  // Cozy playable evening moment: fullscreen piano, POGGEL shirt/chat, lamp toggle, honey tea, or rest!
   const hotspots = [
     {
       x: 74, iy: 158, range: 36, done: false,
       onUse: async () => {
-        sound.play("chord");
-        engine.motifs.add("piano");
-        for (let i = 0; i < 12; i++) sparks.push({ x: 64 + Math.random() * 24, y: 162, vx: (Math.random() - 0.5) * 14, vy: -14 - Math.random() * 10, life: 1.2, maxLife: 1.2, col: "#f6d884", sz: 1 });
-        await engine.wait(0.6);
+        await openPianoScreen(engine);
       },
     },
     {
       x: 248, iy: 186, range: 24, done: false,
       onUse: async () => {
-        sound.play("mew");
-        showCatCard = true;
-        engine.motifs.add("cat_sketch");
-        await waitDismiss(engine, 2.0);
-        showCatCard = false;
+        await openPoggelScreen(engine);
       },
     },
     {
@@ -1989,10 +1533,9 @@ export async function sceneIntermezzo(engine) {
   engine.bg = "badacsony";
   const bluem = engine.addActor({
     id: "bluem", sheet: "bluem_ovis", fw: 28, fh: 44,
-    x: 128, y: 244, flip: false, z: 22, blinkFrame: 8,
+    x: 128, y: 235, flip: false, z: 22, blinkFrame: 8,
   });
   engine.addFx("mote", [{ x: 180, y: 40, w: 260, h: 140 }], 14, ["#ffefc0", "#ffd684"]);
-  const pops = [];
   engine.overlays.push((ctx, time, phase) => {
     if (phase === "back") {
       ctx.fillStyle = "rgba(255,244,194,0.52)";
@@ -2001,8 +1544,6 @@ export async function sceneIntermezzo(engine) {
         const x = Math.floor(295 + Math.sin(time * 1.4 + i * 1.7) * 28 + (i % 3) * 14);
         ctx.fillRect(x, y, 4 + (i % 5), 1);
       }
-    } else if (phase === "front" && pops.length > 0) {
-      drawSparks(ctx, pops);
     }
   });
 
@@ -2027,20 +1568,9 @@ export async function sceneIntermezzo(engine) {
       },
     },
     {
-      x: 164, iy: 198, range: 26, done: false,
+      x: 184, iy: 196, range: 38, done: false,
       onUse: async () => {
-        sound.play("splash");
-        engine.motifs.add("bada_foam");
-        for (let i = 0; i < 10; i++) pops.push({ x: 162 + (Math.random() - 0.5) * 8, y: 196, vx: (Math.random() - 0.5) * 24, vy: -18 - Math.random() * 14, grav: 60, life: 0.6, maxLife: 0.6, col: "#fffcf0", sz: 2 });
-        await engine.say(bluem, "bada_foam", { auto: 0.85, draft: false });
-      },
-    },
-    {
-      x: 204, iy: 196, range: 26, done: false,
-      onUse: async () => {
-        sound.play("crunch");
-        for (let i = 0; i < 10; i++) pops.push({ x: 204 + (Math.random() - 0.5) * 10, y: 196, vx: (Math.random() - 0.5) * 20, vy: -14 - Math.random() * 12, grav: 30, life: 0.7, maxLife: 0.7, col: i % 2 === 0 ? "#8cf06c" : "#ffe68c", sz: 2 });
-        await engine.wait(0.5);
+        await openBadacsonyTableScreen(engine);
       },
     },
     {
@@ -2057,7 +1587,7 @@ export async function sceneIntermezzo(engine) {
     minX: 64, maxX: 404, speed: 38, hotspots,
     autoCheck: (p, dt) => {
       idleSec += dt;
-      if (p.x >= 372 || idleSec > 18) {
+      if (p.x >= 372 || idleSec > 24) {
         return async () => {
           sound.play("knock");
           await engine.wait(0.9);

@@ -109,6 +109,15 @@ const FONT_BASE = {
   "©": ["01110", "10001", "10111", "10100", "10001", "01110"],
   "°": ["010", "101", "010", "000", "000", "000"],
   ">": ["100", "010", "001", "010", "100", "000"],
+  "<": ["001", "010", "100", "010", "001", "000"],
+  "[": ["11", "10", "10", "10", "10", "11"],
+  "]": ["11", "01", "01", "01", "01", "11"],
+  "{": ["011", "010", "100", "010", "010", "011"],
+  "}": ["110", "010", "001", "010", "010", "110"],
+  "@": ["01110", "10001", "10111", "10101", "10000", "01110"],
+  "#": ["01010", "11111", "01010", "11111", "01010", "00000"],
+  "%": ["1001", "0001", "0010", "0100", "1000", "1001"],
+  "&": ["0110", "1001", "0110", "1011", "1001", "0111"],
   "+": ["000", "010", "111", "010", "000", "000"],
   "=": ["000", "111", "000", "111", "000", "000"],
   " ": ["00", "00", "00", "00", "00", "00"],
@@ -346,6 +355,9 @@ class InputManager {
     this.turnTriggered = false;
     this.pointerX = null;
     this.pointerY = null;
+    this.hoverX = -1;
+    this.hoverY = -1;
+    this.keyQueue = [];
     this.clickTargetX = null;
     this.clickRaw = false;
     this.padPrev = {};
@@ -357,6 +369,7 @@ class InputManager {
       }
       const k = e.code;
       if (!this.keys.has(k)) {
+        this.keyQueue.push(k);
         if (k === "Space" || k === "Enter" || k === "KeyE") this.justAction = true;
         if (k === "Escape" || k === "Backspace") this.justBack = true;
         if (k === "ArrowUp" || k === "KeyW") this.justUp = true;
@@ -382,9 +395,16 @@ class InputManager {
       const py = Math.floor(((e.clientY - r.top) / r.height) * VH);
       this.pointerX = px;
       this.pointerY = py;
+      this.hoverX = px;
+      this.hoverY = py;
       this.clickTargetX = px;
       this.clickRaw = true;
       this.justAction = true;
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      const r = canvas.getBoundingClientRect();
+      this.hoverX = Math.floor(((e.clientX - r.left) / r.width) * VW);
+      this.hoverY = Math.floor(((e.clientY - r.top) / r.height) * VH);
     });
     window.addEventListener("pointerup", () => {
       this.pointerDown = false;
@@ -474,6 +494,12 @@ class InputManager {
     }
     return null;
   }
+  consumeKeyCodes() {
+    if (this.keyQueue.length === 0) return [];
+    const out = this.keyQueue.slice();
+    this.keyQueue.length = 0;
+    return out;
+  }
   clearEdges() {
     this.justAction = false;
     this.justBack = false;
@@ -483,6 +509,7 @@ class InputManager {
     this.justRight = false;
     this.turnTriggered = false;
     this.clickRaw = false;
+    this.keyQueue.length = 0;
   }
 }
 
@@ -632,6 +659,7 @@ export class Engine {
     this.caustics = 0;
     this.paused = false;
     this.inMenu = false;
+    this.fullscreenMode = false;
     this.onPauseRequest = null;
     this.motifs = new Set();
 
@@ -658,6 +686,7 @@ export class Engine {
     this.hotspots = [];
     this.reflectY = null;
     this.caustics = 0;
+    this.fullscreenMode = false;
     this.hintKey = "";
     this.hint = "";
     this.input.clickTargetX = null;
@@ -902,6 +931,7 @@ export class Engine {
   }
 
   _drawBubbles(ctx) {
+    const placed = [];
     for (const b of this.bubbles) {
       const padX = 6, padY = 5, lh = 10;
       let maxLw = 0;
@@ -909,12 +939,31 @@ export class Engine {
       const w = maxLw + padX * 2 + (b.draft ? 3 : 0);
       const h = b.lines.length * lh + padY * 2 - 1;
       const ax = b.anchor ? b.anchor.x : (b.actor ? b.actor.x : VW / 2);
-      const ay = b.anchor ? b.anchor.y : (b.actor ? b.actor.y - b.actor.headH - 4 : 90);
+      const ay = b.anchor ? b.anchor.y : (b.actor ? b.actor.y - b.actor.headH - 7 : 90);
       // Cubic ease-out vertical slide-in (+3px -> 0px)
       const sk = Math.min(1, b.slideT / 0.14);
       const slideOff = Math.round((1 - (1 - Math.pow(1 - sk, 3))) * 3);
-      const x = Math.floor(Math.max(5, Math.min(VW - 5 - w, ax - w / 2)));
-      const y = Math.floor(Math.max(5, ay - h - (b.plaque ? 0 : 4) + slideOff));
+      let x = Math.floor(Math.max(5, Math.min(VW - 5 - w, ax - w / 2)));
+      let y = Math.floor(Math.max(5, ay - h - (b.plaque ? 0 : 4) + slideOff));
+
+      // Anti-overlap collision resolution (up to 4 passes)
+      for (let pass = 0; pass < 4; pass++) {
+        const hit = placed.find(
+          (p) => x < p.x + p.w + 3 && x + w + 3 > p.x && y < p.y + p.h + 4 && y + h + 4 > p.y
+        );
+        if (!hit) break;
+        const candY = hit.y - h - 5;
+        if (candY >= 4) {
+          y = candY;
+        } else {
+          const rightX = hit.x + hit.w + 5;
+          const leftX = hit.x - w - 5;
+          if (rightX + w <= VW - 5) x = rightX;
+          else if (leftX >= 5) x = leftX;
+          else y = Math.min(VH - 32 - h, hit.y + hit.h + 5);
+        }
+      }
+      placed.push({ x, y, w, h });
       const tailX = Math.floor(Math.max(x + 5, Math.min(x + w - 6, ax)));
 
       ctx.save();
@@ -1053,62 +1102,66 @@ export class Engine {
       }
     }
 
-    if (!this.inMenu && this.onPauseRequest && this.input.consumeBack()) {
+    if (!this.inMenu && !this.fullscreenMode && this.onPauseRequest && this.input.consumeBack()) {
       this.onPauseRequest();
     }
 
     const ctx = this.ctx;
-    ctx.fillStyle = "#0d161d";
+    ctx.fillStyle = "#0b1118";
     ctx.fillRect(0, 0, VW, VH);
 
-    if (this.bg && this.assets[this.bg]) {
-      ctx.drawImage(this.assets[this.bg], 0, 0, VW, VH);
-    }
-
-    if (this.caustics > 0) this._drawCaustics(ctx, this.caustics, this.time);
-    for (const fn of this.overlays) fn(ctx, this.time, "back");
-
-    const sorted = [...this.actors].sort((a, b) => a.z - b.z || a.y - b.y);
-    if (this.reflectY !== null) {
-      for (const a of sorted) {
-        if (a.z < 30) this._drawActor(ctx, a, 0.24, true);
+    if (this.fullscreenMode) {
+      for (const fn of this.overlays) fn(ctx, this.time, "fullscreen");
+    } else {
+      if (this.bg && this.assets[this.bg]) {
+        ctx.drawImage(this.assets[this.bg], 0, 0, VW, VH);
       }
-    }
 
-    for (const a of sorted) if (a.z < 20) this._drawActor(ctx, a);
-    if (this.fg && this.assets[this.fg]) {
-      ctx.drawImage(this.assets[this.fg], 0, 0, VW, VH);
-    }
-    for (const a of sorted) if (a.z >= 20) this._drawActor(ctx, a);
-    for (const f of this.fx) f.draw(ctx);
+      if (this.caustics > 0) this._drawCaustics(ctx, this.caustics, this.time);
+      for (const fn of this.overlays) fn(ctx, this.time, "back");
 
-    // Subtle breathing 5x5 warm-amber/ivory focus brackets on active hotspots
-    for (const h of this.hotspots) {
-      if (h.active && !h.done) {
-        const pulse = 0.55 + 0.35 * Math.sin(this.time * 2.8);
-        const hx = Math.floor(h.x);
-        const hy = Math.floor(h.iy);
-        ctx.save();
-        ctx.globalAlpha = pulse;
-        ctx.fillStyle = "#181c24";
-        ctx.fillRect(hx - 3, hy - 3, 7, 7);
-        ctx.fillStyle = "#f2d896";
-        ctx.fillRect(hx - 2, hy - 2, 2, 1);
-        ctx.fillRect(hx - 2, hy - 2, 1, 2);
-        ctx.fillRect(hx + 1, hy - 2, 2, 1);
-        ctx.fillRect(hx + 2, hy - 2, 1, 2);
-        ctx.fillRect(hx - 2, hy + 2, 2, 1);
-        ctx.fillRect(hx - 2, hy + 1, 1, 2);
-        ctx.fillRect(hx + 1, hy + 2, 2, 1);
-        ctx.fillRect(hx + 2, hy + 1, 1, 2);
-        ctx.fillStyle = "#f8f0dc";
-        ctx.fillRect(hx, hy, 1, 1);
-        ctx.restore();
+      const sorted = [...this.actors].sort((a, b) => a.z - b.z || a.y - b.y);
+      if (this.reflectY !== null) {
+        for (const a of sorted) {
+          if (a.z < 30) this._drawActor(ctx, a, 0.24, true);
+        }
       }
-    }
 
-    this._drawBubbles(ctx);
-    for (const fn of this.overlays) fn(ctx, this.time, "front");
+      for (const a of sorted) if (a.z < 20) this._drawActor(ctx, a);
+      if (this.fg && this.assets[this.fg]) {
+        ctx.drawImage(this.assets[this.fg], 0, 0, VW, VH);
+      }
+      for (const a of sorted) if (a.z >= 20) this._drawActor(ctx, a);
+      for (const f of this.fx) f.draw(ctx);
+
+      // Subtle breathing 5x5 warm-amber/ivory focus brackets on active hotspots
+      for (const h of this.hotspots) {
+        if (h.active && !h.done) {
+          const pulse = 0.55 + 0.35 * Math.sin(this.time * 2.8);
+          const hx = Math.floor(h.x);
+          const hy = Math.floor(h.iy);
+          ctx.save();
+          ctx.globalAlpha = pulse;
+          ctx.fillStyle = "#181c24";
+          ctx.fillRect(hx - 3, hy - 3, 7, 7);
+          ctx.fillStyle = "#f2d896";
+          ctx.fillRect(hx - 2, hy - 2, 2, 1);
+          ctx.fillRect(hx - 2, hy - 2, 1, 2);
+          ctx.fillRect(hx + 1, hy - 2, 2, 1);
+          ctx.fillRect(hx + 2, hy - 2, 1, 2);
+          ctx.fillRect(hx - 2, hy + 2, 2, 1);
+          ctx.fillRect(hx - 2, hy + 1, 1, 2);
+          ctx.fillRect(hx + 1, hy + 2, 2, 1);
+          ctx.fillRect(hx + 2, hy + 1, 1, 2);
+          ctx.fillStyle = "#f8f0dc";
+          ctx.fillRect(hx, hy, 1, 1);
+          ctx.restore();
+        }
+      }
+
+      this._drawBubbles(ctx);
+      for (const fn of this.overlays) fn(ctx, this.time, "front");
+    }
 
     if (this.hint) {
       const tw = measureText(this.hint);

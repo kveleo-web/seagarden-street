@@ -43,16 +43,23 @@ export const TEXT = {
   hint_flida_tray: ["← → / kattintás: tégely", "← → / click: jar"],
   hint_focus: ["Space: fókusz", "Space: focus"],
   hint_rest: ["Space: pihenés", "Space: rest"],
+  hint_fs_close: ["Esc / Vissza: kilépés", "Esc / Back: close"],
+  hint_fs_piano: ["1–8 / kattintás: billentyű · Esc: vissza", "1–8 / click: keys · Esc: back"],
+  hint_fs_focus: ["← → / kattintás: fókusz · Esc: vissza", "← → / click: focus · Esc: back"],
+  hint_fs_click: ["Kattintás / Space · Esc: vissza", "Click / Space · Esc: back"],
   end_line: ["1. fejezet · vége", "Chapter 1 · end"],
 
-  // --- Reggel / este: lakás (Terrence, zongora, macskás rajz, parfüm, farmer) ---
+  // --- Reggel / este: lakás (Terrence, zongora, POGGEL macska, jogsi, parfüm, farmer) ---
   l_t1: ["Hétfő?", "Monday?"],
   l_b1: ["Sajnos.", "Afraid so."],
   l_t2: ["Kávé van, csoda nincs.", "Coffee's hot. Miracles are out."],
   l_t3: ["Este itt vagyok.", "I'll be here tonight."],
   l_t_extra: ["Ha jön a HTML-es fiú, ne öld meg.", "If the HTML guy shows up, don't kill him."],
+  l_t_extra2: ["Poggel írt megint. A macska eladta a fél raktárat.", "Poggel messaged again. The cat sold half the stock."],
   l_piano_t: ["Hét éve most szólt először.", "First sound in seven years."],
   l_cat_t: ["A chat még mindig kéri a kettes számút.", "Chat's still asking for part two."],
+  l_cat_b: ["Hétfő van. Most incidens van.", "It's Monday. Incidents first."],
+  l_jogsi_b: ["Majd megújítom. Valamikor.", "I'll renew it. Eventually."],
   l_perf_t: ["Tenger?", "Sea?"],
   l_jeans_b: ["Júliusban jó lesz.", "By July."],
   l_t_p3_1: ["Korán jöttél.", "You're back early."],
@@ -62,7 +69,11 @@ export const TEXT = {
   l_t_p3_extra: ["Kérsz még mézet?", "More honey?"],
   l_b_p3_extra: ["Aha.", "Yeah."],
 
+  // --- Utca · plakát ---
+  u_flyer_tear: ["Lehet, hogy pénteken.", "Maybe Friday."],
+
   // --- Iroda · hétfő (Marci, Nóra, Klára, Zsófi!) ---
+  i_nora_opt: ["Optimalizálás", "Optimize"],
   i_nora_1: ["12:24. Optimalizálta a napomat.", "12:24. It optimized my whole day."],
   i_nora_b: ["A szendvicsed is tudja?", "Does your sandwich know?"],
   i_nora_2: ["…12:26. Rohannom kell.", "…12:26. Gotta run."],
@@ -71,12 +82,16 @@ export const TEXT = {
   i_klara_b: ["…Jó a fény.", "…Nice light."],
   i_klara_2: ["Ugye? Ma salátát eszem.", "Right? Eating salad today."],
 
+  i_zsofi_ask: ["Kérdés küldése", "Send prompt"],
+  i_zsofi_tag: ["Címke megnézése", "Flip care tag"],
   i_zsofi_q: ["> Hány fokon mossam a kék pulcsit?", "> What temp for a blue sweater?"],
   i_zsofi_a: ["30°C.", "30°C."],
+  i_zsofi_ai_long: ["Mosási javaslat: 30°C, kímélő program.", "Wash recommendation: 30°C, gentle cycle."],
   i_zsofi_1: ["Zseniális ez a cucc.", "This thing is genius."],
   i_zsofi_b: ["…Van rajta címke.", "…There's a tag inside."],
   i_zsofi_2: ["Ja, tényleg.", "Oh, right."],
 
+  i_marci_who: ["Ügyfél? Nem tudom, nézd meg a ticketben.", "Client? Dunno, check the ticket."],
   i_marci_1: ["Hozzányúltál?", "Did you touch it?"],
   i_marci_2: ["Nem működik, ha beleírtok.", "Breaks when people edit it."],
   i_marci_3: ["Kétszer szóltam.", "Told you twice."],
@@ -88,10 +103,20 @@ export const TEXT = {
   i_marci_after_sharp: ["…Oké.", "…Okay."],
   i_marci_after_silent: ["Na jó.", "Whatever."],
 
+  // --- Átcsúszás · 1988 hátsó ülés suttogások ---
+  car_w1: ["…határnál sor van…", "…queue at the border…"],
+  car_w2: ["…aludj még, Bluem…", "…keep sleeping, Bluem…"],
+  car_w3: ["…itt már látszik a tábla.", "…there's the sign."],
+
   // --- FLIDA, 1988 ---
   f_c1: ["Erdbeer-Schaumbad", "Erdbeer-Schaumbad"],
   f_c2: ["Kamillen-Handcreme", "Kamillen-Handcreme"],
   f_c3: ["Haarspray extra stark", "Haarspray extra stark"],
+  f_cap_tages: ["Tagescreme · celofánba fóliázva.", "Tagescreme · wrapped in cellophane."],
+  f_cap_nacht: ["Nachtcreme · doboz nélkül, ferdén áll a kupak.", "Nachtcreme · unboxed, lid slightly askew."],
+  f_cap_hand: ["Handcreme · ÖS 89,- · zárt fólia.", "Handcreme · ÖS 89,- · foil sealed."],
+  f_cap_balsam: ["Balsam · NEU · bontatlan.", "Balsam · NEU · unopened."],
+  f_cap_tester: ["Tester → · félig az oszlop mögött…", "Tester → · half hidden behind the pillar…"],
   f_sneeze: ["Hapci!", "Achoo!"],
   f_oops: ["Hopp…", "Oops…"],
   f_a1: ["Gyere, nézd!", "Come look!"],
@@ -104,6 +129,9 @@ export const TEXT = {
   f_o3: ["Dort drüben.", "Dort drüben."],
 
   // --- Óvoda, 1988 ---
+  tile_ovi_1: ["Nem loptunk!", "We didn't steal!"],
+  tile_ovi_2: ["Csak krémet…", "Just cream…"],
+  tile_ovi_3: ["Nem volt ráírva", "Nothing said so"],
   o_kid_bike: ["Nekem már van nagy biciklim.", "I have a big bike now."],
   o_kid_b: ["Ügyes.", "Cool."],
   o_1: ["Ki hol volt a hétvégén?", "Where did everyone go?"],
@@ -127,6 +155,9 @@ export const TEXT = {
   o_rossz: ["Elég. Kézmosás.", "Enough. Wash up."],
 
   // --- Konyha, 1988 este ---
+  tile_konyha_1: ["Nem loptunk.", "We didn't steal."],
+  tile_konyha_2: ["Nem volt rajta,", "Nothing marked"],
+  tile_konyha_3: ["melyik a teszter.", "the tester."],
   h_mom_steal: ["Előbb vacsora, Bluem.", "Dinner first, Bluem."],
   h_1: ["Mi volt az oviban?", "How was kindergarten?"],
   h_2: ["Meséltem a boltról.", "I told them about the shop."],
@@ -154,13 +185,14 @@ export const TEXT = {
   b_c_sharp: ["Csak szóltam.", "Just saying."],
 
   // --- 1987 Badacsony intermezzo ---
+  bada_mama: ["Vigyázz a szálkára, kicsim…", "Watch the little bones, sweetheart…"],
   bada_murmur_1: ["…forma-1…", "…Formula 1…"],
   bada_murmur_2: ["…öt óra…", "…five o'clock…"],
   bada_murmur_3: ["…hagyjuk már…", "…leave it…"],
   bada_foam: ["Brrr!", "Brrr!"],
 };
 
-const NON_DRAFT_PREFIX = /^(title|subtitle|menu_|opt_|sc_|hint_|end_|f_c[123]|f_o[123]|f_a[45]|f_sneeze|bada_murmur_|bada_foam|i_zsofi_[qa])/;
+const NON_DRAFT_PREFIX = /^(title|subtitle|menu_|opt_|sc_|hint_|end_|f_c[123]|f_cap_|f_o[123]|f_a[45]|f_sneeze|car_w|tile_|bada_murmur_|bada_foam|bada_mama|i_nora_opt|i_zsofi_ask|i_zsofi_tag|i_zsofi_ai_long|i_zsofi_[qa])/;
 
 export function getText(key, lang = "hu") {
   const entry = TEXT[key];

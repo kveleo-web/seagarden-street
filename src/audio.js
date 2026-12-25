@@ -422,6 +422,48 @@ class SoundEngine {
         osc.start(t);
         osc.stop(t + 0.07);
       });
+    } else if (name === "pianoNote") {
+      // Warm slightly-detuned upright piano single note for playable 1-octave keyboard
+      const freq = opt.freq || 261.63;
+      const osc1 = this.ctx.createOscillator();
+      osc1.type = "triangle";
+      osc1.frequency.value = freq;
+      const osc2 = this.ctx.createOscillator();
+      osc2.type = "sine";
+      osc2.frequency.value = freq * 1.0025;
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "lowpass";
+      filt.frequency.setValueAtTime(Math.min(2800, freq * 5.2), now);
+      filt.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.6), now + 0.72);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.11, now + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+      osc1.connect(filt);
+      osc2.connect(filt);
+      filt.connect(g).connect(this.master);
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + 0.88);
+      osc2.stop(now + 0.88);
+    } else if (name === "tagFlip") {
+      // Crisp short fabric/paper flip
+      const src = this.ctx.createBufferSource();
+      src.buffer = this._noiseBuffer(0.065);
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.frequency.value = 1900;
+      filt.Q.value = 1.4;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.09, now + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+      src.connect(filt).connect(g).connect(this.master);
+      src.start(now);
+      src.stop(now + 0.06);
+    } else if (name === "chatPop") {
+      // Quiet soft stream-chat message tick
+      this._sweep(760, 920, 0.03, 0.025);
     }
   }
 }

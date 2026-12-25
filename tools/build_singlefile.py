@@ -23,7 +23,7 @@ SPRITES = [
     "bluem_felnott", "bluem_ul", "bluem_ovis", "anyu", "or",
     "ovono", "ovisok", "kollegak", "terrence",
 ]
-MODULES = ["text.js", "audio.js", "engine.js", "timing.js", "scenes.js", "main.js"]
+MODULES = ["text.js", "audio.js", "engine.js", "timing.js", "fullscreen.js", "scenes.js", "main.js"]
 
 
 def strip_esm(code: str) -> str:
