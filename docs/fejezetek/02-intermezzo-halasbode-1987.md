@@ -49,4 +49,4 @@ Lift → halasbódé → folyosó, a demó végén. A liftben Bluem odanéz a do
 - Testvér híján apával építettek mindig homokvárat, sosem egyedül.
 - Anya szeret napozni, és nem szokott a strandon kifejezetten játszani vele.
 - Apa ezen az egy napon haza akar érni a forma-1-re, ezért kivételesen nem marad sokáig.
-- A jelenet mondatai (`i_v1`–`i_v7`) Claude vázlatai, Virág átírhatja őket.
+- A jelenet mondatai (`i_v1`–`i_v9`) Claude vázlatai, Virág átírhatja őket.

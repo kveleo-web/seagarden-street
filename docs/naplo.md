@@ -10,7 +10,8 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 - Rejtett dolgok, amiket semmi nem jelez: a köszönés, a rakétás mászóka, a homokozó, otthon a szakácskönyv, a lábas és a rádió. Nagyi visszautasított szendvicse este az asztalon van.
 - Vastag, fehér kenyeres szendvics; visszautasításkor nagyi még egyszer utána nyúl. Új uborkasaláta, villa, tál.
 - Lift: közelebbi kép, a dobozban felismerhető rántott hús, beleszagolás, és ugyanabban a formában válik át a sült hallá.
-- Halasbódé: Bluem választ a hal, a kovászos uborka és a sör habja közül. Apu árnyéka minden mondattal nő, minden falat visszaszorítja; ha mindhárom íz megvolt, elönti a képet a nap. Apu mondataiból magyarul és angolul is kiderül, hogy a saját tévéműsorát akarja nézni.
+- Halasbódé: Bluem választ a hal, a kovászos uborka és a sör habja közül. Apu árnyéka minden mondattal nő, minden falat visszaszorítja; ha mindhárom íz megvolt, elönti a képet a nap. Apu mondataiból magyarul és angolul is kiderül, hogy a saját tévéműsorát akarja nézni; Bluem megkérdezi, ki épít vele homokvárat.
+- Kipróbáltam egy új, részletesebb halat; Virág szerint túlságosan eltért, ezért a régi maradt. Az uborkák és a tábla abból a rajzból vannak (`game/tools/hal.py`), a korsó az ő stílusában készült.
 
 **Miért:** Virág kérései ebben a körben („nem mindenki munkás”, „csomó minden ne legyen obvious”, „a liftes rántotthúsos jelenet legyen egyértelműbb”, „a halas core memory legyen erősebb”).
 

@@ -4,7 +4,7 @@ extends Jelenet
 # Falatonként sűrűsödik a vita, apu árnyéka démonná nő, a falatok visszaszorítják. Ha a hal, az uborka és a hab is megvolt,
 # elönti a képet a nap. Senki nem magyaráz meg semmit.
 
-const FALAT := [Vector2(195, 134), Vector2(241, 118), Vector2(219, 108), Vector2(262, 132), Vector2(176, 108)]
+const FALAT := [Vector2(180, 145), Vector2(254, 110), Vector2(208, 92), Vector2(233, 143), Vector2(156, 106)]
 const HELY := Vector2(240, 300)        # Bluem szája felé, a kép alja alatt
 var bluem: AnimatedSprite2D
 var halrol := false       # a liftből jön: a hal közelképével indul, vágás nélkül
@@ -89,11 +89,10 @@ func _viz_rajz() -> void:
 
 # --- az asztal: hal, kovászos uborka, sör; Bluem maga választ, bármilyen sorrendben ---
 const IZ := {"hal": Vector2(214, 62), "uborka": Vector2(292, 172), "sor": Vector2(432, 92)}      # a kis nyilak helye
-const TER := {"hal": Rect2(100, 58, 270, 110), "uborka": Rect2(236, 168, 120, 58), "sor": Rect2(376, 0, 104, 96)}
+const TER := {"hal": Rect2(100, 58, 270, 110), "uborka": Rect2(230, 172, 120, 54), "sor": Rect2(376, 0, 104, 96)}
 const SORREND := ["hal", "uborka", "sor"]
 var _uborkak: Texture2D = load("res://art/intermezzo/kovaszos.png")
 var _korso: Texture2D = load("res://art/intermezzo/korso_felulrol.png")
-var _falatok: Texture2D = load("res://art/intermezzo/hal_falat.png")
 var _ettek := {"hal": 0, "uborka": 0, "sor": 0}
 const VAN := {"hal": 5, "uborka": 3, "sor": 2}
 var _hol := 0
@@ -103,11 +102,19 @@ signal _kostol(mit)
 
 func _kozel_rajz() -> void:
 	_kozel.draw_texture(_hal, Vector2.ZERO)
-	for i in _ettek.hal:      # ahonnan már evett, ott a fehér hús és a szálkák látszanak
-		_kozel.draw_texture_rect_region(_falatok, Rect2(FALAT[i] - Vector2(24, 18), Vector2(48, 36)), Rect2(0, 0, 48, 36))
-	_kozel.draw_texture_rect_region(_uborkak, Rect2(236, 168, 120, 60), Rect2(_ettek.uborka * 120, 0, 120, 60))
+	# ahonnan már evett, ott a kinyitott rész nagyobb lesz: előbb a szélek, aztán a fehér, hogy összeérjenek
+	for i in _ettek.hal:
+		_folt(FALAT[i], 17.0, 11.0, Color("8a5632"))
+	for i in _ettek.hal:
+		_folt(FALAT[i], 15.0, 9.0, Color("fffbe6"))
+		for q in 4:
+			var x: float = FALAT[i].x - 9.0 + q * 6.0
+			for h in 9:
+				_kozel.draw_rect(Rect2(roundf(x - h * 0.3), FALAT[i].y - 4.0 + h, 1, 1), Color("a1ada6") if q % 2 else Color("d8c596"))
+	_kozel.draw_texture_rect_region(_uborkak, Rect2(230, 172, 120, 60), Rect2(_ettek.uborka * 120, 0, 120, 60))
 	if _van:
-		_kozel.draw_texture_rect_region(_falatok, Rect2(_falat.round() - Vector2(24, 18), Vector2(48, 36)), Rect2(48, 0, 48, 36))
+		_darab(_falat + Vector2(1, 2), Color("b8a172"), Color("b8a172"))
+		_darab(_falat, Color("ffffff"), Color("d8c596"))
 	_kozel.draw_texture_rect_region(_korso, Rect2(_korso_hol.round() - Vector2(58, 58), Vector2(130, 120)), Rect2(_ettek.sor * 130, 0, 130, 120))
 	if not _valaszt:
 		return
@@ -121,6 +128,17 @@ func _kozel_rajz() -> void:
 			_kozel.draw_rect(Rect2(p + Vector2(-(n - q) - 1, q - n - 1), Vector2((n - q) * 2 + 3, 2)), Color(0.1, 0.05, 0.08, 0.8))
 		for q in n:
 			_kozel.draw_rect(Rect2(p + Vector2(-(n - 1 - q), q - n), Vector2((n - 1 - q) * 2 + 1, 1)), Color("f0a03c") if i == _hol else Color("f2ecdc"))
+
+func _folt(p: Vector2, rx: float, ry: float, c: Color) -> void:
+	for y in range(-int(ry), int(ry) + 1):
+		var w := roundf(rx * sqrt(maxf(0.0, 1.0 - pow(y / (ry + 0.5), 2.0))) + sin(y * 2.1 + p.x) * 1.2)
+		_kozel.draw_rect(Rect2(p.x - w, p.y + y, w * 2.0 + 1.0, 1), c)
+
+func _darab(p: Vector2, c: Color, a: Color) -> void:
+	for s in [[-4, -5, 9], [-3, -8, 16], [-2, -9, 19], [-1, -10, 20], [0, -9, 20], [1, -10, 19], [2, -8, 17], [3, -7, 13], [4, -4, 8]]:
+		_kozel.draw_rect(Rect2(p.round() + Vector2(s[1], s[0]), Vector2(s[2], 1)), c if s[0] < 3 else a)
+	for x in [-5, 0, 5]:
+		_kozel.draw_rect(Rect2(p.round() + Vector2(x, -2), Vector2(1, 4)), a)
 
 func _lep(ir: int) -> void:
 	for i in 3:
@@ -215,8 +233,8 @@ func _fut() -> void:
 	allj(nagyi)
 	allj(bluem)
 	await mond(apu, "i_v1", {"auto": 2.2})
-	await mond(anyu, "i_v2", {"auto": 1.4})
-	await var_(0.4)
+	await mond(bluem, "i_v2", {"auto": 1.8})
+	await var_(0.6)      # nem kap rögtön választ
 	create_tween().tween_property(_kozel, "modulate:a", 1.0, 0.6)
 	await var_(0.9)
 	var n := 0
@@ -225,12 +243,12 @@ func _fut() -> void:
 		_valaszt = true
 		var mit: String = await _kostol
 		sugo("")
-		_arny_tart(maxf(0.0, n * 0.13 - 0.1), 0.7)
+		_arny_tart(maxf(0.0, n * 0.1 - 0.12), 0.7)
 		create_tween().tween_property(_kozel, "self_modulate", Color(1.0 + n * 0.012, 1.0 - n * 0.006, 1.0 - n * 0.03), 0.8)
 		await _eszik(mit)
 		n += 1
 		if n <= VITA.size():
-			_arny_tart(n * 0.25, 1.6)
+			_arny_tart(n / float(VITA.size()), 1.6)
 			await mond(null, VITA[n - 1][0], {"hol": Vector2(VITA[n - 1][1], 34), "auto": 1.5})
 		_lep(1)
 		if n >= 6 and _ettek.values().min() > 0:
@@ -292,6 +310,6 @@ func _fut() -> void:
 	await var_(0.8)
 	vege.emit(null)
 
-# Amiről beszélnek, érthető (Virág, 2026-12-25): apu ma a saját műsorát, a forma-1-et akarja nézni otthon a tévében, pedig
-# a várat mindig ő építi Bluemmel; anyu napozni szeretne. Falatonként egy mondat jön be fölülről: apué balról, anyué jobbról.
-const VITA := [["i_v3", 150], ["i_v4", 300], ["i_v5", 150], ["i_v6", 300]]
+# Amiről beszélnek, érthető (Virág, 2026-12-25): apu haza akar menni a tévében a forma-1-et nézni; Bluem megkérdezi, ki épít
+# vele homokvárat, és azt kapja, hogy eleget vannak a strandon úgyis. Falatonként egy mondat jön be fölülről: apué balról, anyué jobbról.
+const VITA := [["i_v3", 150], ["i_v4", 150], ["i_v8", 150], ["i_v9", 300], ["i_v5", 150], ["i_v6", 300]]

@@ -34,7 +34,7 @@ func _ready() -> void:
 	Beall.hatterhang("csepp", -8.0)
 	Beall.hatterhang("eso", -22.0, true)
 	hely(362, 412, _huto, false, false, Vector2(388, 126))
-	rejtett(298, 342, _konyv, Rect2(294, 172, 40, 20))
+	rejtett(298, 342, _konyv, Rect2(294, 172, 40, 20), true)
 	hely(238, 290, _salata, false, false, Vector2(264, 152))
 	if "w_piros" in szavak:
 		rejtett(196, 211, func(): await mond(bluem, "h_labas"), Rect2(160, 126, 40, 22))
