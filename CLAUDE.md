@@ -53,6 +53,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - **Növények:** a határ fenyői a mérce: csipkés szél, több réteg, mögötte halványabb sor.
   - Ablakokban mindenütt legyenek meglepetések, és ami tud, mozogjon. Rejtett jutalom lehet, felirat és jelvény nélkül.
   - **Bleibe:** Bluem munkahelye kitalált telco. Szlogen: „Bleibe verbunden.”, változatai (KIND, OBEN, SATT), itt-ott ferdeangol „beliBE”. A tárgyak maradásra biztatnak. Időről időre kínos kötelező oktatás jön kitalált szereplőkkel; a pont, a konfetti és a kabala csak a cég tananyagáé, a játéké nem.
+  - **A céges szövegek mércéje a Sonka Ottó-modul** (Virág: „lehet, hogy gagyi, de pont ez a természetesség kell”): komoly arccal előadott, hétköznapi butaság, magyarázat és kikacsintás nélkül. A többi oktatás és felirat is ehhez igazodik.
 - A Plum Street Eleven külön, élő projekt (`kveleo-web/PaprikaCombat-Repo`). Ehhez a repóhoz nem nyúlsz, csak olvashatod.
 
 - A `docs/` lapjai (fejezetlapok, jegyzetek) munkajegyzetek Claude-nak, nem játékszöveg. A játékban a legtöbb dolog látványban és cselekvésben jelenik meg. A jegyzet abban segít, hogy a vizuál pontos legyen (például milyen cégér kerüljön egy boltra, mi legyen a keretben).
