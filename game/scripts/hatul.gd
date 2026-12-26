@@ -305,7 +305,7 @@ func _kinal() -> void:
 	var ki := Vector2(150, 200)
 	if _kinalt in [1, 3]:
 		# szemből: a szendvics már ott van a kezében, az ölében; onnan emeli fel
-		_kez.beallit(false, Vector2(333, 196), Vector2(376, 282), ki)
+		_kez.beallit(false, Vector2(329, 187), Vector2(350, 264), ki)
 		arc = _kep("nagyi")
 		var tw := create_tween().set_parallel()
 		tw.tween_property(arc, "modulate:a", 1.0, 0.25)

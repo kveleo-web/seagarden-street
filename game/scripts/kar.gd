@@ -3,6 +3,7 @@ extends Node2D
 # Nagyi karja a szendviccsel: a válltól a könyökön át a csuklóig egyben van, a kéz a mandzsettából jön ki.
 # Csak a kéz helyét kell mozgatni (hova); a könyök egy kicsit vele megy, a váll a testén marad.
 
+const MELY := Color("292347")
 const ALSO := Color("30294d")
 const KOZEP := Color("463e66")
 const FENY := Color("675d86")
@@ -64,11 +65,20 @@ func _draw() -> void:
 	var cs := _pont(CSUKLO)
 	var sz := [_pont(SZEL[0]), _pont(SZEL[1])]
 	var ko := (konyok + (hova - nyugalom) * 0.22).round()
-	var rk := 27.0 * vastag
-	# alap, azon belül a kar teste, a felső szélén egy fénycsík
-	draw_circle(vall, 25.0 * vastag, ALSO)
-	_szar(vall, ko, 25.0 * vastag, rk, ALSO)
+	var rk := 25.0 * vastag
+	var rv := 22.0 * vastag
+	var be := Vector2(2.0 if tukrozve else -2.0, 1.0)      # a törzs felőli oldal
+	# felkar: a vállból indul, a törzstől árnyék választja el, a fény a törzs felőli szélén végigfut rajta
+	draw_circle(vall + be, rv, MELY)
+	_szar(vall, ko, rv, rk, MELY, be)
+	draw_circle(vall, rv, ALSO)
+	_szar(vall, ko, rv, rk, ALSO)
 	draw_circle(ko, rk, ALSO)
+	var bf := Vector2(-1, 0)
+	draw_circle(vall + bf * rv * 0.3, rv * 0.7, KOZEP)
+	_szar(vall, ko, rv * 0.7, rk * 0.7, KOZEP, bf * rv * 0.3)
+	draw_circle(ko + bf * rk * 0.3, rk * 0.7, KOZEP)
+	# alkar: a könyöktől a mandzsettáig, a felkarral egy tömbben
 	var n := (ko - cs).normalized().orthogonal()
 	if n.y > 0.0:
 		n = -n                             # n fölfelé mutat
@@ -76,8 +86,7 @@ func _draw() -> void:
 	var f0: Vector2 = sz[0]
 	var f1: Vector2 = sz[0].lerp(sz[1], 0.62)
 	_negy(PackedVector2Array([f0, ko + n * (rk - 1.0), ko - n * rk * 0.2, f1]), KOZEP)
-	draw_circle(ko + n * rk * 0.38, rk * 0.6, KOZEP)
-	_negy(PackedVector2Array([f0, ko + n * (rk - 1.0), ko + n * (rk - 2.5), sz[0].lerp(sz[1], 0.16)]), FENY)
+	_negy(PackedVector2Array([f0, ko + n * (rk - 1.0), ko + n * (rk - 4.0), sz[0].lerp(sz[1], 0.16)]), FENY)
 	# a kardigán virágai a karral együtt mozognak
 	for v in [[0.22, 0.35], [0.45, -0.15], [0.62, 0.45], [0.82, 0.05], [0.95, -0.5]]:
 		var fel: Vector2 = sz[0].lerp(sz[1], 0.5).lerp(ko, v[0]) + n * lerpf(19.0, rk, v[0]) * v[1]

@@ -10,14 +10,14 @@ class_name Tancos
 const M := 144
 const TALP := 126
 const KOZ := 72
-const ALAP := {"t": 0.0, "hd": 0.0, "k1": 14.0, "a1": 24.0, "k2": 6.0, "a2": 20.0, "c1": 2.0, "l1": 0.0, "s1": 88.0, "c2": -3.0, "l2": -2.0, "s2": 88.0, "f": 0.0, "x": 0.0, "e": 0.0, "r": 0.0, "hf": 0.0}
+const ALAP := {"t": 0.0, "hd": 0.0, "k1": 5.0, "a1": 14.0, "k2": 1.0, "a2": 10.0, "c1": 2.0, "l1": 0.0, "s1": 88.0, "c2": -3.0, "l2": -2.0, "s2": 88.0, "f": 0.0, "x": 0.0, "e": 0.0, "r": 0.0, "hf": 0.0}
 
 # Hosszak és vastagságok képpontban; színek: [árnyék, alap, fény]
 const TANCOSNO := {"torzs": 23.0, "nyak": 5.0, "fej": 5.0, "comb": 22.0, "lab": 21.0, "lf": 8.5, "kar": 14.0, "alk": 13.0, "kez": 5.0,
 	"wt": [8.5, 6.6, 8.4], "wc": [8.0, 5.2], "wl": [5.4, 3.2], "wk": [3.8, 3.0], "haj": "konty", "szoknya": 0.0,
 	"bor": ["9a644c", "daa07c", "f0bba8"], "ruha": ["1e1520", "45303e", "644656"], "harisnya": ["a5739a", "d6929e", "f0bba8"], "cipo": ["d6929e", "f0bba8", "fff0d0"], "hajsz": ["2c241e", "43362a", "5a4938"]}
 const BLUEM := {"torzs": 14.5, "nyak": 3.0, "fej": 5.0, "comb": 11.0, "lab": 10.5, "lf": 5.5, "kar": 7.6, "alk": 7.0, "kez": 3.0,
-	"wt": [8.0, 6.8, 7.0], "wc": [5.0, 4.0], "wl": [4.0, 2.8], "wk": [3.2, 2.6], "haj": "copf", "szoknya": 0.55,
+	"wt": [8.0, 6.8, 7.0], "wc": [5.0, 4.0], "wl": [4.0, 2.8], "wk": [3.2, 2.6], "haj": "copf", "szoknya": 0.55, "ujj": 0.6,
 	"bor": ["9a644c", "daa07c", "e8b896"], "ruha": ["6e1a2c", "c23446", "dc5660"], "harisnya": ["9a644c", "daa07c", "e8b896"], "cipo": ["8e9c98", "d2d7cc", "fffbe6"], "hajsz": ["8c7a52", "b8a172", "d8c596"]}
 
 # Egy csontvázas figura a jelenetben; a talpa a csomópont helyén áll
@@ -67,7 +67,7 @@ static func csontok(p: Dictionary, a: Dictionary) -> Dictionary:
 	for k in q:
 		var n := String(k)
 		# szemből és hátulról a vállnak és a csípőnek is van szélessége
-		var z := 0.0 if n.length() < 2 or not n.right(1) in ["1", "2"] else (1.0 if n.right(1) == "1" else -1.0) * float(a.torzs) * (0.2 if n[0] in ["v", "k", "c", "u"] else 0.1)
+		var z := 0.0 if n.length() < 2 or not n.right(1) in ["1", "2"] else (1.0 if n.right(1) == "1" else -1.0) * float(a.torzs) * (0.17 if n[0] in ["v", "k", "c", "u"] else 0.1)
 		q[k] = Vector2(q[k].x * sx + z * melyseg, q[k].y)
 		var also: float = {"o1": 0.6, "o2": 0.6, "b1": 2.0, "b2": 2.0, "t1": 1.4, "t2": 1.4, "csipo": 3.0}.get(k, -999.0)
 		le = maxf(le, q[k].y + also)
@@ -113,6 +113,13 @@ static func kep(p: Dictionary, a: Dictionary) -> Image:
 		_tag(im, q["v" + o], q["ko" + o], a.wk[0], a.wk[1], b)
 		_tag(im, q["ko" + o], q["cs" + o], a.wk[1], float(a.wk[1]) * 0.8, b)
 		_tag(im, q["cs" + o], q["uj" + o], float(a.wk[1]) * 0.85, 1.2, b)
+		# ruhaujj: a válltól indul, a törzs színével, így a kar egybeér a testtel
+		var u: float = a.get("ujj", 0.0)
+		if u > 0.0:
+			var rs := _szinek(a, "ruha", tav)
+			_tag(im, q["v" + o], q["v" + o].lerp(q["ko" + o], minf(u, 1.0)), float(a.wk[0]) + 0.9, float(a.wk[1]) + 1.0, rs)
+			if u > 1.0:
+				_tag(im, q["ko" + o], q["ko" + o].lerp(q["cs" + o], u - 1.0), float(a.wk[1]) + 1.0, float(a.wk[1]) + 0.6, rs)
 	var lab := func(o: String, tav: bool):
 		var h := _szinek(a, "harisnya", tav)
 		var c := _szinek(a, "cipo", tav)
@@ -243,7 +250,7 @@ static func kever(a: Dictionary, b: Dictionary, u: float) -> Dictionary:
 	return k
 
 const ANYU := {"torzs": 23.0, "nyak": 4.6, "fej": 5.6, "comb": 21.0, "lab": 20.0, "lf": 8.0, "kar": 13.6, "alk": 12.4, "kez": 4.6,
-	"wt": [12.0, 10.4, 11.4], "wc": [10.0, 7.0], "wl": [6.8, 5.0], "wk": [5.6, 4.4], "haj": "bob", "szoknya": 0.0,
+	"wt": [12.0, 10.4, 11.4], "wc": [10.0, 7.0], "wl": [6.8, 5.0], "wk": [5.6, 4.4], "haj": "bob", "szoknya": 0.0, "ujj": 1.92,
 	"bor": ["9a644c", "daa07c", "e8b896"], "ruha": ["26384a", "2e4452", "3e5a6a"], "harisnya": ["222a3e", "2e3a54", "3e4c6a"], "cipo": ["8e9c98", "d2d7cc", "fffbe6"], "hajsz": ["8c7a52", "b8a172", "d8c596"]}
 
 const ALL := {"hd": 22.0}

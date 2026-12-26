@@ -135,10 +135,11 @@ function kep(A, F) {
     tag([Q[0], Q[1], [Q[2][0], Q[2][1] - .8 * s]], lw, C);
     if (!kis && !kid) { const [kx, ky] = Q[1]; if (get(kx - 1, ky + 1) === C[1]) for (let i = 0; i < 3; i++) if ([C[1]].includes(get(kx - 2 + i, ky + 2 - i * .4))) put(kx - 2 + i, ky + 2 - i * .4, C[0]); }
   };
-  const vall = far => { const v = A.v / 2; return far ? [v - .4, m.sh - 1] : [-v + .6, m.sh - .8]; };
+  // mindkét kar a vállból, a törzs oldalának közepéről lóg (Virág, 2026-12-26): a közeli a törzs előtt, a túlsó mögötte
+  const vall = far => { const v = A.v / 2; return D ? (far ? [v - .4, m.sh - 1] : [-v + .6, m.sh - .8]) : far ? [v * .22, m.sh - (kid ? 2.2 : 3)] : [-v * .2, m.sh - (kid ? 2.2 : 2.8)]; };
   const kw = (kid ? [5, 4.4, 4] : [6.6, 5.6, 4.8]).map(q => q * th);
   const arm = (sw, far, po) => {
-    const S = P(vall(far).map((q, i) => i ? q : far ? q - Math.max(0, -sw) * 5 : q + Math.max(0, sw) * 3)), a = po ? po[0] : sw, b = po ? po[1] : sw + .16 + Math.max(0, sw) * .45, U = m.up * M * s, V = m.fo * M * s;
+    const S = P(vall(far)), a = po ? po[0] : sw, b = po ? po[1] : sw + .16 + Math.max(0, sw) * .45, U = m.up * M * s, V = m.fo * M * s;
     const E = [S[0] + Math.sin(a) * U, S[1] + Math.cos(a) * U], w = [E[0] + Math.sin(b) * V, E[1] + Math.cos(b) * V], u = [Math.sin(b), Math.cos(b)], k = A.k;
     const C = far ? [k[0], k[0], k[1]] : [k[1], k[2], k[2]], B = A.dem ? [ARNY[0], ARNY[1], ARNY[2]] : far ? [SOT, BOR[0], BOR[1]] : [BOR[0], BOR[2], BOR[3]], hz = m.kez * s;
     // a kar árnyéka a ruhán, csak a ruhára esik
@@ -152,10 +153,10 @@ function kep(A, F) {
     else if (A.rov) { tag([E, w], [kw[1] * .8, kw[2] * .82], B); tag([S, [mix(S[0], E[0], .95), mix(S[1], E[1], .95)]], [kw[0], kw[1] * 1.12], C); }
     else { tag([S, E, w], kw, C); if (!kis) { const h = [w[0] - u[0] * 1.2, w[1] - u[1] * 1.2]; tag([h, w], [kw[2] + .4, kw[2] + .2], [C[0], C[0], C[1]], C); } }
   };
-  const lend = (A.lepes || 1) * .46, sw = walk ? -Math.cos(2 * PI * (p - .02)) * lend : 0;
+  const lend = (A.lepes || 1) * .4, sw = walk ? -Math.cos(2 * PI * (p - .02)) * lend : 0;
   let po = null, pf = null;
-  if (!walk && !A.ul) { po = [-.1, .1]; pf = [.1, .2]; }
-  if (F >= 18 && F < 24 && !A.ul && !A.dem) { const r = [.12, .4, .72, .95, 1, 1][F - 18]; po = [mix(-.1, 1.05, r), mix(.1, 1.45, r)]; }
+  if (!walk && !A.ul) { po = [-.05, .08]; pf = [0, .1]; }
+  if (F >= 18 && F < 24 && !A.ul && !A.dem) { const r = [.12, .4, .72, .95, 1, 1][F - 18]; po = [mix(-.05, 1.05, r), mix(.08, 1.45, r)]; }
   if (F >= 24 && !A.dem) { const t = (F - 24) / 4 * 2 * PI; po = [.42 + .07 * Math.sin(t), 1.28 + .16 * Math.cos(t)]; pf = [.3 - .06 * Math.sin(t), 1.2 - .12 * Math.cos(t)]; }
   if (A.ul) { pf = [.4, 1.5]; po = [[.35, 1.45], [.5, 2.05], [.75, 2.75]][F]; }
   if (A.telefon && F < 18) po = [.5, 2.75];      // a fülén a telefon

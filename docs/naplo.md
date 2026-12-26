@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — Tábori mozi, és a karok a vállból lógnak
+
+**Mit:** Új jelenet az óra és a szóló között: esős tábori délután, a színházteremből mozi lesz. A szobrász, a kézműves és a táncos gyerekek együtt ülnek, és kívülről fújják a film sorait; a harmadik délutánon Bluem a film hangja. Az egész játékban javítva a karok: minden kis figura (34 lap), a kantinban ülő Bluem, a csontvázas figurák (óra, szóló, tábor), nagyi és papa közelképe, és nagyi szendvicset nyújtó karja.
+**Miért:** Virág kérése: „ovizsaru sorait kívülről fújó kézműves foglalkozásos és szobrásztáboros gyerekek”, „a színházterem mozivászonnal mozivá alakul”; „a karok ne külön legyenek a testről… a vállon lógnak egyben”, „a nagy közeli figuráknak a legfeltűnőbb”.
+**Nyom:** `scripts/tabor.gd`, `jatek.gd`, `szovegek.gd` (`tb_*`), `tools/figurak.js` (`vall`), `scripts/tancos.gd` (`ujj`), `scripts/kar.gd`, `art/auto/nagyi_kozel.png`, `papa_kozel.png`. Új szabály a `CLAUDE.md`-ben és a `docs/kepi-irany.md`-ben.
+**Ellenőrzés:** A figuralapok ellenőrzője: nincs levált rész, a talp nem csúszik. Tizenhét jelenet script-hiba nélkül indul. Böngészőben végignézve: a tábor mindhárom délutánja és a vége, a kocsi közelképei, konyha, óra, nyaraló, bolt, kantin, folyosó. Nincs kipróbálva: kontroller, a hangok füllel, az angol szöveg a táborban, a teljes játék egyben.
+
 ## 2026-12-25 — Bleibe: adathalász-oktatás, előtte próbalevél
 
 - **Mit:** írás közben levél jön: „Sonka Ottó, b1eibe. Megérkezett a sonkája.” Két gomb: Átveszem, Jelentem. A szóköz, amivel a játékos épp ír, az Átveszem gombon van. Ez a cég próbalevele, és mindkét válasz után oktatás jön: Horgász Huba, Kattint Kati, egy kérdés, oklevél. A levelet így három oktatás szakítja félbe, az óra 9:41-től 10:51-ig megy.

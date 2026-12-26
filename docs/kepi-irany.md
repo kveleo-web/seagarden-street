@@ -15,7 +15,7 @@ Miből készült: Virág külső referenciáiból, meg abból, amit a játékban
 7. **Alak:** kicsi a térhez képest, egy tömb, egy tiszta sziluett. A fej és a váll nem szimmetrikus, a súly az egyik oldalon van. Árnyalaknak arca nincs.
 8. **Tárgy:** a nevén felismerhető, használt, van oka ott lenni.
 
-**Így ne (a visszaküldött hibákból):** túl nagy alak a keretéhez képest; háttérvonal, ami a fejből nő ki (ablakosztó, oszlop, ág); egyforma, ovális felhő; gömb alakú lomb; kocka alakú víztükör; levágott csukló; fogazott körvonal az ételen; felismerhetetlen tárgy; szomszéd felületre lógó folt.
+**Így ne (a visszaküldött hibákból):** túl nagy alak a keretéhez képest; háttérvonal, ami a fejből nő ki (ablakosztó, oszlop, ág); egyforma, ovális felhő; gömb alakú lomb; kocka alakú víztükör; levágott csukló; a törzs mellett külön csíkként lógó vagy a mellkasból induló kar; fogazott körvonal az ételen; felismerhetetlen tárgy; szomszéd felületre lógó folt.
 
 **Időről időre** (új jelenet előtt, és ha sok új kép gyűlt össze) az összes referenciát újra végig kell nézni egy lapon, mellé tenni a játék jeleneteit, és ami kilóg, azt igazítani.
 
