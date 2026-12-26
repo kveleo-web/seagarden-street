@@ -23,6 +23,8 @@ const ALAK := {
 	"bluem_37": ["res://art/fejezet1/bluem_37.tres", FELNOTT],
 	"apu_oreg": ["res://art/fejezet1/apu_oreg.tres", FELNOTT],
 	"nagyi_keret": ["res://art/fejezet1/nagyi_keret.tres", FELNOTT],
+	"gondnok": ["res://art/fejezet1/gondnok.tres", FELNOTT],
+	"vezeto": ["res://art/fejezet1/vezeto.tres", FELNOTT],
 	"vevo_a": ["res://art/fejezet1/vevo_a.tres", FELNOTT],
 	"neni": ["res://art/fejezet1/neni.tres", FELNOTT],
 	"vevo_b": ["res://art/fejezet1/vevo_b.tres", FELNOTT],

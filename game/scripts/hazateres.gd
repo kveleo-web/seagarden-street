@@ -1,7 +1,7 @@
 extends "res://scripts/haz.gd"
 # Ugyanaz a ház, évtizedekkel később (Virág, 2026-12-26). Bluem 30: kimondja, hogy Terrence-szel él. Senki nem felel rá.
 # Onnantól telik a ház: gyűlnek a babák és a piaci holmik, a házban, az udvaron és a nyitott fészerben; a két szülő öregszik.
-# Látogatások: 30 (nagyi járókerettel; Krampusz), 37 (nagyi már nincs), 41 (Dorka). Az okot szöveg nem mondja ki.
+# Látogatások: 30 (nagyi járókerettel; Krampusz; egész hétvége), 37 (nagyi már nincs; egy nap), 41 (Dorka; egy-két óra). Az okot szöveg nem mondja ki.
 
 const KIK := ["bluem_30", "bluem_37", "bluem_felnott"]
 const FIGURA := ["bluem_30", "bluem_37", "felnott"]
@@ -187,6 +187,7 @@ func _leulok() -> void:
 		await _szolal("apu_", "ht_b3", 1.6)
 		_volt["kesz"] = true
 	elif _ev == 2:
+		await _szolal("anyu", "ht_c0", 1.6)
 		await _szolal("anyu", "ht_c2", 1.8)
 		_viszi = 2
 		await var_(1.6)
@@ -194,6 +195,10 @@ func _leulok() -> void:
 		await var_(1.4)
 		_volt["kesz"] = true
 	await var_(0.8)
+	if _ev == 0:
+		await _ejszaka()
+	elif _ev == 1:
+		_estere()
 	_kozelit(1.0, Vector2(240, 135))
 	_ulo.queue_free()
 	_ulo = null
@@ -203,6 +208,41 @@ func _leulok() -> void:
 	allj(_bl)
 	_ul = false
 	sugo("sug_haz")
+
+# harmincévesen még ott alszik: este lesz, sötét, aztán reggel, és az ajtajából lép ki
+func _ejszaka() -> void:
+	_kozelit(1.0, Vector2(240, 135))
+	var nappal_ := _szint
+	var tw := create_tween().set_parallel()
+	tw.tween_property(_eg2, "modulate:a", 1.0, 2.2)
+	tw.tween_property(self, "_szint", nappal_ * 0.6, 2.2)
+	await tw.finished
+	await var_(1.0)
+	await _szolal("anyu", "ht_a6", 1.4)
+	_ulo.visible = false
+	for i in 2:
+		Beall.hang("kattan", -14.0, 0.7)
+		tw = create_tween().set_parallel()
+		tw.tween_property(self, "_szint:y" if i == 0 else "_szint:x", 0.05, 0.5)
+		tw.tween_method(func(v): _tvbe[1 - i] = v, 1.0, 0.0, 0.25)
+		await tw.finished
+		await var_(0.7)
+	_hangs[0].volume_db = -60.0
+	await get_tree().create_timer(2.4, false).timeout
+	tw = create_tween().set_parallel()
+	tw.tween_property(_eg2, "modulate:a", 0.0, 2.4)
+	tw.tween_property(self, "_szint", nappal_, 2.4)
+	tw.tween_method(func(v): _tvbe = [v, v], 0.0, 1.0, 2.4)
+	await tw.finished
+	await _szolal("anyu", "ht_a7", 1.4)
+
+# 37 évesen estig marad
+func _estere() -> void:
+	var tw := create_tween().set_parallel()
+	tw.tween_property(_eg2, "modulate:a", 1.0, 5.0)
+	tw.tween_property(self, "_szint", _szint * 0.8, 5.0)
+	await get_tree().create_timer(3.0, false).timeout
+	_szolal("anyu", "ht_b4", 1.5)
 
 func _kozelit(z: float, p: Vector2) -> void:
 	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)

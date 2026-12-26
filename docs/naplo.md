@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — Hétfő: az asztal; otthon egyre rövidebb időre
+
+**Mit:** Új jelenkori hétfő (`asztal.gd`): a Bleibénél nincs saját asztal, minden széknek van gazdája; a szatyorból kiültetett baba kap széket, bögrét, köszöntést. A látogatások rövidülnek: 30 évesen egész hétvége (este, éjszaka, reggel), 37 évesen egy nap, 41 évesen egy-két óra.
+**Miért:** Virág: a jelenkori hétfők szabadon kitalálhatók a céges valóságból; a látogatások a hétvégéről egy napra, majd egy-két órára rövidülnek.
+**Nyom:** `game/scripts/asztal.gd`, `hazateres.gd`; `art/fejezet3/iroda_ter.png`, `iroda_apro.png` (Pixelwright); figurák: `gondnok`, `vezeto`, `kollega_ul`. Próba: `#asztal`, `#asztal=babaval`, `#asztal=vissza`.
+**Ellenőrzés:** robot végigjátszotta, böngészőben megnézve. Az éjszaka-reggel átmenet csak robottal. Kontroller, telefon, hang nincs kipróbálva.
+
 ## 2026-12-26 — Bluem szobája; a ház, évtizedekkel később
 
 **Mit:** Új a szoba a középső szinten (`szobam.gd`) és a hazatérés 30, 37 és 41 évesen (`hazateres.gd`). Papa fotelja Bluem elköltözése előtt kiürül. Nagyi teltebb. Az antennánál szélesebb a tiszta sáv, az egér végig nyomva tartható.

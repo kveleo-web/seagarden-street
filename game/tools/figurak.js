@@ -67,6 +67,10 @@ for (const n of ['bluem_30', 'bluem_37', 'bluem_felnott']) ALAK[n + '_ul'] = { .
 ALAK.anyu_oreg_ul = { ...ALAK.anyu_ul, h: SZURKE, k: R('am', 0, 1, 2, 3), gorny: 4.5, mag: .95, has: 1.6, v: 12.4, d: 12 };
 ALAK.apu_oreg = { ...ALAK.apu_nyar, h: SZURKE, k: R('ut', 0, 0, 1, 2), rov: 0, gorny: 4.6, mag: .99, has: 3, d: 13.6 };
 ALAK.apu_oreg_ul = { ...ALAK.apu_oreg, ul: 1 };
+// a nyitott iroda (scripts/asztal.gd)
+ALAK.kollega_ul = { ...ALAK.kollega, ul: 1 };
+ALAK.gondnok = { haj: 'fiu', h: SZURKE, k: R('lsky', 0, 1, 2, 3), n: R('lsky', 0, 0, 1, 2), c: R('csizma', 0, 1, 2), v: 13.6, d: 12.8, c_: 12.4, has: 2.4, alja: 38, bajusz: 1, gorny: 2 };
+ALAK.vezeto = { haj: 'bob', h: BARNA, k: R('kod', 0, 1, 2, 4), n: R('belso', 0, 0, 1, 2), c: R('kruha', 0, 1, 2), v: 11.4, d: 9, c_: 11.6, alja: 37, t: .94, mag: 1.01 };
 ALAK.nagyi_keret = { ...ALAK.nagyi_nyar, rov: 0, k: R('bkabat', 0, 1, 2, 3), n: R('am', 0, 0, 1, 2), alja: 16, gorny: 8, rogy: 2, mag: .89, keret: 1 };
 
 function kep(A, F) {

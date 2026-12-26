@@ -1,0 +1,377 @@
+extends Jelenet
+# Hétfő a Bleibénél: nincs többé saját asztal (Virág, 2026-12-26: a jelenkori hétfőket szabadon lehet kitalálni).
+# Bluem az anyutól kapott szatyorral érkezik. Minden széknek van gazdája: kabát, növény. Bluem asztalához nem jár szék.
+# A szatyorból kiültetett baba viszont mindent megkap: széket, bögrét, köszöntést. Bluem a szatyron ül mellette.
+
+const TALP := 238.0
+const D_X := 658.0
+
+var babaval := false         # próbához: a baba már az asztalon
+var vissza := false          # próbához: a felmérőtől
+var bluem: AnimatedSprite2D
+var _apro: Texture2D = load("res://art/fejezet3/iroda_apro.png")
+var _kacat: Texture2D = load("res://art/haz/haz_kacat.png")
+var _babatex: Texture2D = load("res://art/haz/haz_babak.png")
+var _kollega: Sprite2D
+var _fulke: AnimatedSprite2D
+var _gond: AnimatedSprite2D
+var _ul: Sprite2D
+var _t := 0.0
+var _szabad_db := 1
+var _nezte := 0              # hányszor próbálta a saját asztalát
+var _szatyor := Vector2(-99, -99)      # ha letette
+var _baba := Vector2(-99, -99)
+var _szek := false
+var _bogre := false
+var _banan := true
+var _fulkes := 0
+var _kerdes := -1            # -1: nincs, 0..2: a kijelölt arc
+var _felelt := false
+var _este := 0.0
+var _pislog := 0.0
+var _kocsi := false
+signal _arc
+
+func _ready() -> void:
+	super._ready()
+	for i in 2:
+		var s := hatter(load("res://art/fejezet3/iroda_ter.png"), 1, -10)
+		s.region_enabled = true
+		s.region_rect = Rect2(i * 480, 0, 480, 270)
+		s.position.x += i * 480
+	Rajz.uj(self, -7, _hatul_rajz)
+	Rajz.uj(self, -4, _kozep_rajz)
+	Rajz.uj(self, 4, _elol_rajz)
+	Rajz.uj(ui, 5, _ui_rajz)
+	_kollega = Sprite2D.new()
+	_kollega.texture = load("res://art/haz/kollega_ul.png")
+	_kollega.hframes = 3
+	_kollega.position = Vector2(222, 218)
+	_kollega.offset = Vector2(0, -29)
+	_kollega.z_index = -5
+	_kollega.set_meta("mag", 46)
+	add_child(_kollega)
+	_fulke = figura("kollega_de", 767, 206, true)
+	_fulke.z_index = -8
+	_fulke.modulate = Color(0.62, 0.72, 0.84)
+	fenyforras([[Vector2(310, 40), 260.0, Color(1.0, 0.84, 0.62, 0.7)], [Vector2(690, 40), 260.0, Color(1.0, 0.84, 0.62, 0.7)]])
+	bluem = figura("felnott", 44, 204)
+	bluem.z_index = 2
+	kamerat(1.0, 135.0, bluem, 960)
+	Beall.hatterhang("zsongas", -20.0)
+	_menet()
+
+func _menet() -> void:
+	if babaval:
+		_nezte = 1
+	if vissza:
+		bluem.position = Vector2(728, TALP)
+		kamera.reset_smoothing()
+		_szek = true
+		_bogre = true
+		_szabad_db = 0
+		_szatyor = Vector2(716, TALP)
+		_baba = Vector2(633, 201)
+		await _leul()
+		await _felmeres()
+		await _estig()
+		vege.emit(true)
+		return
+	var tw := create_tween()
+	tw.tween_property(bluem, "position:y", TALP, 0.9)
+	bluem.play("walk")
+	await tw.finished
+	await setal(bluem, 96, 36)
+	await _app("as_on")
+	targy(206, 262, _elso, Rect2(188, 158, 62, 60), Vector2(222, 158))
+	targy(318, 382, _kabat, Rect2(326, 166, 44, 52), Vector2(350, 172))
+	targy(462, 520, _noveny, Rect2(466, 146, 44, 72), Vector2(490, 146))
+	targy(606, 716, _sajat, Rect2(608, 146, 100, 72), Vector2(D_X, 142))
+	targy(738, 800, _telefonos, Rect2(738, 72, 58, 140), Vector2(767, 90))
+	targy(856, 940, _gyumolcs, Rect2(884, 126, 44, 28), Vector2(906, 132), true)
+	targy(100, 156, func(): Beall.hang("kattan", -14.0, 0.7), Rect2(100, 152, 56, 46), Vector2(128, 162))
+	iranyit(bluem, 30, 936, 50)
+	sugo("sug_szobam")
+
+func _app(kulcs: String) -> void:      # a telefonja szól
+	Beall.hang("ding", -12.0, 1.4)
+	await mond(null, kulcs, {"hol": Vector2(240, 56), "auto": 2.2})
+
+func _elso() -> void:
+	bluem.flip_h = bluem.position.x > 222.0
+	_kollega.frame = 1
+	await mond(_kollega, "as_a1", {"auto": 1.4})
+	_kollega.frame = 0
+
+func _kabat() -> void:
+	bluem.flip_h = bluem.position.x > 350.0
+	bluem.play("nyul")
+	await var_(0.5)
+	_kollega.frame = 2
+	await mond(_kollega, "as_a2", {"auto": 1.2})
+	allj(bluem)
+	bluem.flip_h = true
+	await var_(0.8)
+	await mond(_kollega, "as_a3", {"auto": 1.5})
+	_kollega.frame = 0
+
+func _noveny() -> void:
+	bluem.flip_h = bluem.position.x > 490.0
+	await mond(null, "as_c", {"hol": Vector2(240, 150), "auto": 2.0})
+
+func _telefonos() -> void:
+	await mond(_fulke, "as_f1" if _fulkes == 0 else "as_f2", {"auto": 1.0})
+	_fulkes += 1
+
+func _gyumolcs() -> void:
+	bluem.flip_h = false
+	bluem.play("nyul")
+	await var_(0.6)
+	_banan = false
+	Beall.hang("kattan", -20.0, 1.4)
+	await var_(0.5)
+	allj(bluem)
+
+func _sajat() -> void:
+	_nezte += 1
+	if _nezte == 1:
+		bluem.flip_h = bluem.position.x > D_X
+		await var_(0.7)
+		await _app("as_d")
+		return
+	helyek.clear()
+	sugo("")
+	await _kiultet()
+
+# leteszi a szatyrot, és a babát az asztalra ülteti
+func _kiultet() -> void:
+	await setal(bluem, 690, 36)
+	bluem.flip_h = true
+	await var_(0.4)
+	_szatyor = Vector2(716, TALP)
+	Beall.hang("dobban", -16.0, 1.2)
+	await var_(0.8)
+	bluem.play("nyul")
+	await var_(0.5)
+	_baba = Vector2(660, 179)
+	Beall.hang("lepes", -20.0, 1.3)
+	await var_(1.0)
+	allj(bluem)
+	elenged()
+	await var_(1.2)
+	_szabad_db = 0
+	Beall.hang("ding", -12.0, 1.7)
+	await var_(1.6)
+	await _gondnok()
+	await _vezeto()
+	await _leul()
+	await _felmeres()
+	await _estig()
+	vege.emit(true)
+
+func _gondnok() -> void:
+	_gond = figura("gondnok", bluem.position.x + 280, TALP + 4, true)
+	_gond.z_index = 2
+	_kocsi = true
+	setal(bluem, 728, 30)      # félreáll
+	await setal(_gond, 668, 52)
+	bluem.flip_h = true
+	await mond(_gond, "as_g1", {"auto": 1.4})
+	_szek = true
+	Beall.hang("dobban", -14.0, 1.1)
+	await var_(0.9)
+	await mond(_gond, "as_g2", {"auto": 1.4})
+	await var_(1.0)
+	_gond.play("nyul")
+	await var_(0.7)
+	_baba = Vector2(633, 201)
+	Beall.hang("lepes", -18.0, 1.3)
+	await var_(0.6)
+	allj(_gond)
+	await mond(_gond, "as_g3", {"auto": 1.4})
+	_el(_gond, 460.0)
+
+func _el(f: AnimatedSprite2D, x: float) -> void:
+	await setal(f, x, 46)
+	var tw := create_tween()
+	tw.tween_property(f, "modulate:a", 0.0, 0.4)
+	await tw.finished
+	if f == _gond:
+		_kocsi = false
+		_gond = null
+	_figurak.erase(f)
+	f.queue_free()
+
+func _vezeto() -> void:
+	await var_(1.6)
+	var v := figura("vezeto", 420, TALP + 2)
+	v.z_index = 2
+	v.modulate.a = 0.0
+	create_tween().tween_property(v, "modulate:a", 1.0, 0.4)
+	await setal(v, 604, 48)
+	await mond(v, "as_v1", {"auto": 1.5})
+	await get_tree().create_timer(1.8, false).timeout      # vár a válaszra
+	await mond(v, "as_v2", {"auto": 1.8})
+	v.play("nyul")
+	await var_(0.6)
+	_bogre = true
+	Beall.hang("koppan", -14.0, 1.3)
+	await var_(0.5)
+	allj(v)
+	await mond(v, "as_v3", {"auto": 1.8})
+	_el(v, 440.0)
+
+# Bluemnek a szatyor marad
+func _leul() -> void:
+	await var_(1.0)
+	await setal(bluem, 716, 26)
+	bluem.visible = false
+	_ul = Sprite2D.new()
+	_ul.texture = load("res://art/haz/bluem_felnott_ul.png")
+	_ul.hframes = 3
+	_ul.flip_h = true
+	_ul.position = Vector2(712, TALP)
+	_ul.offset = Vector2(0, -29)
+	_ul.z_index = 5
+	add_child(_ul)
+	Beall.hang("lepes", -14.0, 0.7)
+	await var_(1.8)
+
+func _felmeres() -> void:
+	Beall.hang("ding", -12.0, 1.4)
+	_kerdes = 1
+	sugo("sug_arc")
+	await _arc
+	_felelt = true
+	sugo("")
+	Beall.hang("csippan", -14.0, 1.2)
+	await get_tree().create_timer(3.2, false).timeout
+	_kerdes = -1
+
+func _estig() -> void:
+	await var_(0.8)
+	var tw := create_tween()
+	tw.tween_property(self, "_este", 1.0, 2.6)
+	await tw.finished
+	_ul.visible = false
+	_kollega.visible = false
+	_szatyor = Vector2(-99, -99)
+	Beall.hatterhang("", 0, true)
+	Beall.hang("kattan", -14.0, 0.7)
+	await get_tree().create_timer(2.6, false).timeout
+	_pislog = 0.18
+	await get_tree().create_timer(2.4, false).timeout
+
+func _unhandled_input(e: InputEvent) -> void:
+	if _kerdes >= 0 and not _felelt:
+		if e.is_action_pressed("balra"):
+			_kerdes = maxi(_kerdes - 1, 0)
+		elif e.is_action_pressed("jobbra"):
+			_kerdes = mini(_kerdes + 1, 2)
+		elif e.is_action_pressed("ok"):
+			_arc.emit()
+		elif e is InputEventMouse:
+			for i in 3:
+				if _archely(i).grow(4).has_point(e.position):
+					_kerdes = i
+					if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+						_arc.emit()
+		get_viewport().set_input_as_handled()
+		return
+	super._unhandled_input(e)
+
+func _process(dt: float) -> void:
+	super._process(dt)
+	_t += dt
+	_pislog = maxf(0.0, _pislog - dt)
+
+# --- rajz ---
+func _dolog(r: Rajz, k: int, x: float, y: float, bal := false) -> void:
+	r.draw_set_transform(Vector2(x, y).round(), 0.0, Vector2(-1 if bal else 1, 1))
+	r.draw_texture_rect_region(_apro, Rect2(-20, -48, 40, 48), Rect2(k * 40, 0, 40, 48))
+	r.draw_set_transform(Vector2.ZERO)
+
+func _hatul_rajz(r: Rajz) -> void:
+	# a kijelző
+	var c := Beall.t("as_cim")
+	Iras.rajzol(r, c, Vector2(roundf(128 - Iras.szeles(c) / 2.0), 61), Color("22283e"))
+	var n := str(_szabad_db)
+	Iras.rajzol(r, n, Vector2(roundf(128 - Iras.szeles(n, 2) / 2.0), 78), Color("f8b85a") if _szabad_db > 0 else Color("dc5660"), 2)
+	# az üvegfülke elölről: csillanás
+	for i in 3:
+		r.p(748 + i * 5, 84 + i * 16, 2, 26, Color(0.8, 0.95, 0.95, 0.14))
+	r.p(764, 72, 1, 140, Color("26222e"))
+
+func _kozep_rajz(r: Rajz) -> void:
+	_dolog(r, 0, 218, 218)
+	_dolog(r, 1, 350, 218)
+	_dolog(r, 0, 490, 218)
+	_dolog(r, 2, 492, 203)
+	r.p(500, 190, 14, 9, Color("ece6da"))      # a cetli a növényen
+	r.p(502, 192, 10, 1, Color("7c8094"))
+	r.p(502, 194, 8, 1, Color("7c8094"))
+	r.p(502, 196, 5, 1, Color("c23446"))
+	_dolog(r, 5, 906, 151)
+	if not _banan:
+		r.p(888, 131, 36, 9, Color("4aa4aa"))
+	if _szek:
+		_dolog(r, 0, 632, 220)
+	if _bogre:
+		_dolog(r, 3, 644, 179)
+	if _baba.x > 0.0:
+		r.draw_texture_rect_region(_babatex, Rect2(_baba.x - 7, _baba.y - 19, 14, 20), Rect2(56 + (14 if _pislog > 0.0 or fposmod(_t, 6.0) < 0.12 and _este < 0.1 else 0), 0, 14, 20))
+
+func _batyu(r: Rajz, x: float, y: float) -> void:
+	if _baba.x < 0.0:      # a baba feje kilóg
+		r.draw_texture_rect_region(_babatex, Rect2(roundf(x) - 6, roundf(y) - 26, 14, 12), Rect2(56, 0, 14, 12))
+	r.draw_texture_rect_region(_kacat, Rect2(roundf(x) - 12, roundf(y) - 24, 24, 24), Rect2(48, 0, 24, 24))
+
+func _elol_rajz(r: Rajz) -> void:
+	if _szatyor.x > 0.0:
+		_batyu(r, _szatyor.x, _szatyor.y)
+	elif bluem and bluem.visible and _este < 1.0:
+		_batyu(r, bluem.position.x + (-9 if bluem.flip_h else 9), bluem.position.y - 4)
+	if _kocsi and _gond:
+		var b := _gond.flip_h
+		r.draw_set_transform(Vector2(_gond.position.x + (-24 if b else 24), _gond.position.y).round(), 0.0, Vector2(-1 if b else 1, 1))
+		r.draw_texture_rect_region(_apro, Rect2(-20, -48, 40, 48), Rect2(160, 0, 40, 48))
+		if not _szek:
+			r.draw_texture_rect_region(_apro, Rect2(-14, -70, 40, 48), Rect2(0, 0, 40, 48))
+		r.draw_set_transform(Vector2.ZERO)
+
+func _archely(i: int) -> Rect2:
+	return Rect2(240 - 42 + i * 32, 62, 20, 20)
+
+func _ui_rajz(r: Rajz) -> void:
+	if _este > 0.0:
+		r.p(0, 0, 480, 270, Color(0.03, 0.04, 0.1, 0.72 * _este))
+		if _este >= 1.0 and kamera:      # a kijelző fénye marad a babán
+			var p := kepernyo(_baba)
+			for q in [[34, 0.05], [24, 0.06], [15, 0.08]]:
+				r.draw_circle(p - Vector2(0, 10), q[0], Color(0.98, 0.72, 0.36, q[1]))
+	if _kerdes < 0:
+		return
+	r.p(150, 26, 180, 66, Color("ece6da"))
+	r.p(150, 26, 180, 12, Color("e08a2a"))
+	Iras.rajzol(r, "Bleibe", Vector2(156, 26), Color("22283e"))
+	var s := Beall.t("as_kosz" if _felelt else "as_k")
+	if _felelt:
+		var sor := s.split("! ")
+		for i in sor.size():
+			var m: String = sor[i] + ("!" if i == 0 else "")
+			Iras.rajzol(r, m, Vector2(roundf(240 - Iras.szeles(m) / 2.0), 48 + i * 14), Color("22283e"))
+		return
+	Iras.rajzol(r, s, Vector2(roundf(240 - Iras.szeles(s) / 2.0), 42), Color("22283e"))
+	for i in 3:
+		var h := _archely(i)
+		var c := h.get_center()
+		if i == _kerdes:
+			r.p(h.position.x - 2, h.position.y - 2, 24, 24, Color("e08a2a"))
+		r.p(h.position.x, h.position.y, 20, 20, Color("f8d890"))
+		r.p(c.x - 4, c.y - 4, 2, 3, Color("22283e"))
+		r.p(c.x + 2, c.y - 4, 2, 3, Color("22283e"))
+		r.p(c.x - 4, c.y + 3, 8, 1, Color("22283e"))
+		if i != 1:
+			var y := 2 if i == 2 else 4
+			r.p(c.x - 5, c.y + y, 1, 1, Color("22283e"))
+			r.p(c.x + 4, c.y + y, 1, 1, Color("22283e"))
