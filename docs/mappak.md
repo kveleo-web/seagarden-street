@@ -43,7 +43,7 @@
 - `game/tools/kontur_nelkul.py`: a `lagyit.py` után fut, és teljesen kiveszi a körvonalat.
 - `game/tools/figurak.js` + `game/tools/figura_lapok.py`: az összes figura (kicsi, nagy, ülő, létrán mászó, démonból emberré váló) rajzolása és lapokra vágása (`node tools/figurak.js /tmp/f.json && python3 tools/figura_lapok.py /tmp/f.json`).
 - `game/art/bolt/`, `game/scripts/bolt.gd`, `krem.gd`: a BOMIDO belül és a krém elkenése.
-- `game/art/intermezzo/`, `game/scripts/lift.gd`, `halasbode.gd`, `folyoso.gd`: az 1987-es közjáték és a kerete.
+- `game/art/intermezzo/`, `game/scripts/lift.gd`, `halasbode.gd`, `folyoso.gd`: az 1987-es közjáték és a kerete. A lift belseje közelről `lift_bent.png`, a hozzá való nagy alakok `art/fejezet1/*_kozel.png` (`tools/figurak.js`).
 - `docs/csaladi-dinamika-javaslat.md`: javaslat a családi dinamikához. `docs/kepi-irany.md`: a képi irány az egész játékhoz, Virág referenciái alapján. `game/shaders/ellenfeny.gdshader`: ellenfény a halasbódénál.
 - `game/art/fejezet1/konyha_lampa.png`: a konyha háttere, `konyha_elol.png`: a sötét előtér. `game/shaders/falarnyek.gdshader`: a falra vetülő árnyék.
 - `game/scripts/uborka.gd`: a tányér a konyhaasztalon. `game/scripts/tocsa.gd`: tócsák.

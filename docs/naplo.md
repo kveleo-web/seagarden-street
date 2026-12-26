@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 – Régi jelenetek csiszolása: lift, nyaraló, közös fények
+- **Mit:** A liftben a tömeg közelről saját, nagy méretű figurákból áll (eddig a kicsik voltak kétszeresre nagyítva), új fülkével: tükör a hátakkal, gombtábla, terhelési tábla, letépett sarkú hirdetmény, matrica. A piros gomb egy pillanatra megállítja a liftet. Nagy felület köré nem kerül udvar, csak fénypont. A szélek sötétítő pöttyei halványabbak, így nem ütnek át a figurákon. Anyu árnyéka a nyaralóban halkabb, csak a bántó mondatnál erősödik meg. A súgósor vékony sötét peremet kapott.
+- **Miért:** Virág: „Csiszold a régieket”. Egymás mellé téve a lift maradt el a legjobban a lakás és a ház mögött.
+- **Nyom:** `lift.gd`, `art/intermezzo/lift_bent.png`, `tools/figurak.js` (`_kozel` alakok), `jelzo.gd`, `piszka.gd`, `shaders/legkor.gdshader`, `nyaralo.gd`, `jelenet.gd`.
+- **Ellenőrzés:** figuralap-ellenőrző, betöltési próba, robotok, böngészős képek.
+
 ## 2026-12-26 — Bluem a nagyszoba galériáján alszik
 
 **Mit:** az ágy és az ágyra tett doboz a nagyszoba galériájára került (`lakas.gd`, `art/lakas/lakas.png`). A kisszoba galériáján párnák, a távcső és a szintetizátor helye van.

@@ -34,7 +34,7 @@ func _ready() -> void:
 	Rajz.uj(self, -9, _to_rajz)
 	Rajz.uj(self, -8, _elo_rajz)
 	_arny = falarnyek({"demon": 0.0})
-	_arny.modulate.a = 0.75
+	_arny.modulate.a = 0.5
 	anyu = figura("anyu_nyar_nagy", 112, TALP)
 	ute = figura("ute", 62, TALP - 4)
 	uwe = figura("uwe", 292, TALP - 6)
@@ -439,6 +439,7 @@ func _indulas() -> void:
 	await mond_szoveg(bluem, valasz[2], {"auto": 1.0})
 	await var_(0.8)
 	# bármi lett belőle, erre is van mondat
+	create_tween().tween_property(_arny, "modulate:a", 0.8, 1.2)
 	demon(_arny, 1.0, 2.2, 2.4)
 	kovetkezo_arny(2.0, 0.9)
 	await mond(anyu, ["n_r0", "n_r1", "n_r2", "n_r3", "n_r4"][int(valasz[1]) + 1])

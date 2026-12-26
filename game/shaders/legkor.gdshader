@@ -27,7 +27,7 @@ void fragment() {
 	vec4 ki = vec4(0.0);
 	float s = smoothstep(0.55, 1.35, length((p - feny) / sugar)) * sotet;
 	s = max(s, (1.0 - smoothstep(bal - 50.0, bal, p.x)) * 0.8);
-	if (s > k * 0.999) ki = vec4(szin.rgb, 0.42);
+	if (s > k * 0.999) ki = vec4(szin.rgb, mix(0.13, 0.42, smoothstep(0.06, 0.42, s)));      // a ritka pötty halvány, hogy a figurán ne üssön át
 	if (kod_ero > 0.0) {
 		float m = smoothstep(kod.x, mix(kod.x, kod.y, 0.6), p.y) * (1.0 - smoothstep(kod.y, kod.y + 14.0, p.y));
 		float n = zaj(vec2(p.x / 46.0 - TIME * 0.09, p.y / 9.0 + TIME * 0.03)) * 0.65 + zaj(vec2(p.x / 17.0 + TIME * 0.06, p.y / 5.0)) * 0.35;

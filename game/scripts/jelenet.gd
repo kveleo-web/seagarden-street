@@ -415,6 +415,8 @@ func _sugo_rajz() -> void:
 	var a := Color(0.05, 0.04, 0.06, 0.8 * _sugo_a)
 	if _sugo_kulcs == "sug_kinal":      # a világos fólia fölött is olvasható
 		_sugo.draw_rect(Rect2(480 - w - 13, 252, w + 13, 15), Color(0.05, 0.04, 0.08, 0.75 * _sugo_a))
+	for d in [Vector2(-1, 0), Vector2(1, 0), Vector2(0, -1), Vector2(0, 1)]:      # vékony sötét perem: homokon, füvön is olvasható
+		Iras.rajzol(_sugo, _sugo_szoveg, Vector2(480 - w - 8, 256) + d, a)
 	Iras.rajzol(_sugo, _sugo_szoveg, Vector2(480 - w - 8, 256), c, 1, a)
 
 # --- játékos-irányítás ---

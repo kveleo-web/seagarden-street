@@ -50,7 +50,7 @@ static var _udvar := {}
 const BAYER := [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 const PEREM := 6
 static func aura(n: CanvasItem, ter: Rect2, rajta: bool, a: float, t: float) -> void:
-	if ter.size.x * ter.size.y > 6200.0 and minf(ter.size.x, ter.size.y) > 50.0:      # nagy felület köré nem kell keret: csak a fénypont kap udvart
+	if ter.size.x * ter.size.y > 3400.0:      # nagy felület köré nem kell keret: csak a fénypont kap udvart
 		return
 	var m := Vector2i(clampi(int(ter.size.x), 8, 96), clampi(int(ter.size.y), 8, 140))
 	m = Vector2i(m.x + m.x % 2, m.y + m.y % 2)

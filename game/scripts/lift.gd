@@ -234,6 +234,14 @@ func _apro() -> void:
 				_gomb[i] = true
 				break
 		Beall.hang("csippan", -16.0, 1.5), 0.3)
+	_piszka.be(Rect2(399, 161, 10, 10), func():      # a piros gomb: a lift megáll, a fény lejjebb megy; aztán megy tovább, mintha mi sem történt volna
+		Beall.hang("kattan", -8.0, 0.6)
+		var tw := create_tween()
+		tw.tween_property(self, "_emel", 0.0, 0.5)
+		tw.parallel().tween_property(_meleg, "color", Color(0.62, 0.62, 0.74), 0.5)
+		tw.tween_interval(2.0)
+		tw.tween_property(self, "_emel", 100.0, 1.2)
+		tw.parallel().tween_property(_meleg, "color", Color.WHITE, 0.8), 6.0)
 	_piszka.be(Rect2(176, 56, 60, 44), func():
 		_para = 1.0
 		Beall.hang("eso", -14.0, 0.8)
