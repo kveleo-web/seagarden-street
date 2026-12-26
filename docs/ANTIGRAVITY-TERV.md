@@ -101,13 +101,24 @@ Virág visszajelzései és a `docs/kepi-irany.md` vizuális elvei alapján a tel
   - Apró környezeti történetkapcsok: elázott, kikötött kóbor kutya a `FLIDA` ablak előtt; magányos gyerek-sziluett és pára-tenyérnyom az óvodai ablakban; Badacsonyban ellenfényes naplemente és szóló homokvár katicával.
 - **Bleibe vállalati humor és 16. emlék-ikon (`src/minigames.js`):** `BLEIBE VERBUNDEN` poszter, `BLEIBE SATT` kantin, magától játszó `BLEIBE KIND` csocsószoba, és játszható **Bleibe Akadémia** kötelező oktatás (Sonka Ottó & Compli Andi → `b1eibe.hu` adathalászat / Horgász Huba → Lángos Lajos tűzvédelem → **Bubi** oklevél a `ham` emlék-ikonnal).
 
+## 2c. v10 — Alapjaiból újragondolt natív 320×180 változat
+
+A v9 elutasítása után teljes újragondolás készült a főág jegyzeteihez (`origin/claude/jegyzet-dontesek-naplo`, `docs/PROJEKT.md`, `docs/kepi-irany.md`, `docs/fejezetek/00..06`, `docs/csaladi-dinamika-javaslat.md`, `.claude/skills/krindzs-kritikus/SKILL.md`) igazítva, saját hangon és két új összekötő mechanikával:
+
+- **Natív `320×180` festői pixelart (`tools/render_art.py`):** 25 jelenet-/előtérréteg és 12 `3/4`-es sprite lap, fekete kontúr és globális zajpöttyök nélkül, mély indigó/szilva árnyékokkal, egyfényforrásos meleg ragyogással (`warm_pool`), ágas fákkal, lapos felhősávokkal és szigorúan ablakba vágott felhőkkel/esővel.
+- **Anti-cringe (`krindzs-kritikus`):** nulla állandó HUD-sáv, nulla `+` célkereszt, nulla emlék-csík, nulla pontszám/XP/szikra/kombó. A konfetti, a „Szintet léptél” és **Bubi** kizárólag a Bleibe Akadémia halottkomoly céges tananyagaiban él (`src/bleibe.js`, *we beliBE in you*).
+- **Két saját összekötő mechanika:**
+  1. **`A fogyó félmondatok` (`state.swallowed`):** a gyerekkori elhallgatott pillanatok később láthatóan elhalványítják, összehúzzák vagy eltüntetik a határozott félmondat-válaszokat a `nyaralo`, a `nemet` és a `level` jelenetekben.
+  2. **`A saját árnyék` (`state.drawing`):** a használt holland gép 3 lemeze közül a `RAJZ.PRG` valódi `32×24`-es 5 színű rajzprogram; a játékos pontos rajza bekeretezve lóg a záró `este_otthon.png` falán, miközben Terrence teát tölt, és Bluem saját, szarvtalan árnyéka szinkronban mozog vele.
+- **Teljes ív (`src/ch1.js`, `src/intermezzo.js`, `src/ch2.js`, `src/ch3.js`, `src/dancer.js`, `src/bleibe.js`, `src/audio.js`, `src/engine.js`):** Kantin (előtéri asztal + kerek uborkaszeletek + FranChia match-cut) → `FranChia` hátul (←/→ nézelődés, letörölhető párás bal ablak, Kossuth rádió, szendvics) → görgethető `FLIDA` (`480×180`, ázott kóbor kutya, Szócetlik, 6 egyforma tégely, őr) → Óvoda udvar (hátulnézeti rakétamászás, ablakban álló gyerek, sarki néni) + Óvoda + Konyha (mindig lejátszódik, falhoz állított szarvas anyaárnyék) → `BOMIDO` (pult mögötti eladó, krém-eldörzsölés) → Lift + ellenfényes `halasbode` (hosszú stégárnyékok, kóstoló) + cellás `homokvar` (200 oszlopos homok + katica) + `folyoso` (tükörkép) → `nyaralo` (fogyó félmondat) → `puszta` (ugrós póni + fekete puli) → `nemet` hívás → `level` (3× Bleibe Akadémia, `ablak_tenger` délibáb, 6 felálló kolléga) → `tanc` (csontváz-táncosok, vágott tükörkép, Anyu az ajtóban) → `fius` (valódi `80×52` 5 színű CRT platformer → éjszakai kocsiablak háztetőkkel) → `tabor` & `szolo` (szöveges hint nélküli sötétítés, filmkép, 10→26 éves Bluem hajszín-idővonal a balett-árnyék előtt) → `gep` & `este_otthon`.
+- **Tipográfia és buborékok (`src/engine.js`):** pont nélküli `ı` az `í`-hez, lejjebb húzott magyar ékezetek, 2 px magas dupla ékezet (`ő`/`ű`), `&`/`_` karakterek, a beszélő feje fölé rögzített szövegbuborékok és az ablakkeretre vágott eső.
+- **14 pontos jelenetválasztó és kétnyelvűség (`src/main.js`, `src/text.js`):** `HU / EN` váltó, szünetmenü (`Esc`), eljárási `torna` és `szolo` WebAudio zene.
+
 ## 3. Újraépítés
 
 ```bash
-python3 tools/paint_scenes.py
-python3 tools/draw_sprites.py
+python3 tools/render_art.py
 python3 tools/build_singlefile.py
 ```
 
-A kész, külső függőség nélküli játék: `dist/index.html`.
-
+A kész, külső függőség nélküli játék: `dist/index.html` (`468,7 KB`). A vizuális ellenőrző szkript: `tools/verify_v10.py`.

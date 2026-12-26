@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bundle Sea Garden ES modules and all 480x270 pixel-art PNGs into dist/index.html.
+"""Bundle Sea Garden v10 ES modules and all 320x180 pixel-art PNGs into dist/index.html.
 
 Zero external dependencies: embeds base64 PNG data URIs into window.__SG_ASSETS__.
 """
@@ -15,18 +15,18 @@ SRC = os.path.join(ROOT, "src")
 OUT_DIR = os.path.join(ROOT, "dist")
 
 SCENES = [
-    "title_street", "lakas", "lakas_este", "utca_plaza", "utca_plaza_fg",
-    "utca_flida_echo", "iroda", "iroda_fg", "kantin", "kantin_asztal", "dacia_belul", "auto_taj", "dacia_1300",
-    "flida", "ovi_kint", "ovi", "konyha", "bomido_belul", "lift", "badacsony",
-    "nappali_1994", "kisvaros_1994", "tancstudio", "masik_varos", "feher_szoba",
+    "title", "kantin", "auto_hatul", "auto_oldal_fg", "flida", "ovi_kint", "ovi", "konyha",
+    "bomido", "bomido_counter_fg", "lift", "halasbode", "homokvar", "folyoso", "nyaralo",
+    "puszta", "iroda", "iroda_elol", "ablak_tenger", "ora_terem", "ora_ajto_fg", "fius_szoba",
+    "tabor_terem", "holland_gep", "este_otthon",
 ]
 SPRITES = [
-    "bluem_felnott", "bluem_ul", "bluem_ovis", "bluem_kamasz", "anyu", "or", "or_arny",
-    "ovono", "ovisok", "kollegak", "terrence",
+    "bluem_felnott", "bluem_ovis", "bluem_kamasz", "anyu", "or", "ovono",
+    "ovisok", "elado", "terrence", "strand", "nyaralo_csalad", "poni",
 ]
 MODULES = [
-    "text.js", "audio.js", "engine.js", "timing.js",
-    "fullscreen.js", "minigames.js", "scenes.js", "chapters23.js", "main.js",
+    "text.js", "audio.js", "engine.js", "dancer.js", "bleibe.js",
+    "ch1.js", "intermezzo.js", "ch2.js", "ch3.js", "main.js",
 ]
 
 
