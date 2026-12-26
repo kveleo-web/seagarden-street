@@ -2,7 +2,7 @@ extends Node
 # A demó gyökere: címkép, menü, szünet, és az 1. fejezet sorrendje.
 # kantin -> átcsúszás -> hátul az autóban -> a határ -> FLIDA -> az ovi előtt -> ovi -> otthon -> ma, a plázában (és a boltban)
 # -> intermezzo: lift, halasbódé 1987 (a végén a homokvár), folyosó
-# -> 2. fejezet: német telefon, nyaraló, puszta, a hívás -> 3. fejezet: a levél, az óra, a tábor, a szóló, az évek -> vége.
+# -> 2. fejezet: német telefon, nyaraló, puszta, a hívás -> 3. fejezet: a levél, az óra, a fiús ház, a tábor, a szóló, az évek -> vége.
 # Esc / B: szünetmenü. „Vissza a címképhez”: újratölti a jelenetet.
 
 const KANTIN := preload("res://scenes/kantin_01.tscn")
@@ -208,7 +208,7 @@ func _nyaralo() -> void:
 	n.vissza = true
 	await _jelenet(n)
 
-# 3. fejezet: a levél -> az óra -> a tábori mozi -> a szóló (docs/fejezetek/05-tancora.md)
+# 3. fejezet: a levél -> az óra -> a fiús ház -> a tábori mozi -> a szóló (docs/fejezetek/05-tancora.md)
 func _tanc(innen := 0) -> void:
 	if innen == 0:
 		var l = _uj("level")
@@ -226,6 +226,8 @@ func _tanc(innen := 0) -> void:
 	elif innen == 1:
 		await _jelenet(_uj("ora"))
 	if innen <= 2:
+		await _jelenet(_uj("vendeg"))
+	if innen <= 3:
 		await _jelenet(_uj("tabor"))
 	await _jelenet(_uj("szolo"))
 	var ev = _uj("ora")

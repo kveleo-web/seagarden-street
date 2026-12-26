@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — Vendégségben: a fiús ház és a játszható kis játék; Bluem hajszínei
+
+**Mit:**
+- Új jelenet a táncóra és a tábor között. Három gyerek ül a tévé előtt, a képernyőn saját, kitalált kis játék fut, három pályával. A nagyobbik fiú megmutatja és elrontja, aztán Bluem jön; dől a karral, a fiúk beszólnak. Minden ötödik elrontásnál elkérik tőle a kart: odaadhatja vagy próbálkozhat tovább.
+- A harmadik pályához ketten kellenek: a társ csak akkor jut át a rácson, ha Bluem odaát rááll a taposókőre. Nem mondják meg.
+- Hazafelé a kis figura a kocsi ablakában fut a háztetőkön, Space-re ugrik, a falu végén lemarad.
+- Bluem haja az évek alatt Virág felsorolása szerint vált.
+**Miért:** Virág: „ha fiús házhoz mentünk, ott mindig voltak kezdetleges videojátékok”, „Én is játszhattam”, „béna voltam”; „bluemnek kamaszként szőkésbarna haja volt”, és a teljes hajszínlista.
+**Nyom:** `game/scripts/vendeg.gd`, `kisjatek.gd`, `tools/kispalya.py`, `tancos.gd` (`HAJAK`), `art/fejezet3/fius_szoba.png`, `fiuk_hatulrol.png` (Pixelwright: `fius_szoba`, `fiuk_hatulrol`), `menu.gd`, `jatek.gd`.
+**Ellenőrzés:** A pályákat kereső és próbarobot is bejárta. Böngészőben: a szoba, az elkért kar, anyu, a hazaút, a menü.
+
 ## 2026-12-26 — Bluem nem ismeri a filmet
 
 **Mit:** Az első moziban Bluemet megkérdezik: „Te ezt nem láttad?”. Három válasz közül választ, aztán egy sort elkésve mond. A második délutánra tudja a szöveget. Új ötletlap a fiús házról és a videojátékról.

@@ -305,9 +305,21 @@ const FELNOTT := {"torzs": 21.5, "nyak": 4.4, "fej": 5.4, "comb": 19.5, "lab": 1
 	"wt": [10.4, 8.4, 9.4], "wc": [9.0, 6.4], "wl": [6.2, 4.2], "wk": [4.6, 3.6]}
 const KOROK := [
 	[0.3, {}],
-	[0.62, {"szoknya": 0.0, "ruha": ["6e1a2c", "9c2438", "c23446"], "harisnya": ["222a3e", "2e3a54", "3e4c6a"], "hajsz": ["6e5c3c", "8c7a52", "b8a172"]}],
-	[0.9, {"szoknya": 0.0, "ruha": ["4a4e62", "7c8094", "b2b2bc"], "harisnya": ["4a4e62", "7c8094", "b2b2bc"], "cipo": ["9a644c", "daa07c", "e8b896"], "hajsz": ["5c2018", "802c1e", "a44228"]}],
-	[9.0, {"szoknya": 0.0, "ruha": ["1e2224", "383f40", "5b6764"], "harisnya": ["1e1520", "2e1f2c", "45303e"], "cipo": ["9a644c", "daa07c", "e8b896"], "hajsz": ["5c2018", "802c1e", "a44228"]}]]
+	[0.62, {"szoknya": 0.0, "ruha": ["6e1a2c", "9c2438", "c23446"], "harisnya": ["222a3e", "2e3a54", "3e4c6a"]}],
+	[0.9, {"szoknya": 0.0, "ruha": ["4a4e62", "7c8094", "b2b2bc"], "harisnya": ["4a4e62", "7c8094", "b2b2bc"], "cipo": ["9a644c", "daa07c", "e8b896"]}],
+	[9.0, {"szoknya": 0.0, "ruha": ["1e2224", "383f40", "5b6764"], "harisnya": ["1e1520", "2e1f2c", "45303e"], "cipo": ["9a644c", "daa07c", "e8b896"]}]]
+# a haja, ahogy Virág felsorolta (2026-12-26): [eddig az életkorig, árnyalatok]; a teljes sor a CLAUDE.md-ben
+const HAJAK := [
+	[12.0, ["8c7a52", "b8a172", "d8c596"]],      # szőke
+	[17.0, ["6e5c3c", "8c7a52", "b8a172"]],      # szőkésbarna
+	[17.6, ["92542e", "c2783e", "e0a060"]],      # vörösesszőke színezőbalzsam
+	[18.2, ["2e1e16", "4a2e1e", "5e4038"]],      # a csúnyább barna
+	[19.0, ["8c7a52", "b8a172", "d8c596"]],      # vissza szőkére, talán
+	[20.0, ["6a1a26", "a8202e", "e0303c"]],      # zászlóvörös
+	[20.6, ["3a1c1c", "5a2622", "783326"]],      # barnásvörös
+	[22.0, ["2c241e", "43362a", "5a4938"]],      # barna
+	[26.0, ["8c7a52", "b8a172", "d8c596"]],      # szőke
+	[99.0, ["3a1c1c", "783326", "92442e"]]]      # barnásvörös
 static func bluem(kor: float) -> Dictionary:
 	var k: Dictionary = BLUEM.duplicate()
 	k["copfh"] = lerpf(8.0, 15.0, kor)
@@ -322,6 +334,10 @@ static func bluem(kor: float) -> Dictionary:
 	for s in KOROK:
 		if kor < s[0]:
 			k.merge(s[1], true)
+			break
+	for h in HAJAK:
+		if 10.0 + kor * 16.0 < h[0]:
+			k["hajsz"] = h[1]
 			break
 	return k
 

@@ -46,6 +46,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - **Folyamatos önellenőrzés (Virág, 2026-12-25):** minden szcénában sok aktiválható dolog; a saját rajzot mindig vesd össze a küldött referenciákkal (anatómia, egységes stílus, összefüggő és logikus formák), és a hibát szólás nélkül javítsd.
 - **Döntések (Virág, 2026-12-25 este):**
   - Bluem haja mindenütt a háta közepéig ér. Anyu ott volt az óráin.
+  - **Bluem hajszíne (Virág, 2026-12-26):** 3–16: szőke, szőkésbarna (12 évesen szőkésbarna). 17–18: vörösesszőke színezőbalzsamtól, aztán egy csúnyább barna. 18: vissza szőkére, talán. 19: zászlóvörös. 20: barnásvörös, barna. 22–25: szőke. 26: barnásvörös, vörös, majd barna. 28: barna, majd fekete, 31-ig. 32-től vörös. 35: megint fekete. 37: vörösesbarna. 38: vörös. 39: szőke. 40-től rézvörös (a mai Bluem).
   - HAL: mindenki fürdőruhában; a sör tiltottabb, Bluem csak lopva kortyol. A hal körvonal nélkül fogy, mellette hasábburgonya.
   - Az alkotótábor kisvárosi színházteremben volt (fekete linópadló), és a valóságban is ebből lett tornaterem.
   - Szocreál csak az óvodáskori jelenetekben. Mire Bluem iskolás, nincs szocializmus és nincs határőr; mindenki németül és angolul akar tudni. A szülők a németet erőltetik, az angolt mindenki jobban viszi.
