@@ -16,6 +16,7 @@ var valasz := 0         # 0: ráérős, 1: szoros idő a válaszokra
 var teljes := false
 var rajz := PackedByteArray()   # amit a játékos az otthoni gépen rajzolt (56×32 szín), a vége-képen visszajön
 var patko := false      # a pusztán szerezte; az irodában ott van az asztalán
+var vett: Array = []      # amit Bluem a telefonján megrendelt (telefon.gd)
 var pad := false        # az utolsó bemenet kontrollerről jött-e (a súgók ehhez igazodnak)
 
 var _hangok := {}
@@ -106,6 +107,7 @@ func _akciok() -> void:
 		"ok": [KEY_SPACE, KEY_ENTER, KEY_E, KEY_KP_ENTER, [JOY_BUTTON_A], [JOY_BUTTON_X]],
 		"vissza": [KEY_ESCAPE, KEY_BACKSPACE, [JOY_BUTTON_B], [JOY_BUTTON_START]],
 		"szunet": [KEY_ESCAPE, [JOY_BUTTON_START]],
+		"telefon": [KEY_T, KEY_F, [JOY_BUTTON_Y]],
 		"megse": [KEY_BACKSPACE, KEY_X, [JOY_BUTTON_B]],
 	}
 	for a in def:
@@ -131,6 +133,7 @@ func _betolt() -> void:
 	valasz = c.get_value("b", "valasz", valasz)
 	teljes = c.get_value("b", "teljes", teljes)
 	patko = c.get_value("b", "patko", patko)
+	vett = c.get_value("b", "vett", vett)
 
 func ment() -> void:
 	var c := ConfigFile.new()
@@ -140,6 +143,7 @@ func ment() -> void:
 	c.set_value("b", "valasz", valasz)
 	c.set_value("b", "teljes", teljes)
 	c.set_value("b", "patko", patko)
+	c.set_value("b", "vett", vett)
 	c.save(FAJL)
 
 func alkalmaz() -> void:

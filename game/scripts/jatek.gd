@@ -54,7 +54,7 @@ func _ready() -> void:
 					n.csendes = true
 				elif p[1] == "nemkoszont":
 					n.koszont = false
-				elif p[1] in ["fogat", "vissza", "gyorsan", "evek", "patkos", "tuzes", "halas", "nappal", "osszeall", "indul", "ejjel", "masodik", "harmadik", "babaval"]:
+				elif p[1] in ["fogat", "vissza", "gyorsan", "evek", "patkos", "tuzes", "halas", "nappal", "osszeall", "indul", "ejjel", "masodik", "harmadik", "babaval", "hatul", "allomas"]:
 					n.set(p[1], true)
 				elif p[1] in ["naplok", "lama", "macska", "ora"]:
 					n.lap = p[1]
@@ -117,6 +117,11 @@ func _indit() -> void:
 		4:
 			await _jelenet(_uj("haz"))
 			await _tanc()
+			_vege()
+		7:
+			await _jelenet(_uj("vonat"))
+			await _jelenet(_uj("hazateres"))
+			await _jelenet(_uj("asztal"))
 			_vege()
 		6:
 			await _jelenet(_uj("asztal"))
@@ -252,6 +257,7 @@ func _tanc(innen := 0) -> void:
 	var ev = _uj("ora")
 	ev.evek = true
 	await _jelenet(ev)
+	await _jelenet(_uj("vonat"))
 	await _jelenet(_uj("hazateres"))
 	await _jelenet(_uj("asztal"))
 

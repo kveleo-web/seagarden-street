@@ -71,6 +71,12 @@ ALAK.apu_oreg_ul = { ...ALAK.apu_oreg, ul: 1 };
 ALAK.kollega_ul = { ...ALAK.kollega, ul: 1 };
 ALAK.gondnok = { haj: 'fiu', h: SZURKE, k: R('lsky', 0, 1, 2, 3), n: R('lsky', 0, 0, 1, 2), c: R('csizma', 0, 1, 2), v: 13.6, d: 12.8, c_: 12.4, has: 2.4, alja: 38, bajusz: 1, gorny: 2 };
 ALAK.vezeto = { haj: 'bob', h: BARNA, k: R('kod', 0, 1, 2, 4), n: R('belso', 0, 0, 1, 2), c: R('kruha', 0, 1, 2), v: 11.4, d: 9, c_: 11.6, alja: 37, t: .94, mag: 1.01 };
+// a vonatút (scripts/vonat.gd) és Terrence, aki Bluem 31 éves korától vele jön
+ALAK.bluem_26 = { ...ALAK.bluem_felnott, h: ['3a1c1c', '5a2622', '783326', '92442e'], k: R('bkabat', 0, 1, 2, 3) };
+ALAK.bluem_26_ul = { ...ALAK.bluem_26, ul: 1 };
+ALAK.kalauz = { haj: 'sapka', h: SZURKE, sap: R('farmer', 0, 1, 2, 3), k: R('farmer', 0, 1, 2, 3), n: R('belso', 0, 1, 2, 3), c: R('csizma', 0, 1, 2), v: 14, d: 13, c_: 12.6, has: 2.6, alja: 38, gomb: 1, bajusz: 1, gorny: 1.4 };
+ALAK.terrence = { haj: 'raszta', h: R('ohaj', 0, 0, 1, 2), k: R('sovany', 1, 2, 3, 4), n: R('orz', 0, 1, 2, 3), c: R('ules', 0, 1, 3), v: 13.6, d: 11, c_: 11.4, alja: 37, cipzar: 1, mag: 1.05 };
+for (const n of ['neni', 'vevo_a', 'vevo_b', 'terrence']) ALAK[n + '_ul'] = { ...ALAK[n], ul: 1, gorny: Math.min(ALAK[n].gorny || 0, 3) };
 ALAK.nagyi_keret = { ...ALAK.nagyi_nyar, rov: 0, k: R('bkabat', 0, 1, 2, 3), n: R('am', 0, 0, 1, 2), alja: 16, gorny: 8, rogy: 2, mag: .89, keret: 1 };
 
 function kep(A, F) {
@@ -238,6 +244,10 @@ function kep(A, F) {
   if (fh === 'hossz') { haj([[4.4, 9.4], [3.4, 12.4], [0, 13.6], [-4, 12.4], [-6.2, 8], [-7, 1], [-7.6 + lib * .6, -8], [-6.4 + lib, -13.4], [-4 + lib, -11], [-2.6, -5], [-2.2, 2], [-1.2, 8], [2, 10]], Z[2]); haj([[-3.4, 12], [-6.4, 7], [-7.2, -1], [-7.4 + lib, -10], [-6 + lib, -12.6], [-5.2, -4], [-4.8, 5]], Z[1], Z); haj([[-3.6, 3], [-3, 0], [-3.4, -6], [-4.2 + lib, -9], [-4.4, -2]], Z[3], Z); feny(); }
   // Bluem haja: a derekáig ér, a hátán fekszik, a vége lépésenként egy kicsit leng
   if (fh === 'derekig') { const l = lib * 1.3; haj([[4.4, 9.4], [3.4, 12.4], [0, 13.6], [-4, 12.4], [-6.4, 8], [-7.4, 1], [-8.6, -8], [-9 + lib, -16], [-8 + l, -22.5], [-6.4 + l, -20.5], [-4.8 + l, -22], [-3.6 + lib, -14], [-2.8, -5], [-2.2, 2], [-1.2, 8], [2, 10]], Z[2]); haj([[-3.4, 12], [-6.6, 7], [-7.6, -1], [-9 + lib * .5, -11], [-8.4 + l, -21], [-7 + l, -20], [-6.4, -8], [-5, 5]], Z[1], Z); haj([[-3.6, 3], [-3, 0], [-3.6, -8], [-4.6 + lib, -17], [-5 + lib, -10], [-4.4, -2]], Z[3], Z); feny(); }
+  // raszta: vastag, külön fonatok a fejtetőről a hátra, a végük lépésenként leng
+  if (fh === 'raszta') { haj([[4.5, 9.2], [3.8, 12.4], [.4, 13.9], [-3.8, 12.8], [-6.2, 9], [-6.8, 4], [-2.6, 3], [-1.8, 8], [2, 10]], Z[1]);
+    for (const [x0, x1, h, c] of [[-6.6, -10.4, -11, 2], [-4.6, -7, -15, 3], [-2.6, -3.6, -12, 2]]) haj([[x0 - .9, 9], [x0 + .9, 9], [x1 + 1.1 + lib, h + 3], [x1 + .5 + lib * 1.3, h], [x1 - .8 + lib * 1.3, h], [x1 - 1.1 + lib, h + 3]], Z[c]);
+    haj([[3.6, 11.6], [.6, 13.4], [-3, 12.4], [-4.6, 9.6], [-1.6, 10.8]], Z[2], Z); haj([[1.8, 12.4], [-.6, 12.8], [-2.4, 11.6], [.2, 11.4]], Z[3], Z); }
   if (fh === 'fiu') { haj(alap, Z[2]); haj([[-3.4, 12], [-5.6, 8.6], [-5.2, 4.8], [-3.8, 3.4], [-4, 8]], Z[1], Z); feny(); }
   if (fh === 'bozont') { haj([[4.8, 9], [4.6, 12.4], [1.6, 13.4], [.2, 14.4], [-2.6, 13.4], [-5.4, 12.4], [-6.6, 8.6], [-6.2, 4.6], [-4.4, 2.4], [-2.6, 4], [-2, 7], [-.2, 9], [2.6, 9.2]], Z[2]); haj([[-3.8, 12.6], [-6.4, 8.8], [-6, 4.4], [-4.4, 2.6], [-4.4, 8]], Z[1], Z); feny(); }
   if (fh === 'konty') { haj([[-5, 11.4], [-7.4, 11.8], [-9, 9.6], [-8, 7.2], [-5.4, 7.2]], Z[1]); haj([[-6, 11], [-7.6, 10.8], [-8, 9.4], [-6.4, 9]], Z[2], Z); haj(alap, Z[2]); haj([[-3.4, 12], [-5.6, 8.6], [-5.2, 4.8], [-3.8, 3.4], [-4, 8]], Z[1], Z); feny(); }

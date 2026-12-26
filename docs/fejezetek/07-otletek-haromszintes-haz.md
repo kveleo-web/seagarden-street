@@ -28,3 +28,5 @@ A játékban: a kész szobából Bluem egyenként lerakja a babákat az ágyról
 - A képernyőn látszó események és a szobában ülők mozdulatai néha egybeesnek.
 
 **Kérdés Virágnak:** kivel nézte lent, és mit csináltak közben; melyik szinten volt jobb lenni; nagyjából mikor készült el a padlásszint.
+
+**Hazajárás (Virág, 2026-12-26):** 30 éves koráig teljes hétvégék, utána egy nap, aztán egy-két óra; 31 éves korától Terrence-szel mennek. 26 évesen vonattal, telefonos térképpel. KÉSZ: `vonat.gd`, `telefon.gd`, `hazateres.gd`. Kitalált: a hívások, az utasok mondatai, a kettéváló vonat, a rendelhető dolgok és az áruk.

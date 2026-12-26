@@ -32,6 +32,7 @@ var _apu: AnimatedSprite2D
 var _keret := false
 var _nyit := 0.0
 var _dorka := 0.0
+var _terr: AnimatedSprite2D      # 31 éves kora óta együtt jönnek (Virág, 2026-12-26)
 
 func _forog() -> void:
 	_resz = 3
@@ -41,6 +42,7 @@ func _forog() -> void:
 	_ev = 2 if harmadik else 1 if masodik else 0
 	_haz.region_rect.position.x = 480.0
 	_eg.region_rect.position.x = 480.0
+	Telefon.ad(self, 30, func(): return _szabad and _bl != null, func(f): _szabad = not f, func(): return {"u": 1.0, "le": false, "ido": "tf_itthon", "jel": 2, "itthon": true})
 	_eg2 = hatter(load("res://art/haz/haz_eg.png"), 1, -11)
 	_eg2.region_enabled = true
 	_eg2.region_rect = Rect2(0, 0, 480, 270)
@@ -99,15 +101,26 @@ func _latogatas() -> void:
 		_bl.queue_free()
 	_bl = figura(FIGURA[_ev], -14, 262)
 	_bl.z_index = 2
+	for n in ui.get_children():
+		if n is Telefon:
+			n.ev = [30, 37, 41][_ev]
+	if _ev > 0:
+		_terr = figura("terrence", -34, 262)
+		_terr.z_index = 2
+		_terr.set_meta("s", 0.0)
 	if _ev == 0:
 		_nagyi = figura("nagyi_keret", 306, 256)
 		_nagyi.set_meta("kor", 14.4)
 		_nagyi.set_meta("kor_alap", 14.4)
 		_nagyi.z_index = 1
 		_topog()
+	if _terr:
+		setal(_terr, 24, 34)
 	await setal(_bl, 46, 34)
 	await _at(Vector2(84, 256))
 	_s = _itt(0, 84)
+	if _terr:
+		_terr_be()
 	_dolga("ul", 1, SAMLI, Rect2(SAMLI - 9, 174, 20, 16), _leulok)
 	_dolga("kep", 1, 112, Rect2(96, 134, 26, 20), _igazit)
 	_nyit = 0.0
@@ -138,8 +151,48 @@ func _latogatas() -> void:
 	if _ev == 0 and _nagyi:
 		await mond(_nagyi, "ht_a9", {"auto": 1.6})
 	await _at(Vector2(46, 262))
+	if _terr:
+		_terr.position = Vector2(66, 262)
+		_terr.flip_h = true
+		setal(_terr, -46, 32)
 	await setal(_bl, -30, 32)
 	_bl.visible = false
+	if _terr:
+		await get_tree().create_timer(1.2, false).timeout
+		_figurak.erase(_terr)
+		_terr.queue_free()
+		_terr = null
+
+func _terr_be() -> void:
+	await setal(_terr, 46, 34)
+	if _terr:
+		_terr.position = Vector2(84, 256)
+		_terr.set_meta("s", _itt(0, 84))
+		_terr.set_meta("bent", true)
+
+# Bluem után megy, néhány lépéssel mögötte; ha Bluem leül, megáll a kanapé mellett
+func _terr_jar(dt: float) -> void:
+	if _terr == null or not _terr.has_meta("bent") or not (_szabad or _ul):
+		return
+	var s: float = _terr.get_meta("s")
+	var cel := _s
+	if _ul:
+		cel = _itt(1, 200.0)
+	elif absf(_s - s) < 26.0:
+		cel = s
+	if absf(cel - s) < 1.5:
+		if _terr.animation == "walk":
+			allj(_terr)
+			if _ul:
+				_terr.flip_h = false
+		return
+	var uj := move_toward(s, cel, 58.0 * dt)
+	var h := _hol(uj)
+	_terr.flip_h = signf(uj - s) * signf(UT[h[1] + 1].x - UT[h[1]].x) < 0.0
+	_terr.set_meta("s", uj)
+	_terr.position = h[0]
+	if _terr.animation != "walk":
+		_terr.play("walk")
 
 func _at(hova: Vector2) -> void:      # az ajtón át
 	var tw := create_tween()
@@ -183,6 +236,8 @@ func _leulok() -> void:
 	if _ev == 0 and not _volt.get("mondta", false):
 		await _kimondja()
 	elif _ev == 1:
+		await _szolal("anyu", "ht_t1", 1.6)
+		await mond(_terr, "ht_t2", {"auto": 1.3})
 		await _szolal("anyu", "ht_b2", 1.6)
 		await _szolal("apu_", "ht_b3", 1.6)
 		_volt["kesz"] = true
@@ -190,6 +245,7 @@ func _leulok() -> void:
 		await _szolal("anyu", "ht_c0", 1.6)
 		await _szolal("anyu", "ht_c2", 1.8)
 		_viszi = 2
+		await _szolal("apu_", "ht_t3", 1.6)
 		await var_(1.6)
 		await _szolal("apu_", "ht_c3", 2.2)
 		await var_(1.4)
@@ -361,6 +417,9 @@ func _hozza() -> void:
 
 func _process(dt: float) -> void:
 	super._process(dt)
+	_terr_jar(dt)
+	if _terr:
+		_teve_ele(_terr)
 	if _ev > 0:
 		_izzo = maxf(0.0, _izzo - dt)
 		var jo := _izzo > 0.8 or (_izzo > 0.0 and fposmod(_izzo * 9.0, 1.0) < 0.5)
@@ -458,5 +517,7 @@ func _elol_rajz(r: Rajz) -> void:
 	if _viszi >= 0:
 		if _apu:
 			_holmi(r, _viszi, _apu.position.x - 12, _apu.position.y - 11)
+		elif _terr and _ev == 2:      # ő viszi
+			_holmi(r, _viszi, _terr.position.x + (8 if not _terr.flip_h else -8), _terr.position.y - 4)
 		elif _bl and _bl.visible:
 			_holmi(r, _viszi, _bl.position.x + (8 if not _bl.flip_h else -8), _bl.position.y - 4)

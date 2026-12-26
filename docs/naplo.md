@@ -2,6 +2,18 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — Telefon, menekülések, vonatút haza, Terrence
+
+**Mit:**
+- Bluem telefonja 26 éves korától (`telefon.gd`; T, Y vagy a kis ikon): anyu hívása életkoronként más beszélgetéssel, rendelés, térkép a Seagarden Streetig. Négyféle készülék az évek szerint.
+- A kínálat 26, 30, 37 és 41 évesen bővül (6, 11, 16, 20 dolog). Rendeléskor pár másodpercre tenger, erdő, csillagok, hó, repülő jön a jelenet fölé (`menekules.gd`); a drágább nagyobb, de hamarabb elmúlik. Az irodában gyűlnek a dobozok.
+- Új jelenet: `vonat.gd`. Peron, kocsi, kisállomás. A szerelvény kettéválik; aki hátul marad, a fürdő felé megy, és későn ér haza.
+- 37 és 41 évesen Terrence is jön látogatóba, Bluem után megy, ő viszi a szatyrot.
+- Az iroda részletesebb; a házban, aki a tévé előtt megy el, már nem kerül a képernyő mögé.
+**Miért:** Virág kérte: 0–24 telefon, vonatos kaland, bővülő menekülések, hiteles vonatbelső, 31 éves kortól Terrence-szel járnak haza, az új részek érjék utol a régieket.
+**Nyom:** `art/vonat/vonat.png`, `telefon_aru.png` (Pixelwright: `vonat`, `telefon_aru`); figurák: `bluem_26`, `kalauz`, `terrence`. Próba: `#vonat`, `#vonat=hatul`, `#vonat=allomas`.
+**Ellenőrzés:** robot mindkét vonatágat, a hazatérést, az irodát és a házat végigjátszotta; böngészőben megnézve. A vonatbelső fejből, a jellegzetes részletek alapján készült, fotóval nincs összevetve. Kontroller, telefon, hang nincs kipróbálva.
+
 ## 2026-12-26 — Hétfő: az asztal; otthon egyre rövidebb időre
 
 **Mit:** Új jelenkori hétfő (`asztal.gd`): a Bleibénél nincs saját asztal, minden széknek van gazdája; a szatyorból kiültetett baba kap széket, bögrét, köszöntést. A látogatások rövidülnek: 30 évesen egész hétvége (este, éjszaka, reggel), 37 évesen egy nap, 41 évesen egy-két óra.

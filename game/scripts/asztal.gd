@@ -58,7 +58,10 @@ func _ready() -> void:
 	bluem = figura("felnott", 44, 204)
 	bluem.z_index = 2
 	kamerat(1.0, 135.0, bluem, 960)
+	tukor(960.0, 214.0, 0.0, 0.22)
+	legkor({"feny": Vector2(500, 130), "sugar": Vector2(620, 190), "sotet": 0.42, "por": 0.25}, 960.0)
 	Beall.hatterhang("zsongas", -20.0)
+	Telefon.setalva(self, 41)
 	_menet()
 
 func _menet() -> void:
@@ -89,6 +92,8 @@ func _menet() -> void:
 	targy(606, 716, _sajat, Rect2(608, 146, 100, 72), Vector2(D_X, 142))
 	targy(738, 800, _telefonos, Rect2(738, 72, 58, 140), Vector2(767, 90))
 	targy(856, 940, _gyumolcs, Rect2(884, 126, 44, 28), Vector2(906, 132), true)
+	if not Beall.vett.is_empty():
+		targy(158, 188, func(): await mond(null, "as_csom", {"hol": Vector2(200, 150), "auto": 2.2}), Rect2(156, 150, 32, 50), Vector2(172, 180))
 	targy(100, 156, func(): Beall.hang("kattan", -14.0, 0.7), Rect2(100, 152, 56, 46), Vector2(128, 162))
 	iranyit(bluem, 30, 936, 50)
 	sugo("sug_szobam")
@@ -294,7 +299,7 @@ func _dolog(r: Rajz, k: int, x: float, y: float, bal := false) -> void:
 func _hatul_rajz(r: Rajz) -> void:
 	# a kijelző
 	var c := Beall.t("as_cim")
-	Iras.rajzol(r, c, Vector2(roundf(128 - Iras.szeles(c) / 2.0), 61), Color("22283e"))
+	Iras.rajzol(r, c, Vector2(roundf(128 - Iras.szeles(c) / 2.0), 63), Color("22283e"))
 	var n := str(_szabad_db)
 	Iras.rajzol(r, n, Vector2(roundf(128 - Iras.szeles(n, 2) / 2.0), 78), Color("f8b85a") if _szabad_db > 0 else Color("dc5660"), 2)
 	# az üvegfülke elölről: csillanás
@@ -303,6 +308,12 @@ func _hatul_rajz(r: Rajz) -> void:
 	r.p(764, 72, 1, 140, Color("26222e"))
 
 func _kozep_rajz(r: Rajz) -> void:
+	for i in mini(Beall.vett.size(), 9):      # amit a telefonján rendelt
+		var q := Vector2(158 + (i % 3) * 10 + (i / 3) * 3, 200 - (i / 3) * 10) + Vector2(0, 8)
+		r.p(q.x, q.y - 9, 11, 9, Color("9c8962") if i % 2 else Color("b8a172"))
+		r.p(q.x, q.y - 9, 11, 1, Color("d8c596"))
+		r.p(q.x + 4, q.y - 9, 2, 9, Color("ece6d8") if i % 3 else Color("e08a2a"))
+		r.p(q.x + 10, q.y - 8, 1, 8, Color("6e6450"))
 	_dolog(r, 0, 218, 218)
 	_dolog(r, 1, 350, 218)
 	_dolog(r, 0, 490, 218)

@@ -221,9 +221,20 @@ func _process(dt: float) -> void:
 		_kutya.x = move_toward(_kutya.x, _kutya.cel, 95.0 * dt)
 	for d in _dio.duplicate():
 		_gurul(d, dt)
+	if _bl:
+		_teve_ele(_bl)
 	_feny.set_shader_parameter("szint", _szint)
 	_feny.set_shader_parameter("alak", Vector2(385, 96) if _resz == 3 else _bl.position - Vector2(0, 22) if _bl and _bl.visible else _ulo.position - Vector2(0, 22) if _ulo else Vector2(-99, -99))
 	_feny.set_shader_parameter("hold", 1.0 if _resz == 1 else 0.0)
+
+# a képernyők a fényréteg fölött vannak: aki épp a tévé előtt megy el, az is oda kerül, különben mögé bújna
+func _teve_ele(f: AnimatedSprite2D) -> void:
+	var y := f.position.y
+	var elotte := absf(f.position.x - 189.0) < 40.0 and ((y > 180.0 and y < 194.0) or (y > 246.0 and y < 260.0))
+	f.z_index = 7 if elotte else 2
+	var v := lerpf(0.42, 0.96, clampf(_szint.y if y < 200.0 else _szint.x, 0.0, 1.0)) if elotte else 1.0
+	var c := Color(v, v, minf(v * 1.04, 1.0))
+	f.modulate = Color(c.r, c.g, c.b, f.modulate.a)
 
 func _mozog(dt: float) -> void:
 	if _bl == null or not _szabad or _fog or _ul:
