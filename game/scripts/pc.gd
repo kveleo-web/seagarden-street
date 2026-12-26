@@ -47,6 +47,18 @@ var _szoba: Array = []              # választás a szobában (kulcsok)
 var _rect: Array = []
 var _felt := -1.0                   # mennyi ment át a képből
 var _uj := false                    # olvasatlan üzenet
+var _felmax := 1.0                  # idáig mehet át a kép (este megszakad)
+var _tobbi := [Kvak.new("nachtvlinder", 9.0), Kvak.new("blauer.elefant", 5.0), Kvak.new("zsolti83", 14.0)]
+var _vamp := Kvak.new("nachtstad", 1.2)
+var _lap := ""                      # a böngésző lapja: "" a kezdőlap
+var _link := 0
+var _toltve := 0.0                  # a macskás lap képe soronként jön
+var _macska: Texture2D = load("res://art/fejezet3/macska_lap.png")
+var _alhat := false                 # éjjel: mehet aludni, ha akar
+var _alku := ["pc_al1", "pc_al2", "pc_al3"]
+var _vonalban := 0.0
+signal _lefekszik
+var _kivel := 0                     # 0: a holland, 1-3: a többiek
 var _nev := "naamloos.bmp"
 var _boritek := -1.0
 var _vaza := PackedByteArray()      # egérrel rajzolt váza, félbehagyva; a játékos folytathatja
@@ -121,39 +133,81 @@ func _anyu_beszel() -> void:
 	_telefon = true
 	var hol := {"hol": Vector2(436, 96), "auto": 1.6}
 	await var_(1.2)
-	for k in ["pc_t1", "pc_t2"]:
-		await mond(null, k, hol)
-		await get_tree().create_timer(5.5, false).timeout
-	await mond(null, "pc_t3", hol)
-	_telefon = false
-	Beall.hang("kattan", -10.0, 0.8)
+	for k in ["pc_t1", "pc_t2", "pc_t4", "pc_t5", "pc_t6", "pc_t7"]:
+		if not _telefon:
+			return
+		if _szoba.is_empty() and not _foglalt:
+			await mond(null, k, hol)
+		_vonalban = 6.0
+		while _vonalban > 0.0 and _telefon:
+			await get_tree().process_frame
+			_vonalban -= get_process_delta_time()
+	while _foglalt or not _szoba.is_empty():
+		await get_tree().process_frame
+	if _telefon:
+		await mond(null, "pc_t3", hol)
+		_telefon = false
+		Beall.hang("kattan", -10.0, 0.8)
+
+# Bluem elkéri a vonalat
+func _alkudozik() -> void:
+	if _foglalt or not _telefon:
+		return
+	_foglalt = true
+	var l := _alku.duplicate()
+	var i := await _szobaban(l)
+	var k: String = l[i]
+	await mond(null, k + "v", {"hol": Vector2(436, 96), "auto": 1.4})
+	if k == "pc_al1":
+		_alku.erase(k)
+	else:
+		await var_(0.5)
+		_telefon = false
+		_vonal = "nincs"
+		Beall.hang("kattan", -8.0, 0.8)
+	_foglalt = false
 
 func _este() -> void:
+	_felmax = 0.62
+	for i in [0, 2]:
+		_tobbi[i].el = true
 	await _o("hi bluem! you are late")
-	await _valaszol(["my mother was on the phone", "das telefon war besetzt. immer"])
-	await _o("here it is my sister. always.")
+	match await _valaszol(["my mother was on the phone", "das telefon war besetzt. immer", "i was here all day. the line was not"]):
+		0: await _o("here it is my sister. always")
+		1: await _o("bei uns meine schwester. immer")
+		2: await _o("haha. my sister also says this about me")
 	await _o("did you finish the island?")
 	if _kesz_kep == null:
-		await _valaszol(["it is still counting", "noch nicht. er rechnet so langsam"])
-		await _o("ok. i wait. i have tea")
+		match await _valaszol(["it is still counting", "noch nicht. er rechnet so langsam", "nearly. i changed the sky again"]):
+			0: await _o("ok. i wait. i have tea")
+			1: await _o("ok. ich warte. ich habe tee")
+			2: await _o("again!! what was wrong with the old sky")
 		var t := 0.0
 		while _kesz_kep == null:
 			await get_tree().process_frame
 			t += get_process_delta_time()
-			if t > 9.0 and t < 100.0 and _anyu == null and not _telefon:
+			if t > 9.0 and t < 100.0 and _anyu == null and not _telefon and _szoba.is_empty():
 				t = 100.0
 				await mond(null, "pc_apa1", {"hol": Vector2(436, 96), "auto": 1.2})
-				await mond(null, "pc_apa2", {"hol": Vector2(240, 214), "auto": 0.8})
+				if await _szobaban(["pc_apa2", "pc_apa2b", "pc_apa2c"]) == 2:
+					await mond(null, "pc_apa5", {"hol": Vector2(436, 96), "auto": 1.2})
 		await var_(1.0)
 		await _o("and??")
-	await _valaszol(["yes. i send it", "ja! ich schicke es dir"])
+	match await _valaszol(["yes. i send it", "ja! ich schicke es dir", "only if you do not laugh"]):
+		1: await _o("ja!!")
+		2: await _o("i laugh only at my own pictures. send")
 	_felt = 0.0
-	await _elerte(0.14)
+	await _elerte(0.12)
 	await _o("i see sky", 0.4)
+	await _o("it is slow. tell me. what do you see from your window?")
+	match await _valaszol(["a street. and a dog who hates the postman", "den garten. und das haus gegenüber", "nothing. my father sits in front of it"]):
+		0: await _o("here they are friends. it is very boring")
+		1: await _o("hier wasser. und ein mann, er angelt ein fahrrad")
+		2: await _o("haha. what does he see?")
 	await _elerte(0.34)
 	_jon_anyu("pc_leteszed")
 	await _nyomott
-	await _o("and the top of a mountain", 0.4)
+	await _o("and now the top of a mountain", 0.4)
 	await _elerte(0.55)
 	await mond(_anyu, "pc_szamla", {"auto": 1.0})
 	_kimegy()
@@ -164,12 +218,25 @@ func _este() -> void:
 	_chat.append({"ki": 1, "s": "what is und"})
 	_telefon = true
 	_vonal = "nincs"
+	_opc = []
 	Beall.hang("kattan", -4.0, 0.7)
-	_chat.append({"ki": 2, "s": Beall.t("pc_megszakadt")})
+	for c in [_chat, _tobbi[0].chat, _tobbi[2].chat]:
+		if not c.is_empty():
+			c.append({"ki": 2, "s": Beall.t("pc_megszakadt")})
 	await var_(1.4)
 	await mond(null, "pc_hivas", {"hol": Vector2(436, 96), "auto": 1.4})
 	await var_(1.4)
 	_telefon = false
+	_felmax = 1.0
+
+func _szobaban(l: Array) -> int:
+	_szoba = l
+	_opcsel = 0
+	_opcbe = 0.0
+	var i: int = await _dontott
+	_szoba = []
+	await mond(null, l[i], {"hol": Vector2(240, 214), "auto": 0.8})
+	return i
 
 func _jon_anyu(k: String) -> void:
 	_anyu = figura("anyu_nagy", 456.0, 205.0, true)
@@ -177,13 +244,8 @@ func _jon_anyu(k: String) -> void:
 	create_tween().tween_property(_anyu, "modulate:a", 1.0, 0.25)
 	await setal(_anyu, 428.0, 30.0)
 	await mond(_anyu, k, {"auto": 1.0})
-	_szoba = ["pc_mindjart", "pc_atmegy"]
-	_opcsel = 0
-	_opcbe = 0.0
-	var i: int = await _dontott
-	var kk: String = _szoba[i]
-	_szoba = []
-	await mond(null, kk, {"hol": Vector2(240, 214), "auto": 0.7})
+	if await _szobaban(["pc_mindjart", "pc_atmegy", "pc_kit"]) == 2:
+		await mond(_anyu, "pc_kit2", {"auto": 0.8})
 	_nyomott.emit()
 
 func _kimegy() -> void:
@@ -197,27 +259,72 @@ func _kimegy() -> void:
 	tw.tween_callback(a.queue_free)
 
 func _ejszaka() -> void:
+	_tobbi[2].el = false
+	_tobbi[1].el = true
+	var k: Sziget = _kesz_kep
 	await _o("you are back!!")
 	await _o("i have the sky and the top of a mountain. what is under it?")
-	await _valaszol(["wait. now comes the rest", "warte. jetzt kommt der rest"])
+	match await _valaszol(["wait. now comes the rest", "warte. jetzt kommt der rest", "guess"]):
+		2: await _o("a cow?")
 	_felt = maxf(_felt, 0.62)
 	await _elerte(1.0)
 	await var_(1.2)
 	await _o("ohh")
+	# azt mondja, ami tényleg a képen van
+	if k.gomb > 0:
+		await _o("there is a ball in the air")
+		match await _valaszol(["it is a mirror. look, the island is in it", "yes. i do not know why", "every picture needs a ball"]):
+			0: await _o("i looked. now i search me in it")
+			1: await _o("good. do not find out")
+			2: await _o("i tell this to my art teacher")
+	elif k.eg == 3:
+		await _o("it is night there. here also")
+	elif k.eg == 1:
+		await _o("so much blue. here everything is grey since october")
+	else:
+		await _o("the sky burns. is it morning or evening?")
+		match await _valaszol(["evening. you can stay longer", "morgen. noch ist niemand wach", "it is a computer. it is what i want"]):
+			0: await _o("ok. i stay")
+			1: await _o("dann leise")
+			2: await _o("then i want also a computer")
+	if k.viz >= 4:
+		await _o("the water is very high. your island drowns")
+	elif k.magas == 0:
+		await _o("the mountain is so small. like in holland")
 	await _o("where is this?")
-	var v: int = await _valaszol(["nowhere. i made it", "nur in meinem computer"])
-	await _o("i want to go there" if v == 0 else "ich will dahin")
+	match await _valaszol(["nowhere. i made it", "nur in meinem computer", "five minutes behind my house"]):
+		0: await _o("i want to go there")
+		1: await _o("ich will dahin")
+		2: await _o("you lie!! but i want to go there")
 	await _o("has it a name?")
-	await _valaszol(["no. but my street is a good name. auf deutsch: seegarten", "seegarten. like my street"])
+	if await _valaszol(["no. but my street has a good name. auf deutsch: seegarten", "seegarten. like my street", "the island of bluem"]) == 2:
+		await _o("no. a real name. how is your street called?")
+		await _valaszol(["auf deutsch: seegarten", "something with a garden and a lake. seegarten"])
 	await _o("SEA GARDEN?? you live at the sea??")
-	await _valaszol(["no!! der see. a lake. only a lake", "there is no sea here. nowhere"])
-	await _o("too late. i saved it")
+	match await _valaszol(["no!! der see. a lake. only a lake", "there is no sea here. nowhere", "yes. at the sea"]):
+		2: await _o("i knew it. i saved it")
+		_: await _o("too late. i saved it")
 	_nev = "seagarden.bmp"
 	await var_(0.8)
-	await _o("give me your address. i want to send you something")
-	await _valaszol(["what?", "with real post??"])
-	await _o("music. everything what i like, on one cd")
-	await var_(1.6)
+	await _o("what music do you hear there?")
+	match await _valaszol(["what comes in the radio", "immer dasselbe", "my father watches motor races. only this"]):
+		0: await _o("then you need help")
+		1: await _o("dann brauchst du hilfe")
+		2: await _o("that is a kind of music. but you need help")
+	await _o("give me your address")
+	match await _valaszol(["what?", "with real post??", "only if i can send something back"]):
+		2: await _o("send me the sea")
+	await _o("everything what i like, on one cd")
+	await _o("now i sleep. good night, sea garden")
+	await _valaszol(["good night", "gute nacht", "it is already tomorrow"])
+	# innentől addig marad fent, ameddig akar
+	_alhat = true
+	_sel = 5
+	if _ablak == "uzenet" and _kivel == 0:
+		await var_(1.2)
+		_ablak = "asztal"
+		sugo("sug_pc")
+	await _lefekszik
 
 func _boritekos() -> void:
 	_ablak = "asztal"
@@ -267,7 +374,7 @@ func _boritekos() -> void:
 	_anyu = figura("anyu_nagy", 456.0, 205.0, true)
 	await setal(_anyu, 428.0, 36.0)
 	await mond(_anyu, "pc_elromlott", {"auto": 1.2})
-	await mond(null, "pc_ilyen", {"hol": Vector2(240, 214), "auto": 1.0})
+	await _szobaban(["pc_ilyen", "pc_ilyen2", "pc_ilyen3"])
 	await mond(_anyu, "pc_vissza", {"auto": 1.2})
 	_szam(1, 22.0)
 	await var_(1.5)
@@ -311,7 +418,7 @@ func _o(s: String, var_mp := 0.9) -> void:
 	await get_tree().create_timer(minf(0.5 + s.length() * 0.035, 2.4), false).timeout
 	_ir = -1.0
 	_chat.append({"ki": 1, "s": s})
-	_uj = _ablak != "uzenet"
+	_uj = _ablak != "uzenet" or _kivel != 0
 	Beall.hang("uzenet", -10.0)
 
 func _valaszol(l: Array) -> int:
@@ -370,7 +477,8 @@ func _tarcsaz() -> void:
 	sugo("sug_pc")
 	await var_(0.7)
 	_ablak = "uzenet"
-	_uj = false
+	_kivel_ir(0)
+	sugo("sug_kvak")
 	kapcsolt.emit()
 
 func _felebredtek() -> void:
@@ -378,7 +486,7 @@ func _felebredtek() -> void:
 	create_tween().tween_property(self, "_lampa", 1.0, 0.08)
 	await var_(0.7)
 	await mond(null, "pc_ejjel", {"hol": Vector2(436, 96), "auto": 1.0})
-	await mond(null, "pc_alszom", {"hol": Vector2(240, 214), "auto": 0.8})
+	await _szobaban(["pc_alszom", "pc_alszom2", "pc_alszom3"])
 	await var_(1.0)
 	Beall.hang("kattan", -8.0, 0.9)
 	create_tween().tween_property(self, "_lampa", 0.0, 0.08)
@@ -403,6 +511,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		if _ablak != "asztal":
 			if _ablak == "paletta":
 				_vazat_latjak()
+			if _ablak == "net" and _lap != "" and _vonal == "el":
+				_lap = ""
+				sugo("sug_pc")
+				return
 			_ablak = "asztal"
 			sugo("sug_pc" if _vonal != "tarcsaz" else _sugo_kulcs)
 		return
@@ -412,13 +524,13 @@ func _unhandled_input(e: InputEvent) -> void:
 	match _ablak:
 		"asztal":
 			if lep + old != 0:
-				_sel = posmod(_sel + lep + old, 5)
+				_sel = posmod(_sel + lep + old, 6 if _alhat else 5)
 				Beall.hang("betu", -18.0, 0.9)
 			elif ok:
 				_nyit(_sel)
 			elif e is InputEventMouse:
-				for i in 5:
-					if Rect2(K + (Vector2(4, 4 + i * 37) if i < 4 else Vector2(226, 88)), Vector2(64, 34)).has_point(e.position):
+				for i in (6 if _alhat else 5):
+					if Rect2(K + (Vector2(4, 4 + i * 37) if i < 4 else Vector2(226, 88 if i == 4 else 40)), Vector2(64, 34)).has_point(e.position):
 						_sel = i
 						if katt:
 							_nyit(i)
@@ -442,6 +554,12 @@ func _unhandled_input(e: InputEvent) -> void:
 								_indit()
 							else:
 								_allit(1)
+		"net" when _vonal == "el":
+			_bongeszo_be(e, katt, ok, lep, old)
+		"net" when _telefon:
+			if ok or (katt and Rect2(K + Vector2(88, 92), Vector2(112, 18)).has_point(e.position)):
+				Beall.hang("kattan", -14.0, 1.4)
+				_alkudozik()
 		"net":
 			if ok or (katt and Rect2(K + Vector2(98, 92), Vector2(92, 18)).has_point(e.position)):
 				if _vonal != "tarcsaz" and _lampa == 0.0:
@@ -451,8 +569,16 @@ func _unhandled_input(e: InputEvent) -> void:
 				Beall.hang("kattan", -14.0, 1.4)
 				_ablak = "jegyzet"
 		"uzenet":
-			if not _opc.is_empty():
-				_valaszt(e, katt, ok, lep + old, _opc.size())
+			for i in 4:
+				if katt and Rect2(K + Vector2(4 + i * 70, 13), Vector2(69, 11)).has_point(e.position):
+					_kivel_ir(i)
+					return
+			if old != 0:
+				_kivel_ir(posmod(_kivel + old, 4))
+				return
+			var l: Array = _opc if _kivel == 0 else _tobbi[_kivel - 1].opc
+			if not l.is_empty():
+				_valaszt(e, katt, ok, lep, l.size())
 
 func _valaszt(e: InputEvent, katt: bool, ok: bool, l: int, n: int) -> void:
 	if _opcbe < 0.6:
@@ -461,18 +587,66 @@ func _valaszt(e: InputEvent, katt: bool, ok: bool, l: int, n: int) -> void:
 		_opcsel = posmod(_opcsel + l, n)
 		Beall.hang("betu", -18.0, 1.0)
 	elif ok:
-		_dontott.emit(_opcsel)
+		_dont(_opcsel)
 	elif e is InputEventMouse:
 		for i in mini(n, _rect.size()):
 			if _rect[i].grow(1).has_point(e.position):
 				_opcsel = i
 				if katt:
-					_dontott.emit(i)
+					_dont(i)
 					return
+
+# a böngésző: kezdőlap három hivatkozással, és a lapok
+const LAPOK := ["nachtstad", "macska", "ora"]
+func _bongeszo_be(e: InputEvent, katt: bool, ok: bool, lep: int, old: int) -> void:
+	if _lap == "":
+		if lep + old:
+			_link = posmod(_link + lep + old, 3)
+			Beall.hang("betu", -18.0, 0.9)
+		var megy := ok
+		if e is InputEventMouse:
+			for i in 3:
+				if Rect2(K + Vector2(10, 50 + i * 24), Vector2(230, 22)).has_point(e.position):
+					_link = i
+					megy = katt
+		if megy:
+			Beall.hang("kattan", -14.0, 1.4)
+			_lap = LAPOK[_link]
+			_opcsel = 0
+			_opcbe = 0.0
+			_vamp.uj = false
+			sugo("sug_vamp" if _lap == "nachtstad" else "sug_pc")
+	elif _lap == "nachtstad" and not _vamp.opc.is_empty():
+		_valaszt(e, katt, ok, lep, _vamp.opc.size())
+
+func _dont(i: int) -> void:
+	if _szoba.is_empty() and _ablak == "net":
+		_vamp.valaszt(i)
+		return
+	if _szoba.is_empty() and _kivel > 0:
+		if _tobbi[_kivel - 1].el:
+			_tobbi[_kivel - 1].valaszt(i)
+	else:
+		_dontott.emit(i)
+
+func _kivel_ir(i: int) -> void:
+	_kivel = i
+	_opcsel = 0
+	_opcbe = 0.0
+	Beall.hang("betu", -18.0, 0.8 + i * 0.1)
+	if i == 0:
+		_uj = false
+	else:
+		_tobbi[i - 1].uj = false
 
 func _nyit(i: int) -> void:
 	Beall.hang("kattan", -14.0, 1.4)
+	if i == 5:
+		_lefekszik.emit()
+		return
 	_ablak = ["archipel", "net", "uzenet", "paletta", "apa"][i]
+	if i == 1:
+		_lap = ""
 	if i == 0:
 		sugo("sug_arch")
 	elif i == 3 and _vonal != "tarcsaz":
@@ -480,7 +654,8 @@ func _nyit(i: int) -> void:
 	elif _vonal != "tarcsaz":
 		sugo("sug_pc")
 	if i == 2:
-		_uj = false
+		_kivel_ir(_kivel)
+		sugo("sug_kvak")
 
 func _allit(d: int) -> void:
 	if _g == 6:
@@ -529,9 +704,23 @@ func _process(dt: float) -> void:
 	if _ablak == "paletta" and _fedo.color.a < 0.1 and _szoba.is_empty():
 		_fest(dt)
 	if _felt >= 0.0 and _vonal == "el":
-		_felt = minf(1.0, _felt + dt * 0.045)
+		_felt = minf(_felmax, _felt + dt * 0.045)
 	if _ir >= 0.0:
 		_ir += dt
+	if _vonal == "el" and _fedo.color.a < 0.1:
+		_vamp.el = true
+		if _ablak == "net" and _lap == "nachtstad":
+			var ures := _vamp.opc.is_empty()
+			_vamp.lep(dt, true)
+			if ures:
+				_opcbe = 0.0
+		elif _ablak == "net" and _lap == "macska":
+			_toltve = minf(1.0, _toltve + dt * 0.035)
+		for i in 3:
+			var volt: bool = _tobbi[i].opc.is_empty()
+			_tobbi[i].lep(dt, _ablak == "uzenet" and _kivel == i + 1)
+			if volt and _kivel == i + 1:
+				_opcbe = 0.0
 	var nyom := _vonal == "tarcsaz" and _ejjel and (Input.is_action_pressed("ok") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)) and _tarcsa > 0.25
 	_parna = move_toward(_parna, 1.0 if nyom else 0.0, dt * 6.0)
 	if _vonal == "tarcsaz" and not _telefon:
@@ -624,11 +813,11 @@ func _kep_rajz(r: Rajz) -> void:
 		_tab(r, 134, 169, 60, 10, true)
 		r.p(K.x + 136, K.y + 172, roundf(56.0 * _s.arany()), 4, Color("1f3a72"))
 	if _vonal == "el" and _ablak != "kep":
-		var vil := _uj and int(r.t * 2.5) % 2 == 0
+		var vil: bool = (_uj or _tobbi.any(func(m): return m.uj)) and int(r.t * 2.5) % 2 == 0
 		_tab(r, 40, 169, 88, 10, not vil)
 		if vil:
 			r.p(K.x + 41, K.y + 170, 86, 8, Color("1f3a72"))
-		_sz(r, TARS, 45, 171, Color("f8f8f0") if vil else TINTA)
+		_sz(r, "KVAK", 45, 171, Color("f8f8f0") if vil else TINTA)
 	_tab(r, 248, 169, 38, 10, true)
 	_sz(r, "%d:%02d" % _ora, 256, 171)
 	# az üveg: halvány sorok, csillanás
@@ -639,8 +828,8 @@ func _kep_rajz(r: Rajz) -> void:
 
 func _asztal(r: Rajz) -> void:
 	r.draw_texture(_kesz_kep.tex if _kesz_kep else _apa, K + Vector2(74, 18))
-	for i in 5:
-		var o := K + (Vector2(36, 14 + i * 37) if i < 4 else Vector2(258, 98))
+	for i in (6 if _alhat else 5):
+		var o := K + (Vector2(36, 14 + i * 37) if i < 4 else Vector2(258, 98 if i == 4 else 50))
 		var kiv := i == _sel and _ablak == "asztal"
 		match i:
 			0:
@@ -655,7 +844,10 @@ func _asztal(r: Rajz) -> void:
 				r.p(o.x - 6, o.y - 5, 3, 3, Color("c23446")); r.p(o.x - 1, o.y - 6, 3, 3, Color("3e6cae")); r.p(o.x + 4, o.y - 4, 3, 3, Color("f6b85a")); r.p(o.x - 6, o.y + 1, 3, 3, Color("4c8444"))
 			4:
 				r.p(o.x - 9, o.y - 7, 8, 3, Color("d89a3a")); r.p(o.x - 9, o.y - 5, 18, 12, Color("f6b85a")); r.p(o.x - 9, o.y - 5, 18, 1, Color("ffe0a0")); r.p(o.x - 9, o.y + 6, 18, 1, Color("a86a20"))
-		var nev: String = IKONOK[i] if i < 4 else Beall.t("pc_apa")
+			5:      # hold: kikapcsolja és lefekszik
+				_golyo(r, o.x, o.y, 8, [Color("b89a58"), Color("f6d06a"), Color("fff4c4")])
+				_ures(r, o.x + 4, o.y - 3)
+		var nev: String = IKONOK[i] if i < 4 else Beall.t("pc_apa" if i == 4 else "pc_alvas")
 		var w := Iras.szeles(nev)
 		if kiv:
 			r.p(o.x - w / 2.0 - 2, o.y + 9, w + 3, 9, Color("1f3a72"))
@@ -666,6 +858,12 @@ func _asztal(r: Rajz) -> void:
 		r.p(l.x - 4 + i * 4, l.y - 3, 1, 9, Color("5a6078"))
 	var lw := Iras.szeles(Beall.t("pc_lomtar"))
 	Iras.rajzol(r, Beall.t("pc_lomtar"), Vector2(l.x - floorf(lw / 2.0), l.y + 11), Color("f8f8f0"))
+
+func _ures(r: Rajz, x: float, y: float) -> void:
+	for b in range(-6, 7):
+		for a in range(-6, 7):
+			if a * a + b * b <= 40 and (a + 4) * (a + 4) + (b - 3) * (b - 3) <= 68:
+				r.p(x + a, y + b, 1, 1, Color("1c3f5c"))
 
 func _apa_mappa(r: Rajz) -> void:
 	_tab(r, 84, 34, 150, 100)
@@ -852,7 +1050,94 @@ func _archipel(r: Rajz) -> void:
 		r.p(K.x + 150, K.y + 155, 104, 3, Color("3a2c22"))
 		r.p(K.x + 150, K.y + 155, roundf(104.0 * _s.arany()), 3, Color("c23446"))
 
+# --- a böngésző ---
+const VSZIN := {"the.city": Color("b8a0a0"), "nachtvlinder": Color("b48ad0"), "mau.lobo": Color("82ac58"), "bluem": Color("ff8a7a")}
+func _bongeszo(r: Rajz) -> void:
+	_tab(r, 0, 0, 288, 168)
+	_cim(r, "INTERNET", 1, 1, 286)
+	_tab(r, 4, 14, 16, 11)
+	r.p(K.x + 9, K.y + 19, 7, 1, TINTA); r.p(K.x + 10, K.y + 18, 1, 3, TINTA); r.p(K.x + 11, K.y + 17, 1, 5, TINTA)
+	_tab(r, 23, 14, 261, 11, true)
+	_sz(r, {"": "kikoto", "nachtstad": "nachtstad", "macska": "miep", "ora": "worldclock"}[_lap], 28, 16)
+	r.p(K.x + 4, K.y + 27, 280, 138, SOTET)
+	match _lap:
+		"":
+			r.p(K.x + 5, K.y + 28, 278, 136, Color("c4d4e0"))
+			_sz(r, Beall.t("pc_kikoto"), 14, 33, Color("1f3a72"))
+			for i in 3:
+				var y := 50 + i * 24
+				if i == _link:
+					r.p(K.x + 10, K.y + y, 230, 22, Color("a4bcd0"))
+				var n: String = ["NACHTSTAD", "MIEP", "WORLD CLOCK"][i]
+				_sz(r, n, 16, y + 2, Color("2030b0"))
+				r.p(K.x + 16, K.y + y + 11, Iras.szeles(n) - 1, 1, Color("2030b0"))
+				_sz(r, Beall.t(["pc_lk1", "pc_lk2", "pc_lk3"][i]), 22, y + 13, Color("40485c"))
+		"nachtstad":
+			_nachtstad(r)
+		"macska":
+			r.p(K.x + 5, K.y + 28, 278, 136, Color("f0c8d8"))
+			_sz(r, "THIS IS MIEP", 104, 33, Color("a8386e"))
+			r.p(K.x + 84, K.y + 45, 120, 84, Color("f8f5ea"))
+			var h := floorf(84.0 * _toltve)
+			r.draw_texture_rect_region(_macska, Rect2(K.x + 84, K.y + 45, 120, h), Rect2(0, 0, 120, h))
+			_sz(r, "she is 14. she was here before the internet", 34, 134, TINTA)
+			_sz(r, "visitors: 31. i am 30 of them", 62, 148, Color("a8386e"))
+		"ora":
+			r.p(K.x + 5, K.y + 28, 278, 136, Color("1c2e56"))
+			for i in 4:
+				var o: int = posmod(_ora[0] + [0, 0, 12, -3][i], 24)
+				_sz(r, Beall.t("pc_itt") if i == 0 else ["", "OSLO", "AUCKLAND", "SAO PAULO"][i], 24, 44 + i * 28, Color("f8f8f0"))
+				_sz(r, "%d:%02d" % [o, _ora[1]], 124, 40 + i * 28, Color("ffcf78"), 2)
+				var nap: bool = o > 6 and o < 18
+				_golyo(r, K.x + 226, K.y + 48 + i * 28, 7, [Color("f09050"), Color("ffcf78"), Color("fff4c4")] if nap else [Color("486690"), Color("94aac4"), Color("eef2ee")])
+				if not nap:
+					_ures(r, K.x + 230, K.y + 45 + i * 28)
+
+func _nachtstad(r: Rajz) -> void:
+	var opc: Array = _vamp.opc
+	r.p(K.x + 5, K.y + 28, 278, 136, Color("120c14"))
+	# fejléc: háztetők, egy ablak ég
+	for i in 27:
+		var h := 4 + (i * 7) % 9
+		r.p(K.x + 5 + i * 10, K.y + 46 - h, 10 if i < 26 else 18, h, Color("2a1420"))
+	r.p(K.x + 224, K.y + 40, 2, 2, Color("f6b85a"))
+	Iras.rajzol(r, "NACHTSTAD", K + Vector2(12, 31), Color("c23446"))
+	r.p(K.x + 5, K.y + 46, 278, 1, Color("6a1a26"))
+	var sorhossz: Array = opc.map(func(o): return Betuk.tord(o, 262))
+	var also := 163.0
+	for l in sorhossz:
+		also -= l.size() * 10.0 + 3.0
+	if opc.is_empty():
+		also = 160.0
+	var sorok: Array = []
+	for u in _vamp.chat:
+		var n: String = "bluem" if u.ki == 0 else u.get("nev", "")
+		if u.ki == 2:
+			sorok.append([u.s, Color("ffcf78"), 0])
+			continue
+		sorok.append([n, VSZIN.get(n, Color.WHITE), 0])
+		for l in Betuk.tord(u.s, 254):
+			sorok.append([l, Color("ddd0c4"), 8])
+	if _vamp.ir >= 0.0:
+		sorok.append([".".repeat(1 + int(_vamp.ir * 4.0) % 3), Color("8a7078"), 8])
+	var fer := int((also - 50.0) / 10.0)
+	var tol := maxi(0, sorok.size() - fer)
+	for i in range(tol, sorok.size()):
+		_sz(r, sorok[i][0], 11 + sorok[i][2], 50 + (i - tol) * 10, sorok[i][1])
+	_rect.clear()
+	var y := also
+	for i in opc.size():
+		var h: float = sorhossz[i].size() * 10.0 + 2.0
+		_rect.append(Rect2(K.x + 7, K.y + y, 274, h))
+		r.draw_rect(_rect[-1], Color(Color("6a1a26") if i == _opcsel else Color("2a1420"), _opcbe))
+		for j in sorhossz[i].size():
+			_sz(r, sorhossz[i][j], 12, y + 2 + j * 10, Color(Color("fff0e0") if i == _opcsel else Color("c0a0a0"), _opcbe))
+		y += h + 1.0
+
 func _net(r: Rajz) -> void:
+	if _vonal == "el":
+		_bongeszo(r)
+		return
 	_tab(r, 72, 40, 146, 84)
 	_cim(r, "INTERNET", 74, 42, 142)
 	# két gép, köztük a vonal
@@ -864,66 +1149,88 @@ func _net(r: Rajz) -> void:
 			var be: bool = _vonal == "el" or int(r.t * 8.0) % 8 >= i
 			if be:
 				r.p(K.x + 109 + i * 9, K.y + 66, 5, 2, Color("f6b85a") if (int(r.t * 8.0) + i) % 3 == 0 else Color("e08a2a"))
-	var s := Beall.t({"nincs": "pc_nincs", "foglalt": "pc_foglalt", "tarcsaz": "pc_folyamat", "el": "pc_vonalban"}[_vonal])
+	var beszel := _telefon and _vonal != "tarcsaz"
+	var s := Beall.t("pc_anyuval" if beszel else {"nincs": "pc_nincs", "foglalt": "pc_foglalt", "tarcsaz": "pc_folyamat", "el": "pc_vonalban"}[_vonal])
 	_sz(r, s, 145 - floorf(Iras.szeles(s) / 2.0), 81)
-	_tab(r, 98, 94, 92, 16, _vonal == "tarcsaz")
-	var b := Beall.t("pc_tarcsaz")
+	_tab(r, 88 if beszel else 98, 94, 112 if beszel else 92, 16, _vonal == "tarcsaz")
+	var b := Beall.t("pc_szol" if beszel else "pc_tarcsaz")
 	_sz(r, b, 144 - floorf(Iras.szeles(b) / 2.0), 98, SOTET if _vonal in ["tarcsaz", "el"] else TINTA)
 
 func _uzenet(r: Rajz) -> void:
+	var m: Kvak = _tobbi[_kivel - 1] if _kivel > 0 else null
+	var chat: Array = m.chat if m else _chat
+	var opc: Array = m.opc if m else _opc
+	var ir: float = m.ir if m else _ir
+	var nev: String = m.nev if m else TARS
+	if _vonal != "el" and m:
+		opc = []
 	_tab(r, 0, 0, 288, 168)
-	_cim(r, "KVAK - " + TARS, 1, 1, 286)
-	r.p(K.x + 4, K.y + 15, 170, 106, SOTET)
-	r.p(K.x + 5, K.y + 16, 168, 104, Color("f8f5ea"))
-	# alulról fölfelé, amennyi kifér
+	_cim(r, "KVAK", 1, 1, 286)
+	# fülek: ki van fent, ki írt
+	for i in 4:
+		var t: Kvak = _tobbi[i - 1] if i else null
+		var fent: bool = _vonal == "el" and (t == null or t.el)
+		var vil: bool = (t.uj if t else _uj) and int(r.t * 2.5) % 2 == 0
+		_tab(r, 4 + i * 70, 13, 69, 12, i == _kivel)
+		if vil:
+			r.p(K.x + 5 + i * 70, K.y + 14, 67, 10, Color("1f3a72"))
+		r.p(K.x + 7 + i * 70, K.y + 17, 3, 4, Color("62a052") if fent else Color("8a8890"))
+		var n: String = [TARS, "nachtvlind..", "blauer.elef..", "zsolti83"][i]
+		_sz(r, n, 12 + i * 70, 16, Color("f8f8f0") if vil else TINTA if fent else Color("8a8890"))
+	# a válaszok alul, fölöttük annyi beszélgetés, amennyi kifér
+	var sorhossz: Array = opc.map(func(o): return Betuk.tord(o, 266))
+	var also := 166.0
+	for l in sorhossz:
+		also -= l.size() * 10.0 + 6.0
+	if opc.is_empty():
+		also = 122.0
+	var mag := minf(93.0, also - 30.0)
+	r.p(K.x + 4, K.y + 27, 170, mag + 2, SOTET)
+	r.p(K.x + 5, K.y + 28, 168, mag, Color("f8f5ea"))
 	var sorok: Array = []
 	var ki := -1
-	for u in _chat:
+	for u in chat:
 		if u.ki != ki and u.ki != 2:
-			sorok.append([["bluem", TARS][u.ki], Color("1f3a72") if u.ki == 0 else Color("a8386e"), 0])
+			sorok.append([["bluem", nev][u.ki], Color("1f3a72") if u.ki == 0 else Color("a8386e"), 0])
 		ki = u.ki
 		for l in Betuk.tord(u.s, 154):
 			sorok.append([l, TINTA if u.ki != 2 else Color("8a8890"), 6 if u.ki != 2 else 0])
-	if _ir >= 0.0:
-		sorok.append([".".repeat(1 + int(_ir * 4.0) % 3), Color("a8386e"), 6])
-	var tol := maxi(0, sorok.size() - 9)
+	if ir >= 0.0:
+		sorok.append([".".repeat(1 + int(ir * 4.0) % 3), Color("a8386e"), 6])
+	var fer := int((mag - 3.0) / 11.0)
+	var tol := maxi(0, sorok.size() - fer)
 	for i in range(tol, sorok.size()):
-		_sz(r, sorok[i][0], 9 + sorok[i][2], 20 + (i - tol) * 11, sorok[i][1])
+		_sz(r, sorok[i][0], 9 + sorok[i][2], 31 + (i - tol) * 11, sorok[i][1])
 	if _vonal != "el":
-		_sz(r, Beall.t("pc_nincs"), 8, 126, SOTET)
-	# a kép, ahogy odaát látszik
-	if _felt >= 0.0 and _kesz_kep:
-		r.p(K.x + 178, K.y + 15, 106, 67, SOTET)
-		r.p(K.x + 179, K.y + 16, 104, 65, Color("d4cfc4"))
-		var m := floorf(65.0 * _felt)
-		r.draw_texture_rect_region(_kesz_kep.tex, Rect2(K.x + 179, K.y + 16, 104, m), Rect2(0, 0, 208, m * 2.0))
-		_sz(r, _nev, 180, 86)
-		_tab(r, 178, 97, 106, 8, true)
-		r.p(K.x + 180, K.y + 99, roundf(102.0 * _felt), 4, Color("1f3a72"))
-	else:
-		# a béka vár
-		r.p(K.x + 214, K.y + 44, 32, 18, Color("62a052")); r.p(K.x + 218, K.y + 36, 10, 10, Color("62a052")); r.p(K.x + 232, K.y + 36, 10, 10, Color("62a052"))
+		_sz(r, Beall.t("pc_nincs"), 8, 128, SOTET)
+	if _felt >= 0.0 and _kesz_kep and m == null:      # a kép, ahogy odaát látszik
+		r.p(K.x + 178, K.y + 27, 106, 67, SOTET)
+		r.p(K.x + 179, K.y + 28, 104, 65, Color("d4cfc4"))
+		var fm := floorf(65.0 * _felt)
+		r.draw_texture_rect_region(_kesz_kep.tex, Rect2(K.x + 179, K.y + 28, 104, fm), Rect2(0, 0, 208, fm * 2.0))
+		_sz(r, _nev, 180, 97)
+		if _felt < 1.0:
+			r.p(K.x + 238, K.y + 98, 45, 5, SOTET)
+			r.p(K.x + 239, K.y + 99, roundf(43.0 * _felt), 3, Color("ece8dc"))
+	else:      # a béka vár
+		r.p(K.x + 214, K.y + 56, 32, 18, Color("62a052")); r.p(K.x + 218, K.y + 48, 10, 10, Color("62a052")); r.p(K.x + 232, K.y + 48, 10, 10, Color("62a052"))
 		var pis := fmod(r.t, 3.7) < 0.14
 		for x in [221, 235]:
-			r.p(K.x + x, K.y + 38, 4, 1 if pis else 6, Color("fffaf0"))
+			r.p(K.x + x, K.y + 50, 4, 1 if pis else 6, Color("fffaf0"))
 			if not pis:
-				r.p(K.x + x + 1, K.y + 40, 2, 3, TINTA)
-		for i in 4:
-			r.p(K.x + 180, K.y + 74 + i * 11, 4, 4, Color("62a052") if i == 0 and _vonal == "el" else Color("8a8890"))
-			_sz(r, [TARS, "nachtvlinder", "blauer.elefant", "zsolti83"][i], 188, 72 + i * 11, TINTA if i == 0 and _vonal == "el" else Color("8a8890"))
-		r.p(K.x + 221, K.y + 52, 18, 1, Color("2f5c34")); r.p(K.x + 211, K.y + 58, 8, 6, Color("4c8444")); r.p(K.x + 241, K.y + 58, 8, 6, Color("4c8444"))
-	if not _opc.is_empty():
-		_rect.clear()
-		var y := 124.0
-		for i in _opc.size():
-			var l := Betuk.tord(_opc[i], 266)
-			var h := l.size() * 10.0 + 5.0
-			var q := Rect2(K.x + 5, K.y + y, 278, h)
-			_rect.append(q)
-			r.draw_rect(q, Color(Color("1f3a72") if i == _opcsel else Color("f8f5ea"), _opcbe))
-			for j in l.size():
-				_sz(r, l[j], 11, y + 3 + j * 10, Color(Color("f8f8f0") if i == _opcsel else TINTA, _opcbe))
-			y += h + 2.0
+				r.p(K.x + x + 1, K.y + 52, 2, 3, TINTA)
+		r.p(K.x + 221, K.y + 64, 18, 1, Color("2f5c34")); r.p(K.x + 211, K.y + 70, 8, 6, Color("4c8444")); r.p(K.x + 241, K.y + 70, 8, 6, Color("4c8444"))
+	_rect.clear()
+	var y := also
+	for i in opc.size():
+		var l: Array = Array(sorhossz[i])
+		var h := l.size() * 10.0 + 4.0
+		var q := Rect2(K.x + 5, K.y + y, 278, h)
+		_rect.append(q)
+		r.draw_rect(q, Color(Color("1f3a72") if i == _opcsel else Color("f8f5ea"), _opcbe))
+		for j in l.size():
+			_sz(r, l[j], 11, y + 3 + j * 10, Color(Color("f8f8f0") if i == _opcsel else TINTA, _opcbe))
+		y += h + 2.0
 
 func _cd_ablak(r: Rajz) -> void:
 	_tab(r, 176, 118, 108, 46)
@@ -982,7 +1289,7 @@ func _szoba_rajz(v: Node2D) -> void:
 	for i in _szoba.size():
 		var t := Beall.t(_szoba[i])
 		var w := Iras.szeles(t) + 8
-		var q := Rect2(240.0 - w / 2.0, 212.0 + i * 16.0, w, 13)
+		var q := Rect2(240.0 - w / 2.0, 250.0 - (_szoba.size() - i) * 16.0, w, 13)
 		_rect.append(q)
 		Szocetli.rajzol(v, q, t, _opcbe, Color("fffaf0") if i == _opcsel else Color("ece5d3"))
 		if i == _opcsel:

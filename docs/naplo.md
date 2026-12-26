@@ -2,6 +2,18 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — Betárcsázva: több választás, elkérhető vonal, vámpíros szerepjáték
+
+**Mit:**
+- Minden üzenetre három válasz van, és a holland mindegyikre másképp felel. A képre is úgy reagál, ahogy a játékos beállította (gömb, éjszaka, magas víz).
+- Három további ismerős ír: egy új-zélandi szerepjátékos, egy német, aki szavakat gyűjt, és egy fiú a suliból.
+- Amíg anyu telefonál, a hálózat ablakában „Szólok anyunak” gomb van, háromféle kéréssel.
+- Kapcsolat közben az INTERNET böngésző: egy vámpíros szerepjáték három másik játékossal, egy macska oldala lassan töltődő képpel, világóra.
+- Éjjel addig marad fent, ameddig akar; a hold ikonnal fekszik le.
+**Miért:** Virág: „legyen a betárcsázva-jelenetnél több opcióm”, „nem tudom, hogyan vehetném el a landlinet a szüleimtől”, „tudjak vámpíros szerepjátékozni is a browserben”.
+**Nyom:** `game/scripts/kvak.gd` (a beszélgetések és a szerepjáték), `pc.gd`, `szovegek.gd`, `art/fejezet3/macska_lap.png` (Pixelwright: `macska_lap`).
+**Ellenőrzés:** A beszélgetések minden ága bejárva, zsákutca nincs. A jelenet háromféle válaszsorral végigfut. Böngészőben: vonalkérés, böngésző, szerepjáték.
+
 ## 2026-12-26 — A windowsos gép, hanggyűjtemény, a varázslós ajtó
 
 **Mit:**
