@@ -14,6 +14,7 @@ var hangero := 7        # 0..10
 var tempo := 1          # 0..2
 var valasz := 0         # 0: ráérős, 1: szoros idő a válaszokra
 var teljes := false
+var rajz := PackedByteArray()   # amit a játékos az otthoni gépen rajzolt (56×32 szín), a vége-képen visszajön
 var patko := false      # a pusztán szerezte; az irodában ott van az asztalán
 var pad := false        # az utolsó bemenet kontrollerről jött-e (a súgók ehhez igazodnak)
 
@@ -27,7 +28,7 @@ func _ready() -> void:
 	_akciok()
 	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
-	for n in ["betu", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban"]:
+	for n in ["betu", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas"]:
 		_hangok[n] = load("res://hang/%s.wav" % n)
 	for i in 6:
 		var p := AudioStreamPlayer.new()

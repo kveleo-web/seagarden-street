@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — Az otthoni gép: hét lemez, rajzprogram, varázslós játék
+
+**Mit:** Új jelenet a vendégség után: Bluem egyedül ül a holland gép előtt, és próbálgatja a lemezeket. A részletek: `docs/fejezetek/06-otletek-fius-haz.md`. A játékos rajza megmarad, és a demó végén visszajön.
+**Miért:** Virág: „amit sokkal szívesebben toltam az otthoni géppel, az a kezdetleges rajzolgatás volt, meg a különféle lemezek próbálgatása”. A gép és a varázslós játék képe az ő referenciái szerint készült, másolás nélkül.
+**Nyom:** `game/scripts/gep.gd`, `varazslo.gd`, `rajzprog.gd`, `beall.gd` (`rajz`), `jatek.gd`, `menu.gd`, `szovegek.gd`, `tools/gep_hangok.py`, `hang/meghajto.wav`, `morajlas.wav`, `art/fejezet3/otthoni_gep.png`, `lemezek.png` (Pixelwright: ugyanezen a néven).
+**Ellenőrzés:** Minden lemez elindul és kiadható, a jelenet véget ér. A termek kereséssel bejárhatók. Böngészőben billentyűvel és egérrel is kipróbálva. Kontroller, hangok füllel: nem.
+
 ## 2026-12-26 — Vendégségben: a fiús ház és a játszható kis játék; Bluem hajszínei
 
 **Mit:**

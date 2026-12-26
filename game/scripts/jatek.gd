@@ -2,7 +2,7 @@ extends Node
 # A demó gyökere: címkép, menü, szünet, és az 1. fejezet sorrendje.
 # kantin -> átcsúszás -> hátul az autóban -> a határ -> FLIDA -> az ovi előtt -> ovi -> otthon -> ma, a plázában (és a boltban)
 # -> intermezzo: lift, halasbódé 1987 (a végén a homokvár), folyosó
-# -> 2. fejezet: német telefon, nyaraló, puszta, a hívás -> 3. fejezet: a levél, az óra, a fiús ház, a tábor, a szóló, az évek -> vége.
+# -> 2. fejezet: német telefon, nyaraló, puszta, a hívás -> 3. fejezet: a levél, az óra, a fiús ház, az otthoni gép, a tábor, a szóló, az évek -> vége.
 # Esc / B: szünetmenü. „Vissza a címképhez”: újratölti a jelenetet.
 
 const KANTIN := preload("res://scenes/kantin_01.tscn")
@@ -208,7 +208,7 @@ func _nyaralo() -> void:
 	n.vissza = true
 	await _jelenet(n)
 
-# 3. fejezet: a levél -> az óra -> a fiús ház -> a tábori mozi -> a szóló (docs/fejezetek/05-tancora.md)
+# 3. fejezet: a levél -> az óra -> a fiús ház -> az otthoni gép -> a tábori mozi -> a szóló (docs/fejezetek/05-tancora.md)
 func _tanc(innen := 0) -> void:
 	if innen == 0:
 		var l = _uj("level")
@@ -228,6 +228,8 @@ func _tanc(innen := 0) -> void:
 	if innen <= 2:
 		await _jelenet(_uj("vendeg"))
 	if innen <= 3:
+		await _jelenet(_uj("gep"))
+	if innen <= 4:
 		await _jelenet(_uj("tabor"))
 	await _jelenet(_uj("szolo"))
 	var ev = _uj("ora")
@@ -244,6 +246,12 @@ func _vege() -> void:
 	var v := Node2D.new()
 	v.draw.connect(func():
 		v.draw_rect(Rect2(0, 0, 480, 270), Color(0.03, 0.03, 0.05))
+		# amit a játékos az otthoni gépen rajzolt
+		if Beall.rajz.size() == RajzProg.W * RajzProg.H:
+			v.draw_rect(Rect2(182, 20, 116, 68), Color("38333f"))
+			for y in RajzProg.H:
+				for x in RajzProg.W:
+					v.draw_rect(Rect2(184 + x * 2, 22 + y * 2, 2, 2), RajzProg.SZINEK[Beall.rajz[y * RajzProg.W + x]])
 		var s := "Sea Garden"
 		Iras.rajzol(v, s, Vector2(240 - Iras.szeles(s, 2) / 2, 100), Color("efe6d0"), 2)
 		var s2 := Beall.t("vege1")
