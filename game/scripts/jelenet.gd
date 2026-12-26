@@ -69,6 +69,9 @@ var _xmax := 480.0
 var _seb := 40.0
 var _cel := -1.0
 var _v := 0.0                  # a játékos pillanatnyi sebessége
+var _lendul := 0.0             # mióta megy megállás nélkül
+var _puffer: InputEvent        # kattintás vagy Space, ami közben jött, hogy Bluem épp csinált valamit
+var _puffer_ido := 0
 var _foglalt := false
 var helyek: Array = []   # [{x0, x1, fn: Callable, erint: bool, egyszer: bool, volt: bool}]
 
@@ -372,7 +375,7 @@ func setal(f: AnimatedSprite2D, x: float, seb := 32.0, hangos := true) -> void:
 			continue
 		var dt := minf(get_process_delta_time(), 0.05)
 		var maradt: float = abs(x - f.position.x)
-		v = minf(minf(v + 130.0 * dt, seb), maxf(sqrt(2.0 * 130.0 * maradt), 9.0))
+		v = minf(minf(v + 240.0 * dt, seb), maxf(sqrt(2.0 * 240.0 * maradt), 12.0))
 		if maradt <= v * dt:
 			f.position.x = x
 			break
@@ -411,7 +414,8 @@ func iranyit(f: AnimatedSprite2D, xmin: float, xmax: float, seb := 40.0) -> void
 	jatekos = f
 	_xmin = xmin
 	_xmax = xmax
-	_seb = seb * 1.35
+	_seb = seb * 1.55
+	_lendul = 0.0
 	_cel = -1.0
 
 func elenged() -> void:
@@ -458,13 +462,18 @@ func _process(delta: float) -> void:
 	if irany != 0.0:
 		if _v * irany < 0.0:
 			_v = 0.0
-		_v = move_toward(_v, irany * _seb, 260.0 * delta)
+			_lendul = 0.0
+		# hosszabb úton, vagy ha nyomva tartják, belelendül (a szándékosan lassú séta marad lassú)
+		_lendul = minf(_lendul + delta, 1.0)
+		var gyors := 1.0 + (0.35 * smoothstep(0.35, 0.9, _lendul) if _seb > 48.0 and (_cel < 0.0 or absf(_cel - jatekos.position.x) > 30.0) else 0.0)
+		_v = move_toward(_v, irany * _seb * gyors, 700.0 * delta)
 		_megy(delta)
 	elif _v != 0.0:
 		# befejezi a lépést: összezárt lábbal áll meg, nem félúton
 		var hatra: float = fposmod(ALLO - float(jatekos.get_meta("faz")), 0.5) * float(jatekos.get_meta("kor"))
-		_v = move_toward(_v, signf(_v) * 30.0, 300.0 * delta)
-		if hatra > 9.0 or hatra < absf(_v) * delta * 1.5:
+		_lendul = 0.0
+		_v = move_toward(_v, signf(_v) * 45.0, 900.0 * delta)
+		if hatra > 5.0 or hatra < absf(_v) * delta * 1.5:
 			_v = 0.0
 			allj(jatekos)
 		else:
@@ -490,6 +499,9 @@ func _megy(delta: float) -> void:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if jatekos == null or _foglalt:
+		if jatekos != null and (e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)):
+			_puffer = e
+			_puffer_ido = Time.get_ticks_msec()
 		return
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		# kattintás egy helyre: odasétál, és ott magától megnézi; lenyomva tartva követi az egeret
@@ -533,8 +545,13 @@ func _hely(h: Dictionary) -> void:
 	_nyomva = -1.0
 	h.volt = true
 	allj(jatekos)
+	_puffer = null
 	await h.fn.call()
 	_foglalt = false
+	# a kattintás nem vész el: ha a végén kattintott tovább, rögtön indul
+	if _puffer is InputEventMouseButton and Time.get_ticks_msec() - _puffer_ido < 700 and jatekos != null and is_inside_tree():
+		_unhandled_input(_puffer)
+	_puffer = null
 
 # jel: erre a pontra kerül a fénypont (világkoordináta)
 var jelek: Array = []      # nyilak olyan jelenetben, ahol Bluem nem sétál (képernyő-koordináta)
@@ -561,6 +578,14 @@ func hely_kozel() -> Dictionary:
 		if q < d:
 			d = q
 			jo = h
+	if jo.is_empty():      # egy lépésnyi ráhagyás: nem kell képpontra odaállni
+		for h in helyek:
+			if h.erint or h.ter.has_area() or (h.egyszer and h.volt):
+				continue
+			var q := maxf(h.x0 - x, x - h.x1)
+			if q < 9.0 and q < d:
+				d = q
+				jo = h
 	return jo
 
 # Rejtett lehetőség: nincs nyíl, nincs súgó, nincs gomb Bluem feje fölött (Virág, 2026-12-25: „csomó minden ne legyen obvious”).

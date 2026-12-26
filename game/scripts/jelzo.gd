@@ -35,10 +35,50 @@ func _draw() -> void:
 			continue
 		var rajta: bool = is_same(h, alatta) or is_same(h, j._celhely) or is_same(h, itt)
 		var a := _a
-		if h.apro and not rajta:      # az apróságok csak közelről csillannak meg
-			a *= 1.0 - smoothstep(46.0, 84.0, absf(j.jatekos.position.x - (h.x0 + h.x1) / 2.0))
+		if h.apro and not rajta:      # az apróságok messziről is látszanak, csak halványabban
+			a *= 1.0 - 0.45 * smoothstep(60.0, 170.0, absf(j.jatekos.position.x - (h.x0 + h.x1) / 2.0))
 		if a > 0.02:
+			var z: float = j.kamera.zoom.x if j.kamera else 1.0
+			var ter: Rect2 = h.klikk
+			var kp := j.kepernyo(ter.get_center() if ter.has_area() else h.jel)
+			aura(self, Rect2(kp - ter.size * z / 2.0, ter.size * z), rajta, a, _t)
 			pont(self, j.kepernyo(h.jel).round(), rajta, a, _t)
+
+# Meleg fényudvar a tárgy körül (Virág, 2026-12-26: „sokkal jobban látható kis aura”): a szélén a legerősebb,
+# kifelé pöttyösen elfogy, befelé átlátszó, hogy a tárgy maga látsszon. Ha rajta az egér vagy Bluem ott áll, erősebb és lélegzik.
+static var _udvar := {}
+const BAYER := [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+const PEREM := 9
+static func aura(n: CanvasItem, ter: Rect2, rajta: bool, a: float, t: float) -> void:
+	var m := Vector2i(clampi(int(ter.size.x), 8, 96), clampi(int(ter.size.y), 8, 140))
+	m = Vector2i(m.x + m.x % 2, m.y + m.y % 2)
+	if not _udvar.has(m):
+		if _udvar.size() > 160:
+			_udvar.clear()
+		_udvar[m] = _udvar_kep(m)
+	var k: Texture2D = _udvar[m]
+	var ero := (0.92 + 0.08 * sin(t * 4.0)) if rajta else (0.64 + 0.07 * sin(t * 1.7 + ter.position.x * 0.05))
+	n.draw_texture(k, (ter.get_center() - k.get_size() / 2.0).round(), Color(1, 1, 1, ero * a))
+
+static func _udvar_kep(m: Vector2i) -> ImageTexture:
+	var w := m.x + PEREM * 2
+	var h := m.y + PEREM * 2
+	var kep := Image.create_empty(w, h, false, Image.FORMAT_RGBA8)
+	var fel := Vector2(m) / 2.0
+	var sar := minf(minf(fel.x, fel.y), 9.0)      # lekerekített sarok
+	for y in h:
+		for x in w:
+			var q := (Vector2(x + 0.5, y + 0.5) - Vector2(w, h) / 2.0).abs() - fel + Vector2(sar, sar)
+			var d := q.max(Vector2.ZERO).length() + minf(maxf(q.x, q.y), 0.0) - sar
+			var f := 0.0
+			if d >= 0.0:
+				f = pow(maxf(0.0, 1.0 - d / PEREM), 1.5)
+			else:
+				f = maxf(0.0, 1.0 + d / 5.0) * 0.7
+			f = floorf(f * 5.0 + (BAYER[(y % 4) * 4 + x % 4] + 0.5) / 16.0) / 5.0
+			if f > 0.0:
+				kep.set_pixel(x, y, Color(1.0, 0.86, 0.5).lerp(Color(1.0, 0.97, 0.82), f) * Color(1, 1, 1, minf(f, 1.0) * 0.8))
+	return ImageTexture.create_from_image(kep)
 
 # Apró, éles fehér fénypont (Virág, 2026-12-25): egy képpontnyi mag, tűhegyes sugarakkal. Ha rajta az egér,
 # vagy Bluem ott áll, a sugarak kinyúlnak.

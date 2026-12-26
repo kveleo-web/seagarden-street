@@ -171,51 +171,89 @@ func _helyek() -> void:
 			targy(364, 398, _konyv, Rect2(362, 60, 40, 66), Vector2(382, 66))
 			targy(350, 362, _allolampa, Rect2(348, 78, 16, 50), Vector2(356, 76))
 
+# A lépcsőn is ő irányítja: fel, le vagy oldalt; megállhat és visszafordulhat.
+var _lepcso := -1            # 0: a kisszobáé, 1: a nagyszobáé
+var _elindult := false
+var _utana := Vector2(-1, -1)      # hova kattintott a lépcsőn túl
+
 func _maszik(cel: int) -> void:
-	var bal := cel == 1 or (cel == 0 and _szint == 1)
-	var a: Vector2 = LAB[0 if bal else 2]
-	var b: Vector2 = LAB[1 if bal else 3]
-	if cel == 0:
-		var c := a
-		a = b
-		b = c
+	var l := 0 if cel == 1 or (cel == 0 and _szint == 1) else 1
+	var a: Vector2 = LAB[l * 2 + (1 if cel == 0 else 0)]
+	var b: Vector2 = LAB[l * 2 + (0 if cel == 0 else 1)]
+	helyek.clear()
 	jatekos = null
-	await setal(bluem, a.x, 56)
+	await setal(bluem, a.x, 84)
 	var p := PackedVector2Array()      # sűrű pontok: egyenes lépcső
 	for i in 25:
 		p.append(a.lerp(b, i / 24.0) if a.x < b.x else b.lerp(a, i / 24.0))
 	utvonal(bluem, p)
-	await setal(bluem, b.x, 24)
-	bluem.remove_meta("ut")
-	bluem.position.y = TALP[cel]
-	bluem.set_meta("talp", TALP[cel])
-	_szintre(cel)
+	_lepcso = l
+	_elindult = false
+	iranyit(bluem, minf(a.x, b.x), maxf(a.x, b.x), 21)
+	_cel = b.x
 	if _sugo_kulcs == "sug_letra":
 		sugo("")
 
+func _lepcson() -> void:
+	var le: Vector2 = LAB[_lepcso * 2]
+	var fent: Vector2 = LAB[_lepcso * 2 + 1]
+	var x := bluem.position.x
+	if absf(x - le.x) > 5.0 and absf(x - fent.x) > 5.0:
+		_elindult = true
+	if Input.is_action_pressed("fel"):
+		_cel = fent.x
+	elif Input.is_action_pressed("le"):
+		_cel = le.x
+	if not _elindult:
+		return
+	for n in 2:
+		var v := le if n == 0 else fent
+		if absf(x - v.x) < 2.5:
+			bluem.remove_meta("ut")
+			bluem.position.y = v.y
+			var cel := 0 if n == 0 else _lepcso + 1
+			_lepcso = -1
+			_szintre(cel)
+			if _utana.x >= 0.0:
+				var u := _utana
+				_utana = Vector2(-1, -1)
+				_kattint(u)
+			return
+
+func _melyik(v: Vector2) -> int:
+	return 1 if v.y < 134.0 and v.x < 92.0 else 2 if v.y < 134.0 and v.x > 288.0 and v.x < 406.0 else 0
+
+# kattintás bárhova a lakásban: ha másik szinten van, magától megy a lépcsőn
+func _kattint(v: Vector2) -> void:
+	var n := _melyik(v)
+	if n != _szint:
+		_utana = v
+		_foglalt = true
+		await _maszik(0 if _szint > 0 else n)
+		_foglalt = false
+		return
+	_celhely = hely_itt(v)
+	_cel = clampf(v.x, _xmin, _xmax)
+	if not _celhely.is_empty():
+		_cel = clampf(v.x, maxf(_xmin, _celhely.x0 + 1.0), minf(_xmax, _celhely.x1 - 1.0))
+
 func _unhandled_input(e: InputEvent) -> void:
 	if jatekos != null and not _foglalt:
+		var katt: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
+		if _lepcso >= 0:
+			if katt:
+				var v := vilag(e.position)
+				_utana = v
+				_cel = LAB[_lepcso * 2 + (1 if _melyik(v) == _lepcso + 1 else 0)].x
+			return
 		if (e.is_action_pressed("fel") and _szint == 0) or (e.is_action_pressed("le") and _szint > 0):
 			_foglalt = true
 			await _maszik(0 if _szint > 0 else 1 if bluem.position.x < 190.0 else 2)
 			_foglalt = false
 			return
-		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			var v := vilag(e.position)
-			var n := 1 if v.y < 134.0 and v.x < 92.0 else 2 if v.y < 134.0 and v.x > 288.0 and v.x < 406.0 else 0
-			if n != _szint and not (n == 0 and v.y < 134.0 and hely_itt(v).is_empty() and _szint > 0):
-				_foglalt = true
-				if _szint > 0:
-					await _maszik(0)
-				if n > 0:
-					await _maszik(n)
-				_foglalt = false
-				if jatekos:
-					_celhely = hely_itt(v)
-					_cel = clampf(v.x, _xmin, _xmax)
-					if not _celhely.is_empty():
-						_cel = clampf(v.x, maxf(_xmin, _celhely.x0 + 1.0), minf(_xmax, _celhely.x1 - 1.0))
-				return
+		if katt and _melyik(vilag(e.position)) != _szint:
+			_kattint(vilag(e.position))
+			return
 	super._unhandled_input(e)
 
 # --- a csomagok ---
@@ -273,7 +311,7 @@ func _bejarat() -> void:
 		Beall.hang("dobban", -18.0, 1.1)
 		return
 	_csenget = -1.0
-	await setal(bluem, 330, 40)
+	await setal(bluem, 330, 70)
 	bluem.flip_h = true
 	Beall.hang("kattan", -12.0, 0.9)
 	_ajto = 1.0
@@ -338,7 +376,7 @@ func _tea() -> void:
 
 func _huto_nyit() -> void:
 	bluem.flip_h = false
-	await setal(bluem, 378, 40)
+	await setal(bluem, 378, 70)
 	bluem.flip_h = false
 	Beall.hang("kattan", -14.0, 0.7)
 	_huto = true
@@ -427,11 +465,16 @@ func _lefekszik() -> void:
 	vege.emit(true)
 
 func _process(dt: float) -> void:
+	if _lepcso >= 0:
+		_nyomva = -1.0      # a lépcsőn a lenyomott egér nem húzza el oldalra
+		_nyomott = 0.0
 	super._process(dt)
+	if _lepcso >= 0 and jatekos != null and not _foglalt:
+		_lepcson()
 	_t += dt
 	if not _repul.is_empty():
 		_repul.t = minf(1.0, _repul.t + dt * 0.45)
-	if _csenget > 0.0 and jatekos != null and not _foglalt:
+	if _csenget > 0.0 and jatekos != null and not _foglalt and _lepcso < 0:
 		_csenget = maxf(0.0, _csenget - dt)
 		if _csenget == 0.0:
 			Beall.hang("ding", -8.0, 0.7)

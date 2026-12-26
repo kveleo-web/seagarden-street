@@ -2,11 +2,26 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — Az átszervezős hívás, Bluem lakása, jobb mozgás, fényudvar
+
+**Mit:**
+- `hivas.gd`: hétfői hívás telefonfülkéből. A lámpa mozgásra ég, integetni kell neki; a hívásban ezt jelentkezésnek veszik. Közben Bluemnek meg kell találnia magát a folyton átrendeződő szervezeti ábrán. A múlt hétfő babája lesz a csapatvezetője, a végén kettesben ülnek a tárgyalóban.
+- `lakas.gd`: Bluem lakása hétfő este. Kisszoba, nagyszoba konyhafülkével, mindkettőben galéria, ablaktalan zuhanyzós fürdő, régi pesti ház. Ide érkezik, amit a telefonján rendel: dobozból kerül a helyére, és minden használatnál rövidebb időre visz el valahová. Terrence a kanapén ül; ha Bluem leül mellé, csak az eső esik. Lefekvéssel ér véget, ahhoz az ágyról le kell kerülnie a doboznak.
+- Az irodából kikerültek a csomagok.
+- Mozgás (`jelenet.gd`, `haz.gd`): gyorsabb indulás és megállás, hosszabb úton belelendül, a közben jött kattintás nem vész el, egy lépésnyi ráhagyás a tárgyaknál. A lakás lépcsőjén meg lehet állni és fordulni.
+- Fényudvar (`jelzo.gd`, `Jelzo.aura`): amivel lehet valamit csinálni, az körül meleg, pöttyös szélű fény van; erősebb, ha Bluem ott áll vagy az egér rajta van.
+
+**Miért:** Virág: „jöjjön az átszervezős hívás”; „nem az irodában gyűlnek a dolgok, hanem Bluem lakásában”; „legyen sokkal jobb a mozgás és sokkal jobban látható kis aura révén, hogy mivel lehet vmit akciózni”. A hívás minden mondata, a résztvevők és a baba csapatvezetősége kitalált. A lakás elrendezése Virágé, a bútorok és az, hogy ki melyik galérián alszik, kitalált. A környék szándékosan nincs leírva.
+
+**Nyom:** képek: `art/hivas/`, `art/lakas/`, `art/haz/bluem_int_ul.png` (Pixelwright: `hivas`, `hivas_arc`, `lakas`, `lakas_targy`). Próba: `#hivas`, `#hivas=bent`, `#hivas=targyalo`, `#lakas`, `#lakas=este`.
+
+**Ellenőrzés:** robot végigjátszotta a hívást (némítva és mikrofonnal), a lakást (üres és teli rendeléslistával), a vonatot, a hazatérést, az irodát, a házat és Bluem szobáját. Böngészőben megnézve. Kontroller, telefon és hang nincs kipróbálva.
+
 ## 2026-12-26 — Telefon, menekülések, vonatút haza, Terrence
 
 **Mit:**
 - Bluem telefonja 26 éves korától (`telefon.gd`; T, Y vagy a kis ikon): anyu hívása életkoronként más beszélgetéssel, rendelés, térkép a Seagarden Streetig. Négyféle készülék az évek szerint.
-- A kínálat 26, 30, 37 és 41 évesen bővül (6, 11, 16, 20 dolog). Rendeléskor pár másodpercre tenger, erdő, csillagok, hó, repülő jön a jelenet fölé (`menekules.gd`); a drágább nagyobb, de hamarabb elmúlik. Az irodában gyűlnek a dobozok.
+- A kínálat 26, 30, 37 és 41 évesen bővül (6, 11, 16, 20 dolog). Rendeléskor pár másodpercre tenger, erdő, csillagok, hó, repülő jön a jelenet fölé (`menekules.gd`); a drágább nagyobb, de hamarabb elmúlik. (A dobozok előbb az irodában gyűltek; Virág kérésére Bluem lakásába kerültek.)
 - Új jelenet: `vonat.gd`. Peron, kocsi, kisállomás. A szerelvény kettéválik; aki hátul marad, a fürdő felé megy, és későn ér haza.
 - 37 és 41 évesen Terrence is jön látogatóba, Bluem után megy, ő viszi a szatyrot.
 - Az iroda részletesebb; a házban, aki a tévé előtt megy el, már nem kerül a képernyő mögé.

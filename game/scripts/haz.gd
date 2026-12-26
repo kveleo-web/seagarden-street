@@ -283,8 +283,8 @@ func _mozog(dt: float) -> void:
 				return
 		else:
 			ir = signf(_celpontja - _s)
-	var max_ := 74.0 if i % 2 == 0 else 52.0
-	_seb_ = move_toward(_seb_, ir * max_, 320.0 * dt)
+	var max_ := 96.0 if i % 2 == 0 else 68.0
+	_seb_ = move_toward(_seb_, ir * max_, (700.0 if ir != 0.0 else 900.0) * dt)
 	if _seb_ == 0.0:
 		if _bl.animation == "walk":
 			allj(_bl)
@@ -680,6 +680,8 @@ func _pont_rajz(r: Rajz) -> void:
 		var t: float = absf(d.s - _s)
 		var rajta: bool = t < 16.0 or (Beall.eger and d.r.has_point(eg)) or is_same(d, _celdolog)
 		var c: Vector2 = d.r.get_center()
+		var z: float = kamera.zoom.x if kamera else 1.0
+		Jelzo.aura(r, Rect2(kepernyo(c) - d.r.size * z / 2.0, d.r.size * z), rajta, 1.0 if rajta or t < 90.0 else 0.6, _t)
 		Jelzo.pont(r, kepernyo(Vector2(c.x, d.r.position.y + 2)), rajta, 1.0 if rajta or t < 90.0 else 0.45, _t)
 
 # --- a három rész ---
