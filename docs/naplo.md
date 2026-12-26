@@ -5,6 +5,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 ## 2026-12-26 — Bluem a nagyszoba galériáján alszik
 
 **Mit:** az ágy és az ágyra tett doboz a nagyszoba galériájára került (`lakas.gd`, `art/lakas/lakas.png`). A kisszoba galériáján párnák, a távcső és a szintetizátor helye van.
+Lefekvéskor Terrence fölkel a kanapéról, fölmegy, leoltja a lámpát, és Bluem mellé fekszik.
 **Miért:** Virág döntése. Az előző bejegyzésben az alvóhely még kitalált volt, ez javítja.
 **Nyom:** Pixelwright: `lakas`. Próba: `#lakas=este`.
 **Ellenőrzés:** robot végigjátszotta üres és teli rendeléslistával, böngészőben megnézve.

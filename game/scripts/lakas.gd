@@ -47,6 +47,7 @@ var _fuzer := true
 var _teak := 0.0
 var _tanyer := false
 var _agyban := false
+var _ketten := false          # Terrence is mellette fekszik
 var _teri: Sprite2D
 var _bl_ul: Sprite2D
 
@@ -453,6 +454,7 @@ func _lefekszik() -> void:
 	_agyban = true
 	Beall.hang("dobban", -22.0, 1.2)
 	await get_tree().create_timer(1.6, false).timeout
+	await _terrence_jon()
 	Beall.hang("kattan", -14.0, 0.9)
 	_olvaso = false
 	_zuhany = false
@@ -463,6 +465,29 @@ func _lefekszik() -> void:
 	_macska = 0.0
 	await get_tree().create_timer(4.5, false).timeout
 	vege.emit(true)
+
+# Terrence is fölmegy; ő oltja le a lámpát, aztán Bluem mellé fekszik (Virág, 2026-12-26)
+func _terrence_jon() -> void:
+	_teri.visible = false
+	var t := figura("terrence", 180, TALP[0])
+	t.z_index = 2
+	Beall.hang("dobban", -26.0, 1.2)
+	await get_tree().create_timer(0.4, false).timeout
+	await setal(t, LAB[2].x, 56)
+	var p := PackedVector2Array()
+	for i in 25:
+		p.append(LAB[2].lerp(LAB[3], i / 24.0))
+	utvonal(t, p)
+	await setal(t, LAB[3].x, 28)
+	t.remove_meta("ut")
+	t.position.y = TALP[2]
+	await setal(t, 344, 46)
+	t.play("nyul")
+	await get_tree().create_timer(0.5, false).timeout
+	_figurak.erase(t)
+	t.queue_free()
+	_ketten = true
+	Beall.hang("dobban", -24.0, 1.0)
 
 func _process(dt: float) -> void:
 	if _lepcso >= 0:
@@ -524,7 +549,9 @@ func _hatul(r: Rajz) -> void:
 		r.p(298, 160, 3, 77, Color("7a4a2a"))
 		r.p(321, 160, 3, 77, Color("5a3420"))
 	if not _olvaso:
-		r.p(349, 80, 15, 11, Color(0.12, 0.07, 0.12, 0.6))
+		for i in 11:      # csak az ernyő sötétedik el, a formája szerint
+			var ki := roundf(i * 0.4)
+			r.p(353 - ki, 80 + i, 7 + ki * 2.0, 1, Color(0.12, 0.07, 0.12, 0.6))
 	if not _fuzer:
 		for i in 9:
 			r.p(12 + i * 9, 42 + roundf(sin(i / 8.0 * 3.14) * 5), 2, 2, Color("3a4e48"))
@@ -561,7 +588,10 @@ func _hatul(r: Rajz) -> void:
 			r.p(355, 126, 9, 2, Color("c23446"))
 			r.p(355, 127, 8, 1, Color("ece6d8"))
 	if _agyban:
-		r.draw_texture_rect_region(T, Rect2(296, 108, 60, 18), Rect2(216, 102, 60, 18))
+		if _ketten:
+			r.draw_texture_rect_region(T, Rect2(296, 102, 60, 24), Rect2(280, 96, 60, 24))
+		else:
+			r.draw_texture_rect_region(T, Rect2(296, 108, 60, 18), Rect2(216, 102, 60, 18))
 
 func _elol(r: Rajz) -> void:
 	for d in _dob:
@@ -604,6 +634,11 @@ func _fent(r: Rajz) -> void:
 			r.p(170, 48, 42, 132, Color(0.04, 0.05, 0.13, _sotet * 0.45))
 			r.p(212, 48, 268, 132, s)
 			r.p(0, 180, 480, 90, s)
+			if _ketten:      # ők ketten a sötétben is kivehetők, a korlát mögött
+				r.draw_texture_rect_region(T, Rect2(296, 102, 60, 24), Rect2(280, 96, 60, 24), Color(0.62, 0.6, 0.82, minf(_sotet, 0.8)))
+				for x in [306, 318, 330, 342, 354]:
+					r.p(x, 109, 1, 17, Color("241c26"))
+				r.p(296, 107, 60, 2, Color("2a2028"))
 			if 19 in _kint:
 				for k in 3:
 					r.draw_circle(Vector2(226, 232), 34.0 - k * 9.0, Color(1.0, 0.95, 0.7, 0.07 * _sotet))
