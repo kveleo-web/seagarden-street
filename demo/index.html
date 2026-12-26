@@ -254,7 +254,7 @@ function ui(){document.documentElement.lang=en?'en':'hu';
  if(i===2){line='Nagyi   ·   Elöl már mennek.|Gran   ·   They’re moving up front.';opt('Letörlöm az üveget|Wipe the glass',()=>{s.wipe=true;go(3)})}
  if(i===3){line=s.test?'– Anyu, ide van írva. Csak leázott a fele.|“Mum, it’s written here. Half of it washed off.”':s.opened.length?'– Ezen sincs rajta, anyu.|“This one doesn’t say either, Mum.”':'– Melyik a próba? |“Which one’s the sample?”';for(let j of [0,1,2])if(!s.opened.includes(j))opt(['Rózsaszín|Pink','Kék|Blue','Piros|Red'][j],()=>jar(j));if(s.opened.length)next('Szólok anyunak|Tell Mum')}
  if(i===4){line=s.test?'Őr   ·   Azt a másikat már kibontották.|Guard   ·   The other one was already open.':'Őr   ·   Hölgyem. Azt nem szabad.|Guard   ·   Ma’am. You can’t do that.';next('Másnap az oviban|Next day at preschool')}
- if(i===5){line='– És miért ment oda hozzátok az őr?|“Why did the guard come over?”';[s.test?'Nem volt ráírva, melyiket lehet.|It didn’t say which one we could use.':'Anyu levette a tetejét.|Mum took the lid off.','Azt hitte, lopunk.|He thought we were stealing.','Mi…|We…'].forEach((q,j)=>opt(q,()=>{s.story=j;go(6)}))}
+ if(i===5){line='– És miért ment oda hozzátok az őr?|“Why did the guard come over?”';[s.test?'Nem volt ráírva, melyiket lehet.|It didn’t say which one we could use.':'Anyu levette a tetejét.|Mum took the lid off.','Azt hitte, lopunk.|He thought we were stealing.','Mi…|We…'].forEach((q,j)=>opt(q,()=>{s.story=j;go(6);if(j===1){quiet=now;arrived=now-1200}}))}
  if(i===6){line=['– Az enyémet is kinyithatod. Csak tedd vissza a kupakját.|“You can open mine too. Just put the lid back.”','Anyu   ·   Ki mondta az oviban, hogy loptunk?|Mum   ·   Who said we stole something?','Anyu   ·   Érted már? Csak a tesztert kerestük.|Mum   ·   Do you understand now? We were just looking for the tester.'][s.story];if(s.story)opt('Én meséltem rosszul.|I told it wrong.',()=>{s.fix=true;go(7)});next(s.story?'Leszedem az asztalt.|I’ll clear the table.':'Visszacsavarom.|Put the lid back.')}
  if(i===7){line='– Vigyázz, az alja átázott.|“Careful, it’s leaking through the bottom.”';next('Alátartom a tenyerem.|Cup my hand underneath.')}
  if(i===8){line='';next('Vissza a liftbe|Back to the lift')}
@@ -288,6 +288,33 @@ function ui(){document.documentElement.lang=en?'en':'hu';
  if(i===22&&s.granPhoto&&s.attached)line='Éva  ·  Ez a nagyid? De jó ez a kép róla!|Eva  ·  Is that your gran? What a great photo of her!'
  if(i===23&&s.replies?.lunch===1)line='Éva  ·  Csak a széket vinném. Jó?|Eva  ·  I’ll just take the chair. Okay?'
  if(i===19&&s.replies?.friend===1)line='Az első sorból látod, hol van összeragasztva a vászon.|From the front row you can see the tape holding the screen together.'
+
+ if(i===6&&s.heard?.mum){
+  if(s.heard.mum==='theft'){
+   line='Anyu  ·  A rajzos kislány az öltözőben megkérdezte, mit loptam. Te mit mondtál neki?|Mum  ·  The girl with the drawing asked me what I stole. What did you tell her?'
+   a.length=0
+   opt('Hogy az őr azt HITTE. Holnap szólok neki.|That the guard THOUGHT we did. I’ll tell her tomorrow.',()=>{s.fix=true;go(7)})
+   opt('Én ilyet nem mondtam.|I never said that.',()=>{s.denied=true;go(7)})
+  }else if(s.heard.mum==='defended')line='Anyu  ·  A barátnőd az öltözőben rögtön közbevágott. „Csak azt hitte az őr!” Hogy hívják?|Mum  ·  Your friend cut in straight away. “That’s just what the guard thought!” What’s her name?'
+ }
+ if(i===6&&s.heard?.mum==='defended'){
+  a.length=0;opt('Réka. A piros labdás.|Réka. The one with the red ball.',()=>go(7))
+ }
+ 
+ if(i===9&&s.heard?.eva==='key')line='Éva  ·  Mari szerint én kértem a kulcsot. Ezt még megbeszéljük. Most München van vonalban.|Eva  ·  Mari says I asked for the key. We’ll talk later. Munich’s on the line.'
+ if(i===22&&s.heard?.eva==='key')line=s.cleared?'Éva  ·  Mari szólt, hogy tisztáztátok. Köszi. Megvárjalak lent?|Eva  ·  Mari said you sorted it out. Thanks. Shall I wait downstairs?':'Éva  ·  Mari még mindig rajtam keresi a kulcsot. Megmondanád neki, hogy nincs nálam?|Eva  ·  Mari’s still asking me for the key. Could you tell her I don’t have it?'
+ if(i===23&&s.heard?.eva==='key'){
+  if(s.cleared)line='Éva  ·  Hoztam két villát. Felezünk?|Eva  ·  I brought two forks. Want to split it?'
+  else{
+   line='Éva  ·  Mariékkal ülök. A széket elvihetem?|Eva  ·  I’m sitting with Mari. Can I take the chair?'
+   a.length=0
+   opt('Én mondtam neki, hogy neked kell. Bocs.|I told her you needed it. Sorry.',()=>{s.apology=true;s.stay=true;go(24)})
+   next('Vidd csak.|Go ahead.')
+  }
+ }
+ if(i===24&&s.apology)line='Éva  ·  Legközelebb kérdezz meg, jó? Na, csússz arrébb.|Eva  ·  Ask me next time, okay? Scoot over.'
+ if(i===24&&s.cleared&&s.stay)line='Éva  ·  A sarkát kéred? Azt hagytam neked.|Eva  ·  Want the corner? I saved it for you.'
+ if(i===19&&s.heard?.mum==='defended'&&s.saved)line='Réka  ·  Én azért hallottam azt is, hogy „azt hitte”.|Réka  ·  I heard the part where you said “he thought”.'
 
 
  $('line').textContent=tr(line);ops=a;$('choices').replaceChildren(...a.map(([name,fn])=>{let b=document.createElement('button');b.textContent=tr(name);b.onclick=fn;return b}));instructions()
@@ -694,7 +721,7 @@ function go(n,enter=false){caller=duo=talk=meeting=null;
  }
  let before=bx
  pending=null
- activate(n)
+ passOn(n);activate(n)
  if(n!==0)bx=bgoal=enter?25:before
  zoom=special(n)&&!enter
  if(n===4||n===8)pending=n+1
@@ -755,6 +782,29 @@ function edgeInput(){
  return false
 }
 let locals=[],meeting=null,exchange=null;let talk=null,caller=null,duo=null,arrived=0,scene='',quiet=0
+function tell(who,from,what){
+ let s=S();(s.heard??={})[who]=what;(s.sources??={})[who]=from
+}
+function passOn(n){
+ let s=S()
+ if(n===6&&s.story===1){
+  tell('paper','bluem','theft')
+  tell('mum',s.pal?'ball':'paper',s.pal?'defended':'theft')
+ }
+ if(n===8&&s.heard?.mum==='theft')tell('gran','mum',s.fix?'honest':'worried')
+ if(n===9||n===13||n===22||n===23)relayKey()
+ if(n===17&&s.heard?.mum==='theft'&&s.fix)tell('friend','paper','corrected')
+}
+function relayKey(){
+ let s=S()
+ if(s.replies?.clean===1&&!s.heard?.eva)tell('eva','clean','key')
+}
+function gossip(r,s){
+ if(r===5&&s.story===1&&pending===6)return ['ball','paper',265,'talk',s.pal?'– Az őr csak AZT HITTE!|“The guard just THOUGHT so!”':'– Mit mondott?|“What did she say?”',s.pal?'– Ja. Akkor nem loptak?|“Oh. So they didn’t steal?”':'– Az anyukája lopott!|“Her mum stole something!”']
+ if(r===9&&s.replies?.clean===1&&!s.heard?.eva)return ['eva','clean',271,'talk','– Milyen kulcs?|“What key?”','– Bluem szerint neked kell.|“Bluem said you need it.”']
+ if(r===10&&s.replies?.ingrid===1&&!s.heard?.heidi)return ['heidi','ingrid',283,'talk','– Wo bleibt sie?','– Sie bleibt bei dir.']
+}
+
 const pairs={
  3:['guard','mum',204,'card','– A kéket már kibontották.|“The blue one’s open.”','– Akkor ezt visszateszem.|“I’ll put this one back.”'],
  5:['ball','paper',265,'ball','– Kapd el!|“Catch!”','– Vigyázz a rajzomra!|“Mind my drawing!”'],
@@ -764,6 +814,13 @@ const pairs={
 }
 function scriptFor(p){
  let s=S()
+ if(topic(p.id)==='repair')return ['Mari  ·  Éva azt mondja, nem is kérte a kulcsot.|Mari  ·  Eva says she never asked for the key.','Nekem kellett. Bocs, szólok neki.|It was for me. Sorry, I’ll tell her.','Akkor vele beszéld meg.|Take it up with her.']
+ if(topic(p.id)==='lunch'&&s.heard?.eva==='key'&&!s.cleared)return ['Éva  ·  Miért mondtad Marinak, hogy én kértem?|Eva  ·  Why did you tell Mari I asked for it?','Zavarba jöttem. Szólok neki.|I panicked. I’ll tell her.','Nem így emlékszem.|I remember it differently.']
+ if(p.id==='gran'&&s.heard?.gran==='worried')return ['Nagyi  ·  Anyád mesélte, mi volt az oviban. Ezt most ne kürtöld világgá. Kenyeret hoztam a póninak.|Gran  ·  Your mum told me about preschool. Keep this quiet. I brought bread for the pony.','Kettőnk közt marad.|Between us.','Nem akarok titkolózni.|I don’t want another secret.']
+ if(p.id==='gran'&&s.heard?.gran==='honest')return ['Nagyi  ·  Anyád mondta, hogy helyrehozod. Rád bízhatom a póni uzsonnáját?|Gran  ·  Your mum says you’ll sort it out. Will you look after the pony’s snack?','Persze.|Of course.','Inkább hozd te.|You carry it.']
+ if(p.id==='friend'&&s.heard?.friend==='corrected')return ['Réka  ·  Zsófi mondta, hogy félrehallotta. Ideülsz?|Réka  ·  Zsófi said she misheard you. Sit with me?','Jó, húzódj arrébb.|Sure, scoot over.','Most inkább előre ülök.|I’ll sit up front.']
+ if(p.id==='heidi'&&s.heard?.heidi)return ['Heidi  ·  Ingrid sagt, du bleibst bei mir. Wollen wir malen?','Ja, zusammen!','Später.']
+
  return ({
  coffee:['– Kettőt adott a gép. Kérsz egyet?|“The machine gave me two. Want one?”','Köszi, pont jókor.|Perfect timing. Thanks.','Inkább vidd Évának.|Give it to Eva.'],
  guard:['– Megmutassam, melyiket lehet?|“Want to see which one you can try?”','Igen, kérek egy csíkot.|Yes, can I have a strip?','Anyunak tessék mondani.|Could you tell Mum?'],
@@ -783,7 +840,7 @@ function scriptFor(p){
  friend:['– Foglaljak helyet?|“Save you a seat?”','Igen, ott hátul.|Yes, in the back.','Előre ülök.|I’ll sit up front.']
  })[p.id]
 }
-function topic(id){return id==='eva'&&i>=13?'lunch':id}
+function topic(id){if(id==="heidi"&&S().heard?.heidi)return "draw";if(id==="clean"&&S().heard?.eva==="key"&&!S().cleared)return "repair";return id==='eva'&&i>=13?'lunch':id}
 function ask(p){
  caller=null;meeting=p;talk=p;face=p.x>bx?1:-1;noteUntil=0
  ;(S().asked??={})[topic(p.id)]=true
@@ -795,6 +852,17 @@ function answer(n){
  talk=meeting=null;quiet=now+5000
  if(p.target!=null)caller={...p,returning:true,last:now+1050};if(n!==2){
  ;(s.replies??={})[k]=n
+ if(k==='repair'||k==='lunch'&&s.heard?.eva==='key'&&!s.cleared){
+  if(!n){s.cleared=true;tell('mari','bluem','corrected');message(k==='repair'?'Mari  ·  Szólok Évának.|Mari  ·  I’ll let Eva know.':'Éva  ·  Akkor gyere, ott van.|Eva  ·  Come on, there she is.')}
+  else message('– Értem.|“I see.”')
+  suspendActor(p);ui();return
+ }
+ if(k==='draw'){
+  if(!n){s.drew=true;if(!s.tooksun){s.tooksun=true;pocket.push('sun')}message('Heidi  ·  Für dich!')}
+  suspendActor(p);ui();return
+ }
+ if(k==='clean'&&n===1||k==='ingrid'&&n===1)quiet=now+1200
+
  if(!n){p.act();message(p.line);exchange={...p,time:now}}
  else {
  if(k==='lunch')s.lunch=false
@@ -822,7 +890,7 @@ function socialFrame(){
  let key=atRoom+'/'+roomNo()+'/'+i
  if(key!==scene){scene=key;arrived=now;duo=caller=null}
  if(slide||closeView()||!locals.length){duo=caller=null;return}
- let r=roomNo(),pair=pairs[r],elapsed=now-arrived,s=S()
+ let r=roomNo(),pair=duo?.pair||gossip(r,S())||pairs[r],elapsed=now-arrived,s=S()
  if(duo){
  let [a,b]=duo.people,f=duo.f
  if(f>=1&&f<2){
@@ -831,7 +899,7 @@ function socialFrame(){
  if(pair[3]==='camera'&&u>.43&&u<.49)box(a.x-9,a.y-50,18,19,paper)
  if(pair[3]==='jar'||pair[3]==='card')held(pair[3],x,y-37)
  let who=u<.5?a:b,z=clamp(who.x,99,381),v=Math.min(a.y-a.h,b.y-b.h)-21
- box(z-97,v,194,16,ink);txt(pair[u<.5?4:5],z,v+12,paper)
+ if(u>.5&&pair[3]==="talk"){if(r===9)relayKey();if(r===10)tell("heidi","ingrid","staying")}box(z-97,v,194,16,ink);txt(pair[u<.5?4:5],z,v+12,paper)
  }
  if(f>=3){duo=null;quiet=now+500}
  return
@@ -841,15 +909,15 @@ function socialFrame(){
  if(Math.abs(caller.x-caller.target)<2&&!drag&&!reach&&!walkKey&&bx===bgoal)ask(caller)
  return
  }
- if(talk||meeting||exchange||reach||selected||walkKey||drag||bx!==bgoal||now<quiet||free&&pending!==null&&i!==8&&i!==4)return
- if(pair&&elapsed>900&&!s.paired?.[r]){
+ if(talk||meeting||exchange||reach||selected||walkKey||drag||bx!==bgoal||now<quiet||free&&pending!==null&&i!==8&&i!==4&&pair?.[3]!=="talk")return
+ if(pair&&(pair[3]==='talk'?!s.paired?.['news'+r]:elapsed>900&&!s.paired?.[r])){
  let people=pair.slice(0,2).map(id=>locals.find(p=>p.id===id))
  if(people.every(Boolean)){
- ;(s.paired??={})[r]=true
- duo={people,time:now,f:0};return
+ ;(s.paired??={})[pair[3]==='talk'?'news'+r:r]=true
+ duo={people,pair,time:now,f:0};return
  }}
- if(elapsed<2600||now<noteUntil)return
- let p=locals.find(v=>!s.asked?.[topic(v.id)]&&!Object.hasOwn(s.replies||{},topic(v.id))&&!(v.id==='friend'&&s.pal&&!s.curtain))
+ if(free&&pending===6)return;if(elapsed<2600||now<noteUntil)return
+ let p=locals.filter(v=>!(v.id==="gran"&&s.heard?.gran==="worried")&&!(v.id==="eva"&&s.heard?.eva==="key"&&!s.cleared)).find(v=>!s.asked?.[topic(v.id)]&&!Object.hasOwn(s.replies||{},topic(v.id))&&!(v.id==='friend'&&s.pal&&!s.curtain))
  if(p){
  ;(s.asked??={})[topic(p.id)]=true
  caller={...p,since:now,home:p.x,target:clamp(bx+(bx<220?40:-40),33,447),last:now}
@@ -859,7 +927,7 @@ function placement(id,x,y,left,walk){
  if(duo){
  let j=duo.people.findIndex(p=>p.id===id)
  if(j>=0){
- let f=duo.f=Math.min(3,(now-duo.time)/1650),m=Math.min(1,f,3-f),p=duo.people[j],dest=pairs[roomNo()][2]+(j?29:-29)
+ let f=duo.f=Math.min(3,(now-duo.time)/(duo.pair[3]==="talk"?2500:1650)),m=Math.min(1,f,3-f),p=duo.people[j],dest=duo.pair[2]+(j?29:-29)
  p.x0??=p.x
  let base=f>2?x:p.x0;x=Math.round(base+(dest-base)*m);p.x=x
  walk=m<1;left=walk?(dest<base)!==(f>2):!!j
@@ -882,7 +950,7 @@ function cast(r,s){
   let left=back?b>a:a>b; if(id==="friend"&&s.pal&&!s.curtain){x=Math.round(145+256*clamp((now-s.palAt)/2500,0,1));walk=true;left=false}
   if(meeting?.id===id||exchange?.id===id){x=(meeting?.id===id?meeting:exchange).x;walk=false;left=bx<x}
   else if(!walk)left=x>240;({x,left,walk}=placement(id,x,y,left,walk))
-  if(id==='eva'&&s.replies?.coffee===1&&i===9)prop='cup';let p={id,x,y,line,act,prop,h:Math.round(78*k)}
+  if(id==='heidi'&&s.heard?.heidi)prop='sun';if(id==='eva'&&s.replies?.coffee===1&&i===9)prop='cup';let p={id,x,y,line,act,prop,h:Math.round(78*k)}
   locals.push(p)
   g.save();g.translate(x,y);g.scale(k,k);g.translate(-x,-y)
   sprite(3,c,x,y,70,left,false,walk)
