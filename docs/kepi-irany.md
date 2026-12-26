@@ -17,6 +17,12 @@ Miből készült: Virág külső referenciáiból, meg abból, amit a játékban
 
 **Így ne (a visszaküldött hibákból):** túl nagy alak a keretéhez képest; háttérvonal, ami a fejből nő ki (ablakosztó, oszlop, ág); egyforma, ovális felhő; gömb alakú lomb; kocka alakú víztükör; levágott csukló; a törzs mellett külön csíkként lógó vagy a mellkasból induló kar; fogazott körvonal az ételen; felismerhetetlen tárgy; szomszéd felületre lógó folt.
 
+**Test, kéz, nyak (Virág mintái, 2026-12-26):**
+- **Kéz:** egy tömb. Előbb a teljes körvonal bütykökkel és lépcsőzött ujjbegyekkel, aztán két-három szögletes fénysík, egy árnyékforma, az ujjak között rövid vonal. Ujjanként összerakott kéz („virsli”) nincs. A csukló keskenyebb a tenyérnél, és a mandzsettából jön.
+- **Nyak:** keskenyebb az állkapocsnál, enyhén előre dől, a gallérba szűkül; az áll árnyéka végigfut rajta.
+- **Oldalnézet:** a mell az áll alá esik, nem elé. Homorú derék, fenék, a térd nincs kifeszítve, a vádli hátul van. A gyereknek pocakja van és homorú háta, az öreg háta hajlott.
+- **Szendvics:** nyitott, szalámis-tojásos, szalvétán, felülről látszik.
+
 **Időről időre** (új jelenet előtt, és ha sok új kép gyűlt össze) az összes referenciát újra végig kell nézni egy lapon, mellé tenni a játék jeleneteit, és ami kilóg, azt igazítani.
 
 ## Amit minden jelenetnél ellenőrzünk

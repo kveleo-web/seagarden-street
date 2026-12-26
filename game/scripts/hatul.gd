@@ -93,7 +93,8 @@ func _oldalt() -> void:
 	k.centered = false
 	k.modulate = Color(0.8, 0.82, 0.95)
 	_oldal.add_child(k)
-	_kez_tex = [load("res://art/auto/nagyi_kez.png"), load("res://art/auto/nagyi_kez_harapott.png")]
+	_kez_tex = [load("res://art/auto/nagyi_kez.png"), load("res://art/auto/nagyi_kez_harapott.png"),
+		load("res://art/auto/nagyi_kez_egy.png"), load("res://art/auto/nagyi_kez_egy_harapott.png")]
 	_kez = Kar.new(_kez_tex[0])
 	_kez.modulate = Color(0.86, 0.84, 0.92)
 	_kez.visible = false
@@ -298,14 +299,15 @@ func _kinal() -> void:
 	_kinalt += 1
 	_volt["nagyi"] = true
 	var arc: Sprite2D = null
-	_kez.kez.texture = _kez_tex[0]
+	var egy := 0 if _kinalt in [1, 3] else 2      # szemből két kézzel nyújtja, oldalról eggyel
+	_kez.kez.texture = _kez_tex[egy]
 	_kez.modulate = Color(0.9, 0.88, 0.95, 0.0)
 	_kez.visible = true
-	var be := Vector2(134, 122)
-	var ki := Vector2(150, 200)
+	var be := Vector2(76, 146)
+	var ki := Vector2(76, 206)
 	if _kinalt in [1, 3]:
 		# szemből: a szendvics már ott van a kezében, az ölében; onnan emeli fel
-		_kez.beallit(false, Vector2(329, 187), Vector2(350, 264), ki)
+		_kez.beallit([Vector2(134, 266), Vector2(354, 268)], ki, [Vector2(145, 176), Vector2(341, 176)])
 		arc = _kep("nagyi")
 		var tw := create_tween().set_parallel()
 		tw.tween_property(arc, "modulate:a", 1.0, 0.25)
@@ -315,9 +317,9 @@ func _kinal() -> void:
 	else:
 		# Bluem előre néz, de nagyi karja a bal oldali ülésről elé nyúlik
 		szel.ranez("nagyi")
-		ki = Vector2(-150, 214)
-		be = Vector2(92 + _kinalt * 6, 104)
-		_kez.beallit(true, Vector2(52, 196), Vector2(62, 262), ki, 0.86)
+		ki = Vector2(-290, 190)
+		be = Vector2(62 + _kinalt * 6, 112)
+		_kez.beallit([Vector2(-60, 300)], ki)
 		_kez.modulate = Color(0.74, 0.73, 0.86)
 	_kez_megy(be, 1.0)
 	await mond(null, "a_nagyi%d" % _kinalt, {"hol": Vector2(392, 92) if arc else FEJ["nagyi"], "auto": 0.7})
@@ -329,7 +331,7 @@ func _kinal() -> void:
 	if elveszi:
 		evett = true
 		Beall.hang("harsanas", -14.0, 1.25)
-		_kez.kez.texture = _kez_tex[1]
+		_kez.kez.texture = _kez_tex[egy + 1]
 		await var_(0.7)
 		await mond(null, "a_nagyi_na", {"hol": Vector2(392, 92) if arc else FEJ["nagyi"], "auto": 1.3})
 	else:
@@ -337,7 +339,7 @@ func _kinal() -> void:
 		var hol := _kez.hova
 		await _kez_megy(hol.lerp(ki, 0.16), 0.3)
 		await var_(0.25)
-		await _kez_megy(hol + Vector2(12 if _kez.tukrozve else -12, -12), 0.5)
+		await _kez_megy(hol + Vector2(0 if arc else 12, -10), 0.5)
 		await mond(null, "a_bluem%d" % mini(_kinalt, 3), {"hol": Vector2(240, 250), "auto": 0.9})
 	if arc:
 		await _kez_megy(ki, 0.7)       # visszateszi az ölébe
@@ -357,7 +359,7 @@ func _siet(be: Vector2) -> void:
 		await var_(2.2)
 		if not _var_dontes:
 			return
-		await _kez_megy(be + Vector2(8 if _kez.tukrozve else 0, -9) * (i + 1), 0.5)
+		await _kez_megy(be + (Vector2(8, -5) if _kinalt in [2, 4] else Vector2(0, -3)) * (i + 1), 0.5)
 
 func _mond(ki: String, kulcs: String, idegen := false) -> void:
 	await mond(null, kulcs, {"hol": FEJ[ki], "auto": 1.5, "idegen": idegen})
@@ -403,11 +405,11 @@ func _ablakhoz() -> void:
 # nagyi a rajzoláshoz is odanyújtja; ott is tartja
 func _letesz() -> void:
 	# mellette ül, bal felől: a karja alulról nyúlik be
-	_kez.kez.texture = _kez_tex[0]
+	_kez.kez.texture = _kez_tex[2]
 	_kez.modulate = Color(0.8, 0.79, 0.9)
-	_kez.beallit(true, Vector2(-40, 250), Vector2(-14, 300), Vector2(-150, 250))
+	_kez.beallit([Vector2(-80, 320)], Vector2(-300, 230))
 	_kez.visible = true
-	_kez_megy(Vector2(-18, 150), 1.0)
+	_kez_megy(Vector2(-26, 150), 1.0)
 	await mond(null, "a_nagyi5", {"hol": Vector2(110, 128), "auto": 1.1})
 
 # Leáll a motor, a táj megáll. Odakint lépések, egy zseblámpa fénye a párán, aztán valaki az ablak előtt.
@@ -422,7 +424,7 @@ func _megallnak() -> void:
 	await var_(1.6)
 	_para.aktiv = false
 	if _kez.visible:
-		_kez_megy(Vector2(-160, 250), 1.6)      # nagyi is visszahúzza a kezét
+		_kez_megy(Vector2(-310, 240), 1.6)      # nagyi is visszahúzza a kezét
 	_feny.visible = true
 	for a in _arny:
 		a.visible = true

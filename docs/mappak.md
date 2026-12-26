@@ -57,7 +57,7 @@
 - `game/scripts/jelzo.gd`: halk útmutató (padlópont, gomb Bluem feje fölött).
 - `game/shaders/legkor.gdshader`: közös sötét szél, köd, por. `game/shaders/falarnyek.gdshader`: falra vetülő árnyék, démonná nőhet.
 - `game/scripts/kar.gd`: nagyi karja. `game/scripts/radio.gd` + `game/hang/radio.wav`: rádió az autóban és a konyhában.
-- `game/tools/szendvics.py`: nagyi keze és a szendvics egy képen, egészben és megharapva (`game/art/auto/nagyi_kez*.png`).
+- `game/art/auto/nagyi_kez*.png`: nagyi keze a szendviccsel (Pixelwright: `nagyi_kinal`, négy sáv egymás alatt: két kéz, megharapva, egy kéz, megharapva). A ruhaujjat a `scripts/kar.gd` rajzolja.
 - `game/art/fejezet1/uborka_tal.png`, `uborka_szeletek.png`, `villa.png`: az uborkás tányér. `homoksuti.png`, `szendvics_asztalon.png`: apró tárgyak.
 - `game/art/intermezzo/rantott_hus.png`, `hal_papiron.png`, `kovaszos.png`, `korso_felulrol.png`, `game/tools/hal.py`: a lift és a halasbódé ételei. `game/shaders/arany.gdshader`: az asztalt elöntő napfény.
 

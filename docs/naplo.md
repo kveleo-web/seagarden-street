@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — Nagyi keze, a szendvics, papa mellkasa, nyakak, testformák
+
+**Mit:** Nagyi szemből két kézzel nyújtja a szalámis, tojásos, uborkás, paprikás szendvicset szalvétán, oldalról egy kézzel. Papa mellkasa nem dagad, a háta az üléshez simul; papa és nagyi nyaka keskenyebb, és a gallérba fut. Minden kis figura testformát kapott: mell, homorú derék, fenék, laza térd, vádli; a gyerekeknek kis pocak.
+**Miért:** Virág: „Nagyi keze és a szendvics még mindig rémálom”, „különálló virslikkel”, „Nagypapi mellkasa furán domború”, „Nyakuk is fura”, és a hozzá küldött kéz-, test- és anatómiai minták.
+**Nyom:** `scripts/kar.gd`, `hatul.gd`, `tools/figurak.js`, `art/auto/nagyi_kez*.png`, `papa_kozel.png`, `nagyi_kozel.png`, az `art/fejezet1` és `art/kantin` figuralapjai. A szabályok: `docs/kepi-irany.md`. A régi `tools/szendvics.py` kikerült.
+**Ellenőrzés:** A figuralapok ellenőrzője: nincs levált rész. Böngészőben megnézve: nagyi szemből (kínál, visszautasítva, megharapva) és oldalról, papa közelképe, a nyaraló. Az összes külső referencia végignézve.
+
 ## 2026-12-26 — Tábori mozi, és a karok a vállból lógnak
 
 **Mit:** Új jelenet az óra és a szóló között: esős tábori délután, a színházteremből mozi lesz. A szobrász, a kézműves és a táncos gyerekek együtt ülnek, és kívülről fújják a film sorait; a harmadik délutánon Bluem a film hangja. Az egész játékban javítva a karok: minden kis figura (34 lap), a kantinban ülő Bluem, a csontvázas figurák (óra, szóló, tábor), nagyi és papa közelképe, és nagyi szendvicset nyújtó karja.
