@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — Bluem a nagyszoba galériáján alszik
+
+**Mit:** az ágy és az ágyra tett doboz a nagyszoba galériájára került (`lakas.gd`, `art/lakas/lakas.png`). A kisszoba galériáján párnák, a távcső és a szintetizátor helye van.
+**Miért:** Virág döntése. Az előző bejegyzésben az alvóhely még kitalált volt, ez javítja.
+**Nyom:** Pixelwright: `lakas`. Próba: `#lakas=este`.
+**Ellenőrzés:** robot végigjátszotta üres és teli rendeléslistával, böngészőben megnézve.
+
 ## 2026-12-26 — Az átszervezős hívás, Bluem lakása, jobb mozgás, fényudvar
 
 **Mit:**

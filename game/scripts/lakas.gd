@@ -13,13 +13,13 @@ const LAB := [Vector2(140, 240), Vector2(92, 128), Vector2(236, 240), Vector2(28
 const HOLMI := [
 	[Rect2(0, 44, 16, 16), Vector2(48, 196), 0], [Rect2(16, 44, 16, 16), Vector2(414, 188), 0], [Rect2(32, 44, 16, 16), Vector2(31, 178), 0],
 	[Rect2(48, 44, 16, 16), Vector2(420, 188), 0], [Rect2(64, 44, 16, 16), Vector2(341, 200), 0], [Rect2(80, 44, 16, 16), Vector2(160, 210), 0],
-	[Rect2(96, 44, 16, 16), Vector2(427, 188), 0], [Rect2(112, 44, 16, 16), Vector2(80, 117), 1], [Rect2(128, 44, 16, 16), Vector2(79, 128), 1],
-	[Rect2(68, 104, 28, 16), Vector2(376, 128), 2], [Rect2(144, 44, 16, 16), Vector2(449, 228), 0], [Rect2(160, 44, 16, 16), Vector2(434, 188), 0],
+	[Rect2(96, 44, 16, 16), Vector2(427, 188), 0], [Rect2(112, 44, 16, 16), Vector2(80, 117), 1], [Rect2(128, 44, 16, 16), Vector2(368, 128), 2],
+	[Rect2(68, 104, 28, 16), Vector2(28, 128), 1], [Rect2(144, 44, 16, 16), Vector2(449, 228), 0], [Rect2(160, 44, 16, 16), Vector2(434, 188), 0],
 	[Rect2(0, 90, 30, 30), Vector2(276, 240), 0], [Rect2(100, 102, 26, 18), Vector2(265, 96), 0], [Rect2(130, 84, 20, 36), Vector2(438, 184), 0],
-	[Rect2(36, 84, 26, 36), Vector2(302, 128), 2], [Rect2(176, 44, 16, 16), Vector2(391, 158), 0], [Rect2(192, 44, 16, 16), Vector2(395, 212), 0],
+	[Rect2(36, 84, 26, 36), Vector2(60, 128), 1], [Rect2(176, 44, 16, 16), Vector2(391, 158), 0], [Rect2(192, 44, 16, 16), Vector2(395, 212), 0],
 	[Rect2(152, 98, 56, 22), Vector2(262, 116), 0], [Rect2(208, 44, 16, 16), Vector2(226, 240), 0]]
 # hova kerülnek a dobozok, sorban: [x, talp, szint]
-const HELY := [[44.0, 116.0, 1], [252.0, 240.0, 0], [462.0, 228.0, 0], [338.0, 119.0, 2], [106.0, 240.0, 0], [252.0, 222.0, 0], [336.0, 240.0, 0], [122.0, 240.0, 0]]
+const HELY := [[326.0, 116.0, 2], [252.0, 240.0, 0], [462.0, 228.0, 0], [44.0, 128.0, 1], [106.0, 240.0, 0], [252.0, 222.0, 0], [336.0, 240.0, 0], [122.0, 240.0, 0]]
 const KESIK := [7.0, 4.0, 2.2, 1.0]
 
 var este := false            # próbához: a doboz már lekerült az ágyról
@@ -63,7 +63,7 @@ func _ready() -> void:
 	Beall.hatterhang("eso", -26.0)
 	_teri = _ulo("terrence", 178, 235, false)
 	if este:
-		_dob[0].x = 66.0
+		_dob[0].x = 380.0
 		_dob[0].y = 128.0
 		_kint.append(_dob[0].i)
 	_latott = Beall.vett.size()
@@ -164,10 +164,10 @@ func _helyek() -> void:
 		1:
 			hely(82, 92, _maszik.bind(0), false, false, Vector2(88, 84))
 			targy(16, 40, _fuzer_, Rect2(10, 38, 78, 14), Vector2(28, 54))
-			if _dob.is_empty() or _dob[0].nyit:
-				targy(44, 74, _lefekszik, Rect2(12, 104, 62, 24), Vector2(58, 98))
 		2:
 			hely(290, 298, _maszik.bind(0), false, false, Vector2(292, 84))
+			if _dob.is_empty() or _dob[0].nyit:
+				targy(308, 344, _lefekszik, Rect2(294, 104, 58, 24), Vector2(326, 98))
 			targy(364, 398, _konyv, Rect2(362, 60, 40, 66), Vector2(382, 66))
 			targy(350, 362, _allolampa, Rect2(348, 78, 16, 50), Vector2(356, 76))
 
@@ -276,8 +276,8 @@ func _kibont(d: Dictionary) -> void:
 	_kint.append(d.i)
 	Beall.hang("koppan", -20.0, 1.3)
 	await get_tree().create_timer(3.0, false).timeout
-	if d.sz == 1:      # az ágyról a dobozt félreteszi
-		d.x = 66.0
+	if is_same(d, _dob[0]):      # az ágyról a dobozt félreteszi
+		d.x = 380.0
 		d.y = 128.0
 	if not _var_csomag.is_empty() and _csenget < 0.0:
 		_csenget = 5.0
@@ -448,7 +448,7 @@ func _lefekszik() -> void:
 	jatekos = null
 	helyek.clear()
 	sugo("")
-	await setal(bluem, 66, 40)
+	await setal(bluem, 324, 40)
 	bluem.visible = false
 	_agyban = true
 	Beall.hang("dobban", -22.0, 1.2)
@@ -561,7 +561,7 @@ func _hatul(r: Rajz) -> void:
 			r.p(355, 126, 9, 2, Color("c23446"))
 			r.p(355, 127, 8, 1, Color("ece6d8"))
 	if _agyban:
-		r.draw_texture_rect_region(T, Rect2(14, 108, 60, 18), Rect2(216, 102, 60, 18))
+		r.draw_texture_rect_region(T, Rect2(296, 108, 60, 18), Rect2(216, 102, 60, 18))
 
 func _elol(r: Rajz) -> void:
 	for d in _dob:
@@ -610,6 +610,6 @@ func _fent(r: Rajz) -> void:
 				_db(r, 19, HOLMI[19][1])
 			if 8 in _kint:
 				for i in 34:
-					r.p(12 + (i * 37) % 130, 34 + (i * 23) % 84, 1, 1, Color(0.95, 0.92, 0.7, _sotet * (0.5 + 0.3 * sin(_t + i))))
+					r.p(290 + (i * 37) % 112, 34 + (i * 23) % 70, 1, 1, Color(0.95, 0.92, 0.7, _sotet * (0.5 + 0.3 * sin(_t + i))))
 		else:
 			r.p(0, 0, 480, 270, s)
