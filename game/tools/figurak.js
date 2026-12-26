@@ -81,10 +81,13 @@ ALAK.terrence = { haj: 'raszta', fon: .48, h: R('ohaj', 0, 0, 1, 2), k: R('lsky'
 for (const n of ['neni', 'vevo_a', 'vevo_b', 'terrence']) ALAK[n + '_ul'] = { ...ALAK[n], ul: 1, gorny: Math.min(ALAK[n].gorny || 0, 3) };
 ALAK.nagyi_keret = { ...ALAK.nagyi_nyar, rov: 0, k: R('bkabat', 0, 1, 2, 3), n: R('am', 0, 0, 1, 2), alja: 16, gorny: 8, rogy: 2, mag: .89, keret: 1 };
 
+// a lift: közelről, saját méretben rajzolva (nem nagyítva)
+for (const n of ['kollega', 'kollega_de', 'elado', 'vevo_a', 'vevo_b', 'ovono', 'neni', 'bluem_felnott']) ALAK[n + '_kozel'] = { ...ALAK[n], kozel: 1 };
+
 function kep(A, F) {
   const D = A.dem ? (F < 16 ? 1 : 1 - (F - 16) / 11) : 0;
   if (D) A = { ...A, v: A.v + 3 * D, d: A.d - 1.5 * D, has: A.has * (1 - D), gorny: 17 * D, alja: A.alja - 22 * D, bo: 1.6 * D, t: A.t - .34 * D, rogy: 4 * D };
-  const kid = A.kid, s = A.dem ? mix(2 / 3, 1.36, D) : A.lep || (A.nagy ? 1 : 2 / 3), W = A.dem ? 160 : A.nagy ? 96 : kid ? 48 : 64, TALP = A.dem ? 150 : A.nagy ? 90 : kid ? 45 : 60, CX = W / 2 - .5, M = A.mag || 1, th = A.t || 1;
+  const kid = A.kid, s = A.dem ? mix(2 / 3, 1.36, D) : A.kozel ? 1.6 : A.lep || (A.nagy ? 1 : 2 / 3), W = A.dem || A.kozel ? 160 : A.nagy ? 96 : kid ? 48 : 64, TALP = A.dem || A.kozel ? 150 : A.nagy ? 90 : kid ? 45 : 60, CX = W / 2 - .5, M = A.mag || 1, th = A.t || 1;
   const px = new Map(), walk = F < 16 && !A.ul, p = F / 16, kis = s < 1;
   const put = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (c && x >= 0 && y >= 0 && x < W && y <= TALP) px.set(x + ',' + y, c); };
   const get = (x, y) => px.get(Math.round(x) + ',' + Math.round(y));

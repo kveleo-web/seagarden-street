@@ -6,16 +6,16 @@ from PIL import Image
 adat = json.load(open(sys.argv[1])); hiba, csusz = [], {}
 for nev, kk in adat.items():
     nagy = nev.endswith('_nagy'); kid = 'ovis' in nev or nev == 'bluem_strand'
-    m, sor, kor = (160, 150, 48 * 1.36) if nev.endswith('_arny') else (96, 90, 32 if nev.startswith('bluem') else 48) if nagy else (48, 45, 64 / 3) if kid else (64, 60, 32)
+    m, sor, kor = (160, 150, 48 * 1.36) if nev.endswith('_arny') else (160, 150, 48 * 1.6) if nev.endswith('_kozel') else (96, 90, 32 if nev.startswith('bluem') else 48) if nagy else (48, 45, 64 / 3) if kid else (64, 60, 32)
     n = len(kk); ki = Image.new('RGBA', (m * n, m)); px = ki.load(); lab = []
     for k, q in enumerate(kk):
         van = set()
         for p, c in q.items():
             x, y = map(int, p.split(',')); px[k * m + x, y] = tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) + (255,); van.add((x, y))
-        maszik = nev == 'bluem_ovis' and k >= 24
+        maszik = nev == 'bluem_ovis' and k >= 24 or nev.endswith('_kozel')      # közelről a láb nincs a képen
         if max(y for _, y in van) != sor and not maszik: hiba.append((nev, k, 'talp', max(y for _, y in van)))
         if min(min(x, y) for x, y in van) == 0 or max(x for x, _ in van) == m - 1: hiba.append((nev, k, 'levágva'))
-        if 4 <= k < 7 and not nev.endswith('ul'): lab.append(min(x for x, y in van if y == sor) + k * kor / 16)
+        if 4 <= k < 7 and not nev.endswith(('ul', '_kozel')): lab.append(min(x for x, y in van if y == sor) + k * kor / 16)
         db = 0
         while van:
             db += 1; s = [van.pop()]
@@ -30,7 +30,7 @@ for nev, kk in adat.items():
     if nev == 'ul':
         for k in range(n): ki.crop((k * m, 0, k * m + m, m)).save(f'art/kantin/bluem_ul_{k}.png')
         continue
-    csusz[nev] = round(max(lab) - min(lab), 1)
+    if lab: csusz[nev] = round(max(lab) - min(lab), 1)
     ki.save(f'art/fejezet1/{nev}.png')
     s = f'[gd_resource type="SpriteFrames" load_steps={n + 2} format=3]\n\n[ext_resource type="Texture2D" path="res://art/fejezet1/{nev}.png" id="1_sheet"]\n\n'
     for k in range(n): s += f'[sub_resource type="AtlasTexture" id="A_{k}"]\natlas = ExtResource("1_sheet")\nregion = Rect2({k * m}, 0, {m}, {m})\n\n'

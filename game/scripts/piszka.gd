@@ -60,7 +60,8 @@ func _draw() -> void:
 		var r := _hol(dolgok[i].r)
 		var m := get_viewport().get_mouse_position()
 		var kozel := Beall.eger and r.grow(26).has_point(m)
-		var a := (1.0 if i == _sel or kozel else 0.4) * _kilat
+		var a := (1.0 if i == _sel or kozel else 0.7) * _kilat
 		if dolgok[i].v > 0.0 or not Rect2(4, 4, 472, 262).has_point(r.get_center()):
 			continue
+		Jelzo.aura(self, r, i == _sel or kozel, a, _t)
 		Jelzo.pont(self, r.get_center().round(), i == _sel or kozel, a, _t + i * 0.7)

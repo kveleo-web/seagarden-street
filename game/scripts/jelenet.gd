@@ -53,6 +53,14 @@ const ALAK := {
 	"bluem_nyar": ["res://art/fejezet1/bluem_nyar_nagy.tres", NAGY, 57, 32.0],
 	"bluem_polo": ["res://art/fejezet1/bluem_polo_nagy.tres", NAGY, 57, 32.0],
 	"kollega_de": ["res://art/fejezet1/kollega_de.tres", FELNOTT],
+	"kollega_kozel": ["res://art/fejezet1/kollega_kozel.tres", 160, 136, 48.0 * 1.6],
+	"kollega_de_kozel": ["res://art/fejezet1/kollega_de_kozel.tres", 160, 136, 48.0 * 1.6],
+	"elado_kozel": ["res://art/fejezet1/elado_kozel.tres", 160, 136, 48.0 * 1.6],
+	"vevo_a_kozel": ["res://art/fejezet1/vevo_a_kozel.tres", 160, 136, 48.0 * 1.6],
+	"vevo_b_kozel": ["res://art/fejezet1/vevo_b_kozel.tres", 160, 136, 48.0 * 1.6],
+	"ovono_kozel": ["res://art/fejezet1/ovono_kozel.tres", 160, 136, 48.0 * 1.6],
+	"neni_kozel": ["res://art/fejezet1/neni_kozel.tres", 160, 136, 48.0 * 1.6],
+	"bluem_felnott_kozel": ["res://art/fejezet1/bluem_felnott_kozel.tres", 160, 136, 48.0 * 1.6],
 	"bluem_nagy": ["res://art/fejezet1/bluem_nagy.tres", NAGY, 52, 32.0],
 }
 

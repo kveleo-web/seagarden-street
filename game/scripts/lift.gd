@@ -52,12 +52,98 @@ func _ready() -> void:
 	add_child(_meleg)
 	_fut()
 
+# Bent, a tömegben: saját, nagy méretű figurák és liftbelső (nem a kicsik nagyítva). A lábak nincsenek a képen.
+var _lift_bent := false
+var _doboz_hol := Vector2(248, 205)
+func _bent() -> void:
+	var r := ColorRect.new()
+	r.color = Color(0.04, 0.05, 0.09, 0.0)
+	r.size = Vector2(480, 270)
+	r.z_index = 50
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(r)
+	var tw := create_tween()
+	tw.tween_property(r, "color:a", 1.0, 0.35)
+	await tw.finished
+	for n in get_children():
+		if n != ui and not n is CanvasModulate:
+			n.queue_free()
+	_figurak.clear()
+	_emberek.clear()
+	_mogott.clear()
+	_lift_bent = true
+	hatter(load("res://art/intermezzo/lift_bent.png"))
+	Rajz.uj(self, -9, _fal_rajz)
+	for a in [["kollega_de", 34, 281, false], ["elado", 128, 279, false], ["ovono", 208, 280, true], ["vevo_a", 344, 280, true], ["neni", 452, 283, true]]:
+		var f := figura(a[0] + "_kozel", a[1], a[2], a[3])
+		f.modulate = Color(0.55, 0.58, 0.74)
+		f.set_meta("hang", -80.0)
+		_mogott.append(f)
+	for a in [["vevo_a", 82, 290, true], ["vevo_b", 156, 292, false], ["ovono", 366, 291, false], ["elado", 422, 290, true], ["kollega", 214, 293, false]]:
+		var f := figura(a[0] + "_kozel", a[1], a[2], a[3])
+		f.modulate = Color(0.92, 0.92, 0.98)
+		f.set_meta("hang", -80.0)
+		_emberek.append(f)
+	_emberek[4].play("nyul")      # tartja a dobozt
+	_emberek[4].frame = 2
+	_emberek[4].pause()
+	bluem = figura("bluem_felnott_kozel", 304, 293, true)
+	Rajz.uj(self, 2, _doboz_rajz)
+	fenyforras([[Vector2(146, 24), 260.0, Color(0.92, 0.96, 1.0, 0.7)], [Vector2(334, 24), 260.0, Color(0.92, 0.96, 1.0, 0.7)], [_doboz_hol, 70.0, Color(1.0, 0.76, 0.42, 0.7)]])
+	legkor({"feny": Vector2(240, 120), "sugar": Vector2(330, 220), "sotet": 0.5}, 480.0, 4)
+	_goz = Node2D.new()
+	_goz.z_index = 5
+	_goz.draw.connect(_goz_rajz)
+	add_child(_goz)
+	kamerat(1.0, 135.0, self)
+	tw = create_tween()
+	tw.tween_property(r, "color:a", 0.0, 0.5)
+	await tw.finished
+	r.queue_free()
+
+func _fal_rajz(r: Rajz) -> void:
+	# emeletenként egy fénycsík fut le a tükörben, ahogy az ajtó résén bevilágít a folyosó
+	var y := roundf(fposmod(_ut * 0.9, 158.0)) - 12.0
+	for q in 14:
+		var sy := 62.0 + y + q
+		if sy > 62.0 and sy < 108.0:
+			r.p(239, sy, 5, 1, Color(0.96, 0.83, 0.55, 0.5 * sin((q + 0.5) / 14.0 * PI)))
+	Iras.rajzol(r, str(clampi(1 + int(_ut / 176.0), 1, 6)), Vector2(409, 81), Color("f8b85a"))
+	var x := 326.0
+	r.p(x, 60, 13, 12, Color("f8b85a"))
+	r.p(x + 2, 72, 4, 2, Color("f8b85a"))
+	Iras.rajzol(r, "b", Vector2(x + 4, 61), Color("161922"))
+	Iras.rajzol(r, "BLEIBE", Vector2(x, 78), Color("e8ecf4"))
+	Iras.rajzol(r, "OBEN", Vector2(x, 90), Color("e8ecf4"))
+
+func _doboz_rajz(r: Rajz) -> void:      # papírdoboz nyitott fedéllel; a sarkán zsírfolt
+	var p := _doboz_hol
+	r.p(p.x - 19, p.y - 25, 3, 26, Color("d8c596"))
+	r.p(p.x - 20, p.y - 27, 3, 24, Color("ecdeb8"))
+	r.p(p.x - 14, p.y - 5, 28, 6, Color("a85a1e"))
+	for i in 5:      # rántott hús, egymásra dőlve
+		var h: float = [4, 6, 5, 7, 4][i]
+		r.p(p.x - 14 + i * 6, p.y - 3 - h, 7, h + 3, Color("c8742a") if i % 2 else Color("e08a2a"))
+		r.p(p.x - 13 + i * 6, p.y - 3 - h, 4, 1, Color("f8b85a"))
+		r.p(p.x - 12 + i * 6, p.y - h, 1, 1, Color("8a4a1c"))
+		r.p(p.x - 9 + i * 6, p.y - h + 1, 1, 1, Color("f8b85a"))
+	r.p(p.x - 18, p.y, 35, 15, Color("d8c596"))
+	r.p(p.x - 18, p.y, 35, 1, Color("ecdeb8"))
+	r.p(p.x + 12, p.y + 1, 5, 14, Color("b8a172"))
+	r.p(p.x - 18, p.y + 14, 35, 1, Color("8a7450"))
+	r.p(p.x + 3, p.y + 9, 7, 5, Color("b8965a"))
+	r.p(p.x + 5, p.y + 7, 4, 2, Color("b8965a"))
+	r.p(p.x - 15, p.y + 11, 3, 2, Color("e8b896"))      # a hüvelykujj a doboz oldalán
+	r.p(p.x - 16, p.y + 12, 3, 3, Color("daa07c"))
+
 func _process(dt: float) -> void:
 	super._process(dt)
 	_t += dt
 	_ut += _emel * dt
-	_akna.queue_redraw()
-	_goz.queue_redraw()
+	if is_instance_valid(_akna):
+		_akna.queue_redraw()
+	if is_instance_valid(_goz):
+		_goz.queue_redraw()
 
 func _akna_rajz() -> void:
 	# az akna kapaszkodói lefelé futnak, ahogy a lift emelkedik
@@ -72,6 +158,16 @@ func _akna_rajz() -> void:
 	Iras.rajzol(_akna, str(emelet), Vector2(347, 111), Color("f8b85a"))
 
 func _goz_rajz() -> void:
+	if _lift_bent:
+		for i in 9:
+			var u := fposmod(_t * 0.2 + i / 9.0, 1.0)
+			var gx := _doboz_hol.x + sin(_t * 0.8 + i * 1.9) * 7.0 + u * _goz_x * 2.4
+			var gy := _doboz_hol.y - 10.0 - u * 56.0
+			var gw := 5.0 + u * 15.0
+			for q in 9:
+				var e := absf(q - 4) * 1.6
+				_goz.draw_rect(Rect2(roundf(gx - gw / 2 + e + sin(q * 0.8 + _t + i) * 2.0), roundf(gy + q * 2), maxf(1.0, gw - e * 2), 1), Color(1, 0.96, 0.86, 0.26 * (1.0 - u)))
+		return
 	for i in 7:
 		var f := fposmod(_t * 0.22 + i / 7.0, 1.0)
 		var x := 227.0 + sin(_t * 0.8 + i * 1.9) * 4.0 + f * _goz_x
@@ -119,37 +215,38 @@ var _para := 0.0
 func _apro() -> void:
 	_piszka = Piszka.uj(self)
 	for f in _emberek:
-		if absf(f.position.x - bluem.position.x) < 24.0 or f.position.x < 140.0:
+		if f == _emberek[4]:
 			continue
-		_piszka.be(Rect2(f.position.x - 7, 152, 14, 32), func():
+		_piszka.be(Rect2(f.position.x - 13, 164, 26, 62), func():
 			var x: float = f.position.x
 			var ir: float = signf(x - bluem.position.x)
 			f.flip_h = ir < 0.0
-			await setal(f, x + ir * 7.0, 16.0)
+			await setal(f, x + ir * 10.0, 22.0)
 			await var_(1.4)
-			await setal(f, x, 9.0), 4.5)
-	var lap := Targy.uj(self, "res://art/intermezzo/lift.png", Rect2(127, 95, 26, 33), [[Rect2(127, 132, 26, 33), Vector2(127, 95)]], PackedVector2Array(), -9)
-	_piszka.be(Rect2(127, 95, 26, 33), func():
+			await setal(f, x, 14.0), 4.5)
+	var lap := Targy.uj(self, "res://art/intermezzo/lift_bent.png", Rect2(62, 58, 40, 50), [[Rect2(62, 192, 40, 50), Vector2(62, 58)]], PackedVector2Array(), -9)
+	_piszka.be(Rect2(62, 54, 40, 54), func():
 		lap.lok(4.0, 6.0)
 		Beall.hang("betu", -8.0, 0.7), 2.0)
-	_piszka.be(Rect2(342, 118, 14, 36), func():
+	_piszka.be(Rect2(394, 98, 36, 62), func():
 		for i in 10:
 			if not _gomb.has(i):
 				_gomb[i] = true
 				break
 		Beall.hang("csippan", -16.0, 1.5), 0.3)
-	_piszka.be(Rect2(210, 96, 60, 34), func():
+	_piszka.be(Rect2(176, 56, 60, 44), func():
 		_para = 1.0
 		Beall.hang("eso", -14.0, 0.8)
 		create_tween().tween_property(self, "_para", 0.0, 5.0), 5.0)
 	Rajz.uj(self, -8, func(r: Rajz):
 		for i in _gomb:
-			r.p(345 + (i % 2) * 6, 121 + (i / 2) * 7, 4, 3, Color("f6b85a"))
+			r.p(401 + (i % 2) * 13, 101 + (i / 2) * 12, 8, 7, Color("f6b85a"))
+			r.p(404 + (i % 2) * 13, 103 + (i / 2) * 12, 2, 3, Color("6e3a12"))
 		if _para > 0.0:
-			for y in range(96, 144):
-				for x in range(208, 272, 2):
-					var d := Vector2((x - 238) / 30.0, (y - 118) / 22.0).length()
-					if (Para.BAYER[(y % 4) * 4 + (x / 2) % 4] + 0.5) / 16.0 < _para * (1.15 - d) and not (absf(y - 118 - sin(x * 0.16) * 7.0) < 1.6 and _para < 0.9):
+			for y in range(48, 108):
+				for x in range(166, 314, 2):
+					var d := Vector2((x - 206) / 40.0, (y - 78) / 28.0).length()
+					if (Para.BAYER[(y % 4) * 4 + (x / 2) % 4] + 0.5) / 16.0 < _para * (1.15 - d) and not (absf(y - 78 - sin(x * 0.12) * 9.0) < 2.0 and _para < 0.9):
 						r.p(x, y, 2, 1, Color(0.8, 0.88, 0.86, 0.6)))
 
 var _kozel: Node2D
@@ -181,17 +278,14 @@ func _fut() -> void:
 	_kozel.add_child(goz)
 	create_tween().tween_property(self, "_emel", 100.0, 1.4)
 	await var_(2.2)
-	# bent, a tömegben: a figurák kétszer akkorák
-	kamerat(2.0, 150.0, bluem)
-	kamera.limit_bottom = 400
-	bluem.flip_h = true
-	await setal(_emberek[0], 157, 14)
+	await _bent()
+	await setal(_emberek[1], 164, 18)
 	await var_(0.4)
-	_emberek[3].flip_h = false
+	_emberek[2].flip_h = true
 	create_tween().tween_property(self, "_goz_x", 12.0, 1.4)      # a gőz eléri Bluemet
 	await var_(1.0)
 	_apro()
-	jelek.append(kepernyo(Vector2(226, 164)))
+	jelek.append(_doboz_hol - Vector2(0, 26))
 	await _var_ra("sug_doboz", 9.0)
 	jelek.clear()
 	_piszka.el = false
