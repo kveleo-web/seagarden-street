@@ -426,11 +426,8 @@ export async function openCaricatureScreen(engine) {
       }
     },
     draw: (ctx, time, st, api) => {
-      // Warm table background
-      ctx.fillStyle = "#2b1f19";
-      ctx.fillRect(0, 18, VW, 198);
-      // Cream spiral sketchpad
-      ctx.fillStyle = "#18120e";
+      // Spiral sketchpad floats cleanly over the live 1994 living room!
+      ctx.fillStyle = "rgba(12,12,26,0.52)";
       ctx.fillRect(82, 30, 320, 152);
       ctx.fillStyle = "#efe6ce";
       ctx.fillRect(78, 26, 320, 152);
@@ -645,93 +642,68 @@ export async function openDanceRhythmScreen(engine) {
       }
     },
     draw: (ctx, time, st) => {
-      // Left mirror stage
-      ctx.fillStyle = "#1a222c";
-      ctx.fillRect(16, 24, 190, 184);
-      ctx.fillStyle = "#2b3844";
-      ctx.fillRect(28, 32, 166, 134);
-
-      // Sweeping combo streak spotlights behind mirror & dancer
-      if (st.streak >= 2) {
-        const beamAlpha = Math.min(0.28, 0.08 + st.streak * 0.03);
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(16, 24, 190, 184);
-        ctx.clip();
-        const sw = Math.sin(time * 4.2) * 28;
-        ctx.fillStyle = st.streak >= 6 ? `rgba(255,226,132,${beamAlpha})` : `rgba(128,228,220,${beamAlpha})`;
-        ctx.beginPath();
-        ctx.moveTo(64 + sw, 24);
-        ctx.lineTo(104 + sw, 24);
-        ctx.lineTo(156, 208);
-        ctx.lineTo(18, 208);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-      }
-
-      ctx.strokeStyle = st.streak >= 4 ? "#f2cc64" : "#7a90a0";
-      ctx.strokeRect(28.5, 32.5, 165, 133);
-
-      // Real bluem_felnott mirror reflection clipped inside mirror, behind wooden barre
+      // LIVE IN-ROOM tancstudio.png shows right behind!
+      // Warm golden szolo spotlight beam falling onto dance floor (x: 112)
       ctx.save();
+      const sw = Math.sin(time * 2.2) * (st.streak >= 2 ? 12 : 4);
+      ctx.fillStyle = st.streak >= 4 ? "rgba(255,222,132,0.20)" : "rgba(248,208,128,0.14)";
       ctx.beginPath();
-      ctx.rect(29, 33, 164, 132);
-      ctx.clip();
-      mg_drawBluemSprite(ctx, engine.assets.bluem_felnott, 138, 162, st.pose, Math.round(st.hop * 0.78), 0.36, true, 1.45);
+      ctx.moveTo(92 + sw, 18);
+      ctx.lineTo(136 + sw, 18);
+      ctx.lineTo(192, 214);
+      ctx.lineTo(36, 214);
+      ctx.closePath();
+      ctx.fill();
       ctx.restore();
 
-      // Warm wooden barre & oak floor drawn on top of reflection
-      ctx.fillStyle = "#6c4830";
-      ctx.fillRect(28, 128, 166, 4);
-      ctx.fillStyle = "#986a44";
-      ctx.fillRect(28, 128, 166, 1);
-      ctx.fillStyle = "#5c4028";
-      ctx.fillRect(16, 166, 190, 42);
-      // Soft stage shadow under foreground dancer
-      ctx.fillStyle = "rgba(18,14,12,0.4)";
-      ctx.fillRect(62, 198, 40, 4);
-      // Real foreground bluem_felnott sprite separated left (x: 82, footY: 202)
-      mg_drawBluemSprite(ctx, engine.assets.bluem_felnott, 82, 202, st.pose, Math.round(st.hop), 1.0, false, 1.5);
+      // Graceful taller wall-shadow dancing freely on mirror wall behind Bluem
+      const shadowHop = Math.round(st.hop * 1.45 + Math.sin(time * 4.0) * 2);
+      ctx.save();
+      ctx.globalAlpha = 0.28 + Math.min(0.18, st.streak * 0.03);
+      mg_drawBluemSprite(ctx, engine.assets.bluem_felnott, 134 + Math.round(sw * 0.45), 186, st.pose, shadowHop, 0.34, true, 1.72);
+      ctx.restore();
 
-      // Right 4-lane rhythm grid (x: 216..456)
-      ctx.fillStyle = "#10161e";
-      ctx.fillRect(216, 24, 248, 184);
-      ctx.strokeStyle = st.streak >= 4 ? "#f2cc64" : "#485a6a";
-      ctx.strokeRect(216.5, 24.5, 247, 183);
+      // Soft contact shadow + real dancing bluem_felnott sprite in spotlight!
+      ctx.fillStyle = "rgba(12,12,26,0.44)";
+      ctx.fillRect(92, 204, 38, 4);
+      mg_drawBluemSprite(ctx, engine.assets.bluem_felnott, 112, 208, st.pose, Math.round(st.hop), 1.0, false, 1.5);
+
+      // Compact translucent 4-lane rhythm strip on the right over the mirror
+      ctx.fillStyle = "rgba(14,16,32,0.72)";
+      ctx.fillRect(220, 26, 240, 180);
+      ctx.strokeStyle = st.streak >= 4 ? "#f2cc64" : "#4e5a7a";
+      ctx.strokeRect(220.5, 26.5, 239, 179);
 
       // 16 non-numeric beat dots along top
       for (let i = 0; i < st.notes.length; i++) {
         const n = st.notes[i];
-        const dx = 224 + i * 14.5;
-        ctx.fillStyle = !n.judged ? "#283440" : (n.hit ? "#86f0b0" : "#563038");
-        ctx.fillRect(Math.floor(dx), 32, 11, 5);
+        const dx = 228 + i * 14.2;
+        ctx.fillStyle = !n.judged ? "#28304c" : (n.hit ? "#86f0b0" : "#5e3044");
+        ctx.fillRect(Math.floor(dx), 34, 11, 5);
       }
 
       // Lanes & hit line at y=170
       for (let lane = 0; lane < 4; lane++) {
-        const lx = 224 + lane * 56;
-        ctx.fillStyle = st.laneFlash[lane] > 0.1 ? "rgba(255,244,200,0.16)" : "#151d26";
-        ctx.fillRect(lx, 44, 46, 154);
-        ctx.strokeStyle = st.laneFlash[lane] > 0.1 ? MG_LANE_COLS[lane] : "#2b3844";
-        ctx.strokeRect(lx + 0.5, 44.5, 45, 153);
+        const lx = 226 + lane * 56;
+        ctx.fillStyle = st.laneFlash[lane] > 0.1 ? "rgba(255,244,200,0.18)" : "rgba(20,24,46,0.68)";
+        ctx.fillRect(lx, 46, 46, 152);
+        ctx.strokeStyle = st.laneFlash[lane] > 0.1 ? MG_LANE_COLS[lane] : "#343e5e";
+        ctx.strokeRect(lx + 0.5, 46.5, 45, 151);
 
-        // Target pad at y:162..192
-        ctx.fillStyle = st.laneFlash[lane] > 0.1 ? MG_LANE_COLS[lane] : "#222e38";
+        ctx.fillStyle = st.laneFlash[lane] > 0.1 ? MG_LANE_COLS[lane] : "#222a46";
         ctx.fillRect(lx + 4, 162, 38, 28);
         ctx.strokeStyle = MG_LANE_COLS[lane];
         ctx.strokeRect(lx + 4.5, 162.5, 37, 27);
         drawPixelText(ctx, MG_LANE_CHARS[lane], lx + 20, 173, st.laneFlash[lane] > 0.1 ? "#12161c" : MG_LANE_COLS[lane]);
       }
 
-      // Scrolling beat bars
       const hitY = 170;
-      const speed = 112; // px/sec
+      const speed = 112;
       for (const n of st.notes) {
         if (n.judged && n.hit) continue;
         const ny = hitY - (n.t - st.elapsed) * speed;
-        if (ny < 46 || ny > 196) continue;
-        const lx = 224 + n.lane * 56;
+        if (ny < 48 || ny > 196) continue;
+        const lx = 226 + n.lane * 56;
         ctx.save();
         if (n.judged) ctx.globalAlpha = 0.25;
         ctx.fillStyle = MG_LANE_COLS[n.lane];
@@ -948,4 +920,218 @@ export async function openResignationScreen(engine) {
     },
   });
   return res || "put_down";
+}
+
+// =========================================================================
+// 5. Bleibe Akadémia — Kötelező oktatás (Sonka Ottó / b1eibe / Lángos Lajos)
+// =========================================================================
+export async function openBleibeTrainingScreen(engine) {
+  const res = await runFullscreen(engine, {
+    title: engine.t("bt_hdr"),
+    hintKey: "hint_fs_click",
+    allowBack: true,
+    keepRoomBehind: true,
+    init: () => ({
+      step: 0, // 0 Sonka, 1 b1eibe phish, 2 fire safety, 3 certificate
+      wrongT: 0,
+      wrongMsg: "",
+      okT: 0,
+      okMsg: "",
+      sparks: [],
+      dt: 0.016,
+    }),
+    update: (dt, st, api, click) => {
+      st.dt = dt;
+      if (st.wrongT > 0) st.wrongT = Math.max(0, st.wrongT - dt);
+      if (st.okT > 0) {
+        st.okT = Math.max(0, st.okT - dt);
+        if (st.okT === 0 && st.step < 3) {
+          st.step++;
+          st.okMsg = "";
+          if (st.step === 3) {
+            engine.motifs.add("ham");
+            engine.flash("#ffd892", 0.22, 0.16);
+            sound.play("combo");
+            for (let i = 0; i < 20; i++) {
+              st.sparks.push({
+                x: 240 + (Math.random() - 0.5) * 140,
+                y: 96 + (Math.random() - 0.5) * 40,
+                vx: (Math.random() - 0.5) * 80,
+                vy: -36 - Math.random() * 30,
+                grav: 84,
+                life: 0.8,
+                maxLife: 0.8,
+                col: i % 2 === 0 ? "#f09242" : "#ffe89a",
+                sz: 2,
+              });
+            }
+          }
+        }
+      }
+
+      const answer = (idx) => {
+        if (st.okT > 0) return;
+        if (st.step === 3) {
+          sound.play("click");
+          api.close({ done: true });
+          return;
+        }
+        const correctIdx = st.step === 0 ? 0 : (st.step === 1 ? 1 : 1);
+        if (idx === correctIdx) {
+          sound.play("combo");
+          st.wrongT = 0;
+          st.okT = 0.52;
+          st.okMsg = st.step === 0 ? engine.t("bt_s_ok") : (st.step === 1 ? engine.t("bt_p_ok") : "OK!");
+          api.say("", st.okMsg, { isKey: false, draft: false, col: "#8cf0b8" });
+        } else {
+          sound.play("miss");
+          engine.shake(2.0, 0.10);
+          st.wrongT = 1.6;
+          st.wrongMsg = st.step === 1 ? engine.t("bt_p_huba") : engine.t("bt_bubi_wrong");
+          api.say("", st.wrongMsg, { isKey: false, draft: false, col: "#ffb068" });
+        }
+      };
+
+      const codes = engine.input.consumeKeyCodes();
+      for (const c of codes) {
+        if (c === "Digit1") { answer(0); return; }
+        if (c === "Digit2") { answer(1); return; }
+        if ((c === "Space" || c === "Enter") && st.step === 3) { answer(0); return; }
+      }
+      if (click) {
+        if (st.step === 3 && api.inRect(click, 176, 152, 128, 24)) {
+          answer(0);
+          return;
+        }
+        if (st.step < 3) {
+          if (api.inRect(click, 168, 124, 256, 26)) { answer(0); return; }
+          if (api.inRect(click, 168, 158, 256, 26)) { answer(1); return; }
+        }
+      }
+    },
+    draw: (ctx, time, st, api) => {
+      // Translucent orange-framed Bleibe training laptop window over the live office!
+      const jx = st.wrongT > 0 ? Math.round(Math.sin(time * 48) * 2) : 0;
+      const wx = 34 + jx, wy = 28, ww = 412, wh = 176;
+      ctx.fillStyle = "rgba(18,20,38,0.92)";
+      ctx.fillRect(wx, wy, ww, wh);
+      ctx.strokeStyle = "#e47a32";
+      ctx.strokeRect(wx + 0.5, wy + 0.5, ww - 1, wh - 1);
+      ctx.fillStyle = "#e47a32";
+      ctx.fillRect(wx + 1, wy + 1, ww - 2, 22);
+
+      // White 'b' badge
+      ctx.fillStyle = "#fff4e4";
+      ctx.fillRect(wx + 8, wy + 4, 15, 15);
+      drawPixelText(ctx, "b", wx + 13, wy + 7, "#e47a32");
+      const titles = ["bt_s_title", "bt_p_title", "bt_f_title", "bt_cert_title"];
+      drawPixelText(ctx, engine.t(titles[st.step]), wx + 30, wy + 8, "#fff8ec");
+
+      // Step dots
+      for (let i = 0; i < 3; i++) {
+        ctx.fillStyle = i < st.step ? "#86f0b0" : (i === st.step ? "#fff4dc" : "#9c4e1c");
+        ctx.fillRect(wx + ww - 46 + i * 12, wy + 9, 8, 6);
+      }
+
+      if (st.step === 3) {
+        // Certificate card
+        ctx.fillStyle = "#22203e";
+        ctx.fillRect(wx + 24, wy + 34, ww - 48, 128);
+        ctx.strokeStyle = "#f2cc64";
+        ctx.strokeRect(wx + 24.5, wy + 34.5, ww - 49, 127);
+        // Cute orange smiling bubble mascot "Bubi"
+        const bob = Math.round(Math.sin(time * 3.5) * 2);
+        ctx.fillStyle = "#f09242";
+        ctx.fillRect(222, wy + 46 + bob, 36, 30);
+        ctx.fillRect(226, wy + 42 + bob, 28, 38);
+        ctx.fillStyle = "#fff8ec";
+        ctx.fillRect(232, wy + 54 + bob, 4, 4);
+        ctx.fillRect(244, wy + 54 + bob, 4, 4);
+        ctx.fillRect(234, wy + 64 + bob, 12, 3);
+        const badge = engine.t("bt_cert_badge");
+        drawPixelText(ctx, badge, Math.floor(VW / 2 - measureText(badge) / 2), wy + 94, "#ffe28c");
+        mg_drawBtn(ctx, 176, 152, 128, 24, engine.t("bt_cert_btn"), api.isHover(176, 152, 128, 24), false, "#86f0b0");
+        if (st.sparks.length > 0) mg_sparks(ctx, st.sparks, st.dt);
+        return;
+      }
+
+      // Left mascot / prop illustration box
+      ctx.fillStyle = "#181a34";
+      ctx.fillRect(wx + 16, wy + 36, 106, 122);
+      ctx.strokeStyle = "#3c4468";
+      ctx.strokeRect(wx + 16.5, wy + 36.5, 105, 121);
+      if (st.step === 0) {
+        // Rounded cartoon smoked ham on ceramic platter w/ bone knob & parsley leaf
+        ctx.fillStyle = "#cfc4b6";
+        ctx.fillRect(wx + 28, wy + 114, 82, 6);
+        ctx.fillStyle = "#efe8dc";
+        ctx.fillRect(wx + 30, wy + 109, 78, 6);
+        // Ham bone shaft & knob
+        ctx.fillStyle = "#f4eadc";
+        ctx.fillRect(wx + 86, wy + 86, 18, 8);
+        ctx.fillRect(wx + 100, wy + 82, 6, 6);
+        ctx.fillRect(wx + 100, wy + 92, 6, 6);
+        // Outer rind / contour
+        ctx.fillStyle = "#8a2e3e";
+        ctx.fillRect(wx + 40, wy + 68, 44, 41);
+        ctx.fillRect(wx + 34, wy + 74, 56, 30);
+        // Warm smoked body & highlight
+        ctx.fillStyle = "#c84c5c";
+        ctx.fillRect(wx + 38, wy + 74, 48, 29);
+        ctx.fillRect(wx + 44, wy + 70, 36, 37);
+        ctx.fillStyle = "#f498a2";
+        ctx.fillRect(wx + 42, wy + 76, 16, 20);
+        ctx.fillRect(wx + 46, wy + 73, 12, 8);
+        ctx.fillStyle = "#f8d4d4";
+        ctx.fillRect(wx + 40, wy + 78, 4, 16); // sliced fat ring
+        // Tiny green parsley leaf
+        ctx.fillStyle = "#5aa468";
+        ctx.fillRect(wx + 32, wy + 104, 10, 5);
+        ctx.fillRect(wx + 35, wy + 101, 5, 4);
+      } else if (st.step === 1) {
+        // Phishing hook dangling toward envelope
+        ctx.fillStyle = "#f4eadc";
+        ctx.fillRect(wx + 34, wy + 86, 68, 42);
+        ctx.strokeStyle = "#e47a32";
+        ctx.strokeRect(wx + 34.5, wy + 86.5, 67, 41);
+        ctx.fillStyle = "#88d4e8";
+        const hy = wy + 52 + Math.round(Math.sin(time * 3) * 4);
+        ctx.fillRect(wx + 66, wy + 40, 2, hy - wy - 40);
+        ctx.fillRect(wx + 62, hy, 8, 2);
+        ctx.fillRect(wx + 62, hy - 6, 2, 6);
+        drawPixelText(ctx, "b1eibe", wx + 46, wy + 102, "#c83842");
+      } else {
+        // Little orange desk flame + alarm bell
+        const fl = Math.round(Math.sin(time * 12) * 3);
+        ctx.fillStyle = "#f0683c";
+        ctx.fillRect(wx + 48, wy + 68 - fl, 40, 44 + fl);
+        ctx.fillStyle = "#ffd668";
+        ctx.fillRect(wx + 58, wy + 80 - fl, 20, 32 + fl);
+        ctx.fillStyle = "#6c5244";
+        ctx.fillRect(wx + 32, wy + 112, 72, 12);
+      }
+
+      // Prompt lines + 2 interactive choice buttons
+      if (st.step === 0) {
+        drawPixelText(ctx, engine.t("bt_s_line1"), 168, 72, "#f4ecdc");
+        drawPixelText(ctx, engine.t("bt_s_line2"), 168, 92, "#d0d8ec");
+        mg_drawBtn(ctx, 168, 124, 256, 26, engine.t("bt_s_opt1"), api.isHover(168, 124, 256, 26), false, "#86f0b0");
+        mg_drawBtn(ctx, 168, 158, 256, 26, engine.t("bt_s_opt2"), api.isHover(168, 158, 256, 26), false, "#e47a32");
+      } else if (st.step === 1) {
+        drawPixelText(ctx, engine.t("bt_p_from"), 168, 66, "#ff8878");
+        drawPixelText(ctx, engine.t("bt_p_subj"), 168, 82, "#f4ecdc");
+        drawPixelText(ctx, engine.t("bt_p_body"), 168, 98, "#b8c4da");
+        mg_drawBtn(ctx, 168, 124, 256, 26, engine.t("bt_p_open"), api.isHover(168, 124, 256, 26), false, "#f06868");
+        mg_drawBtn(ctx, 168, 158, 256, 26, engine.t("bt_p_rep"), api.isHover(168, 158, 256, 26), false, "#86f0b0");
+      } else {
+        const l1 = wrapText(engine.t("bt_f_line1"), 252, 1);
+        for (let i = 0; i < l1.length; i++) drawPixelText(ctx, l1[i], 168, 74 + i * 12, "#f4ecdc");
+        mg_drawBtn(ctx, 168, 124, 256, 26, engine.t("bt_f_opt1"), api.isHover(168, 124, 256, 26), false, "#e47a32");
+        mg_drawBtn(ctx, 168, 158, 256, 26, engine.t("bt_f_opt2"), api.isHover(168, 158, 256, 26), false, "#86f0b0");
+      }
+
+      if (st.sparks.length > 0) mg_sparks(ctx, st.sparks, st.dt);
+    },
+  });
+  return res || { done: false };
 }

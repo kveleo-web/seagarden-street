@@ -16,12 +16,12 @@ OUT_DIR = os.path.join(ROOT, "dist")
 
 SCENES = [
     "title_street", "lakas", "lakas_este", "utca_plaza", "utca_plaza_fg",
-    "utca_flida_echo", "iroda", "iroda_fg", "kantin", "kantin_asztal", "auto_taj", "dacia_1300",
-    "flida", "ovi_kint", "ovi", "konyha", "lift", "badacsony",
-    "kisvaros_1994", "tancstudio", "masik_varos", "feher_szoba",
+    "utca_flida_echo", "iroda", "iroda_fg", "kantin", "kantin_asztal", "dacia_belul", "auto_taj", "dacia_1300",
+    "flida", "ovi_kint", "ovi", "konyha", "bomido_belul", "lift", "badacsony",
+    "nappali_1994", "kisvaros_1994", "tancstudio", "masik_varos", "feher_szoba",
 ]
 SPRITES = [
-    "bluem_felnott", "bluem_ul", "bluem_ovis", "bluem_kamasz", "anyu", "or",
+    "bluem_felnott", "bluem_ul", "bluem_ovis", "bluem_kamasz", "anyu", "or", "or_arny",
     "ovono", "ovisok", "kollegak", "terrence",
 ]
 MODULES = [

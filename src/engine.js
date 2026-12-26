@@ -209,7 +209,7 @@ export function drawPixelText(ctx, str, x, y, color, scale = 1) {
 const MOTIF_ORDER = [
   "piano", "cat_sketch", "perfume", "shutter_cat", "glass_echo",
   "footer", "zsofi_ai", "flida_jar", "rocket", "ovi_blocks",
-  "bada_foam", "hotfix", "caricature", "dance", "letter",
+  "bada_foam", "hotfix", "caricature", "dance", "ham", "letter",
 ];
 const MOTIF_ICONS = {
   piano: [
@@ -338,6 +338,15 @@ const MOTIF_ICONS = {
     "0010100",
     "0100010",
   ],
+  ham: [
+    "0011100",
+    "0111110",
+    "1101011",
+    "1110111",
+    "1111111",
+    "0111110",
+    "0011100",
+  ],
   letter: [
     "1111111",
     "1100011",
@@ -350,7 +359,7 @@ const MOTIF_ICONS = {
 };
 
 export function drawMotifStrip(ctx, motifs, y) {
-  const gap = 12;
+  const gap = 11;
   const totalW = MOTIF_ORDER.length * 7 + (MOTIF_ORDER.length - 1) * (gap - 7);
   let x = Math.floor(VW / 2 - totalW / 2);
   for (const key of MOTIF_ORDER) {
@@ -743,6 +752,13 @@ export class Engine {
     this.camTargetY = VH / 2;
     this.wallShadows = [];
     this.lightPool = null;
+    this.lights = [];
+    this._rimCache = new Map();
+    this.atmosphere = null;
+    this._atmoCanvas = null;
+    this.thornActor = null;
+    this.banner = null;
+    this.keepRoomBehind = false;
     this.ghosts = [];
     this.paused = false;
     this.inMenu = false;
@@ -753,6 +769,63 @@ export class Engine {
     this._frameResolvers = [];
     this._loop = this._loop.bind(this);
     requestAnimationFrame(this._loop);
+  }
+
+  setLights(arr) {
+    this.lights = Array.isArray(arr) ? arr : [];
+    this._rimCache.clear();
+  }
+
+  setAtmosphere(cfg) {
+    this.atmosphere = cfg || null;
+    this._atmoCanvas = cfg ? this._bakeAtmosphere(cfg) : null;
+  }
+
+  showBanner(keyOrText, dur = 2.6, isRaw = false) {
+    const txt = isRaw ? keyOrText : this.t(keyOrText);
+    if (!txt) return;
+    this.banner = { text: txt, t: 0, dur };
+  }
+
+  _bakeAtmosphere(cfg) {
+    const cv = document.createElement("canvas");
+    cv.width = VW;
+    cv.height = VH;
+    const c = cv.getContext("2d");
+    const img = c.createImageData(VW, VH);
+    const d = img.data;
+    const tint = cfg.tint || [12, 12, 32];
+    const str = cfg.strength ?? 0.36;
+    const lights = cfg.lights || [];
+    for (let y = 0; y < VH; y++) {
+      const ny = (y - VH * 0.48) / (VH * 0.62);
+      const rowB = (y & 3) * 4;
+      for (let x = 0; x < VW; x++) {
+        const nx = (x - VW * 0.5) / (VW * 0.6);
+        let dark = Math.min(1, Math.max(0, (nx * nx + ny * ny - 0.16) * 0.92)) * str;
+        for (let i = 0; i < lights.length; i++) {
+          const L = lights[i];
+          const dx = (x - L.x) / L.r;
+          const dy = (y - L.y) / (L.ry || L.r);
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 1.0) {
+            dark *= Math.min(1, dist * dist * 1.15);
+          }
+        }
+        if (dark > 0.03) {
+          const bayer = (BAYER4[rowB + (x & 3)] + 0.5) / 16.0;
+          if (dark * 1.55 > bayer) {
+            const idx = (y * VW + x) * 4;
+            d[idx] = tint[0];
+            d[idx + 1] = tint[1];
+            d[idx + 2] = tint[2];
+            d[idx + 3] = dark > 0.32 ? 128 : (dark > 0.18 ? 82 : 46);
+          }
+        }
+      }
+    }
+    c.putImageData(img, 0, 0);
+    return cv;
   }
 
   shake(amp = 3, dur = 0.14) {
@@ -834,6 +907,13 @@ export class Engine {
     this.camTargetY = VH / 2;
     this.wallShadows = [];
     this.lightPool = null;
+    this.lights = [];
+    this._rimCache.clear();
+    this.atmosphere = null;
+    this._atmoCanvas = null;
+    this.thornActor = null;
+    this.banner = null;
+    this.keepRoomBehind = false;
     this.ghosts = [];
     this.fullscreenMode = false;
     this.hintKey = "";
@@ -1079,8 +1159,123 @@ export class Engine {
       } else {
         ctx.drawImage(a.img, sx, 0, a.fw, a.fh, drawX, drawY, a.fw, a.fh);
       }
+      ctx.restore();
+      if (this.lights.length > 0) {
+        this._drawActorRim(ctx, a, renderFrame, drawX, drawY);
+      }
+      if (this.thornActor === a && a.visible) {
+        const pulse = 0.55 + 0.45 * Math.sin(this.time * 2.8);
+        const tx = Math.floor(a.x + (a.flip ? -2 : 2));
+        const ty = Math.floor(a.y - 36 - zOff);
+        ctx.save();
+        ctx.globalAlpha = pulse;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(tx, ty, 1, 1);
+        if (pulse > 0.72) {
+          ctx.globalAlpha = pulse * 0.55;
+          ctx.fillRect(tx - 1, ty, 1, 1);
+          ctx.fillRect(tx + 1, ty, 1, 1);
+          ctx.fillRect(tx, ty - 1, 1, 1);
+          ctx.fillRect(tx, ty + 1, 1, 1);
+        }
+        ctx.restore();
+      }
+      return;
     }
     ctx.restore();
+  }
+
+  _drawActorRim(ctx, a, frame, drawX, drawY) {
+    let bestIdx = -1;
+    let bestAtt = 0;
+    let bestDx = 0;
+    let bestDy = 0;
+    let bestBack = false;
+    const ay = a.y - a.fh * 0.45;
+    for (let i = 0; i < this.lights.length; i++) {
+      const L = this.lights[i];
+      const dx = L.x - a.x;
+      const dy = L.y - ay;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist >= L.r) continue;
+      const att = (1 - dist / L.r) * (L.str ?? 0.75);
+      if (att > bestAtt) {
+        bestAtt = att;
+        bestIdx = i;
+        bestDx = dx;
+        bestDy = dy;
+        bestBack = !!L.back;
+      }
+    }
+    if (bestIdx < 0 || bestAtt < 0.08) return;
+    const L = this.lights[bestIdx];
+    const angBin = (Math.round(Math.atan2(bestDy, bestDx) / (Math.PI / 4)) + 8) & 7;
+    const strBin = Math.max(1, Math.min(4, Math.round(bestAtt * 4)));
+    const key = `${a.id}|${frame}|${a.flip ? 1 : 0}|${bestIdx}|${angBin}|${strBin}`;
+    let rimCv = this._rimCache.get(key);
+    if (!rimCv) {
+      if (this._rimCache.size >= 180) {
+        const firstKey = this._rimCache.keys().next().value;
+        this._rimCache.delete(firstKey);
+      }
+      const fw = Math.min(64, a.fw);
+      const fh = Math.min(96, a.fh);
+      if (!this._rimScratch) {
+        this._rimScratch = document.createElement("canvas");
+        this._rimScratch.width = 64;
+        this._rimScratch.height = 96;
+        this._rimSCtx = this._rimScratch.getContext("2d", { willReadFrequently: true });
+      }
+      const sc = this._rimSCtx;
+      sc.clearRect(0, 0, 64, 96);
+      sc.save();
+      if (a.flip) {
+        sc.translate(fw, 0);
+        sc.scale(-1, 1);
+      }
+      sc.drawImage(a.img, frame * a.fw, 0, a.fw, a.fh, 0, 0, fw, fh);
+      sc.restore();
+      const src = sc.getImageData(0, 0, fw, fh);
+      const sd = src.data;
+
+      rimCv = document.createElement("canvas");
+      rimCv.width = fw;
+      rimCv.height = fh;
+      const rc = rimCv.getContext("2d");
+      const out = rc.createImageData(fw, fh);
+      const od = out.data;
+      const ang = angBin * (Math.PI / 4);
+      const ox = Math.round(Math.cos(ang));
+      const oy = Math.round(Math.sin(ang));
+      const col = L.col || [255, 212, 138];
+      const alpha = Math.round(Math.min(220, (0.34 + (strBin / 4) * 0.50) * 255));
+
+      for (let y = 0; y < fh; y++) {
+        for (let x = 0; x < fw; x++) {
+          const i = (y * fw + x) * 4;
+          if (sd[i + 3] < 128) continue;
+          let edge = false;
+          const nx = x + ox;
+          const ny = y + oy;
+          if (nx < 0 || nx >= fw || ny < 0 || ny >= fh || sd[(ny * fw + nx) * 4 + 3] < 128) {
+            edge = true;
+          } else if (bestBack) {
+            if (x === 0 || x === fw - 1 || y === 0 || sd[(y * fw + x - 1) * 4 + 3] < 128 || sd[(y * fw + x + 1) * 4 + 3] < 128 || sd[((y - 1) * fw + x) * 4 + 3] < 128) {
+              edge = true;
+            }
+          }
+          if (edge) {
+            od[i] = Math.round(sd[i] * 0.35 + col[0] * 0.65);
+            od[i + 1] = Math.round(sd[i + 1] * 0.35 + col[1] * 0.65);
+            od[i + 2] = Math.round(sd[i + 2] * 0.35 + col[2] * 0.65);
+            od[i + 3] = bestBack ? alpha : Math.round(alpha * 0.85);
+          }
+        }
+      }
+      rc.putImageData(out, 0, 0);
+      this._rimCache.set(key, rimCv);
+    }
+    ctx.drawImage(rimCv, drawX, drawY);
   }
 
   _drawWallShadows(ctx) {
@@ -1089,7 +1284,7 @@ export class Engine {
       this._silCanvas = document.createElement("canvas");
       this._silCanvas.width = 48;
       this._silCanvas.height = 80;
-      this._silCtx = this._silCanvas.getContext("2d");
+      this._silCtx = this._silCanvas.getContext("2d", { willReadFrequently: true });
       this._silCtx.imageSmoothingEnabled = false;
     }
     const sc = this._silCtx;
@@ -1101,9 +1296,24 @@ export class Engine {
       sc.globalCompositeOperation = "source-over";
       sc.drawImage(a.img, frame * a.fw, 0, a.fw, a.fh, 6, 12, a.fw, a.fh);
       sc.globalCompositeOperation = "source-in";
-      sc.fillStyle = "#0b0e1e";
+      sc.fillStyle = "#0c0c20";
       sc.fillRect(0, 0, 48, 80);
       sc.globalCompositeOperation = "source-over";
+
+      // 4x4 Bayer vertical fade mask on shadow silhouette (falarnyek parity)
+      const imgData = sc.getImageData(0, 0, 48, 80);
+      const dd = imgData.data;
+      for (let sy = 0; sy < 80; sy++) {
+        const keep = 0.42 + (sy / 80) * 0.58;
+        const rb = (sy & 3) * 4;
+        for (let sx = 0; sx < 48; sx++) {
+          const idx = (sy * 48 + sx) * 4;
+          if (dd[idx + 3] > 0 && keep < (BAYER4[rb + (sx & 3)] + 0.5) / 16.0) {
+            dd[idx + 3] = 0;
+          }
+        }
+      }
+      sc.putImageData(imgData, 0, 0);
 
       const grow = ws.scale * (1 + ws.demon * 0.42);
       const dw = Math.round(48 * grow);
@@ -1114,7 +1324,7 @@ export class Engine {
       const dy = Math.floor(baseY - (a.fh - a.footOff + 12) * grow);
 
       ctx.save();
-      ctx.globalAlpha = Math.min(0.82, ws.alpha + ws.demon * 0.24);
+      ctx.globalAlpha = Math.min(0.84, ws.alpha + ws.demon * 0.24);
       if (a.flip) {
         ctx.translate(dx + dw, dy);
         ctx.scale(-1, 1);
@@ -1124,7 +1334,7 @@ export class Engine {
       }
       ctx.restore();
 
-      // Curved demon horns + elongated shadow claws growing from shadow silhouette!
+      // Curved indigo demon horns + elongated shadow claws
       if (ws.demon > 0.02) {
         const pulse = 1 + Math.sin(this.time * 4.2) * 0.06;
         const demonAmt = Math.min(1, ws.demon) * pulse;
@@ -1132,7 +1342,7 @@ export class Engine {
         const crownY = Math.floor(dy + 22 * grow);
         ctx.save();
         ctx.globalAlpha = Math.min(0.86, 0.35 + ws.demon * 0.52);
-        ctx.fillStyle = "#0b0e1e";
+        ctx.fillStyle = "#0c0c20";
         for (const side of [-1, 1]) {
           for (let i = 0; i <= 14; i++) {
             const u = i / 14;
@@ -1146,7 +1356,6 @@ export class Engine {
             ctx.fillRect(Math.floor(crownX + qx - rad * 0.5), Math.floor(crownY + qy - rad * 0.5), rad, rad);
           }
         }
-        // 3 elongated shadow fingers reaching outward
         const dir = a.flip ? -1 : 1;
         const handX = crownX + dir * Math.round(12 * grow);
         const handY = crownY + Math.round(20 * grow);
@@ -1156,7 +1365,7 @@ export class Engine {
           for (let s = 0; s < len; s += 2) {
             const fx = Math.floor(handX + dir * Math.cos(ang) * s);
             const fy = Math.floor(handY + Math.sin(ang) * s);
-            ctx.fillRect(fx, fy, 2, 2);
+            if (((fx + fy) & 1) === 0 || s < len * 0.65) ctx.fillRect(fx, fy, 2, 2);
           }
         }
         ctx.restore();
@@ -1335,6 +1544,10 @@ export class Engine {
       for (const ws of this.wallShadows) {
         ws.demon += (ws.targetDemon - ws.demon) * Math.min(1, dt * 2.8);
       }
+      if (this.banner) {
+        this.banner.t += dt;
+        if (this.banner.t >= this.banner.dur) this.banner = null;
+      }
       for (let i = this.ghosts.length - 1; i >= 0; i--) {
         this.ghosts[i].life -= dt;
         if (this.ghosts[i].life <= 0) this.ghosts.splice(i, 1);
@@ -1424,19 +1637,13 @@ export class Engine {
     }
 
     const ctx = this.ctx;
-    ctx.fillStyle = "#0b1118";
+    ctx.fillStyle = "#0c0c1e";
     ctx.fillRect(0, 0, VW, VH);
 
     const sx = this.shakeT > 0 ? Math.round((Math.random() * 2 - 1) * this.shakeAmp * Math.min(1, this.shakeT * 10)) : 0;
     const sy = this.shakeT > 0 ? Math.round((Math.random() * 2 - 1) * this.shakeAmp * Math.min(1, this.shakeT * 10)) : 0;
 
-    if (this.fullscreenMode) {
-      ctx.save();
-      if (sx !== 0 || sy !== 0) ctx.translate(sx, sy);
-      for (const fn of this.overlays) fn(ctx, this.time, "fullscreen");
-      ctx.restore();
-    } else {
-      // World pass transformed by smooth camera zoom + shake
+    const renderWorld = () => {
       ctx.save();
       ctx.translate(Math.round(VW / 2 + sx), Math.round(VH / 2 + sy));
       ctx.scale(this.camZoom, this.camZoom);
@@ -1445,7 +1652,6 @@ export class Engine {
       if (this.bg && this.assets[this.bg]) {
         ctx.drawImage(this.assets[this.bg], 0, 0, VW, VH);
       }
-
       if (this.caustics > 0) this._drawCaustics(ctx, this.caustics, this.time);
       this._drawWallShadows(ctx);
       for (const fn of this.overlays) fn(ctx, this.time, "back");
@@ -1456,7 +1662,6 @@ export class Engine {
           if (a.z < 30) this._drawActor(ctx, a, 0.24, true);
         }
       }
-
       this._drawGhosts(ctx);
       for (const a of sorted) if (a.z < 20) this._drawActor(ctx, a);
       if (this.fg && this.assets[this.fg]) {
@@ -1465,16 +1670,50 @@ export class Engine {
       for (const a of sorted) if (a.z >= 20) this._drawActor(ctx, a);
       for (const f of this.fx) f.draw(ctx);
 
-      // Sharp pure-white starlight glints on interactive hotspots (Claude-inspired, upgraded!)
-      for (const h of this.hotspots) {
-        if (!h.done) {
-          this._drawStarGlint(ctx, h.x, h.iy, !!h.active, this.time);
+      if (!this.fullscreenMode) {
+        for (const h of this.hotspots) {
+          if (!h.done) {
+            this._drawStarGlint(ctx, h.x, h.iy, !!h.active, this.time);
+          }
         }
       }
       ctx.restore();
 
-      // Atmospheric single-source light pool darkening edges gently
-      if (this.lightPool) {
+      if (this._atmoCanvas) {
+        ctx.drawImage(this._atmoCanvas, 0, 0);
+      }
+      if (this.atmosphere && this.atmosphere.mist > 0.01) {
+        const mc = this.atmosphere.mistCol || [34, 30, 62];
+        const my0 = this.atmosphere.mistY || 202;
+        ctx.save();
+        ctx.fillStyle = `rgba(${mc[0]},${mc[1]},${mc[2]},${Math.min(0.45, this.atmosphere.mist).toFixed(2)})`;
+        for (let my = my0; my < VH; my += 4) {
+          const shift = Math.floor(Math.sin(this.time * 0.42 + my * 0.25) * 18);
+          for (let mx = -16; mx < VW + 16; mx += 12) {
+            if ((((mx + shift) >> 2) + (my >> 2)) & 1) continue;
+            ctx.fillRect(mx + shift, my, 8, 2);
+          }
+        }
+        ctx.restore();
+      }
+    };
+
+    if (this.fullscreenMode) {
+      if (this.keepRoomBehind) {
+        renderWorld();
+        ctx.save();
+        ctx.fillStyle = "rgba(10,12,26,0.52)";
+        ctx.fillRect(0, 0, VW, VH);
+        ctx.restore();
+      }
+      ctx.save();
+      if (sx !== 0 || sy !== 0) ctx.translate(sx, sy);
+      for (const fn of this.overlays) fn(ctx, this.time, "fullscreen");
+      ctx.restore();
+    } else {
+      renderWorld();
+
+      if (this.lightPool && !this._atmoCanvas) {
         const lp = this.lightPool;
         const gr = ctx.createRadialGradient(lp.x, lp.y, Math.min(lp.rx, lp.ry) * 0.35, lp.x, lp.y, Math.max(lp.rx, lp.ry));
         gr.addColorStop(0, "rgba(0,0,0,0)");
@@ -1510,19 +1749,33 @@ export class Engine {
         ctx.restore();
       }
 
-      // Crisp screen-space bubbles (anchors projected through camera zoom) & front overlays
       this._drawBubbles(ctx);
       ctx.save();
       if (sx !== 0 || sy !== 0) ctx.translate(sx, sy);
       for (const fn of this.overlays) fn(ctx, this.time, "front");
       ctx.restore();
+
+      if (this.banner) {
+        const { text, t, dur } = this.banner;
+        const alpha = t < 0.28 ? t / 0.28 : (t > dur - 0.55 ? Math.max(0, (dur - t) / 0.55) : 1);
+        const bw = measureText(text) + 14;
+        const slideX = t < 0.28 ? Math.round((1 - t / 0.28) * -8) : 0;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = "rgba(12,12,28,0.86)";
+        ctx.fillRect(10 + slideX, 8, bw, 14);
+        ctx.fillStyle = "#e4a448";
+        ctx.fillRect(10 + slideX, 8, 2, 14);
+        drawPixelText(ctx, text, 16 + slideX, 12, "#f4ecd8");
+        ctx.restore();
+      }
     }
 
     if (this.hint) {
       const tw = measureText(this.hint);
       const hx = Math.floor(VW / 2 - tw / 2);
       ctx.save();
-      ctx.fillStyle = "rgba(12,16,22,0.68)";
+      ctx.fillStyle = "rgba(12,12,28,0.74)";
       ctx.fillRect(hx - 6, VH - 16, tw + 12, 12);
       drawPixelText(ctx, this.hint, hx, VH - 13, "#e4dcc6");
       ctx.restore();

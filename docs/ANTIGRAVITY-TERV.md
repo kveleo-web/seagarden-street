@@ -84,12 +84,30 @@ A zsúfolt palakék liftből (meleg arany rántotthúsos dobozzal) vízszintes a
   - **Felmondás hold-to-send (`1,8 mp`):** 35%-nál és 70%-nál betörő munkahelyi pingek (`INC-4099 · P1?`, `Marci: ráérsz 2 percre?`), amelyek tovább nyomva tartva arany szikrákká törnek.
 - **15 emlék-ikon:** az ikon-csík kiegészült a `rocket` jelképpel.
 
+## 2b. v9 — Egységes `MaterialCanvas` pixelart, valódi belső terek, tiszta sztori és Bleibe-akadémia
+
+Virág visszajelzései és a `docs/kepi-irany.md` vizuális elvei alapján a teljes grafikai motor és az interaktív jelenetek alapjaiban átépültek:
+
+- **Egységes `MaterialCanvas` háttérfestő (`tools/paint_scenes.py`):** mind a 25 jelenet-/rétegfájl 6–8 lépcsős, mély indigó/ibolyától meleg fényig futó anyagpalettával, külön `(material, tone)` pufferekkel, szigorú `clip()` ablakmaszkkal, perspektivikus padlókkal, szegélyes bútorokkal és **egyetlen** egységes 4×4 Bayer fényréteggel készül (nincsenek AI JPEG-ek, fekete körvonalak vagy pöttyös fénysávok).
+- **3 új fő belső tér:**
+  - `dacia_belul.png` — a hátsó ülésről előrenézve az esős szélvédőre (ablaktörlőkkel, a festett tokban ülő piros/zöld lámpával, a sorompó mögött közeledő és emberré szelídülő `or_arny` démon-őrrel, Mama/Papa belső soraival és tisztán egymás után futó suttogásokkal).
+  - `bomido_belul.png` — a drogéria belseje a tévesen riasztó lopásgátló kapuval (`PÍP · PÍP`), `TESTER` polccal és a pult mögött megjelenő eladóval (mindhárom kimeneti ág odabent játszódik).
+  - `nappali_1994.png` — az 1994-es nappali a bal ablak előtt elsétáló, kacsintó nénivel, a fotelben ülő bácsival és a dohányzóasztali vázlatfüzettel.
+- **Élő belső terekben zajló közeli nézetek (`keepRoomBehind`):** a `src/fullscreen.js` levehető/áttetsző keretei és a `tancstudio` reflektorfényes élő táncjelenete mögött folyamatosan látható marad a félhomályos szoba (dupla figura nélkül).
+- **Átdolgozott sprite-ok és hátulnézeti mászás (`tools/draw_sprites.py`):** természetesebb anatómia, 4 új hátulnézeti rakétamászó fázis (`bluem_ovis.png` `9..12`), valamint a 10 fázisú `or_arny.png` (szarvas őrárny → emberi határőr).
+- **Érthetőbb történetvezetés és hangulat (`src/engine.js`, `src/scenes.js`, `src/chapters23.js`, `src/text.js`):**
+  - Bal felső helyszín-/időcímke (`showBanner`) minden jelenetnél, egységes színes rim-light és Bayer-köd.
+  - Javított jelenetsorrend: `flida → ovi → konyha → bomido_este` (a konyha mindig lejátszódik, és megőrzi az óvodában szerzett `resolution === 1` ágat).
+  - Apró környezeti történetkapcsok: elázott, kikötött kóbor kutya a `FLIDA` ablak előtt; magányos gyerek-sziluett és pára-tenyérnyom az óvodai ablakban; Badacsonyban ellenfényes naplemente és szóló homokvár katicával.
+- **Bleibe vállalati humor és 16. emlék-ikon (`src/minigames.js`):** `BLEIBE VERBUNDEN` poszter, `BLEIBE SATT` kantin, magától játszó `BLEIBE KIND` csocsószoba, és játszható **Bleibe Akadémia** kötelező oktatás (Sonka Ottó & Compli Andi → `b1eibe.hu` adathalászat / Horgász Huba → Lángos Lajos tűzvédelem → **Bubi** oklevél a `ham` emlék-ikonnal).
+
 ## 3. Újraépítés
 
 ```bash
-python3 tools/pixelize_scenes.py <raw_images_dir>
+python3 tools/paint_scenes.py
 python3 tools/draw_sprites.py
 python3 tools/build_singlefile.py
 ```
 
 A kész, külső függőség nélküli játék: `dist/index.html`.
+

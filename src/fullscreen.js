@@ -97,6 +97,7 @@ export async function runFullscreen(engine, cfg) {
   const prevHint = engine.hintKey;
   engine.clearBubbles();
   engine.fullscreenMode = true;
+  engine.keepRoomBehind = cfg.keepRoomBehind !== false;
   engine.setHint(cfg.hintKey || "hint_fs_close");
   engine.input.clearEdges();
 
@@ -149,9 +150,11 @@ export async function runFullscreen(engine, cfg) {
   const overlay = (ctx, time, phase) => {
     if (phase !== "fullscreen") return;
 
-    // 1. Solid moody backdrop
-    ctx.fillStyle = "#0d141c";
-    ctx.fillRect(0, 0, VW, VH);
+    // 1. Solid moody backdrop only if caller opts out of live room
+    if (!engine.keepRoomBehind) {
+      ctx.fillStyle = "#0c0c1e";
+      ctx.fillRect(0, 0, VW, VH);
+    }
 
     // 2. Main visual interactive stage (strictly inside y: 18..215)
     ctx.save();
@@ -162,20 +165,20 @@ export async function runFullscreen(engine, cfg) {
     ctx.restore();
 
     // 3. Header bar (y: 0..17)
-    ctx.fillStyle = "#141d26";
+    ctx.fillStyle = "rgba(14,16,32,0.88)";
     ctx.fillRect(0, 0, VW, 17);
-    ctx.fillStyle = "#3a4854";
+    ctx.fillStyle = "#3c4664";
     ctx.fillRect(0, 17, VW, 1);
     const title = typeof cfg.title === "function" ? cfg.title(st) : cfg.title;
-    drawPixelText(ctx, title || "", 8, 5, "#dfc076");
+    drawPixelText(ctx, title || "", 8, 5, "#e6c478");
     if (st._allowBack) {
       fs_drawButton(ctx, backX, backY, backW, backH, backLabel, api.isHover(backX, backY, backW, backH));
     }
 
     // 4. Dedicated bottom caption / dialogue strip (y: 216..253)
-    ctx.fillStyle = "#121922";
+    ctx.fillStyle = "rgba(14,16,32,0.88)";
     ctx.fillRect(0, 216, VW, 38);
-    ctx.fillStyle = "#42525e";
+    ctx.fillStyle = "#46506e";
     ctx.fillRect(0, 216, VW, 1);
 
     if (st._cap) {
@@ -237,6 +240,7 @@ export async function runFullscreen(engine, cfg) {
 
   engine.overlays = engine.overlays.filter((f) => f !== overlay);
   engine.fullscreenMode = false;
+  engine.keepRoomBehind = false;
   engine.input.clearEdges();
   engine.setHint(prevHint);
   return st._result;
@@ -957,8 +961,8 @@ export async function openJogsiScreen(engine) {
       }
     },
     draw: (ctx, time, st) => {
-      // Dark table surface
-      ctx.fillStyle = "#1c1816";
+      // Subtle translucent vignette around laminated card (room remains visible behind)
+      ctx.fillStyle = "rgba(12,14,26,0.22)";
       ctx.fillRect(0, 18, VW, 198);
       // Drop shadow
       ctx.fillStyle = "rgba(0,0,0,0.45)";
@@ -1220,12 +1224,13 @@ export async function openFlyerScreen(engine) {
       }
     },
     draw: (ctx, time, st) => {
-      // Wet dark brick background
-      ctx.fillStyle = "#1e2228";
-      ctx.fillRect(0, 18, VW, 198);
+      // Framed wet dark brick wall section behind flyer (live street shows around sides)
+      const wx = 98, ww = 284;
+      ctx.fillStyle = "rgba(22,26,36,0.88)";
+      ctx.fillRect(wx, 18, ww, 198);
       for (let by = 22; by < 214; by += 14) {
-        ctx.fillStyle = "#161920";
-        ctx.fillRect(0, by, VW, 1);
+        ctx.fillStyle = "rgba(14,16,24,0.82)";
+        ctx.fillRect(wx, by, ww, 1);
       }
       // Cream flyer paper
       const px = 120, py = 26, pw = 240, ph = 128;
@@ -2029,8 +2034,8 @@ export async function openFlidaCounterScreen(engine) {
       }
     },
     draw: (ctx, time, st) => {
-      // Warm glowing Austrian drugstore backdrop
-      ctx.fillStyle = "#2b221e";
+      // Subtle warm tint above counter so lit drugstore room stays visible behind
+      ctx.fillStyle = "rgba(26,20,24,0.28)";
       ctx.fillRect(0, 18, VW, 130);
 
       // Upper drugstore wall mirror strip with approaching guard shadow silhouette
@@ -2201,9 +2206,7 @@ export async function openOviCubbyScreen(engine) {
     title: isEn ? "KINDERGARTEN · LOCKER" : "ÓVODA · SZEKRÉNYJELEM",
     hintKey: "hint_fs_close",
     draw: (ctx) => {
-      // Warm varnished wood locker door
-      ctx.fillStyle = "#5a402c";
-      ctx.fillRect(0, 18, VW, 198);
+      // Locker door floating over dimmed kindergarten room
       ctx.fillStyle = "#7a583c";
       ctx.fillRect(136, 22, 208, 190);
       ctx.strokeStyle = "#3c281a";
@@ -2246,10 +2249,7 @@ export async function openKonyhaCalScreen(engine) {
     title: isEn ? "WALL CALENDAR · OCTOBER 1988" : "FALINAPTÁR · 1988 OKTÓBER",
     hintKey: "hint_fs_close",
     draw: (ctx) => {
-      // Soft kitchen wallpaper
-      ctx.fillStyle = "#2b2a26";
-      ctx.fillRect(0, 18, VW, 198);
-      // Paper sheet
+      // Paper sheet floating over dimmed kitchen
       const cx = 104, cy = 22, cw = 272, ch = 190;
       ctx.fillStyle = "rgba(0,0,0,0.42)";
       ctx.fillRect(cx + 4, cy + 4, cw, ch);
@@ -2347,14 +2347,10 @@ export async function openBadacsonyTableScreen(engine) {
       }
     },
     draw: (ctx, time, st) => {
-      // Shimmering golden Balaton water at top strip
-      ctx.fillStyle = "#c8864a";
-      ctx.fillRect(0, 18, VW, 52);
-      ctx.fillStyle = "#a2683e";
-      ctx.fillRect(0, 18, VW, 18);
-      ctx.fillStyle = "rgba(255,244,194,0.55)";
-      for (let i = 0; i < 18; i++) {
-        ctx.fillRect(Math.floor((i * 34 + Math.sin(time * 1.6 + i) * 18) % VW), 38 + (i % 5) * 6, 14 + (i % 4) * 5, 2);
+      // Live Badacsony lake shows directly behind the sunlit wooden picnic tabletop
+      ctx.fillStyle = "rgba(255,244,194,0.34)";
+      for (let i = 0; i < 12; i++) {
+        ctx.fillRect(Math.floor((i * 42 + Math.sin(time * 1.6 + i) * 18) % VW), 38 + (i % 4) * 7, 14 + (i % 4) * 5, 1);
       }
 
       // Sun-warmed wooden picnic tabletop planks

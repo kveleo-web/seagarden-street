@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""End-to-end headless Chromium verification & screenshot capture for Sea Garden v8.
+"""End-to-end headless Chromium verification & 15-shot capture for Sea Garden v9.
 
-Captures all 12 v8 views into scratch/qa_v8/, tests real Ch2->Ch3->Ending A and
-real Ch2->Ch3->Ending C branching, asserts ZERO console/page errors and embed bodyH <= 450px.
+Captures all 15 v9 views + embed verification into out_dir, tests real Ch2->Ch3->Ending A
+and real Ch2->Ch3->Ending C branching, asserts ZERO console/page errors and embed bodyH <= 450px.
 """
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ def run_scene_via_menu(page, url: str, scene_index: int, lang: str = "hu"):
     page.wait_for_timeout(280)
     # 15-row compact picker: lineH=11, boxH=195, by=39, row center y = 64 + idx*11
     click_v(page, 240, 64 + scene_index * 11)
-    page.wait_for_timeout(950)
+    page.wait_for_timeout(900)
 
 
 def move_actor(page, actor_id: str, x: int):
@@ -69,7 +69,7 @@ def move_actor(page, actor_id: str, x: int):
 
 
 def main():
-    out_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "scratch_qa_v8")
+    out_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "scratch_qa_v9")
     os.makedirs(out_dir, exist_ok=True)
     httpd, port = start_server(DIST)
     url = f"http://127.0.0.1:{port}/index.html"
@@ -84,127 +84,171 @@ def main():
             )
             ctx = browser.new_context(viewport={"width": 960, "height": 540})
             page = ctx.new_page()
-            page.on("console", lambda m: errors.append(f"CONSOLE {m.type}: {m.text}") if m.type == "error" else None)
-            page.on("pageerror", lambda e: errors.append(f"PAGEERROR: {e}"))
+            page.on("console", lambda m: (errors.append(f"CONSOLE {m.type}: {m.text}"), print(f"CONSOLE {m.type}: {m.text}", flush=True)) if m.type == "error" else None)
+            page.on("pageerror", lambda e: (errors.append(f"PAGEERROR: {e}"), print(f"PAGEERROR: {e}", flush=True)))
 
-            # 01. Utca blackout streetlamp gag + starlight glints
-            run_scene_via_menu(page, url, 1, "hu")
-            wait_until(page, "() => window.__SG_ENGINE__.bg === 'utca_plaza'", 4000)
-            move_actor(page, "bluem", 140)
-            page.keyboard.press("Space")
-            page.wait_for_timeout(520)
-            page.screenshot(path=os.path.join(out_dir, "01_utca_blackout.png"))
-            print("01 utca blackout OK")
+            # 01. Lakás reggel (warm lamp, cold window, banner)
+            run_scene_via_menu(page, url, 0, "hu")
+            wait_until(page, "() => window.__SG_ENGINE__.bg === 'lakas'", 4000)
+            page.wait_for_timeout(450)
+            page.screenshot(path=os.path.join(out_dir, "01_lakas_reggel.png"))
+            print("01 lakas_reggel OK")
 
-            # 02. Iroda Marci horned demon wall-shadow + camera zoom + timing duel
+            # 02. Iroda (BLEIBE KIND self-playing foosball room glowing near x:200 + paper airplane)
             run_scene_via_menu(page, url, 2, "hu")
             wait_until(page, "() => window.__SG_ENGINE__.bg === 'iroda'", 4000)
+            move_actor(page, "bluem", 200)
             page.wait_for_timeout(650)
-            move_actor(page, "bluem", 116)
-            page.keyboard.press("Space")
-            assert wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000), "marci fullscreen failed"
-            page.wait_for_timeout(240)
-            click_v(page, 80, 192)  # tamper footer -> lock
-            page.wait_for_timeout(900)
-            page.keyboard.press("Space")  # close locked modal
-            ok_m2 = wait_until(
-                page,
-                "() => window.__SG_ENGINE__.bubbles.some(b => b.key === 'i_marci_2')",
-                8000,
-                140,
-                press_space=True,
-            )
-            print("02 demon timing i_marci_2:", ok_m2)
-            page.wait_for_timeout(240)
-            page.screenshot(path=os.path.join(out_dir, "02_iroda_demon_shadow.png"))
+            page.screenshot(path=os.path.join(out_dir, "02_iroda_bleibe.png"))
+            print("02 iroda_bleibe OK")
 
-            # 03. Dacia 1300 border checkpoint w/ towering horned guard shadow morphing
+            # 03. Kantin (Bleibe canteen)
             run_scene_via_menu(page, url, 3, "hu")
             wait_until(page, "() => window.__SG_ENGINE__.bg === 'kantin'", 4000)
-            ok_auto = wait_until(page, "() => window.__SG_ENGINE__.bg === 'auto_taj'", 14000, 320, press_space=True)
-            print("03 auto_taj reached:", ok_auto)
-            assert ok_auto, "auto_taj did not follow kantin"
-            page.keyboard.down("ArrowRight")
-            ok_guard = wait_until(page, "() => window.__SG_ENGINE__.actors.some(a => a.id === 'border_or')", 9000, 80)
-            page.keyboard.up("ArrowRight")
-            print("03 border_or spawned:", ok_guard)
-            page.wait_for_timeout(380)
-            page.screenshot(path=os.path.join(out_dir, "03_dacia_demon_guard.png"))
+            page.wait_for_timeout(450)
+            page.screenshot(path=os.path.join(out_dir, "03_kantin_bleibe.png"))
+            print("03 kantin_bleibe OK")
 
-            # 04. Rainy panelovi courtyard (ovi_kint) + climbing rocket jungle gym
+            # 04. Dacia 1300 interior border crossing w/ morphing or_arny guard!
+            ok_dacia = wait_until(page, "() => window.__SG_ENGINE__.bg === 'dacia_belul'", 14000, 320, press_space=True)
+            print("04 dacia_belul reached:", ok_dacia)
+            assert ok_dacia, "dacia_belul did not follow kantin"
+            page.keyboard.down("ArrowRight")
+            # Wait until tension crosses 0.42 (stage 1 guard inspection!)
+            ok_guard = wait_until(page, "() => window.__SG_ENGINE__.tension >= 0.45", 10000, 80)
+            page.keyboard.up("ArrowRight")
+            print("04 guard inspection active:", ok_guard)
+            page.wait_for_timeout(620)
+            page.screenshot(path=os.path.join(out_dir, "04_dacia_belul_or_arny.png"))
+
+            # 05. FLIDA 1988 interior + shivering wet dog outside left window
+            run_scene_via_menu(page, url, 4, "hu")
+            wait_until(page, "() => window.__SG_ENGINE__.bg === 'flida'", 4000)
+            move_actor(page, "bluem", 58)
+            page.keyboard.press("Space")
+            page.wait_for_timeout(320)
+            page.screenshot(path=os.path.join(out_dir, "05_flida_dog.png"))
+            print("05 flida_dog OK")
+
+            # 06. Panelovi courtyard (ovi_kint) rear-view climbing + lonely window child
             run_scene_via_menu(page, url, 5, "hu")
             wait_until(page, "() => window.__SG_ENGINE__.bg === 'ovi_kint'", 4000)
             move_actor(page, "bluem", 132)
             page.keyboard.press("Space")
             page.keyboard.down("ArrowUp")
-            page.wait_for_timeout(1550)
+            page.wait_for_timeout(1200)
             page.keyboard.up("ArrowUp")
-            page.wait_for_timeout(200)
-            page.screenshot(path=os.path.join(out_dir, "04_ovi_kint_rocket.png"))
-            print("04 ovi_kint rocket OK")
+            page.wait_for_timeout(150)
+            page.screenshot(path=os.path.join(out_dir, "06_ovi_kint_rocket.png"))
+            print("06 ovi_kint_rocket OK")
 
-            # 05. Ch2 Evening On-Call 3-wave P1 firefight (mid Wave 2!)
+            # 07. Konyha single warm pendant lamp Bayer cone
+            run_scene_via_menu(page, url, 7, "hu")
+            wait_until(page, "() => window.__SG_ENGINE__.bg === 'konyha'", 4000)
+            page.wait_for_timeout(450)
+            page.screenshot(path=os.path.join(out_dir, "07_konyha_lamp.png"))
+            print("07 konyha_lamp OK")
+
+            # 08. BOMIDO interior (gate_beep + clipped clerk behind counter)
+            run_scene_via_menu(page, url, 8, "hu")
+            wait_until(page, "() => window.__SG_ENGINE__.bg === 'bomido_belul'", 4000)
+            ok_gate = wait_until(page, "() => window.__SG_ENGINE__.bubbles.some(b => b.key === 'gate_beep')", 6000, 80)
+            print("08 bomido gate_beep:", ok_gate)
+            page.wait_for_timeout(260)
+            page.screenshot(path=os.path.join(out_dir, "08_bomido_belul.png"))
+
+            # 09. Badacsony backlit sunset + solo sandcastle & shovel
+            run_scene_via_menu(page, url, 10, "hu")
+            ok_bada = wait_until(page, "() => window.__SG_ENGINE__.bg === 'badacsony'", 10000, 200)
+            print("09 badacsony reached:", ok_bada)
+            assert ok_bada, "badacsony did not follow lift"
+            page.wait_for_timeout(1250)
+            move_actor(page, "bluem", 284)
+            page.keyboard.press("Space")
+            page.wait_for_timeout(280)
+            page.screenshot(path=os.path.join(out_dir, "09_badacsony_sunset.png"))
+
+            # 10. Ch2 Evening On-Call in-room (keepRoomBehind: true!)
             run_scene_via_menu(page, url, 11, "hu")
             wait_until(page, "() => window.__SG_ENGINE__.bg === 'lakas_este'", 4000)
             move_actor(page, "bluem", 332)
             page.keyboard.press("Space")
             assert wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000), "ugyelet fullscreen failed"
             page.wait_for_timeout(350)
-            page.keyboard.press("Digit2")  # clear Wave 1 -> LED 1 green, enter Wave 2!
-            page.wait_for_timeout(450)
-            page.screenshot(path=os.path.join(out_dir, "05_ch2_ugyelet_waves.png"))
-            print("05 ugyelet waves OK")
+            page.keyboard.press("Digit2")  # clear Wave 1 -> enter Wave 2
+            page.wait_for_timeout(420)
+            page.screenshot(path=os.path.join(out_dir, "10_ch2_ugyelet_inroom.png"))
+            print("10 ugyelet inroom OK")
 
-            # 06. Ch2 Kisvaros 1994 (new painterly plate + teen Bluem + aligned sheer curtains)
+            # 11. Ch2 Nappali 1994 interior (aunt at left window, uncle in armchair, sketchpad)
             run_scene_via_menu(page, url, 12, "hu")
-            wait_until(page, "() => window.__SG_ENGINE__.bg === 'kisvaros_1994'", 4000)
-            page.wait_for_timeout(950)
-            page.screenshot(path=os.path.join(out_dir, "06_ch2_kisvaros_new.png"))
-            print("06 kisvaros new OK")
+            wait_until(page, "() => window.__SG_ENGINE__.bg === 'nappali_1994'", 4000)
+            page.wait_for_timeout(750)
+            page.screenshot(path=os.path.join(out_dir, "11_ch2_nappali_1994.png"))
+            print("11 nappali_1994 OK")
 
-            # 07. Ch2 Dance Studio (new painterly plate + mirror reflection behind barre)
+            # 12. Ch2 Dance Studio live in-room spotlight dance
             run_scene_via_menu(page, url, 13, "hu")
             wait_until(page, "() => window.__SG_ENGINE__.bg === 'tancstudio'", 4000)
-            page.wait_for_timeout(550)
-            move_actor(page, "bluem", 232)
-            page.wait_for_timeout(350)
-            page.screenshot(path=os.path.join(out_dir, "07_ch2_tancstudio_new.png"))
-            print("07 tancstudio new OK")
-
-            # 08. Ch2 16-beat dance rhythm mini-game (real bluem_felnott sprite!)
             move_actor(page, "bluem", 342)
             page.keyboard.press("Space")
             ok_dance = wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 5000, 140, press_space=True)
             assert ok_dance, "dance mini-game failed to open"
             page.wait_for_timeout(1200)
             page.keyboard.press("ArrowLeft")
-            page.wait_for_timeout(120)
-            page.screenshot(path=os.path.join(out_dir, "08_ch2_dance_sprite.png"))
-            print("08 dance sprite OK")
+            page.wait_for_timeout(140)
+            page.screenshot(path=os.path.join(out_dir, "12_ch2_dance_inroom.png"))
+            print("12 dance inroom OK")
 
-            # 09. Ch3 Resignation hold-to-send mid-hold showing interrupting ping toast!
+            # 13. Ch3 Bleibe Mandatory Training (Sonka Ottó & Compli Andi -> phishing)
             run_scene_via_menu(page, url, 14, "hu")
             wait_until(page, "() => window.__SG_ENGINE__.bg === 'iroda'", 4000)
+            move_actor(page, "bluem", 218)
+            page.keyboard.press("Space")
+            ok_bt = wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3500)
+            assert ok_bt, "Bleibe training failed to open"
+            page.wait_for_timeout(450)
+            page.screenshot(path=os.path.join(out_dir, "13_ch3_bleibe_training.png"))
+            print("13 bleibe_training OK")
+
+            # Complete Bleibe training -> verify 'ham' motif added -> open resignation -> Ending A!
+            page.keyboard.press("Digit1")  # Module 1: decline ham
+            page.wait_for_timeout(1800)
+            page.keyboard.press("Digit2")  # Module 2: report phishing
+            page.wait_for_timeout(1800)
+            page.keyboard.press("Digit2")  # Module 3: exit stairs courtyard
+            ok_ham = wait_until(page, "() => window.__SG_ENGINE__.motifs.has('ham')", 3500, 150)
+            if not ok_ham:
+                for _ in range(10):
+                    page.keyboard.press("Digit2")
+                    page.wait_for_timeout(550)
+                    if page.evaluate("() => window.__SG_ENGINE__.motifs.has('ham')"):
+                        ok_ham = True
+                        break
+            print("13 has_ham_motif:", ok_ham)
+            page.wait_for_timeout(450)
+            page.screenshot(path=os.path.join(out_dir, "13b_bleibe_cert.png"))
+            page.keyboard.press("Space")   # close Bubi certificate
+            click_v(page, 240, 164)
+            ok_bt_done = wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === false", 5000, 140, press_space=True)
+            has_ham = page.evaluate("() => window.__SG_ENGINE__.motifs.has('ham')")
+            print("13 bt_done:", ok_bt_done, "has_ham_motif:", has_ham)
+
             move_actor(page, "bluem", 328)
             page.keyboard.press("Space")
             assert wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 3000), "resignation fullscreen failed"
             page.wait_for_timeout(200)
             page.keyboard.down("Space")
-            page.wait_for_timeout(1250)  # triggers ping 1 (>35% of 1.8s even under SwiftShader!)
-            page.screenshot(path=os.path.join(out_dir, "09_ch3_resign_pings.png"))
-            print("09 resign pings OK")
-
-            # 10. Keep holding Space until fullscreen closes -> REAL Ending A (masik_varos)
             ok_sent = wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === false", 7000, 120)
             page.keyboard.up("Space")
-            print("10 resignation sent (fullscreen closed):", ok_sent)
+            print("14 resignation sent:", ok_sent)
             ok_end_a = wait_until(page, "() => window.__SG_ENGINE__.bg === 'masik_varos'", 7000, 150)
-            print("10 ending A (kilepes) reached:", ok_end_a)
+            print("14 ending A (kilepes) reached:", ok_end_a)
             assert ok_end_a, "Ending A did not trigger"
             page.wait_for_timeout(1100)
-            page.screenshot(path=os.path.join(out_dir, "10_ending_kilepes_new.png"))
+            page.screenshot(path=os.path.join(out_dir, "14_ending_kilepes.png"))
 
-            # 11. REAL Ch2 -> Ch3 -> Ending C (Csend / feher_szoba) via swallowed >= 4!
+            # 15. REAL Ch2 -> Ch3 -> Ending C (csend / feher_szoba) via swallowed >= 4!
             run_scene_via_menu(page, url, 11, "hu")
             wait_until(page, "() => window.__SG_ENGINE__.bg === 'lakas_este'", 4000)
             move_actor(page, "bluem", 332)
@@ -216,18 +260,18 @@ def main():
             page.keyboard.press("Digit2")  # Wave 2
             page.wait_for_timeout(350)
             page.keyboard.press("Digit3")  # Wave 3 -> patched -> +1 swallowed
-            ok_kv = wait_until(page, "() => window.__SG_ENGINE__.bg === 'kisvaros_1994'", 11000, 180, press_space=True)
-            assert ok_kv, "Ch2 failed to advance to kisvaros_1994"
+            ok_nv = wait_until(page, "() => window.__SG_ENGINE__.bg === 'nappali_1994'", 11000, 180, press_space=True)
+            assert ok_nv, "Ch2 failed to advance to nappali_1994"
 
-            # Aunt (x: 86) — stay silent -> +1 swallowed (= 2)
+            # Aunt at window (x: 86) — stay silent -> +1 swallowed (= 2)
             move_actor(page, "bluem_kamasz", 86)
             page.keyboard.press("Space")
-            ok_a1 = wait_until(page, "() => window.__SG_ENGINE__.bubbles.some(b => b.key === 'kv_aunt_1')", 4000, 100)
-            print("  aunt 1 spoke:", ok_a1)
+            ok_a1 = wait_until(page, "() => window.__SG_ENGINE__.bubbles.some(b => b.key === 'nv_aunt_win')", 4000, 100)
+            print("  aunt window spoke:", ok_a1)
             page.wait_for_timeout(350)
             page.keyboard.press("Space")
             page.wait_for_timeout(150)
-            if page.evaluate("() => window.__SG_ENGINE__.bubbles.some(b => b.key === 'kv_aunt_1')"):
+            if page.evaluate("() => window.__SG_ENGINE__.bubbles.some(b => b.key === 'nv_aunt_win')"):
                 page.keyboard.press("Space")
             ok_skip = wait_until(page, "() => window.__SG_ENGINE__.bubbles.some(b => b.key === 'kv_aunt_b_skip')", 7000, 140)
             print("  aunt silent skip bubble:", ok_skip)
@@ -238,8 +282,8 @@ def main():
                 page.keyboard.press("Space")
             wait_until(page, "() => window.__SG_ENGINE__.hotspots && window.__SG_ENGINE__.hotspots[0] && window.__SG_ENGINE__.hotspots[0].done", 4000, 120)
 
-            # Mom (x: 408) -> draw polite -> +1 swallowed (= 3)
-            move_actor(page, "bluem_kamasz", 408)
+            # Coffee table sketchpad (x: 282) -> polite -> +1 swallowed (= 3)
+            move_actor(page, "bluem_kamasz", 282)
             page.keyboard.press("Space")
             assert wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 6000, 150, press_space=True)
             page.wait_for_timeout(200)
@@ -247,7 +291,7 @@ def main():
             ok_tc = wait_until(page, "() => window.__SG_ENGINE__.bg === 'tancstudio'", 9000, 160, press_space=True)
             assert ok_tc, "failed to advance to tancstudio"
 
-            # Dance studio teacher (x: 342) -> play dance (16 beats ~10s) -> stay silent -> +1 swallowed (= 4)
+            # Dance studio teacher (x: 342) -> play dance -> stay silent -> +1 swallowed (= 4)
             move_actor(page, "bluem", 342)
             page.keyboard.press("Space")
             assert wait_until(page, "() => window.__SG_ENGINE__.fullscreenMode === true", 5000, 140, press_space=True)
@@ -266,12 +310,12 @@ def main():
             page.wait_for_timeout(250)
             click_v(page, 268, 186)
             ok_end_c = wait_until(page, "() => window.__SG_ENGINE__.bg === 'feher_szoba'", 8000, 160)
-            print("11 ending C (csend) reached:", ok_end_c)
+            print("15 ending C (csend) reached:", ok_end_c)
             assert ok_end_c, "Ending C did not trigger"
             page.wait_for_timeout(1100)
-            page.screenshot(path=os.path.join(out_dir, "11_ending_csend_new.png"))
+            page.screenshot(path=os.path.join(out_dir, "15_ending_csend.png"))
 
-            # 12. Inline sea_garden.html embed sizing, toolbar lang toggle & zero errors
+            # Embed sizing, toolbar lang toggle & zero errors check
             art_dir = os.path.dirname(os.path.dirname(out_dir))
             embed_path = os.path.join(art_dir, "sea_garden.html")
             if os.path.exists(embed_path):
@@ -285,13 +329,13 @@ def main():
                         const r = c.getBoundingClientRect();
                         return {cw: Math.round(r.width), ch: Math.round(r.height), bodyH: Math.round(document.body.getBoundingClientRect().height), ok: !!window.__SG_ENGINE__, lang0: window.__SG_ENGINE__ && window.__SG_ENGINE__.opts.lang};
                     }""")
-                    print("12 EMBED DIMS:", dims)
+                    print("EMBED DIMS:", dims)
                     assert dims["ok"] and dims["bodyH"] <= 450, f"bad embed dims: {dims}"
-                    page.screenshot(path=os.path.join(out_dir, "12_embed_v8.png"))
+                    page.screenshot(path=os.path.join(out_dir, "16_embed_v9.png"))
                     page.locator("#btn-lang").click()
                     page.wait_for_timeout(200)
                     lang1 = page.evaluate("() => window.__SG_ENGINE__.opts.lang")
-                    print("12 LANG TOGGLE:", dims["lang0"], "->", lang1)
+                    print("EMBED LANG TOGGLE:", dims["lang0"], "->", lang1)
                     assert lang1 != dims["lang0"], "toolbar #btn-lang did not toggle language"
                 finally:
                     e_httpd.shutdown()
@@ -300,7 +344,7 @@ def main():
     finally:
         httpd.shutdown()
 
-    print(f"Captured v8 screenshots to {out_dir}")
+    print(f"Captured v9 screenshots to {out_dir}")
     if errors:
         print("ERRORS FOUND:")
         for e in errors:

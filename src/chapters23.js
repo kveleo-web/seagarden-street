@@ -9,6 +9,7 @@ import {
   openCaricatureScreen,
   openDanceRhythmScreen,
   openResignationScreen,
+  openBleibeTrainingScreen,
 } from "./minigames.js";
 
 function ch2_inc(state, field) {
@@ -22,6 +23,12 @@ function ch2_inc(state, field) {
 export async function sceneEstiUgyelet(engine, state) {
   engine.clearScene();
   engine.bg = "lakas_este";
+  engine.setLights([
+    { x: 326, y: 138, r: 175, col: [255, 212, 138], str: 0.92 },
+    { x: 185, y: 118, r: 145, col: [132, 178, 236], str: 0.45 },
+  ]);
+  engine.setAtmosphere({ tint: [12, 12, 30], strength: 0.36, lights: [{ x: 326, y: 142, r: 155 }] });
+  engine.showBanner("ban_ugyelet");
   sound.setAmbient("rain");
   engine.addFx("rain", [{ x: 151, y: 60, w: 68, h: 112 }], 22, ["rgba(146,178,224,0.44)"]);
   engine.addFx("steam", [{ x: 268, y: 196, w: 12, h: 18 }], 5, ["rgba(246,232,208,0.44)"]);
@@ -96,110 +103,90 @@ export async function sceneEstiUgyelet(engine, state) {
 }
 
 // =========================================================================
-// 2. fejezet · 2. jelenet: Kisváros, 1994 (kacsintós néni, függönyök, karikatúra)
+// 2. fejezet · 2. jelenet: 1994 Nappali (vendégek, ablakban elsuhanó néni, rajzolás!)
 // =========================================================================
 export async function sceneKisvaros1994(engine, state) {
   engine.clearScene();
-  engine.bg = "kisvaros_1994";
+  engine.bg = "nappali_1994";
+  engine.setLights([
+    { x: 316, y: 134, r: 175, col: [255, 212, 138], str: 0.90 },
+    { x: 82, y: 108, r: 120, col: [152, 178, 236], str: 0.48 },
+  ]);
+  engine.setAtmosphere({ tint: [14, 12, 32], strength: 0.34, lights: [{ x: 316, y: 136, r: 165 }] });
+  engine.showBanner("ban_nappali");
   sound.setAmbient("clock");
-  engine.addFx("leaf", [{ x: 20, y: 40, w: 440, h: 160 }], 12, ["#c88e42", "#9e5c3a", "#e6b868"]);
+  engine.addFx("mote", [{ x: 250, y: 90, w: 120, h: 100 }], 8, ["#f6dca0", "#ecd092"]);
 
-  const anyu = engine.addActor({ id: "anyu", sheet: "anyu", fw: 36, fh: 64, x: 408, y: 236, flip: true, z: 10 });
-  const aunt = engine.addActor({ id: "aunt", sheet: "ovono", fw: 36, fh: 64, x: 86, y: 236, flip: false, z: 10, blinkFrame: 2 });
-  const auntWS = engine.addWallShadow({ actor: aunt, wallX: 86, wallY: 222, scale: 1.48, demon: 0.14, alpha: 0.42 });
+  const anyu = engine.addActor({ id: "anyu", sheet: "anyu", fw: 36, fh: 64, x: 196, y: 242, flip: false, z: 12 });
+  const anyuWS = engine.addWallShadow({ actor: anyu, wallX: 196, wallY: 214, scale: 1.48, demon: 0.14, alpha: 0.40 });
   const bluem = engine.addActor({
     id: "bluem_kamasz", sheet: "bluem_kamasz", fw: 36, fh: 54,
-    x: 158, y: 238, flip: false, z: 22, headH: 46, blinkFrame: 9,
+    x: 132, y: 246, flip: false, z: 22, headH: 46, blinkFrame: 9,
   });
 
-  // 3 twitching shuttered windows aligned to v8 kisvaros_1994.png (wx-19..wx+19, y: 151..188)
-  const curtainX = [113, 238, 342];
-  let activeCurtain = 1;
-  let curtainTimer = 1.6;
-  let greeted = 0;
+  let auntPassT = 0;
   let auntDone = false;
   let padDone = false;
 
-  const ch2CurtainOverlay = (ctx, time, phase) => {
-    if (phase !== "front") return;
-    for (let i = 0; i < curtainX.length; i++) {
-      const wx = curtainX[i];
-      const open = i === activeCurtain;
-      const shift = open ? 6 + Math.round(Math.sin(time * 7) * 1) : 0;
-
-      // Sweeping amber spotlight cone + warm glow behind active curtain
-      if (open) {
-        ctx.save();
-        ctx.fillStyle = "rgba(255,216,128,0.14)";
-        ctx.beginPath();
-        ctx.moveTo(wx - 14, 152);
-        ctx.lineTo(wx + 14, 152);
-        ctx.lineTo(wx + 34 + Math.sin(time * 3) * 6, 232);
-        ctx.lineTo(wx - 34 + Math.sin(time * 3) * 6, 232);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-
-        ctx.fillStyle = "#c89c54";
-        ctx.fillRect(wx + 1, 153, 15, 33);
-        ctx.fillStyle = "#3a2e26";
-        ctx.fillRect(wx + 3, 168, 6, 10);
-        ctx.fillStyle = "#221a16";
-        ctx.fillRect(wx + 5, 171, 2, 2);
-      }
-
-      // Paired sheer ivory curtains inside panes (wx-17..wx+17, y: 152..187)
+  const ch2WinOverlay = (ctx, time, phase) => {
+    if (phase !== "back") return;
+    // Winking aunt silhouette strolling softly past the shuttered left window (x: 38..126, y: 56..158)
+    auntPassT = (auntPassT + 0.016) % 8.5;
+    if (auntPassT < 3.6) {
+      const ax = Math.floor(44 + (auntPassT / 3.6) * 70);
       ctx.save();
       ctx.beginPath();
-      ctx.rect(wx - 17, 152, 35, 35);
+      ctx.rect(38, 56, 88, 102);
       ctx.clip();
-      ctx.fillStyle = "rgba(232,226,210,0.72)";
-      ctx.fillRect(wx - 17, 152, 16, 35);
-      ctx.fillRect(wx + 2 + shift, 152, 16, 35);
-      ctx.fillStyle = "rgba(182,172,150,0.52)";
-      for (const fx of [-13, -9, -5]) ctx.fillRect(wx + fx, 152, 1, 35);
-      for (const fx of [5, 9, 13]) ctx.fillRect(wx + fx + shift, 152, 1, 35);
-      ctx.restore();
-
-      // Redraw wooden cross mullions ON TOP so curtains sit cleanly behind panes
-      ctx.fillStyle = "#4a382c";
-      ctx.fillRect(wx - 1, 151, 3, 37);
-      ctx.fillRect(wx - 18, 167, 36, 3);
-
-      // Subtle winking golden spark above open curtain
-      if (open && Math.sin(time * 6) > 0.25) {
+      ctx.fillStyle = "rgba(18,16,34,0.88)";
+      ctx.fillRect(ax + 1, 95, 8, 8);   // head
+      ctx.fillRect(ax - 1, 93, 4, 4);   // hair bun
+      ctx.fillRect(ax - 1, 104, 12, 18); // coat shoulders & torso
+      ctx.fillRect(ax - 3, 122, 16, 22); // flared coat hem
+      ctx.fillRect(ax + 1, 144, 3, 12);  // legs
+      ctx.fillRect(ax + 6, 144, 3, 12);
+      // Warm rim edge on window side
+      ctx.fillStyle = "rgba(162,184,224,0.34)";
+      ctx.fillRect(ax + 9, 104, 1, 18);
+      if (Math.sin(time * 4.5) > 0.45) {
         ctx.fillStyle = "#ffe084";
-        ctx.fillRect(wx + 3, 141, 3, 3);
+        ctx.fillRect(ax + 6, 98, 2, 1); // quick wink
       }
+      ctx.restore();
+    }
+    // Soft glowing prompt spark above coffee table sketchpad (x: 282, y: 194)
+    if (!padDone && Math.sin(time * 4) > 0.1) {
+      ctx.fillStyle = "#ffe28a";
+      ctx.fillRect(284, 186, 3, 3);
     }
   };
-  engine.overlays.push(ch2CurtainOverlay);
+  engine.overlays.push(ch2WinOverlay);
 
   await engine.fadeTo(0, 0.7);
-  engine.sayHandle(null, "kv_aunt_plaque", { plaque: true, anchor: { x: 112, y: 120 }, auto: 2.3, draft: false });
+  engine.sayHandle(null, "kv_aunt_plaque", { plaque: true, anchor: { x: 82, y: 46 }, auto: 2.3, draft: false });
 
   const hotspots = [
     {
-      x: 86, iy: 162, range: 32, clickRange: 30, done: false,
+      x: 86, iy: 112, range: 36, clickRange: 34, done: false,
       onUse: async () => {
         if (auntDone) return;
         auntDone = true;
-        engine.setCamera(1.10, 118, 198);
-        auntWS.targetDemon = 0.65;
-        await engine.say(aunt, "kv_aunt_1");
+        engine.setCamera(1.08, 124, 178);
+        anyuWS.targetDemon = 0.62;
+        await engine.say(anyu, "nv_aunt_win");
         const out = await runTimingBeat(engine, {
           steps: [
-            { type: "speak", actor: aunt, key: "kv_aunt_2", hold: 0.75 },
-            { type: "pause", sec: 1.7 },
+            { type: "speak", actor: anyu, key: "kv_aunt_2", hold: 0.7 },
+            { type: "pause", sec: 1.6 },
           ],
           bluem,
           interruptKey: "kv_aunt_b_ok",
           mode: "child",
           onPulse: (isPause, interrupted) => {
-            auntWS.targetDemon = interrupted ? 0.92 : (isPause ? 0.28 : 0.72);
+            anyuWS.targetDemon = interrupted ? 0.90 : (isPause ? 0.25 : 0.70);
           },
         });
-        auntWS.targetDemon = 0.08;
+        anyuWS.targetDemon = 0.08;
         engine.setCamera(1.0);
         if (out === "spoke" || out === "sharp") {
           ch2_inc(state, "spoken");
@@ -213,19 +200,14 @@ export async function sceneKisvaros1994(engine, state) {
       },
     },
     {
-      x: 238, iy: 168, range: 34, done: false,
+      x: 374, iy: 128, range: 34, done: false,
       onUse: async () => {
-        if (activeCurtain >= 0) {
-          greeted++;
-          sound.play("combo");
-          engine.flash("#fff0cc", 0.14, 0.1);
-          await engine.say(bluem, "kv_aunt_b_ok");
-          if (greeted >= 1) hotspots[1].done = true;
-        }
+        await engine.say(null, "nv_uncle", { anchor: { x: 374, y: 122 }, auto: 2.0 });
+        hotspots[1].done = true;
       },
     },
     {
-      x: 408, iy: 162, range: 36, clickRange: 34, done: false,
+      x: 282, iy: 192, range: 44, clickRange: 44, done: false,
       onUse: async () => {
         if (padDone) return "__exit__";
         padDone = true;
@@ -249,29 +231,26 @@ export async function sceneKisvaros1994(engine, state) {
   ];
 
   await explore(engine, bluem, {
-    minX: 44, maxX: 428, speed: 46, hotspots,
+    minX: 48, maxX: 416, speed: 46, hotspots,
     hopFrame: 8, hopPower: 182,
-    onTick: (_p, dt) => {
-      curtainTimer -= dt;
-      if (curtainTimer <= 0) {
-        curtainTimer = 2.0 + Math.random() * 1.4;
-        activeCurtain = (activeCurtain + 1) % curtainX.length;
-        sound.play("curtain");
-      }
-    },
   });
 }
 
 // =========================================================================
-// 2. fejezet · 3. jelenet: Táncstúdió Pest (élő tükörkép, 4-sávos ritmusjáték)
+// 2. fejezet · 3. jelenet: Táncstúdió Pest (élő tükörkép, belső reflektorfényes ritmusjáték)
 // =========================================================================
 export async function sceneTancstudio(engine, state) {
   engine.clearScene();
   engine.bg = "tancstudio";
+  engine.setLights([
+    { x: 74, y: 118, r: 155, col: [148, 182, 236], str: 0.72 },
+    { x: 292, y: 132, r: 195, col: [255, 224, 156], str: 0.52 },
+  ]);
+  engine.setAtmosphere({ tint: [12, 12, 30], strength: 0.30, lights: [{ x: 230, y: 154, r: 185 }] });
+  engine.showBanner("ban_tanc");
   sound.setAmbient("office");
   engine.addFx("mote", [{ x: 80, y: 40, w: 320, h: 120 }], 12, ["#f6e4b8", "#ecd298"]);
 
-  // Standing teacher (ovono standing frames [0, 1], grounded on parquet!)
   const teacher = engine.addActor({
     id: "teacher", sheet: "ovono", fw: 36, fh: 64,
     x: 342, y: 232, flip: true, frames: [0, 1], fps: 1.2, z: 16, blinkFrame: 2,
@@ -281,8 +260,9 @@ export async function sceneTancstudio(engine, state) {
     id: "bluem", sheet: "bluem_felnott", fw: 36, fh: 64,
     x: 186, y: 232, flip: false, z: 22, blinkFrame: 10,
   });
+  if (state && (state.swallowed || 0) >= 2) engine.thornActor = bluem;
 
-  // Live mirrored reflection inside v8 mirror glass (x: 152..433, y: 66..202), behind wooden barre (y: 163)!
+  // Live mirrored reflection inside mirror glass (x: 152..433, y: 66..202), behind wooden barre (y: 163)!
   engine.overlays.push((ctx, _t, phase) => {
     if (phase !== "back") return;
     if (!bluem.visible || !bluem.img) return;
@@ -304,10 +284,9 @@ export async function sceneTancstudio(engine, state) {
     }
     ctx.restore();
 
-    // Redraw horizontal oak ballet barre ON TOP of reflection so Bluem reflects behind it
     ctx.fillStyle = "#8a5c36";
     ctx.fillRect(152, 163, 281, 4);
-    ctx.fillStyle = "#b28252";
+    ctx.fillStyle = "#c29262";
     ctx.fillRect(152, 163, 281, 1);
   });
 
@@ -328,7 +307,9 @@ export async function sceneTancstudio(engine, state) {
         if (danced) return "__exit__";
         danced = true;
         await engine.say(teacher, "tc_t1");
+        bluem.visible = false;
         const r = await openDanceRhythmScreen(engine);
+        bluem.visible = true;
         if (r.hits >= 8) {
           sound.play("combo");
           engine.flash("#ffecc4", 0.16, 0.15);
@@ -374,12 +355,18 @@ export async function sceneTancstudio(engine, state) {
 }
 
 // =========================================================================
-// 3. fejezet · Marci 6 AI-ügynöke, toborzó levél, hold-to-send felmondás
+// 3. fejezet · Bleibe iroda este (csocsószoba, Bleibe kötelező oktatás, Marci 6 ügynöke, felmondás)
 // =========================================================================
 export async function sceneToborzo(engine, state) {
   engine.clearScene();
   engine.bg = "iroda";
   engine.fg = "iroda_fg";
+  engine.setLights([
+    { x: 426, y: 124, r: 175, col: [142, 178, 232], str: 0.58 },
+    { x: 218, y: 158, r: 115, col: [244, 152, 72], str: 0.65 },
+  ]);
+  engine.setAtmosphere({ tint: [12, 12, 32], strength: 0.36, lights: [{ x: 218, y: 154, r: 125 }, { x: 426, y: 124, r: 145 }] });
+  engine.showBanner("ban_toborzo");
   sound.setAmbient("office");
   engine.addFx("rain", [{ x: 376, y: 46, w: 100, h: 158 }], 20, ["rgba(182,208,224,0.34)"]);
 
@@ -390,19 +377,55 @@ export async function sceneToborzo(engine, state) {
     id: "bluem", sheet: "bluem_felnott", fw: 36, fh: 64,
     x: 68, y: 254, flip: false, z: 22, headH: 68, blinkFrame: 10,
   });
+  if (state && (state.swallowed || 0) >= 2) engine.thornActor = bluem;
 
-  // Dusk shade + 6 tiny glowing green AI-agent dots humming above Marci's screen
+  let foosGlow = 0;
+  let planeX = 48;
   engine.overlays.push((ctx, time, phase) => {
+    if (phase === "back") {
+      // Self-playing glass-walled BLEIBE KIND foosball booth (x: 164..236, y: 106..172)
+      const near = Math.abs(bluem.x - 200) < 58;
+      foosGlow += ((near ? 1 : 0.18) - foosGlow) * 0.08;
+      if (foosGlow > 0.08) {
+        ctx.save();
+        ctx.globalAlpha = foosGlow * 0.65;
+        ctx.fillStyle = "#1c4a52";
+        ctx.fillRect(164, 106, 72, 66);
+        ctx.fillStyle = "#286e58";
+        ctx.fillRect(184, 152, 32, 10);
+        // Self-moving tiny rods + bouncing white ball
+        const ballX = Math.floor(199 + Math.sin(time * 5.2) * 11);
+        const ballY = Math.floor(156 + Math.cos(time * 7.1) * 3);
+        ctx.fillStyle = "#fff8e8";
+        ctx.fillRect(ballX, ballY, 2, 2);
+        ctx.restore();
+      }
+      // Drifting paper airplane across upper office air
+      planeX = (planeX + 0.35) % 520;
+      const px = Math.floor(planeX - 20);
+      const py = Math.floor(66 + Math.sin(planeX * 0.04) * 5);
+      ctx.fillStyle = "#f2ecdc";
+      ctx.fillRect(px, py, 8, 2);
+      ctx.fillRect(px + 2, py + 2, 4, 1);
+      ctx.fillStyle = "#b8c0d4";
+      ctx.fillRect(px + 1, py - 1, 5, 1);
+    }
     if (phase !== "front") return;
-    ctx.fillStyle = "rgba(14,18,34,0.22)";
-    ctx.fillRect(0, 0, VW, VH);
+    // 6 glowing green AI-agent dots humming above Marci's screen
     for (let i = 0; i < 6; i++) {
       const gx = 98 + i * 7;
       const gy = 178 + Math.round(Math.sin(time * 6 + i * 1.1) * 1);
       ctx.fillStyle = Math.sin(time * 7 + i) > -0.2 ? "#68f09c" : "#28583e";
       ctx.fillRect(gx, gy, 3, 3);
     }
-    // Soft mint recruiter ping over right desk
+    // Orange blinking Bleibe mandatory training badge above desk 2 (x: 218)
+    if (Math.sin(time * 5) > -0.1) {
+      ctx.fillStyle = "#e47a32";
+      ctx.fillRect(214, 178, 8, 5);
+      ctx.fillStyle = "#fff4dc";
+      ctx.fillRect(216, 179, 4, 3);
+    }
+    // Soft mint recruiter ping over right desk (x: 328)
     if (Math.sin(time * 3.8) > 0.2) {
       ctx.fillStyle = "#62f0d4";
       ctx.fillRect(326, 178, 5, 4);
@@ -427,6 +450,12 @@ export async function sceneToborzo(engine, state) {
         marciWS.targetDemon = 0.1;
         engine.setCamera(1.0);
         hotspots[0].done = true;
+      },
+    },
+    {
+      x: 218, iy: 184, range: 28, clickRange: 28, done: false,
+      onUse: async () => {
+        await openBleibeTrainingScreen(engine);
       },
     },
     {
@@ -460,6 +489,7 @@ export async function sceneEnding(engine, state) {
 
   if (ending === "kilepes") {
     engine.bg = "masik_varos";
+    engine.setLights([{ x: 240, y: 74, r: 300, col: [255, 232, 186], str: 0.42 }]);
     sound.setAmbient("balaton");
     engine.addFx("leaf", [{ x: 16, y: 30, w: 448, h: 170 }], 12, ["#e0b052", "#c8863c", "#f0cf7a"]);
     const bluem = engine.addActor({
@@ -482,6 +512,7 @@ export async function sceneEnding(engine, state) {
     await engine.fadeTo(1, 1.0);
   } else if (ending === "csend") {
     engine.bg = "feher_szoba";
+    engine.setLights([{ x: 304, y: 108, r: 240, col: [248, 246, 232], str: 0.40 }]);
     sound.stopAmbient();
     engine.addFx("steam", [{ x: 169, y: 140, w: 12, h: 20 }], 6, ["rgba(248,242,232,0.62)"]);
     engine.addFx("mote", [{ x: 180, y: 40, w: 220, h: 140 }], 10, ["#f8f0dc", "#e8dec8"]);
@@ -497,6 +528,11 @@ export async function sceneEnding(engine, state) {
     await engine.fadeTo(1, 1.2, "#dce2e6");
   } else {
     engine.bg = "lakas_este";
+    engine.setLights([
+      { x: 326, y: 138, r: 175, col: [255, 212, 138], str: 0.90 },
+      { x: 185, y: 118, r: 130, col: [132, 178, 236], str: 0.42 },
+    ]);
+    engine.setAtmosphere({ tint: [12, 12, 30], strength: 0.34, lights: [{ x: 326, y: 142, r: 165 }] });
     sound.setAmbient("rain");
     engine.addFx("rain", [{ x: 151, y: 60, w: 68, h: 112 }], 14, ["rgba(146,178,224,0.34)"]);
     engine.addFx("steam", [{ x: 274, y: 196, w: 8, h: 18 }], 5, ["rgba(246,232,208,0.48)"]);

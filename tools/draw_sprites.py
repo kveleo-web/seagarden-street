@@ -249,9 +249,10 @@ def draw_head_right(
 ):
     """Draw a slender side-3/4 head facing right with soft 1px nose curve and solid neck-to-collar join."""
     hr = 4.3 if child else 4.7
-    # Neck solid bridge directly into collar
-    nr = 1.9 if child else 2.2
-    cv.capsule((hx_c - 0.5, hy_c + hr * 0.65), (hx_c - 0.4, neck_bot_y + 1.5), nr, skin_pid)
+    # Narrower, subtly forward-leaning neck solid bridge into collar + chin shadow
+    nr = 1.65 if child else 1.95
+    cv.capsule((hx_c - 0.8, hy_c + hr * 0.65), (hx_c - 0.2, neck_bot_y + 1.5), nr, skin_pid)
+    cv.fix(hx_c + 0.5, hy_c + hr * 0.92, SKIN_B[0] if beard_pid is not None else SKIN_W[0])
     if collar_pid is not None:
         cv.capsule((hx_c - 2.6, neck_bot_y + 1.8), (hx_c + 2.2, neck_bot_y + 1.8), 1.9, collar_pid)
 
@@ -403,7 +404,7 @@ def draw_standing_adult(
 
     def leg_angles(f: float) -> tuple[float, float]:
         if phase is None:
-            return math.radians(1.5 if f == 0 else -1.5), math.radians(1.5)
+            return math.radians(3.0 if f == 0 else -1.5), math.radians(-2.5 if f == 0 else -1.0)
         s = math.sin(f)
         # Only bend knee during the forward-lifting swing half (s < 0 -> leg trailing/lifting)
         swing = max(0.0, -math.cos(f))
@@ -431,21 +432,26 @@ def draw_standing_adult(
         ky = hip_y + Lc * math.cos(th)
         ax = kx + Ls * math.sin(sh)
         ay = ky + Ls * math.cos(sh)
-        cv.capsule((cx, hip_y), (kx, ky), 2.7, pid_l)
-        cv.capsule((kx, ky), (ax, ay), 2.3, pid_l)
+        cv.capsule((cx, hip_y), (kx, ky), 2.75, pid_l)
+        # Subtle back calf curve
+        cmx = kx * 0.65 + ax * 0.35 - 0.65
+        cmy = ky * 0.65 + ay * 0.35
+        cv.capsule((kx, ky), (cmx, cmy), 2.45, pid_l)
+        cv.capsule((cmx, cmy), (ax, ay), 2.05, pid_l)
         cv.capsule((ax - 0.8, ay + 0.8), (ax + 3.0, ay + 1.0), 1.9, pid_s)
 
     def draw_arm(ang: float, elb_bend: float, pid_a: int, pid_h: int, ext: float = 1.0):
         ua, fa = 8.2 * ext, 7.8 * ext
-        sx = cx + torso_lean + (1.4 if tense else 0.0)
-        sy = sh_y + 1.8
+        sx = cx + torso_lean * 0.6 + (1.2 if tense else 0.0)
+        sy = sh_y + 1.6
         ex = sx + ua * math.sin(ang)
         ey = sy + ua * math.cos(ang)
         wx = ex + fa * math.sin(ang + elb_bend)
         wy = ey + fa * math.cos(ang + elb_bend)
-        cv.capsule((sx, sy), (ex, ey), 2.15, pid_a)
-        cv.capsule((ex, ey), (wx, wy), 1.9, pid_a)
-        cv.capsule((wx, wy), (wx + 1.0, wy + 0.5), 1.5, pid_h)
+        cv.capsule((sx, sy), (ex, ey), 2.1, pid_a)
+        cv.capsule((ex, ey), (wx, wy), 1.85, pid_a)
+        # Solid tapered hand block (no sausage fingers)
+        cv.capsule((wx, wy), (wx + 0.9, wy + 0.6), 1.35, pid_h)
         return (wx, wy)
 
     sway = math.sin((phase or 0.0) - 0.7) * (1.2 if phase is not None else 0.0)
@@ -458,14 +464,16 @@ def draw_standing_adult(
     # 2. Back leg
     draw_leg(th_b, sh_b, p_leg_b, p_shoe_b)
 
-    # 3. Torso / Coat silhouette (slightly fuller 9-10 px shoulder/hip balance)
+    # 3. Torso / Coat silhouette (chest under chin, subtle waist tuck, gentle hip flare)
     coat_flare = cfg.get("flare", 0.0)
     coat_len = cfg.get("coat_len", 19.0)
     cv.poly([
-        (cx - 4.4 + torso_lean, sh_y - 0.2),
-        (cx + 4.4 + torso_lean, sh_y - 0.2),
-        (cx + 5.2 + coat_flare, sh_y + coat_len),
-        (cx - 5.2 - coat_flare - sway * 0.4, sh_y + coat_len),
+        (cx - 4.2 + torso_lean, sh_y - 0.2),
+        (cx + 3.9 + torso_lean, sh_y - 0.2),
+        (cx + 3.3 + torso_lean * 0.5, sh_y + 9.2),
+        (cx + 5.1 + coat_flare, sh_y + coat_len),
+        (cx - 5.1 - coat_flare - sway * 0.4, sh_y + coat_len),
+        (cx - 3.6 + torso_lean * 0.4, sh_y + 9.2),
     ], p_torso)
     # Soft chest/collar shape
     cv.capsule((cx - 1.5 + torso_lean, sh_y + 0.8), (cx + 2.0 + torso_lean, sh_y + 0.8), 3.0, p_torso)
@@ -586,10 +594,12 @@ def draw_standing_child(cfg: dict, phase: float | None = None, breath: int = 0, 
     draw_leg(th_b, sh_b, p_leg_b, p_shoe_b)
 
     cv.poly([
-        (cx - 3.2, sh_y),
-        (cx + 3.2, sh_y),
-        (cx + 4.4, sh_y + 12.2),
-        (cx - 4.4, sh_y + 12.2),
+        (cx - 3.0, sh_y),
+        (cx + 3.0, sh_y),
+        (cx + 4.3, sh_y + 7.4),  # toddler tummy
+        (cx + 4.0, sh_y + 12.2),
+        (cx - 4.2, sh_y + 12.2),
+        (cx - 2.9, sh_y + 6.4),  # subtle concave lower back
     ], p_torso)
     cv.capsule((cx - 0.8, sh_y + 0.6), (cx + 1.2, sh_y + 0.6), 2.4, p_torso)
 
@@ -609,6 +619,50 @@ def draw_standing_child(cfg: dict, phase: float | None = None, breath: int = 0, 
     )
 
     draw_arm(math.radians(24) * math.sin(phase) if phase is not None else -math.radians(2), math.radians(10), p_arm_f, p_hand_f)
+    return cv.render()
+
+
+def draw_climbing_child(step: int = 0) -> Image.Image:
+    """Rear-view climbing frame (28x44 cell, foot_y=42) for Bluem climbing the red rocket ladder."""
+    cv = Canvas(28, 44)
+    cx = 13.5
+    p_hair = cv.part(KIDS_HAIR_B)
+    p_top = cv.part(KIDS_RED)
+    p_pant = cv.part(BLUEM_JEAN)
+    p_shoe = cv.part(DARK_BOOT)
+    p_skin = cv.part(SKIN_W)
+
+    la = (-1.0 if step in (0, 1) else 1.0)
+    ra = -la
+    l_hand_y = 12.0 + (0.0 if step == 0 else (3.5 if step == 1 else (5.5 if step == 2 else 2.5)))
+    r_hand_y = 12.0 + (5.5 if step == 0 else (2.5 if step == 1 else (0.0 if step == 2 else 3.5)))
+    l_foot_y = 39.0 - (3.5 if step in (2, 3) else 0.0)
+    r_foot_y = 39.0 - (3.5 if step in (0, 1) else 0.0)
+
+    # Legs bent onto rungs
+    cv.capsule((cx - 2.6, 29.0), (cx - 4.0, l_foot_y - 4.5), 2.0, p_pant)
+    cv.capsule((cx - 4.0, l_foot_y - 4.5), (cx - 3.2, l_foot_y), 1.8, p_pant)
+    cv.capsule((cx - 3.8, l_foot_y + 0.6), (cx - 2.0, l_foot_y + 0.6), 1.5, p_shoe)
+    cv.capsule((cx + 2.6, 29.0), (cx + 4.0, r_foot_y - 4.5), 2.0, p_pant)
+    cv.capsule((cx + 4.0, r_foot_y - 4.5), (cx + 3.2, r_foot_y), 1.8, p_pant)
+    cv.capsule((cx + 2.0, r_foot_y + 0.6), (cx + 3.8, r_foot_y + 0.6), 1.5, p_shoe)
+
+    # Arms reaching up along rungs
+    cv.capsule((cx - 3.4, 19.0), (cx - 5.2, l_hand_y + 3.5), 1.65, p_top)
+    cv.capsule((cx - 5.2, l_hand_y + 3.5), (cx - 3.6, l_hand_y), 1.45, p_top)
+    cv.capsule((cx - 3.6, l_hand_y), (cx - 3.4, l_hand_y - 1.0), 1.25, p_skin)
+    cv.capsule((cx + 3.4, 19.0), (cx + 5.2, r_hand_y + 3.5), 1.65, p_top)
+    cv.capsule((cx + 5.2, r_hand_y + 3.5), (cx + 3.6, r_hand_y), 1.45, p_top)
+    cv.capsule((cx + 3.6, r_hand_y), (cx + 3.4, r_hand_y - 1.0), 1.25, p_skin)
+
+    # Back of crimson tunic
+    cv.poly([(cx - 3.8, 17.5), (cx + 3.8, 17.5), (cx + 4.8, 29.5), (cx - 4.8, 29.5)], p_top)
+    # Neck + rear blonde head + ponytail & crimson tie
+    cv.capsule((cx, 15.2), (cx, 18.0), 1.6, p_skin)
+    cv.capsule((cx, 10.6), (cx, 12.2), 4.2, p_hair)
+    cv.capsule((cx + 0.4 * la, 12.6), (cx + 0.8 * la, 16.4), 1.8, p_hair)
+    cv.fix(cx + 0.2 * la, 12.6, hx("c63844"))
+    cv.fix(cx + 0.2 * la, 13.6, hx("942632"))
     return cv.render()
 
 
@@ -643,7 +697,7 @@ def draw_standing_teen(phase: float | None = None, breath: int = 0, hop: bool = 
         if hop:
             return math.radians(18 if f == 0 else -16), math.radians(-16 if f == 0 else -34)
         if phase is None:
-            return math.radians(1.5 if f == 0 else -1.5), math.radians(1.2)
+            return math.radians(3.0 if f == 0 else -1.5), math.radians(-2.2 if f == 0 else -1.0)
         swing = max(0.0, -math.cos(f))
         th = math.radians(stride) * math.sin(f)
         kb = math.radians(3 + 28 * (swing ** 1.35))
@@ -666,7 +720,10 @@ def draw_standing_teen(phase: float | None = None, breath: int = 0, hop: bool = 
         ax = kx + Ls * math.sin(sh)
         ay = ky + Ls * math.cos(sh)
         cv.capsule((cx, hip_y), (kx, ky), 2.35, pid_l)
-        cv.capsule((kx, ky), (ax, ay), 2.05, pid_l)
+        cmx = kx * 0.65 + ax * 0.35 - 0.5
+        cmy = ky * 0.65 + ay * 0.35
+        cv.capsule((kx, ky), (cmx, cmy), 2.1, pid_l)
+        cv.capsule((cmx, cmy), (ax, ay), 1.85, pid_l)
         cv.capsule((ax - 0.7, ay + 0.7), (ax + 2.6, ay + 0.9), 1.75, pid_s)
 
     def draw_arm(ang: float, elb_bend: float, pid_a: int, pid_h: int):
@@ -677,7 +734,7 @@ def draw_standing_teen(phase: float | None = None, breath: int = 0, hop: bool = 
         wy = ey + 6.4 * math.cos(ang + elb_bend)
         cv.capsule((sx, sy), (ex, ey), 1.9, pid_a)
         cv.capsule((ex, ey), (wx, wy), 1.7, pid_a)
-        cv.capsule((wx, wy), (wx + 0.8, wy + 0.4), 1.35, pid_h)
+        cv.capsule((wx, wy), (wx + 0.7, wy + 0.4), 1.25, pid_h)
 
     if hop:
         draw_arm(math.radians(-38), math.radians(-18), p_arm_b, p_hand_b)
@@ -686,10 +743,12 @@ def draw_standing_teen(phase: float | None = None, breath: int = 0, hop: bool = 
     draw_leg(th_b, sh_b, p_leg_b, p_shoe_b)
 
     cv.poly([
-        (cx - 3.8, sh_y),
-        (cx + 3.8, sh_y),
-        (cx + 4.4, hip_y + 1.4),
-        (cx - 4.4, hip_y + 1.4),
+        (cx - 3.6, sh_y),
+        (cx + 3.5, sh_y),
+        (cx + 3.1, sh_y + 7.5),
+        (cx + 4.3, hip_y + 1.4),
+        (cx - 4.3, hip_y + 1.4),
+        (cx - 3.3, sh_y + 7.5),
     ], p_torso)
     cv.capsule((cx - 1.2, sh_y + 0.7), (cx + 1.5, sh_y + 0.7), 2.6, p_torso)
 
@@ -856,6 +915,105 @@ def draw_seated_bluem_canteen(pose: int = 0) -> Image.Image:
     return cv.render()
 
 
+def _mix_ramp(r0: list[tuple[int, int, int]], r1: list[tuple[int, int, int]], t: float) -> list[tuple[int, int, int]]:
+    return [
+        (
+            int(a[0] + (b[0] - a[0]) * t),
+            int(a[1] + (b[1] - a[1]) * t),
+            int(a[2] + (b[2] - a[2]) * t),
+        )
+        for a, b in zip(r0, r1)
+    ]
+
+
+OR_DEMON_RAMP = ramp("0d0e22", "181a38", "282c54", "404474")
+
+
+def draw_or_arny(k: float) -> Image.Image:
+    """Morphing demon-to-human border guard (64x96 cell, foot_y=92).
+
+    k=0.0: towering ~84px horned deep-indigo demon silhouette
+    k=1.0: ordinary ~54px flat-capped human border guard
+    """
+    cv = Canvas(64, 96)
+    cx = 32.0
+    foot_y = 92.0
+    d_amt = 1.0 - max(0.0, min(1.0, k))  # 1=demon, 0=human
+    body_h = 54.0 + 30.0 * d_amt
+    head_r = 4.9 + 2.2 * d_amt
+    sh_w = 5.4 + 6.8 * d_amt
+    cape_flare = 1.5 + 8.5 * d_amt
+
+    p_coat = cv.part(_mix_ramp(OR_DEMON_RAMP, OR_JACKET, k))
+    p_pant = cv.part(_mix_ramp(OR_DEMON_RAMP, OR_PANT, k))
+    p_cap = cv.part(_mix_ramp(OR_DEMON_RAMP, OR_CAP, k))
+    p_skin = cv.part(_mix_ramp(OR_DEMON_RAMP, SKIN_W, k))
+    p_horn = cv.part(OR_DEMON_RAMP)
+
+    leg_h = body_h * 0.43
+    torso_h = body_h * 0.34
+    hip_y = foot_y - leg_h
+    sh_y = hip_y - torso_h
+    hy_c = sh_y - head_r * 1.15
+
+    # Legs / towering shadow base
+    cv.capsule((cx - 2.6 - d_amt * 2.0, hip_y), (cx - 3.2 - d_amt * 2.2, foot_y - 1.5), 2.8 + d_amt * 1.8, p_pant)
+    cv.capsule((cx + 2.6 + d_amt * 2.0, hip_y), (cx + 3.2 + d_amt * 2.2, foot_y - 1.5), 2.8 + d_amt * 1.8, p_pant)
+
+    # Torso / wide billowing demon shoulders -> crisp uniform jacket
+    cv.poly([
+        (cx - sh_w, sh_y),
+        (cx + sh_w, sh_y),
+        (cx + sh_w * 0.72 + cape_flare, hip_y + 4.0 + d_amt * 6.0),
+        (cx - sh_w * 0.72 - cape_flare, hip_y + 4.0 + d_amt * 6.0),
+    ], p_coat)
+    cv.capsule((cx - sh_w * 0.65, sh_y + 1.0), (cx + sh_w * 0.65, sh_y + 1.0), 2.8 + d_amt * 2.0, p_coat)
+
+    # Arms + elongated shadow claws fading into uniform sleeves
+    arm_len = 15.0 + 14.0 * d_amt
+    for side in (-1.0, 1.0):
+        ax0, ay0 = cx + side * (sh_w - 0.6), sh_y + 2.0
+        ax1 = ax0 + side * (1.5 + d_amt * 5.0)
+        ay1 = ay0 + arm_len
+        cv.capsule((ax0, ay0), (ax1, ay1), 2.2 + d_amt * 0.9, p_coat)
+        if d_amt > 0.25:
+            claw_l = 4.0 + 9.0 * d_amt
+            cv.capsule((ax1, ay1), (ax1 + side * 2.0, ay1 + claw_l * 0.7), 1.3, p_horn)
+        else:
+            cv.capsule((ax1, ay1), (ax1 + side * 0.5, ay1 + 1.4), 1.4, p_skin)
+
+    # Neck + Head + Flat Cap / Horns
+    cv.capsule((cx, hy_c + head_r * 0.5), (cx, sh_y + 1.5), 2.1 + d_amt * 1.4, p_skin)
+    cv.capsule((cx, hy_c - 0.6), (cx, hy_c + 1.0), head_r, p_skin)
+    # Flat guard cap
+    cv.capsule((cx - head_r * 0.78, hy_c - head_r * 0.65), (cx + head_r * 0.78, hy_c - head_r * 0.65), 2.2 + d_amt * 0.8, p_cap)
+    if k > 0.3:
+        cv.capsule((cx + 0.5, hy_c - head_r * 0.45), (cx + head_r * 1.05, hy_c - head_r * 0.35), 1.0, p_cap)
+    # Curved demon horns shrinking smoothly into the cap as k -> 1!
+    if d_amt > 0.08:
+        hl = 14.0 * d_amt
+        for side in (-1.0, 1.0):
+            hx0 = cx + side * (head_r * 0.6)
+            hy0 = hy_c - head_r * 0.7
+            hx1 = hx0 + side * (hl * 0.78)
+            hy1 = hy0 - hl * 0.45
+            hx2 = hx0 + side * (hl * 0.38)
+            hy2 = hy0 - hl * 1.15
+            cv.capsule((hx0, hy0), (hx1, hy1), 1.8 * d_amt + 0.6, p_horn)
+            cv.capsule((hx1, hy1), (hx2, hy2), 1.2 * d_amt + 0.5, p_horn)
+    # Glowing eyes fading -> ordinary mustache + brass badge!
+    if d_amt > 0.35:
+        cv.fix(cx - 2.0, hy_c - 0.8, hx("d8e6f8"))
+        cv.fix(cx + 2.0, hy_c - 0.8, hx("d8e6f8"))
+    else:
+        cv.fix(cx - 1.6, hy_c - 0.6, EYE_COL)
+        cv.fix(cx + 1.8, hy_c - 0.6, EYE_COL)
+        cv.fix(cx - 0.8, hy_c + 1.8, OR_MUST)
+        cv.fix(cx + 1.0, hy_c + 1.8, OR_MUST)
+        cv.fix(cx + 2.0, sh_y + 5.5, OR_BADGE)
+    return cv.render()
+
+
 def assemble_sheet(name: str, frames: list[Image.Image], fw: int, fh: int) -> Image.Image:
     sheet = Image.new("RGBA", (fw * len(frames), fh), (0, 0, 0, 0))
     for i, fr in enumerate(frames):
@@ -888,13 +1046,17 @@ def main() -> None:
     ]
     all_sheets.append(("bluem_felnott", assemble_sheet("bluem_felnott", bluem_f, 36, 64), 36, 64))
 
-    # 2. bluem_ovis (9 frames: idle, exhale, 6 walk, blink)
+    # 2. bluem_ovis (13 frames: idle, exhale, 6 walk, blink, 4 rear climbing!)
     bovis_cfg = {"hair": KIDS_HAIR_B, "top": KIDS_RED, "pant": BLUEM_JEAN, "shoe": DARK_BOOT, "hair_style": "ponytail"}
     bovis_f = [
         draw_standing_child(bovis_cfg, breath=0),
         draw_standing_child(bovis_cfg, breath=1),
         *[draw_standing_child(bovis_cfg, phase=p) for p in walk_phases],
         draw_standing_child(bovis_cfg, blink=True),
+        draw_climbing_child(0),
+        draw_climbing_child(1),
+        draw_climbing_child(2),
+        draw_climbing_child(3),
     ]
     all_sheets.append(("bluem_ovis", assemble_sheet("bluem_ovis", bovis_f, 28, 44), 28, 44))
 
@@ -982,19 +1144,23 @@ def main() -> None:
     ]
     all_sheets.append(("bluem_kamasz", assemble_sheet("bluem_kamasz", kamasz_f, 36, 54), 36, 54))
 
+    # 11. or_arny (10 frames: 64x96 demon-to-human border guard morph!)
+    arny_f = [draw_or_arny(i / 9.0) for i in range(10)]
+    all_sheets.append(("or_arny", assemble_sheet("or_arny", arny_f, 64, 96), 64, 96))
+
     # Optional 3x zoomed contact sheet for visual QA
     if len(sys.argv) > 1:
         preview_path = sys.argv[1]
         os.makedirs(os.path.dirname(preview_path), exist_ok=True)
-        scale = 3
+        scale = 2
         max_w = max(sh.size[0] for _, sh, _, _ in all_sheets) * scale
-        total_h = sum(sh.size[1] * scale + 18 for _, sh, _, _ in all_sheets) + 12
-        board = Image.new("RGBA", (max_w + 24, total_h), (32, 38, 46, 255))
+        total_h = sum(sh.size[1] * scale + 14 for _, sh, _, _ in all_sheets) + 12
+        board = Image.new("RGBA", (max_w + 24, total_h), (18, 18, 34, 255))
         y = 12
         for _nm, sh, _fw, _fh in all_sheets:
             zoom = sh.resize((sh.size[0] * scale, sh.size[1] * scale), Image.Resampling.NEAREST)
             board.paste(zoom, (12, y), zoom)
-            y += zoom.size[1] + 18
+            y += zoom.size[1] + 14
         board.save(preview_path)
         print(f"Saved sprite contact sheet: {preview_path}")
 

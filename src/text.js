@@ -35,7 +35,7 @@ export const TEXT = {
   sc_lakas_este: ["Lakás · este", "Apartment · evening"],
   sc_intermezzo: ["Lift · Badacsony 1987", "Elevator · Badacsony 1987"],
   sc_ugyelet: ["2. Ügyelet · 23:14", "Ch.2 On-call · 23:14"],
-  sc_kisvaros: ["2. Kisváros · 1994", "Ch.2 Small town · 1994"],
+  sc_kisvaros: ["2. Nappali · 1994", "Ch.2 Living room · 1994"],
   sc_tanc: ["2. Táncstúdió · Pest", "Ch.2 Dance studio · Pest"],
   sc_toborzo: ["3. Iroda · piszkozat", "Ch.3 Office · draft"],
 
@@ -310,9 +310,68 @@ export const TEXT = {
   u2_w3_4: ["4  open postmortem", "4  open postmortem"],
   ch3_ping_1: ["INC-4099 · P1?", "INC-4099 · P1?"],
   ch3_ping_2: ["Marci: ráérsz 2 percre?", "Marci: got 2 min?"],
+
+  // --- v9 helyszín/idő címkék (érthető történetvezetés!) ---
+  ban_lakas: ["HÉTFŐ · 07:15 · LAKÁS", "MONDAY · 07:15 · APARTMENT"],
+  ban_utca: ["HÉTFŐ · 08:10 · BOMIDO ELŐTT", "MONDAY · 08:10 · OUTSIDE BOMIDO"],
+  ban_iroda: ["HÉTFŐ · 08:45 · BLEIBE IRODA", "MONDAY · 08:45 · BLEIBE OFFICE"],
+  ban_kantin: ["HÉTFŐ · 12:30 · BLEIBE KANTIN", "MONDAY · 12:30 · BLEIBE CANTEEN"],
+  ban_dacia: ["1988 · DACIA 1300 · HATÁRÁTKELŐ", "1988 · DACIA 1300 · BORDER"],
+  ban_flida: ["1988 · FLIDA · OBERPULLENDORF", "1988 · FLIDA · OBERPULLENDORF"],
+  ban_ovi_kint: ["1988 · PANELOVI · UDVAR", "1988 · KINDERGARTEN YARD"],
+  ban_ovi: ["1988 · HÉTFŐ · ÓVODA", "1988 · MONDAY · KINDERGARTEN"],
+  ban_konyha: ["1988 · ESTE · KONYHA", "1988 · EVENING · KITCHEN"],
+  ban_bomido: ["MA ESTE · 18:10 · BOMIDO", "TONIGHT · 18:10 · BOMIDO"],
+  ban_lakas_este: ["MA ESTE · 19:00 · LAKÁS", "TONIGHT · 19:00 · APARTMENT"],
+  ban_lift: ["KEDD · 12:40 · BLEIBE LIFT", "TUESDAY · 12:40 · BLEIBE ELEVATOR"],
+  ban_badacsony: ["1987 · BADACSONY · HAL", "1987 · BADACSONY · FISH SHACK"],
+  ban_ugyelet: ["2. FEJEZET · 23:14 · ÜGYELET", "CH. 2 · 23:14 · ON-CALL"],
+  ban_nappali: ["1994 · NAPPALI · VENDÉGEK", "1994 · LIVING ROOM · GUESTS"],
+  ban_tanc: ["PEST · TÁNCSTÚDIÓ", "PEST · DANCE STUDIO"],
+  ban_toborzo: ["3. FEJEZET · BLEIBE IRODA · ESTE", "CH. 3 · BLEIBE OFFICE · EVENING"],
+
+  // --- v9 rövid történet-kapcsok (nulla szájbarágás!) ---
+  l_perf_empty_t: ["Elfogyott? Este ugorj be a BOMIDO-ba.", "Empty? Pop into BOMIDO tonight."],
+  l_perf_empty_b: ["…Majd meglátom.", "…We'll see."],
+  car_mama: ["Tessék, uborkás szendvics.", "Here, cucumber sandwich."],
+  car_papa: ["A határon csend legyen.", "Quiet at the border."],
+  nv_uncle: ["Na, hadd lássam, mit rajzol a kis művész!", "Let's see what our little artist draws!"],
+  nv_aunt_win: ["Odakint elment Marika néni. Köszöntél?", "Aunt Marika just walked by. Say hello?"],
+
+  // --- v9 környezeti apróságok ---
+  foos_plaque: ["BLEIBE KIND · MAGÁTÓL JÁTSZIK", "BLEIBE KIND · PLAYING ALONE"],
+  gate_beep: ["PÍP · PÍP", "BEEP · BEEP"],
+  bada_castle_lbl: ["Katica.", "Ladybird."],
+  ovi_win_lbl: ["Pára az üvegen.", "Mist on the glass."],
+
+  // --- v9 Bleibe kötelező oktatás (Sonka Ottó & Bubi) ---
+  bt_desk_plaque: ["BLEIBE · KÖTELEZŐ OKTATÁS", "BLEIBE · MANDATORY TRAINING"],
+  bt_hdr: ["BLEIBE AKADÉMIA · 3 MODUL", "BLEIBE ACADEMY · 3 MODULES"],
+  bt_s_title: ["1/3 · AJÁNDÉK ÉS ETIKA", "1/3 · GIFTS & ETHICS"],
+  bt_s_line1: ["Sonka Ottó egy prémium sonkát küldött.", "Otto Ham sent you a premium ham."],
+  bt_s_line2: ["Compli Andi figyel. Mit teszel?", "Compli Andi watches. What do you do?"],
+  bt_s_opt1: ["1  Visszautasítom és jelentem", "1  Decline and report it"],
+  bt_s_opt2: ["2  Közösen megesszük a kantinban", "2  Share it in the canteen"],
+  bt_bubi_wrong: ["Majdnem! Bubi hisz benned.", "Almost! Bubi believes in you."],
+  bt_s_ok: ["Helyes! A sonka veszélyes.", "Correct! The ham is dangerous."],
+  bt_p_title: ["2/3 · BEJÖVŐ LEVÉL · HR", "2/3 · INBOX · HR"],
+  bt_p_from: ["Feladó: hr@b1eibe.hu", "From: hr@b1eibe.hu"],
+  bt_p_subj: ["Tárgy: Megérkezett a sonkája.", "Subject: Your ham has arrived."],
+  bt_p_body: ["Kattintson az átvételi kuponért!", "Click to claim your pickup voucher!"],
+  bt_p_open: ["1  Kupon megnyitása", "1  Open voucher"],
+  bt_p_rep: ["2  Adathalászat jelentése", "2  Report phishing"],
+  bt_p_huba: ["Horgász Huba kifogott! Kattint Kati sír.", "Phisher Huba caught you! Clicky Kate cries."],
+  bt_p_ok: ["Éles szem! b1eibe nem Bleibe.", "Sharp eye! b1eibe is not Bleibe."],
+  bt_f_title: ["3/3 · TŰZVÉDELEM", "3/3 · FIRE SAFETY"],
+  bt_f_line1: ["Lángos Lajos riasztást fúj. Hova mész?", "Lajos sounds the alarm. Where do you go?"],
+  bt_f_opt1: ["1  Gyülekezési pont: az íróasztalod.", "1  Assembly point: your desk."],
+  bt_f_opt2: ["2  Kijárat, lépcső, udvar.", "2  Exit, stairs, courtyard."],
+  bt_cert_title: ["OKLEVÉL · BLEIBE AKADÉMIA", "CERTIFICATE · BLEIBE ACADEMY"],
+  bt_cert_badge: ["Szintet léptél: Gyöngyöző Buborék", "Level up: Sparkling Bubble"],
+  bt_cert_btn: ["Rendben (Space)", "OK (Space)"],
 };
 
-const NON_DRAFT_PREFIX = /^(title|subtitle|menu_|opt_|sc_|hint_|end_|f_c[123]|f_cap_|f_o[123]|f_a[45]|f_sneeze|flida_cctv|car_w|car_g|car_stop|tile_|bada_murmur_|bada_foam|bada_mama|i_nora_opt|i_zsofi_ask|i_zsofi_ai_long|i_zsofi_[qa]|i_marci_praise|l_phone_|u2_hdr|u2_close_btn|u2_row_|u2_w[123]_|u2_saved|u2_missed|u2_dinner_lbl|kv_aunt_plaque|kv_pad_|kv_curtain_cue|tc_bar_plaque|tc_hdr|ch3_rec_|ch3_draft_|ch3_btn_|ch3_ping_)/;
+const NON_DRAFT_PREFIX = /^(title|subtitle|menu_|opt_|sc_|hint_|end_|ban_|bt_|foos_plaque|gate_beep|bada_castle_lbl|ovi_win_lbl|f_c[123]|f_cap_|f_o[123]|f_a[45]|f_sneeze|flida_cctv|car_w|car_g|car_stop|tile_|bada_murmur_|bada_foam|bada_mama|i_nora_opt|i_zsofi_ask|i_zsofi_ai_long|i_zsofi_[qa]|i_marci_praise|l_phone_|u2_hdr|u2_close_btn|u2_row_|u2_w[123]_|u2_saved|u2_missed|u2_dinner_lbl|kv_aunt_plaque|kv_pad_|kv_curtain_cue|tc_bar_plaque|tc_hdr|ch3_rec_|ch3_draft_|ch3_btn_|ch3_ping_)/;
 
 export function getText(key, lang = "hu") {
   const entry = TEXT[key];

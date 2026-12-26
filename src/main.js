@@ -26,10 +26,10 @@ import {
 
 const ASSET_KEYS = [
   "title_street", "lakas", "lakas_este", "utca_plaza", "utca_plaza_fg",
-  "utca_flida_echo", "iroda", "iroda_fg", "kantin", "kantin_asztal", "auto_taj", "dacia_1300",
-  "flida", "ovi_kint", "ovi", "konyha", "lift", "badacsony",
-  "kisvaros_1994", "tancstudio", "masik_varos", "feher_szoba",
-  "bluem_felnott", "bluem_ul", "bluem_ovis", "bluem_kamasz", "anyu", "or",
+  "utca_flida_echo", "iroda", "iroda_fg", "kantin", "kantin_asztal", "dacia_belul", "auto_taj", "dacia_1300",
+  "flida", "ovi_kint", "ovi", "konyha", "bomido_belul", "lift", "badacsony",
+  "nappali_1994", "kisvaros_1994", "tancstudio", "masik_varos", "feher_szoba",
+  "bluem_felnott", "bluem_ul", "bluem_ovis", "bluem_kamasz", "anyu", "or", "or_arny",
   "ovono", "ovisok", "kollegak", "terrence",
 ];
 
@@ -50,7 +50,7 @@ async function loadAllAssets() {
       if (inline && inline[k]) {
         out[k] = await loadImage(inline[k]);
       } else {
-        const sub = k.startsWith("bluem") || ["anyu", "or", "ovono", "ovisok", "kollegak", "terrence"].includes(k)
+        const sub = k.startsWith("bluem") || ["anyu", "or", "or_arny", "ovono", "ovisok", "kollegak", "terrence"].includes(k)
           ? "art/sprites/"
           : "art/scenes/";
         out[k] = await loadImage(`../${sub}${k}.png`);
@@ -372,11 +372,16 @@ async function main() {
     engine.motifs.clear();
     const order = [
       "lakas_reggel", "utca_reggel", "iroda", "kantin", "atcsuszas",
-      "flida", "ovi_kint", "ovi", "konyha", "bomido_este", "lakas_este", "intermezzo",
+      "flida", "ovi", "konyha", "bomido_este", "lakas_este", "intermezzo",
       "esti_ugyelet", "kisvaros_1994", "tancstudio", "toborzo", "ending",
     ];
     let idx = order.indexOf(start.startAt);
-    if (idx < 0) idx = 0;
+    if (start.startAt === "ovi_kint") {
+      await sceneOviKint(engine, state);
+      idx = order.indexOf("ovi");
+    } else if (idx < 0) {
+      idx = 0;
+    }
 
     while (idx < order.length) {
       const id = order[idx];
@@ -389,10 +394,7 @@ async function main() {
       else if (id === "ovi_kint") await sceneOviKint(engine, state);
       else if (id === "ovi") {
         const solved = await sceneOvi(engine, state);
-        if (solved) {
-          idx = order.indexOf("bomido_este");
-          continue;
-        }
+        if (solved) state.resolution = 1;
       } else if (id === "konyha") {
         await sceneKonyha(engine, state);
       } else if (id === "bomido_este") {
