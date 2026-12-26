@@ -2,7 +2,7 @@ extends Node
 # A demó gyökere: címkép, menü, szünet, és az 1. fejezet sorrendje.
 # kantin -> átcsúszás -> hátul az autóban -> a határ -> FLIDA -> az ovi előtt -> ovi -> otthon -> ma, a plázában (és a boltban)
 # -> intermezzo: lift, halasbódé 1987 (a végén a homokvár), folyosó
-# -> 2. fejezet: német telefon, nyaraló, puszta, a hívás -> 3. fejezet: a levél, az óra, a fiús ház, az otthoni gép, a tábor, a szóló, a betárcsázós gép, az évek -> vége.
+# -> 2. fejezet: német telefon, nyaraló, puszta, a hívás -> a ház (1988) -> 3. fejezet: a levél, az óra, a fiús ház, az otthoni gép, a tábor, a szóló, a betárcsázós gép, az évek -> vége.
 # Esc / B: szünetmenü. „Vissza a címképhez”: újratölti a jelenetet.
 
 const KANTIN := preload("res://scenes/kantin_01.tscn")
@@ -54,8 +54,10 @@ func _ready() -> void:
 					n.csendes = true
 				elif p[1] == "nemkoszont":
 					n.koszont = false
-				elif p[1] in ["fogat", "vissza", "gyorsan", "evek", "patkos", "tuzes", "halas"]:
+				elif p[1] in ["fogat", "vissza", "gyorsan", "evek", "patkos", "tuzes", "halas", "nappal", "osszeall"]:
 					n.set(p[1], true)
+				elif p[1] in ["naplok", "lama", "macska", "ora"]:
+					n.lap = p[1]
 				elif p[1] == "homok":
 					n.csak_homok = true
 				elif p[1] == "szenya":
@@ -109,6 +111,11 @@ func _indit() -> void:
 	match _menu.honnan:      # fejezetválasztó a címképen
 		2:
 			await _nyaralo()
+			await _jelenet(_uj("haz"))
+			await _tanc()
+			_vege()
+		4:
+			await _jelenet(_uj("haz"))
 			await _tanc()
 			_vege()
 		3:
@@ -174,6 +181,7 @@ func _fejezet() -> void:
 		await _jelenet(b)
 	await _kozjatek()
 	await _nyaralo()
+	await _jelenet(_uj("haz"))
 	await _tanc()
 	_vege()
 

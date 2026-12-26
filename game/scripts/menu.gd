@@ -42,8 +42,8 @@ func _epit() -> void:
 				_tetelek.append("kilepes")
 			_y0 = 206
 		"fejezetek":
-			_tetelek = ["fejezet1", "fejezet2", "fejezet3", "vissza"]
-			_y0 = 190
+			_tetelek = ["fejezet1", "fejezet2", "haz", "fejezet3", "vissza"]
+			_y0 = 178
 		"jelenetek":
 			_tetelek = JELENETEK + ["vissza"]
 			_y0 = 136
@@ -150,6 +150,9 @@ func _valaszt() -> void:
 		"fejezet1", "fejezet2":
 			honnan = int(_tetelek[_val].right(1))
 			inditas.emit()
+		"haz":
+			honnan = 4
+			inditas.emit()
 		"folytatas": folytatas.emit()
 		"fomenu": fomenu.emit()
 		"kilepes": get_tree().quit()
@@ -163,7 +166,7 @@ func _valaszt() -> void:
 func _vissza_beall() -> void:
 	if mod == "jelenetek":
 		mod = "fejezetek"
-		_val = 2
+		_val = 3
 	else:
 		mod = _elozo
 		_val = 1

@@ -1,0 +1,835 @@
+extends Jelenet
+# A ház: hosszmetszet, két nappali, két tévé, egy antenna (Virág, 2026-12-26; docs/fejezetek/07-otletek-haromszintes-haz.md).
+# 1. péntek este: Bluem a padláson forgatja a rudat; amelyik szinten tiszta a kép, a másikon havazik. 2. hétvége nappal.
+# 3. évekkel később: a padlás kész szoba, kopogás a födémen át. A lépcsőház egyetlen út (UT), Bluem azon jár.
+
+const UT := [Vector2(404, 256), Vector2(80, 256), Vector2(146, 189), Vector2(402, 189), Vector2(336, 117), Vector2(118, 117)]
+const PADLO := [256.0, 189.0, 117.0]
+const SAMLI := 246.0
+const FENT := [[0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, 1], [6, 7, 8, 9, 7, 6, 8, 9, 10, 11, 10, 11, 10, 11]]
+const LENT := [12, 13, 14, 15, 16, 17, 18, 19]
+const EGYUTT := [32, 33, 34, 35, 36, 37, 38, 39]
+const VERSENY := [26, 27, 28, 29, 30, 31]
+const VIDRA := [20, 21, 22, 23, 24, 25]
+
+var nappal := false          # próbához: a hétvégétől
+var osszeall := false        # próbához: Bluem már a rúdnál áll
+var evek := false            # próbához: a kész padlástól
+var _resz := 1
+var _bl: AnimatedSprite2D
+var _s := 0.0                # hol tart az úton
+var _celpontja := -1.0
+var _celdolog := {}
+var _tart := 0.0             # a lenyomva tartott irány a fordulóban is ugyanaz marad
+var _tartx := 0.0
+var _seb_ := 0.0
+var _szabad := false
+var _dolgok: Array = []
+var _haz: Sprite2D
+var _eg: Sprite2D
+var _feny: ShaderMaterial
+var _szint := Vector3(0.8, 0.8, 0.0)
+var _tv: Array = []          # 0: lent, 1: fent
+var _tvzaj := [1.0, 1.0]
+var _tvbe := [1.0, 1.0]
+var _hangs: Array = []
+var _hos: Array = []
+var _csalad := {}
+var _ulo: Sprite2D           # Bluem ülve
+var _ul := false
+var _fog := false
+var _szog := 1.0
+var _allas := ""
+var _varallas := ""
+var _allasido := 0.0
+var _kialtva := {}
+var _nevet := 0.0
+var _egyszer := false        # összeállt-e a két műsor
+var _ult := 0
+var _t := 0.0
+var _nyikor := 0.0
+var _allatok: Texture2D = load("res://art/haz/haz_allatok.png")
+var _macska := {"hol": Vector2(196, 117), "kep": 0, "simi": 0.0}
+var _perzsa := 0.0
+var _pinty := 0.0
+var _kutya := {"x": 34.0, "cel": 34.0, "bal": false}
+var _dio: Array = []
+var _kabat := 0.0
+var _kabatlatta := false
+var _parazs := 0.0
+var _fedo: ColorRect
+var _kam: Camera2D
+var _sepru := 0.0
+var _kop := 0
+var _kopido := 0.0
+var _lab := 0.0
+var _hallgat := false
+signal _allj_fel
+signal _kopogott(n)
+
+func _ready() -> void:
+	super._ready()
+	_eg = hatter(load("res://art/haz/haz_eg.png"), 1, -12)
+	_haz = hatter(load("res://art/haz/haz_metszet.png"), 1, -10)
+	for s in [_eg, _haz]:
+		s.region_enabled = true
+		s.region_rect = Rect2(0, 0, 480, 270)
+	for i in 2:
+		var r := ColorRect.new()
+		r.position = Vector2(165, 206 if i == 0 else 138)
+		r.size = Vector2(44, 33)
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		r.z_index = 6
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/teve.gdshader")
+		m.set_shader_parameter("lap", load("res://art/haz/haz_teve.png"))
+		r.material = m
+		add_child(r)
+		_tv.append(m)
+		for l in [_hangs, _hos]:
+			var p := AudioStreamPlayer.new()
+			p.volume_db = -60.0
+			add_child(p)
+			l.append(p)
+		_szol(_hos[i], "havas", 0.94 + i * 0.1)
+	Rajz.uj(self, -8, _hatul_rajz)
+	Rajz.uj(self, 3, _elol_rajz)
+	Rajz.uj(self, 7, _fent_rajz)
+	var f := ColorRect.new()
+	f.size = Vector2(480, 270)
+	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	f.z_index = 5
+	_feny = ShaderMaterial.new()
+	_feny.shader = load("res://shaders/haz_feny.gdshader")
+	f.material = _feny
+	add_child(f)
+	for a in [["anyu", 288.0, 189.0], ["apu_nyar", 312.0, 189.0], ["papa_nyar", 280.0, 256.0], ["nagyi_nyar", 320.0, 256.0]]:
+		_csalad[a[0].left(4)] = _leul(a[0], a[1], a[2])
+	_kam = Camera2D.new()
+	_kam.position = Vector2(240, 135)
+	add_child(_kam)
+	_kam.make_current()
+	_fedo = ColorRect.new()
+	_fedo.color = Color(0.03, 0.03, 0.05, 0.0)
+	_fedo.size = Vector2(480, 270)
+	_fedo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(_fedo)
+	Rajz.uj(ui, 5, _pont_rajz)
+	_resz = 3 if evek else 2 if nappal else 1
+	_forog()
+
+func _leul(nev: String, x: float, talp: float) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = load("res://art/haz/%s_ul.png" % nev)
+	s.hframes = 3
+	s.flip_h = true
+	var h := s.texture.get_height()
+	s.position = Vector2(x, talp)
+	s.offset = Vector2(0, h / 2.0 - (46 if h == 48 else 61))
+	s.set_meta("mag", 35 if h == 48 else 46)
+	s.set_meta("y", talp)
+	add_child(s)
+	return s
+
+func _szol(p: AudioStreamPlayer, nev: String, mag := 1.0) -> void:
+	var s: AudioStreamWAV = load("res://hang/%s.wav" % nev)
+	s.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	s.loop_begin = 0
+	s.loop_end = int(s.get_length() * s.mix_rate)
+	p.stream = s
+	p.pitch_scale = mag
+	p.play()
+
+# --- az út ---
+func _hossz(i: int) -> float:
+	return UT[i].distance_to(UT[i + 1])
+
+func _hol(s: float) -> Array:      # [pont, szakasz]
+	for i in UT.size() - 1:
+		var l := _hossz(i)
+		if s <= l or i == UT.size() - 2:
+			return [UT[i].lerp(UT[i + 1], clampf(s / l, 0.0, 1.0)), i]
+		s -= l
+	return [UT[-1], UT.size() - 2]
+
+func _itt(szint: int, x: float) -> float:
+	var s := 0.0
+	for i in szint * 2:
+		s += _hossz(i)
+	return s + absf(x - UT[szint * 2].x)
+
+func _vegig() -> float:
+	return _itt(2, UT[-1].x)
+
+func _emelet() -> int:
+	var y: float = _hol(_s)[0].y
+	return 0 if y > 222.0 else 1 if y > 153.0 else 2
+
+func _kozel(v: Vector2) -> float:      # az út kattintáshoz legközelebbi pontja
+	var jo := 0.0
+	var d := 1e9
+	var s := 0.0
+	while s <= _vegig():
+		var p: Vector2 = _hol(s)[0] - Vector2(0, 20)
+		var q := Vector2(p.x - v.x, (p.y - v.y) * 1.6).length()
+		if q < d:
+			d = q
+			jo = s
+		s += 3.0
+	return jo
+
+func _dolog(szint: int, x: float, r: Rect2, fn: Callable, kell := Callable()) -> void:
+	_dolgok.append({"s": _itt(szint, x), "r": r, "fn": fn, "kell": kell})
+
+func _el(d: Dictionary) -> bool:
+	return not d.kell.is_valid() or d.kell.call()
+
+func _process(dt: float) -> void:
+	super._process(dt)
+	_t += dt
+	_teve(dt)
+	_antenna(dt)
+	_mozog(dt)
+	_nevet = maxf(0.0, _nevet - dt)
+	for k in _csalad:
+		var s: Sprite2D = _csalad[k]
+		var i: int = _csalad.keys().find(k)
+		s.position.y = s.get_meta("y") - (1.0 if _nevet > 0.0 and fposmod(_t * (5.0 + i * 0.4), 1.0) < 0.5 else 0.0)
+	_macska.simi = maxf(0.0, _macska.simi - dt)
+	_perzsa = maxf(0.0, _perzsa - dt)
+	_pinty = maxf(0.0, _pinty - dt)
+	_kabat = maxf(0.0, _kabat - dt)
+	_parazs = maxf(0.0, _parazs - dt)
+	_sepru = maxf(0.0, _sepru - dt)
+	_lab = maxf(0.0, _lab - dt)
+	if _kop > 0:
+		_kopido -= dt
+		if _kopido <= 0.0:
+			var n := _kop
+			_kop = 0
+			_kopogott.emit(n)
+	if absf(_kutya.cel - _kutya.x) > 1.0:
+		_kutya.bal = _kutya.cel < _kutya.x
+		_kutya.x = move_toward(_kutya.x, _kutya.cel, 95.0 * dt)
+	for d in _dio.duplicate():
+		_gurul(d, dt)
+	_feny.set_shader_parameter("szint", _szint)
+	_feny.set_shader_parameter("alak", Vector2(385, 96) if _resz == 3 else _bl.position - Vector2(0, 22) if _bl and _bl.visible else _ulo.position - Vector2(0, 22) if _ulo else Vector2(-99, -99))
+	_feny.set_shader_parameter("hold", 1.0 if _resz == 1 else 0.0)
+
+func _mozog(dt: float) -> void:
+	if _bl == null or not _szabad or _fog or _ul:
+		_seb_ = 0.0
+		return
+	var i: int = _hol(_s)[1]
+	var ix := signf(UT[i + 1].x - UT[i].x)
+	var dx := Input.get_axis("balra", "jobbra")
+	var dy := Input.get_axis("le", "fel")
+	var ir := 0.0
+	if absf(dx) > 0.3:
+		if signf(dx) != _tartx:
+			_tartx = signf(dx)
+			_tart = _tartx * ix
+		ir = _tart
+	else:
+		_tartx = 0.0
+	if ir == 0.0 and absf(dy) > 0.3:
+		var lepcson: bool = i % 2 == 1
+		for k in [1, 2, 3, 4]:
+			var v := 0.0
+			for q in k:
+				v += _hossz(q)
+			if absf(_s - v) < 18.0 and signf(dy) == (1.0 if k % 2 == 1 else -1.0):
+				lepcson = true
+		if lepcson:
+			ir = signf(dy)
+	if _nyomva >= 0.0 and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		_nyomva += dt
+		# a rövid kattintás lassú gépen se vesszen el: a kijelölt dolog csak húzásra engedi el
+		if _nyomva > 0.35 and (_celdolog.is_empty() or get_viewport().get_mouse_position().distance_to(_nyomas_hely) > 12.0):
+			_celdolog = {}
+			_celpontja = _kozel(vilag(get_viewport().get_mouse_position()))
+	else:
+		_nyomva = -1.0
+	if ir != 0.0:
+		_celpontja = -1.0
+		_celdolog = {}
+	elif _celpontja >= 0.0:
+		if absf(_celpontja - _s) < 2.0:
+			_celpontja = -1.0
+			if not _celdolog.is_empty():
+				var d := _celdolog
+				_celdolog = {}
+				_csinal(d)
+				return
+		else:
+			ir = signf(_celpontja - _s)
+	var max_ := 74.0 if i % 2 == 0 else 52.0
+	_seb_ = move_toward(_seb_, ir * max_, 320.0 * dt)
+	if _seb_ == 0.0:
+		if _bl.animation == "walk":
+			allj(_bl)
+		return
+	var uj := clampf(_s + _seb_ * dt, 0.0, _vegig())
+	if _celpontja >= 0.0 and signf(_celpontja - uj) != ir:
+		uj = _celpontja
+	if uj == _s:
+		_seb_ = 0.0
+		allj(_bl)
+		return
+	_s = uj
+	var h := _hol(_s)
+	_bl.position = h[0]
+	_bl.flip_h = _seb_ * signf(UT[h[1] + 1].x - UT[h[1]].x) < 0.0
+	if _bl.animation != "walk":
+		_bl.play("walk")
+	if _resz == 1 and not _kabatlatta and _emelet() == 2 and absf(_bl.position.x - 226.0) < 26.0:
+		_kabatlatta = true
+		_kabat = 2.4
+		Beall.hang("lepes", -22.0, 0.5)
+
+func _unhandled_input(e: InputEvent) -> void:
+	var katt: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
+	var ok := e.is_action_pressed("ok")
+	if _fog:
+		if ok or e.is_action_pressed("vissza") or e.is_action_pressed("le") or (katt and absf(vilag(e.position).x - 152.0) > 110.0):
+			get_viewport().set_input_as_handled()
+			_enged()
+		return
+	if _ul:
+		if _resz == 3 and not _hallgat and (ok or katt):
+			get_viewport().set_input_as_handled()
+			_kop += 1
+			_kopido = 0.75
+			_lab = 0.12
+			Beall.hang("koppan", -8.0, 1.35)
+		elif _resz != 3 and (ok or katt or e.is_action_pressed("vissza")):
+			get_viewport().set_input_as_handled()
+			_allj_fel.emit()
+		return
+	if not _szabad or _bl == null:
+		return
+	if ok:
+		var jo := {}
+		for d in _dolgok:
+			if _el(d) and absf(d.s - _s) < 16.0 and (jo.is_empty() or absf(d.s - _s) < absf(jo.s - _s)):
+				jo = d
+		if not jo.is_empty():
+			get_viewport().set_input_as_handled()
+			_csinal(jo)
+	elif katt:
+		var v := vilag(e.position)
+		if Rect2(_kutya.x - 18, 246, 36, 24).has_point(v):
+			_kutyafut()
+			return
+		_nyomva = 0.0
+		_nyomas_hely = e.position
+		_celdolog = {}
+		for d in _dolgok:
+			if _el(d) and d.r.has_point(v):
+				_celdolog = d
+				_celpontja = d.s
+				return
+		_celpontja = _kozel(v)
+
+func _csinal(d: Dictionary) -> void:
+	_celpontja = -1.0
+	_seb_ = 0.0
+	allj(_bl)
+	d.fn.call()
+
+# --- tévé, hang, fény ---
+func _tiszta(szint: int) -> float:
+	if _resz > 1:
+		return 1.0
+	return maxf(clampf(1.25 - absf(_szog - (0.62 if szint == 1 else -0.62)) / 0.24, 0.0, 1.0), _kozep())
+
+func _kozep() -> float:
+	return clampf(1.4 - absf(_szog) / 0.06, 0.0, 1.0) if _resz == 1 else 0.0
+
+func _teve(dt: float) -> void:
+	var em := _emelet() if _bl else 1
+	for i in 2:
+		_tvzaj[i] = move_toward(_tvzaj[i], 1.0 - _tiszta(i), dt * 3.0)
+		var sor: Array = LENT if i == 0 else FENT[int(_t / 9.0) % 2]
+		if _resz == 2:
+			sor = VIDRA if i == 0 else VERSENY
+		elif _kozep() > 0.3:
+			sor = EGYUTT
+		var temp := 0.16 if sor == VERSENY else 0.34 if sor == EGYUTT or sor == LENT else 0.5
+		var m: ShaderMaterial = _tv[i]
+		m.set_shader_parameter("kep", float(sor[int(_t / temp) % sor.size()]))
+		m.set_shader_parameter("zaj", _tvzaj[i])
+		m.set_shader_parameter("be", _tvbe[i])
+		m.set_shader_parameter("ido", _t)
+		var v := 0.75 + 0.25 * sin(_t * 7.0 + i * 2.0) * sin(_t * 3.1)
+		var szin: Color = Color(0.5, 0.55, 0.62) if _tvzaj[i] > 0.6 or (i == 0 and _resz != 2 and _kozep() < 0.3) else Color(0.42, 0.46, 0.7)
+		_feny.set_shader_parameter("teve%d" % i, szin * v * _tvbe[i])
+		var alap := -13.0 if em == i else -24.0 if absi(em - i) == 1 else -31.0
+		_hangs[i].volume_db = lerpf(_hangs[i].volume_db, alap + linear_to_db(maxf(0.001, (1.0 - _tvzaj[i]) * _tvbe[i])), minf(1.0, dt * 6.0))
+		_hos[i].volume_db = lerpf(_hos[i].volume_db, alap - 6.0 + linear_to_db(maxf(0.001, _tvzaj[i] * _tvbe[i])), minf(1.0, dt * 6.0))
+
+# --- a rúd ---
+func _rud() -> void:
+	_fog = true
+	_bl.position = Vector2(162, 117)
+	_s = _itt(2, 162)
+	_bl.flip_h = true
+	_bl.play("nyul")
+	sugo("sug_rud")
+
+func _enged() -> void:
+	_fog = false
+	allj(_bl)
+	sugo("sug_haz")
+	if absf(_szog) < 0.12:      # középen nem áll meg magától
+		var tw := create_tween()
+		tw.tween_property(self, "_szog", 0.3, 0.5)
+		Beall.hang("lepes", -14.0, 0.45)
+		_nevet = 0.0
+		_szolal("apu_", "haz_jaj", 0.9)
+
+func _antenna(dt: float) -> void:
+	if _fog:
+		var ir := Input.get_axis("balra", "jobbra")
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			var mx := vilag(get_viewport().get_mouse_position()).x - 152.0
+			if absf(mx) < 110.0 and absf(mx) > 5.0:
+				ir = signf(mx)
+		var elott := _szog
+		_szog = clampf(_szog + ir * dt * 0.3, -1.0, 1.0)
+		_nyikor += absf(_szog - elott)
+		if _nyikor > 0.07:
+			_nyikor = 0.0
+			Beall.hang("kattan", -20.0, randf_range(0.42, 0.55))
+	if _resz != 1:
+		return
+	var a := "egy" if _kozep() > 0.8 else "fent" if _tiszta(1) > 0.8 else "lent" if _tiszta(0) > 0.8 else "ho"
+	if a != _varallas:
+		_varallas = a
+		_allasido = 0.0
+	_allasido += dt
+	if _allasido > 0.45 and _allas != a:
+		_allas = a
+		if _bl:
+			_kialt(a)
+
+func _szolal(ki: String, kulcs: String, auto := 1.3) -> void:
+	await mond(_csalad[ki], kulcs, {"auto": auto})
+
+func _kialt(a: String) -> void:
+	var n: int = _kialtva.get(a, 0)
+	_kialtva[a] = n + 1
+	match a:
+		"fent":
+			if n % 2 == 0:
+				await _szolal("apu_", "haz_fent1")
+				if _allas == a:
+					_kopog(3)
+					await _szolal("papa", "haz_fent2")
+			else:
+				await _szolal("anyu", "haz_fent3")
+				if _allas == a:
+					_kopog(2)
+					await _szolal("nagy", "haz_fent4")
+		"lent":
+			if n % 2 == 0:
+				await _szolal("nagy", "haz_lent1")
+				if _allas == a:
+					await _szolal("apu_", "haz_lent2")
+			else:
+				await _szolal("papa", "haz_lent3")
+				if _allas == a:
+					await _szolal("anyu", "haz_lent4")
+		"egy":
+			if n > 0:
+				_nevet = 3.0
+				return
+			await var_(0.8)
+			if _allas != a:
+				return
+			_egyszer = true
+			await _szolal("anyu", "haz_egy1", 1.6)
+			await _szolal("papa", "haz_egy2", 1.6)
+			if _allas == a:
+				_nevet = 7.0
+				await var_(3.4)
+			if _allas == a:
+				await _szolal("nagy", "haz_egy3", 1.8)
+
+func _kopog(n: int, ero := -6.0) -> void:
+	for i in n:
+		_sepru = 0.16
+		Beall.hang("koppan", ero, randf_range(0.92, 1.0))
+		await get_tree().create_timer(0.3, false).timeout
+
+# --- leülni valahová ---
+func _samli(szint: int) -> void:
+	_ul = true
+	_bl.visible = false
+	_ulo = _leul("bluem_ovis", SAMLI + 4.0, PADLO[szint])
+	_ulo.z_index = 1
+	sugo("sug_haz_ul")
+	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_kam, "zoom", Vector2(2.4, 2.4), 1.4)
+	tw.tween_property(_kam, "position", Vector2(248, PADLO[szint] - 40.0), 1.4)
+	_beszelget(szint)
+	await _allj_fel
+	_ult += 1
+	tw = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_kam, "zoom", Vector2.ONE, 0.9)
+	tw.tween_property(_kam, "position", Vector2(240, 135), 0.9)
+	_ulo.queue_free()
+	_ulo = null
+	_bl.visible = true
+	_s = _itt(szint, SAMLI - 8.0)
+	_bl.position = _hol(_s)[0]
+	allj(_bl)
+	_ul = false
+	sugo("sug_haz")
+
+# amit a tévé előtt mondanak: attól függ, mi látszik
+func _beszelget(szint: int) -> void:
+	var n := _ult
+	await var_(2.2)
+	var sor: Array
+	if _resz == 2:
+		sor = [["apu_", "haz_f1"], ["anyu", "haz_f2"], ["apu_", "haz_f3"]] if szint == 1 else [["papa", "haz_v1"], ["nagy", "haz_v2"], ["papa", "haz_v3"]]
+	elif _tiszta(szint) < 0.6:
+		sor = [["apu_", "haz_h1"], ["anyu", "haz_h2"]] if szint == 1 else [["papa", "haz_h3"], ["nagy", "haz_h4"]]
+	elif szint == 1:
+		sor = [["anyu", "haz_s1"], ["apu_", "haz_s2"], ["anyu", "haz_s3"]]
+	else:
+		sor = [["nagy", "haz_g1"], ["papa", "haz_g2"], ["nagy", "haz_g3"], ["papa", "haz_g4"]]
+	for m in sor:
+		if not _ul or _ult != n:
+			return
+		await _szolal(m[0], m[1], 1.5)
+		await var_(1.1)
+
+# --- apróságok ---
+func _simogat() -> void:
+	_macska.simi = 2.4
+	Beall.hang("dorom", -6.0)
+
+func _simogat2() -> void:
+	_perzsa = 2.6
+	Beall.hang("dorom", -7.0, 0.8)
+
+func _csiripel() -> void:
+	_pinty = 0.9 if _resz == 2 else 0.25      # este le van takarva
+	Beall.hang("pinty", -12.0 if _resz == 2 else -24.0, randf_range(0.95, 1.08))
+
+func _kutyafut() -> void:
+	_kutya.cel = 34.0 if _kutya.x > 120.0 else 212.0
+
+func _telefon() -> void:
+	Beall.hang("ding", -18.0, 1.6)
+
+func _kalyha() -> void:
+	_parazs = 2.0
+	Beall.hang("kattan", -12.0, 0.6)
+
+func _diot() -> void:      # legurul a lépcsőn, végig a házon
+	if _dio.size() < 6:
+		_dio.append({"s": _itt(2, 284), "v": 30.0, "ug": 0.0, "uv": 0.0, "lep": 0})
+	Beall.hang("kattan", -16.0, 1.5)
+
+func _gurul(d: Dictionary, dt: float) -> void:
+	var i: int = _hol(d.s)[1]
+	if i % 2 == 1:
+		d.v = minf(d.v + 60.0 * dt, 70.0)
+		var fok := int((d.s - _itt(i / 2, UT[i].x)) / (_hossz(i) / 10.0))
+		if fok != d.lep:
+			d.lep = fok
+			d.uv = 34.0
+			Beall.hang("kattan", -17.0, randf_range(1.1, 1.4))
+	else:
+		d.v = maxf(d.v - 9.0 * dt, 0.0 if i == 0 else 26.0)
+	d.s = maxf(d.s - d.v * dt, 0.0)
+	d.ug = maxf(0.0, d.ug + d.uv * dt)
+	d.uv -= 190.0 * dt
+
+# --- rajz ---
+func _allat(r: Rajz, k: int, hol: Vector2, bal := false) -> void:
+	r.draw_set_transform(hol.round(), 0.0, Vector2(-1 if bal else 1, 1))
+	r.draw_texture_rect_region(_allatok, Rect2(-16, -23, 32, 24), Rect2(k * 32, 0, 32, 24))
+	r.draw_set_transform(Vector2.ZERO)
+
+func _hatul_rajz(r: Rajz) -> void:
+	# az antenna a tetőn: a szöge szerint rövidül
+	var h := Color("8e9098")
+	var s := Color("4a4c56")
+	r.p(151, 26, 2, 34, s)
+	r.p(151, 26, 1, 34, h)
+	var a := _szog * 1.35
+	for y in [24.0, 31.0]:
+		var w: float = 15.0 * cos(a)
+		r.draw_line(Vector2(152 - w, y), Vector2(152 + w, y), h, 1.0)
+		for k in 5:
+			var x: float = 152.0 + (k - 2) * w / 2.0
+			var e: float = (3.0 + absf(k - 2.0)) * sin(a)
+			r.draw_line(Vector2(x - e, y - 2), Vector2(x + e, y + 2), h if k % 2 else s, 1.0)
+	if _resz < 3:      # a rúdon a fogantyú vele fordul
+		r.p(152 - 7 * cos(a), 92, maxf(2.0, absf(14 * cos(a))), 2, h)
+		if _kabat > 0.0:      # a kabát ujja
+			r.p(210 - 3 * sin(_kabat * 5.0) * minf(1.0, _kabat), 90, 4, 9, Color("2a2838"))
+	# kalitka állványon
+	r.p(129, 176, 2, 12, Color("5a3a26"))
+	r.p(124, 187, 12, 2, Color("4a2e1e"))
+	_allat(r, 15 if _pinty > 0.0 and fposmod(_t * 6.0, 1.0) < 0.5 else 14, Vector2(130, 176))
+	if _resz != 2:
+		r.p(121, 156, 17, 18 if _pinty <= 0.0 else 17, Color("7c8cae"))
+		for x in [122, 126, 130, 134]:
+			r.p(x, 157, 1, 16, Color("63719a"))
+		r.p(121, 173, 17, 1, Color("d8dce8"))
+	# a perzsa az ágyon
+	_allat(r, 5 if _resz != 2 or _perzsa > 0.0 or fposmod(_t, 5.0) < 0.2 else 4, Vector2(398, 235), true)
+	if _parazs > 0.0:
+		r.p(360, 242, 8, 5, Color("f6b85a"))
+		r.p(361 + int(_t * 9.0) % 4, 243, 3, 3, Color("fff0b8"))
+	if _resz < 3:
+		for y in [189, 256]:      # samlik
+			r.p(SAMLI - 6, y - 11, 14, 2, Color("9a6a42"))
+			r.p(SAMLI - 6, y - 9, 14, 1, Color("5a3a26"))
+			r.p(SAMLI - 5, y - 8, 2, 9, Color("6e4a30"))
+			r.p(SAMLI + 5, y - 8, 2, 9, Color("6e4a30"))
+
+func _elol_rajz(r: Rajz) -> void:
+	var m := 0 if fposmod(_t, 1.6) < 1.1 else 1
+	if _macska.simi > 1.2:
+		m = 3
+	elif _macska.simi > 0.0 or _resz == 3:
+		m = 2
+	_allat(r, m, _macska.hol)
+	for d in _dio:
+		var p: Vector2 = _hol(d.s)[0] - Vector2(1, 1 + d.ug)
+		r.p(p.x, p.y, 3, 2, Color("9a6a42"))
+		r.p(p.x + int(d.s * 0.3) % 3, p.y, 1, 1, Color("5a3a26"))
+	# Argosz a kertben
+	var k := 13
+	if absf(_kutya.cel - _kutya.x) > 1.0:
+		k = 9 + int(_t * 10.0) % 4
+	elif _resz == 2:
+		k = 7 + int(_t * 5.0) % 2
+	_allat(r, k, Vector2(_kutya.x, 268), _kutya.bal)
+	if _sepru > 0.0 or _kopogos:
+		var y := 197.0 if _sepru > 0.06 else 200.0
+		r.p(273, y, 2, 42, Color("b09c70"))
+		r.p(273, y, 1, 42, Color("cdbb8c"))
+		r.p(270, y + 40, 8, 9, Color("c8803c"))
+		if _sepru > 0.06:
+			for q in [[268, 198], [279, 199], [271, 202]]:
+				r.p(q[0], q[1], 1, 1, Color("e8e2d4"))
+var _kopogos := false        # papa kezében van a seprű
+
+func _fent_rajz(r: Rajz) -> void:
+	# a terítő csipkéje a képernyő elé lóg
+	for x in range(171, 207):
+		var l := int(3.0 - absf(fposmod(x - 170.0, 12.0) - 6.0) * 0.5)
+		if l > 0:
+			r.p(x, 206, 1, l, Color("ece6da").lerp(Color("4a4a66"), 1.0 - clampf(_szint.x + 0.2, 0.0, 1.0)))
+	# a sötétben csak a macska szeme látszik
+	if _resz == 1 and _macska.simi <= 0.0 and fposmod(_t, 4.2) > 0.16:
+		for x in [1, 5]:
+			r.p(_macska.hol.x + x, _macska.hol.y - 14, 1, 1, Color("f6e27a"))
+
+func _pont_rajz(r: Rajz) -> void:
+	if not _szabad or _fog or _ul or _bl == null:
+		return
+	var eg := vilag(get_viewport().get_mouse_position())
+	for d in _dolgok:
+		if not _el(d):
+			continue
+		var t: float = absf(d.s - _s)
+		var rajta: bool = t < 16.0 or (Beall.eger and d.r.has_point(eg)) or is_same(d, _celdolog)
+		var c: Vector2 = d.r.get_center()
+		Jelzo.pont(r, kepernyo(Vector2(c.x, d.r.position.y + 2)), rajta, 1.0 if rajta or t < 90.0 else 0.45, _t)
+
+# --- a három rész ---
+func _sotet(be_: bool, t := 1.0) -> void:
+	var tw := create_tween()
+	tw.tween_property(_fedo, "color:a", 1.0 if be_ else 0.0, t)
+	await tw.finished
+
+func _uj_bluem(nev: String, szint: int, x: float) -> void:
+	if _bl:
+		_figurak.erase(_bl)
+		_bl.queue_free()
+	_bl = figura(nev, x, PADLO[szint])
+	_bl.z_index = 2
+	_s = _itt(szint, x)
+
+func _forog() -> void:
+	if _resz == 1:
+		await _pentek()
+		await _sotet(true)
+		_resz = 2
+	if _resz == 2:
+		await _hetvege()
+		await _sotet(true, 1.6)
+		_resz = 3
+	await _kesobb()
+	for p in _hangs + _hos:
+		p.stop()
+	vege.emit(true)
+
+func _berendez() -> void:
+	_dolgok = []
+	_dolog(2, 162, Rect2(140, 54, 24, 64), _rud)
+	_dolog(1, SAMLI, Rect2(SAMLI - 9, 174, 20, 16), _samli.bind(1))
+	_dolog(0, SAMLI, Rect2(SAMLI - 9, 240, 20, 17), _samli.bind(0))
+	_dolog(2, 196, Rect2(180, 96, 32, 22), _simogat)
+	_dolog(2, 226, Rect2(208, 52, 28, 50), func(): _kabat = 2.4; Beall.hang("lepes", -22.0, 0.5))
+	_dolog(2, 264, Rect2(246, 108, 36, 10), _diot)
+	_dolog(1, 150, Rect2(118, 150, 24, 28), _csiripel)
+	_dolog(1, 394, Rect2(394, 160, 18, 16), _telefon)
+	_dolog(0, 364, Rect2(350, 202, 28, 54), _kalyha)
+	_dolog(0, 392, Rect2(382, 214, 32, 22), _simogat2)
+
+func _pentek() -> void:
+	_szol(_hangs[1], "sorozat")
+	_szol(_hangs[0], "valcer")
+	_uj_bluem("bluem", 1, 234)
+	_bl.flip_h = true
+	_berendez()
+	if osszeall:
+		_szog = 0.1
+		_szabad = true
+		_rud()
+	await var_(2.0)
+	if osszeall:
+		pass
+	else:
+		await _szolal("apu_", "haz_be1", 1.4)
+		await _szolal("anyu", "haz_be2", 1.8)
+	_szabad = true
+	if not _fog:
+		sugo("sug_haz")
+	var ott := 0.0
+	while true:      # aki egyszer leült és felállt, annak lassan vége az estének
+		await get_tree().process_frame
+		if _ult > 0 and not _ul and not _fog:
+			ott += get_process_delta_time()
+			if ott > 11.0:
+				break
+	_szabad = false
+	allj(_bl)
+	sugo("")
+	await _szolal("anyu", "haz_fogmosas", 1.3)
+	create_tween().tween_property(self, "_szint", Vector3(0.3, 0.3, 0.0), 1.2)
+
+func _hetvege() -> void:
+	_szabad = false
+	_ult = 0
+	_tvzaj = [0.0, 0.0]
+	_szint = Vector3(1, 1, 0.55)
+	_szog = 0.0
+	_eg.region_rect.position.x = 480.0
+	_szol(_hangs[1], "motor", 1.9)
+	_szol(_hangs[0], "vidra")
+	_macska.hol = Vector2(226, 189)
+	_uj_bluem("bluem", 1, 330)
+	_bl.flip_h = true
+	_berendez()
+	_dolgok = _dolgok.filter(func(d): return d.fn != _rud and d.fn != _simogat)
+	_dolog(1, 226, Rect2(212, 168, 26, 22), _simogat)
+	await _sotet(false, 1.2)
+	_szabad = true
+	sugo("sug_haz")
+	_kutyafut()
+	await var_(1.4)
+	await _szolal("nagy", "haz_hiv1", 1.5)
+	if not _ul:
+		await _szolal("apu_", "haz_hiv2", 1.5)
+	var ott := 0.0
+	var szolt := false
+	while true:
+		await get_tree().process_frame
+		if _ult == 0 or _ul:
+			continue
+		ott += get_process_delta_time()
+		if not szolt and ott > 0.8:
+			szolt = true
+			if _emelet() == 1:
+				_szolal("nagy", "haz_hiv3", 1.5)
+			else:
+				_szolal("apu_", "haz_hiv4", 1.5)
+		if (_ult >= 2 and ott > 6.0) or ott > 26.0:
+			break
+	_szabad = false
+	allj(_bl)
+	sugo("")
+
+func _kesobb() -> void:
+	_szabad = false
+	_hallgat = true
+	_ult = 0
+	_haz.region_rect.position.x = 480.0
+	_eg.region_rect.position.x = 0.0
+	_szint = Vector3(0.62, 0.62, 0.72)
+	_szog = 0.5
+	_tvzaj = [0.0, 0.0]
+	_dio = []
+	_szol(_hangs[1], "sorozat", 0.92)
+	_szol(_hangs[0], "valcer")
+	_macska.hol = Vector2(304, 106)
+	_kutya.x = 34.0
+	_kutya.cel = 34.0
+	_kutya.bal = false
+	_uj_bluem("bluem_kamasz", 1, 380)
+	_dolgok = []
+	_dolog(2, 280, Rect2(250, 98, 60, 20), _matrac)
+	_dolog(1, 150, Rect2(118, 150, 24, 28), _csiripel)
+	_dolog(1, 394, Rect2(394, 160, 18, 16), _telefon)
+	_dolog(0, 364, Rect2(350, 202, 28, 54), _kalyha)
+	_dolog(0, 392, Rect2(382, 214, 32, 22), _simogat2)
+	if _fedo.color.a > 0.0:
+		await _sotet(false, 1.6)
+	_szabad = true
+	sugo("sug_haz")
+	while not _ul:
+		await get_tree().process_frame
+	_kopogos = true
+	_csalad.papa.frame = 2
+	for kor in 3:
+		sugo("sug_kopog")
+		_hallgat = false
+		var n: int = await _kopogott
+		_hallgat = true
+		sugo("")
+		await var_(0.9)
+		if kor == 1:
+			await _szolal("apu_", "haz_k1", 1.5)
+		elif kor == 2:
+			await _szolal("anyu", "haz_k2", 1.6)
+		await _kopog(mini(n, 9), -13.0)
+		await var_(0.8)
+	# lefekszenek: előbb lent, aztán fent
+	_kopogos = false
+	_csalad.papa.frame = 0
+	for i in 2:
+		await var_(1.6)
+		Beall.hang("kattan", -14.0, 0.7)
+		var tw := create_tween()
+		tw.tween_method(func(v): _tvbe[i] = v, 1.0, 0.0, 0.25)
+		tw.parallel().tween_property(self, "_szint:x" if i == 0 else "_szint:y", 0.05, 0.5)
+		await tw.finished
+		for k in ["papa", "nagy"] if i == 0 else ["apu_", "anyu"]:
+			_csalad[k].visible = false
+	create_tween().tween_property(self, "_szint:z", 0.3, 2.0)
+	await var_(1.2)
+	sugo("sug_kopog")
+	_hallgat = false
+	await _kopogott
+	_hallgat = true
+	sugo("")
+	await get_tree().create_timer(3.4, false).timeout
+	Beall.hang("koppan", -19.0, 0.9)
+	await get_tree().create_timer(2.6, false).timeout
+
+func _matrac() -> void:
+	_ul = true
+	_bl.visible = false
+	_ulo = _leul("bluem_kamasz", 276, 119)
+	_ulo.z_index = 2

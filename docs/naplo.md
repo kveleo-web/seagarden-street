@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — A ház; a netes részből kikerül a holland
+
+**Mit:**
+- Új jelenet a 2. és a 3. fejezet között: a ház hosszmetszete, két nappali, két tévé, egy antenna. Bluem végigjárja a szinteket, a padláson forgatja a rudat; ha az egyik szinten tiszta a kép, a másikon havazik. Bármelyik samlira leülhet. Hétvégén fent verseny, lent vidra. Évekkel később a kész padlásszobából kopog le.
+- Pinty, cirmos, perzsa cica, Argosz a kertben. A dió legurul a lépcsőn, a kabát ujja megmozdul.
+- Pötyi, a kitalált pesti lány naplója saját rajzzal; Bluem beír neki valamit, aztán kitörli.
+- A betárcsázós gépen a szerepjáték, a macskás oldal és a levelezőtárs is angol. Új oldalak: naplók, Lagymatag láma klub.
+**Miért:** Virág: „Jöjjön a ház”, „felejtsd el a hollandot, angolul legyen a vámpíros szerepjáték”, az állatokról, a naplókról és a pesti lányról írt emlékei.
+**Nyom:** `haz.gd`, `shaders/teve.gdshader`, `shaders/haz_feny.gdshader`, `art/haz/` (Pixelwright: `haz_metszet`, `haz_eg`, `haz_teve`, `haz_allatok`, `lama_lap`), `tools/haz_hangok.py`, `tools/figurak.js` (ülő család, `bluem_kamasz`), `pc.gd`, `kvak.gd`, `szovegek.gd`.
+**Ellenőrzés:** A ház géppel végigfut mindkét antennaállással; böngészőben billentyűvel és egérrel is megnézve. Kontrollerrel, telefonon és füllel nem próbáltam.
+
 ## 2026-12-26 — Betárcsázva: több választás, elkérhető vonal, vámpíros szerepjáték
 
 **Mit:**

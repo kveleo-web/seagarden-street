@@ -8,7 +8,12 @@
 
 A ház címe nem kerül se ide, se a játékba. A műsorok a játékban kitalált címet, saját képet és saját zenét kapnak.
 
-**Javaslat, nincs kész:** egyetlen kép, a ház hosszmetszete, két nappalival, fölötte a padlással. A padlás eleinte csak padlás, a későbbi években készül el. Fent és lent más szól, a két tévé fénye más színű, és áthallatszik a födémen. Bluem a lépcsőn jár a két szint között. Felirat nem magyarázza.
+**Állatok (Virág, 2026-12-26):** volt egy pinty, egy cirmos és egy perzsa cica, és Argosz, a skótjuhász. Később jött Krampusz, a rottweiler, Bluem 26 éves korában; akkor halt meg, amikor Bluem 40 volt. Most a szülőknél Dorka, a cane corso él; úgy beszélnek róla, hogy Bluemék öröklik majd, ha megöregszik. Akváriumuk nem volt.
+
+**KÉSZ (`game/scripts/haz.gd`, a 2. és a 3. fejezet között):** péntek este, hétvége, évekkel később. A pinty, a két cica és Argosz benne van; Krampusz és Dorka még nincs.
+**Ebből kitalált, Virág még nem erősítette meg:** az antennaforgatás és a kiabálás, a két műsor összecsúszása, minden mondat, a kopogás seprűnyéllel, hogy a padlásszoba Bluemé lett, a berendezés, melyik állat hol volt.
+
+**Az eredeti javaslat:** egyetlen kép, a ház hosszmetszete, két nappalival, fölötte a padlással. A padlás eleinte csak padlás, a későbbi években készül el. Fent és lent más szól, a két tévé fénye más színű, és áthallatszik a födémen. Bluem a lépcsőn jár a két szint között. Felirat nem magyarázza.
 - Péntek este fent: mindenki ugyanoda néz. Lent a fekete-fehér film ezüstös fénye.
 - Hétvégén fent a motorzúgás, lent délután a rajzfilm, színes foltok a szőnyegen.
 - A képernyőn látszó események és a szobában ülők mozdulatai néha egybeesnek.

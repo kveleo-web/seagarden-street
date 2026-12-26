@@ -2,38 +2,38 @@ class_name Kvak
 extends RefCounted
 # A KVAK többi ismerőse a windowsos gépen: kis beszélgetések, akkor haladnak, amikor él a vonal.
 # Csomópont: o = amit ők írnak, v = [[Bluem válasza, hova visz], …]. Kitalált szövegek; a játék nem fordítja le őket.
-# A nachtstad a böngészőben futó vámpíros szerepjáték (Virág, 2026-12-26: online szerepjáték a világ másik felén élőkkel).
+# A blackharbour a böngészőben futó vámpíros szerepjáték (Virág, 2026-12-26: online szerepjáték a világ másik felén élőkkel).
 
 const EST := {
-	"nachtvlinder": {
+	"nightmoth": {
 		"a": {"o": ["bluem. where are you", "the city is open. we wait for you"], "v": [["which city?", "melyik"], ["i come", "jon"], ["i have homework", "lecke"]]},
-		"melyik": {"o": ["INTERNET, then NACHTSTAD. you know it. you had the red coat last time"], "v": [["i come", "jon"]]},
+		"melyik": {"o": ["INTERNET, then BLACK HARBOUR. you know it. you had the red coat last time"], "v": [["i come", "jon"]]},
 		"lecke": {"o": ["i too. it is seven in the morning and i have not started"], "v": [["ok. i come", "jon"]]},
 		"jon": {"o": ["mau.lobo is on the roof again"]}},
-	# a böngészőben: többen játsszák, a.varos meséli. [ki, mit]; a válasz harmadik tagja: kinek jár, a negyedik: mi lesz belőle
-	"nachtstad": {
+	# a böngészőben: többen játsszák, a the.city meséli. [ki, mit]; a válasz harmadik tagja: kinek jár, a negyedik: mi lesz belőle
+	"blackharbour": {
 		"a": {"o": [["the.city", "- the sun is gone. who are you tonight? -"]], "v": [["- somebody who used to dance -", "ebred", "", "tanc"], ["- somebody with a dog -", "ebred", "", "kutya"], ["- somebody who does not talk -", "ebred", "", "csend"]]},
-		"ebred": {"o": [["the.city", "- good. you wake up under an old theatre. you are hungry -"], ["mau.lobo", "- i am on the roof -"], ["nachtvlinder", "he is always on the roof"]], "v": [["- i climb to the roof -", "teto"], ["- i open the door to the stage -", "szinpad"], ["- i listen -", "dob"]]},
+		"ebred": {"o": [["the.city", "- good. you wake up under an old theatre. you are hungry -"], ["mau.lobo", "- i am on the roof -"], ["nightmoth", "he is always on the roof"]], "v": [["- i climb to the roof -", "teto"], ["- i open the door to the stage -", "szinpad"], ["- i listen -", "dob"]]},
 		"dob": {"kocka": ["sziv", "gyomor"]},
 		"sziv": {"o": [["the.city", "- one heart. above you. slow, not afraid -"]], "v": [["- i follow it -", "szek"], ["- i leave it alone. i go to the roof -", "teto"]]},
 		"gyomor": {"o": [["the.city", "- you hear only your stomach -"], ["mau.lobo", "i hear it also"]], "v": [["- i go to the stage -", "szinpad"], ["- i go to the roof. sorry -", "teto"]]},
 		"szinpad": {"o": [["the.city", "- the stage is dark. one lamp is still on. on a chair there is a coat -"]], "v": [["- i take the coat -", "kabat"], ["- i step into the light -", "feny"], ["- i dance -", "tanc", "tanc"], ["- the dog goes first -", "eb", "kutya"], ["- i wait. i have time -", "szek", "csend"]]},
 		"kabat": {"o": [["the.city", "- it is red. it fits. in the pocket there is a ticket, 1931 -"]], "v": [["- whose is it? -", "szek"], ["- mine now -", "teto"]]},
-		"feny": {"o": [["the.city", "- vampires hate the light -"], ["nachtvlinder", "- not this one -"], ["the.city", "- ok. not this one -"]], "v": [["- i stay until it goes out -", "szek"], ["- enough. to the roof -", "teto"]]},
+		"feny": {"o": [["the.city", "- vampires hate the light -"], ["nightmoth", "- not this one -"], ["the.city", "- ok. not this one -"]], "v": [["- i stay until it goes out -", "szek"], ["- enough. to the roof -", "teto"]]},
 		"tanc": {"o": [["the.city", "- the floor remembers you. in the last row one seat folds down -"]], "v": [["- i do not stop -", "vegig"], ["- i look -", "szek"]]},
 		"eb": {"o": [["the.city", "- the dog finds somebody in the last row and lies down on his feet -"]], "v": [["- i sit down also -", "szek"]]},
 		"szek": {"o": [["the.city", "- an old man in the last row. he waited sixty years for the second act -"]], "v": [["- i drink -", "iszik"], ["- i play the second act for him -", "vegig"], ["- i ask his name -", "neve"]]},
 		"neve": {"o": [["the.city", "- he has forgotten it. he asks yours -"]], "v": [["- bluem -", "bluem"], ["- i also have forgotten -", "vegig"]]},
 		"bluem": {"o": [["the.city", "- he says it is a good name for a theatre -"]], "v": [["- i play the second act for him -", "vegig"], ["- to the roof -", "teto"]]},
-		"iszik": {"o": [["the.city", "- he says: at last. and he claps, very quiet -"], ["mau.lobo", "wow"], ["nachtvlinder", "now i am sad and here the sun is shining"]], "v": [["- i carry him home -", "teto"], ["- i take his seat for one night -", "teto"]]},
-		"vegig": {"o": [["the.city", "- he claps alone. it is loud like a full house -"], ["nachtvlinder", "- i clap too. from the street -"]], "v": [["- i bow -", "teto"], ["- i run away to the roof -", "teto"]]},
+		"iszik": {"o": [["the.city", "- he says: at last. and he claps, very quiet -"], ["mau.lobo", "wow"], ["nightmoth", "now i am sad and here the sun is shining"]], "v": [["- i carry him home -", "teto"], ["- i take his seat for one night -", "teto"]]},
+		"vegig": {"o": [["the.city", "- he claps alone. it is loud like a full house -"], ["nightmoth", "- i clap too. from the street -"]], "v": [["- i bow -", "teto"], ["- i run away to the roof -", "teto"]]},
 		"teto": {"o": [["mau.lobo", "- welcome to my roof. half of a pigeon? -"]], "v": [["- thank you. i eat it -", "galamb"], ["- no. i am proud -", "buszke"], ["- the dog says yes -", "galamb", "kutya"]]},
-		"galamb": {"o": [["mau.lobo", "- now we are family -"], ["nachtvlinder", "- i see a ship in the harbour. it has no lights -"]], "v": [["- where does it go? -", "hova"], ["- i go to the ship -", "hajo"], ["- i stay up here -", "marad"]]},
-		"buszke": {"o": [["mau.lobo", "- proud and hungry. i know this. i eat both halfs -"], ["nachtvlinder", "- i see a ship in the harbour. it has no lights -"]], "v": [["- where does it go? -", "hova"], ["- i go to the ship -", "hajo"], ["- i stay up here -", "marad"]]},
+		"galamb": {"o": [["mau.lobo", "- now we are family -"], ["nightmoth", "- i see a ship in the harbour. it has no lights -"]], "v": [["- where does it go? -", "hova"], ["- i go to the ship -", "hajo"], ["- i stay up here -", "marad"]]},
+		"buszke": {"o": [["mau.lobo", "- proud and hungry. i know this. i eat both halfs -"], ["nightmoth", "- i see a ship in the harbour. it has no lights -"]], "v": [["- where does it go? -", "hova"], ["- i go to the ship -", "hajo"], ["- i stay up here -", "marad"]]},
 		"hova": {"o": [["the.city", "- away. nobody came back. one sent a card. it was only blue -"]], "v": [["- i go -", "hajo"], ["- i stay. somebody must read the cards -", "marad"], ["- does it take dogs? -", "ebhajo", "kutya"]]},
 		"ebhajo": {"o": [["the.city", "- the captain looks at the dog. then at you. the dog yes -"]], "v": [["- then we stay both -", "marad"], ["- he comes under my coat -", "hajo"]]},
-		"hajo": {"o": [["the.city", "- the harbour becomes small -"], ["mau.lobo", "- i wave -"], ["nachtvlinder", "- i do not wave. but i stand there -"], ["mau.lobo", "sorry. my mother needs the phone"], ["nachtvlinder", "mine also"], ["the.city", "mine too. sunrise, everybody"]], "v": [["again from the beginning?", "ujra"]]},
-		"marad": {"o": [["the.city", "- the ship leaves without a sound. three on one roof -"], ["nachtvlinder", "- nobody says something. it is good -"], ["mau.lobo", "sorry. my mother needs the phone"], ["nachtvlinder", "mine also"], ["the.city", "mine too. sunrise, everybody"]], "v": [["again from the beginning?", "ujra"]]},
+		"hajo": {"o": [["the.city", "- the harbour becomes small -"], ["mau.lobo", "- i wave -"], ["nightmoth", "- i do not wave. but i stand there -"], ["mau.lobo", "sorry. my mother needs the phone"], ["nightmoth", "mine also"], ["the.city", "mine too. sunrise, everybody"]], "v": [["again from the beginning?", "ujra"]]},
+		"marad": {"o": [["the.city", "- the ship leaves without a sound. three on one roof -"], ["nightmoth", "- nobody says something. it is good -"], ["mau.lobo", "sorry. my mother needs the phone"], ["nightmoth", "mine also"], ["the.city", "mine too. sunrise, everybody"]], "v": [["again from the beginning?", "ujra"]]},
 		"ujra": {"o": [["the.city", "five minutes. i tell her it is for school"]], "v": [["who are we tonight?", "a"]]}},
 	"blauer.elefant": {
 		"a": {"o": ["hallo! du bist aus ungarn?", "ich brauche ein wort. was heisst fernweh auf ungarisch?"], "v": [["elvágyódás", "szo"], ["das haben wir nicht", "nincs"], ["was ist fernweh?", "mi"]]},
@@ -54,7 +54,7 @@ const EST := {
 		"suli": {"o": ["ja", "akkor nem kell bemutatkoznom", "matek megvan?"], "v": [["meg", "meg"], ["mi volt feladva?", "nincs"], ["neked úgyse adom oda", "nem"]]},
 		"meg": {"o": ["beolvasod?"], "v": [["reggel a buszon", "vege"], ["a hármast én se tudtam", "vege"]]},
 		"nincs": {"o": ["akkor már ketten vagyunk"], "v": [["reggel a buszon?", "vege"]]},
-		"nem": {"o": ["tudtam", "a holland gyereknek bezzeg írsz"], "v": [["honnan tudod?", "tud"]]},
+		"nem": {"o": ["tudtam", "a külföldi haverodnak bezzeg írsz"], "v": [["honnan tudod?", "tud"]]},
 		"tud": {"o": ["ő az egyetlen, akinél mindig fent vagy"], "v": [["reggel a buszon", "vege"]]},
 		"vege": {"o": ["oké. megyek, anyám tárcsázni akar"]}}}
 

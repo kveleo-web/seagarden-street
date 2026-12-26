@@ -54,6 +54,12 @@ ALAK.or_arny = { ...ALAK.or, dem: 1, k: ARNY, n: ['07080f', '090a12', '0b0c15', 
 // apu a halasbódénál, a szemből sütő napban: ugyanaz az átalakulás, sapka nélkül
 ALAK.apu_arny = { ...ALAK.apu_nyar, dem: 1, has: 0, k: ARNY, n: ['07080f', '090a12', '0b0c15', '2c3653'], c: ARNY, h: ARNY };
 ALAK.ul = { ...ALAK.bluem_felnott, ul: 1, lep: .81 };      // akkora, mint a háttérben ülők
+// a ház: a család a tévé előtt ülve (art/haz/ul_*.png), és Bluem tizenévesen, szőkésbarnán
+for (const n of ['anyu', 'apu_nyar', 'papa_nyar', 'nagyi_nyar', 'bluem_ovis']) ALAK[n + '_ul'] = { ...ALAK[n], ul: 1, maszik: 0 };
+ALAK.nagyi_nyar_ul.n = R('bkabat', 0, 1, 2, 3);      // ülve hosszú, sötét szoknya
+ALAK.papa_nyar_ul.haj = 'fiu'; ALAK.papa_nyar_ul.sap = 0;      // bent nincs rajta kalap
+ALAK.bluem_kamasz = { ...ALAK.bluem_felnott, h: ['4e3e2e', '6e5c3c', ...R('khaj', 0, 1)], k: R('viz', 2, 3, 4, 5), v: 10.6, d: 9, c_: 11.4, mag: .95 };
+ALAK.bluem_kamasz_ul = { ...ALAK.bluem_kamasz, ul: 1 };
 
 function kep(A, F) {
   const D = A.dem ? (F < 16 ? 1 : 1 - (F - 16) / 11) : 0;

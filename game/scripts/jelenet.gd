@@ -18,6 +18,7 @@ const ALAK := {
 	"ovono": ["res://art/fejezet1/ovono.tres", FELNOTT],
 	"or": ["res://art/fejezet1/or.tres", FELNOTT],
 	"felnott": ["res://art/fejezet1/bluem_felnott.tres", FELNOTT],
+	"bluem_kamasz": ["res://art/fejezet1/bluem_kamasz.tres", FELNOTT],
 	"vevo_a": ["res://art/fejezet1/vevo_a.tres", FELNOTT],
 	"neni": ["res://art/fejezet1/neni.tres", FELNOTT],
 	"vevo_b": ["res://art/fejezet1/vevo_b.tres", FELNOTT],

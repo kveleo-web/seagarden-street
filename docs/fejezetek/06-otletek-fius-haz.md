@@ -24,8 +24,8 @@
 - A családnak egy gépe volt, Virág csak apuval osztozott rajta.
 - CD-ről rajzprogram, tájépítő 3D-program (sziget, tenger, ég, golyós kezelőlap), mintakészítő. A rajzprogramban egérrel és kézzel egy „hülye vázát” próbált rajzolni, csúnyán, van Gogh-osan árnyalva. Az egész vásznon volt valami egyenletesen, de a kidolgozás félkész maradt; a családnak persze tetszett.
 - Betárcsázós net, csak amikor senki nem akart telefonálni. Üzenetküldő, aminek a hangja sokáig kísértette.
-- Holland levelezőtárs, németül és angolul írtak egymásnak. Küldött egy CD-t akkori alter zenékkel, és becsúszott egy metál is.
-- Online szerepjáték a világ másik felén élőkkel (KÉSZ: a böngészőben a NACHTSTAD, `kvak.gd`; a történet és a játékosok kitaláltak). Volt egy masinaépítős logikai játék is (ez még nincs a játékban).
+- Levelezőtárs, véletlenül holland; angolul írtak egymásnak. Küldött egy CD-t akkori alter zenékkel, és becsúszott egy metál is.
+- Online szerepjáték a világ másik felén élőkkel (KÉSZ: a böngészőben a BLACK HARBOUR, `kvak.gd`; a történet és a játékosok kitaláltak). Volt egy masinaépítős logikai játék is (ez még nincs a játékban).
 
 Ami ebből kitalált: a beszélgetés szövege, anyu és apu mondatai, a holland félreértése a „seegarten” szóval, apu jegyzete. A programok neve és az üzenethang is saját.
 - A kép tényleg a játékos beállításai szerint készül, soronként; ezt küldi el, és ez lesz a háttérkép.
@@ -35,3 +35,10 @@ Ami ebből kitalált: a beszélgetés szövege, anyu és apu mondatai, a holland
 **Kérdés Virágnak:** hol állt a gép (most Bluem szobájában van); mit csináltak a két lánnyal, amíg a felnőttek beszélgettek.
 
 Filmes utalásnál mindenhol: Bluem nem ismeri fel, a többiek igen.
+
+**Virágtól (2026-12-26), a netes emlékek:**
+- A levelezőtárs csak véletlenül holland, angolul beszéltek a KVAK-on és postai levélben is. A netes részből a holland elemek kikerültek, a szerepjáték angol. (A lemezes otthoni gép hollandja maradt, mert az a gép tényleg onnan jött.)
+- Gimis számítástechnika-órán talált érdekes naplókat és a teveklubot (a játékban: NAPLÓK és Lagymatag láma klub).
+- Egy menő, alternatívabb életet élő pesti lány naplóját követte, akinek a címében ott volt a beceneve. Flegma volt. Megalapozta benne a „hogyan kellene élnem és gondolkodnom”-ot, és abból tudta meg, hogy ő sosem lesz menő, és sosem fognak úgy nézni rá, mint a lányra.
+- A játékban a lány kitalált (pötyi, „yours till friday, pötyi”). Bluem beírja neki a hozzászólást, aztán kitörli. Hogy mit gondol, azt a játék nem mondja ki.
+- Akkoriban azt hitte, hogy ez a lány egy divatrajzoló rajzolta világban él: hosszú hajjal, nádszálkarcsún, pasizva a világban, és főleg Budapesten. A játékban ez a kép a naplója mellett (`potyi_rajz`, saját rajz; a rajzoló képei csak hangulatnak szolgáltak, nincsenek lemásolva és bemásolva).

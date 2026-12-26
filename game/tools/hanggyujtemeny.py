@@ -4,12 +4,14 @@ Futtatás a game/ mappából: python3 tools/hanggyujtemeny.py <célmappa>"""
 import numpy as np, wave, shutil, sys, os, tempfile, re
 CEL = sys.argv[1]; os.makedirs(CEL, exist_ok=True)
 HANG = {
+    'havas': 'háttér - havas tévé (körbeér)', 'valcer': 'zene - a gróf keringője (körbeér)', 'sorozat': 'zene - esti sorozat (körbeér)', 'vidra': 'zene - vidramese (körbeér)',
+    'pinty': 'effekt - pinty', 'dorom': 'effekt - dorombolás', 'koppan': 'effekt - seprűnyél a mennyezeten',
     'betu': 'effekt - betű, gépelés', 'csepp': 'háttér - csöpögés', 'csippan': 'effekt - csippanás', 'ding': 'effekt - csengő',
     'dobban': 'effekt - öt lány dobbant', 'eso': 'háttér - eső (körbeér)', 'harsanas': 'effekt - uborkaharsanás', 'kattan': 'effekt - kattanás',
     'lepes': 'effekt - lépés', 'meghajto': 'gép - lemezmeghajtó', 'modem': 'gép - betárcsázás', 'morajlas': 'gép - a varázsló elmerül',
     'motor': 'háttér - régi kocsi motorja (körbeér)', 'ora': 'háttér - falióra (körbeér)', 'plaza': 'háttér - pláza (körbeér)',
     'radio': 'háttér - rádió az autóban (körbeér)', 'uzenet': 'gép - üzenet érkezik', 'zsongas': 'háttér - irodai zsongás (körbeér)',
-    'torna': 'zene - tornaóra 112bpm', 'szolo': 'zene - a szóló', 'cd_alter': 'zene - holland CD, első szám 104bpm', 'cd_metal': 'zene - holland CD, metál 168bpm'}
+    'torna': 'zene - tornaóra 112bpm', 'szolo': 'zene - a szóló', 'cd_alter': 'zene - postán jött CD, első szám 104bpm', 'cd_metal': 'zene - postán jött CD, metál 168bpm'}
 be = {f[:-4] for f in os.listdir('hang') if f.endswith('.wav')}
 assert be == set(HANG), f'nincs neve: {be ^ set(HANG)}'
 def olvas(p):
@@ -48,6 +50,6 @@ def bont(script, szamok, savok):
 def csak(kell, mind): return {m: (kell[m] if m in kell else nem) for m in mind}
 bont('torna_zene', [('torna', 'tornaóra 112bpm')], [('basszus', lambda v: v == .5), ('orgona', lambda v: v == .1), ('dallam', lambda v: v == .26), ('dob', lambda v: v not in (.5, .1, .26))])
 F = ('parna', 'penget', 'harang'); bont('szolo_zene', [('szolo', 'a szóló')], [('párna', csak({'parna': igen}, F)), ('pengetés', csak({'penget': igen}, F)), ('dallam', csak({'harang': igen}, F))])
-F = ('git', 'dob', 'penget', 'basszus'); bont('pc_hangok', [('cd_alter', 'holland CD, első szám 104bpm'), ('cd_metal', 'holland CD, metál 168bpm')],
+F = ('git', 'dob', 'penget', 'basszus'); bont('pc_hangok', [('cd_alter', 'postán jött CD, első szám 104bpm'), ('cd_metal', 'postán jött CD, metál 168bpm')],
     [('dob', csak({'dob': igen}, F)), ('basszus', csak({'basszus': igen}, F)), ('pengetés', csak({'penget': igen}, F)), ('gitár', csak({'git': lambda m, s, torz, nema=False: torz != 3}, F)), ('dallam', csak({'git': lambda m, s, torz, nema=False: torz == 3}, F))])
 print(len(os.listdir(CEL)), 'fájl')

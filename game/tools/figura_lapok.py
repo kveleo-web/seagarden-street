@@ -15,7 +15,7 @@ for nev, kk in adat.items():
         maszik = nev == 'bluem_ovis' and k >= 24
         if max(y for _, y in van) != sor and not maszik: hiba.append((nev, k, 'talp', max(y for _, y in van)))
         if min(min(x, y) for x, y in van) == 0 or max(x for x, _ in van) == m - 1: hiba.append((nev, k, 'levágva'))
-        if 4 <= k < 7 and nev != 'ul': lab.append(min(x for x, y in van if y == sor) + k * kor / 16)
+        if 4 <= k < 7 and not nev.endswith('ul'): lab.append(min(x for x, y in van if y == sor) + k * kor / 16)
         db = 0
         while van:
             db += 1; s = [van.pop()]
@@ -24,6 +24,9 @@ for nev, kk in adat.items():
                 for r in [(x + a, y + b) for a in (-1, 0, 1) for b in (-1, 0, 1)]:
                     if r in van: van.discard(r); s.append(r)
         if db != 1: hiba.append((nev, k, 'darab', db))
+    if nev.endswith('_ul'):
+        ki.save(f'art/haz/{nev}.png')
+        continue
     if nev == 'ul':
         for k in range(n): ki.crop((k * m, 0, k * m + m, m)).save(f'art/kantin/bluem_ul_{k}.png')
         continue
