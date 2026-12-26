@@ -11,9 +11,9 @@ const tr=s=>s.split('|')[+en]??s.split('|')[0],ink='#142133',gold='#ffd08a',pape
 const chapters=['Ecetes uborka|Cucumber salad','A lift|The lift','A vonal másik vége|On the line','Válasz mindenkinek|Reply all','A fény széle|Edge of the light']
 const starts=[0,7,9,14,17]
 let i=0,state={},start=0,now=0,t=0,mx=240,my=140,down=false,focus=0,ops=[],hot=[],seq=0
-let bx=136,bgoal=136,reach=null,prevTime=0;function reset(){journey=[0];atRoom=0;pending=null;zoom=false;slide=null;seenRooms=[];pocket=[];selected='';state={bites:0,opened:[],test:false,story:0,fix:false,shell:0,words:[],ride:0,call:[],to:0,mail:0,steps:[],light:0,voice:0,post:0}}
+let bx=136,bgoal=136,reach=null,prevTime=0;function reset(){meeting=exchange=null;journey=[0];atRoom=0;pending=null;zoom=false;slide=null;seenRooms=[];pocket=[];selected='';state={bites:0,opened:[],test:false,story:0,fix:false,shell:0,words:[],ride:0,call:[],to:0,mail:0,steps:[],light:0,voice:0,post:0}}
 const S=()=>state
-function activate(n){noteUntil=0;free=false;visit=-1;drag=null;walkKey=0;selected='';goalY=walkY=244;let room=keyroom(n);if(!seenRooms.includes(room))seenRooms.push(room);bx=bgoal=n===20?86:n===16?74:n===0?166:150;if(n===2){mist.globalCompositeOperation='source-over';mist.fillStyle='#b8ccccdb';mist.fillRect(0,0,480,270);for(let k=0;k<200;k++){mist.fillStyle='#e9ffff66';mist.fillRect(31*k%480,73*k%270,2,4)}}if(n===10||n===3||n===17){bgoal=bx=n===10?136:n===3?282:242}reach=null;i=n;t=0;start=performance.now();seq++;down=false;focus=0;ui()}
+function activate(n){meeting=exchange=null;noteUntil=0;if(n===17)S().palAt=performance.now();free=false;visit=-1;drag=null;walkKey=0;selected='';goalY=walkY=244;let room=keyroom(n);if(!seenRooms.includes(room))seenRooms.push(room);bx=bgoal=n===20?86:n===16?74:n===0?166:150;if(n===2){mist.globalCompositeOperation='source-over';mist.fillStyle='#b8ccccdb';mist.fillRect(0,0,480,270);for(let k=0;k<200;k++){mist.fillStyle='#e9ffff66';mist.fillRect(31*k%480,73*k%270,2,4)}}if(n===10||n===3||n===17){bgoal=bx=n===10?136:n===3?282:242}reach=null;i=n;t=0;start=performance.now();seq++;down=false;focus=0;ui()}
 function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.floor(x),Math.floor(y),Math.round(w),Math.round(h))}
 const glyph="Aehhhvhh Buppuppu Cefgggfe Dupppppu Evgguggv Fvgguggg Gefgnjje Hhhhvhhh Ie44444e J72222ic Khikokih Lggggggv Mhrllhhh Nhhhpljh Oehhhhhe Puhhuggg Qehhhlie Ruhhukih Sfgge11u Tv444444 Uhhhh hhe Vhhhhha4 Whhhlllh Xhha4ahh Yhha4444 Zv1248gv 0ejlljhe 14c4444e 2eh1248v 3u11e11u 426aiv22 5vggu11u 6egguhhe 7v124888 8ehhehhe 9ehhf11e /1124488 .0000066 ,0000064 ?eh12404 <248g842 >8421248 -000e000".replace('hhhh hhe','hhhh hhe'.replace(' ','')).split(' ')
 const chars=Object.fromEntries(glyph.map(a=>[a[0],a.slice(1)]));chars['’']='4400000';chars['!']='4444404'
@@ -259,8 +259,8 @@ function ui(){document.documentElement.lang=en?'en':'hu';
  if(i===7){line='– Vigyázz, az alja átázott.|“Careful, it’s leaking through the bottom.”';next('Alátartom a tenyerem.|Cup my hand underneath.')}
  if(i===8){line='';next('Vissza a liftbe|Back to the lift')}
  if(i===9){line='– Bluem, átveszed? Németül kéne.|“Bluem, can you take this one? It’s in German.”';next('Halló?|Hallo?')}
- if(i===10&&reach){line=''}else if(i===10){line=s.words.length?['Ingrid   ·   So musst du das aufmachen.','Heidi   ·   Willst du mal riechen?','Ingrid   ·   Willst du mitkommen?'][s.words.at(-1)]:'Ingrid   ·   Möchtest du mal sehen?';['Tok · aufmachen|Case · aufmachen','Tusfürdő · riechen|Soap · riechen','Lovak · mitkommen|Horses · mitkommen'].forEach((q,j)=>{if(!s.words.includes(j)&&s.words.length<2)opt(q,()=>learn(j))});if(s.words.length)next('Utánuk megyek|Follow them')}
- if(i===11){line='Anyu   ·   Na és mit mondtak? |Mum   ·   So what did they say?';opt('Hogy indulnak.|They’re leaving.',()=>{s.ride=0;go(12)});if(s.words.includes(2))opt('Megkérdezem, mehetek-e.|I’ll ask if I can go.',()=>{s.ride=1;go(12)});opt('A lovakat mutatták.|They showed me the horses.',()=>{s.ride=2;go(12)})}
+ if(i===10&&reach){line=''}else if(i===10){line=s.words.length?['Ingrid   ·   So musst du das aufmachen.','Heidi   ·   Willst du mal riechen?','Ingrid   ·   Willst du mitkommen?'][s.words.at(-1)]:s.scentMemory?'Heidi  ·  Wie bei deiner Mama!':'Ingrid   ·   Möchtest du mal sehen?';['Tok · aufmachen|Case · aufmachen','Tusfürdő · riechen|Soap · riechen','Lovak · mitkommen|Horses · mitkommen'].forEach((q,j)=>{if(!s.words.includes(j)&&s.words.length<2)opt(q,()=>learn(j))});if(s.words.length)next('Utánuk megyek|Follow them')}
+ if(i===11){line='Anyu   ·   Na és mit mondtak? |Mum   ·   So what did they say?';opt('Hogy indulnak.|They’re leaving.',()=>{s.ride=0;go(12)});if(s.words.includes(2)||s.crust)opt('Megkérdezem, mehetek-e.|I’ll ask if I can go.',()=>{s.ride=1;go(12)});opt('A lovakat mutatták.|They showed me the horses.',()=>{s.ride=2;go(12)})}
  if(i===12){line=['A fogat után még sokáig száll a por.|The dust hangs in the air long after the cart has gone.','Ute   ·   Auf dem Pony? Na gut.','– A kerítésig eljöhetsz.|“You can come as far as the fence.”'][s.ride];next('– Hallo? Sind Sie noch da?')}
  if(i===13){line='– Können Sie die Datei öffnen?';['Ich','kann','sie','öffnen'].forEach((v,j)=>{if(!s.call.includes(j))opt(v,()=>{s.call.push(j);ui()})});if(s.call.length)opt('←',()=>{s.call.pop();ui()});if(s.call.length===4)next('Kimondom.|Say it.');next('Einen Moment, bitte.')}
  if(i===14){line=s.call.join('')==='0123'?'– Akkor küldd át nekem is.|“Then send it to me too.”':'– Majd írd meg inkább.|“Put it in an email.”';opt(s.to?'Mindenki → Éva|Everyone → Eva':'Éva → Mindenki|Eva → Everyone',()=>{s.to=1-s.to;ui()});opt('Másik mondat|Change wording',()=>{s.mail=(s.mail+1)%3;ui()})}
@@ -274,7 +274,16 @@ function ui(){document.documentElement.lang=en?'en':'hu';
  if(i===22){line=s.attached?'Éva   ·   Megtaláltam a másik képet is. Ahol épp kilépsz a sorból.|Eva   ·   I found the other photo too. The one where you step out of line.':s.post===2?'Éva   ·   Megjött. A negyedik oldalon te vagy?|Eva   ·   Got it. Is that you on page four?':s.post===1?'Éva   ·   Már láttam, mielőtt visszahívtad.|Eva   ·   I saw it before you recalled it.':'Éva   ·   Itt hagytam a székedet.|Eva   ·   I left your chair here.';next('Leülök.|Sit down.')}
  if(i===23){line=s.light===3?'– Szabad ez a szék?|“Is this seat taken?”':'– Elvihetem?|“Can I take it?”';opt('Ülj ide.|Sit here.',()=>{s.stay=true;go(24)});next('Persze.|Sure.')}
  if(i===24){line=s.stay?(s.voice===2?'Egy darabig csak a villa koccan.|For a while, just the sound of forks.':s.shell?'– Nekünk is volt ilyen kagylónk.|“We used to have a shell like that.”':'– Azt a négy lépést még egyszer megmutatod?|“Can you show me those four steps again?”'):'– Köszi. Csak a széket viszem.|“Thanks. I just need the chair.”';opt('Hétfő|Monday',()=>{reset();go(0)})}
- 
+
+ if(i===6&&s.lid&&!s.story)line='Anyu  ·  A kupakot még mindig szorongatod?|Mum  ·  Still holding that lid?'
+ if(i===10&&!s.words.length&&s.crust)line='Ingrid  ·  Brot fürs Pony? Komm mit!'
+ if(i===11&&s.invited&&s.crust)line='Anyu  ·  Na menj, Ingrid már vár.|Mum  ·  Go on, Ingrid’s waiting.'
+ if(i===12&&s.crust)line='Ute  ·  Gib ihm das Brot. Ganz vorsichtig.'
+ if(i===16&&s.duet&&s.steps.length===4)line='– Akkor melletted. Balról.|“Beside you, then. On the left.”'
+ if(i===19&&s.saved&&s.voice!==2)line='– A melletted ülő lány a következő mondatot is tudja.|The girl next to you knows the next line too.'
+ if(i===22&&s.duet)line='Éva  ·  A másik lány is itt dolgozik. Ráismernék.|Eva  ·  The other girl works here too. I’d recognise her.'
+ if(i===23&&(s.lunch||s.coffee))line=s.coffee?'Éva  ·  Most én hoztam a kávét. Leülhetek?|Eva  ·  Coffee’s on me today. Can I sit here?':'Éva  ·  Ideígértem magam. Még szabad?|Eva  ·  I said I’d join you. Still free?'
+
  $('line').textContent=tr(line);ops=a;$('choices').replaceChildren(...a.map(([name,fn])=>{let b=document.createElement('button');b.textContent=tr(name);b.onclick=fn;return b}));instructions()
 }
 function approach(x,fn){bgoal=x;reach=fn;ui()}
@@ -321,27 +330,27 @@ function draw(ms){
  for(let j=0;j<20;j++){let v=(now/45+j*43)%60+94;box(8+j*17+sin(now/560+j)*5,v,2,1,j%2?'#f4af64':'#c56339')}
  for(let y=0;y<35;y++){let a=sin(y+now/900)*4;box(214+a,215+y,50-y*.45,1,'#73aba329')}
  }
- if(i===0){hot.push({x:160,y:118,w:180,h:110,fn:()=>ops[0][1]()});if(!s.bites){box(158,6,164,43,'#122031cb');txt('SEA GARDEN',240,26,paper,19);txt('A másik szék|The other chair',240,42,gold,9)}}
+ if(i===0){hot.push({x:160,y:118,w:180,h:110,fn:()=>ops[0][1]()});if(!s.bites&&now>=noteUntil){box(158,6,164,43,'#122031cb');txt('SEA GARDEN',240,26,paper,19);txt('A másik szék|The other chair',240,42,gold,9)}}
  if(i===24){box(0,0,480,270,'#15263755');txt('HÉTFŐ   12.08|MONDAY   12.08',240,46,gold,12)}
  }else if(i===1){
  paintRoom(4);g.globalAlpha=clamp((t-800)/1300,0,1);bg('szelvedo');if(t>2250&&pending==null&&!slide)go(2)
  }else if(i===2){bg('szelvedo');rain()}
  else if(i===3||i===4){
  bg('flida_bolt');let x=i===4?30+age*90:32
- person('or',x,253,false,i===4&&age<1);person('anyu',317,252,true);person('bluem_ovis',282,253,true,false,48)
+ person('bluem_ovis',282,253,true,false,48)
  if(i===4)light(x,123,65,136,'#19213777')
  else{box(78,66,280,113,'#191933ef');box(81,69,274,107,'#724853')
  for(let j=0;j<3;j++){let x=108+j*84;art('flida_tegelyek',[0,112,168][j],0,56,56,x,90,56,56);if(s.opened.includes(j)){box(x+7,111,43,11,'#724853');box(x+10,121,35,3,j===1?'#fff5cd':'#ceb294');box(x+5,95,36,6,gold);if(j===1)txt('TEST…',x+28,164,gold,9)}zone(x,80,56,88,()=>jar(j))}}
  }else if(i===5||i===6){
- if(i===5){bg('ovi_terem');for(let j=0;j<3;j++)person('ovis_'+['a','b','c'][j],265+j*28,243,true,false,48);person('bluem_ovis',207,244,false,false,48)
- for(let j=0;j<3;j++){let x=281+46*j,y=128+j%2*14;box(x-24,y-12,47,19,'#fff4ce');txt(['ŐR|GUARD','LOPÁS|THEFT','TI?|YOU?'][j],x,y,ink,9)}}
- else{bg('otthon_konyha');bg('szocreal_konyha');light(295,170,75,92,'#ffb45330');person('anyu',339,258,true);person('bluem_ovis',236,258,false,false,48);box(72,40,336,55,'#281d2d88');txt(['A kupak.|The lid.','Azt hitte, lopunk.|He thought we were stealing.','Mi…|We…'][s.story],240,73,paper,14)}
+ if(i===5){bg('ovi_terem');person('bluem_ovis',207,244,false,false,48)
+}
+ else{bg('otthon_konyha');bg('szocreal_konyha');light(295,170,75,92,'#ffb45330');person('bluem_ovis',236,258,false,false,48);box(72,40,336,55,'#281d2d88');txt(['A kupak.|The lid.','Azt hitte, lopunk.|He thought we were stealing.','Mi…|We…'][s.story],240,73,paper,14)}
  }else if(i===7){
- bg('lift');for(let j=0;j<6;j++)person(j===2?'bluem_felnott':'kollega',140+j*36,209,j%2);box(227,164,34,13,paper);box(229,161,29,6,'#b26535');for(let j=0;j<4;j++)box(232+j*7,164-(t/75+j*6)%33,2,6,'#fff4c658')
+ bg('lift');for(let j=0;j<4;j++)person(j===2?'bluem_felnott':'kollega',140+j*36,209,j%2);box(227,164,34,13,paper);box(229,161,29,6,'#b26535');for(let j=0;j<4;j++)box(232+j*7,164-(t/75+j*6)%33,2,6,'#fff4c658')
  zone(180,120,100,80,()=>go(8))
  }else if(i===8){
  bg('halasbode');for(let n=0;n<40;n++)box(40+n*31%255+sin(n+now/700)*6,144+n*5%39,6,1,'#ffe0ab99')
- person('nagyi_nyar',75,229);person('papa_nyar',264,229,true);person('bluem_ovis',148+age*32,217,false,age<1,48)
+
 
  }else if(i===9||i===13||i===14||i===15||i===22){
  desk();let label=i===9?'+49   89   21 07':i===13?'ÖFFNEN':i===22?'17.02  ·  1':s.to?'AN   ALLE':'AN   ÉVA'
@@ -349,9 +358,9 @@ function draw(ms){
  if(i===9){for(let j=0;j<8;j++)box(192+j*29,159+sin(j+now/100)*10,20,3,'#8dc1bf');zone(171,100,246,112,()=>go(10))}
  if(i===13){txt(s.call.map(k=>['Ich','kann','sie','öffnen'][k]).join(' ')+(Math.floor(t/470)%2?'_':''),293,164,paper,12);txt(s.words.includes(0)?'aufmachen  =  öffnen':s.ride===1?'mitkommen':s.ride===2?'Pferde':'…',290,199,'#91b3c9')}
  if(i===14||i===15){let msg=[s.fix?'Rosszul mondtam. Megnyílik.|I was wrong. It opens.':s.story===1?'Azt hittem, már elküldtem.|I thought I sent it.':s.story===2?'Mi…|We…':'Nincs rajta a fájl neve.|There’s no filename.','Sajnos fogalmam sincs.|I’m afraid I have no idea.','Csatolom.|Attached.'][s.mail];txt(msg,294,156,paper,11);txt(i===15?'✓':'↗',393,196,gold,17);if(i===15){let n=s.to?7:1;for(let j=0;j<n;j++)if(t>j*180)person('kollega',154+j*41,86,j%2);box(135,64,345,20,'#37354a')}}
- if(i===22){for(let j=0;j<4;j++)dancer(210+j*54,192,48,(s.steps[j]??j)*2+.2,j===3&&s.light===3?gold:'#728194');if(s.shell)box(444,220,8,4,gold)}
+ if(i===22){for(let j=0;j<4;j++)dancer(210+j*54,192,48,(s.steps[j]??j)*2+.2,j===3&&s.light===3?gold:'#728194');if(s.portrait&&s.attached){box(116,131,62,69,paper);box(119,134,56,60,'#5395a2');sprite(1,0,148,191,56)}if(s.shell)box(444,220,8,4,gold)}
  }else if(i===10||i===11){
- bg('nyaralo');person('bluem_nyar_nagy',bx,251,bgoal<bx||bx<120,bx!==bgoal,96);person('ingrid_nagy',244+(i===11?age*98:0),230,true,i===11,96);person('heidi_nagy',301,246,true,false,96)
+ bg('nyaralo')
  if(i===10){art('nyaralo_targyak',s.words.includes(0)?226:0,0,210,145,332,135,81,56);for(let j=0;j<3;j++)art('nyaralo_targyak',j*64,150,51,120,3+j*13,91,13,34)
  zone(325,124,95,72,()=>learn(0));zone(0,40,52,120,()=>learn(1));zone(77,42,81,110,()=>learn(2));s.words.forEach((v,j)=>txt(['aufmachen','riechen','mitkommen'][v],143+j*116,25,gold,12))}
  else person('anyu',66,252)
@@ -372,11 +381,11 @@ function draw(ms){
  if(i<20){if(s.screen||i>17)box(72,47,257,140,'#ded1ad');if(s.curtain||i>17)box(377,28,67,132,'#39243e')
  if(i===17){person('bluem_ovis',bx,238,bgoal<bx,bx!==bgoal,48,1.4);zone(61,14,276,174,()=>approach(112,()=>{s.screen=true;ui()}));zone(360,12,105,181,()=>approach(388,()=>{s.curtain=true;ui()}))}
  if(i>=18){box(73,48,255,138,'#354152');dancer(189,175,114,Math.sin(t/560),ink);if(i===19)txt(['Engedj be.|Let me in.','Majd én.|I’ll do it.','Pszt.|Shh.'][s.voice],196,175,gold)}
- for(let j=0;j<9;j++)person(j%2?'ovis_a':'ovis_b',73+38*j,247,false,false,48);bg('tabor_szekek_0')
+ for(let j=0;j<8;j++)if(j!==2&&j!==3)person(j%2?'ovis_a':'ovis_b',73+38*j,247,false,false,48);bg('tabor_szekek_0')
  }else{box(0,0,480,270,'#0e1221cd');light(222,0,80,223,'#ffc58656');box(141,222,162,3,gold)
  let p=now/910;dancer(244,178,132,p,ink)
  if(i===20){dancer(221,224,93,p,'#ffe3bd');}
- else{let echo=s.steps[Math.floor(t/1500)%4]??1;dancer(205,224,53+Math.min(47,t/120),p-.75+(echo-1)*.92,'#df9f80');if(t>6200){box(0,0,480,270,'#151826cc');dancer(244,178,132,p,'#292438')}}
+ else{if(s.duet)sprite(2,Math.floor((p+.3)*2)%6,296,226,91,true);let echo=s.steps[Math.floor(t/1500)%4]??1;dancer(205,224,53+Math.min(47,t/120),p-.75+(echo-1)*.92,'#df9f80');if(t>6200){box(0,0,480,270,'#151826cc');dancer(244,178,132,p,'#292438')}}
  }}
  if(i===15)paperPlane(354+Math.min(156,t*.08),182-66*sin(Math.min(1,t/2100)*2),-.4)
  if(i===16){let f=Math.min(1,t/2500);paperPlane(12+f*360,53+f*f*198-26*sin(f*6),f<1?.6*sin(f*8):0)}
@@ -386,7 +395,7 @@ function draw(ms){
  for(let j=0;j<14;j++){box(j,0,1,270,'#11162809');box(479-j,0,1,270,'#11162809')}
  if(i===5||i===10||i===16||i===8){let year=i===5?'1988':i===8?'1987':i===10?'BALATON':'PRÓBA|REHEARSAL';box(9,8,66,15,'#142133be');txt(year,42,19,paper,8)}
  }
- if(!free)overlay();walkArt();markers();if(now<noteUntil){box(96,18,288,19,'#052330e0');txt(stamp,240,31,gold)}g.restore();cv.style.cursor=hot.some(a=>mx>=a.x&&mx<a.x+a.w&&my>=a.y&&my<a.y+a.h)?'pointer':'default'
+ if(!free)overlay();walkArt();markers();showExchange();if(now<noteUntil){box(65,18,350,19,'#052330e0');txt(stamp,240,31,gold)}g.restore();cv.style.cursor=locals.some(near)||hot.some(a=>mx>=a.x&&mx<a.x+a.w&&my>=a.y&&my<a.y+a.h)?'pointer':'default'
  requestAnimationFrame(draw)
 }
 function point(e){let r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*480/r.width;my=(e.clientY-r.top)*270/r.height}
@@ -428,7 +437,7 @@ function overlay(){
  if(i===3&&drag?.lid!=null)box(116+drag.lid*84,clamp(my,53,107),40,8,gold)
  if(i===10){box(85,59,57,51,ink);box(87,61,53,47,paper);box(89,63,49,43,'#ba8264');path([[101,103],[111,78],[128,88]],ink,11);box(107,67,5,14,ink);box(116,76,2,2,gold)
  }
- if(i===13){for(let j=0;j<4;j++){let v=chips[j];if(s.call.includes(v))continue;let x=74+j*108,y=242;if(drag?.chip===v){x=mx;y=my}box(x-42,y-12,84,24,paper);txt(words[v],x,y+4,ink,12)}}
+ if(i===13){if(s.help){box(139,65,202,26,paper);txt("Ich kann sie öffnen.",240,82,ink)}for(let j=0;j<4;j++){let v=chips[j];if(s.call.includes(v))continue;let x=74+j*108,y=242;if(drag?.chip===v){x=mx;y=my}box(x-42,y-12,84,24,paper);txt(words[v],x,y+4,ink,12)}}
  if(i===16&&drag)path(drag.trace,gold,2)
  if(i===17){if(!s.screen){let y=drag?.screen?clamp(my,30,188):39;box(70,30,259,y-30,paper);box(70,y,259,6,ink);box(180,y,22,6,gold);}
  if(!s.curtain){let x=drag?.curtain?clamp(mx,360,465):460;box(x,20,480-x,159,'#6a3245');}}
@@ -477,7 +486,7 @@ onkeydown=e=>{
  if(e.target.matches('select'))return
  if(e.key==='Escape'){selected='';if(closeView()&&i!==1)leaveDetail();else bar();return}
  if(['ArrowLeft','ArrowRight','a','A','d','D'].includes(e.key)){e.preventDefault();walkKey=['ArrowLeft','a','A'].includes(e.key)?-1:1;return}
- if(e.key.toLowerCase()==='e'){if(free&&special(i)&&pending===null&&atRoom===journey.length-1){mx=i===2?287:220;my=i===0?183:150;edgeInput();return}let a=things.find(([k,n,x])=>!S()['took'+k]&&roomNo()===n&&Math.abs(x-bx)<32)
+ if(e.key.toLowerCase()==='e'){if(reach||slide)return;let npc=locals.find(p=>Math.abs(p.x-bx)<42);if(npc&&!selected){greet(npc);return}if(free&&special(i)&&pending===null&&atRoom===journey.length-1){mx=i===2?287:220;my=i===0?183:150;edgeInput();return}let a=things.find(([k,n,x])=>!S()['took'+k]&&roomNo()===n&&Math.abs(x-bx)<32)
  mx=a?a[2]:bx;my=a?a[3]:walkY;if(!interact()&&i===10){let k=[352,55,113].findIndex(x=>Math.abs(x-bx)<35);if(k>=0)learn(k)}}
  if(!free&&i===12&&['ArrowUp','ArrowDown'].includes(e.key)){S().distance=(S().distance||0)+5;if(S().distance>=100)go(13)}
 }
@@ -583,15 +592,15 @@ function wide(){
  if(r===0){chair(266,203);box(194,188,66,6,gold);box(222,194,5,31,ink)}
 }
 function closeView(){return !free&&(i===1||i===2||i===0&&S().bites||[9,13,14,15,22].includes(i))}
-function walkArt(){
+function walkArt(){ locals=[];
  if(free&&!(i===4&&atRoom===journey.length-1)&&!(i===8&&atRoom===journey.length-1))wide()
  if(closeView())return
  let r=roomNo(),s=S()
- if(r===0&&i!==1){
- let u=(now/50)%680-100
- if(u>-40&&u<500){
- sprite(3,1,u,203,65,false,false,true);box(u+5,180,27,2,'#763a42');box(u+15,173,7,7,paper);box(u+22,174,3,4,gold)
- }}
+ cast(r,s)
+
+
+
+
  if(r===9){
  for(let q=0;q<3;q++){let x=55+q*141;box(x,181,14,3,paper);box(x+1,179,12,2,gold);box(x+6,170,7,9,'#932e45')}
  }
@@ -606,6 +615,12 @@ function walkArt(){
  if(!free&&i===16&&!walking){sprite(2,[1,2,3][s.steps.at(-1)]||0,bx,walkY,80,face<0)}
  else sprite(child?1:0,walking?[1,2,3,4][Math.floor(now/125)%4]:0,bx,walkY,h,face<0)
  if(s.music&&r===17)for(let k=0;k<4;k++)box(421+k*7,208-(now/55+k*11)%38,3,3,gold)
+ if(r===16&&s.duet&&s.steps.length) sprite(2,[1,2,3][s.steps.at(-1)],bx>100?bx-49:bx+49,walkY,80,face<0)
+ if(r===12&&s.keyHint&&!s.tookkey)box(80,190+Math.round(3*Math.sin(now/220)),4,4,gold)
+ if(r===12&&s.fed)held('bread',122+(s.distance||0)*2.65,186)
+ if(r===10&&s.portrait&&!s.tookpic){box(181,173,30,4,gold);box(182,175,3,7,gold)}
+ if(r===17&&s.saved)held('ball',184,230)
+
 }
 function bar(){
  $('bag').replaceChildren()
@@ -638,7 +653,7 @@ function interact(){
  if(closeView())return false
  let hit=things.find(([k,n,x,y])=>n===r&&!s['took'+k]&&Math.hypot(mx-x,my-y)<21)
  if(hit){let [k,n,x,y,label]=hit;ground(x,y,()=>{s['took'+k]=true;pocket.push(k);message(label);bar()});return true}
- if(free){ground(mx,my);return true}
+ let npc=locals.find(near);if(npc){greet(npc);return true}if(free){ground(mx,my);return true}
  return false
 }
 function stroll(dt){
@@ -679,7 +694,7 @@ function cross(dir){
  if(!canGo(dir)||slide||closeView())return
  let from=roomNo(),to=journey[atRoom+dir]??keyroom(pending)
  slide={dir,from,to,time:performance.now()}
- drag=null;reach=null;selected='';$('choices').hidden=true
+ meeting=exchange=null;drag=null;reach=null;selected='';$('choices').hidden=true
 }
 function passage(){
  let {dir,from,to,time}=slide,f=clamp((now-time)/520,0,1),p=Math.round(480*f)
@@ -728,5 +743,89 @@ function edgeInput(){
  }
  return false
 }
+let locals=[],meeting=null,exchange=null
+function cast(r,s){
+ if(!free&&(i===1||i>=20&&i!==23)||closeView())return
+ function actor(id,c,a,b,y,prop,line,act,k=1){
+  let t=((now-(s.pauses?.[id]||0))/1000+c*.83+a*.02)%(6+2*Math.abs(b-a)/31),d=Math.abs(b-a)/31
+  let back=t>d+3,walk=back?t<2*d+3:t<d
+  let x=Math.round(a+(b-a)*clamp(back?1-(t-d-3)/d:t/d,0,1))
+  let left=back?b>a:a>b; if(id==="friend"&&s.pal&&!s.curtain){x=Math.round(145+256*clamp((now-s.palAt)/2500,0,1));walk=true;left=false}
+  if(meeting?.id===id||exchange?.id===id){x=(meeting?.id===id?meeting:exchange).x;walk=false;left=bx<x}
+  else if(!walk)left=x>240
+  let p={id,x,y,line,act,prop,h:Math.round(78*k)}
+  locals.push(p)
+  g.save();g.translate(x,y);g.scale(k,k);g.translate(-x,-y)
+  sprite(3,c,x,y,70,left,false,walk)
+  let u=x+(left?-14:14),v=y-35+(walk?0:Math.round(4*Math.sin(now/330)))
+  if(prop==='ball'){u+=Math.round(10*Math.sin(now/350));v=y-6-Math.abs(Math.round(31*Math.cos(now/350)))}
+  if(prop==='broom'){path([[u-6,v-13],[u+6,y-5]],gold,3);box(u,y-7,16,6,'#cf8551')}
+  else if(prop==='dance'){path([[x-12,v],[x-24,v-16+10*Math.sin(now/300)]],paper,4);box(x-26,v-20+10*Math.sin(now/300),5,5,gold)}
+  else if(exchange?.id!==id)held(prop,u,v)
+  g.restore()
+  if(near(p)&&!selected){box(x-8,y-p.h-15,17,10,ink);for(let n=-1;n<=1;n++)box(x+n*4,y-p.h-11,2,2,gold)}
+ }
+ if(r===0){
+ if(i<23&&(!s.coffee||exchange?.id==='coffee'))actor('coffee',1,42,207,212,'cup','– Kettőt adott a gép. Ez a tiéd.|“Two came out. This one’s yours.”',()=>s.coffee=true)
+ else if(i>=23&&s.coffee){box(187,182,32,4,ink);held('cup',192,176);held('cup',213,176)}
+ }
+ if(r===3){
+ actor('guard',2,43,142,234,'card','– Ezt a csíkot a kékbe mártsd.|“Dip this strip in the blue one.”',()=>{s.test=true;if(!s.tookcap){s.tookcap=true;pocket.push('cap')}})
+ actor('mum',1,290,361,250,'jar','– Tartsd egy kicsit, jó?|“Hold this a second?”',()=>s.lid=true)
+ }
+ if(r===5){
+ actor('ball',4,118,242,242,'ball','– Ide! Még egyszer!|“Here! Again!”',()=>s.pal=true,.72)
+ actor('paper',3,300,406,240,'sun','– Ezt Ingridnek rajzoltam.|“I drew this for Ingrid.”',()=>{if(!s.tooksun){pocket.push('sun');s.tooksun=true}},.74)
+ }
+ if(r===6)actor('home',1,246,390,247,'jar',s.lid?'– Ja, nálad a kupak!|“Oh, you have the lid!”':'– Megszagolod?|“Want a sniff?”',()=>s.scentMemory=true)
+ if(r===7)actor('lift',0,300,365,222,'card','Éva  ·  Fogom az ajtót.|Eva  ·  I’ll hold the door.',()=>s.help=true)
+ if(r===8){
+ actor('gran',1,52,148,229,'bread','– A csücskét tedd el a póninak.|“Save the crust for the pony.”',()=>s.crust=true)
+ actor('gramps',5,218,285,229,'camera','– Nézz ide! Jó, már pisloghatsz.|“Look here! Okay, you can blink.”',()=>s.portrait=true)
+ }
+ if(r===9){
+ actor('eva',0,62,149,222,'card',i<13?'Éva  ·  Felírom, hogy mondják.|Eva  ·  I’ll write it down.': 'Éva  ·  Ebédnél találkozunk?|Eva  ·  Lunch later?',()=>{if(i<13)s.help=true;else s.lunch=true})
+ actor('clean',5,308,362,243,'broom','– A szekrény kulcsa? A karámnál.|“Cabinet key? By the paddock.”',()=>s.keyHint=true)
+ }
+ if(r===10){
+ actor('ingrid',3,214,278,228,'bread',s.crust?'Ingrid  ·  Fürs Pony? Komm mit!':'Ingrid  ·  Kommst du mit?',()=>{if(!s.words.includes(2))s.words.push(2);s.invited=true},.88)
+ actor('heidi',4,306,410,253,'jar','Heidi  ·  Riech mal!',()=>{if(!s.words.includes(1))s.words.push(1)},.88)
+ }
+ if(r===12&&!s.fed)actor('ute',3,300,414,218,'bread','Ute  ·  Ganz flach, die Hand.',()=>s.fed=true)
+ if(r===16&&(!s.duet||!s.steps.length))actor('partner',4,48,124,224,'dance','– Jó, akkor melléd állok.|“Okay, I’ll stand beside you.”',()=>s.duet=true,.92)
+ if(r===17){
+ if(!free&&i===17&&s.pal&&s.palAt&&now-s.palAt>2600&&!s.curtain){s.curtain=true;ui();message('– Innen már jó? |“Better now?”')}
+ actor('friend',4,s.pal?145:92,s.pal?403:202,245,'ball','– Hagyok neked helyet.|“I’ll save you a seat.”',()=>s.saved=true,.72)
+ }
+}
+function held(k,x,y){
+ if(k==='cup'){box(x-7,y-5,14,12,paper);box(x-5,y-4,10,3,'#793e39');box(x+7,y-3,3,7,gold)}
+ if(k==='ball'){oval(x,y,7,7,'#ed573f');box(x-5,y-2,11,3,paper)}
+ if(k==='jar'){box(x-6,y-4,12,10,'#70c9d4');box(x-7,y-6,14,4,paper)}
+ if(k==='card'){box(x-9,y-6,18,12,paper);box(x-7,y-3,11,2,ink);box(x-7,y+1,7,2,ink)}
+ if(k==='camera'){box(x-10,y-6,20,13,ink);oval(x,y,5,5,paper);oval(x,y,3,3,ink)}
+ if(k==='bread'){oval(x,y,10,5,'#bc633a');box(x-6,y-4,12,4,gold)}
+ if(k==='sun')icon('sun',x,y)
+}
+function near(p){return Math.abs(mx-p.x)<19&&my>p.y-p.h&&my<p.y+4}
+function greet(p){
+ meeting=p;p.since=performance.now()
+ let where=clamp(p.x+(bx<p.x?-38:38),24,454)
+ ground(where,p.y,()=>{
+  face=p.x>bx?1:-1
+  suspendActor(p);p.act();message(p.line);exchange={...p,time:performance.now()};meeting=null;ui()
+ })
+}
+function showExchange(){
+ if(!exchange)return
+ let f=(now-exchange.time)/1050
+ if(f>=1){exchange=null;return}
+ let {x,y,prop}=exchange
+ if(prop==='ball')f=1-Math.abs(1-2*f)
+ held(prop,Math.round(x+(bx-x)*f),Math.round(y-30+(prop==="ball"?25:-9)*Math.sin(f*Math.PI)))
+}
+
+function suspendActor(p){let pauses=S().pauses??={};pauses[p.id]=(pauses[p.id]||0)+performance.now()-p.since+1050}
+
 reset();go(0);requestAnimationFrame(draw)
 </script></html>
