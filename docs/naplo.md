@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — A padlásszoba megtelik babákkal
+
+**Mit:** A ház harmadik része új: a kopogás kikerült. Bluem megkapja a kész padlásszobát, lerakja az ágyról a babákat, de évről évre több lesz; a végén bőrönddel elmegy.
+**Miért:** Virág: a szobát neki szánták, de anyu telerakta a babagyűjteményével, és sosem lakott ott. A kopogást én találtam ki, és ellentmondott ennek.
+**Nyom:** `haz.gd` (`_kesobb`, `_agynal`, `_elmegy`), `art/haz/haz_babak.png` (Pixelwright: `haz_babak`), `szovegek.gd`.
+**Ellenőrzés:** Géppel végigfut, böngészőben megnézve.
+
 ## 2026-12-26 — A ház; a netes részből kikerül a holland
 
 **Mit:**

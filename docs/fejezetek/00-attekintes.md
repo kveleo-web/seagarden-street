@@ -7,7 +7,7 @@ Minden fejezetnek van saját lapja. Új fejezet lapja a rajz előtt készül el,
 | 1. | `01-ovi-1988.md` | étkező, este a pláza | autó, határ, FLIDA, ovi, konyha | játszható |
 | Intermezzo | `02-intermezzo-halasbode-1987.md` | lift, folyosó | halasbódé, homokvár | játszható |
 | 2. | `03-nyaralo-es-pusztafahrt.md` | német telefon, a hívás | nyaraló, Pusztafahrt | játszható |
-| 2–3. között | `07-otletek-haromszintes-haz.md` | nincs | a ház, 1988-tól a kész padlásig | játszható |
+| 2–3. között | `07-otletek-haromszintes-haz.md` | nincs | a ház, 1988-tól az elköltözésig | játszható |
 | 3. | `05-tancora.md` | a levél | az óra, a szóló | a közepéig játszható |
 | később | `04-otletek-kirakat.md` | – | az utca, karikatúrák | ötlet |
 

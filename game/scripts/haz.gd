@@ -1,7 +1,7 @@
 extends Jelenet
 # A ház: hosszmetszet, két nappali, két tévé, egy antenna (Virág, 2026-12-26; docs/fejezetek/07-otletek-haromszintes-haz.md).
 # 1. péntek este: Bluem a padláson forgatja a rudat; amelyik szinten tiszta a kép, a másikon havazik. 2. hétvége nappal.
-# 3. évekkel később: a padlás kész szoba, kopogás a födémen át. A lépcsőház egyetlen út (UT), Bluem azon jár.
+# 3. évekkel később: elkészül a Bluemnek szánt padlásszoba, aztán megtelik anyu babáival; Bluem sosem lakik ott, elköltözik. A lépcsőház egyetlen út (UT), Bluem azon jár.
 
 const UT := [Vector2(404, 256), Vector2(80, 256), Vector2(146, 189), Vector2(402, 189), Vector2(336, 117), Vector2(118, 117)]
 const PADLO := [256.0, 189.0, 117.0]
@@ -14,6 +14,7 @@ const VIDRA := [20, 21, 22, 23, 24, 25]
 
 var nappal := false          # próbához: a hétvégétől
 var osszeall := false        # próbához: Bluem már a rúdnál áll
+var indul := false          # próbához: az utolsó évtől
 var evek := false            # próbához: a kész padlástól
 var _resz := 1
 var _bl: AnimatedSprite2D
@@ -60,12 +61,13 @@ var _parazs := 0.0
 var _fedo: ColorRect
 var _kam: Camera2D
 var _sepru := 0.0
-var _kop := 0
-var _kopido := 0.0
-var _lab := 0.0
-var _hallgat := false
+var _babak: Array = []       # [{p: talp, k: melyik, agy: az ágyon ül-e, hova, t: mozdul, l: pislog}]
+var _babatex: Texture2D = load("res://art/haz/haz_babak.png")
+var _kor := 0
+var _lerakott := 0
+var _borond := Vector2(-99, -99)
+var _bpislog := 0.0
 signal _allj_fel
-signal _kopogott(n)
 
 func _ready() -> void:
 	super._ready()
@@ -93,6 +95,7 @@ func _ready() -> void:
 			l.append(p)
 		_szol(_hos[i], "havas", 0.94 + i * 0.1)
 	Rajz.uj(self, -8, _hatul_rajz)
+	Rajz.uj(self, 1, _baba_rajz)
 	Rajz.uj(self, 3, _elol_rajz)
 	Rajz.uj(self, 7, _fent_rajz)
 	var f := ColorRect.new()
@@ -115,7 +118,7 @@ func _ready() -> void:
 	_fedo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(_fedo)
 	Rajz.uj(ui, 5, _pont_rajz)
-	_resz = 3 if evek else 2 if nappal else 1
+	_resz = 3 if evek or indul else 2 if nappal else 1
 	_forog()
 
 func _leul(nev: String, x: float, talp: float) -> Sprite2D:
@@ -201,13 +204,10 @@ func _process(dt: float) -> void:
 	_kabat = maxf(0.0, _kabat - dt)
 	_parazs = maxf(0.0, _parazs - dt)
 	_sepru = maxf(0.0, _sepru - dt)
-	_lab = maxf(0.0, _lab - dt)
-	if _kop > 0:
-		_kopido -= dt
-		if _kopido <= 0.0:
-			var n := _kop
-			_kop = 0
-			_kopogott.emit(n)
+	_bpislog = maxf(0.0, _bpislog - dt)
+	for b in _babak:
+		b.l = maxf(0.0, b.l - dt)
+		b.p = b.p.move_toward(b.hova, 150.0 * dt)
 	if absf(_kutya.cel - _kutya.x) > 1.0:
 		_kutya.bal = _kutya.cel < _kutya.x
 		_kutya.x = move_toward(_kutya.x, _kutya.cel, 95.0 * dt)
@@ -297,13 +297,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			_enged()
 		return
 	if _ul:
-		if _resz == 3 and not _hallgat and (ok or katt):
-			get_viewport().set_input_as_handled()
-			_kop += 1
-			_kopido = 0.75
-			_lab = 0.12
-			Beall.hang("koppan", -8.0, 1.35)
-		elif _resz != 3 and (ok or katt or e.is_action_pressed("vissza")):
+		if _resz != 3 and (ok or katt or e.is_action_pressed("vissza")):
 			get_viewport().set_input_as_handled()
 			_allj_fel.emit()
 		return
@@ -613,7 +607,7 @@ func _elol_rajz(r: Rajz) -> void:
 	elif _resz == 2:
 		k = 7 + int(_t * 5.0) % 2
 	_allat(r, k, Vector2(_kutya.x, 268), _kutya.bal)
-	if _sepru > 0.0 or _kopogos:
+	if _sepru > 0.0:
 		var y := 197.0 if _sepru > 0.06 else 200.0
 		r.p(273, y, 2, 42, Color("b09c70"))
 		r.p(273, y, 1, 42, Color("cdbb8c"))
@@ -621,7 +615,6 @@ func _elol_rajz(r: Rajz) -> void:
 		if _sepru > 0.06:
 			for q in [[268, 198], [279, 199], [271, 202]]:
 				r.p(q[0], q[1], 1, 1, Color("e8e2d4"))
-var _kopogos := false        # papa kezében van a seprű
 
 func _fent_rajz(r: Rajz) -> void:
 	# a terítő csipkéje a képernyő elé lóg
@@ -661,6 +654,8 @@ func _uj_bluem(nev: String, szint: int, x: float) -> void:
 	_s = _itt(szint, x)
 
 func _forog() -> void:
+	if _resz == 3:
+		_fedo.color.a = 1.0
 	if _resz == 1:
 		await _pentek()
 		await _sotet(true)
@@ -761,10 +756,62 @@ func _hetvege() -> void:
 	allj(_bl)
 	sugo("")
 
+# anyu babái: honnan nézik, ki mikor kerül fel. [x, talp, az ágyon ül-e]
+const HELYEK := [[262, 107, 1], [274, 106, 1], [286, 106, 1],
+	[256, 108, 1], [294, 107, 1], [132, 104, 0], [205, 92, 0], [114, 98, 0], [188, 82, 0], [220, 117, 0], [156, 117, 0],
+	[197, 82, 0], [232, 117, 0], [98, 117, 0], [86, 117, 0], [112, 117, 0], [126, 117, 0], [143, 117, 0], [168, 117, 0], [244, 117, 0],
+	[268, 111, 1], [280, 111, 1], [257, 117, 0], [271, 117, 0], [287, 117, 0], [300, 117, 0], [313, 117, 0], [324, 117, 0]]
+const HANY := [3, 11, 28]
+
+func _baba_rajz(r: Rajz) -> void:
+	for b in _babak:
+		var z := 1 if b.l > 0.0 or _bpislog > 0.0 else 0
+		r.draw_texture_rect_region(_babatex, Rect2((b.p - Vector2(7, 19)).round(), Vector2(14, 20)), Rect2((b.k * 2 + z) * 14, 0, 14, 20))
+	var b0 := _borond
+	if _bl and _borond.x < -90.0 and _kor == 3:
+		b0 = _bl.position + Vector2(-7, -13)
+	if b0.x > -90.0:
+		r.p(b0.x - 8, b0.y - 12, 16, 12, Color("7a3a2c"))
+		r.p(b0.x - 8, b0.y - 12, 16, 1, Color("a85a42"))
+		r.p(b0.x + 5, b0.y - 11, 3, 11, Color("5c2820"))
+		for x in [-5, 3]:
+			r.p(b0.x + x, b0.y - 12, 2, 12, Color("c8a05a"))
+		r.p(b0.x - 3, b0.y - 14, 6, 1, Color("3a2420"))
+		r.p(b0.x - 3, b0.y - 14, 1, 2, Color("3a2420"))
+		r.p(b0.x + 2, b0.y - 14, 1, 2, Color("3a2420"))
+
+func _babakat(kor: int) -> void:
+	_babak = []
+	for i in HANY[kor]:
+		var h: Array = HELYEK[i]
+		_babak.append({"p": Vector2(h[0], h[1]), "hova": Vector2(h[0], h[1]), "k": (i * 5 + 2) % 8, "agy": h[2] == 1, "l": 0.0})
+
+# az ágynál: egyenként lerakja a babákat; ha üres, leül. A végén már nincs hová tenni őket.
+func _agynal() -> void:
+	var agyon := _babak.filter(func(b): return b.agy)
+	if _kor == 2:
+		agyon[randi() % agyon.size()].l = 0.35
+		Beall.hang("kattan", -20.0, 1.6)
+		return
+	if agyon.is_empty():
+		_ul = true
+		_bl.visible = false
+		_ulo = _leul("bluem_kamasz", 276, 119)
+		_ulo.z_index = 2
+		return
+	var b: Dictionary = agyon[-1]
+	b.agy = false
+	b.l = 0.4
+	b.hova = Vector2(318 - _lerakott * 11, 117)
+	_lerakott += 1
+	_bl.play("nyul")
+	Beall.hang("lepes", -16.0, 1.3)
+	await var_(0.45)
+	if _bl:
+		allj(_bl)
+
 func _kesobb() -> void:
 	_szabad = false
-	_hallgat = true
-	_ult = 0
 	_haz.region_rect.position.x = 480.0
 	_eg.region_rect.position.x = 0.0
 	_szint = Vector3(0.62, 0.62, 0.72)
@@ -774,62 +821,87 @@ func _kesobb() -> void:
 	_szol(_hangs[1], "sorozat", 0.92)
 	_szol(_hangs[0], "valcer")
 	_macska.hol = Vector2(304, 106)
-	_kutya.x = 34.0
-	_kutya.cel = 34.0
-	_kutya.bal = false
-	_uj_bluem("bluem_kamasz", 1, 380)
-	_dolgok = []
-	_dolog(2, 280, Rect2(250, 98, 60, 20), _matrac)
-	_dolog(1, 150, Rect2(118, 150, 24, 28), _csiripel)
-	_dolog(1, 394, Rect2(394, 160, 18, 16), _telefon)
-	_dolog(0, 364, Rect2(350, 202, 28, 54), _kalyha)
-	_dolog(0, 392, Rect2(382, 214, 32, 22), _simogat2)
-	if _fedo.color.a > 0.0:
-		await _sotet(false, 1.6)
-	_szabad = true
-	sugo("sug_haz")
-	while not _ul:
-		await get_tree().process_frame
-	_kopogos = true
-	_csalad.papa.frame = 2
-	for kor in 3:
-		sugo("sug_kopog")
-		_hallgat = false
-		var n: int = await _kopogott
-		_hallgat = true
-		sugo("")
-		await var_(0.9)
-		if kor == 1:
-			await _szolal("apu_", "haz_k1", 1.5)
-		elif kor == 2:
-			await _szolal("anyu", "haz_k2", 1.6)
-		await _kopog(mini(n, 9), -13.0)
-		await var_(0.8)
-	# lefekszenek: előbb lent, aztán fent
-	_kopogos = false
-	_csalad.papa.frame = 0
+	_kutya = {"x": 34.0, "cel": 34.0, "bal": false}
+	for kor in range(2 if indul else 0, 3):
+		_kor = kor
+		_lerakott = 0
+		_babakat(kor)
+		_uj_bluem("bluem_kamasz", 1, 380)
+		_dolgok = []
+		_dolog(2, 280, Rect2(250, 90, 60, 28), _agynal)
+		_dolog(1, 150, Rect2(118, 150, 24, 28), _csiripel)
+		_dolog(1, 394, Rect2(394, 160, 18, 16), _telefon)
+		_dolog(0, 364, Rect2(350, 202, 28, 54), _kalyha)
+		_dolog(0, 392, Rect2(382, 214, 32, 22), _simogat2)
+		var kesz := {"b": false}
+		if kor == 2:
+			_borond = Vector2(104, 257)
+			_dolog(0, 104, Rect2(92, 240, 24, 18), func(): kesz.b = true)
+		await _sotet(false, 1.2)
+		_szabad = true
+		sugo("sug_haz")
+		if kor == 0:
+			await _szolal("anyu", "haz_b1", 1.5)
+			while not _ul:
+				await get_tree().process_frame
+			await get_tree().create_timer(3.2, false).timeout
+		elif kor == 1:
+			while _lerakott < 2:
+				await get_tree().process_frame
+			await _szolal("anyu", "haz_b2", 1.7)
+			var t := 0.0
+			while t < 7.0 and not _ul:
+				t += get_process_delta_time()
+				await get_tree().process_frame
+			if _ul:
+				await get_tree().create_timer(2.4, false).timeout
+		else:
+			while not kesz.b:
+				await get_tree().process_frame
+		if kor < 2:
+			_szabad = false
+			sugo("")
+			allj(_bl)
+			await _sotet(true, 1.0)
+			if _ulo:
+				_ulo.queue_free()
+				_ulo = null
+			_ul = false
+	await _elmegy()
+
+# kilép az ajtón, a kertben balra el; Argosz a kapuig kíséri. Fent égve marad a lámpa.
+func _elmegy() -> void:
+	_szabad = false
+	sugo("")
+	_kor = 3
+	_borond = Vector2(-99, -99)
+	allj(_bl)
+	await _szolal("nagy", "haz_b3", 1.5)
+	await _szolal("papa", "haz_b4", 1.5)
+	await setal(_bl, 80, 40)
+	var tw := create_tween()
+	tw.tween_property(_bl, "modulate:a", 0.0, 0.35)
+	await tw.finished
+	_kor = 4
+	Beall.hang("dobban", -16.0, 0.8)
+	await var_(0.7)
+	_kutya.cel = 14.0
+	_bl.position = Vector2(46, 262)
+	_bl.modulate.a = 1.0
+	_kor = 3
+	await setal(_bl, -30, 34)
+	_kor = 4
+	_bl.visible = false
+	_kutya.bal = true
 	for i in 2:
-		await var_(1.6)
+		await var_(1.4)
 		Beall.hang("kattan", -14.0, 0.7)
-		var tw := create_tween()
+		tw = create_tween()
 		tw.tween_method(func(v): _tvbe[i] = v, 1.0, 0.0, 0.25)
 		tw.parallel().tween_property(self, "_szint:x" if i == 0 else "_szint:y", 0.05, 0.5)
 		await tw.finished
 		for k in ["papa", "nagy"] if i == 0 else ["apu_", "anyu"]:
 			_csalad[k].visible = false
-	create_tween().tween_property(self, "_szint:z", 0.3, 2.0)
-	await var_(1.2)
-	sugo("sug_kopog")
-	_hallgat = false
-	await _kopogott
-	_hallgat = true
-	sugo("")
-	await get_tree().create_timer(3.4, false).timeout
-	Beall.hang("koppan", -19.0, 0.9)
 	await get_tree().create_timer(2.6, false).timeout
-
-func _matrac() -> void:
-	_ul = true
-	_bl.visible = false
-	_ulo = _leul("bluem_kamasz", 276, 119)
-	_ulo.z_index = 2
+	_bpislog = 0.16      # egyszerre pislognak
+	await get_tree().create_timer(2.8, false).timeout
