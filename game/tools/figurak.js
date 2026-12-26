@@ -68,6 +68,7 @@ ALAK.anyu_oreg_ul = { ...ALAK.anyu_ul, h: SZURKE, k: R('am', 0, 1, 2, 3), gorny:
 ALAK.apu_oreg = { ...ALAK.apu_nyar, h: SZURKE, k: R('ut', 0, 0, 1, 2), rov: 0, gorny: 4.6, mag: .99, has: 3, d: 13.6 };
 ALAK.apu_oreg_ul = { ...ALAK.apu_oreg, ul: 1 };
 // a nyitott iroda (scripts/asztal.gd)
+ALAK.bluem_int_ul = { ...ALAK.bluem_felnott_ul, int: 1 };      // ülve integet a lámpának
 ALAK.kollega_ul = { ...ALAK.kollega, ul: 1 };
 ALAK.gondnok = { haj: 'fiu', h: SZURKE, k: R('lsky', 0, 1, 2, 3), n: R('lsky', 0, 0, 1, 2), c: R('csizma', 0, 1, 2), v: 13.6, d: 12.8, c_: 12.4, has: 2.4, alja: 38, bajusz: 1, gorny: 2 };
 ALAK.vezeto = { haj: 'bob', h: BARNA, k: R('kod', 0, 1, 2, 4), n: R('belso', 0, 0, 1, 2), c: R('kruha', 0, 1, 2), v: 11.4, d: 9, c_: 11.6, alja: 37, t: .94, mag: 1.01 };
@@ -188,7 +189,7 @@ function kep(A, F) {
   if (!walk && !A.ul) { po = [-.05, .08]; pf = [0, .1]; }
   if (F >= 18 && F < 24 && !A.ul && !A.dem) { const r = [.12, .4, .72, .95, 1, 1][F - 18]; po = [mix(-.05, 1.05, r), mix(.08, 1.45, r)]; }
   if (F >= 24 && !A.dem) { const t = (F - 24) / 4 * 2 * PI; po = [.42 + .07 * Math.sin(t), 1.28 + .16 * Math.cos(t)]; pf = [.3 - .06 * Math.sin(t), 1.2 - .12 * Math.cos(t)]; }
-  if (A.ul) { pf = [.4, 1.5]; po = [[.35, 1.45], [.5, 2.05], [.75, 2.75]][F]; }
+  if (A.ul) { pf = [.4, 1.5]; po = (A.int ? [[2.3, 2.75], [2.35, 3.05], [2.3, 3.35]] : [[.35, 1.45], [.5, 2.05], [.75, 2.75]])[F]; }
   if (A.telefon && F < 18) po = [.5, 2.75];      // a fülén a telefon
   if (A.keret) { po = [.42, 1.15]; pf = [.6, 1.3]; }      // mindkét keze a kereten
   leg(p + .5, 1); leg(p, 0);

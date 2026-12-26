@@ -54,7 +54,7 @@ func _ready() -> void:
 					n.csendes = true
 				elif p[1] == "nemkoszont":
 					n.koszont = false
-				elif p[1] in ["fogat", "vissza", "gyorsan", "evek", "patkos", "tuzes", "halas", "nappal", "osszeall", "indul", "ejjel", "masodik", "harmadik", "babaval", "hatul", "allomas"]:
+				elif p[1] in ["fogat", "vissza", "gyorsan", "evek", "patkos", "tuzes", "halas", "nappal", "osszeall", "indul", "ejjel", "masodik", "harmadik", "babaval", "hatul", "allomas", "bent", "targyalo", "este"]:
 					n.set(p[1], true)
 				elif p[1] in ["naplok", "lama", "macska", "ora"]:
 					n.lap = p[1]
@@ -118,17 +118,30 @@ func _indit() -> void:
 			await _jelenet(_uj("haz"))
 			await _tanc()
 			_vege()
+		8:
+			await _jelenet(_uj("hivas"))
+			await _jelenet(_uj("lakas"))
+			_vege()
+		9:
+			await _jelenet(_uj("lakas"))
+			_vege()
 		7:
 			await _jelenet(_uj("vonat"))
 			await _jelenet(_uj("hazateres"))
 			await _jelenet(_uj("asztal"))
+			await _jelenet(_uj("hivas"))
+			await _jelenet(_uj("lakas"))
 			_vege()
 		6:
 			await _jelenet(_uj("asztal"))
+			await _jelenet(_uj("hivas"))
+			await _jelenet(_uj("lakas"))
 			_vege()
 		5:
 			await _jelenet(_uj("hazateres"))
 			await _jelenet(_uj("asztal"))
+			await _jelenet(_uj("hivas"))
+			await _jelenet(_uj("lakas"))
 			_vege()
 		3:
 			await _tanc(_menu.jelenet)
@@ -260,6 +273,8 @@ func _tanc(innen := 0) -> void:
 	await _jelenet(_uj("vonat"))
 	await _jelenet(_uj("hazateres"))
 	await _jelenet(_uj("asztal"))
+	await _jelenet(_uj("hivas"))
+	await _jelenet(_uj("lakas"))
 
 func _uj(nev: String) -> Node:
 	var n := Node2D.new()

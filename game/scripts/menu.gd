@@ -42,8 +42,8 @@ func _epit() -> void:
 				_tetelek.append("kilepes")
 			_y0 = 206
 		"fejezetek":
-			_tetelek = ["fejezet1", "fejezet2", "haz", "fejezet3", "vonat", "hazateres", "asztal", "vissza"]
-			_y0 = 136
+			_tetelek = ["fejezet1", "fejezet2", "haz", "fejezet3", "vonat", "hazateres", "asztal", "hivas", "lakas", "vissza"]
+			_y0 = 108
 		"jelenetek":
 			_tetelek = JELENETEK + ["vissza"]
 			_y0 = 136
@@ -156,6 +156,12 @@ func _valaszt() -> void:
 		"hazateres":
 			honnan = 5
 			inditas.emit()
+		"hivas":
+			honnan = 8
+			inditas.emit()
+		"lakas":
+			honnan = 9
+			inditas.emit()
 		"vonat":
 			honnan = 7
 			inditas.emit()
@@ -184,6 +190,8 @@ func _vissza_beall() -> void:
 func _draw() -> void:
 	if mod == "szunet" or (mod == "beall" and _elozo == "szunet"):
 		draw_rect(Rect2(0, 0, 480, 270), Color(0.04, 0.04, 0.07, 0.72))
+	if mod == "fejezetek":      # tíz sor az autó fölött: sötétebb háttér kell mögé
+		draw_rect(Rect2(0, 0, 480, 270), Color(0.03, 0.04, 0.08, 0.6))
 	if mod in ["cim", "fejezetek", "jelenetek"]:
 		var cim := "Sea Garden"
 		var w := Iras.szeles(cim, 3)
