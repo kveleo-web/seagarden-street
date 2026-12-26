@@ -475,7 +475,11 @@ func _csomagok(r: Rajz) -> void:
 	for q in [[2, 46, 0], [9, 96, 1], [15, 200, 0], [2, 300, 1], [9, 342, 0], [2, 596, 1], [12, 646, 0], [9, 846, 1], [2, 896, 0]]:
 		r.draw_texture_rect_region(KACAT, Rect2(q[1] - 12, 57 - 24 - (z if q[2] == 0 else 0.0), 24, 24), Rect2(q[0] * 24, 0, 24, 24))
 	for x in ABLAK:      # a csomagtartó elülső csöve a csomagok előtt
-		r.p(x - 2, 56, 100, 1, Color("b2b2bc"))
+		for i in range(1, 96, 5):
+			r.p(x + i, 48, 1, 10, Color("9a928a"))
+		for a in [-5, 49]:
+			r.p(x + a + 3, 45, 46, 1, Color("ece6d8"))
+			r.p(x + a + 3, 46, 46, 1, Color("d8d0c2"))
 	for i in _ablak:      # letolt ablak: a felső tábla az alsó előtt
 		var v: float = _ablak[i]
 		if v > 0.0:

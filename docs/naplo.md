@@ -12,7 +12,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 - Az iroda részletesebb; a házban, aki a tévé előtt megy el, már nem kerül a képernyő mögé.
 **Miért:** Virág kérte: 0–24 telefon, vonatos kaland, bővülő menekülések, hiteles vonatbelső, 31 éves kortól Terrence-szel járnak haza, az új részek érjék utol a régieket.
 **Nyom:** `art/vonat/vonat.png`, `telefon_aru.png` (Pixelwright: `vonat`, `telefon_aru`); figurák: `bluem_26`, `kalauz`, `terrence`. Próba: `#vonat`, `#vonat=hatul`, `#vonat=allomas`.
-**Ellenőrzés:** robot mindkét vonatágat, a hazatérést, az irodát és a házat végigjátszotta; böngészőben megnézve. A vonatbelső fejből, a jellegzetes részletek alapján készült, fotóval nincs összevetve. Kontroller, telefon, hang nincs kipróbálva.
+**Ellenőrzés:** robot mindkét vonatágat, a hazatérést, az irodát és a házat végigjátszotta; böngészőben megnézve. A vonatbelső ugyanilyen korú magyar személykocsi két fotója alapján (Wikimedia Commons) újrarajzolva: sötétzöld-fekete műbőr, krém csővázak és csomagtartó, okker ajtó, pergő festékű ablakkeret, pára; függöny nincs. Kontroller, telefon, hang nincs kipróbálva.
 
 ## 2026-12-26 — Hétfő: az asztal; otthon egyre rövidebb időre
 
