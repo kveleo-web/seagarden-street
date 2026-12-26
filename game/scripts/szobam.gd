@@ -1,0 +1,356 @@
+class_name Szobam
+extends Jelenet
+# Bluem szobája az emeleten (Virág, 2026-12-26): bezárkózva titkos gondolatok, de a többiek azt szeretik, ha nyitva az ajtó.
+# Csukott ajtónál a gondolat megnő a falon; nyitottnál nem jön. Mindig benyit valaki, és nyitva hagyja. Bluem előbb hallja a
+# lépteket, és látja a lábakat az ajtó alatt: ha időben abbahagyja, nem kérdeznek semmit. Szöveg nem magyarázza.
+
+const TALP := 122.0
+const LAP := [2, 4, 3]                 # napló: a város; magnó: az utca; ablak: a tengerkert
+const HONNAN := [Vector2(46, 92), Vector2(154, 76), Vector2(108, 50)]
+const HOL := [46.0, 152.0, 108.0]
+const JON := [9.5, 8.0, 7.0, 6.5]      # ennyivel a becsukás után érkeznek
+const KIK := [["anyu", "szob_v1"], ["papa_nyar", "szob_v2"], ["apu_nyar", "szob_v3"], ["anyu", "szob_v4"], ["nagyi_nyar", "szob_v5"]]
+
+var ejjel := false                     # próbához: az estétől
+var _bl: AnimatedSprite2D
+var _tex: Texture2D = load("res://art/haz/szobam.png")
+var _alom: Sprite2D
+var _arny: AnimatedSprite2D
+var _ajto := 0.0                       # 0 nyitva, 1 csukva
+var _ajtocel := 0.0
+var _gond := -1
+var _tov := [0.0, 0.0, 0.0]
+var _kesz_ := [false, false, false]
+var _tart_ := 0.0
+var _csukva := 0.0
+var _hanyadik := 0
+var _latogat := false
+var _vendeg: AnimatedSprite2D
+var _ul_: Sprite2D
+var _t := 0.0
+var _lepes := 0.0
+var _alma := false
+var _paplan := false
+var _lampa := 0.0
+var _fedo: ColorRect
+var _ej: ColorRect
+signal _mind
+signal _elbujt
+
+func _ready() -> void:
+	super._ready()
+	for d in [[0, -10], [1, -4]]:
+		var s := hatter(_tex, 1, d[1])
+		s.region_enabled = true
+		s.region_rect = Rect2(d[0] * 240, 0, 240, 135)
+	_alom = hatter(_tex, 1, -9)
+	_alom.region_enabled = true
+	_alom.region_rect = Rect2(480, 0, 240, 108)
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/gondolat.gdshader")
+	_alom.material = m
+	Rajz.uj(self, -8, _alom_rajz)
+	_arny = AnimatedSprite2D.new()     # az árnyéka, amilyennek képzeli
+	_arny.sprite_frames = load(ALAK.felnott[0])
+	_arny.animation = "walk"
+	_arny.scale = Vector2(1.5, 1.5)
+	_arny.offset = Vector2(0, -29)
+	_arny.modulate = Color(0.0, 0.0, 0.0, 0.0)
+	_arny.z_index = -7
+	add_child(_arny)
+	Rajz.uj(self, -6, _ajto_rajz)
+	Rajz.uj(self, 3, _elol_rajz)
+	_ej = ColorRect.new()
+	_ej.color = Color(0.05, 0.05, 0.14, 0.0)
+	_ej.size = Vector2(240, 135)
+	_ej.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ej.z_index = 5
+	add_child(_ej)
+	Rajz.uj(self, 6, _feny_rajz)
+	var k := Camera2D.new()
+	k.zoom = Vector2(2, 2)
+	k.position = Vector2(120, 67.5)
+	add_child(k)
+	k.make_current()
+	_fedo = ColorRect.new()
+	_fedo.color = Color(0.03, 0.03, 0.05)
+	_fedo.size = Vector2(480, 270)
+	_fedo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(_fedo)
+	_bl = figura("bluem_kamasz", 206, TALP, true)
+	_bl.z_index = 2
+	_menet()
+
+func _sotet(be: bool, t := 1.0) -> void:
+	var tw := create_tween()
+	tw.tween_property(_fedo, "color:a", 1.0 if be else 0.0, t)
+	await tw.finished
+
+func _menet() -> void:
+	if not ejjel:
+		targy(196, 226, _ajtonal, Rect2(194, 32, 36, 78), Vector2(200, 72))
+		targy(28, 64, _ir.bind(0), Rect2(8, 74, 76, 44), Vector2(46, 94))
+		targy(92, 124, _ir.bind(2), Rect2(86, 20, 44, 52), Vector2(108, 34))
+		targy(138, 170, _ir.bind(1), Rect2(140, 64, 44, 24), Vector2(154, 68))
+		await _sotet(false, 1.0)
+		await setal(_bl, 176, 34)
+		iranyit(_bl, 20, 222, 44)
+		sugo("sug_szobam")
+		await _mind
+		while _latogat or _gond >= 0:
+			await get_tree().process_frame
+		elenged()
+		sugo("")
+		await _sotet(true, 1.2)
+	# este: az ajtó nyitva, a folyosóról besüt a fény
+	helyek.clear()
+	_ajtocel = 0.0
+	_ajto = 0.0
+	_ej.color.a = 0.66
+	_lampa = 1.0
+	_bl.position = Vector2(150, TALP)
+	targy(28, 70, func(): _elbujt.emit(), Rect2(8, 74, 76, 44), Vector2(46, 94))
+	await _sotet(false, 1.2)
+	await _szol("anyu", "szob_ej", 1.6)
+	iranyit(_bl, 20, 222, 40)
+	sugo("sug_szobam")
+	await _elbujt
+	elenged()
+	sugo("")
+	_bl.visible = false
+	_paplan = true
+	Beall.hang("lepes", -18.0, 0.7)
+	await var_(1.2)
+	for i in 3:
+		await _kis_alom(i, 3.0)
+		if i == 1:      # valaki elmegy az ajtó előtt, megáll, továbbmegy
+			var a := figura("anyu", 236, 107, true)
+			a.z_index = -9
+			a.modulate = Color(0.12, 0.1, 0.2)
+			await setal(a, 211, 24)
+			await get_tree().create_timer(1.8, false).timeout
+			await setal(a, 184, 24)
+			a.queue_free()
+			await var_(1.0)
+	await _sotet(true, 1.6)
+	Beall.hatterhang("", 0, true)
+	vege.emit(true)
+
+func _kis_alom(i: int, t: float) -> void:
+	_alom.region_rect.position.x = LAP[i] * 240
+	_alom.material.set_shader_parameter("innen", Vector2(54, 84))
+	_gond = -1
+	var tw := create_tween()
+	tw.tween_method(func(v): _alom.material.set_shader_parameter("be", v), 0.0, 0.36, 1.2)
+	tw.tween_interval(t)
+	tw.tween_method(func(v): _alom.material.set_shader_parameter("be", v), 0.36, 0.0, 0.25)
+	_lampa = 2.0
+	await tw.finished
+	_lampa = 1.0
+
+# --- az ajtó ---
+func _ajtonal() -> void:
+	if _latogat:
+		return
+	_ajtocel = 1.0 - _ajtocel
+	_csukva = 0.0
+	Beall.hang("dobban" if _ajtocel > 0.5 else "kattan", -16.0, 0.9)
+	_bl.play("nyul")
+	await var_(0.45)
+	allj(_bl)
+
+func _benyit() -> void:
+	_latogat = true
+	var k: Array = KIK[_hanyadik % KIK.size()]
+	var rajtakap := _gond >= 0
+	_hanyadik += 1
+	_abba()
+	_ajtocel = 0.0
+	_ajto = 0.6
+	Beall.hang("kattan", -10.0, 0.7)
+	_vendeg = figura(k[0], 211, 107, true)
+	_vendeg.z_index = -9
+	_bl.flip_h = false
+	await var_(0.7)
+	if rajtakap:
+		await _mondja(_vendeg, "szob_mit")
+		await _mondja(_bl, "szob_semmit")
+	if k[0] == "papa_nyar":
+		_alma = true
+	await _mondja(_vendeg, k[1])
+	await setal(_vendeg, 184, 26)
+	_vendeg.queue_free()
+	_vendeg = null
+	_latogat = false
+	if _kesz_.min():
+		_mind.emit()
+
+func _mondja(f: Node2D, kulcs: String) -> void:
+	await mond(f, kulcs, {"auto": 1.2})
+
+func _szol(_ki: String, kulcs: String, auto: float) -> void:
+	await mond(null, kulcs, {"hol": Vector2(422, 80), "auto": auto})
+
+# --- a gondolatok ---
+func _ir(i: int) -> void:
+	if _latogat:
+		return
+	_gond = i
+	_tart_ = 0.0
+	_alom.region_rect.position.x = LAP[i] * 240
+	_alom.material.set_shader_parameter("innen", HONNAN[i])
+	_bl.position.x = HOL[i]
+	if i == 0:
+		_bl.visible = false
+		_ul_ = Sprite2D.new()
+		_ul_.texture = load("res://art/haz/bluem_kamasz_ul.png")
+		_ul_.hframes = 3
+		_ul_.position = Vector2(44, TALP)
+		_ul_.offset = Vector2(0, -29)
+		_ul_.z_index = 2
+		add_child(_ul_)
+	elif i == 1:
+		_bl.play("nyul")
+		Beall.hatterhang("radio", -20.0, true)
+	else:
+		_bl.flip_h = false
+	sugo("sug_szobam2")
+	await get_tree().process_frame
+	while _gond >= 0:      # amíg abba nem hagyja, vagy be nem nyitnak
+		await get_tree().process_frame
+
+func _abba() -> void:
+	if _gond < 0:
+		return
+	if _gond == 1:
+		Beall.hatterhang("", 0, true)
+	if _ul_:
+		_ul_.queue_free()
+		_ul_ = null
+	_bl.visible = true
+	allj(_bl)
+	_gond = -1
+	sugo("sug_szobam")
+
+func _unhandled_input(e: InputEvent) -> void:
+	if _gond >= 0:
+		if e.is_action_pressed("ok") or e.is_action_pressed("vissza") or e.is_action_pressed("balra") or e.is_action_pressed("jobbra") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
+			get_viewport().set_input_as_handled()
+			_abba()
+		return
+	super._unhandled_input(e)
+
+func _process(dt: float) -> void:
+	super._process(dt)
+	_t += dt
+	_ajto = move_toward(_ajto, _ajtocel, dt * 3.2)
+	if _paplan or ejjel or _ej.color.a > 0.0:
+		return
+	var zart := _ajto > 0.95
+	if zart and not _latogat:
+		_csukva += dt
+		var hatra: float = JON[mini(_hanyadik, JON.size() - 1)] - _csukva
+		if hatra < 2.6:
+			_lepes -= dt
+			if _lepes <= 0.0:
+				_lepes = 0.42
+				if hatra > 0.7:
+					Beall.hang("lepes", -20.0 + (2.6 - hatra) * 4.0, 0.75)
+		if hatra <= 0.0:
+			_benyit()
+	# a gondolat
+	for i in 3:
+		if i == _gond:
+			_tov[i] = move_toward(_tov[i], 1.0 if zart else 0.13, dt / (5.0 if _tov[i] < 1.0 and zart else 1.2))
+			if _tov[i] >= 1.0:
+				_tart_ += dt
+				if _tart_ > 1.6 and not _kesz_[i]:
+					_kesz_[i] = true
+	var b: float = _alom.material.get_shader_parameter("be") if _alom.material.get_shader_parameter("be") != null else 0.0
+	if _gond >= 0:
+		b = move_toward(b, _tov[_gond], dt * 1.4)
+	else:
+		b = move_toward(b, 0.0, dt * 5.0)
+		for i in 3:      # ami egyszer megvolt, gyorsabban visszajön
+			_tov[i] = minf(_tov[i], 0.6)
+	_alom.material.set_shader_parameter("be", b)
+	var utca: bool = _alom.region_rect.position.x == LAP[1] * 240.0
+	_arny.modulate = Color(0.1, 0.06, 0.13, clampf((b - 0.6) * 3.0, 0.0, 1.0) if utca else 0.0)
+	var ut := fposmod(_t * 26.0, 300.0) - 30.0
+	_arny.position = Vector2(ut, 106)
+	_arny.frame = int(fposmod(ut / 48.0, 1.0) * 16.0) % 16
+
+# --- rajz ---
+func _alom_rajz(r: Rajz) -> void:
+	var b: Variant = _alom.material.get_shader_parameter("be")
+	if b == null or b < 0.75:
+		return
+	var a := clampf((b - 0.75) * 5.0, 0.0, 1.0)
+	match int(_alom.region_rect.position.x / 240.0):
+		2:      # sárga villamos a hídon
+			var x := fposmod(_t * 22.0, 320.0) - 50.0
+			for k in 2:
+				r.p(x + k * 19, 80, 18, 8, Color("f6b85a") * Color(1, 1, 1, a))
+				for q in 4:
+					r.p(x + k * 19 + 2 + q * 4, 81, 3, 3, Color("fff0b8") * Color(1, 1, 1, a))
+		3:      # buborékok
+			for i in 9:
+				var y := 100.0 - fposmod(_t * (9.0 + i) + i * 23.0, 100.0)
+				r.p(18 + i * 25 + sin(_t + i) * 3.0, y, 2, 2, Color(0.78, 0.95, 0.9, a * 0.8))
+
+func _ajto_rajz(r: Rajz) -> void:
+	# a tok és a folyosó a gondolat elé kerül; a látogató e mögött áll
+	if _vendeg == null:
+		r.draw_texture_rect_region(_tex, Rect2(192, 30, 38, 78), Rect2(192, 30, 38, 78))
+	else:
+		r.draw_texture_rect_region(_tex, Rect2(192, 30, 4, 78), Rect2(192, 30, 4, 78))
+		r.draw_texture_rect_region(_tex, Rect2(226, 30, 4, 78), Rect2(226, 30, 4, 78))
+		r.draw_texture_rect_region(_tex, Rect2(192, 30, 38, 4), Rect2(192, 30, 38, 4))
+	var w := roundf(lerpf(4.0, 30.0, _ajto))
+	var x := 226.0 - w      # jobbra nyílik
+	r.p(x, 34, w, 73, Color("ece6da"))
+	r.p(x, 34, 1, 73, Color("c8c0b4"))
+	if w > 12:
+		for y in [40, 74]:
+			r.p(x + 4, y, w - 8, 26, Color("d4ccc0"))
+			r.p(x + 5, y + 1, w - 9, 25, Color("e2dace"))
+	r.p(x + 2, 70, 2, 3, Color("c8a05a"))
+	if _ajto > 0.95:      # fény az ajtó alatt, és aki épp odaért
+		r.p(196, 106, 30, 2, Color("f6d890"))
+		var hatra: float = JON[mini(_hanyadik, JON.size() - 1)] - _csukva
+		if hatra < 2.2:
+			var lx: float = lerpf(207.0, 192.0, clampf((hatra - 0.6) / 1.6, 0.0, 1.0))
+			for q in [0, 7]:
+				if lx + q >= 196:
+					r.p(lx + q, 106, 5, 2, Color("3a2420"))
+
+func _elol_rajz(r: Rajz) -> void:
+	if _alma:
+		r.p(166, 80, 5, 4, Color("c23446"))
+		r.p(167, 79, 3, 1, Color("c23446"))
+		r.p(168, 78, 1, 1, Color("4a2e1e"))
+		r.p(167, 80, 1, 1, Color("f0a0a0"))
+	if _ul_ and _gond == 0:      # a füzet az ölében
+		r.p(54, 100, 10, 2, Color("fffbe8"))
+		r.p(54, 102, 10, 1, Color("a8386e"))
+		r.p(60 + sin(_t * 9.0) * 2.0, 97, 1, 4, Color("26406a"))
+	if _paplan:
+		for d in [[30, 92, 42, 14], [35, 88, 32, 5], [41, 85, 20, 4]]:
+			r.p(d[0], d[1], d[2], d[3], Color("c23446"))
+		r.p(41, 85, 20, 1, Color("dc5868"))
+		r.p(35, 88, 6, 1, Color("dc5868"))
+		for x in [38, 52, 62]:
+			r.p(x, 95, 5, 5, Color("f6eeb0"))
+
+func _feny_rajz(r: Rajz) -> void:
+	if _lampa <= 0.0:
+		return
+	r.draw_colored_polygon(PackedVector2Array([Vector2(196, 107), Vector2(226, 107), Vector2(206, 135), Vector2(128, 135)]), Color(1.0, 0.86, 0.5, 0.2))
+	r.draw_texture_rect_region(_tex, Rect2(196, 34, 26, 73), Rect2(196, 34, 26, 73), Color(1, 1, 1, 0.0 if _paplan and _van_valaki() else 0.75))
+	if _lampa > 1.5:      # zseblámpa a paplan alatt
+		var f := 0.9 + 0.1 * sin(_t * 5.0)
+		for d in [[36, 91, 30, 13, 0.3], [40, 88, 22, 14, 0.35], [45, 90, 12, 10, 0.4]]:
+			r.p(d[0], d[1], d[2], d[3], Color(1.0, 0.78, 0.4, d[4] * f))
+
+func _van_valaki() -> bool:
+	return _figurak.size() > 1

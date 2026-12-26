@@ -42,7 +42,7 @@ func _epit() -> void:
 				_tetelek.append("kilepes")
 			_y0 = 206
 		"fejezetek":
-			_tetelek = ["fejezet1", "fejezet2", "haz", "fejezet3", "vissza"]
+			_tetelek = ["fejezet1", "fejezet2", "haz", "fejezet3", "hazateres", "vissza"]
 			_y0 = 178
 		"jelenetek":
 			_tetelek = JELENETEK + ["vissza"]
@@ -152,6 +152,9 @@ func _valaszt() -> void:
 			inditas.emit()
 		"haz":
 			honnan = 4
+			inditas.emit()
+		"hazateres":
+			honnan = 5
 			inditas.emit()
 		"folytatas": folytatas.emit()
 		"fomenu": fomenu.emit()

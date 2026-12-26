@@ -22,7 +22,7 @@ const ALAK = {
   kollega:{ haj: 'bozont', h: BARNA, k: R('osz', 0, 1, 2, 3), n: FN, c: R('belso', 0, 2, 3), v: 13.4, d: 11.6, c_: 11.6, alja: 38, mag: 1.03, gorny: 2.6 },
   apu_nyar:{ haj: 'fiu', h: BARNA, k: R('eg', 0, 1, 2, 3), n: R('sarga', 0, 0, 1, 2), c: R('ules', 0, 1, 2), v: 14, d: 12.2, c_: 12, alja: 39, rov: 1, mag: 1.04, t: 1.06 },
   papa_nyar:{ haj: 'kalap', h: SZURKE, sap: R('ules', 0, 1, 2, 3), k: R('khaj', 0, 1, 2, 3), n: R('ut', 0, 0, 1, 2), c: R('ules', 0, 1, 2), v: 13.2, d: 13.4, c_: 12.4, has: 3, alja: 39, rov: 1, gorny: 3.4, mag: .97, rogy: 1 },
-  nagyi_nyar:{ haj: 'goendor', h: SZURKE, k: R('lsky', 0, 1, 2, 3), n: [SOT, ...R('kbor', 0, 1, 2)], c: R('ules', 0, 1, 2), v: 13.2, d: 14, c_: 15.2, alja: 18, bo: 1.2, rov: 1, gorny: 4, mag: .92, has: 2, rogy: 1.2 },
+  nagyi_nyar:{ haj: 'goendor', h: SZURKE, k: R('lsky', 0, 1, 2, 3), n: [SOT, ...R('kbor', 0, 1, 2)], c: R('ules', 0, 1, 2), v: 14.8, d: 16.4, c_: 17.4, alja: 18, bo: 1.2, rov: 1, gorny: 4, mag: .92, has: 2.8, t: 1.06, rogy: 1.2 },
   anyu_nyar:{ haj: 'bob', h: SZOKE, k: R('viz', 2, 3, 4, 5), n: [SOT, ...R('kbor', 0, 1, 2)], c: R('kod', 0, 2, 4), v: 11.4, d: 9, c_: 12, alja: 23, bo: 1.6, rov: 1 },
   bluem_ovis:{ kid: 1, maszik: 1, haj: 'copf', h: SZOKE, k: R('kruha', 0, 1, 2, 3), n: FARMER, c: R('kcipo', 0, 1, 1), v: 8.6, d: 8.8, c_: 9 },
   ovis_a: { kid: 1, haj: 'fiu', h: BARNA, k: R('lomb', 0, 1, 2, 3), n: FN, c: R('ules', 0, 2, 3), v: 9.6, d: 9.6, c_: 9, t: 1.08, mag: 1.03 },
@@ -60,6 +60,14 @@ ALAK.nagyi_nyar_ul.n = R('bkabat', 0, 1, 2, 3);      // ülve hosszú, sötét s
 ALAK.papa_nyar_ul.haj = 'fiu'; ALAK.papa_nyar_ul.sap = 0;      // bent nincs rajta kalap
 ALAK.bluem_kamasz = { ...ALAK.bluem_felnott, h: ['4e3e2e', '6e5c3c', ...R('khaj', 0, 1)], k: R('viz', 2, 3, 4, 5), v: 10.6, d: 9, c_: 11.4, mag: .95 };
 ALAK.bluem_kamasz_ul = { ...ALAK.bluem_kamasz, ul: 1 };
+// évtizedekkel később, otthon (scripts/hazateres.gd): Bluem 30, 37 és 41 évesen, az idősödő szülők, nagyi járókerettel
+ALAK.bluem_30 = { ...ALAK.bluem_felnott, h: ['16121a', '1e1a22', '2a2630', '3e3a4a'], k: R('kruha', 0, 0, 1, 2) };
+ALAK.bluem_37 = { ...ALAK.bluem_felnott, h: ['2e1610', '4a2218', '6a3220', '8a4a2c'], k: R('lsky', 0, 1, 2, 3) };
+for (const n of ['bluem_30', 'bluem_37', 'bluem_felnott']) ALAK[n + '_ul'] = { ...ALAK[n], ul: 1 };
+ALAK.anyu_oreg_ul = { ...ALAK.anyu_ul, h: SZURKE, k: R('am', 0, 1, 2, 3), gorny: 4.5, mag: .95, has: 1.6, v: 12.4, d: 12 };
+ALAK.apu_oreg = { ...ALAK.apu_nyar, h: SZURKE, k: R('ut', 0, 0, 1, 2), rov: 0, gorny: 4.6, mag: .99, has: 3, d: 13.6 };
+ALAK.apu_oreg_ul = { ...ALAK.apu_oreg, ul: 1 };
+ALAK.nagyi_keret = { ...ALAK.nagyi_nyar, rov: 0, k: R('bkabat', 0, 1, 2, 3), n: R('am', 0, 0, 1, 2), alja: 16, gorny: 8, rogy: 2, mag: .89, keret: 1 };
 
 function kep(A, F) {
   const D = A.dem ? (F < 16 ? 1 : 1 - (F - 16) / 11) : 0;
@@ -71,6 +79,7 @@ function kep(A, F) {
   // a test magasságai: áll, váll, derék, csípő; a lábszár és a kar hossza
   const m = kid ? { all: 41, sh: 38, der: 29, hip: 24, th: 10.4, sha: 10.4, st: 9.6, up: 7.6, fo: 6.4, kez: 3.2, boka: 3.4 }
                 : { all: 71.4, sh: 66.5, der: 53, hip: 43.4, th: 19.6, sha: 19.4, st: 14.4, up: 13.6, fo: 11.6, kez: 4.6, boka: 4.4 };
+  if (A.keret) m.st *= .45;       // tipegő lépések: egy kör 14,4 képpont
   if (D) { m.up *= 1 + .22 * D; m.fo *= 1 + .3 * D; }
   const by = A.ul ? 0 : walk ? -.7 + 1.1 * Math.cos(4 * PI * (p - .3)) * (kid ? .7 : 1) : (F == 17 ? -.8 : 0) - (A.rogy || 0) - (kid || A.dem || A.rogy ? 0 : .7);      // állva a térd nincs kifeszítve
   // a hajlott hát a csípőtől fölfelé előre viszi a testet
@@ -86,6 +95,7 @@ function kep(A, F) {
   const tag = (Q, w, C, csak) => { w = w.map(q => q * s * (kis ? 1.06 : 1)); const xs = Q.map(q => q[0]), ys = Q.map(q => q[1]); for (let y = Math.floor(Math.min(...ys) - 7); y <= Math.max(...ys) + 7; y++) for (let x = Math.floor(Math.min(...xs) - 7); x <= Math.max(...xs) + 7; x++) { let best = 9, sd = 0; for (let i = 0; i + 1 < Q.length; i++) { const [ax, ay] = Q[i], dx = Q[i + 1][0] - ax, dy = Q[i + 1][1] - ay, l = dx * dx + dy * dy || 1, t = cl(((x - ax) * dx + (y - ay) * dy) / l, 0, 1), qx = x - ax - dx * t, qy = y - ay - dy * t, r = mix(w[i], w[i + 1], t) / 2, d = Math.hypot(qx, qy) - r; if (d < best) { best = d; sd = (qx * dy - qy * dx) / Math.sqrt(l) / r; } } if (best <= .08 && (!csak || csak.includes(get(x, y)))) put(x, y, sd > .5 ? C[2] : sd > -.45 ? C[1] : C[0]); } };
   const ik = (hx, hy, ax, ay, a, b) => { let dx = ax - hx, dy = ay - hy, d = Math.hypot(dx, dy); const X = a + b - .1; if (d > X) { dx *= X / d; dy *= X / d; d = X; } const q = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - q * q)); return [[hx, hy], [hx + dx / d * q - dy / d * h, hy + dy / d * q + dx / d * h], [hx + dx, hy + dy]]; };
   const lab = q => { q = (q + 1) % 1; if (q < .6) { const t = q / .6, e = cl((t - .7) / .3, 0, 1); return [mix(m.st, -m.st, t), e * e * (kid ? 2.6 : 5.5), t < .1 ? -.35 : e * .7]; } const t = (q - .6) / .4, z = t * t * (3 - 2 * t); return [mix(-m.st, m.st, z), Math.sin(PI * Math.min(1, t * 1.08)) * (kid ? 4 : 6.5) + (1 - t) * (1 - t) * (kid ? 2.6 : 5.5), mix(.7, -.35, z)]; };
+  const labk = q => { const [a, b, c] = lab(q); return A.keret ? [a, b * .35, c * .35] : [a, b, c]; };
   const lt = (A.n === FN || !A.csupasz) ? 1 : .9, skin = A.n[0] === SOT, lw = (kid ? [6.6, 5.6, 5.2] : skin ? [8.6, 6, 4.4] : [9.2, 7.4, 6.6]).map(q => q * th), ter = A.terpesz || 1;
   if (F >= 24 && A.maszik) return maszo();
   // Bluem hátulról, a létrán: 24-31 egy kör (10 képpontot emelkedik), 32-33 fent kinéz. A fokok 5 képpontonként vannak;
@@ -131,7 +141,7 @@ function kep(A, F) {
   const leg = (q, far) => {
     const cs = (far ? 1 : -1) * (kid ? 1.5 : 2.2), bk = m.boka; let J, ang = 0;
     if (A.ul) J = [[SX + cs * .4, hipY + .5], [SX + 17, hipY + 1.5], [SX + 17.5 + (far ? 2 : 0), bk]];
-    else { const f = walk ? lab(q) : [cs * (kid ? 1.35 : A.dem ? 1.15 : 1.5) * ter, 0, 0]; ang = f[2]; J = ik(cs, m.hip * M + by, cs * (walk ? .5 : 1) + f[0], bk + f[1], m.th * M, m.sha * M); }
+    else { const f = walk ? labk(q) : [cs * (kid ? 1.35 : A.dem ? 1.15 : 1.5) * ter, 0, 0]; ang = f[2]; J = ik(cs, m.hip * M + by, cs * (walk ? .5 : 1) + f[0], bk + f[1], m.th * M, m.sha * M); }
     labak.push(J);
     const n = A.n, C = far ? [n[0], n[0], n[1]] : [n[1], n[2], n[3]], Q = J.map(L), [ax, ay] = Q[2], c = Math.cos(ang), z = Math.sin(ang), B = far ? [A.c[0], A.c[0], A.c[1]] : A.c;
     // cipő: sarok, orr, talp; a nadrág szára ráül
@@ -146,6 +156,7 @@ function kep(A, F) {
   // mindkét kar a vállból, a törzs oldalának közepéről lóg (Virág, 2026-12-26): a közeli a törzs előtt, a túlsó mögötte
   const vall = far => { const v = A.v / 2; return D ? (far ? [v - .4, m.sh - 1] : [-v + .6, m.sh - .8]) : far ? [v * .22, m.sh - (kid ? 2.2 : 3)] : [-v * .2, m.sh - (kid ? 2.2 : 2.8)]; };
   const kw = (kid ? [5, 4.4, 4] : [6.6, 5.6, 4.8]).map(q => q * th);
+  let kez = null;
   const arm = (sw, far, po) => {
     const S = P(vall(far)), a = po ? po[0] : sw, b = po ? po[1] : sw + .16 + Math.max(0, sw) * .45, U = m.up * M * s, V = m.fo * M * s;
     const E = [S[0] + Math.sin(a) * U, S[1] + Math.cos(a) * U], w = [E[0] + Math.sin(b) * V, E[1] + Math.cos(b) * V], u = [Math.sin(b), Math.cos(b)], k = A.k;
@@ -156,6 +167,7 @@ function kep(A, F) {
     if (D) for (const [e, h] of [[-.42, .85], [-.05, 1.1], [.3, .95]]) { const q = b + e, x = w[0] + u[0] * hz * .5, y = w[1] + u[1] * hz * .5, r = 13 * D * h * s, z = q - .35; tag([[x, y], [x + Math.sin(q) * r * .55, y + Math.cos(q) * r * .55], [x + Math.sin(q) * r * .55 + Math.sin(z) * r * .5, y + Math.cos(q) * r * .55 + Math.cos(z) * r * .5]], [3, 2.2, 1], C); }
     // a kéz a kar vége: csukló, tenyér, hüvelykujj egy foltban
     tag([[w[0] - u[0] * 2 * s, w[1] - u[1] * 2 * s], [w[0] + u[0] * hz, w[1] + u[1] * hz]], kid ? [3, 3.6] : [3.6, 4.6], B);
+    if (!far) kez = w;
     if (!kis) tag([[w[0] + u[0] * hz * .3, w[1] + u[1] * hz * .3], [w[0] + u[0] * hz * .85 + u[1] * 2, w[1] + u[1] * hz * .85 - u[0] * 2]], [1.9, 1.5], B);
     if (A.csupa) tag([S, E, w], kw.map(q => q * .84), B);
     else if (A.rov) { tag([E, w], [kw[1] * .8, kw[2] * .82], B); tag([S, [mix(S[0], E[0], .95), mix(S[1], E[1], .95)]], [kw[0], kw[1] * 1.12], C); }
@@ -168,6 +180,7 @@ function kep(A, F) {
   if (F >= 24 && !A.dem) { const t = (F - 24) / 4 * 2 * PI; po = [.42 + .07 * Math.sin(t), 1.28 + .16 * Math.cos(t)]; pf = [.3 - .06 * Math.sin(t), 1.2 - .12 * Math.cos(t)]; }
   if (A.ul) { pf = [.4, 1.5]; po = [[.35, 1.45], [.5, 2.05], [.75, 2.75]][F]; }
   if (A.telefon && F < 18) po = [.5, 2.75];      // a fülén a telefon
+  if (A.keret) { po = [.42, 1.15]; pf = [.6, 1.3]; }      // mindkét keze a kereten
   leg(p + .5, 1); leg(p, 0);
   // a ruha alatt nincs mit látni a lábból: ami a szegély fölött van, azt a ruha adja
   if (!A.ul) { const hem = P([0, (kid ? A.alja || 19.5 : A.alja)])[1] - 1.5; for (const q of [...px.keys()]) if (+q.split(',')[1] < hem - 22 * D) px.delete(q); }
@@ -243,6 +256,12 @@ function kep(A, F) {
   }
   if (A.bajusz) haj([[2.4, 4.2], [4.9, 4.2], [4.9, 3.5], [2.4, 3.5]], BARNA[2], BOR);
   arm(sw, 0, po);
+  if (A.keret) {      // járókeret: két ferde láb, fogó a tenyérben, keresztrúd
+    const x = Math.round(kez[0]) + 1, y = Math.round(kez[1]) + 1;
+    for (let i = -2; i < 5; i++) put(x + i, y, '3e3c40');
+    for (let j = y + 1; j <= TALP; j++) { const t = (j - y) / (TALP - y); put(x - 2 - Math.round(t * 1.4), j, j === TALP ? '2a2a30' : '7c8094'); put(x + 4 + Math.round(t * 2), j, j === TALP ? '2a2a30' : 'b2b2bc'); }
+    const q = Math.round(mix(y, TALP, .5)); for (let i = -2; i < 5; i++) put(x + i, q, '7c8094');
+  }
   if (fh === 'derekig') { const l = lib * 1.3; haj([[-5.4, 4], [-7.4, 1], [-9, -7], [-9.8 + lib, -14], [-8.8 + l, -19], [-7.4 + l, -17.4], [-6 + l, -18.6], [-5, -11], [-4.4, -3]], Z[1]); haj([[-5.2, 2], [-6.6, -5], [-7.2 + lib, -13], [-6.2 + l, -16], [-5.2, -9], [-4.6, -2]], Z[2], Z); }
   if (A.telefon && F < 18) { const [x, y] = P([5.4, a0 + 3]); for (let j = -2; j < 3; j++) put(x, y + j, '161328'); put(x, y - 2, '7c8094'); }
   if (A.dem) {      // a széteső ujjhegyek magányos képpontjai nem maradhatnak a levegőben

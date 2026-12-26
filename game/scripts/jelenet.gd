@@ -19,6 +19,10 @@ const ALAK := {
 	"or": ["res://art/fejezet1/or.tres", FELNOTT],
 	"felnott": ["res://art/fejezet1/bluem_felnott.tres", FELNOTT],
 	"bluem_kamasz": ["res://art/fejezet1/bluem_kamasz.tres", FELNOTT],
+	"bluem_30": ["res://art/fejezet1/bluem_30.tres", FELNOTT],
+	"bluem_37": ["res://art/fejezet1/bluem_37.tres", FELNOTT],
+	"apu_oreg": ["res://art/fejezet1/apu_oreg.tres", FELNOTT],
+	"nagyi_keret": ["res://art/fejezet1/nagyi_keret.tres", FELNOTT],
 	"vevo_a": ["res://art/fejezet1/vevo_a.tres", FELNOTT],
 	"neni": ["res://art/fejezet1/neni.tres", FELNOTT],
 	"vevo_b": ["res://art/fejezet1/vevo_b.tres", FELNOTT],
@@ -420,12 +424,20 @@ func _process(delta: float) -> void:
 		_v = 0.0
 		return
 	var irany := Input.get_axis("balra", "jobbra")
+	# nyomva tartott gomb: akkor is követi az egeret, ha a lenyomás óta Bluem megállt vagy megnézett valamit
+	if _nyomva < 0.0 and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		_nyomott += delta
+		if _nyomott > 0.3:
+			_nyomva = 0.0
+			_nyomas_hely = Vector2(-999, -999)
+	else:
+		_nyomott = 0.0
 	if _nyomva >= 0.0:
 		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			_nyomva = -1.0
 		elif get_viewport().get_mouse_position().distance_to(_nyomas_hely) > 10.0 or (_cel < 0.0 and _celhely.is_empty()):
 			var mx: float = vilag(get_viewport().get_mouse_position()).x
-			_celhely = hely_itt(Vector2(mx, -99))
+			_celhely = {}
 			_cel = clamp(mx, _xmin, _xmax)
 	if abs(irany) > 0.1:
 		_cel = -1.0
@@ -495,6 +507,7 @@ func _unhandled_input(e: InputEvent) -> void:
 
 var _celhely := {}
 var _nyomva := -1.0
+var _nyomott := 0.0
 var _nyomas_hely := Vector2.ZERO
 func hely_itt(v: Vector2) -> Dictionary:
 	for h in helyek:      # a rejtett dolgok csak akkor, ha tényleg rájuk kattint

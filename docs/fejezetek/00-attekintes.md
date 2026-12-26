@@ -27,3 +27,7 @@ Minden fejezetnek van saját lapja. Új fejezet lapja a rajz előtt készül el,
 1. A 3. fejezet hiányzó részei (a lap 3., 4., 5., 7–9. pontja).
 2. Virág átnézi a vázlat-mondatokat.
 3. A kirakat-fejezet döntései.
+
+**Emlék későbbre (Virág, 2026-12-26):** egyetemista korában (német szakos), hazajárva furcsa oldalakat böngészett: LD 50, a Fragrantica és a YouTube-os parfümkritikusok kezdetei, MySpace, hogy legyen scene haja és sminkje (sosem lett scene kid). A játékban csak kitalált oldalakként jöhet.
+
+**Jelenkori hétfők:** Virág felhatalmazása (2026-12-26): itt lehet szabadon kitalálni, bármilyen céges valóságból.

@@ -13,6 +13,12 @@ A ház címe nem kerül se ide, se a játékba. A műsorok a játékban kitalál
 **A padlásszoba (Virág, 2026-12-26), megélt anyag:** Bluemnek szánták, de anyu telerakta a babagyűjteményével. Bluem sosem lakott ott; nem akart volna abban a városban élni.
 A játékban: a kész szobából Bluem egyenként lerakja a babákat az ágyról; évről évre több van, a végén már nincs hová ülni. Aztán bőrönddel elmegy, fent égve marad a lámpa. Kitalált benne: anyu, nagyi és papa mondatai, a bőrönd, az indulás jelenete.
 
+**A szobája a középső szinten (Virág, 2026-12-26):** bezárkózva titkos gondolatok, de mindig azt szerették, ha nyitva az ajtó. „Sosem volt ilyen szép szobám, csak a fejemben.” Ma Dorka ágya torlaszolja el.
+**KÉSZ (`game/scripts/szobam.gd`):** csukott ajtónál három gondolat nő meg a falon (város, utca, tengerkert); valaki mindig benyit, és nyitva hagyja. Kitalált: a gondolatok tartalma, a mondatok, a berendezés.
+
+**A ház, később (Virág, 2026-12-26), megélt anyag:** amikor Bluem 30 körül kimondja, hogy Terrence-szel él, a szülők kicsit feladják, és idősödnek is. Ez telirakottságban és a babák számában látszik, ne falkopásban; az udvaron lengyelpiaci holmik, a nyitott fészer tele. Papa akkor halt meg, amikor Bluem 17 volt, nagyi, amikor 35. Nagyi mindig kicsit túlsúlyos volt; élete utolsó pár évében járókerettel vagy a falnak támaszkodva járt (combnyaktörés után). Gömbi, a perzsa Bluem 23, Argosz kb. 22 éves korában halt meg, a cirmos már 16 éves korára; Krampusz Bluem 27 éves korában jött kölyökként, Bluem hétvégén és nyáron volt vele; Dorka 41 és fél éves korában érkezett.
+**KÉSZ (`game/scripts/hazateres.gd`, a 3. fejezet után):** három látogatás, 30, 37 és 41 évesen, köztük gyorsan peregnek az évek. Kitalált: minden mondat (a „Dorkát ti viszitek” Virág emlékéből jön), a szatyor, a kép és a villanykörte. A falnak támaszkodás még nincs benne.
+
 **KÉSZ (`game/scripts/haz.gd`, a 2. és a 3. fejezet között):** péntek este, hétvége, évekkel később. A pinty, a két cica és Argosz benne van; Krampusz és Dorka még nincs.
 **Ebből kitalált, Virág még nem erősítette meg:** az antennaforgatás és a kiabálás, a két műsor összecsúszása, minden mondat, a berendezés, melyik állat hol volt.
 

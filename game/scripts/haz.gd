@@ -13,6 +13,7 @@ const VERSENY := [26, 27, 28, 29, 30, 31]
 const VIDRA := [20, 21, 22, 23, 24, 25]
 
 var nappal := false          # próbához: a hétvégétől
+var ejjel := false          # próbához: a szobája estéje
 var osszeall := false        # próbához: Bluem már a rúdnál áll
 var indul := false          # próbához: az utolsó évtől
 var evek := false            # próbához: a kész padlástól
@@ -49,6 +50,8 @@ var _egyszer := false        # összeállt-e a két műsor
 var _ult := 0
 var _t := 0.0
 var _nyikor := 0.0
+var _fogido := 0.0
+var _lent := false
 var _allatok: Texture2D = load("res://art/haz/haz_allatok.png")
 var _macska := {"hol": Vector2(196, 117), "kep": 0, "simi": 0.0}
 var _perzsa := 0.0
@@ -61,9 +64,13 @@ var _parazs := 0.0
 var _fedo: ColorRect
 var _kam: Camera2D
 var _sepru := 0.0
+var _kalap := false
+var _ures := false          # évtizedekkel később: nincs már se pinty, se cica
 var _babak: Array = []       # [{p: talp, k: melyik, agy: az ágyon ül-e, hova, t: mozdul, l: pislog}]
 var _babatex: Texture2D = load("res://art/haz/haz_babak.png")
 var _kor := 0
+var _fal := 0.0              # a szobája falán át halkabb a tévé
+var _csuk := 0.0             # a szobája ajtaja a nappaliból: becsukja, aztán valaki kinyitja
 var _lerakott := 0
 var _borond := Vector2(-99, -99)
 var _bpislog := 0.0
@@ -118,7 +125,7 @@ func _ready() -> void:
 	_fedo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(_fedo)
 	Rajz.uj(ui, 5, _pont_rajz)
-	_resz = 3 if evek or indul else 2 if nappal else 1
+	_resz = 3 if evek or indul or ejjel else 2 if nappal else 1
 	_forog()
 
 func _leul(nev: String, x: float, talp: float) -> Sprite2D:
@@ -205,6 +212,7 @@ func _process(dt: float) -> void:
 	_parazs = maxf(0.0, _parazs - dt)
 	_sepru = maxf(0.0, _sepru - dt)
 	_bpislog = maxf(0.0, _bpislog - dt)
+	_csuk = maxf(0.0, _csuk - dt)
 	for b in _babak:
 		b.l = maxf(0.0, b.l - dt)
 		b.p = b.p.move_toward(b.hova, 150.0 * dt)
@@ -243,8 +251,8 @@ func _mozog(dt: float) -> void:
 				lepcson = true
 		if lepcson:
 			ir = signf(dy)
-	if _nyomva >= 0.0 and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		_nyomva += dt
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):      # nyomva tartva végig követi az egeret, akkor is, ha közben megállt valaminél
+		_nyomva = maxf(_nyomva, 0.0) + dt
 		# a rövid kattintás lassú gépen se vesszen el: a kijelölt dolog csak húzásra engedi el
 		if _nyomva > 0.35 and (_celdolog.is_empty() or get_viewport().get_mouse_position().distance_to(_nyomas_hely) > 12.0):
 			_celdolog = {}
@@ -291,8 +299,9 @@ func _mozog(dt: float) -> void:
 func _unhandled_input(e: InputEvent) -> void:
 	var katt: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
 	var ok := e.is_action_pressed("ok")
+	var elenged: bool = e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT      # nyomva tartva forgat; a rövid kattintás lejjebb a házban elengedi
 	if _fog:
-		if ok or e.is_action_pressed("vissza") or e.is_action_pressed("le") or (katt and absf(vilag(e.position).x - 152.0) > 110.0):
+		if ok or e.is_action_pressed("vissza") or e.is_action_pressed("le") or (_fogido > 0.4 and elenged and _nyomott < 0.22 and absf(vilag(e.position).x - 152.0) > 26.0 and vilag(e.position).y > 122.0):
 			get_viewport().set_input_as_handled()
 			_enged()
 		return
@@ -336,7 +345,7 @@ func _csinal(d: Dictionary) -> void:
 func _tiszta(szint: int) -> float:
 	if _resz > 1:
 		return 1.0
-	return maxf(clampf(1.25 - absf(_szog - (0.62 if szint == 1 else -0.62)) / 0.24, 0.0, 1.0), _kozep())
+	return maxf(clampf(1.35 - absf(_szog - (0.5 if szint == 1 else -0.5)) / 0.4, 0.0, 1.0), _kozep())
 
 func _kozep() -> float:
 	return clampf(1.4 - absf(_szog) / 0.06, 0.0, 1.0) if _resz == 1 else 0.0
@@ -359,13 +368,14 @@ func _teve(dt: float) -> void:
 		var v := 0.75 + 0.25 * sin(_t * 7.0 + i * 2.0) * sin(_t * 3.1)
 		var szin: Color = Color(0.5, 0.55, 0.62) if _tvzaj[i] > 0.6 or (i == 0 and _resz != 2 and _kozep() < 0.3) else Color(0.42, 0.46, 0.7)
 		_feny.set_shader_parameter("teve%d" % i, szin * v * _tvbe[i])
-		var alap := -13.0 if em == i else -24.0 if absi(em - i) == 1 else -31.0
+		var alap := (-13.0 if em == i else -24.0 if absi(em - i) == 1 else -31.0) + _fal
 		_hangs[i].volume_db = lerpf(_hangs[i].volume_db, alap + linear_to_db(maxf(0.001, (1.0 - _tvzaj[i]) * _tvbe[i])), minf(1.0, dt * 6.0))
 		_hos[i].volume_db = lerpf(_hos[i].volume_db, alap - 6.0 + linear_to_db(maxf(0.001, _tvzaj[i] * _tvbe[i])), minf(1.0, dt * 6.0))
 
 # --- a rúd ---
 func _rud() -> void:
 	_fog = true
+	_fogido = 0.0
 	_bl.position = Vector2(162, 117)
 	_s = _itt(2, 162)
 	_bl.flip_h = true
@@ -378,20 +388,24 @@ func _enged() -> void:
 	sugo("sug_haz")
 	if absf(_szog) < 0.12:      # középen nem áll meg magától
 		var tw := create_tween()
-		tw.tween_property(self, "_szog", 0.3, 0.5)
+		tw.tween_property(self, "_szog", 0.5 if _szog >= 0.0 else -0.5, 0.6)
 		Beall.hang("lepes", -14.0, 0.45)
 		_nevet = 0.0
 		_szolal("apu_", "haz_jaj", 0.9)
 
 func _antenna(dt: float) -> void:
 	if _fog:
+		_fogido += dt
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			_nyomott = 0.0 if not _lent else _nyomott + dt
+		_lent = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 		var ir := Input.get_axis("balra", "jobbra")
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			var mx := vilag(get_viewport().get_mouse_position()).x - 152.0
-			if absf(mx) < 110.0 and absf(mx) > 5.0:
+			if absf(mx) > 5.0:
 				ir = signf(mx)
 		var elott := _szog
-		_szog = clampf(_szog + ir * dt * 0.3, -1.0, 1.0)
+		_szog = clampf(_szog + ir * dt * 0.36, -0.62, maxf(_szog, 0.62))      # balra ütközésig: lent tiszta, jobbra ütközésig: fent
 		_nyikor += absf(_szog - elott)
 		if _nyikor > 0.07:
 			_nyikor = 0.0
@@ -564,10 +578,20 @@ func _hatul_rajz(r: Rajz) -> void:
 			var x: float = 152.0 + (k - 2) * w / 2.0
 			var e: float = (3.0 + absf(k - 2.0)) * sin(a)
 			r.draw_line(Vector2(x - e, y - 2), Vector2(x + e, y + 2), h if k % 2 else s, 1.0)
+	if _ures:
+		return
 	if _resz < 3:      # a rúdon a fogantyú vele fordul
 		r.p(152 - 7 * cos(a), 92, maxf(2.0, absf(14 * cos(a))), 2, h)
 		if _kabat > 0.0:      # a kabát ujja
 			r.p(210 - 3 * sin(_kabat * 5.0) * minf(1.0, _kabat), 90, 4, 9, Color("2a2838"))
+	if _resz == 3 and _csuk <= 0.0:      # a szobája ajtaja nyitva
+		r.p(228, 144, 18, 44, Color("b8a070"))
+		r.p(228, 144, 18, 6, Color("9a8458"))
+		r.p(231, 153, 8, 10, Color("ece6da"))
+		r.p(232, 154, 6, 8, Color("26324a"))
+		r.p(228, 181, 18, 7, Color("6e4a30"))
+		r.p(242, 143, 5, 46, Color("8a5a38"))
+		r.p(242, 143, 1, 46, Color("a8744a"))
 	# kalitka állványon
 	r.p(129, 176, 2, 12, Color("5a3a26"))
 	r.p(124, 187, 12, 2, Color("4a2e1e"))
@@ -590,12 +614,20 @@ func _hatul_rajz(r: Rajz) -> void:
 			r.p(SAMLI + 5, y - 8, 2, 9, Color("6e4a30"))
 
 func _elol_rajz(r: Rajz) -> void:
+	if _kalap:      # papa kalapja a fotel karfáján
+		r.p(266, 236, 13, 2, Color("6a4026"))
+		r.p(268, 232, 9, 4, Color("8a5632"))
+		r.p(269, 231, 6, 1, Color("a46c3e"))
+		r.p(268, 235, 9, 1, Color("2e1e16"))
 	var m := 0 if fposmod(_t, 1.6) < 1.1 else 1
 	if _macska.simi > 1.2:
 		m = 3
 	elif _macska.simi > 0.0 or _resz == 3:
 		m = 2
-	_allat(r, m, _macska.hol)
+	if _ures:
+		return
+	if _resz < 3:      # a cirmos Bluem kamaszkorára már nincs meg
+		_allat(r, m, _macska.hol)
 	for d in _dio:
 		var p: Vector2 = _hol(d.s)[0] - Vector2(1, 1 + d.ug)
 		r.p(p.x, p.y, 3, 2, Color("9a6a42"))
@@ -756,6 +788,18 @@ func _hetvege() -> void:
 	allj(_bl)
 	sugo("")
 
+func _szobaajto() -> void:
+	if _csuk > 0.0:
+		return
+	_csuk = 4.0
+	Beall.hang("dobban", -18.0, 0.9)
+	await get_tree().create_timer(4.0, false).timeout
+	Beall.hang("kattan", -16.0, 0.7)
+	if not _nyitvaszolt:
+		_nyitvaszolt = true
+		await _szolal("anyu", "szob_haz", 1.3)
+var _nyitvaszolt := false
+
 # anyu babái: honnan nézik, ki mikor kerül fel. [x, talp, az ágyon ül-e]
 const HELYEK := [[262, 107, 1], [274, 106, 1], [286, 106, 1],
 	[256, 108, 1], [294, 107, 1], [132, 104, 0], [205, 92, 0], [114, 98, 0], [188, 82, 0], [220, 117, 0], [156, 117, 0],
@@ -822,13 +866,31 @@ func _kesobb() -> void:
 	_szol(_hangs[0], "valcer")
 	_macska.hol = Vector2(304, 106)
 	_kutya = {"x": 34.0, "cel": 34.0, "bal": false}
+	if not indul:      # előbb a saját szobája az emeleten
+		_fal = -9.0
+		var sz := Szobam.new()
+		sz.z_index = 40
+		sz.ejjel = ejjel
+		if _bl:
+			_bl.visible = false
+		add_child(sz)
+		_fedo.color.a = 0.0
+		await sz.vege
+		_fedo.color.a = 1.0
+		sz.queue_free()
+		_kam.make_current()
+		_fal = 0.0
 	for kor in range(2 if indul else 0, 3):
 		_kor = kor
 		_lerakott = 0
+		if kor > 0:      # papa, amikor Bluem tizenhét (Virág, 2026-12-26); a kalapja ott marad
+			_csalad.papa.visible = false
+			_kalap = true
 		_babakat(kor)
-		_uj_bluem("bluem_kamasz", 1, 380)
+		_uj_bluem("bluem_kamasz", 1, 380 if kor else 256)
 		_dolgok = []
 		_dolog(2, 280, Rect2(250, 90, 60, 28), _agynal)
+		_dolog(1, 238, Rect2(226, 140, 22, 48), _szobaajto)
 		_dolog(1, 150, Rect2(118, 150, 24, 28), _csiripel)
 		_dolog(1, 394, Rect2(394, 160, 18, 16), _telefon)
 		_dolog(0, 364, Rect2(350, 202, 28, 54), _kalyha)
@@ -877,7 +939,6 @@ func _elmegy() -> void:
 	_borond = Vector2(-99, -99)
 	allj(_bl)
 	await _szolal("nagy", "haz_b3", 1.5)
-	await _szolal("papa", "haz_b4", 1.5)
 	await setal(_bl, 80, 40)
 	var tw := create_tween()
 	tw.tween_property(_bl, "modulate:a", 0.0, 0.35)

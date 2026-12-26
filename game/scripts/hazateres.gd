@@ -1,0 +1,422 @@
+extends "res://scripts/haz.gd"
+# Ugyanaz a ház, évtizedekkel később (Virág, 2026-12-26). Bluem 30: kimondja, hogy Terrence-szel él. Senki nem felel rá.
+# Onnantól telik a ház: gyűlnek a babák és a piaci holmik, a házban, az udvaron és a nyitott fészerben; a két szülő öregszik.
+# Látogatások: 30 (nagyi járókerettel; Krampusz), 37 (nagyi már nincs), 41 (Dorka). Az okot szöveg nem mondja ki.
+
+const KIK := ["bluem_30", "bluem_37", "bluem_felnott"]
+const FIGURA := ["bluem_30", "bluem_37", "felnott"]
+# [melyik, x közép, talp]: ebben a sorrendben gyűlnek
+const HOLMI := [[4, 468, 264], [13, 443, 264], [12, 443, 240],
+	[2, 456, 264], [2, 104, 189], [1, 467, 240], [7, 218, 256], [6, 440, 268], [9, 346, 189], [3, 52, 268], [5, 236, 256], [5, 455, 240], [10, 208, 117], [7, 462, 269], [1, 364, 189],
+	[0, 452, 212], [14, 382, 189], [9, 446, 269], [13, 128, 117], [10, 47, 261], [11, 122, 189], [11, 474, 269], [2, 252, 256], [15, 320, 117], [14, 434, 240], [9, 304, 256], [15, 60, 269], [6, 226, 256], [1, 43, 269], [12, 90, 189], [8, 429, 268], [3, 336, 189]]
+const DB := [3, 15, 32]
+# további babák a padláson túl: [x, talp]
+const BABAK := [[262, 138], [274, 138], [310, 138], [320, 138], [172, 134], [184, 134], [198, 134], [356, 142], [371, 158], [386, 174], [324, 176], [270, 167], [330, 167], [396, 171],
+	[92, 246], [106, 230], [122, 216], [136, 204], [272, 239], [282, 239], [312, 239], [322, 239], [390, 235], [400, 235], [338, 189], [214, 189], [286, 138], [298, 138], [144, 189], [156, 189], [370, 189], [80, 189],
+	[340, 256], [292, 256], [196, 256], [182, 256], [168, 256], [146, 256], [134, 117], [152, 117], [214, 117], [228, 117]]
+const BDB := [0, 14, 42]
+
+var masodik := false         # próbához: a 37 éves látogatástól
+var harmadik := false        # próbához: az utolsó látogatástól
+var _ev := 0
+var _lapok: Array = []
+var _kacat: Texture2D = load("res://art/haz/haz_kacat.png")
+var _esik: Array = []        # [{k, x, y, t}]
+var _eg2: Sprite2D
+var _nagyi: AnimatedSprite2D
+var _kep := 0.0              # mennyire ferde a kép a falon
+var _izzo := 0.0
+var _volt := {}
+var _viszi := -1
+var _apu: AnimatedSprite2D
+var _keret := false
+var _nyit := 0.0
+var _dorka := 0.0
+
+func _forog() -> void:
+	_resz = 3
+	_ures = true
+	_szabad = false
+	_kalap = true
+	_ev = 2 if harmadik else 1 if masodik else 0
+	_haz.region_rect.position.x = 480.0
+	_eg.region_rect.position.x = 480.0
+	_eg2 = hatter(load("res://art/haz/haz_eg.png"), 1, -11)
+	_eg2.region_enabled = true
+	_eg2.region_rect = Rect2(0, 0, 480, 270)
+	_eg2.modulate.a = 0.0
+	for i in 3:
+		var s := hatter(load("res://art/haz/haz_romlas.png"), 1, -9)
+		s.region_enabled = true
+		s.region_rect = Rect2(i * 480, 0, 480, 270)
+		s.modulate.a = 1.0 if i <= _ev else 0.0
+		_lapok.append(s)
+	Rajz.uj(self, -8, _kacat_rajz)
+	_babakat(2)
+	for i in BDB[_ev]:
+		_baba(i, 0.0)
+	_tvzaj = [0.0, 0.0]
+	_szog = 0.5
+	_csalad.papa.visible = false
+	_csalad.nagy.visible = false
+	for i in DB[_ev]:
+		_esik.append({"i": i, "le": 0.0, "v": 0.0})
+	_szol(_hangs[1], "sorozat", 0.92)
+	_szol(_hangs[0], "valcer")
+	_fedo.color.a = 1.0
+	_beallit()
+	_sotet(false, 1.2)
+	while true:
+		await _latogatas()
+		if _ev == 2:
+			break
+		await _evek()
+	await get_tree().create_timer(2.4, false).timeout
+	for p in _hangs + _hos:
+		p.stop()
+	vege.emit(true)
+
+func _beallit() -> void:
+	_szint = [Vector3(0.9, 0.95, 0.5), Vector3(0.2, 0.74, 0.5), Vector3(0.2, 0.8, 0.46)][_ev]
+	_tvbe = [1.0 if _ev == 0 else 0.0, 1.0]
+	_kep = 0.0 if _ev == 0 else 1.0
+	_hangs[0].volume_db = -60.0
+	if _ev > 0:
+		_csalad.anyu.texture = load("res://art/haz/anyu_oreg_ul.png")
+		_csalad["apu_"].texture = load("res://art/haz/apu_oreg_ul.png")
+		_hangs[0].stop()
+
+func _dolga(kulcs: String, szint: int, x: float, r: Rect2, fn: Callable) -> void:
+	_dolog(szint, x, r, func(): _volt[kulcs] = true; fn.call())
+
+# --- egy látogatás ---
+func _latogatas() -> void:
+	_volt = {}
+	_viszi = -1
+	_dolgok = []
+	if _bl:
+		_figurak.erase(_bl)
+		_bl.queue_free()
+	_bl = figura(FIGURA[_ev], -14, 262)
+	_bl.z_index = 2
+	if _ev == 0:
+		_nagyi = figura("nagyi_keret", 306, 256)
+		_nagyi.set_meta("kor", 14.4)
+		_nagyi.set_meta("kor_alap", 14.4)
+		_nagyi.z_index = 1
+		_topog()
+	await setal(_bl, 46, 34)
+	await _at(Vector2(84, 256))
+	_s = _itt(0, 84)
+	_dolga("ul", 1, SAMLI, Rect2(SAMLI - 9, 174, 20, 16), _leulok)
+	_dolga("kep", 1, 112, Rect2(96, 134, 26, 20), _igazit)
+	_nyit = 0.0
+	_dolga("szoba", 1, 226, Rect2(222, 142, 24, 30), _szobanal)
+	_dolga("tel", 1, 394, Rect2(394, 160, 18, 16), _telefon)
+	if _ev == 0:
+		_dolga("nagyi", 0, 290, Rect2(286, 206, 74, 50), _nagyinal)
+	else:
+		_dolga("izzo", 1, 300, Rect2(288, 124, 26, 14), _izzot)
+		_dolga("baba", 2, 262, Rect2(244, 84, 70, 32), func(): _bpislog = 0.2)
+	_szabad = true
+	sugo("sug_haz")
+	if _ev == 0:
+		_szolal("anyu", "ht_a1", 1.4)
+	elif _ev == 1:
+		_szolal("apu_", "ht_b1", 1.4)
+	else:
+		_szolal("anyu", "ht_c1", 1.6)
+	while not _volt.get("kesz", false):
+		await get_tree().process_frame
+	var ki := {"b": false}
+	_dolog(0, 84, Rect2(64, 200, 26, 58), func(): ki.b = true)
+	while not ki.b:
+		await get_tree().process_frame
+	_szabad = false
+	_celpontja = -1.0
+	sugo("")
+	if _ev == 0 and _nagyi:
+		await mond(_nagyi, "ht_a9", {"auto": 1.6})
+	await _at(Vector2(46, 262))
+	await setal(_bl, -30, 32)
+	_bl.visible = false
+
+func _at(hova: Vector2) -> void:      # az ajtón át
+	var tw := create_tween()
+	tw.tween_property(_bl, "modulate:a", 0.0, 0.3)
+	await tw.finished
+	Beall.hang("dobban", -16.0, 0.8)
+	_bl.position = hova
+	_bl.flip_h = hova.x < 60.0
+	tw = create_tween()
+	tw.tween_property(_bl, "modulate:a", 1.0, 0.3)
+	await tw.finished
+	allj(_bl)
+
+# nagyi a fotel és a kályha között, aprókat lépve
+func _topog() -> void:
+	var n := _nagyi
+	while is_instance_valid(n) and _ev == 0:
+		for x in [334.0, 300.0]:
+			await setal(n, x, 6.0, false)
+			if not is_instance_valid(n):
+				return
+			await get_tree().create_timer(2.5, false).timeout
+			if not is_instance_valid(n):
+				return
+
+func _nagyinal() -> void:
+	_szabad = false
+	_bl.flip_h = _nagyi.position.x < _bl.position.x
+	await mond(_nagyi, "ht_n2" if _volt.get("mondta", false) else "ht_n1", {"auto": 1.6})
+	_szabad = true
+
+# leül közéjük
+func _leulok() -> void:
+	_ul = true
+	_bl.visible = false
+	_ulo = _leul(KIK[_ev], SAMLI + 4.0, PADLO[1])
+	_ulo.z_index = 1
+	sugo("")
+	_kozelit(2.0, Vector2(252, 156))
+	await var_(1.2)
+	if _ev == 0 and not _volt.get("mondta", false):
+		await _kimondja()
+	elif _ev == 1:
+		await _szolal("anyu", "ht_b2", 1.6)
+		await _szolal("apu_", "ht_b3", 1.6)
+		_volt["kesz"] = true
+	elif _ev == 2:
+		await _szolal("anyu", "ht_c2", 1.8)
+		_viszi = 2
+		await var_(1.6)
+		await _szolal("apu_", "ht_c3", 2.2)
+		await var_(1.4)
+		_volt["kesz"] = true
+	await var_(0.8)
+	_kozelit(1.0, Vector2(240, 135))
+	_ulo.queue_free()
+	_ulo = null
+	_bl.visible = true
+	_s = _itt(1, SAMLI - 8.0)
+	_bl.position = _hol(_s)[0]
+	allj(_bl)
+	_ul = false
+	sugo("sug_haz")
+
+func _kozelit(z: float, p: Vector2) -> void:
+	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_kam, "zoom", Vector2(z, z), 1.2)
+	tw.tween_property(_kam, "position", p, 1.2)
+
+# Amíg mást mond, mindig van rá válasz. Erre az egyre nincs.
+func _kimondja() -> void:
+	await _szolal("anyu", "ht_a2", 1.2)
+	var n := 0
+	while true:
+		var m: Array = await Mondat.fut(self, _ulo, [["ht_e1", ["ht_e1a", "ht_e1b"]], ["ht_e2", ["ht_e2a", "ht_e2b"]]], 26.0)
+		if m.size() == 2 and m[1] == "ht_e2b":
+			await _mondta(m)
+			break
+		if m.size() == 2:
+			await _mondta(m)
+			await _szolal("anyu", {"ht_e1a": "ht_v1", "ht_e1b": "ht_v2", "ht_e2a": "ht_v3"}[m[1]], 1.4)
+		else:
+			await _szolal("apu_", "ht_v4", 1.2)
+		n += 1
+		await _szolal("anyu", "ht_a3" if n % 2 == 1 else "ht_a4", 1.2)
+	_volt["mondta"] = true
+	_hangs[1].volume_db = -30.0
+	await get_tree().create_timer(3.4, false).timeout
+	Beall.hang("kattan", -14.0, 0.8)      # apu felhangosítja
+	_fal = 9.0
+	await get_tree().create_timer(2.2, false).timeout
+	await _szolal("anyu", "ht_a5", 1.8)
+	await get_tree().create_timer(1.4, false).timeout
+	_kep = 1.0
+	Beall.hang("koppan", -8.0, 0.8)
+	await get_tree().create_timer(1.6, false).timeout
+	_volt["kesz"] = true
+
+func _mondta(m: Array) -> void:
+	await mond_szoveg(_ulo, Mondat.szoveg(m), {"auto": 1.2})
+
+# amit megjavítana
+func _igazit() -> void:
+	if _kep == 0.0:
+		return
+	_kep = 0.0
+	Beall.hang("kattan", -16.0, 0.9)
+	await get_tree().create_timer(2.2, false).timeout
+	_kep = 1.0
+	Beall.hang("koppan", -12.0, 0.9)
+	if not _volt.get("jo", false):
+		_volt["jo"] = true
+		await _szolal("apu_", "ht_jo", 1.4)
+
+func _izzot() -> void:
+	if _izzo > 0.0:
+		return
+	_izzo = 3.6
+	Beall.hang("kattan", -14.0, 1.2)
+	await get_tree().create_timer(3.8, false).timeout
+	if not _volt.get("jo2", false):
+		_volt["jo2"] = true
+		await _szolal("anyu", "ht_jo2", 1.4)
+
+func _baba(i: int, le: float) -> void:
+	var h := Vector2(BABAK[i][0], BABAK[i][1])
+	_babak.append({"p": h - Vector2(0, le), "hova": h, "k": (i * 3 + 1) % 8, "agy": false, "l": 0.0})
+
+# --- az évek: nappalok és éjszakák, közben jönnek a holmik és a babák ---
+func _evek() -> void:
+	var uj := _ev + 1
+	if _nagyi:
+		_figurak.erase(_nagyi)
+		_nagyi.queue_free()
+		_nagyi = null
+	_fal = 0.0
+	_apu = figura("apu_nyar" if _ev == 0 else "apu_oreg", 492, 267, true)
+	_apu.z_index = 2
+	_hozza()
+	var ind := _szint
+	var bab: int = BDB[_ev]
+	for i in range(DB[_ev], DB[uj]):
+		var ej := i / 2 % 2 == 0
+		var tw := create_tween().set_parallel()
+		tw.tween_property(_eg2, "modulate:a", 1.0 if ej else 0.0, 0.8)
+		tw.tween_property(self, "_szint", ind * (0.45 if ej else 0.9), 0.8)
+		if i == DB[_ev] + 2 and uj == 1:      # lent nem gyújtanak többet lámpát
+			ind.x = 0.2
+			_keret = true
+			_hangs[0].stop()
+			create_tween().tween_method(func(v): _tvbe[0] = v, 1.0, 0.0, 0.4)
+		if i == DB[_ev] + 3:
+			create_tween().tween_property(_lapok[uj], "modulate:a", 1.0, 2.6)
+		_esik.append({"i": i, "le": 26.0, "v": 0.0})
+		while bab < BDB[_ev] + int(ceil(float(BDB[uj] - BDB[_ev]) * (i + 1 - DB[_ev]) / (DB[uj] - DB[_ev]))):
+			_baba(bab, 30.0)
+			bab += 1
+		await get_tree().create_timer(0.72, false).timeout
+	var tw2 := create_tween()
+	tw2.tween_property(_eg2, "modulate:a", 0.0, 0.8)
+	await tw2.finished
+	while _apu:
+		await get_tree().process_frame
+	await _sotet(true, 0.9)
+	_ev = uj
+	_beallit()
+	await _sotet(false, 1.0)
+
+func _hozza() -> void:
+	_viszi = 7
+	await setal(_apu, 458, 20)
+	_viszi = -1
+	Beall.hang("dobban", -12.0, 0.9)
+	await get_tree().create_timer(0.8, false).timeout
+	await setal(_apu, 496, 20)
+	_figurak.erase(_apu)
+	_apu.queue_free()
+	_apu = null
+
+func _process(dt: float) -> void:
+	super._process(dt)
+	if _ev > 0:
+		_izzo = maxf(0.0, _izzo - dt)
+		var jo := _izzo > 0.8 or (_izzo > 0.0 and fposmod(_izzo * 9.0, 1.0) < 0.5)
+		_feny.set_shader_parameter("szint", _szint + Vector3(0, 0.3 if jo else 0.0, 0))
+	_dorka = maxf(0.0, _dorka - dt)
+	for h in _esik:
+		if h.le > 0.0 or h.v < 0.0:
+			h.v += 260.0 * dt
+			h.le -= h.v * dt
+			if h.le <= 0.0:
+				h.le = 0.0
+				if h.v > 60.0:
+					Beall.hang("dobban", -20.0, 1.3)
+					h.v = -h.v * 0.28
+					h.le = 0.01
+				else:
+					h.v = 0.0
+
+# --- rajz ---
+func _holmi(r: Rajz, k: int, x: float, y: float, bal := false) -> void:
+	r.draw_set_transform(Vector2(x, y).round(), 0.0, Vector2(-1 if bal else 1, 1))
+	r.draw_texture_rect_region(_kacat, Rect2(-12, -24, 24, 24), Rect2(k * 24, 0, 24, 24))
+	r.draw_set_transform(Vector2.ZERO)
+
+func _kacat_rajz(r: Rajz) -> void:
+	for h in _esik:
+		var q: Array = HOLMI[h.i]
+		_holmi(r, q[0], q[1], q[2] - h.le)
+	# Krampusz, aztán Dorka
+	if _ev < 2:
+		_holmi(r, 16, 24, 268.0 - (1.0 if fposmod(_t, 2.6) < 0.25 else 0.0), _bl != null and _bl.position.x < 24.0)
+	_ajto_rajz(r)
+	if _kep > 0.0:      # félrecsúszott kép
+		r.draw_texture_rect_region(_haz.texture, Rect2(98, 136, 22, 15), Rect2(578, 152, 22, 15))
+		for x in 22:
+			r.draw_texture_rect_region(_haz.texture, Rect2(98 + x, 134 + int(x * 0.24), 1, 15), Rect2(578 + x, 136, 1, 15))
+	# a samli a tévé előtt
+	r.p(SAMLI - 6, 178, 14, 2, Color("9a6a42"))
+	r.p(SAMLI - 6, 180, 14, 1, Color("5a3a26"))
+	r.p(SAMLI - 5, 181, 2, 9, Color("6e4a30"))
+	r.p(SAMLI + 5, 181, 2, 9, Color("6e4a30"))
+	if _ev > 0 or _keret:      # a járókeret a fotel mellett
+		for q in [[349, 0], [357, 1]]:
+			for j in 24:
+				r.p(q[0] + (j / 9) * (1 if q[1] else -1), 232 + j, 1, 1, Color("b2b2bc") if q[1] else Color("7c8094"))
+		r.p(348, 231, 11, 1, Color("3e3c40"))
+		r.p(348, 243, 10, 1, Color("7c8094"))
+
+# Bluem szobája a középső szinten; a végén Dorka ágya állja el az ajtaját
+func _ajto_rajz(r: Rajz) -> void:
+	r.p(225, 141, 25, 48, Color("ece6da"))
+	r.p(249, 141, 1, 48, Color("b8b0a4"))
+	r.p(228, 144, 19, 45, Color("b8a172"))
+	for q in [[231, 149], [240, 153], [234, 158], [243, 163], [230, 167]]:
+		r.p(q[0], q[1], 2, 2, Color("a8386e"))
+	r.p(228, 181, 19, 8, Color("6a4026"))
+	r.p(230, 172, 16, 5, Color("c23446"))      # az ágya
+	r.p(230, 177, 16, 4, Color("8a5632"))
+	r.p(230, 170, 5, 3, Color("ece6da"))
+	if _ev > 0:      # dobozok az ágyon
+		r.p(236, 165, 9, 7, Color("b8a172"))
+		r.p(236, 165, 9, 1, Color("d8c596"))
+		r.p(239, 159, 7, 6, Color("8c7a52"))
+	var w := roundf(lerpf(19.0, 3.0, _nyit))
+	r.p(247 - w, 144, w, 45, Color("d8d0c2"))
+	r.p(247 - w, 144, 1, 45, Color("b8b0a4"))
+	if w > 9:
+		for y in [148, 168]:
+			r.p(250 - w, y, w - 6, 16, Color("c8c0b4"))
+		r.p(249 - w, 166, 1, 3, Color("a46c3e"))
+	if _ev == 2:
+		_holmi(r, 17, 233, 187.0 - (1.0 if fposmod(_t, 2.9) < 0.25 or _dorka > 0.0 else 0.0), _bl != null and _bl.position.x < 233.0)
+		r.p(219, 184, 28, 5, Color("4c7490"))
+		r.p(219, 184, 28, 1, Color("7d8fa6"))
+		r.p(218, 182, 3, 7, Color("4c7490"))
+		r.p(245, 182, 3, 7, Color("2f5677"))
+
+func _szobanal() -> void:
+	if _ev == 2:
+		_dorka = 1.6
+		_nyit = 0.12
+		Beall.hang("dobban", -14.0, 1.1)
+		await get_tree().create_timer(0.5, false).timeout
+		_nyit = 0.0
+		if not _volt.get("ajto", false):
+			_volt["ajto"] = true
+			await _szolal("anyu", "ht_c4", 1.8)
+		return
+	var tw := create_tween()
+	tw.tween_property(self, "_nyit", 0.0 if _nyit > 0.5 else 1.0, 0.4)
+	Beall.hang("kattan", -14.0, 0.8)
+
+func _elol_rajz(r: Rajz) -> void:
+	super._elol_rajz(r)
+	if _viszi >= 0:
+		if _apu:
+			_holmi(r, _viszi, _apu.position.x - 12, _apu.position.y - 11)
+		elif _bl and _bl.visible:
+			_holmi(r, _viszi, _bl.position.x + (8 if not _bl.flip_h else -8), _bl.position.y - 4)

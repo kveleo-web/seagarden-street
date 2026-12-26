@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — Bluem szobája; a ház, évtizedekkel később
+
+**Mit:** Új a szoba a középső szinten (`szobam.gd`) és a hazatérés 30, 37 és 41 évesen (`hazateres.gd`). Papa fotelja Bluem elköltözése előtt kiürül. Nagyi teltebb. Az antennánál szélesebb a tiszta sáv, az egér végig nyomva tartható.
+**Miért:** Virág kérte; a ház öregedése babákban és holmikban látszik, nem falkopásban. Az antennánál nála lent hangyás maradt a kép.
+**Nyom:** `game/scripts/szobam.gd`, `hazateres.gd`, `haz.gd`, `jelenet.gd`; `game/art/haz/szobam.png`, `haz_kacat.png`, `haz_romlas.png` (Pixelwright, ugyanezen a néven); figurák: `tools/figurak.js`. Próba: `#haz=evek`, `#haz=ejjel`, `#haz=indul`, `#hazateres`, `#hazateres=masodik`, `#hazateres=harmadik`.
+**Ellenőrzés:** robot végigjátszotta mindkettőt, böngészőben képernyőképekkel megnézve. Kontrollerrel, telefonon és hangra nincs kipróbálva.
+
 ## 2026-12-26 — A padlásszoba megtelik babákkal
 
 **Mit:** A ház harmadik része új: a kopogás kikerült. Bluem megkapja a kész padlásszobát, lerakja az ágyról a babákat, de évről évre több lesz; a végén bőrönddel elmegy.
