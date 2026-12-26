@@ -43,7 +43,7 @@ export async function sceneLevel(engine) {
       if (seaMirage > 0.02 && engine.assets.ablak_tenger) {
         ctx.save();
         ctx.globalAlpha = seaMirage;
-        ctx.drawImage(engine.assets.ablak_tenger, 10, 22);
+        ctx.drawImage(engine.assets.ablak_tenger, 10, 22, 86, 84);
         ctx.restore();
         seaMirage = Math.max(0, seaMirage - dt * 0.14);
       }
@@ -695,15 +695,18 @@ export async function sceneHollandGep(engine) {
 
   const drawFinale = (ctx, t, dt, phase) => {
     if (phase !== "back") return;
-    // Exact 32x24 player artwork mounted inside wooden frame at (199, 51)
+    // Exact 32x24 player artwork mounted at crisp 2x2 physical pixels inside frame (290..353, 70..117)
     const art = engine.state.drawing;
     if (art) {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       for (let r = 0; r < 24; r++) {
         for (let c = 0; c < 32; c++) {
           ctx.fillStyle = PAL_SAFE(PAINT_PAL, art[r][c]);
-          ctx.fillRect(199 + c, 51 + r, 1, 1);
+          ctx.fillRect(290 + c * 2, 70 + r * 2, 2, 2);
         }
       }
+      ctx.restore();
     }
     // Warm rising tea steam from Terrence's mug
     const sy = 128 - Math.floor((t * 8) % 14);

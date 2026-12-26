@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Playwright visual QA for Sea Garden v10 (18 screenshots at exact 3x = 960x540 + embed check)."""
+"""Playwright visual QA for Sea Garden v11 (19 screenshots at exact 2x = 960x540 + embed check)."""
 from __future__ import annotations
 
 import os
@@ -113,7 +113,7 @@ def main() -> None:
           const eng = window.__SG_ENGINE__;
           eng.clearScene(); eng.inMenu = false; eng.bg = 'konyha'; eng.fade = 0;
           eng.lights = [{ x: 238, r: 96, col: '#ffd488' }];
-          eng.addParticles('rain', { x: 22, y: 22, w: 66, h: 52 }, 22, ['#8fa6c2', '#6c82a0']);
+          eng.addParticles('rain', { x: 22, y: 22, w: 66, h: 26 }, 22, ['#8fa6c2', '#6c82a0']);
           eng.addActor({ id: 'bluem', sheet: 'bluem_ovis', fw: 22, fh: 34, x: 222, y: 158, frames: [0, 1], fps: 1.5, z: 12 });
           const aK = eng.addActor({ id: 'anyu', sheet: 'anyu', fw: 28, fh: 48, x: 146, y: 154, frames: [0, 1], fps: 1.3, z: 11 });
           eng.addShadow({ actor: aK, wallX: 102, wallY: 156, scale: 1.24, demon: 0.9, alpha: 0.44 });

@@ -28,7 +28,7 @@ const SCENE_DEFS = [
 const PICKER_SCENES = SCENE_DEFS.filter((s) => !s.hidden);
 
 const SCENE_NAMES = [
-  "title", "kantin", "auto_hatul", "auto_oldal_fg", "flida", "ovi_kint", "ovi", "konyha",
+  "title", "kantin", "kantin_table_fg", "auto_hatul", "auto_oldal_fg", "flida", "ovi_kint", "ovi", "konyha",
   "bomido", "bomido_counter_fg", "lift", "halasbode", "homokvar", "folyoso", "nyaralo",
   "puszta", "iroda", "iroda_elol", "ablak_tenger", "ora_terem", "ora_ajto_fg", "fius_szoba",
   "tabor_terem", "holland_gep", "este_otthon",

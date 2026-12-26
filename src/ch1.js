@@ -6,6 +6,7 @@ import { sound } from "./audio.js";
 export async function sceneKantin(engine) {
   engine.clearScene();
   engine.bg = "kantin";
+  engine.fg = "kantin_table_fg";
   engine.fade = 1;
   sound.stopMusic();
   sound.setAmbient("office");
@@ -47,15 +48,7 @@ export async function sceneKantin(engine) {
       return;
     }
 
-    // Matching foreground canteen tabletop strip so Bluem sits cleanly behind the table
-    ctx.fillStyle = "#8d8b90";
-    ctx.fillRect(84, 134, 50, 3);
-    ctx.fillStyle = "#6d6d74";
-    ctx.fillRect(84, 137, 50, 31);
-    ctx.fillStyle = "#4a4a54";
-    ctx.fillRect(84, 168, 50, 12);
-
-    // Porcelain plate with cucumber slices resting on the foreground tabletop beside the glass
+    // Porcelain plate with cucumber slices resting on the painted foreground tabletop (kantin_table_fg)
     const sc = 1 + zoom * 3.4;
     ctx.save();
     if (zoom > 0.01) {
@@ -149,13 +142,14 @@ export async function sceneAutoHatul(engine) {
   sound.stopMusic();
   sound.setAmbient("motor");
 
-  // Offscreen foggy window buffer for the left window (x:24..296, y:18..146)
+  // Offscreen foggy window buffer for the left window (x:24..296, y:18..146 = 272x128 1:1 logical!)
   const fogC = document.createElement("canvas");
-  fogC.width = 136;
-  fogC.height = 64;
+  fogC.width = 272;
+  fogC.height = 128;
   const fctx = fogC.getContext("2d");
   fctx.fillStyle = "rgba(182,196,216,0.78)";
-  fctx.fillRect(0, 0, 136, 64);
+  fctx.fillRect(0, 0, 272, 128);
+  let lastFog = null;
 
   let pan = 0; // -1 = left side window, 0 = front windshield, 1 = right Papa/Nagyi
   let smoothPan = 0;
@@ -255,7 +249,7 @@ export async function sceneAutoHatul(engine) {
       // Foggy glass canvas (player wipes with pointer drag!)
       ctx.drawImage(fogC, 24, 18, 272, 128);
       // Curved car door frame overlay on top
-      if (engine.assets.auto_oldal_fg) ctx.drawImage(engine.assets.auto_oldal_fg, 0, 0);
+      if (engine.assets.auto_oldal_fg) ctx.drawImage(engine.assets.auto_oldal_fg, 0, 0, VW, VH);
     } else if (smoothPan > 0.5) {
       // Right side: Papa & Nagyi inside dim rainy car, persistent sandwich hand
       ctx.fillStyle = "#1c1e30";
@@ -384,21 +378,38 @@ export async function sceneAutoHatul(engine) {
     if (engine.input.consumeRight()) { pan = Math.min(1, pan + 1); sound.play("click", { pitch: 0.9 }); }
     smoothPan += (pan - smoothPan) * Math.min(1, dt * 8);
 
-    // Wipe fog on left window via pointer drag (soft feathered finger wipe!)
+    // Wipe fog on left window via pointer drag (continuous 1:1 feathered finger streak!)
     if (smoothPan < -0.5 && engine.input.pointerDown) {
-      const fx = Math.floor((engine.input.pointerX - 24) / 2);
-      const fy = Math.floor((engine.input.pointerY - 18) / 2);
-      if (fx >= 0 && fx < 136 && fy >= 0 && fy < 64) {
-        fctx.globalCompositeOperation = "destination-out";
-        const g = fctx.createRadialGradient(fx, fy, 1, fx, fy, 7);
-        g.addColorStop(0, "rgba(0,0,0,0.92)");
-        g.addColorStop(1, "rgba(0,0,0,0)");
-        fctx.fillStyle = g;
-        fctx.beginPath();
-        fctx.arc(fx, fy, 7, 0, Math.PI * 2);
-        fctx.fill();
-        fctx.globalCompositeOperation = "source-over";
+      const fx = Math.floor(engine.input.pointerX - 24);
+      const fy = Math.floor(engine.input.pointerY - 18);
+      if (fx >= 0 && fx < 272 && fy >= 0 && fy < 128) {
+        const stamp = (sx, sy) => {
+          fctx.globalCompositeOperation = "destination-out";
+          const g = fctx.createRadialGradient(sx, sy, 1, sx, sy, 11);
+          g.addColorStop(0, "rgba(0,0,0,0.92)");
+          g.addColorStop(0.55, "rgba(0,0,0,0.92)");
+          g.addColorStop(1, "rgba(0,0,0,0)");
+          fctx.fillStyle = g;
+          fctx.beginPath();
+          fctx.arc(sx, sy, 11, 0, Math.PI * 2);
+          fctx.fill();
+          fctx.globalCompositeOperation = "source-over";
+        };
+        if (lastFog) {
+          const dist = Math.hypot(fx - lastFog.x, fy - lastFog.y);
+          const steps = Math.max(1, Math.ceil(dist / 3));
+          for (let i = 1; i <= steps; i++) {
+            stamp(lastFog.x + ((fx - lastFog.x) * i) / steps, lastFog.y + ((fy - lastFog.y) * i) / steps);
+          }
+        } else {
+          stamp(fx, fy);
+        }
+        lastFog = { x: fx, y: fy };
+      } else {
+        lastFog = null;
       }
+    } else {
+      lastFog = null;
     }
 
     // Passing border guard silhouette after 3s (faster if looking left)
@@ -519,19 +530,27 @@ export async function sceneFlida(engine) {
       if (dx > -24 && dx < VW + 24) {
         const shiver = Math.sin(t * 22) > 0.4 ? 1 : 0;
         const wag = dogWag > 0 ? Math.round(Math.sin(t * 20) * 2) : 0;
-        // Slack rope tied to tree trunk
+        // Diagonal rope tied from tree trunk to the dog's red collar
         ctx.fillStyle = "#8a7860";
-        ctx.fillRect(dx - 8, 128, 1, 18);
-        ctx.fillRect(dx - 8, 145, 9, 1);
-        // Body, chest, snout, floppy wet ears, legs
+        for (let i = 0; i <= 18; i++) {
+          ctx.fillRect(dx - 8 + i, 130 + Math.round((i * 16) / 18), 1, 1);
+        }
+        // Body, chest, snout, floppy wet ears, legs, wet fur highlight & collar
         ctx.fillStyle = "#5a4838";
         ctx.fillRect(dx - 1 + shiver, 145, 13, 6);
         ctx.fillRect(dx + 1 + shiver, 144, 10, 2);
+        ctx.fillStyle = "#76604c";
+        ctx.fillRect(dx + 1 + shiver, 144, 8, 1);
+        ctx.fillStyle = "#5a4838";
         ctx.fillRect(dx + 10 + shiver, 140, 6, 6);
         ctx.fillRect(dx + 15 + shiver, 142, 3, 3);
+        ctx.fillStyle = "#943c38";
+        ctx.fillRect(dx + 9 + shiver, 145, 4, 2); // collar
         ctx.fillStyle = "#2b2018";
         ctx.fillRect(dx + 10 + shiver, 141, 2, 4); // floppy ear
         ctx.fillRect(dx + 17 + shiver, 142, 1, 1); // nose
+        ctx.fillStyle = "#c8c2b6";
+        ctx.fillRect(dx + 14 + shiver, 142, 1, 1); // eye glint
         ctx.fillStyle = "#48382a";
         ctx.fillRect(dx + shiver, 151, 2, 5);
         ctx.fillRect(dx + 9 + shiver, 151, 2, 5);
@@ -887,7 +906,7 @@ export async function sceneOviEsKonyha(engine) {
   engine.bg = "konyha";
   sound.setAmbient("rain");
   engine.lights = [{ x: 238, r: 96, col: "#ffd488" }];
-  engine.addParticles("rain", { x: 22, y: 22, w: 66, h: 52 }, 22, ["#8fa6c2", "#6c82a0"]);
+  engine.addParticles("rain", { x: 22, y: 22, w: 66, h: 26 }, 22, ["#8fa6c2", "#6c82a0"]);
 
   const bK = engine.addActor({ id: "bluem", sheet: "bluem_ovis", fw: 22, fh: 34, x: 222, y: 158, frames: [0, 1], fps: 1.5, z: 12 });
   const aK = engine.addActor({ id: "anyu", sheet: "anyu", fw: 28, fh: 48, x: 146, y: 154, frames: [0, 1], fps: 1.3, z: 11 });

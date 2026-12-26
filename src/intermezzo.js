@@ -290,7 +290,7 @@ export async function sceneFolyoso(engine) {
         ctx.globalAlpha = 0.36;
         const gx = Math.floor(bluem.x + 18);
         const f = Math.floor(t * 5) % 4 + 2;
-        ctx.drawImage(engine.assets.bluem_ovis, f * 22, 0, 22, 34, gx - 11, 108, 22, 34);
+        ctx.drawImage(engine.assets.bluem_ovis, f * 33, 0, 33, 51, gx - 11, 108, 22, 34);
         ctx.restore();
       }
     }

@@ -78,21 +78,30 @@ export function bluemDancer(ageYears = 10) {
   };
 }
 
-function seg(ctx, x0, y0, x1, y1, w, col) {
-  const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.3));
+function seg(ctx, x0, y0, x1, y1, w, col, colHi = null) {
+  const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.4));
   const r = w / 2;
+  const wi = Math.max(1, Math.round(w));
   ctx.fillStyle = col;
   for (let i = 0; i <= n; i++) {
     const t = i / n;
-    ctx.fillRect(Math.round(x0 + (x1 - x0) * t - r), Math.round(y0 + (y1 - y0) * t - r), Math.max(1, Math.round(w)), Math.max(1, Math.round(w)));
+    ctx.fillRect(Math.round(x0 + (x1 - x0) * t - r), Math.round(y0 + (y1 - y0) * t - r), wi, wi);
+  }
+  if (colHi && wi >= 3) {
+    ctx.fillStyle = colHi;
+    for (let i = 0; i <= n; i++) {
+      const t = i / n;
+      ctx.fillRect(Math.round(x0 + (x1 - x0) * t - r), Math.round(y0 + (y1 - y0) * t - r), 1, 1);
+    }
   }
 }
 
-// Pose angles in degrees: 0 = down, + = forward/up, arm_l / arm_r raise angle
+// Pose angles in degrees: renders natively in 480x270 physical pixels (1.5x over logical coords)
 export function drawDancer(ctx, x, footY, def, pose = {}, opt = {}) {
+  const S = 1.5;
   const shadowCol = opt.shadow || null;
   const alpha = opt.alpha ?? 1.0;
-  const scale = opt.scale ?? 1.0;
+  const scale = (opt.scale ?? 1.0) * S;
   const flip = !!opt.flip;
   const tilt = ((pose.tilt || 0) * Math.PI) / 180;
   const a1 = ((pose.a1 ?? 16) * Math.PI) / 180;
@@ -101,12 +110,17 @@ export function drawDancer(ctx, x, footY, def, pose = {}, opt = {}) {
   const b2 = ((pose.b2 ?? a2 * 57 - 12) * Math.PI) / 180;
   const l1 = ((pose.l1 ?? 6) * Math.PI) / 180;
   const l2 = ((pose.l2 ?? -6) * Math.PI) / 180;
-  const sit = pose.sit || 0; // 0 stand, 1 seated
+  const sit = pose.sit || 0;
   const lift = pose.lift || 0;
 
+  const m = ctx.getTransform();
+  const px = Math.round(m.a * x + m.e);
+  const py = Math.round(m.d * (footY - lift) + m.f);
+
   ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = alpha;
-  ctx.translate(Math.round(x), Math.round(footY - lift));
+  ctx.translate(px, py);
   ctx.scale((flip ? -1 : 1) * scale, scale);
 
   const hipY = -(def.comb + def.lab) * (1 - sit * 0.48);
@@ -117,13 +131,15 @@ export function drawDancer(ctx, x, footY, def, pose = {}, opt = {}) {
 
   const pick = (c) => shadowCol || c;
 
-  // Back leg
+  // Back leg + shoe
   const kx2 = Math.sin(l2) * def.comb;
   const ky2 = hipY + Math.cos(l2) * def.comb * (1 - sit * 0.45);
   const fx2 = kx2 + Math.sin(l2 + (sit ? 0.8 : -0.1)) * def.lab * (1 - sit * 0.15);
   const fy2 = sit ? -2 : 0;
   seg(ctx, -1.5, hipY, kx2 - 1, ky2, def.wc, pick(def.tights[0]));
   seg(ctx, kx2 - 1, ky2, fx2 - 1, fy2 - 1, def.wl, pick(def.tights[0]));
+  ctx.fillStyle = pick("#221c2a");
+  ctx.fillRect(Math.round(fx2 - 2), Math.round(fy2 - 1.5), 4, 2);
 
   // Back arm
   const ex2 = shX - 2.2 + Math.sin(a2) * def.kar;
@@ -131,43 +147,51 @@ export function drawDancer(ctx, x, footY, def, pose = {}, opt = {}) {
   const hx2 = ex2 + Math.sin(b2) * def.alk;
   const hy2 = ey2 + Math.cos(b2) * def.alk;
   seg(ctx, shX - 2.2, shY + 1, ex2, ey2, def.wk, pick(def.skin[0]));
-  seg(ctx, ex2, ey2, hx2, hy2, Math.max(1.5, def.wk - 0.5), pick(def.skin[0]));
+  seg(ctx, ex2, ey2, hx2, hy2, Math.max(1.5, def.wk - 0.4), pick(def.skin[0]));
 
-  // Front leg
+  // Front leg + shoe
   const kx1 = Math.sin(l1) * def.comb;
   const ky1 = hipY + Math.cos(l1) * def.comb * (1 - sit * 0.45);
   const fx1 = kx1 + Math.sin(l1 + (sit ? 0.7 : 0.05)) * def.lab * (1 - sit * 0.15);
   const fy1 = sit ? -2 : 0;
-  seg(ctx, 1.5, hipY, kx1 + 1, ky1, def.wc, pick(def.tights[1]));
-  seg(ctx, kx1 + 1, ky1, fx1 + 1, fy1 - 1, def.wl, pick(def.tights[1]));
+  seg(ctx, 1.5, hipY, kx1 + 1, ky1, def.wc, pick(def.tights[1]), shadowCol ? null : def.tights[2]);
+  seg(ctx, kx1 + 1, ky1, fx1 + 1, fy1 - 1, def.wl, pick(def.tights[1]), shadowCol ? null : def.tights[2]);
+  ctx.fillStyle = pick("#2b2234");
+  ctx.fillRect(Math.round(fx1 - 0.5), Math.round(fy1 - 1.5), 4.5, 2);
 
-  // Torso
-  seg(ctx, 0, hipY, shX, shY, def.wt, pick(def.suit[1]));
+  // Torso w/ shaded edge + skirt folds
+  seg(ctx, 0, hipY, shX, shY, def.wt, pick(def.suit[1]), shadowCol ? null : def.suit[2]);
   if (def.skirt) {
+    ctx.fillStyle = pick(def.suit[0]);
+    ctx.fillRect(Math.round(-def.wt * 0.95), Math.round(hipY - 3), Math.round(def.wt * 1.9), 5.5);
     ctx.fillStyle = pick(def.suit[1]);
-    ctx.fillRect(Math.round(-def.wt * 0.9), Math.round(hipY - 3), Math.round(def.wt * 1.8), 5);
+    ctx.fillRect(Math.round(-def.wt * 0.7), Math.round(hipY - 2.5), Math.round(def.wt * 1.4), 4.5);
   }
 
-  // Head + Hair
+  // Head + Hair w/ crown highlight
   ctx.fillStyle = pick(def.skin[1]);
   ctx.fillRect(Math.round(headX - def.fej * 0.8), Math.round(headY - def.fej * 0.9), Math.round(def.fej * 1.6), Math.round(def.fej * 1.8));
   ctx.fillStyle = pick(def.hair[1]);
   ctx.fillRect(Math.round(headX - def.fej * 0.95), Math.round(headY - def.fej * 1.05), Math.round(def.fej * 1.9), Math.round(def.fej * 0.95));
+  if (!shadowCol) {
+    ctx.fillStyle = def.hair[2];
+    ctx.fillRect(Math.round(headX - def.fej * 0.6), Math.round(headY - def.fej * 1.05), Math.round(def.fej * 1.1), 1.2);
+  }
   if (def.bun) {
     ctx.fillStyle = pick(def.hair[0]);
-    ctx.fillRect(Math.round(headX - def.fej * 1.25), Math.round(headY - def.fej * 1.15), 3, 3);
+    ctx.fillRect(Math.round(headX - def.fej * 1.3), Math.round(headY - def.fej * 1.15), 3.2, 3.2);
   } else {
     ctx.fillStyle = pick(def.hair[0]);
-    ctx.fillRect(Math.round(headX - def.fej * 1.05), Math.round(headY - 1), 2, Math.round(def.torzs * 0.48));
+    ctx.fillRect(Math.round(headX - def.fej * 1.05), Math.round(headY - 1), 2.2, Math.round(def.torzs * 0.52));
   }
 
-  // Front arm
+  // Front arm w/ highlight
   const ex1 = shX + 2.2 + Math.sin(a1) * def.kar;
   const ey1 = shY + 1 + Math.cos(a1) * def.kar;
   const hx1 = ex1 + Math.sin(b1) * def.alk;
   const hy1 = ey1 + Math.cos(b1) * def.alk;
-  seg(ctx, shX + 2.2, shY + 1, ex1, ey1, def.wk, pick(def.skin[1]));
-  seg(ctx, ex1, ey1, hx1, hy1, Math.max(1.5, def.wk - 0.5), pick(def.skin[2]));
+  seg(ctx, shX + 2.2, shY + 1, ex1, ey1, def.wk, pick(def.skin[1]), shadowCol ? null : def.skin[2]);
+  seg(ctx, ex1, ey1, hx1, hy1, Math.max(1.5, def.wk - 0.4), pick(def.skin[2]));
 
   ctx.restore();
 }

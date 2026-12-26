@@ -1,9 +1,12 @@
-// Sea Garden v10 — Native 320x180 pixel-art engine (ZERO HUD clutter, ZERO crosshairs)
+// Sea Garden v11 — Native 480x270 physical pixel-art engine over 320x180 logical world (ZERO HUD clutter, ZERO crosshairs)
 import { getText } from "./text.js";
 import { sound } from "./audio.js";
 
 export const VW = 320;
 export const VH = 180;
+export const PW = 480;
+export const PH = 270;
+export const S = 1.5;
 
 export const BAYER4 = [
   [0, 8, 2, 10],
@@ -12,111 +15,102 @@ export const BAYER4 = [
   [15, 7, 13, 5],
 ];
 
-// Crisp 4x5 uppercase/lowercase/diacritic bitmap font (each row is 3 or 4 bits)
+// Crisp native 5x7 physical pixel bitmap font (480x270 canvas -> exact 1:1 pixels!)
+// Uppercase occupies rows 0..6; lowercase occupies rows 2..6 (leaving rows 0..1 clean for accents!).
 const G = {
-  " ": ["000", "000", "000", "000", "000"],
-  ".": ["00", "00", "00", "00", "10"],
-  ",": ["00", "00", "00", "01", "10"],
-  ":": ["0", "1", "0", "1", "0"],
-  ";": ["00", "01", "00", "01", "10"],
-  "!": ["1", "1", "1", "0", "1"],
-  "?": ["110", "001", "010", "000", "010"],
-  "-": ["000", "000", "111", "000", "000"],
-  "–": ["000", "000", "111", "000", "000"],
-  "—": ["0000", "0000", "1111", "0000", "0000"],
-  "·": ["00", "00", "10", "00", "00"],
-  "…": ["00000", "00000", "00000", "00000", "10101"],
-  "'": ["1", "1", "0", "0", "0"],
-  '"': ["101", "101", "000", "000", "000"],
-  "„": ["000", "000", "000", "101", "101"],
-  "”": ["101", "101", "000", "000", "000"],
-  "(": ["01", "10", "10", "10", "01"],
-  ")": ["10", "01", "01", "01", "10"],
-  "/": ["001", "001", "010", "100", "100"],
-  "\\": ["100", "100", "010", "001", "001"],
-  "&": ["010", "101", "010", "101", "011"],
-  "_": ["000", "000", "000", "000", "111"],
-  "@": ["0110", "1001", "1011", "1000", "0110"],
-  "←": ["010", "111", "010", "000", "000"],
-  "→": ["010", "111", "010", "000", "000"],
-  "↑": ["010", "111", "010", "010", "000"],
-  "↓": ["010", "010", "111", "010", "000"],
-  "0": ["111", "101", "101", "101", "111"],
-  "1": ["010", "110", "010", "010", "111"],
-  "2": ["111", "001", "111", "100", "111"],
-  "3": ["111", "001", "011", "001", "111"],
-  "4": ["101", "101", "111", "001", "001"],
-  "5": ["111", "100", "111", "001", "111"],
-  "6": ["111", "100", "111", "101", "111"],
-  "7": ["111", "001", "010", "010", "010"],
-  "8": ["111", "101", "111", "101", "111"],
-  "9": ["111", "101", "111", "001", "111"],
-  "A": ["010", "101", "111", "101", "101"],
-  "B": ["110", "101", "110", "101", "110"],
-  "C": ["011", "100", "100", "100", "011"],
-  "D": ["110", "101", "101", "101", "110"],
-  "E": ["111", "100", "110", "100", "111"],
-  "F": ["111", "100", "110", "100", "100"],
-  "G": ["011", "100", "101", "101", "011"],
-  "H": ["101", "101", "111", "101", "101"],
-  "I": ["111", "010", "010", "010", "111"],
-  "J": ["001", "001", "001", "101", "010"],
-  "K": ["101", "101", "110", "101", "101"],
-  "L": ["100", "100", "100", "100", "111"],
-  "M": ["10001", "11011", "10101", "10001", "10001"],
-  "N": ["1001", "1101", "1011", "1001", "1001"],
-  "O": ["010", "101", "101", "101", "010"],
-  "P": ["110", "101", "110", "100", "100"],
-  "Q": ["010", "101", "101", "111", "001"],
-  "R": ["110", "101", "110", "101", "101"],
-  "S": ["011", "100", "010", "001", "110"],
-  "T": ["111", "010", "010", "010", "010"],
-  "U": ["101", "101", "101", "101", "111"],
-  "V": ["101", "101", "101", "101", "010"],
-  "W": ["10001", "10001", "10101", "11011", "10001"],
-  "X": ["101", "101", "010", "101", "101"],
-  "Y": ["101", "101", "010", "010", "010"],
-  "Z": ["111", "001", "010", "100", "111"],
-  "a": ["000", "011", "101", "101", "011"],
-  "b": ["100", "110", "101", "101", "110"],
-  "c": ["000", "011", "100", "100", "011"],
-  "d": ["001", "011", "101", "101", "011"],
-  "e": ["000", "010", "111", "100", "011"],
-  "f": ["011", "010", "111", "010", "010"],
-  "g": ["000", "011", "101", "011", "110"],
-  "h": ["100", "110", "101", "101", "101"],
-  "i": ["1", "0", "1", "1", "1"],
-  "ı": ["0", "0", "1", "1", "1"],
-  "j": ["01", "00", "01", "01", "10"],
-  "k": ["100", "101", "110", "101", "101"],
-  "l": ["10", "10", "10", "10", "01"],
-  "m": ["00000", "11010", "10101", "10101", "10001"],
-  "n": ["000", "110", "101", "101", "101"],
-  "o": ["000", "010", "101", "101", "010"],
-  "p": ["000", "110", "101", "110", "100"],
-  "q": ["000", "011", "101", "011", "001"],
-  "r": ["000", "110", "100", "100", "100"],
-  "s": ["000", "011", "110", "001", "110"],
-  "t": ["010", "111", "010", "010", "001"],
-  "u": ["000", "101", "101", "101", "011"],
-  "v": ["000", "101", "101", "101", "010"],
-  "w": ["00000", "10001", "10101", "11011", "10001"],
-  "x": ["000", "101", "010", "101", "101"],
-  "y": ["000", "101", "101", "011", "110"],
-  "z": ["000", "111", "001", "010", "111"],
-  "ß": ["0110", "1001", "1110", "1001", "1010"],
+  " ": ["000", "000", "000", "000", "000", "000", "000"],
+  ".": ["00", "00", "00", "00", "00", "00", "10"],
+  ",": ["00", "00", "00", "00", "00", "01", "10"],
+  ":": ["0", "0", "1", "0", "0", "1", "0"],
+  ";": ["00", "00", "01", "00", "00", "01", "10"],
+  "!": ["1", "1", "1", "1", "1", "0", "1"],
+  "?": ["1110", "0001", "0010", "0100", "0100", "0000", "0100"],
+  "-": ["000", "000", "000", "111", "000", "000", "000"],
+  "–": ["0000", "0000", "0000", "1111", "0000", "0000", "0000"],
+  "—": ["00000", "00000", "00000", "11111", "00000", "00000", "00000"],
+  "·": ["00", "00", "00", "10", "00", "00", "00"],
+  "…": ["00000", "00000", "00000", "00000", "00000", "00000", "10101"],
+  "'": ["1", "1", "0", "0", "0", "0", "0"],
+  '"': ["101", "101", "000", "000", "000", "000", "000"],
+  "„": ["000", "000", "000", "000", "000", "101", "101"],
+  "”": ["101", "101", "000", "000", "000", "000", "000"],
+  "(": ["01", "10", "10", "10", "10", "10", "01"],
+  ")": ["10", "01", "01", "01", "01", "01", "10"],
+  "/": ["0001", "0001", "0010", "0010", "0100", "1000", "1000"],
+  "\\": ["1000", "1000", "0100", "0100", "0010", "0001", "0001"],
+  "&": ["0110", "1001", "0110", "1010", "1001", "1010", "0101"],
+  "_": ["0000", "0000", "0000", "0000", "0000", "0000", "1111"],
+  "@": ["01110", "10001", "10111", "10101", "10111", "10000", "01110"],
+  "←": ["00100", "01000", "11111", "01000", "00100", "00000", "00000"],
+  "→": ["00100", "00010", "11111", "00010", "00100", "00000", "00000"],
+  "↑": ["00100", "01110", "10101", "00100", "00100", "00100", "00000"],
+  "↓": ["00100", "00100", "00100", "10101", "01110", "00100", "00000"],
+  "0": ["0110", "1001", "1011", "1101", "1001", "1001", "0110"],
+  "1": ["010", "110", "010", "010", "010", "010", "111"],
+  "2": ["0110", "1001", "0001", "0010", "0100", "1000", "1111"],
+  "3": ["1110", "0001", "0001", "0110", "0001", "0001", "1110"],
+  "4": ["0010", "0110", "1010", "1010", "1111", "0010", "0010"],
+  "5": ["1111", "1000", "1110", "0001", "0001", "1001", "0110"],
+  "6": ["0110", "1000", "1000", "1110", "1001", "1001", "0110"],
+  "7": ["1111", "0001", "0010", "0010", "0100", "0100", "0100"],
+  "8": ["0110", "1001", "1001", "0110", "1001", "1001", "0110"],
+  "9": ["0110", "1001", "1001", "0111", "0001", "0001", "0110"],
+  "A": ["0110", "1001", "1001", "1111", "1001", "1001", "1001"],
+  "B": ["1110", "1001", "1001", "1110", "1001", "1001", "1110"],
+  "C": ["0111", "1000", "1000", "1000", "1000", "1000", "0111"],
+  "D": ["1110", "1001", "1001", "1001", "1001", "1001", "1110"],
+  "E": ["1111", "1000", "1000", "1110", "1000", "1000", "1111"],
+  "F": ["1111", "1000", "1000", "1110", "1000", "1000", "1000"],
+  "G": ["0111", "1000", "1000", "1011", "1001", "1001", "0111"],
+  "H": ["1001", "1001", "1001", "1111", "1001", "1001", "1001"],
+  "I": ["111", "010", "010", "010", "010", "010", "111"],
+  "J": ["0001", "0001", "0001", "0001", "1001", "1001", "0110"],
+  "K": ["1001", "1010", "1100", "1000", "1100", "1010", "1001"],
+  "L": ["1000", "1000", "1000", "1000", "1000", "1000", "1111"],
+  "M": ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+  "N": ["1001", "1101", "1101", "1011", "1011", "1001", "1001"],
+  "O": ["0110", "1001", "1001", "1001", "1001", "1001", "0110"],
+  "P": ["1110", "1001", "1001", "1110", "1000", "1000", "1000"],
+  "Q": ["0110", "1001", "1001", "1001", "1011", "1001", "0111"],
+  "R": ["1110", "1001", "1001", "1110", "1010", "1001", "1001"],
+  "S": ["0111", "1000", "1000", "0110", "0001", "0001", "1110"],
+  "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+  "U": ["1001", "1001", "1001", "1001", "1001", "1001", "0110"],
+  "V": ["1001", "1001", "1001", "1001", "1001", "0110", "0110"],
+  "W": ["10001", "10001", "10001", "10101", "10101", "11011", "10001"],
+  "X": ["1001", "1001", "0110", "0110", "0110", "1001", "1001"],
+  "Y": ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
+  "Z": ["1111", "0001", "0010", "0100", "1000", "1000", "1111"],
+  "a": ["0000", "0000", "0110", "0001", "0111", "1001", "0111"],
+  "b": ["1000", "1000", "1110", "1001", "1001", "1001", "1110"],
+  "c": ["0000", "0000", "0111", "1000", "1000", "1000", "0111"],
+  "d": ["0001", "0001", "0111", "1001", "1001", "1001", "0111"],
+  "e": ["0000", "0000", "0110", "1001", "1111", "1000", "0111"],
+  "f": ["011", "100", "111", "100", "100", "100", "100"],
+  "g": ["0000", "0000", "0111", "1001", "0111", "0001", "0110"],
+  "h": ["1000", "1000", "1110", "1001", "1001", "1001", "1001"],
+  "i": ["1", "0", "1", "1", "1", "1", "1"],
+  "ı": ["0", "0", "1", "1", "1", "1", "1"],
+  "j": ["01", "00", "01", "01", "01", "01", "10"],
+  "k": ["1000", "1000", "1001", "1010", "1100", "1010", "1001"],
+  "l": ["10", "10", "10", "10", "10", "10", "01"],
+  "m": ["00000", "00000", "11010", "10101", "10101", "10101", "10001"],
+  "n": ["0000", "0000", "1110", "1001", "1001", "1001", "1001"],
+  "o": ["0000", "0000", "0110", "1001", "1001", "1001", "0110"],
+  "p": ["0000", "0000", "1110", "1001", "1110", "1000", "1000"],
+  "q": ["0000", "0000", "0111", "1001", "0111", "0001", "0001"],
+  "r": ["000", "000", "101", "110", "100", "100", "100"],
+  "s": ["0000", "0000", "0111", "1000", "0110", "0001", "1110"],
+  "t": ["010", "010", "111", "010", "010", "010", "001"],
+  "u": ["0000", "0000", "1001", "1001", "1001", "1001", "0111"],
+  "v": ["0000", "0000", "1001", "1001", "1001", "0110", "0110"],
+  "w": ["00000", "00000", "10001", "10001", "10101", "11011", "10001"],
+  "x": ["0000", "0000", "1001", "0110", "0110", "0110", "1001"],
+  "y": ["0000", "0000", "1001", "1001", "0111", "0001", "0110"],
+  "z": ["0000", "0000", "1111", "0010", "0100", "1000", "1111"],
+  "ß": ["0110", "1001", "1001", "1110", "1001", "1001", "1010"],
 };
 
-// Fix true distinguishable arrows
-const ARROWS = {
-  "←": ["0010", "0100", "1111", "0100", "0010"],
-  "→": ["0100", "0010", "1111", "0010", "0100"],
-  "↑": ["010", "111", "010", "010", "010"],
-  "↓": ["010", "010", "010", "111", "010"],
-};
-Object.assign(G, ARROWS);
-
-// Diacritic marks drawn cleanly above base glyph (lowercase shifts into blank top row)
 const ACCENTS = {
   "á": ["a", "ac"], "é": ["e", "ac"], "í": ["ı", "ac"], "ó": ["o", "ac"], "ú": ["u", "ac"],
   "Á": ["A", "ac"], "É": ["E", "ac"], "Í": ["I", "ac"], "Ó": ["O", "ac"], "Ú": ["U", "ac"],
@@ -133,15 +127,18 @@ function glyphOf(ch) {
   return { base: G[ch] || G[ch.toUpperCase()] || G[ch.toLowerCase()] || G[" "], acc: null };
 }
 
-export function measureText(text, scale = 1) {
+function measureTextPhys(text, scale = 1) {
   if (!text) return 0;
   let w = 0;
   for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    const g = glyphOf(ch).base;
-    w += (g[0].length + 1) * scale;
+    w += (glyphOf(text[i]).base[0].length + 1) * scale;
   }
   return Math.max(0, w - scale);
+}
+
+// Logical units (divided by S) so all slips, bubbles, and buttons stay proportioned
+export function measureText(text, scale = 1) {
+  return measureTextPhys(text, scale) / S;
 }
 
 export function wrapText(text, maxW, scale = 1) {
@@ -162,10 +159,15 @@ export function wrapText(text, maxW, scale = 1) {
   return out;
 }
 
+// Draws crisp native 5x7 physical pixels at transform-aware integer coordinates
 export function drawText(ctx, text, x, y, col = "#f2ecdc", scale = 1, shadow = null) {
-  let cx = Math.floor(x);
-  const cy = Math.floor(y);
-  const drawGlyph = (px, py, base, acc, color, dy) => {
+  if (!text) return;
+  const m = ctx.getTransform();
+  let cx = Math.round(m.a * x + m.e);
+  const cy = Math.round(m.d * y + m.f);
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const drawGlyph = (px, py, base, acc, color, isLower) => {
     ctx.fillStyle = color;
     const gw = base[0].length;
     for (let r = 0; r < base.length; r++) {
@@ -173,28 +175,30 @@ export function drawText(ctx, text, x, y, col = "#f2ecdc", scale = 1, shadow = n
         if (base[r][c] === "1") ctx.fillRect(px + c * scale, py + r * scale, scale, scale);
       }
     }
+    const ay = py + (isLower ? 0 : -2 * scale);
     if (acc === "ac") {
-      ctx.fillRect(px + Math.floor(gw / 2) * scale, py - 2 * scale + dy, scale, scale);
-      ctx.fillRect(px + Math.min(gw - 1, Math.floor(gw / 2) + 1) * scale, py - 3 * scale + dy, scale, scale);
+      const ax = gw === 1 ? px : px + Math.min(gw - 1, Math.floor(gw / 2)) * scale;
+      ctx.fillRect(ax, ay + scale, scale, scale);
+      ctx.fillRect(ax + scale, ay, scale, scale);
     } else if (acc === "um") {
-      ctx.fillRect(px, py - 2 * scale + dy, scale, scale);
-      ctx.fillRect(px + Math.max(1, gw - 1) * scale, py - 2 * scale + dy, scale, scale);
+      ctx.fillRect(px, ay, scale, scale);
+      ctx.fillRect(px + Math.max(1, gw - 1) * scale, ay, scale, scale);
     } else if (acc === "da") {
-      ctx.fillRect(px, py - 2 * scale + dy, scale, scale);
-      ctx.fillRect(px, py - 3 * scale + dy, scale, scale);
-      ctx.fillRect(px + 2 * scale, py - 2 * scale + dy, scale, scale);
-      ctx.fillRect(px + 2 * scale, py - 3 * scale + dy, scale, scale);
+      ctx.fillRect(px, ay, scale, scale);
+      ctx.fillRect(px, ay + scale, scale, scale);
+      ctx.fillRect(px + Math.min(gw - 1, 2) * scale, ay, scale, scale);
+      ctx.fillRect(px + Math.min(gw - 1, 2) * scale, ay + scale, scale, scale);
     }
   };
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
     const { base, acc } = glyphOf(ch);
-    const isLower = ch !== ch.toUpperCase() && ch !== "í";
-    const dy = isLower ? scale : 0;
-    if (shadow) drawGlyph(cx + scale, cy + scale, base, acc, shadow, dy);
-    drawGlyph(cx, cy, base, acc, col, dy);
+    const isLower = ch !== ch.toUpperCase();
+    if (shadow) drawGlyph(cx + scale, cy + scale, base, acc, shadow, isLower);
+    drawGlyph(cx, cy, base, acc, col, isLower);
     cx += (base[0].length + 1) * scale;
   }
+  ctx.restore();
 }
 
 export function drawSlip(ctx, x, y, text, active = false, alpha = 1.0, bgCol = "#ece5d3") {
@@ -601,41 +605,61 @@ export class Engine {
     }
   }
 
-  // Cached silhouette for backlighting & wall shadows
+  // Cached silhouette for backlighting & wall shadows (480x270 physical pixels)
   _getSil(a, colHex) {
     const key = `${a.sheet}_${a.frame}_${colHex}`;
     if (this._silCache.has(key)) return this._silCache.get(key);
+    const pfw = Math.round(a.fw * S), pfh = Math.round(a.fh * S);
     const c = document.createElement("canvas");
-    c.width = a.fw; c.height = a.fh;
+    c.width = pfw; c.height = pfh;
     const x = c.getContext("2d");
     x.imageSmoothingEnabled = false;
-    x.drawImage(a.img, a.frame * a.fw, 0, a.fw, a.fh, 0, 0, a.fw, a.fh);
+    x.drawImage(a.img, a.frame * pfw, 0, pfw, pfh, 0, 0, pfw, pfh);
     x.globalCompositeOperation = "source-in";
     x.fillStyle = colHex;
-    x.fillRect(0, 0, a.fw, a.fh);
+    x.fillRect(0, 0, pfw, pfh);
+    // Scan actual top opaque pixel & head center so shadow horns sit cleanly on the head
+    const d = x.getImageData(0, 0, pfw, pfh).data;
+    let topY = -1;
+    for (let py = 0; py < pfh && topY < 0; py++) {
+      for (let px = 0; px < pfw; px++) {
+        if (d[(py * pfw + px) * 4 + 3] >= 128) { topY = py; break; }
+      }
+    }
+    if (topY < 0) topY = 9;
+    let sumX = 0, cnt = 0;
+    for (let py = topY; py < Math.min(pfh, topY + 6); py++) {
+      for (let px = 0; px < pfw; px++) {
+        if (d[(py * pfw + px) * 4 + 3] >= 128) { sumX += px; cnt++; }
+      }
+    }
+    c._topY = topY;
+    c._headCx = cnt > 0 ? Math.round(sumX / cnt) : Math.round(pfw / 2);
     this._silCache.set(key, c);
     return c;
   }
 
-  // Cached 1-px directional rim highlight (elfeny)
+  // Cached 1-px directional rim highlight in physical 480x270 space (elfeny)
   _getRim(a, dirX, colHex) {
     const key = `${a.sheet}_${a.frame}_${dirX}_${colHex}`;
     if (this._rimCache.has(key)) return this._rimCache.get(key);
+    const pfw = Math.round(a.fw * S), pfh = Math.round(a.fh * S);
     const src = document.createElement("canvas");
-    src.width = a.fw; src.height = a.fh;
+    src.width = pfw; src.height = pfh;
     const sx = src.getContext("2d");
-    sx.drawImage(a.img, a.frame * a.fw, 0, a.fw, a.fh, 0, 0, a.fw, a.fh);
-    const d = sx.getImageData(0, 0, a.fw, a.fh).data;
+    sx.imageSmoothingEnabled = false;
+    sx.drawImage(a.img, a.frame * pfw, 0, pfw, pfh, 0, 0, pfw, pfh);
+    const d = sx.getImageData(0, 0, pfw, pfh).data;
     const out = document.createElement("canvas");
-    out.width = a.fw; out.height = a.fh;
+    out.width = pfw; out.height = pfh;
     const ox = out.getContext("2d");
     ox.fillStyle = colHex;
-    for (let y = 0; y < a.fh; y++) {
-      for (let x = 0; x < a.fw; x++) {
-        const i = (y * a.fw + x) * 4;
+    for (let y = 0; y < pfh; y++) {
+      for (let x = 0; x < pfw; x++) {
+        const i = (y * pfw + x) * 4;
         if (d[i + 3] < 128) continue;
         const nx = x + dirX;
-        const empty = nx < 0 || nx >= a.fw || d[(y * a.fw + nx) * 4 + 3] < 128;
+        const empty = nx < 0 || nx >= pfw || d[(y * pfw + nx) * 4 + 3] < 128;
         if (empty) ox.fillRect(x, y, 1, 1);
       }
     }
@@ -645,19 +669,20 @@ export class Engine {
 
   _drawActor(ctx, a, sxOff = 0) {
     if (!a.visible || !a.img) return;
-    const dx = Math.floor(a.x - sxOff);
-    const dy = Math.floor(a.y - a.zOff);
+    const pfw = Math.round(a.fw * S), pfh = Math.round(a.fh * S);
+    const dx = Math.round((a.x - sxOff) * S);
+    const dy = Math.round((a.y - a.zOff) * S);
     // Soft ground contact oval
     ctx.fillStyle = "rgba(14,12,24,0.34)";
-    ctx.fillRect(dx - 6, Math.floor(a.y) - 2, 12, 3);
+    ctx.fillRect(dx - 9, Math.round(a.y * S) - 3, 18, 4);
 
     // Optional broken reflection on wet floor/water
-    if (this.reflectY !== null && dy >= this.reflectY - 6) {
+    if (this.reflectY !== null && (a.y - a.zOff) >= this.reflectY - 6) {
       ctx.save();
       ctx.globalAlpha = this.reflectAlpha;
-      ctx.translate(dx, Math.floor(this.reflectY + (this.reflectY - a.y) * 0.4));
+      ctx.translate(dx, Math.round((this.reflectY + (this.reflectY - a.y) * 0.4) * S));
       ctx.scale(a.flip ? -1 : 1, -0.55);
-      ctx.drawImage(a.img, a.frame * a.fw, 0, a.fw, a.fh, -a.fw / 2, -a.fh + 2, a.fw, a.fh);
+      ctx.drawImage(a.img, a.frame * pfw, 0, pfw, pfh, -Math.round(pfw / 2), -pfh + 3, pfw, pfh);
       ctx.restore();
     }
 
@@ -667,13 +692,13 @@ export class Engine {
     if (this.backlight) {
       // Strong backlit dark silhouette with golden sun edge (halasbode!)
       const sil = this._getSil(a, "#1c1526");
-      ctx.drawImage(sil, -Math.floor(a.fw / 2), -a.fh + 2);
+      ctx.drawImage(sil, -Math.round(pfw / 2), -pfh + 3);
       const side = (a.x < this.backlight.x ? 1 : -1) * (a.flip ? -1 : 1);
       const rim = this._getRim(a, side, this.backlight.col || "#ffe296");
-      ctx.drawImage(rim, -Math.floor(a.fw / 2), -a.fh + 2);
+      ctx.drawImage(rim, -Math.round(pfw / 2), -pfh + 3);
     } else {
-      ctx.drawImage(a.img, a.frame * a.fw, 0, a.fw, a.fh, -Math.floor(a.fw / 2), -a.fh + 2, a.fw, a.fh);
-      // Warm rim-light facing nearest active light source
+      ctx.drawImage(a.img, a.frame * pfw, 0, pfw, pfh, -Math.round(pfw / 2), -pfh + 3, pfw, pfh);
+      // Soft upper rim-light facing nearest active light source (clipped above legs)
       if (this.lights.length > 0) {
         let best = null, bestD = 9999;
         for (const l of this.lights) {
@@ -683,8 +708,13 @@ export class Engine {
         if (best) {
           const side = (best.x > a.x ? 1 : -1) * (a.flip ? -1 : 1);
           const rim = this._getRim(a, side, best.col || "#ffe0a4");
-          ctx.globalAlpha = Math.min(0.45, (1 - bestD / best.r) * 0.65);
-          ctx.drawImage(rim, -Math.floor(a.fw / 2), -a.fh + 2);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(-Math.round(pfw / 2), -pfh + 3, pfw, Math.round(pfh * 0.62));
+          ctx.clip();
+          ctx.globalAlpha = Math.min(0.22, (1 - bestD / best.r) * 0.30);
+          ctx.drawImage(rim, -Math.round(pfw / 2), -pfh + 3);
+          ctx.restore();
         }
       }
     }
@@ -696,20 +726,25 @@ export class Engine {
       if (!s.visible || !s.actor || !s.actor.img) continue;
       s.demon += (s.targetDemon - s.demon) * 0.08;
       const sc = s.scale + s.demon * 0.52;
-      const wx = Math.floor(s.wallX - sxOff);
-      const wy = Math.floor(s.wallY ?? s.actor.y);
+      const pfw = Math.round(s.actor.fw * S), pfh = Math.round(s.actor.fh * S);
+      const wx = Math.round((s.wallX - sxOff) * S);
+      const wy = Math.round((s.wallY ?? s.actor.y) * S);
       const sil = this._getSil(s.actor, s.tint);
       ctx.save();
       ctx.globalAlpha = Math.min(0.75, s.alpha + s.demon * 0.24);
       ctx.translate(wx, wy);
       ctx.scale(s.actor.flip ? -sc * 0.96 : sc * 0.96, sc);
-      ctx.drawImage(sil, -Math.floor(s.actor.fw / 2), -s.actor.fh + 2);
-      // Subtle emerging demon horns as s.demon grows
+      ctx.drawImage(sil, -Math.round(pfw / 2), -pfh + 3);
+      // Curved demon horns rooted cleanly on the silhouette head
       if (s.demon > 0.25) {
-        const hh = Math.floor((s.demon - 0.2) * 9);
+        const hh = Math.round((s.demon - 0.2) * 9 * S);
+        const hy = -pfh + 3 + (sil._topY ?? 9);
+        const hcx = -Math.round(pfw / 2) + (sil._headCx ?? Math.round(pfw / 2));
         ctx.fillStyle = s.tint;
-        ctx.fillRect(-5, -s.actor.fh - hh + 4, 2, hh + 2);
-        ctx.fillRect(3, -s.actor.fh - hh + 4, 2, hh + 2);
+        ctx.fillRect(hcx - 7, hy - hh + 2, 3, hh + 2);
+        ctx.fillRect(hcx - 9, hy - hh - 1, 2, Math.max(2, Math.round(hh * 0.5)));
+        ctx.fillRect(hcx + 4, hy - hh + 2, 3, hh + 2);
+        ctx.fillRect(hcx + 7, hy - hh - 1, 2, Math.max(2, Math.round(hh * 0.5)));
       }
       ctx.restore();
     }
@@ -798,24 +833,34 @@ export class Engine {
     const ctx = this.ctx;
     ctx.save();
     if (this.shakeT > 0) {
-      ctx.translate(Math.round((Math.random() - 0.5) * this.shakeAmp * 2), Math.round((Math.random() - 0.5) * this.shakeAmp * 2));
+      ctx.translate(
+        Math.round((Math.random() - 0.5) * this.shakeAmp * 2 * S),
+        Math.round((Math.random() - 0.5) * this.shakeAmp * 2 * S),
+      );
     }
 
     const sxOff = Math.floor(this.scrollX);
     if (this.bg && this.assets[this.bg]) {
-      ctx.drawImage(this.assets[this.bg], -sxOff, 0);
+      ctx.drawImage(this.assets[this.bg], -Math.round(sxOff * S), 0);
     } else {
       ctx.fillStyle = "#141326";
-      ctx.fillRect(0, 0, VW, VH);
+      ctx.fillRect(0, 0, PW, PH);
     }
 
+    ctx.save();
+    ctx.scale(S, S);
     for (const fn of this.drawFns) fn(ctx, this.time, dt, "back");
+    ctx.restore();
+
     this._drawShadows(ctx, sxOff);
 
     const sorted = this.actors.slice().sort((a, b) => a.z - b.z || a.y - b.y);
     for (const a of sorted) this._drawActor(ctx, a, sxOff);
 
-    if (this.fg && this.assets[this.fg]) ctx.drawImage(this.assets[this.fg], -sxOff, 0);
+    if (this.fg && this.assets[this.fg]) ctx.drawImage(this.assets[this.fg], -Math.round(sxOff * S), 0);
+
+    ctx.save();
+    ctx.scale(S, S);
     this._drawParticles(ctx, dt, sxOff);
     for (const fn of this.drawFns) fn(ctx, this.time, dt, "front");
     this._drawBubbles(ctx, sxOff);
@@ -851,6 +896,7 @@ export class Engine {
       ctx.fillRect(0, 0, VW, VH);
       ctx.restore();
     }
+    ctx.restore();
     ctx.restore();
 
     const list = this._resolvers.splice(0, this._resolvers.length);

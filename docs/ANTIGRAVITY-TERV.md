@@ -114,6 +114,15 @@ A v9 elutasítása után teljes újragondolás készült a főág jegyzeteihez (
 - **Tipográfia és buborékok (`src/engine.js`):** pont nélküli `ı` az `í`-hez, lejjebb húzott magyar ékezetek, 2 px magas dupla ékezet (`ő`/`ű`), `&`/`_` karakterek, a beszélő feje fölé rögzített szövegbuborékok és az ablakkeretre vágott eső.
 - **14 pontos jelenetválasztó és kétnyelvűség (`src/main.js`, `src/text.js`):** `HU / EN` váltó, szünetmenü (`Esc`), eljárási `torna` és `szolo` WebAudio zene.
 
+## 2d. v11 — 480×270 részletgazdag festői környezetek és 1,5× artikulált sprite-ok
+
+A v10 visszajelzése alapján mind a környezetek, mind a karakterek jelentősen részletesebb rajzolatot kaptak, a teljes játékmenet, a hitboxok és a `krindzs-kritikus` visszafogottság változatlanul hagyása mellett:
+
+- **`480×270` fizikai vászon a `320×180` logikai világ felett (`src/engine.js`, `src/index.html`):** a hátterek, az előterek, az árnyékok, a táncosok (`src/dancer.js`) és a szövegek natív `480×270`-es 1:1 pixelekben rajzolódnak (`PW = 480, PH = 270, S = 1.5`), miközben a mozgás, a kattintási zónák és a logika továbbra is `320×180`-ban élnek.
+- **Gazdagabb festői környezetek (`tools/render_art.py`):** 26 `480×270`-es jelenet-/előtérréteg (köztük az új `kantin_table_fg.png` szalvétával, villával és vizespohárral, amely mögött Bluem természetesen ül), finomított téglafalak, redőzött függönyök, csemperácsok, faerek, cserepes növények, ágas fák, nedves perspektivikus járda kőszegéllyel és ablak-visszatükröződéssel a `FLIDA` előtt, valamint részletesebb háttérvendégek a kantinban és strandolók a homokvárnál.
+- **1,5× artikulált `SpriteBuf` karakterek (`tools/render_art.py`):** 12 `1.5×` felbontású sprite lap testrészenkénti árnyékolással (4 tónusú lépcsők, belső takarás, hajlított végtagok, gallérok, hajtincsek, lágy profil, cipők, fekete külső körvonal nélkül).
+- **Natív `5×7` pixel betűtípus és fényjavítások (`src/engine.js`, `src/ch1.js`):** külön lebegő ékezetű `ü`/`ö`/`ä` és `í` karakterek, a fejtetőhöz horgonyzott démon-árny szarvak (`_getSil` felső pixel keresés), a felső testrészre vágott finomabb szobai élfény, a `konyha` felső ablaküvegére vágott eső, az `ÓVODA` felirat ékezete és a folyamatos `272×128`-as ablakpára-törlés a `FranChia` bal ablakában.
+
 ## 3. Újraépítés
 
 ```bash
@@ -121,4 +130,4 @@ python3 tools/render_art.py
 python3 tools/build_singlefile.py
 ```
 
-A kész, külső függőség nélküli játék: `dist/index.html` (`468,7 KB`). A vizuális ellenőrző szkript: `tools/verify_v10.py`.
+A kész, külső függőség nélküli játék: `dist/index.html` (`672,8 KB`). A vizuális ellenőrző szkript: `tools/verify_v10.py`.

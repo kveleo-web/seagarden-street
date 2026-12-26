@@ -121,10 +121,10 @@ export async function scenePuszta(engine) {
     // Chasing black puli dog ([4, 5])
     if (engine.assets.poni) {
       const pf = Math.floor(t * 9) % 2 + 4;
-      ctx.drawImage(engine.assets.poni, pf * 44, 0, 44, 36, Math.floor(puliX) - 22, 114, 44, 36);
+      ctx.drawImage(engine.assets.poni, pf * 66, 0, 66, 54, Math.floor(puliX) - 22, 114, 44, 36);
       // Pony ([1, 2] gallop, [3] jump)
       const f = jumping ? 3 : (Math.floor(t * 8) % 2 + 1);
-      ctx.drawImage(engine.assets.poni, f * 44, 0, 44, 36, Math.floor(px) - 22, Math.floor(py) - 34, 44, 36);
+      ctx.drawImage(engine.assets.poni, f * 66, 0, 66, 54, Math.floor(px) - 22, Math.floor(py) - 34, 44, 36);
     }
   };
   engine.drawFns.push(drawRun);

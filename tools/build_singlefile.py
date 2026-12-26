@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bundle Sea Garden v10 ES modules and all 320x180 pixel-art PNGs into dist/index.html.
+"""Bundle Sea Garden v11 ES modules and all 480x270 pixel-art PNGs into dist/index.html.
 
 Zero external dependencies: embeds base64 PNG data URIs into window.__SG_ASSETS__.
 """
@@ -15,7 +15,7 @@ SRC = os.path.join(ROOT, "src")
 OUT_DIR = os.path.join(ROOT, "dist")
 
 SCENES = [
-    "title", "kantin", "auto_hatul", "auto_oldal_fg", "flida", "ovi_kint", "ovi", "konyha",
+    "title", "kantin", "kantin_table_fg", "auto_hatul", "auto_oldal_fg", "flida", "ovi_kint", "ovi", "konyha",
     "bomido", "bomido_counter_fg", "lift", "halasbode", "homokvar", "folyoso", "nyaralo",
     "puszta", "iroda", "iroda_elol", "ablak_tenger", "ora_terem", "ora_ajto_fg", "fius_szoba",
     "tabor_terem", "holland_gep", "este_otthon",
