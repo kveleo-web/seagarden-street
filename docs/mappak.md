@@ -65,7 +65,7 @@
 - `game/art/fejezet2/`: a nyaraló, a holmik, a kirakó és a kifestő képe, a puszta, a pónik (Pixelwright, azonos nevű sprite-ok).
 - `game/scripts/level.gd`, `ora.gd`: a 3. fejezet eleje, a levél és az óra. Képek: `game/art/fejezet3/iroda_hatter.png`, `iroda_elol.png` (Pixelwright: `iroda_level`), `ablak_tenger.png`, `ora_terem.png`. Zene: `game/tools/torna_zene.py`.
 - `game/tools/vendeg_fejek.py`: az étkező vendégeinek feje külön rétegen, hogy az autó mögöttük menjen el.
-- `game/scripts/tabor.gd`: a tábor esős délutánjai, a színházteremből mozi. Képek a `game/art/fejezet3/` mappában: `mozi_film.png` (Pixelwright: `mozi_film`), `tabor_apro.png` (`video_film`: kézárnyékok, agyagfejek, kosár), `tabor_szekek_0/1.png` és `tabor_targyak.png` (`tabor_delutan`). Próba: `#tabor`, `#tabor=gyorsan` (2. délután), `#tabor=vissza` (3.).
+- `game/scripts/tabor.gd`: a tábor esős délutánjai, a színházteremből mozi. Képek a `game/art/fejezet3/` mappában: `mozi_film.png` (Pixelwright: `mozi_film`, két testtartás egymás mellett), `tabor_apro.png` (`video_film`: kézárnyékok, agyagfejek, kosár), `tabor_szekek_0/1.png` és `tabor_targyak.png` (`tabor_delutan`). Próba: `#tabor`, `#tabor=gyorsan` (rögtön a mozi), `#tabor=vissza` (2. délután).
 - `game/scripts/szolo.gd`: a szóló. `tancos.gd`: szögekből rajzolt, folyamatosan mozgó figurák és a koreográfia. `game/shaders/szolo.gdshader`: a lámpa fénye és az árnyék. `game/art/fejezet3/tabor_terem.png`: a terem (Pixelwright). `game/tools/szolo_zene.py`: a zene forrása (`hang/szolo.wav`).
 - `game/scripts/nyaralo.gd`, `puszta.gd`, `nemet.gd`: a 2. fejezet jelenetei. `kozeli.gd`: a nyaraló közelképei.
 - `game/scripts/akado.gd`: az elakadó mondat. `game/scripts/tuske.gd`: a Bluemen maradó fehér pont.
