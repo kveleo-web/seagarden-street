@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — A táncosok is testformát kaptak
+
+**Mit:** A csontvázból rajzolt figurák (táncóra, szóló, tábor, a mail lebegő alakjai) testét újraformáltam: mell, homorú derék, fenék, comb, térd, vádli, boka, sarok, áll, keskeny csukló. Szemből és hátulról mindkét kar a törzs mellett lóg. Az árnyék megszakítás nélkül fut végig a testrészeken.
+**Miért:** Virág: „Jó, jöjjenek a táncosok”, és a korábban küldött anatómiai minták.
+**Nyom:** `game/scripts/tancos.gd` (`TEST`, `_lanc`, `kep`, `Alak.rajz`).
+**Ellenőrzés:** Négy alkat hat irányból és hét tartásban, a szóló tíz pillanata; böngészőben a táncóra és a szóló mozgás közben, a tábor állva. Egy figura rajzolása kb. 1 ms (előtte 0,8); ami nem mozdul, azt nem rajzolja újra.
+
 ## 2026-12-26 — Nagyi keze, a szendvics, papa mellkasa, nyakak, testformák
 
 **Mit:** Nagyi szemből két kézzel nyújtja a szalámis, tojásos, uborkás, paprikás szendvicset szalvétán, oldalról egy kézzel. Papa mellkasa nem dagad, a háta az üléshez simul; papa és nagyi nyaka keskenyebb, és a gallérba fut. Minden kis figura testformát kapott: mell, homorú derék, fenék, laza térd, vádli; a gyerekeknek kis pocak.

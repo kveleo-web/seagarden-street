@@ -10,6 +10,8 @@ class_name Tancos
 const M := 144
 const TALP := 126
 const KOZ := 72
+# A törzs a csípőtől a vállig: [magasság, eltolás előre, vastagság oldalról, vastagság szemből]
+const TEST := [[0.0, -0.13, 1.0, 1.08], [0.22, -0.06, 0.94, 1.02], [0.5, 0.03, 0.84, 0.92], [0.78, 0.08, 1.0, 1.06], [0.97, 0.0, 0.7, 0.86]]
 const ALAP := {"t": 0.0, "hd": 0.0, "k1": 5.0, "a1": 14.0, "k2": 1.0, "a2": 10.0, "c1": 2.0, "l1": 0.0, "s1": 88.0, "c2": -3.0, "l2": -2.0, "s2": 88.0, "f": 0.0, "x": 0.0, "e": 0.0, "r": 0.0, "hf": 0.0}
 
 # Hosszak és vastagságok képpontban; színek: [árnyék, alap, fény]
@@ -30,7 +32,15 @@ class Alak extends Node2D:
 		kep.material = m
 		z_index = z
 		add_child(kep)
+	var elozo := 0
 	func rajz(p: Dictionary, a: Dictionary) -> void:
+		# ha fél foknyit sem mozdult, marad az előző kép
+		var uj := a.hash()
+		for k in p:
+			uj = hash([uj, roundi(float(p[k]) * (40.0 if k == "r" else 2.0))])
+		if uj == elozo and tex != null:
+			return
+		elozo = uj
 		var im := Tancos.kep(p, a)
 		if tex == null:
 			tex = ImageTexture.create_from_image(im)
@@ -67,7 +77,7 @@ static func csontok(p: Dictionary, a: Dictionary) -> Dictionary:
 	for k in q:
 		var n := String(k)
 		# szemből és hátulról a vállnak és a csípőnek is van szélessége
-		var z := 0.0 if n.length() < 2 or not n.right(1) in ["1", "2"] else (1.0 if n.right(1) == "1" else -1.0) * float(a.torzs) * (0.17 if n[0] in ["v", "k", "c", "u"] else 0.1)
+		var z := 0.0 if n.length() < 2 or not n.right(1) in ["1", "2"] else (1.0 if n.right(1) == "1" else -1.0) * float(a.torzs) * float({"v": 0.19, "k": 0.225, "c": 0.235, "u": 0.225}.get(n[0], 0.1))
 		q[k] = Vector2(q[k].x * sx + z * melyseg, q[k].y)
 		var also: float = {"o1": 0.6, "o2": 0.6, "b1": 2.0, "b2": 2.0, "t1": 1.4, "t2": 1.4, "csipo": 3.0}.get(k, -999.0)
 		le = maxf(le, q[k].y + also)
@@ -91,6 +101,47 @@ static func _tag(im: Image, a: Vector2, b: Vector2, wa: float, wb: float, sz: Ar
 				var f := (q.x * -0.86 + q.y * -0.5) / w
 				im.set_pixel(x, y, sz[2] if f > 0.42 else sz[0] if f < -0.4 else sz[1])
 
+# Egybefüggő testrész több ponton át, pontonként más vastagsággal. Az árnyék az egészen végigfut, az illesztéseknél nem törik meg:
+# minden képpont ahhoz a szakaszhoz tartozik, amelyiknek a közepéhez a legközelebb van. A _kozel tárolja, melyik nyert eddig;
+# az _alj hívásonként csökken, így a tárat nem kell mindig törölni.
+static var _kozel := PackedFloat32Array()
+static var _alj := 0.0
+static func _lanc(im: Image, pt: Array, w: Array, sz: Array) -> void:
+	_alj -= 2.0
+	if _kozel.is_empty() or _alj < -4000.0:
+		_kozel.resize(M * M)
+		_kozel.fill(0.0)
+		_alj = -2.0
+	for i in pt.size() - 1:
+		var a: Vector2 = pt[i]
+		var b: Vector2 = pt[i + 1]
+		var d := b - a
+		var h2 := maxf(d.length_squared(), 0.01)
+		var wa: float = w[i] * 0.5
+		var wd: float = w[i + 1] * 0.5 - wa
+		var r := maxf(wa, wa + wd)
+		var x0 := minf(a.x, b.x) - r
+		var x1 := maxf(a.x, b.x) + r
+		var ferde := absf(d.y) > 1.0
+		var fel := r * sqrt(h2) / maxf(absf(d.y), 0.01)
+		for y in range(maxi(0, floori(minf(a.y, b.y) - r)), mini(M - 1, ceili(maxf(a.y, b.y) + r)) + 1):
+			var bal := x0
+			var jobb := x1
+			if ferde:      # ferde végtagnál csak a sávját nézzük végig, nem az egész téglalapot
+				var kx := a.x + d.x * (y - a.y) / d.y
+				bal = maxf(x0, kx - fel)
+				jobb = minf(x1, kx + fel)
+			for x in range(maxi(0, floori(bal)), mini(M - 1, ceili(jobb)) + 1):
+				var v := Vector2(x - a.x, y - a.y)
+				var t := clampf(v.dot(d) / h2, 0.0, 1.0)
+				var q := v - d * t
+				var s := wa + wd * t
+				var k := q.length_squared() / (s * s)
+				if k < 0.94 and _alj + k < _kozel[y * M + x]:      # 0.94: így nem marad magányos képpont a legszélesebb helyen
+					_kozel[y * M + x] = _alj + k
+					var f := (q.x * -0.86 + q.y * -0.5) / s
+					im.set_pixel(x, y, sz[2] if f > 0.45 else sz[0] if f < -0.4 else sz[1])
+
 static func _szinek(a: Dictionary, nev: String, tavol: bool) -> Array:
 	var s: Array = a[nev]
 	var ki := [Color(s[0]), Color(s[1]), Color(s[2])]
@@ -110,9 +161,9 @@ static func kep(p: Dictionary, a: Dictionary) -> Image:
 	var mogott := "2" if sx >= 0.0 else "1"
 	var kar := func(o: String, tav: bool):
 		var b := _szinek(a, "bor", tav)
-		_tag(im, q["v" + o], q["ko" + o], a.wk[0], a.wk[1], b)
-		_tag(im, q["ko" + o], q["cs" + o], a.wk[1], float(a.wk[1]) * 0.8, b)
-		_tag(im, q["cs" + o], q["uj" + o], float(a.wk[1]) * 0.85, 1.2, b)
+		var kw: float = a.wk[1]
+		_lanc(im, [q["v" + o], q["ko" + o], q["ko" + o].lerp(q["cs" + o], 0.3), q["cs" + o]], [float(a.wk[0]) * 1.1, kw * 0.94, kw * 1.04, kw * 0.7], b)
+		_lanc(im, [q["cs" + o], q["cs" + o].lerp(q["uj" + o], 0.45), q["uj" + o]], [kw * 0.7, kw * 0.92, 1.3], b)
 		# ruhaujj: a válltól indul, a törzs színével, így a kar egybeér a testtel
 		var u: float = a.get("ujj", 0.0)
 		if u > 0.0:
@@ -123,8 +174,12 @@ static func kep(p: Dictionary, a: Dictionary) -> Image:
 	var lab := func(o: String, tav: bool):
 		var h := _szinek(a, "harisnya", tav)
 		var c := _szinek(a, "cipo", tav)
-		_tag(im, q["h" + o], q["t" + o], a.wc[0], a.wc[1], h)
-		_tag(im, q["t" + o], q["b" + o], a.wl[0], a.wl[1], h)
+		# comb, térd, hátul domborodó vádli, keskeny boka
+		var sz: Vector2 = q["b" + o] - q["t" + o]
+		var hatra := Vector2(-sz.y, sz.x).normalized() * sx
+		_lanc(im, [q["h" + o], q["h" + o].lerp(q["t" + o], 0.35), q["t" + o]], [float(a.wc[0]) * 0.96, float(a.wc[0]) * 0.98, float(a.wc[1]) * 0.88], h)
+		_lanc(im, [q["t" + o], q["t" + o] + sz * 0.32 + hatra * float(a.wl[0]) * 0.14, q["t" + o] + sz * 0.62, q["b" + o]], [float(a.wc[1]) * 0.88, float(a.wl[0]) * 1.1, lerpf(a.wl[0], a.wl[1], 0.6), float(a.wl[1]) * 0.94], h)
+		_tag(im, q["b" + o], q["b" + o].lerp(q["o" + o], -0.2), float(a.wl[1]), 2.2, c)
 		_tag(im, q["b" + o], q["o" + o], float(a.wl[1]) + 0.5, 2.0, c)
 		if a.szoknya > 0.0:
 			_tag(im, q["h" + o], q["h" + o].lerp(q["t" + o], a.szoknya), float(a.wc[0]) + 1.4, float(a.wc[1]) + 3.4, _szinek(a, "ruha", tav))
@@ -133,14 +188,27 @@ static func kep(p: Dictionary, a: Dictionary) -> Image:
 	lab.call(elol, false)
 	var ruha := _szinek(a, "ruha", false)
 	var bor := _szinek(a, "bor", false)
-	var kes: float = lerpf(1.0, absf(sx), 0.12)
-	_tag(im, q.mell, q.nyak.lerp(q.fej, 0.4), 3.4, 2.8, bor)
-	_tag(im, q.csipo, q.derek, float(a.wt[0]) * kes, float(a.wt[1]) * kes, ruha)
-	_tag(im, q.derek, q.mell, float(a.wt[1]) * kes, float(a.wt[2]) * kes, ruha)
+	_tag(im, q.mell, q.nyak.lerp(q.fej, 0.4), 3.6, 2.8, bor)
+	# törzs: oldalról mell elöl, fenék hátul, köztük homorú derék; szemből váll, derék, csípő
+	var tp := []
+	var tw := []
+	var szem := 1.0 - sx * sx
+	for e in TEST:
+		var u: float = e[0]
+		var ho: Vector2 = q.csipo.lerp(q.derek, u * 2.0) if u < 0.5 else q.derek.lerp(q.mell, u * 2.0 - 1.0)
+		var ten: Vector2 = (q.derek - q.csipo if u < 0.5 else q.mell - q.derek).normalized()
+		var alapw: float = lerpf(a.wt[0], a.wt[1], u * 2.0) if u < 0.5 else lerpf(a.wt[1], a.wt[2], u * 2.0 - 1.0)
+		tp.append(ho + Vector2(-ten.y, ten.x) * sx * float(e[1]) * float(a.wt[2]))
+		tw.append(alapw * lerpf(e[2], e[3], szem))
+	_lanc(im, tp, tw, ruha)
+	if szem > 0.3:
+		_tag(im, q.v1, q.v2, float(a.wk[0]) * 0.9, float(a.wk[0]) * 0.9, ruha)
 	var fx := cos(deg_to_rad(float(p.f) + float(p.hf) * 180.0))
 	if p.hf > 0.05:
 		hatul = false
 	_fej(im, q, a, 1.0 if fx >= 0.0 else -1.0, absf(fx), hatul, bor)
+	if szem > 0.75:      # szemből és hátulról mindkét kar a törzs mellett lóg
+		kar.call(mogott, false)
 	kar.call(elol, false)
 	return im
 
@@ -162,6 +230,8 @@ static func _fej(im: Image, q: Dictionary, a: Dictionary, ir: float, sz: float, 
 		var kozep := hat - elo * 3.0 + Vector2(0, hossz * 0.5)
 		_tag(im, hat + fel * 1.5, kozep, 3.6, 3.4, haj)
 		_tag(im, kozep, hat - elo * 3.4 + Vector2(0, hossz), 3.4, 1.6, haj)
+	if sz > 0.4:      # áll
+		_tag(im, f + elo * r * 0.3 * sz, f + elo * r * 0.42 * sz - fel * r * 0.78, r * 0.9, r * 0.62, bor)
 	for y in range(floori(f.y - r - 1), ceili(f.y + r + 1) + 1):
 		for x in range(floori(f.x - r - 1), ceili(f.x + r + 1) + 1):
 			if x < 0 or y < 0 or x >= M or y >= M:
