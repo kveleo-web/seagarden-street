@@ -11,9 +11,9 @@ const tr=s=>s.split('|')[+en]??s.split('|')[0],ink='#142133',gold='#ffd08a',pape
 const chapters=['Ecetes uborka|Cucumber salad','A lift|The lift','A vonal másik vége|On the line','Válasz mindenkinek|Reply all','A fény széle|Edge of the light']
 const starts=[0,7,9,14,17]
 let i=0,state={},start=0,now=0,t=0,mx=240,my=140,down=false,focus=0,ops=[],hot=[],seq=0
-let bx=136,bgoal=136,reach=null,prevTime=0;function reset(){meeting=exchange=null;journey=[0];atRoom=0;pending=null;zoom=false;slide=null;seenRooms=[];pocket=[];selected='';state={bites:0,opened:[],test:false,story:0,fix:false,shell:0,words:[],ride:0,call:[],to:0,mail:0,steps:[],light:0,voice:0,post:0}}
+let bx=136,bgoal=136,reach=null,prevTime=0;function reset(){scene="";duo=caller=talk=meeting=exchange=null;journey=[0];atRoom=0;pending=null;zoom=false;slide=null;seenRooms=[];pocket=[];selected='';state={bites:0,opened:[],test:false,story:0,fix:false,shell:0,words:[],ride:0,call:[],to:0,mail:0,steps:[],light:0,voice:0,post:0}}
 const S=()=>state
-function activate(n){meeting=exchange=null;noteUntil=0;if(n===17)S().palAt=performance.now();free=false;visit=-1;drag=null;walkKey=0;selected='';goalY=walkY=244;let room=keyroom(n);if(!seenRooms.includes(room))seenRooms.push(room);bx=bgoal=n===20?86:n===16?74:n===0?166:150;if(n===2){mist.globalCompositeOperation='source-over';mist.fillStyle='#b8ccccdb';mist.fillRect(0,0,480,270);for(let k=0;k<200;k++){mist.fillStyle='#e9ffff66';mist.fillRect(31*k%480,73*k%270,2,4)}}if(n===10||n===3||n===17){bgoal=bx=n===10?136:n===3?282:242}reach=null;i=n;t=0;start=performance.now();seq++;down=false;focus=0;ui()}
+function activate(n){scene="";duo=caller=talk=meeting=exchange=null;noteUntil=0;if(n===17)S().palAt=performance.now();free=false;visit=-1;drag=null;walkKey=0;selected='';goalY=walkY=244;let room=keyroom(n);if(!seenRooms.includes(room))seenRooms.push(room);bx=bgoal=n===20?86:n===16?74:n===0?166:150;if(n===2){mist.globalCompositeOperation='source-over';mist.fillStyle='#b8ccccdb';mist.fillRect(0,0,480,270);for(let k=0;k<200;k++){mist.fillStyle='#e9ffff66';mist.fillRect(31*k%480,73*k%270,2,4)}}if(n===10||n===3||n===17){bgoal=bx=n===10?136:n===3?282:242}reach=null;i=n;t=0;start=performance.now();seq++;down=false;focus=0;ui()}
 function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.floor(x),Math.floor(y),Math.round(w),Math.round(h))}
 const glyph="Aehhhvhh Buppuppu Cefgggfe Dupppppu Evgguggv Fvgguggg Gefgnjje Hhhhvhhh Ie44444e J72222ic Khikokih Lggggggv Mhrllhhh Nhhhpljh Oehhhhhe Puhhuggg Qehhhlie Ruhhukih Sfgge11u Tv444444 Uhhhh hhe Vhhhhha4 Whhhlllh Xhha4ahh Yhha4444 Zv1248gv 0ejlljhe 14c4444e 2eh1248v 3u11e11u 426aiv22 5vggu11u 6egguhhe 7v124888 8ehhehhe 9ehhf11e /1124488 .0000066 ,0000064 ?eh12404 <248g842 >8421248 -000e000".replace('hhhh hhe','hhhh hhe'.replace(' ','')).split(' ')
 const chars=Object.fromEntries(glyph.map(a=>[a[0],a.slice(1)]));chars['’']='4400000';chars['!']='4444404'
@@ -248,7 +248,7 @@ function ui(){document.documentElement.lang=en?'en':'hu';
  let s=S(),a=[],line='',opt=(text,fn)=>a.push([text,fn]),next=(str='Tovább|Continue',n=i+1)=>opt(str,()=>go(n))
  let ch=starts.findLastIndex(v=>i>=v)
  $('clock').textContent=tr(['HÉTFŐ   12.08|MONDAY   12.08','HÉTFŐ   08.01|MONDAY   08.01','HÉTFŐ   10.26|MONDAY   10.26','HÉTFŐ   09.41|MONDAY   09.41','HÉTFŐ   17.02|MONDAY   17.02'][ch])
- $('lang').textContent=en?'HU':'EN';$('old').textContent=tr('Korábbi változat   ·   A séta és Lara  ↗|Earlier version   ·   The walk and Lara  ↗')
+ $('lang').textContent=en?'HU':'EN';$('old').textContent=tr('Korábbi változat   ·   A séta és Lara  ↗|Earlier version   ·   The walk and Lara  ↗');if(talk){replies();return}
  if(i===0){line=['– Szabad ez a szék?|“Is this seat taken?”','– Köszi. Csak a széket viszem.|“Thanks. I just need the chair.”','A megbeszélés már elkezdődött.|The meeting has already started.','Még egy falat.|One last bite.'][s.bites];opt(s.bites?'Egy falat|Take a bite':'Tessék.|Go ahead.',()=>{if(!s.bites)s.moved=performance.now();start=performance.now();if(++s.bites===4)go(1);else ui()})}
  if(i===1){line=''}
  if(i===2){line='Nagyi   ·   Elöl már mennek.|Gran   ·   They’re moving up front.';opt('Letörlöm az üveget|Wipe the glass',()=>{s.wipe=true;go(3)})}
@@ -283,6 +283,12 @@ function ui(){document.documentElement.lang=en?'en':'hu';
  if(i===19&&s.saved&&s.voice!==2)line='– A melletted ülő lány a következő mondatot is tudja.|The girl next to you knows the next line too.'
  if(i===22&&s.duet)line='Éva  ·  A másik lány is itt dolgozik. Ráismernék.|Eva  ·  The other girl works here too. I’d recognise her.'
  if(i===23&&(s.lunch||s.coffee))line=s.coffee?'Éva  ·  Most én hoztam a kávét. Leülhetek?|Eva  ·  Coffee’s on me today. Can I sit here?':'Éva  ·  Ideígértem magam. Még szabad?|Eva  ·  I said I’d join you. Still free?'
+ if(i===5&&s.explained)line='– És mit mondott az őr anyukádnak?|“What did the guard say to your mum?”'
+ if(i===9&&s.replies?.coffee===1)line='Éva  ·  Köszi a kávét! Átveszed? Németül kéne.|Eva  ·  Thanks for the coffee! Can you take this one in German?'
+ if(i===22&&s.granPhoto&&s.attached)line='Éva  ·  Ez a nagyid? De jó ez a kép róla!|Eva  ·  Is that your gran? What a great photo of her!'
+ if(i===23&&s.replies?.lunch===1)line='Éva  ·  Csak a széket vinném. Jó?|Eva  ·  I’ll just take the chair. Okay?'
+ if(i===19&&s.replies?.friend===1)line='Az első sorból látod, hol van összeragasztva a vászon.|From the front row you can see the tape holding the screen together.'
+
 
  $('line').textContent=tr(line);ops=a;$('choices').replaceChildren(...a.map(([name,fn])=>{let b=document.createElement('button');b.textContent=tr(name);b.onclick=fn;return b}));instructions()
 }
@@ -358,7 +364,7 @@ function draw(ms){
  if(i===9){for(let j=0;j<8;j++)box(192+j*29,159+sin(j+now/100)*10,20,3,'#8dc1bf');zone(171,100,246,112,()=>go(10))}
  if(i===13){txt(s.call.map(k=>['Ich','kann','sie','öffnen'][k]).join(' ')+(Math.floor(t/470)%2?'_':''),293,164,paper,12);txt(s.words.includes(0)?'aufmachen  =  öffnen':s.ride===1?'mitkommen':s.ride===2?'Pferde':'…',290,199,'#91b3c9')}
  if(i===14||i===15){let msg=[s.fix?'Rosszul mondtam. Megnyílik.|I was wrong. It opens.':s.story===1?'Azt hittem, már elküldtem.|I thought I sent it.':s.story===2?'Mi…|We…':'Nincs rajta a fájl neve.|There’s no filename.','Sajnos fogalmam sincs.|I’m afraid I have no idea.','Csatolom.|Attached.'][s.mail];txt(msg,294,156,paper,11);txt(i===15?'✓':'↗',393,196,gold,17);if(i===15){let n=s.to?7:1;for(let j=0;j<n;j++)if(t>j*180)person('kollega',154+j*41,86,j%2);box(135,64,345,20,'#37354a')}}
- if(i===22){for(let j=0;j<4;j++)dancer(210+j*54,192,48,(s.steps[j]??j)*2+.2,j===3&&s.light===3?gold:'#728194');if(s.portrait&&s.attached){box(116,131,62,69,paper);box(119,134,56,60,'#5395a2');sprite(1,0,148,191,56)}if(s.shell)box(444,220,8,4,gold)}
+ if(i===22){for(let j=0;j<4;j++)dancer(210+j*54,192,48,(s.steps[j]??j)*2+.2,j===3&&s.light===3?gold:'#728194');if(s.portrait&&s.attached){box(116,131,62,69,paper);box(119,134,56,60,'#5395a2');s.granPhoto?sprite(3,1,148,187,45):sprite(1,0,148,191,56)}if(s.shell)box(444,220,8,4,gold)}
  }else if(i===10||i===11){
  bg('nyaralo')
  if(i===10){art('nyaralo_targyak',s.words.includes(0)?226:0,0,210,145,332,135,81,56);for(let j=0;j<3;j++)art('nyaralo_targyak',j*64,150,51,120,3+j*13,91,13,34)
@@ -395,7 +401,7 @@ function draw(ms){
  for(let j=0;j<14;j++){box(j,0,1,270,'#11162809');box(479-j,0,1,270,'#11162809')}
  if(i===5||i===10||i===16||i===8){let year=i===5?'1988':i===8?'1987':i===10?'BALATON':'PRÓBA|REHEARSAL';box(9,8,66,15,'#142133be');txt(year,42,19,paper,8)}
  }
- if(!free)overlay();walkArt();markers();showExchange();if(now<noteUntil){box(65,18,350,19,'#052330e0');txt(stamp,240,31,gold)}g.restore();cv.style.cursor=locals.some(near)||hot.some(a=>mx>=a.x&&mx<a.x+a.w&&my>=a.y&&my<a.y+a.h)?'pointer':'default'
+ if(!free)overlay();walkArt();markers();socialFrame();showExchange();if(now<noteUntil){box(65,18,350,19,'#052330e0');txt(stamp,240,31,gold)}g.restore();cv.style.cursor=locals.some(near)||hot.some(a=>mx>=a.x&&mx<a.x+a.w&&my>=a.y&&my<a.y+a.h)?'pointer':'default'
  requestAnimationFrame(draw)
 }
 function point(e){let r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*480/r.width;my=(e.clientY-r.top)*270/r.height}
@@ -457,7 +463,7 @@ function movePointer(e){
 }
 cv.onpointerdown=e=>{
  if(!e.isPrimary||reach)return
- point(e);cv.setPointerCapture(e.pointerId);if(edgeInput()||interact()){drag=null;return}
+ point(e);cancelChat();cv.setPointerCapture(e.pointerId);if(edgeInput()||interact()){drag=null;return}
  drag={x:mx,y:my,px:mx,py:my,trace:[[mx,my]],at:i}
  if(i===14){drag.photo=S().attached&&Math.hypot(mx-(S().attached?208:118),my-(S().attached?188:236))<32;drag.letter=Math.hypot(mx-302,my-190)<28}
  if(i===0&&!S().bites&&(mx<249||mx>320||my<146||my>232)){drag=null;ground(mx,my)}
@@ -484,9 +490,14 @@ cv.onpointerup=e=>{
 }
 onkeydown=e=>{
  if(e.target.matches('select'))return
- if(e.key==='Escape'){selected='';if(closeView()&&i!==1)leaveDetail();else bar();return}
+ if(talk&&['1','2','3'].includes(e.key)){answer(+e.key-1);return}
+ if(talk&&e.key==='Escape'){answer(2);return}
+ if(talk&&e.key.toLowerCase()==='e')return
+ if(['ArrowLeft','ArrowRight','a','A','d','D','ArrowUp','ArrowDown'].includes(e.key))cancelChat()
+
+ if(e.key==='Escape'){cancelChat();selected='';if(closeView()&&i!==1)leaveDetail();else bar();return}
  if(['ArrowLeft','ArrowRight','a','A','d','D'].includes(e.key)){e.preventDefault();walkKey=['ArrowLeft','a','A'].includes(e.key)?-1:1;return}
- if(e.key.toLowerCase()==='e'){if(reach||slide)return;let npc=locals.find(p=>Math.abs(p.x-bx)<42);if(npc&&!selected){greet(npc);return}if(free&&special(i)&&pending===null&&atRoom===journey.length-1){mx=i===2?287:220;my=i===0?183:150;edgeInput();return}let a=things.find(([k,n,x])=>!S()['took'+k]&&roomNo()===n&&Math.abs(x-bx)<32)
+ if(e.key.toLowerCase()==='e'){if(reach||slide)return;cancelChat();let npc=locals.find(p=>Math.abs(p.x-bx)<42);if(npc&&!selected){greet(npc);return}if(free&&special(i)&&pending===null&&atRoom===journey.length-1){mx=i===2?287:220;my=i===0?183:150;edgeInput();return}let a=things.find(([k,n,x])=>!S()['took'+k]&&roomNo()===n&&Math.abs(x-bx)<32)
  mx=a?a[2]:bx;my=a?a[3]:walkY;if(!interact()&&i===10){let k=[352,55,113].findIndex(x=>Math.abs(x-bx)<35);if(k>=0)learn(k)}}
  if(!free&&i===12&&['ArrowUp','ArrowDown'].includes(e.key)){S().distance=(S().distance||0)+5;if(S().distance>=100)go(13)}
 }
@@ -628,9 +639,9 @@ function bar(){
  let b=document.createElement('button'),v=document.createElement('canvas'),name=tr(things.find(o=>o[0]===k)[4])
  v.width=32;v.height=30;b.title=b.ariaLabel=name;b.dataset.item=k;b.classList.toggle('picked',selected===k);b.append(v)
  g.save();let tmp=document.createElement('canvas');tmp.width=32;tmp.height=30;let c=tmp.getContext('2d');c.drawImage(cv,0,0,32,30,0,0,32,30);g.clearRect(0,0,32,30);icon(k,16,15);v.getContext('2d').drawImage(cv,0,0,32,30,0,0,32,30);g.clearRect(0,0,32,30);g.drawImage(tmp,0,0);g.restore()
- b.onclick=()=>{selected=selected===k?'':k;bar()};$('bag').append(b)
+ b.onclick=()=>{cancelChat();selected=selected===k?'':k;bar()};$('bag').append(b)
  }
- $('choices').hidden=free||!!slide;$('line').hidden=free&&!(i===4&&atRoom===journey.length-1);$('tray').hidden=!pocket.length
+ $('choices').hidden=!talk&&free||!!slide;$('line').hidden=!talk&&free&&!(i===4&&atRoom===journey.length-1);$('tray').hidden=!pocket.length
  $('hint').textContent=selected?tr(things.find(o=>o[0]===selected)[4]):''
 }
 function use(k,mx,my){
@@ -674,7 +685,7 @@ function syncWorld(){
  if(free)hot=[]
  bar()
 }
-function go(n,enter=false){
+function go(n,enter=false){caller=duo=talk=meeting=null;
  let different=keyroom(n)!==keyroom(i)
  if(different&&n!==0&&!enter){
  pending=n;zoom=false;drag=null;reach=null;selected='';walkKey=0;noteUntil=0
@@ -694,7 +705,7 @@ function cross(dir){
  if(!canGo(dir)||slide||closeView())return
  let from=roomNo(),to=journey[atRoom+dir]??keyroom(pending)
  slide={dir,from,to,time:performance.now()}
- meeting=exchange=null;drag=null;reach=null;selected='';$('choices').hidden=true
+ scene="";duo=caller=talk=meeting=exchange=null;drag=null;reach=null;selected='';$('choices').hidden=true
 }
 function passage(){
  let {dir,from,to,time}=slide,f=clamp((now-time)/520,0,1),p=Math.round(480*f)
@@ -743,7 +754,125 @@ function edgeInput(){
  }
  return false
 }
-let locals=[],meeting=null,exchange=null
+let locals=[],meeting=null,exchange=null;let talk=null,caller=null,duo=null,arrived=0,scene='',quiet=0
+const pairs={
+ 3:['guard','mum',204,'card','– A kéket már kibontották.|“The blue one’s open.”','– Akkor ezt visszateszem.|“I’ll put this one back.”'],
+ 5:['ball','paper',265,'ball','– Kapd el!|“Catch!”','– Vigyázz a rajzomra!|“Mind my drawing!”'],
+ 8:['gramps','gran',183,'camera','– Fél lépést balra!|“Half a step left!”','– Ott már a víz van.|“That’s the lake.”'],
+ 9:['eva','clean',271,'card','– Nem látta a kulcsot?|“Seen the key?”','– A karámnál nézze meg.|“Try the paddock.”'],
+ 10:['heidi','ingrid',283,'jar','– Riech mal!','– Wie bei Oma!']
+}
+function scriptFor(p){
+ let s=S()
+ return ({
+ coffee:['– Kettőt adott a gép. Kérsz egyet?|“The machine gave me two. Want one?”','Köszi, pont jókor.|Perfect timing. Thanks.','Inkább vidd Évának.|Give it to Eva.'],
+ guard:['– Megmutassam, melyiket lehet?|“Want to see which one you can try?”','Igen, kérek egy csíkot.|Yes, can I have a strip?','Anyunak tessék mondani.|Could you tell Mum?'],
+ mum:['Anyu  ·  Megfogod a kupakot?|Mum  ·  Hold the lid for me?','Add ide.|Here, give it to me.','Inkább kérdezzük meg az őrt.|Let’s ask the guard.'],
+ ball:['– Gurítasz egyet?|“Roll it back?”','Dobd csak!|Throw it!','Most inkább rajzolnék.|I’d rather draw.'],
+ paper:['– Elviszed Ingridnek a napomat?|“Will you take my sun to Ingrid?”','A zsebemben elfér.|It’ll fit in my pocket.','Add oda neki te.|Give it to her yourself.'],
+ home:['Anyu  ·  Megszagolod?|Mum  ·  Want a sniff?','Csak egy picit.|Just a little.','Már innen is érzem.|I can smell it from here.'],
+ lift:['Éva  ·  Segítsek a némettel?|Eva  ·  Need help with the German?','Írd le nekem, légyszi.|Could you write it down?','Megpróbálom egyedül.|I’ll give it a go.'],
+ gran:['Nagyi  ·  Meghagyod a csücskét a póninak?|Gran  ·  Save the crust for the pony?','Elteszem.|I’ll save it.','De az a legjobb része!|That’s the best bit!'],
+ gramps:['Papa  ·  Lefényképezhetlek?|Grandpa  ·  Can I take your picture?','Várj, megigazítom a hajam.|Wait, let me fix my hair.','Most én fotózom a nagyit.|My turn. I’ll take Gran’s picture.'],
+ eva:i<13?['Éva  ·  Leírjam, hogy mondják?|Eva  ·  Want me to write it down?','Igen, pont ide.|Yes, right here.','Majd rögtönzök.|I’ll improvise.']:['Éva  ·  Együtt ebédelünk?|Eva  ·  Lunch together?','Foglalok helyet.|I’ll save a seat.','Ma egyedül ennék.|I’d like to eat alone today.'],
+ clean:['– Maga is a kulcsot keresi?|“Looking for the key too?”','Látta valahol?|Have you seen it?','Évának kell.|Eva needs it.'],
+ ingrid:['Ingrid  ·  Kommst du mit?','Ja, zum Pony!','Ich bleibe bei Heidi.'],
+ heidi:['Heidi  ·  Magst du den Duft?','Ja. Wie bei Mama.','Nein, danke.'],
+ ute:['Ute  ·  Willst du es füttern?','Ja, ich probiere es.','Mach du das lieber.'],
+ partner:['– Beálljak melléd a végén?|“Want me beside you at the end?”','Igen, balról gyere.|Yes, come in from the left.','Ezt most egyedül próbálnám.|I’d like to try this solo.'],
+ friend:['– Foglaljak helyet?|“Save you a seat?”','Igen, ott hátul.|Yes, in the back.','Előre ülök.|I’ll sit up front.']
+ })[p.id]
+}
+function topic(id){return id==='eva'&&i>=13?'lunch':id}
+function ask(p){
+ caller=null;meeting=p;talk=p;face=p.x>bx?1:-1;noteUntil=0
+ ;(S().asked??={})[topic(p.id)]=true
+ ui()
+}
+function answer(n){
+ let p=talk;if(!p)return
+ let s=S(),k=topic(p.id)
+ talk=meeting=null;quiet=now+5000
+ if(p.target!=null)caller={...p,returning:true,last:now+1050};if(n!==2){
+ ;(s.replies??={})[k]=n
+ if(!n){p.act();message(p.line);exchange={...p,time:now}}
+ else {
+ if(k==='lunch')s.lunch=false
+ if(k==='guard'||k==='mum'){s.test=true;s.explained=true}
+ if(k==='gramps'){s.granPhoto=true;s.portrait=true}
+ if(k==='ingrid'&&!s.words.includes(1))s.words.push(1)
+ if(k==='eva')s.help=false
+ message(({coffee:'– Éva! Van egy fölös kávém!|“Eva! Spare coffee!”',gramps:'Nagyi  ·  Csak a lábam is legyen benne!|Gran  ·  Make sure you get my feet!',partner:'– Akkor a nézőtérről nézlek.|“I’ll watch from the audience.”',ball:'– Jó, majd később.|“Okay, later.”',ingrid:'Ingrid  ·  Bis später!'})[k]||'– Jó.|“Okay.”')
+ }
+ }
+ suspendActor(p);ui()
+}
+function replies(){
+ let [q,...a]=scriptFor(talk)
+ $('line').hidden=false;$('line').textContent=tr(q)
+ $('choices').hidden=false
+ $('choices').replaceChildren(...[...a,'…'].map((v,n)=>{let b=document.createElement('button');b.textContent=tr(v);b.onclick=()=>answer(n);return b}))
+}
+function cancelChat(){
+ if(talk)answer(2)
+ if(caller){caller.returning=true}
+ quiet=now+2000
+}
+function socialFrame(){
+ let key=atRoom+'/'+roomNo()+'/'+i
+ if(key!==scene){scene=key;arrived=now;duo=caller=null}
+ if(slide||closeView()||!locals.length){duo=caller=null;return}
+ let r=roomNo(),pair=pairs[r],elapsed=now-arrived,s=S()
+ if(duo){
+ let [a,b]=duo.people,f=duo.f
+ if(f>=1&&f<2){
+ let u=f-1,x=Math.round(a.x+(b.x-a.x)*u),y=Math.round(a.y+(b.y-a.y)*u)
+ if(pair[3]==='ball')held('ball',Math.round(a.x+(b.x-a.x)*(1-Math.abs(2*u-1))),y-24+Math.round(20*Math.sin(u*Math.PI*2)**2))
+ if(pair[3]==='camera'&&u>.43&&u<.49)box(a.x-9,a.y-50,18,19,paper)
+ if(pair[3]==='jar'||pair[3]==='card')held(pair[3],x,y-37)
+ let who=u<.5?a:b,z=clamp(who.x,99,381),v=Math.min(a.y-a.h,b.y-b.h)-21
+ box(z-97,v,194,16,ink);txt(pair[u<.5?4:5],z,v+12,paper)
+ }
+ if(f>=3){duo=null;quiet=now+500}
+ return
+ }
+ if(caller){
+ if(caller.returning){if(Math.abs(caller.x-caller.home)<2)caller=null;return}
+ if(Math.abs(caller.x-caller.target)<2&&!drag&&!reach&&!walkKey&&bx===bgoal)ask(caller)
+ return
+ }
+ if(talk||meeting||exchange||reach||selected||walkKey||drag||bx!==bgoal||now<quiet||free&&pending!==null&&i!==8&&i!==4)return
+ if(pair&&elapsed>900&&!s.paired?.[r]){
+ let people=pair.slice(0,2).map(id=>locals.find(p=>p.id===id))
+ if(people.every(Boolean)){
+ ;(s.paired??={})[r]=true
+ duo={people,time:now,f:0};return
+ }}
+ if(elapsed<2600||now<noteUntil)return
+ let p=locals.find(v=>!s.asked?.[topic(v.id)]&&!Object.hasOwn(s.replies||{},topic(v.id))&&!(v.id==='friend'&&s.pal&&!s.curtain))
+ if(p){
+ ;(s.asked??={})[topic(p.id)]=true
+ caller={...p,since:now,home:p.x,target:clamp(bx+(bx<220?40:-40),33,447),last:now}
+ }
+}
+function placement(id,x,y,left,walk){
+ if(duo){
+ let j=duo.people.findIndex(p=>p.id===id)
+ if(j>=0){
+ let f=duo.f=Math.min(3,(now-duo.time)/1650),m=Math.min(1,f,3-f),p=duo.people[j],dest=pairs[roomNo()][2]+(j?29:-29)
+ p.x0??=p.x
+ let base=f>2?x:p.x0;x=Math.round(base+(dest-base)*m);p.x=x
+ walk=m<1;left=walk?(dest<base)!==(f>2):!!j
+ }}
+ if(caller?.id===id&&now<caller.last){x=caller.x;walk=false;left=bx<x}
+ else if(caller?.id===id){
+ let p=caller,target=p.returning?(p.home=x):p.target,dx=target-p.x
+ p.x+=Math.sign(dx)*Math.min(Math.abs(dx),(now-p.last)*.086);p.last=now
+ x=Math.round(p.x);walk=Math.abs(dx)>1;left=walk?dx<0:bx<x
+ }
+ return {x,left,walk}
+}
+
 function cast(r,s){
  if(!free&&(i===1||i>=20&&i!==23)||closeView())return
  function actor(id,c,a,b,y,prop,line,act,k=1){
@@ -752,8 +881,8 @@ function cast(r,s){
   let x=Math.round(a+(b-a)*clamp(back?1-(t-d-3)/d:t/d,0,1))
   let left=back?b>a:a>b; if(id==="friend"&&s.pal&&!s.curtain){x=Math.round(145+256*clamp((now-s.palAt)/2500,0,1));walk=true;left=false}
   if(meeting?.id===id||exchange?.id===id){x=(meeting?.id===id?meeting:exchange).x;walk=false;left=bx<x}
-  else if(!walk)left=x>240
-  let p={id,x,y,line,act,prop,h:Math.round(78*k)}
+  else if(!walk)left=x>240;({x,left,walk}=placement(id,x,y,left,walk))
+  if(id==='eva'&&s.replies?.coffee===1&&i===9)prop='cup';let p={id,x,y,line,act,prop,h:Math.round(78*k)}
   locals.push(p)
   g.save();g.translate(x,y);g.scale(k,k);g.translate(-x,-y)
   sprite(3,c,x,y,70,left,false,walk)
@@ -761,12 +890,12 @@ function cast(r,s){
   if(prop==='ball'){u+=Math.round(10*Math.sin(now/350));v=y-6-Math.abs(Math.round(31*Math.cos(now/350)))}
   if(prop==='broom'){path([[u-6,v-13],[u+6,y-5]],gold,3);box(u,y-7,16,6,'#cf8551')}
   else if(prop==='dance'){path([[x-12,v],[x-24,v-16+10*Math.sin(now/300)]],paper,4);box(x-26,v-20+10*Math.sin(now/300),5,5,gold)}
-  else if(exchange?.id!==id)held(prop,u,v)
+  else if(exchange?.id!==id&&!(duo&&duo.f>=1&&duo.f<2&&duo.people[0].id===id&&prop!=='camera'))held(prop,u,v)
   g.restore()
   if(near(p)&&!selected){box(x-8,y-p.h-15,17,10,ink);for(let n=-1;n<=1;n++)box(x+n*4,y-p.h-11,2,2,gold)}
  }
  if(r===0){
- if(i<23&&(!s.coffee||exchange?.id==='coffee'))actor('coffee',1,42,207,212,'cup','– Kettőt adott a gép. Ez a tiéd.|“Two came out. This one’s yours.”',()=>s.coffee=true)
+ if(i<23&&s.replies?.coffee!==1&&(!s.coffee||exchange?.id==='coffee'))actor('coffee',1,42,207,212,'cup','– Kettőt adott a gép. Ez a tiéd.|“Two came out. This one’s yours.”',()=>s.coffee=true)
  else if(i>=23&&s.coffee){box(187,182,32,4,ink);held('cup',192,176);held('cup',213,176)}
  }
  if(r===3){
@@ -809,11 +938,14 @@ function held(k,x,y){
 }
 function near(p){return Math.abs(mx-p.x)<19&&my>p.y-p.h&&my<p.y+4}
 function greet(p){
+ caller=duo=null
+ if(Object.hasOwn(S().replies||{},topic(p.id))){message(S().replies[topic(p.id)]?'– Szia!|“Hi!”':p.line);return}
+
  meeting=p;p.since=performance.now()
  let where=clamp(p.x+(bx<p.x?-38:38),24,454)
  ground(where,p.y,()=>{
   face=p.x>bx?1:-1
-  suspendActor(p);p.act();message(p.line);exchange={...p,time:performance.now()};meeting=null;ui()
+  ask(p)
  })
 }
 function showExchange(){
