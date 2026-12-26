@@ -8,7 +8,11 @@ extends Jelenet
 const VASZON := Rect2(85, 32, 232, 130)
 const LENCSE := Vector2(398, 224)
 const SOROK := ["tb_a1", "tb_a2", "tb_a3"]
-const VALASZOK := ["tb_b1", "tb_b2", "tb_b3"]
+# ami a sor után jön: [ki mondja, mit]; -1 = az óriás, a többi a nézőtér indexe
+const VALASZOK := [
+	[[10, "tb_b1"], [-1, "tb_c1"], [10, "tb_d1"]],
+	[[6, "tb_b2"], [-1, "tb_c2"]],
+	[[6, "tb_b3"], [-1, "tb_c3"], [6, "tb_d3"], [-1, "tb_e3"], [6, "tb_f3"]]]
 const PAPIR := Color("f2e6c8")
 
 var gyorsan := false                  # próbához: rögtön a mozi
@@ -415,6 +419,8 @@ func _delutan() -> void:
 	if _nap == 1:
 		await mond(_nezo[11].n, "tb_megint", {"auto": 0.9})
 		await mond(_nezo[9].n, "tb_nana", {"auto": 0.9})
+		await mond(_nezo[13].n, "tb_apukam", {"auto": 0.2})
+		await mond(_nezo[9].n, "tb_meg", {"auto": 0.8})
 	await _gep(true)
 	bemenet = _kezet
 	await var_(0.8)
@@ -495,17 +501,19 @@ func _valaszolnak(i: int) -> void:
 		tw.tween_property(self, "_agyag_fel", 1.0, 0.3)
 		tw.tween_interval(3.0)
 		tw.tween_property(self, "_agyag_fel", 0.0, 0.4)
-	await mond(_nezo[[10, 6, 3][i]].n, VALASZOK[i], {"auto": 0.8})
-	if i != 1:
-		return
-	if _nap == 1:
-		_bl_kar = 1.0
-		_beszel = true
-		await mond(_bl, "tb_c2", {"auto": 0.9})
-		_beszel = false
-		_bl_kar = 0.0
-	else:
-		await _egyutt("tb_c2")
+	for v in VALASZOK[i]:
+		if v[0] >= 0:
+			await mond(_nezo[v[0]].n, v[1], {"auto": 0.7})
+		elif _nap == 1 and i != 0:      # már nincs hang: Bluem szinkronizál
+			_bl_kar = 1.0
+			_beszel = true
+			await mond(_bl, v[1], {"auto": 0.7})
+			_beszel = false
+			_bl_kar = 0.0
+		elif i == 1:
+			await _egyutt(v[1])
+		else:
+			await _film_mond(v[1])
 
 func _bluem_mondja(i: int) -> void:
 	var rend := [2, 0, 1]      # a jó mondat ne mindig a lista elején legyen

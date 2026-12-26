@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — A mozi mondatai a magyar szinkronból
+
+**Mit:** A három filmrészlet új párbeszédet kapott: szőnyeg és királylány, tumor, „Ugye meghalt?”. A párbeszédek több fordulósak. Miután elmegy a hang, az óriás összes sorát Bluem mondja. A nőgyógyászos mondatot egy fiú túl korán kezdi, leintik.
+**Miért:** Virág elküldte a pontos mondatokat; az eddigiek nagyrészt kitaláltak voltak.
+**Nyom:** `game/scripts/tabor.gd` (`VALASZOK`, `_valaszolnak`), `szovegek.gd` (`tb_*`).
+**Ellenőrzés:** Böngészőben mindkét délután, magyarul. Filmcím és szereplőnév nincs a játékban.
+
 ## 2026-12-26 — Érthetőbb mozi fiúkkal, több választás a levélben, jelenetválasztó
 
 **Mit:**
