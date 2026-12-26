@@ -432,6 +432,12 @@ func _delutan() -> void:
 			if i == 0:
 				await mond(_nezo[9].n, "tb_figy", {"auto": 1.0})
 			await _egyutt(SOROK[i])
+			if i == 0:      # mindenki kívülről tudja, csak Bluem nem
+				await _nemlatta()
+			elif i == 1:    # ő is megpróbálja, de lekési
+				create_tween().tween_property(self, "_bl_kar", 1.0, 0.3)
+				await mond(_bl, "tb_keses", {"auto": 0.6})
+				_bl_kar = 0.0
 			await _valaszolnak(i)
 	else:
 		await mond(_nezo[9].n, "tb_mostte", {"auto": 0.8})
@@ -514,6 +520,14 @@ func _valaszolnak(i: int) -> void:
 			await _egyutt(v[1])
 		else:
 			await _film_mond(v[1])
+
+func _nemlatta() -> void:
+	await _tw("_fordul", 1.0, 0.4)
+	await mond(_nezo[14].n, "tb_nemlattad", {"auto": 0.5})
+	var v: int = await _kerdez(["tb_de", "tb_nem", "tb_melyik"])
+	await mond(_bl, ["tb_de", "tb_nem", "tb_melyik"][v], {"auto": 0.6})
+	await mond(_nezo[14].n, ["tb_de_r", "tb_nem_r", "tb_melyik_r"][v], {"auto": 0.9})
+	await _tw("_fordul", 0.0, 0.4)
 
 func _bluem_mondja(i: int) -> void:
 	var rend := [2, 0, 1]      # a jó mondat ne mindig a lista elején legyen

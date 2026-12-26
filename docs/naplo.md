@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — Bluem nem ismeri a filmet
+
+**Mit:** Az első moziban Bluemet megkérdezik: „Te ezt nem láttad?”. Három válasz közül választ, aztán egy sort elkésve mond. A második délutánra tudja a szöveget. Új ötletlap a fiús házról és a videojátékról.
+**Miért:** Virág: otthon nem nagyon néztek ilyet, a filmeket ma sem vágja; a fiús házaknál volt videojáték, innen a pixeles nosztalgia.
+**Nyom:** `game/scripts/tabor.gd` (`_nemlatta`), `szovegek.gd`, `docs/fejezetek/06-otletek-fius-haz.md`.
+**Ellenőrzés:** Böngészőben, magyarul.
+
 ## 2026-12-26 — A mozi mondatai a magyar szinkronból
 
 **Mit:** A három filmrészlet új párbeszédet kapott: szőnyeg és királylány, tumor, „Ugye meghalt?”. A párbeszédek több fordulósak. Miután elmegy a hang, az óriás összes sorát Bluem mondja. A nőgyógyászos mondatot egy fiú túl korán kezdi, leintik.
