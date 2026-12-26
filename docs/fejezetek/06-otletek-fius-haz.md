@@ -19,9 +19,19 @@
 - Kikapcsolás után a sötét üvegben Bluem tükörképe marad.
 - A hollandot a játék nem fordítja le.
 
-**Ötlet, nincs kész: a windowsos gép, 17–18 évesen.** Virág (2026-12-26): később volt egy korai windowsos gépük, azon már CD-ről rajzprogram, meg tájépítő 3D-program (sziget, tenger, felhős ég, kék golyós kezelőszervek). Külön gép, nem a holland. A programok a játékban kitalált nevet kapnak.
-- Javaslat: Bluem szigetet, vizet és eget állít be, aztán a gép soronként, lassan számolja ki a képet, közben zajlik az élet a szobában. A kész kép lehet az első „tengeri kert”.
-- A haja ekkor vörösesszőke, majd a csúnyább barna.
-- Kérdés Virágnak: milyen képeket csinált benne; megmutatta-e valakinek.
+**Kész: a windowsos gép, 17–18 évesen** (`game/scripts/pc.gd`, `sziget.gd`). Virág (2026-12-26):
+- Korai windowsos gép, nem Hollandiából: a szülők szerezték valahogy, valószínűleg egy számítástechnikus ismerős ajánlására. Ő a file-t „filé”-nek, a save-et „savé”-nek mondta. Két lánya volt, velük játszott Bluem, amíg a felnőttek beszélgettek. (A játékban átírva szerepelhet.)
+- A családnak egy gépe volt, Virág csak apuval osztozott rajta.
+- CD-ről rajzprogram, tájépítő 3D-program (sziget, tenger, ég, golyós kezelőlap), mintakészítő. A rajzprogramban egérrel és kézzel egy „hülye vázát” próbált rajzolni, csúnyán, van Gogh-osan árnyalva. Az egész vásznon volt valami egyenletesen, de a kidolgozás félkész maradt; a családnak persze tetszett.
+- Betárcsázós net, csak amikor senki nem akart telefonálni. Üzenetküldő, aminek a hangja sokáig kísértette.
+- Holland levelezőtárs, németül és angolul írtak egymásnak. Küldött egy CD-t akkori alter zenékkel, és becsúszott egy metál is.
+- Online szerepjáték a világ másik felén élőkkel. Volt egy masinaépítős logikai játék is. (Ez a kettő még nincs a játékban.)
+
+Ami ebből kitalált: a beszélgetés szövege, anyu és apu mondatai, a holland félreértése a „seegarten” szóval, apu jegyzete. A programok neve és az üzenethang is saját.
+- A kép tényleg a játékos beállításai szerint készül, soronként; ezt küldi el, és ez lesz a háttérkép.
+- Napközben foglalt a vonal. Éjjel a párnát a modemen kell tartani, különben anyu felébred. Nem lehet elrontani, újra lehet próbálni.
+- A félkész váza folytatható a rajzprogramban. A jelenet végére bekeretezve lóg a falon, úgy, ahogy a játékos hagyta.
+
+**Kérdés Virágnak:** hol állt a gép (most Bluem szobájában van); mit csináltak a két lánnyal, amíg a felnőttek beszélgettek.
 
 Filmes utalásnál mindenhol: Bluem nem ismeri fel, a többiek igen.

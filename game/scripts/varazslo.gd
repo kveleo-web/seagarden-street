@@ -53,6 +53,7 @@ var _be := Vector2.ZERO      # hol lépett a terembe
 var ero := 1.0
 var elet := 3
 var kulcs := false
+var _zar := -9.0             # mikor rántotta meg a zárt ajtót
 var _nez := 1.0
 var _halal := -1.0
 var _var := 0.0              # a végén: a kettes lemezt kéri
@@ -151,6 +152,10 @@ func _process(dt: float) -> void:
 						_var = 0.01
 						Beall.hang("csippan", -14.0, 0.8)
 						return
+					elif not kulcs and absf(x + 3.0 - o * T - 3.0) < 7.0 and y + 10.0 > r * T:
+						if _t - _zar > 1.4:      # rázza, nem nyílik
+							Beall.hang("kattan", -10.0, 0.6)
+							_zar = _t
 	if fogy > 0.0 and int(_t * 9.0) != int((_t - dt) * 9.0):
 		Beall.hang("csippan", -24.0, 0.6 + ero * 0.5)
 	ero = minf(1.0, ero - fogy * dt)
@@ -293,9 +298,15 @@ func _draw() -> void:
 					if not kulcs:
 						_p(a, b, 3, 3, Color("f6b85a")); _p(a + 1, b + 1, 1, 1, Color("0d0b17")); _p(a + 3, b + 1, 4, 1, Color("f6b85a")); _p(a + 5, b + 2, 1, 1, Color("f6b85a"))
 				"D":
+					if not kulcs and _t - _zar < 0.3:
+						a += 1.0 if int(_t * 20.0) % 2 else 0.0
 					_p(a - 2, b - 7, 10, 13, Color("a85a1e")); _p(a - 1, b - 6, 8, 12, Color("5a4034") if not kulcs else Color("0d0b17"))
 					if not kulcs:
 						_p(a + 5, b, 1, 2, Color("f6b85a"))
+						if _t - _zar < 1.6:      # ami hiányzik: a kulcs üres körvonala az ajtó fölött
+							var k := float(o * T)
+							var sz := Color("f6b85a")
+							_p(k, b - 13, 3, 1, sz); _p(k, b - 11, 3, 1, sz); _p(k, b - 12, 1, 1, sz); _p(k + 2, b - 12, 5, 1, sz); _p(k + 5, b - 11, 1, 1, sz)
 				"T":      # a teremben kép lóg: amit a játékos rajzolt
 					_p(a - 1, b - 9, 30, 18, Color("a85a1e"))
 					_p(a, b - 8, 28, 16, Color("c4e8dc"))
@@ -306,7 +317,7 @@ func _draw() -> void:
 	# alul a szöveg: hol jár, mit visz, mennyi ereje van; mellette az életek, süvegben
 	var f := Color("eef2ee")
 	Iras.rajzol(self, NEV[terem], Vector2(12, 122), Color("f6d06a"))
-	Iras.rajzol(self, "JE DRAAGT DE SLEUTEL." if kulcs else "JE DRAAGT NIETS.", Vector2(12, 131), f)
+	Iras.rajzol(self, "JE DRAAGT DE SLEUTEL." if kulcs else "DE DEUR IS OP SLOT." if _t - _zar < 1.6 else "JE DRAAGT NIETS.", Vector2(12, 131), f)
 	Iras.rajzol(self, "KRACHT.....%d" % ceili(maxf(ero, 0.0) * 100.0) + " %", Vector2(12, 140), f if ero > 0.3 else Color("ff6a62"))
 	for i in elet:
 		_p(94 + i * 8, 67, 6, 1, SZIN.b); _p(95 + i * 8, 65, 4, 2, SZIN.b); _p(96 + i * 8, 63, 2, 2, SZIN.b); _p(95 + i * 8, 66, 4, 1, Color("f6d06a"))

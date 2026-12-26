@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — A windowsos gép, hanggyűjtemény, a varázslós ajtó
+
+**Mit:**
+- Új jelenet a szóló után („Betárcsázva”): tájprogram, üzenetek egy holland levelezőtárssal, foglalt vonal, éjszakai tárcsázás párnával, a van Gogh-osan árnyalt, félkész váza, apu mappája és jegyzete, a végén CD postán.
+- Szerkeszthető hanggyűjtemény: minden hang magyar néven, a zenék hangszerenként külön is.
+- A varázslós játék zárt ajtaja zörög, és megmutatja, hogy kulcs kell hozzá.
+- Új ötletlap a háromszintes házról.
+**Miért:** Virág emlékei a gépről; „csinálj egy hanggyűjteményt az eddigiekből, amit szabadon szerkeszthetnék”; „itt miért nem tudok átmenni?” (az ajtónál semmi nem jelezte, hogy zárva van).
+**Nyom:** `game/scripts/pc.gd`, `sziget.gd`, `varazslo.gd`, `beall.gd`, `jatek.gd`, `menu.gd`, `szovegek.gd`, `tools/pc_hangok.py`, `tools/hanggyujtemeny.py`, `hang/modem.wav`, `uzenet.wav`, `cd_alter.wav`, `cd_metal.wav`, `art/fejezet3/pc_szoba.png`, `pc_targyak.png`, `apa_hatterkep.png` (Pixelwright), `docs/fejezetek/06`, `07`.
+**Ellenőrzés:** A jelenet próbarobottal kétféleképpen végigfut (csendben és anyut felébresztve). Böngészőben billentyűvel és egérrel is kipróbálva. A sávok összege kiadja a kész zenét. Kontroller, hangok füllel, valódi telefon: nem.
+
 ## 2026-12-26 — Az otthoni gép: hét lemez, rajzprogram, varázslós játék
 
 **Mit:** Új jelenet a vendégség után: Bluem egyedül ül a holland gép előtt, és próbálgatja a lemezeket. A részletek: `docs/fejezetek/06-otletek-fius-haz.md`. A játékos rajza megmarad, és a demó végén visszajön.
