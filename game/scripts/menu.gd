@@ -14,6 +14,8 @@ const ARNYEK := Color(0.03, 0.03, 0.05, 0.7)
 
 var mod := "cim"     # cim | szunet | beall
 var honnan := 1       # melyik fejezettel induljon
+var jelenet := 0      # a 3. fejezetben: 0 levél, 1 óra, 2 mozi, 3 szóló
+const JELENETEK := ["j_level", "j_ora", "j_mozi", "j_szolo"]
 var _elozo := "cim"
 var _val := 0
 var _y0 := 150
@@ -42,6 +44,9 @@ func _epit() -> void:
 		"fejezetek":
 			_tetelek = ["fejezet1", "fejezet2", "fejezet3", "vissza"]
 			_y0 = 190
+		"jelenetek":
+			_tetelek = JELENETEK + ["vissza"]
+			_y0 = 178
 		"szunet":
 			_tetelek = ["folytatas", "beall", "fomenu"]
 			_y0 = 104
@@ -73,7 +78,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("ok"):
 		_valaszt()
 	elif e.is_action_pressed("vissza"):
-		if mod in ["beall", "fejezetek"]:
+		if mod in ["beall", "fejezetek", "jelenetek"]:
 			_vissza_beall()
 		elif mod == "szunet":
 			folytatas.emit()
@@ -131,11 +136,18 @@ func _valaszt() -> void:
 	match _tetelek[_val]:
 		"inditas":
 			honnan = 1
+			jelenet = 0
 			inditas.emit()
 		"fejezetek":
 			_elozo = mod
 			mod = "fejezetek"; _val = 0; _epit()
-		"fejezet1", "fejezet2", "fejezet3":
+		"fejezet3":
+			mod = "jelenetek"; _val = 0; _epit()
+		"j_level", "j_ora", "j_mozi", "j_szolo":
+			honnan = 3
+			jelenet = JELENETEK.find(_tetelek[_val])
+			inditas.emit()
+		"fejezet1", "fejezet2":
 			honnan = int(_tetelek[_val].right(1))
 			inditas.emit()
 		"folytatas": folytatas.emit()
@@ -149,14 +161,18 @@ func _valaszt() -> void:
 	queue_redraw()
 
 func _vissza_beall() -> void:
-	mod = _elozo
-	_val = 1
+	if mod == "jelenetek":
+		mod = "fejezetek"
+		_val = 2
+	else:
+		mod = _elozo
+		_val = 1
 	_epit()
 
 func _draw() -> void:
 	if mod == "szunet" or (mod == "beall" and _elozo == "szunet"):
 		draw_rect(Rect2(0, 0, 480, 270), Color(0.04, 0.04, 0.07, 0.72))
-	if mod in ["cim", "fejezetek"]:
+	if mod in ["cim", "fejezetek", "jelenetek"]:
 		var cim := "Sea Garden"
 		var w := Iras.szeles(cim, 3)
 		Iras.rajzol(self, cim, Vector2(240 - w / 2, 54), AKTIV, 3, ARNYEK)

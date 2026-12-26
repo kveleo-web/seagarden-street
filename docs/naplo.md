@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-26 — Érthetőbb mozi fiúkkal, több választás a levélben, jelenetválasztó
+
+**Mit:**
+- Mozi: a gyerekek mondják előre a sort, az óriás utánuk, filmfelirattal. A film mozog, és visszaszámlálással indul. Három délután helyett kettő. Fiúk is vannak a teremben és a nézőtéren.
+- Levél: négy félmondat, mindegyikhez három változat; választható címzett és melléklet; az emlékeztető elhalasztható; elküldés után visszavonás, újabb levél vagy várakozás. A kollégák ehhez igazodva szólnak át.
+- Menü: a 3. fejezetben a levél, a táncóra, az esős délután és a szóló külön is indítható.
+**Miért:** Virág: „a moziteremben nem értem, mi történik, vmint a levelezésben sincs sok opcióm, moziteremben legyenek fiúk is”. A vászon és az ablak maradjon rejtély: „maradjon titokzatos”, „ragadjon be, ha nem jövök rá”; ezért nincs rá súgó, szöveg, sem automatikus továbblépés.
+**Nyom:** `game/scripts/tabor.gd`, `level.gd`, `tancos.gd` (rövid haj, sapka), `menu.gd`, `jatek.gd`, `szovegek.gd`, `art/fejezet3/mozi_film.png` (Pixelwright: `mozi_film`, két képkocka).
+**Ellenőrzés:** Böngészőben: a vászon, az ablak, a mozi első és második délutánjának eleje, a levél félbehagyva, üresen és végigírva, a jelenetválasztó. A mozi után a szóló elindul. Az angol szövegek csak a kódban átnézve.
+
 ## 2026-12-26 — A táncosok is testformát kaptak
 
 **Mit:** A csontvázból rajzolt figurák (táncóra, szóló, tábor, a mail lebegő alakjai) testét újraformáltam: mell, homorú derék, fenék, comb, térd, vádli, boka, sarok, áll, keskeny csukló. Szemből és hátulról mindkét kar a törzs mellett lóg. Az árnyék megszakítás nélkül fut végig a testrészeken.

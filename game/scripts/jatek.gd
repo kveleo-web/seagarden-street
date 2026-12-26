@@ -112,7 +112,7 @@ func _indit() -> void:
 			await _tanc()
 			_vege()
 		3:
-			await _tanc()
+			await _tanc(_menu.jelenet)
 			_vege()
 		_:
 			await _fejezet()
@@ -209,20 +209,24 @@ func _nyaralo() -> void:
 	await _jelenet(n)
 
 # 3. fejezet: a levél -> az óra -> a tábori mozi -> a szóló (docs/fejezetek/05-tancora.md)
-func _tanc() -> void:
-	var l = _uj("level")
-	_szin.add_child(l)
-	await _vilagosit(0.9)
-	await l.vege
-	# a kollégák feje átér a következő jelenetbe, elsötétülés nélkül
-	var o = _uj("ora")
-	_szin.add_child(o)
-	l.queue_free()
-	await o.vege
-	await _sotetit(0.3)
-	Beall.csend()
-	o.queue_free()
-	await _jelenet(_uj("tabor"))
+func _tanc(innen := 0) -> void:
+	if innen == 0:
+		var l = _uj("level")
+		_szin.add_child(l)
+		await _vilagosit(0.9)
+		await l.vege
+		# a kollégák feje átér a következő jelenetbe, elsötétülés nélkül
+		var o = _uj("ora")
+		_szin.add_child(o)
+		l.queue_free()
+		await o.vege
+		await _sotetit(0.3)
+		Beall.csend()
+		o.queue_free()
+	elif innen == 1:
+		await _jelenet(_uj("ora"))
+	if innen <= 2:
+		await _jelenet(_uj("tabor"))
 	await _jelenet(_uj("szolo"))
 	var ev = _uj("ora")
 	ev.evek = true

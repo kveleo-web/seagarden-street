@@ -1,7 +1,7 @@
 extends Jelenet
 # 3. fejezet, a tábor délutánjai (Virág, 2026-12-26). Délután minden csoport együtt van: táncosok, kézművesek, szobrászok.
 # Esik, ezért a színházteremből mozi lesz: Bluem leengedi a vásznat és elsötétíti az ablakot.
-# Három délután ugyanaz a film. Elsőre a többiek mondják előre a sorokat, másodszorra Bluem is velük, harmadszorra
+# Két délután ugyanaz a film. Elsőre a többiek mondják előre a sorokat, másodszorra Bluem is velük, aztán
 # elmegy a hang, és Bluem lesz az óriás hangja. A film címe nem hangzik el, a képei sajátok.
 # A végén üres a vászon: kézárnyékok, aztán a balettos lány átsétál a fényen. Innen megy tovább a szóló.
 
@@ -11,8 +11,8 @@ const SOROK := ["tb_a1", "tb_a2", "tb_a3"]
 const VALASZOK := ["tb_b1", "tb_b2", "tb_b3"]
 const PAPIR := Color("f2e6c8")
 
-var gyorsan := false                  # próbához: a második délutántól
-var vissza := false                   # próbához: a harmadiktól
+var gyorsan := false                  # próbához: rögtön a mozi
+var vissza := false                   # próbához: a második délutántól
 var _apro: Texture2D = load("res://art/fejezet3/tabor_apro.png")
 var _asztal: Rajz
 var _eso: Node2D
@@ -52,6 +52,11 @@ var _valasz: Array = []
 var _sel := 0
 var _rect: Array = []
 var _valaszt_be := 0.0
+var _szamol := 0                     # az előtét száma
+var _szamol_t := 0.0
+var _felirat := ""                   # amit az óriás mond, a vászon alján
+var _beszel := false
+const FIU := 6                       # az ablaknál áll
 signal _dontott(i)
 
 func _ready() -> void:
@@ -82,6 +87,7 @@ func _ready() -> void:
 	_arny.modulate = Color(0.0, 0.0, 0.0, 0.0)
 	add_child(_arny)
 	Rajz.uj(self, -6, _kezarny_rajz)
+	Rajz.uj(self, -6, _felirat_rajz)
 	_asztal = Rajz.uj(self, 1, _asztal_rajz)
 	Rajz.uj(self, 6, _fenysugar)
 	_terem_nepe()
@@ -107,7 +113,7 @@ func _ready() -> void:
 
 # --- a gyerekek ---
 # csoport: 0 szobrász (agyagos köpeny), 1 kézműves (színes póló), 2 táncos (dressz)
-func _gyerek(csoport: int, i: int) -> Dictionary:
+func _gyerek(csoport: int, i: int, fiu := false) -> Dictionary:
 	var a: Dictionary = Tancos.bluem([0.1, 0.22, 0.05, 0.28, 0.16][i % 5])
 	a.szoknya = 0.0
 	a.ujj = [1.5, 0.65, 0.0][csoport]
@@ -118,6 +124,13 @@ func _gyerek(csoport: int, i: int) -> Dictionary:
 		[["7a2652", "a8386e", "c85690"], ["1e1520", "45303e", "644656"], ["463e66", "675d86", "9087a6"]]][csoport][i % 3]
 	a.harisnya = [["222a3e", "2e3a54", "3e4c6a"], ["9a644c", "daa07c", "e8b896"], ["a5739a", "d6929e", "f0bba8"]][csoport]
 	a.hajsz = [["2c241e", "43362a", "5a4938"], ["8c7a52", "b8a172", "d8c596"], ["3a1610", "5c2018", "802c1e"], ["1e1520", "2e1f2c", "45303e"], ["6a4026", "8a5632", "a46c3e"]][(i * 2 + csoport) % 5]
+	if fiu:
+		a.haj = "sapka" if i % 4 == 3 else "fiu"
+		a.sapkasz = [["6a1a26", "a8202e", "e0303c"], ["1f3a5a", "2f5677", "4c7490"]][i % 2]
+		a.wt = [a.wt[0] * 0.96, a.wt[1] * 1.06, a.wt[2] * 1.12]
+		if csoport == 1:
+			a.harisnya = ["222a3e", "2e3a54", "3e4c6a"]
+			a.szoknya = 0.0
 	return a
 
 func _uj_alak(x: float, y: float, z: int) -> Tancos.Alak:
@@ -134,10 +147,10 @@ const GYUR := {"t": 9.0, "hd": 12.0, "k1": 42.0, "a1": 84.0, "k2": 36.0, "a2": 7
 const NYUJT := {"t": 66.0, "hd": 8.0, "c1": 88.0, "l1": 88.0, "s1": 150.0, "c2": 84.0, "l2": 86.0, "s2": 146.0, "k1": 78.0, "a1": 84.0, "k2": 74.0, "a2": 80.0, "r": 1.0}
 
 func _terem_nepe() -> void:
-	for g in [[92.0, 224.0, GYUR, 0.0, 0, 0], [160.0, 224.0, GYUR, 180.0, 0, 1], [206.0, 240.0, TOROKULES, 0.0, 1, 0], [258.0, 238.0, ULES, 180.0, 1, 1], [292.0, 214.0, NYUJT, 0.0, 2, 2], [382.0, 200.0, PADON, 180.0, 2, 0]]:
+	for g in [[92.0, 224.0, GYUR, 0.0, 0, 0], [160.0, 224.0, GYUR, 180.0, 0, 1], [206.0, 240.0, TOROKULES, 0.0, 1, 0], [258.0, 238.0, ULES, 180.0, 1, 1], [292.0, 214.0, NYUJT, 0.0, 2, 2], [382.0, 200.0, PADON, 180.0, 2, 0], [419.0, 214.0, {"r": 1.0}, 180.0, 1, 3]]:
 		var p := Tancos._teljes(g[2])
 		p.f = g[3]
-		_bent.append({"n": _uj_alak(g[0], g[1], 0 if g[1] < 230.0 else 2), "p": p, "a": _gyerek(g[4], g[5])})
+		_bent.append({"n": _uj_alak(g[0], g[1], 0 if g[1] < 230.0 else 2), "p": p, "a": _gyerek(g[4], g[5], _bent.size() in [1, 3, FIU])})
 
 func _nezoter() -> void:
 	for s in 2:
@@ -150,9 +163,9 @@ func _nezoter() -> void:
 	for i in 9:
 		if i == 4:
 			continue      # egy üres hely, ahonnan jobban látni
-		_nezo.append({"n": _uj_alak(75.0 + 38.0 * i, 247.0, -5), "y": 247.0, "a": _gyerek([0, 2, 1, 1, 0, 2, 0, 1, 2][i], i), "i": i, "cs": [0, 2, 1, 1, 0, 2, 0, 1, 2][i]})
+		_nezo.append({"n": _uj_alak(75.0 + 38.0 * i, 247.0, -5), "y": 247.0, "a": _gyerek([0, 2, 1, 1, 0, 2, 0, 1, 2][i], i, i in [2, 6, 7]), "i": i, "cs": [0, 2, 1, 1, 0, 2, 0, 1, 2][i]})
 	for i in 7:
-		_nezo.append({"n": _uj_alak(57.0 + 46.0 * i, 277.0, 3), "y": 277.0, "a": _gyerek([1, 0, 0, 2, 1, 0, 2][i], i + 2), "i": i + 9, "cs": [1, 0, 0, 2, 1, 0, 2][i]})
+		_nezo.append({"n": _uj_alak(57.0 + 46.0 * i, 277.0, 3), "y": 277.0, "a": _gyerek([1, 0, 0, 2, 1, 0, 2][i], i + 2, i in [0, 1, 5]), "i": i + 9, "cs": [1, 0, 0, 2, 1, 0, 2][i]})
 	_nezoter_hely()
 
 func _nezoter_hely() -> void:
@@ -187,12 +200,37 @@ func _vaszon_rajz(r: Rajz) -> void:
 	r.p(VASZON.position.x - 5, 12, VASZON.size.x + 10, h, Color("0a0c15"))
 	if h > 24.0:
 		r.p(VASZON.position.x, 32, VASZON.size.x, maxf(0.0, minf(h - 24.0, VASZON.size.y)), c)
+	if _szamol > 0:
+		var k := VASZON.get_center()
+		r.draw_circle(k, 46.0, Color("d8c596"))
+		r.draw_colored_polygon(_cikk(k, 46.0, clampf(_szamol_t / 0.62, 0.02, 1.0)), Color("b8a172"))
+		r.draw_arc(k, 46.0, 0, TAU, 40, Color("43362a"), 2.0)
+		r.draw_arc(k, 38.0, 0, TAU, 40, Color("43362a"), 1.0)
+		r.p(VASZON.position.x, k.y, VASZON.size.x, 1, Color("43362a"))
+		r.p(k.x, VASZON.position.y, 1, VASZON.size.y, Color("43362a"))
+		var sz := str(_szamol)
+		Iras.rajzol(r, sz, k - Vector2(Iras.szeles(sz, 5) / 2.0, 17), Color("2c241e"), 5)
 	r.p(VASZON.position.x - 7, 12 + h, VASZON.size.x + 14, 3, Color("6a4026"))
 	r.p(VASZON.position.x - 7, 12 + h, VASZON.size.x + 14, 1, Color("a46c3e"))
 	# a színpad szélén naponta készül egy agyagfej
 	if _mozi > 0.5:
 		for i in _nap + 1:
 			r.draw_texture_rect_region(_apro, Rect2(112 + i * 26, 175, 16, 20), _agyag_resz([1, 2, 3][_nap - i]), Color(0.62, 0.56, 0.7).lerp(Color.WHITE, _veti * 0.45))
+
+func _cikk(k: Vector2, sugar: float, u: float) -> PackedVector2Array:
+	var p := PackedVector2Array([k])
+	for i in 25:
+		p.append(k + Vector2.from_angle(-PI / 2.0 + TAU * u * i / 24.0) * sugar)
+	return p
+
+# filmfelirat a vászon alján
+func _felirat_rajz(r: Rajz) -> void:
+	if _felirat == "" or not _film.visible:
+		return
+	var w := Iras.szeles(_felirat)
+	var x := roundf(VASZON.get_center().x - w / 2.0)
+	r.p(x - 5, VASZON.end.y - 19, w + 10, 14, Color("1e1520"))
+	Iras.rajzol(r, _felirat, Vector2(x, VASZON.end.y - 16), Color("f6e2a0"))
 
 func _agyag_resz(n: int) -> Rect2:
 	return Rect2(144 + (n % 2) * 16, (n / 2) * 20, 16, 20)
@@ -267,12 +305,17 @@ func _fut() -> void:
 		_le_cel = 1.0
 		_pokroc = 1.0
 		await _atalakul()
-		for n in range(2 if vissza else 1, 3):
-			_nap = n
-			await _delutan()
-		await _arnyekok()
-		vege.emit(null)
-		return
+	else:
+		await _elokeszul()
+	for n in range(1 if vissza else 0, 2):
+		_nap = n
+		await _delutan()
+	await _arnyekok()
+	vege.emit(null)
+
+# Senki nem mondja meg, mi a teendő, és magától sem megy tovább (Virág, 2026-12-26: „maradjon titokzatos”, „ragadjon be”).
+# A vászon és az ablak a kulcs; a kötél minden húzásra lejjebb engedi a vásznat.
+func _elokeszul() -> void:
 	await mond(_bent[2].n, "tb_esik", {"auto": 1.3})
 	hely(384, 414, _kotel, false, false, Vector2(399, 78))
 	hely(424, 446, _ablakhoz, false, true, Vector2(448, 120))
@@ -287,11 +330,6 @@ func _fut() -> void:
 	await var_(0.5)
 	await mond(_bent[4].n, "tb_villany", {"auto": 0.8})
 	await _atalakul()
-	for n in 3:
-		_nap = n
-		await _delutan()
-	await _arnyekok()
-	vege.emit(null)
 
 func _kotel() -> void:
 	if _le_cel >= 1.0:
@@ -355,67 +393,94 @@ func _tw_fedo(a: float, t: float) -> void:
 func _gep(be: bool) -> void:
 	Beall.hang("kattan", -2.0, 1.0 if be else 0.7)
 	_veti = 1.0 if be else 0.0
-	_film.visible = be
+	_film.visible = false
 	fenyforras([[Vector2(200, 110), 300.0, Color(1.0, 0.84, 0.6, 0.85)]] if be else [])
+	if not be:
+		return
+	# előtét: visszaszámol, ahogy a régi tekercsek elején
+	for i in [3, 2, 1]:
+		_szamol = i
+		_szamol_t = 0.0
+		Beall.hang("csippan", -18.0, 0.8)
+		await var_(0.62)
+	_szamol = 0
+	_film.visible = true
 
 func _kep(i: int) -> void:
 	_kepkocka = i
-	_film.region_rect = Rect2(0, i * 130, 232, 130)
 
 func _delutan() -> void:
 	_kep(0)
-	_gep(true)
+	bemenet = func(_e): pass
+	if _nap == 1:
+		await mond(_nezo[11].n, "tb_megint", {"auto": 0.9})
+		await mond(_nezo[9].n, "tb_nana", {"auto": 0.9})
+	await _gep(true)
 	bemenet = _kezet
-	await var_(1.2)
-	if _nap < 2:
+	await var_(0.8)
+	if _nap == 0:
+		# megtanuljuk: a gyerekek előre mondják, az óriás csak utánuk
 		for i in 3:
 			_kep(i)
-			await var_(0.9)
-			if _nap == 1:
-				await _bluem_mondja(i)
-			else:
-				await _egyutt(SOROK[i], SOROK[i])
+			await var_(0.5)
+			if i == 0:
+				await mond(_nezo[9].n, "tb_figy", {"auto": 1.0})
+			await _egyutt(SOROK[i])
 			await _valaszolnak(i)
 	else:
-		# elmegy a hang: a kép megy tovább, a gyerekek összenéznek
+		await mond(_nezo[9].n, "tb_mostte", {"auto": 0.8})
+		await _bluem_mondja(0)
+		await _valaszolnak(0)
+		# elmegy a hang: az óriás tovább tátog, a gyerekek összenéznek
+		_kep(1)
+		_beszel = true
 		await var_(0.5)
 		Beall.hang("kattan", -6.0, 0.5)
 		Beall.hatterhang("", 0)
 		await _tw("_fordul", 1.0, 0.5)
-		await var_(0.6)
-		await mond(_nezo[10].n, "tb_hang", {"auto": 1.0})
-		await mond(_nezo[12].n, "tb_tudjuk", {"auto": 1.0})
+		await mond(_nezo[11].n, "tb_hang", {"auto": 1.0})
+		await mond(_nezo[9].n, "tb_helyette", {"auto": 1.2})
 		await _tw("_fordul", 0.0, 0.5)
-		var maradt := [0, 1, 2]
+		_beszel = false
+		var maradt := [2, 1]
 		while not maradt.is_empty():
 			_kep(maradt[0])
 			# bármelyiket mondja, a terem arra felel: most az ő filmje megy
 			var i: int = maradt[await _kerdez(maradt.map(func(q): return SOROK[q]))]
 			maradt.erase(i)
 			_kep(i)
+			_beszel = true
 			create_tween().tween_property(self, "_bl_kar", 1.0, 0.3)
 			await mond(_bl, SOROK[i], {"auto": 0.7})
 			_bl_kar = 0.0
+			_beszel = false
 			await _valaszolnak(i)
 		await mond(_nezo[14].n, "tb_ilyen", {"auto": 1.4})
-	bemenet = Callable()
+	bemenet = func(_e): pass
 	_kez = 0.0
-	if _nap < 2:
+	if _nap == 0:
 		await var_(0.6)
 		_gep(false)
 		await _tw_fedo(1.0, 0.6)
 		await var_(1.0)
-		_nap += 1      # a következő agyagfej már ott van, mire kivilágosodik
+		_nap = 1      # a következő agyagfej már ott van, mire kivilágosodik
 		await _tw_fedo(0.0, 0.6)
-		_nap -= 1
 
-# a kórus kezdi, a film csak utána ér oda
-func _egyutt(korus: String, film: String, ki: Node2D = null) -> void:
+# a kórus kezdi, az óriás csak utánuk mondja; az ő szövege filmfelirat a vászon alján
+func _egyutt(k: String, ki: Node2D = null) -> void:
 	_felkar()
-	mond(ki if ki else _nezo[[2, 5, 11][_kepkocka]].n, korus, {"auto": 0.9})
-	await var_(0.65)
-	await mond(null, film, {"hol": Vector2(214, 74), "auto": 0.8, "idegen": true})
-	await var_(0.25)
+	await mond(ki if ki else _nezo[[9, 5, 11][_kepkocka]].n, k, {"auto": 0.25})
+	await _film_mond(k)
+
+func _film_mond(k: String) -> void:
+	_felirat = Beall.t(k)
+	_beszel = true
+	for i in 6:
+		Beall.hang("betu", -9.0, randf_range(0.4, 0.5))
+		await var_(0.24)
+	_beszel = false
+	await var_(0.5)
+	_felirat = ""
 
 func _felkar() -> void:
 	var tw := create_tween()
@@ -433,23 +498,26 @@ func _valaszolnak(i: int) -> void:
 	await mond(_nezo[[10, 6, 3][i]].n, VALASZOK[i], {"auto": 0.8})
 	if i != 1:
 		return
-	if _nap == 2:
+	if _nap == 1:
 		_bl_kar = 1.0
+		_beszel = true
 		await mond(_bl, "tb_c2", {"auto": 0.9})
+		_beszel = false
 		_bl_kar = 0.0
 	else:
-		await _egyutt("tb_c2", "tb_c2")
+		await _egyutt("tb_c2")
 
 func _bluem_mondja(i: int) -> void:
-	var v: int = await _kerdez(SOROK)
+	var rend := [2, 0, 1]      # a jó mondat ne mindig a lista elején legyen
+	var v: int = rend[await _kerdez(rend.map(func(q): return SOROK[q]))]
+	_bl_kar = 1.0
 	if v == i:
-		create_tween().tween_property(self, "_bl_kar", 1.0, 0.25)
-		await _egyutt(SOROK[i], SOROK[i], _bl)
-		_bl_kar = 0.0
+		await _egyutt(SOROK[i], _bl)
 	else:
 		await mond(_bl, SOROK[v], {"auto": 0.4})
-		await mond(_nezo[14].n, "tb_mar" if v < i else "tb_meg", {"auto": 0.8})
-		await _egyutt(SOROK[i], SOROK[i])
+		await mond(_nezo[14].n, "tb_meg", {"auto": 0.8})
+		await _egyutt(SOROK[i])
+	_bl_kar = 0.0
 
 # Bluem a gép mellett ül: ha nyomnak valamit, a keze a fénybe kerül (nincs rá súgó)
 func _kezet(e: InputEvent) -> void:
@@ -479,6 +547,8 @@ func _arnyekok() -> void:
 	create_tween().tween_property(self, "_kezek", 0.0, 1.6)
 	create_tween().tween_property(self, "_lany_x", 206.0, 3.4).set_trans(Tween.TRANS_SINE)
 	bemenet = func(_e): pass
+	await var_(1.4)
+	await mond(_nezo[9].n, "tb_balettos", {"auto": 1.2})
 	while _lany < 13.0:
 		await get_tree().process_frame
 	_gep(false)
@@ -532,7 +602,8 @@ func _process(dt: float) -> void:
 	if _lany >= 0.0:
 		_lany += dt
 	_film.modulate = Color(0.95, 0.94, 0.92) if int(_ido * 11.0) % 5 == 0 else Color(1.06, 1.03, 1.0)
-	_film.position.y = VASZON.position.y
+	_szamol_t += dt
+	_film.region_rect = Rect2(232 if _beszel and fposmod(_ido, 0.7) < 0.42 else 0, _kepkocka * 130, 232, 130)
 	_eso.visible = _pokroc < 1.0
 	_nezoter_hely()
 	_kep_ido -= dt

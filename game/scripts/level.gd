@@ -7,15 +7,25 @@ const HELYEK := [190.0, 228.0, 266.0, 304.0, 342.0, 380.0]
 const LENT := 168.0
 const FENT := 139.0
 const KEPER := Vector2(172, 102)
-const CIMZETT := 24
+const CIMZETTEK: Array[int] = [24, 31, 26]
+# a levél négy félmondatból áll, mindegyikből három közül lehet választani; bármelyik bármelyikkel értelmes
+const RESZEK := [["lv_a1", "lv_a2", "lv_a3"], ["lv_b1", "lv_b2", "lv_b3"], ["lv_c1", "lv_c2", "lv_c3"], ["lv_d1", "lv_d2", "lv_d3"]]
+const FAJLOK := ["lv_f0", "lv_f1", "lv_f2", "lv_f3"]
 const TINTA := Color("22283e")
 const LAP := Color("ece6d8")
 
 var _fej: Array = []
 var _irt := 0
-var _csapda := 0
-var _szoveg := ""
-var _allapot := "ir"           # ir | elm | kuld | ment | vissza | vege
+var _szoveg := ""              # amit eddig kiválasztott
+var _hatar := [0]              # hol kezdődnek a félmondatok a szövegben
+var _allapot := "ir"           # ir | lista | elm | ment | vissza | vege
+var _mezo := 0                 # hol a kurzor: 0 szöveg, 1 melléklet, 2 Küldés, 3 címzett
+var _lista: Array = []         # a nyitott lista sorai (szövegkulcsok)
+var _lista_mi := ""            # resz | csat | cim
+var _sor := 0
+var _cim := 0
+var _csat := 0
+var _gomb2 := 0                # két gomb közül melyik (emlékeztető, elküldött levél)
 var _fok := 0                  # 0: a levél, 1…: az asztal tárgyai
 var _villan := 0.0
 var _olvasta := 0
@@ -91,20 +101,85 @@ func _ready() -> void:
 	also.visible = false
 	add_child(also)
 	_also = also
-	_szoveg = Beall.t("lv_szoveg")
-	_csapda = Beall.t("lv_csapda").length()
 	Beall.hatterhang("zsongas", -20.0)
 	Beall.hatterhang("eso", -26.0, true)
 	bemenet = _bem
-	sugo("sug_level")
+	for i in (2 if halas else 4 if tuzes else 0):      # próbához
+		_hozzair(RESZEK[i][0])
+		_irt = _szoveg.length()
+	if gyorsan:
+		_oktdb = 3
 	if halas:
 		_oktdb = 1
-		_irt = int(_csapda * 0.6) - 1
+		_irt = _hatar[1] + 4
 	if tuzes:
 		_oktdb = 2
 		_elmdb = 2
-		_irt = int(_szoveg.length() * 0.88)
+		_irt = _hatar[3] + 8
 		_oktat()
+	elif not halas:
+		_nyit("resz")
+
+func _hozzair(k: String) -> void:
+	if _szoveg != "" and _hatar.size() == 2:
+		_szoveg += " "
+	_szoveg += Beall.t(k)
+	_hatar.append(_szoveg.length())
+
+# hányadik félmondatnál tart, és abból mennyi van kész (0–1)
+func _tart() -> Array:
+	var i := _hatar.size() - 2
+	return [i, float(_irt - _hatar[i]) / maxf(1.0, _hatar[i + 1] - _hatar[i])]
+
+func _teljes() -> bool:
+	return _hatar.size() == RESZEK.size() + 1 and _irt >= _szoveg.length()
+
+func _nyit(mi: String) -> void:
+	_lista_mi = mi
+	_lista = {"resz": RESZEK[mini(_hatar.size() - 1, 3)], "csat": FAJLOK, "cim": ["lv_cim0", "lv_cim1", "lv_cim2"]}[mi]
+	_sor = {"resz": 0, "csat": _csat, "cim": _cim}[mi]
+	_allapot = "lista"
+	sugo("sug_lista")
+
+func _listaszoveg(i: int) -> String:
+	var t := Beall.t(_lista[i])
+	if _lista_mi == "cim":
+		return t + " · %d" % CIMZETTEK[i]
+	return t.trim_prefix(",").strip_edges()
+
+func _valaszt(i: int) -> void:
+	Beall.hang("kattan", -14.0, 1.3)
+	match _lista_mi:
+		"resz":
+			_hozzair(_lista[i])
+			_mezo = 0
+		"csat":
+			_csat = i
+		"cim":
+			_cim = i
+	_lista = []
+	_allapot = "ir"
+	_villan = 0.0
+	sugo("sug_level")
+
+func _listaba(e: InputEvent) -> bool:
+	if e is InputEventMouse:
+		for i in _lista.size():
+			if _listasor(i).has_point(e.position):
+				_sor = i
+				if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+					_valaszt(i)
+				return true
+		return false
+	if e.is_action_pressed("fel") or e.is_action_pressed("le"):
+		_sor = posmod(_sor + (1 if e.is_action_pressed("le") else -1), _lista.size())
+		_fok = 0
+		Beall.hang("betu", -16.0, 0.8)
+		return true
+	if e.is_action_pressed("ok") and not e.is_echo() and _fok == 0:
+		_valaszt(_sor)
+		return true
+	return false
 
 static func kollega(i: int) -> Dictionary:
 	var a: Dictionary = Tancos.bluem(1.0)
@@ -168,92 +243,149 @@ func _bem(e: InputEvent) -> void:
 	if _allapot.begins_with("proba"):
 		_probabem(e)
 		return
+	if _allapot == "lista" and _listaba(e):
+		return
+	if _allapot == "ment":
+		_mentbem(e)
+		return
+	if _allapot == "elm":
+		_elmbem(e)
+		return
 	var kat: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
 	if kat:
 		for i in _targyak.size():
 			if _targyak[i][0].has_point(e.position):
 				_targyak[i][1].call()
 				return
-		if not Rect2(166, 95, 258, 131).has_point(e.position):
+		if _allapot == "lista" or not Rect2(166, 95, 258, 131).has_point(e.position):
 			return
 		_fok = 0
-		# aki egérrel ír, az kattintással visszateheti a kurzort a szövegbe
-		if _allapot == "kuld" and e.position.y < 186.0:
-			_allapot = "ir"
-			return
+		var y: float = e.position.y - KEPER.y
+		_mezo = 3 if y < 30.0 and y > 16.0 else 0 if y < 92.0 else 2 if e.position.x < KEPER.x + 78 else 1
+		_hasznal()
 	elif e.is_action_pressed("balra") or e.is_action_pressed("jobbra"):
-		var ir := 1 if e.is_action_pressed("jobbra") else -1
-		_fok = posmod(_fok + ir, _targyak.size() + 1)
+		_fok = posmod(_fok + (1 if e.is_action_pressed("jobbra") else -1), _targyak.size() + 1)
 		Beall.hang("betu", -18.0, 0.7)
-		return
-	elif e.is_action_pressed("fel"):
+	elif _allapot == "ir" and (e.is_action_pressed("fel") or e.is_action_pressed("le")):
 		_fok = 0
-		if _allapot == "kuld":
-			_allapot = "ir"
+		var rend := [3, 0, 1, 2]
+		_mezo = rend[posmod(rend.find(_mezo) + (1 if e.is_action_pressed("le") else -1), 4)]
+		Beall.hang("betu", -18.0, 0.9)
+	elif e.is_action_pressed("ok") and not e.is_echo():
+		if _fok > 0:
+			_targyak[_fok - 1][1].call()
+		elif _allapot == "ir":
+			_hasznal()
+
+func _hasznal() -> void:
+	match _mezo:
+		0: _ir()
+		1: _nyit("csat")
+		2: _elkuld()
+		3: _nyit("cim")
+
+func _ir() -> void:
+	if _irt >= _szoveg.length():
+		if _hatar.size() <= RESZEK.size():
+			_nyit("resz")
+		else:
+			_mezo = 2      # kész a levél
 		return
-	elif not (e.is_action_pressed("ok") and not e.is_echo()):
+	_irt = mini(_irt + 4, _szoveg.length())
+	_villan = 0.0
+	Beall.hang("betu", -8.0, randf_range(0.85, 1.15))
+	var t := _tart()
+	var hol: float = t[0] + t[1]
+	if _elmdb < 2 and hol >= [2.0, 3.0][_elmdb]:
+		_elmdb += 1
+		_allapot = "elm"
+		_gomb2 = 0
+		sugo("sug_valaszt")
+		Beall.hang("ding", -9.0, 1.3)
+	elif _oktdb < 3 and hol >= [1.3, 1.65, 3.6][_oktdb]:
+		if _oktdb == 1:
+			_proba()
+		else:
+			_oktat()
+	elif _irt >= _szoveg.length():
+		_ir()
+
+# az emlékeztető: a Rendben után a kurzor a Küldésen marad; aki elhalasztja, visszakapja a szövegét
+func _elmbem(e: InputEvent) -> void:
+	var i := -1
+	if e is InputEventMouseButton:
+		if e.pressed and e.button_index == MOUSE_BUTTON_LEFT and Rect2(166, 95, 258, 131).has_point(e.position):
+			i = 1 if _elmgomb(1).has_point(e.position) else 0
+	elif e.is_action_pressed("balra") or e.is_action_pressed("jobbra"):
+		_gomb2 = 1 - _gomb2
+		Beall.hang("betu", -16.0, 0.8)
+	elif e.is_action_pressed("ok") and not e.is_echo():
+		i = _gomb2
+	if i < 0:
 		return
-	if _fok > 0 and not kat:
-		_targyak[_fok - 1][1].call()
+	_allapot = "ir"
+	_mezo = 2 if i == 0 else 0
+	sugo("sug_level")
+	Beall.hang("kattan", -12.0, 1.4)
+
+func _elmgomb(i: int) -> Rect2:
+	return Rect2(KEPER.x + 11 + i * 72, KEPER.y + 93, [62, 72][i], 14)
+
+func _mentgomb(i: int) -> Rect2:
+	return Rect2(KEPER.x + 164, KEPER.y + 79 + i * 15, 73, 13)
+
+func _mentbem(e: InputEvent) -> void:
+	if _olvasta == 0:
 		return
-	match _allapot:
-		"ir":
-			var elott := _irt
-			_irt = mini(_irt + 3, _szoveg.length())
-			_villan = 0.0
-			Beall.hang("betu", -8.0, randf_range(0.85, 1.15))
-			var hatar: int = [_csapda, int(_szoveg.length() * 0.72)][mini(_elmdb, 1)]
-			if _elmdb < 2 and elott < hatar and _irt >= hatar:
-				_irt = hatar
-				_elmdb += 1
-				_allapot = "elm"
-				Beall.hang("ding", -9.0, 1.3)
-			elif _oktdb < 3 and _irt >= [int(_csapda * 0.3), int(_csapda * 0.6), int(_szoveg.length() * 0.88)][_oktdb]:
-				if _oktdb == 1:
-					_proba()
-				else:
-					_oktat()
-			elif _irt >= _szoveg.length():
-				_allapot = "kuld"
-		"elm":
-			_allapot = "kuld"      # a kurzor nem oda kerül vissza, ahol volt
-			Beall.hang("kattan", -12.0, 1.4)
-		"kuld":
-			_elkuld()
-		"ment":
-			_visszahiv()
+	if e is InputEventMouse:
+		for i in 2:
+			if _mentgomb(i).has_point(e.position):
+				_gomb2 = i
+				if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+					_visszahiv(i)
+				return
+	elif e.is_action_pressed("balra") or e.is_action_pressed("jobbra") or e.is_action_pressed("fel") or e.is_action_pressed("le"):
+		_gomb2 = 1 - _gomb2
+		Beall.hang("betu", -16.0, 0.8)
+	elif e.is_action_pressed("ok") and not e.is_echo():
+		_visszahiv(_gomb2)
 
 func _elkuld() -> void:
 	_allapot = "ment"
+	_gomb2 = 0
 	sugo("")
 	Beall.hang("harsanas", -16.0, 1.7)
 	_repul = 0.0
 	await var_(1.9)
-	if _allapot == "ment":
-		sugo("sug_vissza")
-	for i in 5:
+	sugo("sug_vissza")
+	for i in 6:
 		if _allapot != "ment":
 			return
 		_olvasott(1 + i / 2)
 		if i < 4:
 			_fej[[2, 4, 0, 5][i]].set_meta("cel", FENT)
-		await var_([1.7, 1.4, 1.3, 1.1, 2.6][i])
+		if i == 1:      # aki először fölállt, átszól a paraván fölött
+			mond(_fej[2], "lv_r%d" % _csat if _teljes() else "lv_r_ures" if _irt == 0 else "lv_r_fel", {"auto": 1.4})
+		await var_([1.5, 1.6, 1.5, 1.3, 1.3, 2.4][i])
 	if _allapot == "ment":
-		_visszahiv()           # ha a játékos kivár, a többi magától elolvassa
+		_visszahiv(2)           # ha a játékos kivár, a többi magától elolvassa
 
 func _olvasott(n: int) -> void:
-	_olvasta = mini(CIMZETT, _olvasta + n)
+	_olvasta = mini(CIMZETTEK[_cim], _olvasta + n)
 	Beall.hang("csippan", -20.0, randf_range(0.9, 1.2))
 
-func _visszahiv() -> void:
+# 0: visszavonja, 1: küld még egyet, 2: nem csinál semmit; mindenki mindhárom után föláll
+func _visszahiv(mit: int) -> void:
 	_allapot = "vissza"
+	_mit = mit
 	bemenet = func(_e): pass
 	sugo("")
 	Beall.hang("kattan", -8.0, 1.2)
-	await var_(1.1)
-	Beall.hang("ding", -5.0)
+	await var_(1.1 if mit < 2 else 0.2)
+	if mit < 2:
+		Beall.hang("ding", -5.0)
 	await var_(0.5)
-	while _olvasta < CIMZETT:
+	while _olvasta < CIMZETTEK[_cim]:
 		_olvasott(2)
 		await var_(0.07)
 	for i in 6:
@@ -263,7 +395,7 @@ func _visszahiv() -> void:
 	Beall.hatterhang("", 0, true)
 	await var_(0.7)
 	bemenet = Callable()
-	await mond(_fej[4], "lv_kerdes", {"auto": 1.6})
+	await mond(_fej[4], ["lv_kerdes", "lv_kerdes1", "lv_kerdes2"][mit], {"auto": 1.6})
 	bemenet = func(_e): pass
 	await var_(0.7)
 	_allapot = "vege"
@@ -300,7 +432,7 @@ func _process(dt: float) -> void:
 # --- a képernyő ---
 func _kepernyo(r: Rajz) -> void:
 	var o := KEPER
-	var a := AKT if _allapot in ["ir", "elm", "kuld", "okt", "proba", "probavege"] else HAT
+	var a := AKT if _allapot in ["ir", "lista", "elm", "okt", "proba", "probavege"] else HAT
 	if _allapot == "vege":
 		return
 	r.p(o.x, o.y, 246, 114, Color("30354c"))
@@ -311,55 +443,95 @@ func _kepernyo(r: Rajz) -> void:
 	Iras.rajzol(r, ido, o + Vector2(235 - Iras.szeles(ido), 6), Color("a1ada6"))
 	var x := o.x + 11
 	Iras.rajzol(r, Beall.t("lv_cim"), Vector2(x, o.y + 20), Color("78716a"))
-	var nev := Beall.t("lv_mind") + " · %d" % CIMZETT
+	var nev := Beall.t("lv_cim%d" % _cim) + " · %d" % CIMZETTEK[_cim]
 	var nx := x + Iras.szeles(Beall.t("lv_cim")) + 6
 	r.p(nx - 2, o.y + 18, Iras.szeles(nev) + 5, 11, Color("94d2c8"))
 	Iras.rajzol(r, nev, Vector2(nx, o.y + 20), TINTA)
+	if a == AKT and _mezo == 3 and _fok == 0:
+		r.p(nx - 2, o.y + 28, Iras.szeles(nev) + 5, 1, Color("e08a2a"))
 	Iras.rajzol(r, Beall.t("lv_targy") + " " + Beall.t("lv_statusz"), Vector2(x, o.y + 32), Color("57534e"))
 	r.p(x, o.y + 43, 224, 1, Color("bcb3a8"))
 	# a szöveg: szavanként törve, a teljes szöveg szerint, hogy írás közben ne ugráljon
 	var sorok := Betuk.tord(_szoveg, 222)
-	var maradt := _irt
 	var kur := Vector2(x, o.y + 48)
-	for s in sorok:
-		var n := mini(maradt, s.length())
-		if n > 0 or kur.y == o.y + 48:
-			Iras.rajzol(r, s, Vector2(x, kur.y), TINTA, 1, Color(0, 0, 0, 0), n)
-		if n < s.length() or maradt <= s.length():
-			kur.x = x + Iras.szeles(s.substr(0, n)) + 1
+	var db := 0
+	var ossz := 0
+	for q in sorok:      # hányadik sorban tart
+		if _irt <= ossz + q.length():
 			break
-		maradt -= s.length() + 1
-		kur.y += 11
-		if maradt <= 0:
-			break
-	if _allapot == "ir" and _fok == 0 and fposmod(_villan, 0.9) < 0.5:
+		ossz += q.length() + 1
+		db += 1
+	db = mini(db, sorok.size() - 1)
+	# nyitott listánál följebb gördül, hogy az utolsó sor látsszon
+	var gord := maxi(0, db - 1) if _allapot == "lista" and _lista_mi != "cim" else 0
+	var maradt := _irt
+	for i in sorok.size():
+		var n := clampi(maradt, 0, sorok[i].length())
+		if n > 0 and i >= gord:
+			Iras.rajzol(r, sorok[i], Vector2(x, o.y + 48 + (i - gord) * 11), TINTA, 1, Color(0, 0, 0, 0), n)
+		if i == db:
+			kur = Vector2(x + Iras.szeles(sorok[i].substr(0, n)) + 1, o.y + 48 + (i - gord) * 11)
+		maradt -= sorok[i].length() + 1
+	if _allapot in ["ir", "lista"] and _mezo == 0 and _fok == 0 and fposmod(_villan, 0.9) < 0.5:
 		r.p(kur.x, kur.y - 1, 1, 9, Color("c23446"))
 	if a == AKT:
-		Iras.rajzol(r, Beall.t("lv_csat"), Vector2(o.x + 86, o.y + 97), Color("9a928a"))
-		_gomb(r, Rect2(o.x + 11, o.y + 93, 62, 14), Beall.t("lv_kuld"), _allapot == "kuld")
+		var cs := Beall.t("lv_mell") + " " + Beall.t(FAJLOK[_csat])
+		Iras.rajzol(r, cs, Vector2(o.x + 86, o.y + 97), Color("9a928a") if _csat == 0 else Color("3e5a6a"))
+		if _mezo == 1 and _fok == 0:
+			r.p(o.x + 86, o.y + 106, Iras.szeles(cs), 1, Color("e08a2a"))
+		_gomb(r, Rect2(o.x + 11, o.y + 93, 62, 14), Beall.t("lv_kuld"), _mezo == 2 and _fok == 0)
 	else:
 		r.p(x, o.y + 80, 224, 1, Color("bcb3a8"))
 		Iras.rajzol(r, Beall.t("lv_olvasta"), Vector2(x, o.y + 84), Color("78716a"))
-		for i in CIMZETT:
-			var hx := x + 50 + (i % 12) * 9
+		for i in CIMZETTEK[_cim]:
+			var hx := x + 50 + (i % 12) * 8
 			var hy := o.y + 83 + (i / 12) * 9
-			var rend := (i * 7 + 3) % CIMZETT
+			var rend := (i * 7 + 3) % int(CIMZETTEK[_cim])
 			var be := rend < _olvasta
 			r.p(hx + 1, hy, 4, 6, Color("e08a2a") if be else Color("bcb3a8"))
 			r.p(hx, hy + 1, 6, 4, Color("e08a2a") if be else Color("bcb3a8"))
-		if _allapot == "ment":
-			_gomb(r, Rect2(o.x + 170, o.y + 87, 64, 14), Beall.t("lv_visszahiv"), true)
+		if _allapot == "ment" and _olvasta > 0:
+			for i in 2:
+				_gomb(r, _mentgomb(i), Beall.t(["lv_visszahiv", "lv_ujra"][i]), _gomb2 == i)
 	if _allapot == "elm":
 		_ablak(r, Rect2(o.x + 8, o.y + 50, 170, 60), "lv_elm", ["lv_elm2"])
-		_gomb(r, Rect2(o.x + 11, o.y + 93, 62, 14), Beall.t("lv_rendben"), true)
+		for i in 2:
+			_gomb(r, _elmgomb(i), Beall.t(["lv_rendben", "lv_kesobb"][i]), _gomb2 == i)
+	if _allapot == "lista":
+		for i in _lista.size():
+			var q := _listasor(i)
+			if i == 0:
+				r.p(q.position.x + 2, q.position.y + 2, q.size.x, q.size.y * _lista.size(), Color(0.1, 0.1, 0.16, 0.35))
+			r.p(q.position.x, q.position.y, q.size.x, q.size.y, Color("fff0d0") if i == _sor and _fok == 0 else Color("fffbe6"))
+			if i == _sor and _fok == 0:
+				r.p(q.position.x, q.position.y, 3, q.size.y, Color("e08a2a"))
+			Iras.rajzol(r, _listaszoveg(i), q.position + Vector2(7, 3), TINTA)
 	if _allapot == "proba":
 		_ablak(r, Rect2(o.x + 32, o.y + 34, 180, 64), "lv_pr", ["lv_pr1", "lv_pr2"])
 		for i in 2:
 			_gomb(r, _pgomb(i), Beall.t(["lv_pr_be", "lv_pr_nem"][i]), _pfok == i)
 	if _allapot == "probavege":
 		_ablak(r, Rect2(o.x + 32, o.y + 34, 180, 46), "ok_fej", ["lv_pr3", ["lv_pr4", "lv_pr5"][_pfok]])
-	if _allapot == "vissza" and _t > 0.0:
+	if _allapot == "vissza" and _mit == 1:
+		_ablak(r, Rect2(o.x + 30, o.y + 28, 200, 48), "lv_visszahivva", Array(Betuk.tord(Beall.t("lv_ujraszoveg"), 186)))
+	if _allapot == "vissza" and _mit == 0:
 		_ablak(r, Rect2(o.x + 30, o.y + 28, 200, 48), "lv_visszahivva", Array(Betuk.tord(Beall.t("lv_visszahivva2"), 186)))
+
+# a lista helye: a félmondatok a szöveg alatt, a fájlok a gombsor fölött, a címzettek a mező alatt
+func _listasor(i: int) -> Rect2:
+	var n := _lista.size()
+	var w := 0
+	for k in n:
+		w = maxi(w, Iras.szeles(_listaszoveg(k)))
+	var x := KEPER.x + 11
+	var y := KEPER.y + 72
+	if _lista_mi == "csat":
+		x = KEPER.x + 84
+		y = KEPER.y + 93 - n * 12
+	elif _lista_mi == "cim":
+		x = KEPER.x + 50
+		y = KEPER.y + 30
+	return Rect2(x, y + i * 12, w + 14, 12)
 
 const AKT := 0
 const HAT := 1
@@ -384,7 +556,9 @@ func _noveny() -> void:
 	Beall.hang("betu", -20.0, 0.5)
 
 var _patko_t := 9.0
+var _mit := 0
 var patkos := false      # próbához
+var gyorsan := false     # próbához: oktatások nélkül
 var halas := false       # próbához: rögtön a próbalevél előtt
 var tuzes := false       # próbához: rögtön a tűzvédelmi oktatás
 func _patko_szol() -> void:
@@ -466,7 +640,7 @@ func _aprosag(r: Rajz) -> void:
 	if _repul >= 0.0 and _repul < 1.5:      # a levél kirepül a képernyőből, át a paraván fölött
 		var u := _repul / 1.5
 		repulo(r, Vector2(212.0 + u * 300.0, 190.0 - sin(u * PI * 0.62) * 150.0), 1.0)
-	if _fok > 0 and _allapot in ["ir", "elm", "kuld", "ment"]:
+	if _fok > 0 and _allapot in ["ir", "lista"]:
 		var q: Rect2 = _targyak[_fok - 1][0]
 		var c := Color(1, 0.98, 0.9, 0.9)
 		for s in [q.position, Vector2(q.end.x - 4, q.position.y), Vector2(q.position.x, q.end.y - 1), Vector2(q.end.x - 4, q.end.y - 1)]:

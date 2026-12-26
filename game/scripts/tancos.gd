@@ -232,6 +232,10 @@ static func _fej(im: Image, q: Dictionary, a: Dictionary, ir: float, sz: float, 
 		_tag(im, kozep, hat - elo * 3.4 + Vector2(0, hossz), 3.4, 1.6, haj)
 	if sz > 0.4:      # áll
 		_tag(im, f + elo * r * 0.3 * sz, f + elo * r * 0.42 * sz - fel * r * 0.78, r * 0.9, r * 0.62, bor)
+	var fiu: bool = a.haj in ["fiu", "sapka"]
+	if fiu and sz < 0.4:
+		for o in [-1.0, 1.0]:      # fülek
+			_tag(im, f + Vector2(o * r * 0.88, 0.0), f + Vector2(o * r * 0.88, 1.4), 1.8, 1.4, bor)
 	for y in range(floori(f.y - r - 1), ceili(f.y + r + 1) + 1):
 		for x in range(floori(f.x - r - 1), ceili(f.x + r + 1) + 1):
 			if x < 0 or y < 0 or x >= M or y >= M:
@@ -244,9 +248,18 @@ static func _fej(im: Image, q: Dictionary, a: Dictionary, ir: float, sz: float, 
 			var hajas := w > 0.38 or u < -0.12 - w * 0.2
 			if sz < 0.4:
 				hajas = hatul or w > 0.35
+			if fiu:      # rövid haj: a tarkó és a fül szabadon marad
+				hajas = w > 0.42 or (u < -0.2 and w > -0.3)
+				if sz < 0.4:
+					hajas = w > (-0.35 if hatul else 0.42)
 			var s: Array = haj if hajas else bor
 			var fe := (v.x * -0.86 + v.y * -0.5) / r
 			im.set_pixel(x, y, s[2] if fe > 0.5 else s[0] if fe < -0.55 else s[1])
+	if a.haj == "sapka":      # baseballsapka
+		var sa: Array = _szinek(a, "sapkasz", false)
+		_tag(im, f + fel * r * 0.55 - elo * r * 0.4, f + fel * r * 0.55 + elo * r * 0.4, r * 1.25, r * 1.2, sa)
+		if sz > 0.4:
+			_tag(im, f + fel * r * 0.35 + elo * r * 0.7, f + fel * r * 0.25 + elo * r * 1.55 * sz, 2.0, 1.4, sa)
 	if a.haj == "konty":
 		_tag(im, hat + fel * 3.2, hat + fel * 3.8 - elo * 0.8, 4.8, 4.4, haj)
 	elif a.haj == "copf" and not szembol:
