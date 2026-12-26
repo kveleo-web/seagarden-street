@@ -11,6 +11,10 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 - Mozgás (`jelenet.gd`, `haz.gd`): gyorsabb indulás és megállás, hosszabb úton belelendül, a közben jött kattintás nem vész el, egy lépésnyi ráhagyás a tárgyaknál. A lakás lépcsőjén meg lehet állni és fordulni.
 - Fényudvar (`jelzo.gd`, `Jelzo.aura`): amivel lehet valamit csinálni, az körül meleg, pöttyös szélű fény van; erősebb, ha Bluem ott áll vagy az egér rajta van.
 
+- A fényudvar Virág kérésére („ennél decensebb aura kell”) keskenyebb és halványabb lett.
+- Terrence nagyobb alkatú, szakállas férfi (`tools/figurak.js`), kék dzsekiben, hogy ne hasonlítson Bluem zöld kabátjára.
+- `pc.gd`: a számítógépes jelenet a nyomva tartott egér javítása óta nem indult el (két azonos nevű változó). Javítva, és most minden szkript betöltődik.
+
 **Miért:** Virág: „jöjjön az átszervezős hívás”; „nem az irodában gyűlnek a dolgok, hanem Bluem lakásában”; „legyen sokkal jobb a mozgás és sokkal jobban látható kis aura révén, hogy mivel lehet vmit akciózni”. A hívás minden mondata, a résztvevők és a baba csapatvezetősége kitalált. A lakás elrendezése Virágé, a bútorok és az, hogy ki melyik galérián alszik, kitalált. A környék szándékosan nincs leírva.
 
 **Nyom:** képek: `art/hivas/`, `art/lakas/`, `art/haz/bluem_int_ul.png` (Pixelwright: `hivas`, `hivas_arc`, `lakas`, `lakas_targy`). Próba: `#hivas`, `#hivas=bent`, `#hivas=targyalo`, `#lakas`, `#lakas=este`.

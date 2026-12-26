@@ -48,7 +48,7 @@ func _draw() -> void:
 # kifelé pöttyösen elfogy, befelé átlátszó, hogy a tárgy maga látsszon. Ha rajta az egér vagy Bluem ott áll, erősebb és lélegzik.
 static var _udvar := {}
 const BAYER := [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
-const PEREM := 9
+const PEREM := 6
 static func aura(n: CanvasItem, ter: Rect2, rajta: bool, a: float, t: float) -> void:
 	var m := Vector2i(clampi(int(ter.size.x), 8, 96), clampi(int(ter.size.y), 8, 140))
 	m = Vector2i(m.x + m.x % 2, m.y + m.y % 2)
@@ -57,7 +57,7 @@ static func aura(n: CanvasItem, ter: Rect2, rajta: bool, a: float, t: float) -> 
 			_udvar.clear()
 		_udvar[m] = _udvar_kep(m)
 	var k: Texture2D = _udvar[m]
-	var ero := (0.92 + 0.08 * sin(t * 4.0)) if rajta else (0.64 + 0.07 * sin(t * 1.7 + ter.position.x * 0.05))
+	var ero := (0.74 + 0.06 * sin(t * 3.0)) if rajta else (0.34 + 0.05 * sin(t * 1.7 + ter.position.x * 0.05))
 	n.draw_texture(k, (ter.get_center() - k.get_size() / 2.0).round(), Color(1, 1, 1, ero * a))
 
 static func _udvar_kep(m: Vector2i) -> ImageTexture:
@@ -74,10 +74,10 @@ static func _udvar_kep(m: Vector2i) -> ImageTexture:
 			if d >= 0.0:
 				f = pow(maxf(0.0, 1.0 - d / PEREM), 1.5)
 			else:
-				f = maxf(0.0, 1.0 + d / 5.0) * 0.7
+				f = maxf(0.0, 1.0 + d / 3.0) * 0.5
 			f = floorf(f * 5.0 + (BAYER[(y % 4) * 4 + x % 4] + 0.5) / 16.0) / 5.0
 			if f > 0.0:
-				kep.set_pixel(x, y, Color(1.0, 0.86, 0.5).lerp(Color(1.0, 0.97, 0.82), f) * Color(1, 1, 1, minf(f, 1.0) * 0.8))
+				kep.set_pixel(x, y, Color(1.0, 0.86, 0.5).lerp(Color(1.0, 0.97, 0.82), f) * Color(1, 1, 1, minf(f, 1.0) * 0.7))
 	return ImageTexture.create_from_image(kep)
 
 # Apró, éles fehér fénypont (Virág, 2026-12-25): egy képpontnyi mag, tűhegyes sugarakkal. Ha rajta az egér,

@@ -80,7 +80,7 @@ var _zene := AudioStreamPlayer.new()
 var _fedo: ColorRect
 signal kapcsolt
 signal _dontott(i)
-signal _nyomott
+signal _gombnyomas
 
 func _ready() -> void:
 	super._ready()
@@ -212,7 +212,7 @@ func _este() -> void:
 		2: await _o("haha. what does he see?")
 	await _elerte(0.34)
 	_jon_anyu("pc_leteszed")
-	await _nyomott
+	await _gombnyomas
 	await _o("and now the top of a mountain", 0.4)
 	await _elerte(0.55)
 	await mond(_anyu, "pc_szamla", {"auto": 1.0})
@@ -252,7 +252,7 @@ func _jon_anyu(k: String) -> void:
 	await mond(_anyu, k, {"auto": 1.0})
 	if await _szobaban(["pc_mindjart", "pc_atmegy", "pc_kit"]) == 2:
 		await mond(_anyu, "pc_kit2", {"auto": 0.8})
-	_nyomott.emit()
+	_gombnyomas.emit()
 
 func _kimegy() -> void:
 	if _anyu == null:
@@ -362,11 +362,11 @@ func _boritekos() -> void:
 	Beall.hang("betu", -4.0, 0.5)
 	await _kimegy()
 	sugo("sug_pc")
-	await _nyomott
+	await _gombnyomas
 	Beall.hang("lepes", -10.0, 1.8)
 	_cd = 0.0
 	await var_(0.5)
-	await _nyomott
+	await _gombnyomas
 	sugo("")
 	create_tween().tween_property(self, "_cd", 1.0, 0.8).set_trans(Tween.TRANS_SINE)
 	await get_tree().create_timer(0.9, false).timeout
@@ -399,14 +399,14 @@ func _var_vagy_nyom(mp: float) -> void:
 	var a := {"k": false}
 	var fn := func(): a.k = true
 	await var_(1.0)
-	_nyomott.connect(fn, CONNECT_ONE_SHOT)
+	_gombnyomas.connect(fn, CONNECT_ONE_SHOT)
 	var t := 0.0
 	while t < mp and not a.k:
 		await get_tree().process_frame
 		if not get_tree().paused:
 			t += get_process_delta_time()
-	if _nyomott.is_connected(fn):
-		_nyomott.disconnect(fn)
+	if _gombnyomas.is_connected(fn):
+		_gombnyomas.disconnect(fn)
 
 func _fedodik(a: float, t := 0.9) -> void:
 	var tw := create_tween()
@@ -509,7 +509,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if _boritek >= 0.0 or _cdszam > 0:
 		if ok or katt:
-			_nyomott.emit()
+			_gombnyomas.emit()
 		return
 	if _ablak == "kep" or _fedo.color.a > 0.3:
 		return
