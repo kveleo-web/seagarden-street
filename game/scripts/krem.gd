@@ -1,7 +1,8 @@
 class_name Krem
 extends Node2D
 # Bluem kézfeje a pulton, rajta egy pötty krém. A játékos elkeni: ahogy gyerekként a párás ablakra rajzolt.
-# A krém csak a bőrön fog, és lassan beszívódik. Nincs értékelve, nincs cél.
+# A krém csak a bőrön fog, és lassan beszívódik. Ha az egész kézfejet bekente, a bőr csillogni kezd, és meleg fény gyűlik
+# köré (Virág, 2026-12-27); ezt viszi magával a boltba. Nincs felirat, nincs számláló.
 
 signal _vege
 const BOR := ["7a5446", "946654", "9a644c", "c08666", "daa07c", "e8b896"]
@@ -17,10 +18,15 @@ var _van: Array = []          # a krémes képpontok
 var _tart := 0.0              # mennyi krém van még az ujján
 var _a := 0.0
 var _kesz := false
+var _telt := false
+var _feny := 0.0
+var _t := 0.0
+var _mezo := {}               # 12 képpontos kockák, ahol bőr van: igaz, ha már járt rajta krém
+var _csillag: Array = []
 var _hang: AudioStreamPlayer
 var _kent := 0.0              # milyen gyorsan keni: ettől szól
 
-static func nyit(jel: Jelenet) -> void:
+static func nyit(jel: Jelenet) -> bool:      # igaz, ha egészen elkente
 	var k := Krem.new()
 	jel.ui.add_child(k)
 	jel.sugo("sug_krem")
@@ -31,7 +37,9 @@ static func nyit(jel: Jelenet) -> void:
 	var tw := k.create_tween()
 	tw.tween_property(k, "_a", 0.0, 0.4)
 	await tw.finished
+	var jo := k._telt
 	k.queue_free()
+	return jo
 
 func _ready() -> void:
 	z_index = -1
@@ -43,6 +51,13 @@ func _ready() -> void:
 		for x in range(86, 372):
 			if im.get_pixel(x, y).to_html(false) in BOR:
 				_bor[Vector2i(x, y)] = true
+				var m := Vector2i(x / 12, y / 12)
+				_mezo[m] = _mezo.get(m, 0) + 1
+	for m in _mezo.keys():      # a kéz szélén a keskeny csíkok nem számítanak
+		if _mezo[m] < 60:
+			_mezo.erase(m)
+		else:
+			_mezo[m] = false
 	_kep = Image.create(480, 270, false, Image.FORMAT_RGBA8)
 	_folt(Vector2(150, 128), 9.0, 1.0)
 	_folt(Vector2(156, 124), 6.0, 1.0)
@@ -66,7 +81,15 @@ func _huz(a: Vector2, b: Vector2) -> void:
 	var n := maxi(1, int(a.distance_to(b) / 2.0))
 	for i in n + 1:
 		_folt(a.lerp(b, float(i) / n).round(), 7.0, _tart * 0.8)
-	_tart = maxf(0.0, _tart - a.distance_to(b) * 0.006)
+		if _tart > 0.06:
+			for v in [Vector2.ZERO, Vector2(5, 0), Vector2(-5, 0), Vector2(0, 5), Vector2(0, -5)]:
+				var m := Vector2i((a.lerp(b, float(i) / n) + v) / 12.0)
+				if _mezo.has(m):
+					_mezo[m] = true
+	_tart = maxf(0.0, _tart - a.distance_to(b) * 0.003)
+	if not _telt and _mezo.values().count(true) >= _mezo.size() * 0.72:
+		_telt = true
+		Beall.szol(self, "csillam", -7.0)
 
 func _process(dt: float) -> void:
 	if not _kesz and _a > 0.9:
@@ -90,10 +113,19 @@ func _process(dt: float) -> void:
 		if _van.is_empty():
 			break
 		var q := randi() % _van.size()
+		if not _telt and Vector2(_van[q]).distance_to(Vector2(152, 127)) < 11.0:      # a pötty megmarad, amíg van mit elkenni
+			continue
 		_kep.set_pixelv(_van[q], Color(0, 0, 0, 0))
 		_van[q] = _van[-1]
 		_van.pop_back()
 	_tex.update(_kep)
+	_t += dt
+	_feny = move_toward(_feny, 1.0 if _telt else 0.0, dt * 0.6)
+	if _telt and randf() < dt * 14.0:
+		_csillag.append([Vector2(_bor.keys()[randi() % _bor.size()]), 0.0, randf_range(0.7, 1.3), randi_range(2, 4)])
+	for c in _csillag:
+		c[1] += dt / c[2]
+	_csillag = _csillag.filter(func(c): return c[1] < 1.0)
 	modulate.a = _a
 	queue_redraw()
 
@@ -106,6 +138,10 @@ func _unhandled_input(e: InputEvent) -> void:
 func _draw() -> void:
 	draw_texture(_alap, Vector2.ZERO)
 	draw_texture(_tex, Vector2.ZERO)
+	if _feny > 0.0:
+		draw_texture(Ragyogas.folt(400, 230), Vector2(28, 42), Color(1.0, 0.86, 0.6, _feny * (0.2 + 0.03 * sin(_t * 1.6))))
+	for c in _csillag:
+		Ragyogas.csillan(self, c[0], c[1], Color(1.0, 0.98, 0.86, 0.95), c[3])
 	# a másik kéz ujjbegye
 	var u := _ujj.round()
 	for s in [[-3, 5], [-2, 7], [-1, 8], [0, 8], [1, 8], [2, 8], [3, 7], [4, 6]]:

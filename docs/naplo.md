@@ -2,6 +2,18 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Karácsonyi könyv, BOMIDO-lista, tinderes biztiőr, a krém jólesik
+- **Mit:**
+  - Szakácskönyv: csilingelő Stille Nacht, égő gyertyák, csillanó cukor. A felolvasott Zimtsterne-recept szövege kész, felvételre vár.
+  - BOMIDO: szól a bolt listája, két kitalált előadóval (Kisgróf: Holnap; Neszti: Lejárt a kártyám). A pult képernyőjén látszik, melyik megy. Az őr és az eladó a boltot átkiabálva beszél arról, kit húzott balra az őr; elhallgatnak, amikor Bluem a teszterhez lép. Angolul is.
+  - Krém: ha Bluem az egész kézfejét bekente, a bőre csillog, és meleg fénnyel jön ki a boltba. Kb. 40 másodpercig marad rajta.
+  - FLIDA: az őr három német mondata hanggal (Virág a b mintát választotta).
+  - A nyomasztás szabályai a CLAUDE.md-ben.
+- **Miért:** Virág kérte. A krém kipróbálásának eddig nem volt látható értelme.
+- **Nyom:** `tools/bolt_hang.py`, `tools/dal.py`, `tools/flida_hang.py`, `otthon.gd` (`_karacsony`), `bolt.gd` (`_kijelzo`, `_duma`, `_ragyog`), `krem.gd`, `ragyogas.gd` (`csillan`), `beall.gd` (`zene`). ElevenLabs: 349 kredit a beszélgetésekre, 410 a hangmintákra.
+- **Felvételre vár (a kulcs 10 000-es keretéből 50 kredit maradt):** a recept (172), a két dal énekkel (kb. 400 darabja; leírás: `tools/forras/bolt/dal_trap.txt`), anyu hangja. Anyuhoz reszelős, magabiztos, lendületes hang kell, mély, de feljebb hordva, nem anyukás. Jelöltek: Mária, Annika, Corinna Core, Elena.
+- **Ellenőrzés:** böngészős képek a könyvről, a kézről és a boltról, végigjátszó próbák. A hangerőket füllel nem ellenőriztem.
+
 ## 2026-12-27 – Folyamatos beszélgetések, alattomosabb Zsolti-blokk
 - **Mit:** az ebédlő, a lift és a folyosó beszélgetései egyben szólnak, nem mondatonként. A nőgyógyász ötvenezer. A férfi nem mondja ki előre a „Vagy keressen mást”-ot. Zsoltit mosolyogva, maróbban húzzák le. Az angol alfredo is megvan.
 - **Miért:** Virág akadósnak hallotta. Az ok: a felvételhez kapott soridők kihagyják a szüneteket, és a csúszás 11 másodpercig nőtt, ezért szó közben vágtunk, és a két hang helyet cserélt.

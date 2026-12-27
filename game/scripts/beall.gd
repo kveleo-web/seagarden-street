@@ -3,10 +3,10 @@ extends Node
 # Nyelv, hangerő, szövegtempó, teljes képernyő; mentés a user:// mappába.
 # Itt jönnek létre az irányítás akciói is (billentyű, egér, kontroller), és itt szólnak a hangok.
 
-const BESZED := ["flida_penz1", "flida_penz2", "flida_nok", "kn_17", "kn_18", "kn_19", "kn_20", "kn_21", "kn_22",
+const BESZED := ["sz_f_o1", "sz_f_o2", "sz_f_o3", "flida_penz1", "flida_penz2", "flida_nok", "kn_17", "kn_18", "kn_19", "kn_20", "kn_21", "kn_22",
 	"sz_d_1", "sz_d_2", "sz_d_3", "sz_d_4", "sz_d_5", "sz_d_6", "sz_d_7", "sz_d_8", "sz_d_9", "sz_d_10", "sz_d_11",
 	"sz_d_h1", "sz_d_h1b", "sz_d_h2", "sz_d_h2b", "sz_d_h3", "sz_d_h3b", "sz_d_h4"]      # tools/iroda_hang.py
-const FOSZLANY := ["duo_hu", "duo_en", "alfredo_hu", "alfredo_en", "lift_hu", "lift_en", "koltozes_hu", "koltozes_en", "folyoso_hu", "folyoso_en"]      # hallott beszélgetések, egy-egy fájlban
+const FOSZLANY := ["duo_hu", "duo_en", "alfredo_hu", "alfredo_en", "lift_hu", "lift_en", "koltozes_hu", "koltozes_en", "folyoso_hu", "folyoso_en", "tinder_hu", "tinder_en", "csillam"]      # hallott beszélgetések, egy-egy fájlban
 signal valtozott
 signal eszkoz            # billentyűről kontrollerre váltott, vagy vissza
 
@@ -242,6 +242,18 @@ func szol(hova: Node, nev: String, db := -6.0) -> AudioStreamPlayer:
 # van-e felolvasva a felirat (a magyarul mondott sorok angol felirattal némák)
 func felolvasva(kulcs: String) -> bool:
 	return _hangok.has("sz_" + kulcs) and (nyelv == "hu" or not kulcs in ["d_9", "d_10"])
+
+# hosszabb, körbeérő zene (ogg) egy jelenet saját lejátszójában; ahol az óra tart, ott lép be, mintha addig is szólt volna
+func zene(hova: Node, nev: String, db: float, elorol := false) -> AudioStreamPlayer:
+	var s: AudioStreamOggVorbis = load("res://hang/%s.ogg" % nev).duplicate()
+	s.loop = true
+	var p := AudioStreamPlayer.new()
+	p.stream = s
+	p.volume_db = -50.0
+	hova.add_child(p)
+	p.play(0.0 if elorol else fmod(Time.get_ticks_msec() / 1000.0, s.get_length()))
+	p.create_tween().tween_property(p, "volume_db", db, 1.2)
+	return p
 
 # Egy hallott beszélgetés, felirat nélkül, a játék nyelvén
 func foszlany(hova: Node, nev: String, db: float) -> void:

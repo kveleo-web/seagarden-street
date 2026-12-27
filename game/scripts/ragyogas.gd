@@ -24,6 +24,16 @@ static func folt(w: int, h: int) -> Texture2D:
 static func fenyfolt(r: Rajz, kozep: Vector2, w: int, h: int, c: Color) -> void:
 	r.draw_texture(folt(w, h), (kozep - Vector2(w, h) / 2.0).round(), c)
 
+# négyágú csillanás: kinyílik és elfogy; u: 0..1
+static func csillan(r: CanvasItem, p: Vector2, u: float, c: Color, nagy := 3) -> void:
+	var n := int(roundf(sin(u * PI) * nagy))
+	var q := p.round()
+	r.draw_rect(Rect2(q, Vector2.ONE), c)
+	for i in range(1, n + 1):
+		var e := Color(c, c.a * (1.0 - float(i) / (n + 1.0)))
+		for v in [Vector2(i, 0), Vector2(-i, 0), Vector2(0, i), Vector2(0, -i)]:
+			r.draw_rect(Rect2(q + v, Vector2.ONE), e)
+
 # n szirom sodródik lefelé egy pont körül; f: eltolás, hogy ne egyszerre mozogjanak
 static func szirmok(r: Rajz, kozep: Vector2, sugar: Vector2, n: int, szinek: Array, a: float, f := 0.0) -> void:
 	for i in n:

@@ -249,3 +249,47 @@ Rezzenéstelen arccal; senki nem nevet rajta.
 - B: Freilich. Die nehm ich seit zwanzig Jahren.
 
 **Változás (2026-12-27):** a „Vagy keressen mást”-ot csak a nő mondja, a férfi nem előzi meg. Az Apgar-mondat új: „Nekünk meg tízes lett az Apgár. Tízes. Hát, az apja lánya.”
+
+## BOMIDO: az őr és az eladó (`game/tools/forras/bolt/tinder.txt`)
+Hogy az őr nem egy szépfiú, azt senki nem mondja ki.
+- Őr: Na, ezt nézd. Harmincöt, kutyás, két diploma. Balra.
+- Eladó: Mert?
+- Őr: Nem mosolyog rendesen.
+- Eladó: Aha. És ő?
+- Őr: Ő kirándul. Az is balra. Én szombaton nem megyek fel sehova.
+- Eladó: De hát csinos.
+- Őr: Csinos, csinos. De a bokáját nézd meg.
+- Eladó: A bokáját hogy látod?
+- Őr: Ránagyítottam.
+- Eladó: És te hány lájkot kaptál?
+- Őr: Most... most olyan időszak van.
+- Eladó: Ebben az ingben vagy fent?
+- Őr: Ebben. A céges autó előtt.
+- Eladó: Az nem is a tiéd.
+- Őr: Nem, de ott álltam mellette.
+
+Angolul:
+- Őr: Okay, look at this one. Thirty-five, has a dog, two degrees. Left.
+- Eladó: How come?
+- Őr: She's not smiling right.
+- Eladó: Uh-huh. And her?
+- Őr: She hikes. Also left. I'm not climbing anything on a Saturday.
+- Eladó: She's pretty, though.
+- Őr: Sure, she's pretty. But look at her ankles.
+- Eladó: How can you even see her ankles?
+- Őr: I zoomed in.
+- Eladó: And how many likes did you get?
+- Őr: It's... it's kind of a slow season.
+- Eladó: Is that the shirt you're wearing on there?
+- Őr: Yeah. In front of the company car.
+- Eladó: That's not even yours.
+- Őr: No, but I was standing next to it.
+
+## A karácsonyi könyv receptje (`game/tools/forras/zimtsterne.txt`), felvételre vár
+- Zimtsterne.
+- Drei Eiklar zu Schnee schlagen. Fünfundzwanzig Deka Staubzucker langsam dazu. Eine Tasse davon zur Seite stellen, das wird der Guss.
+- Fünfunddreißig Deka geriebene Mandeln, zwei Teelöffel Zimt, ein wenig Zitrone.
+- Über Nacht an einen kühlen Ort.
+- Dann Sterne ausstechen. Die Form immer wieder in Zucker tauchen.
+- Mit dem Guss bestreichen, bis in jede Spitze.
+- Und nicht backen. Nur trocknen, ganz sanft. Sie sollen weiß bleiben.

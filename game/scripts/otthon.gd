@@ -144,7 +144,37 @@ func _huto() -> void:
 
 # A német karácsonyi szakácskönyv: csak nézi.
 func _konyv() -> void:
-	await _kozelrol("res://art/fejezet1/szakacskonyv.png")
+	await _kozelrol("res://art/fejezet1/szakacskonyv.png", _karacsony)
+
+# Ahogy kinyílik: csilingelő Stille Nacht, és valaki melegen felolvassa a csillagok receptjét (Virág, 2026-12-27).
+# A gyertyák égnek, a cukor csillan. A konyha addig elhallgat.
+const LANGOK := [Vector2(134, 116), Vector2(152, 105), Vector2(170, 116)]
+const CUKOR := [Vector2(282, 101), Vector2(297, 96), Vector2(312, 101), Vector2(289, 110), Vector2(304, 110), Vector2(269, 81), Vector2(277, 87), Vector2(325, 83), Vector2(319, 93), Vector2(195, 75), Vector2(205, 83), Vector2(189, 97), Vector2(201, 103), Vector2(211, 115), Vector2(187, 121), Vector2(197, 131), Vector2(201, 62)]
+func _karacsony(s: Sprite2D) -> void:
+	var z := Beall.zene(s, "stille", -11.0, true)
+	if ResourceLoader.exists("res://hang/zimtsterne.ogg"):
+		z.create_tween().tween_property(z, "volume_db", -17.0, 1.0).set_delay(3.4)
+		s.get_tree().create_timer(3.2, false).timeout.connect(func():
+			if is_instance_valid(s):
+				var p := AudioStreamPlayer.new()
+				p.stream = load("res://hang/zimtsterne.ogg")
+				p.volume_db = -4.0
+				s.add_child(p)
+				p.play())
+	var cs: Array = []
+	Rajz.uj(s, 0, func(r: Rajz):
+		for i in 3:
+			var l: Vector2 = LANGOK[i] - Vector2(240, 135)
+			var n := sin(r.t * (5.0 + i) + i * 2.0) + sin(r.t * 8.3 + i)
+			Ragyogas.fenyfolt(r, l, 44, 44, Color(1.0, 0.72, 0.36, 0.16 + 0.02 * n))
+			r.p(l.x - 1 + (1 if n > 0.9 else 0), l.y - 6 - (1 if n > 0.0 else 0), 2, 3, Color("f8b85a"))
+		if randf() < r.dt * 3.5:
+			cs.append([CUKOR[randi() % CUKOR.size()] - Vector2(240, 135), 0.0, randi_range(2, 4)])
+		for c in cs:
+			c[1] += r.dt * 0.9
+			Ragyogas.csillan(r, c[0], minf(1.0, c[1]), Color("fff8dc"), c[2])
+		while cs.size() > 0 and cs[0][1] >= 1.0:
+			cs.pop_front())
 
 # Az uborkasaláta: a szeleteket el lehet tologatni a tányéron, vagy meg lehet enni.
 func _salata() -> void:
@@ -152,7 +182,7 @@ func _salata() -> void:
 	_kiirt = ""
 	await Uborka.nyit(self)
 
-func _kozelrol(kep: String) -> void:
+func _kozelrol(kep: String, eleven := Callable()) -> void:
 	sugo("")
 	_kiirt = ""
 	var s := Sprite2D.new()
@@ -161,6 +191,8 @@ func _kozelrol(kep: String) -> void:
 	s.modulate = Color(1, 1, 1, 0)
 	s.z_index = -1
 	ui.add_child(s)
+	if eleven.is_valid():
+		eleven.call(s)
 	var tw := create_tween()
 	tw.tween_property(s, "modulate:a", 1.0, 0.6)
 	await tw.finished
@@ -169,6 +201,9 @@ func _kozelrol(kep: String) -> void:
 	sugo("")
 	var tw2 := create_tween()
 	tw2.tween_property(s, "modulate:a", 0.0, 0.5)
+	for p in s.get_children():
+		if p is AudioStreamPlayer:
+			create_tween().tween_property(p, "volume_db", -50.0, 0.5)
 	await tw2.finished
 	s.queue_free()
 

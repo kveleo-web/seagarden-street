@@ -167,6 +167,8 @@ const T := {
 	"sug_krem_k": ["WASD, nyilak: elkeni    Space: kész", "WASD, arrows: rub it in    Space: done"],
 	"sug_krem_p": ["Kar: elkeni    A: kész", "Stick: rub it in    A: done"],
 	"sug_krem_e": ["Lenyomva húzva: elkeni    Itt: kész", "Hold and drag: rub it in    Here: done"],
+	"b_lista1": ["Kisgróf – Holnap", "Kisgróf – Holnap"],
+	"b_lista2": ["Neszti – Lejárt a kártyám", "Neszti – Lejárt a kártyám"],
 	"b_elado": ["Segíthetek?", "Can I help you?"],
 	"b_1": ["Köszönöm, csak kipróbálom.", "Thanks, I'm just trying it."],
 	"b_2a": ["Nem szeretné előbb kipróbálni?", "Wouldn't you like to try it first?"],

@@ -43,7 +43,65 @@ func _ready() -> void:
 	hely(0, 18, _ki, true, true)
 	Mutatvany.bolt(self)
 	_nezelodo(v)
+	_zene = Beall.zene(self, "bomido_lista", -13.0)
+	_kijelzo()
+	_duma()
 	_indul()
+
+# A bolt listája a pult képernyőjén: két lejátszási sor, az egyik épp megy. (Kitalált előadók, saját zene.)
+const MASODIK := 28.33      # itt kezdődik a listán a második szám (tools/bolt_hang.py írja ki)
+var _zene: AudioStreamPlayer
+func _elso_szam() -> bool:
+	return _zene.get_playback_position() < MASODIK
+func _kijelzo() -> void:
+	Rajz.uj(self, 0, func(r: Rajz):
+		r.p(436, 148, 16, 10, Color("161922"))
+		var b := Color("d0489a") if _elso_szam() else Color("f6b85a")
+		r.p(437, 149, 5, 5, b)
+		r.p(438, 150, 2, 2, Color("fff0d0"))
+		r.p(443, 149, 8, 1, Color("d8dce8"))
+		r.p(443, 151, 5, 1, Color("7c8094"))
+		for i in 4:      # a hangerő oszlopai
+			var h := 1.0 + roundf(absf(sin(r.t * (3.1 + i * 0.9) + i)) * 2.0)
+			r.p(443 + i * 2, 156 - h, 1, h, b)
+		r.p(437, 156, 14, 1, Color("4a4e62"))
+		var hol := _zene.get_playback_position()
+		r.p(437, 156, clampf((hol if _elso_szam() else hol - MASODIK) / 28.0, 0.0, 1.0) * 14.0, 1, b))
+	targy(370, 390, func():
+		bluem.flip_h = false
+		await mond(null, "b_lista1" if _elso_szam() else "b_lista2", {"tabla": true, "hol": Vector2(430, 118), "auto": 2.6, "vazlat": false}), Rect2(432, 144, 24, 18), Vector2(444, 146), true)
+
+# Az őr és az eladó a boltot átkiabálva beszél, Bluem feje fölött (Virág, 2026-12-27). Csak hallani.
+# Ha Bluem a teszterhez lép, abbahagyják: onnantól őt nézik.
+func _duma() -> void:
+	await var_(2.2)
+	if _kesz:
+		return
+	var p := Beall.szol(self, "tinder_" + Beall.nyelv, -4.0)
+	create_tween().tween_property(_zene, "volume_db", -18.0, 0.8)
+	var ido := 0.0
+	while ido < Beall.hossz("tinder_" + Beall.nyelv) and not _kesz:
+		await get_tree().process_frame
+		ido += get_process_delta_time()
+	if is_instance_valid(p):
+		create_tween().tween_property(p, "volume_db", -50.0, 0.5)
+	create_tween().tween_property(_zene, "volume_db", -13.0, 1.5)
+
+# A jól elkent krém után egy ideig meleg fény és néhány csillanás kíséri
+func _ragyog() -> void:
+	var cs: Array = []
+	var r := Rajz.uj(self, 0, func(n: Rajz):
+		var e := minf(1.0, n.t / 1.2) * clampf((40.0 - n.t) / 8.0, 0.0, 1.0)
+		var k := bluem.position + Vector2(0, -44)
+		Ragyogas.fenyfolt(n, k, 96, 128, Color(1.0, 0.86, 0.6, (0.68 + 0.06 * sin(n.t * 1.5)) * e))
+		if randf() < n.dt * 6.0 * e:
+			cs.append([Vector2(randf_range(-26, 26), randf_range(-46, 40)), 0.0, randi_range(2, 4)])
+		for c in cs:
+			c[1] += n.dt * 0.8
+			Ragyogas.csillan(n, k + c[0] - Vector2(0, c[1] * 8.0), minf(1.0, c[1]), Color(1.0, 0.96, 0.8, 0.9 * e), c[2])
+		while cs.size() > 0 and cs[0][1] >= 1.0:
+			cs.pop_front())
+	get_tree().create_timer(41.0, false).timeout.connect(func(): if is_instance_valid(r): r.queue_free())
 
 func _nezelodo(v: AnimatedSprite2D) -> void:
 	while not _kesz:
@@ -84,8 +142,10 @@ func _asztal() -> void:
 			create_tween().tween_property(arnyek.material, "shader_parameter/demon", 0.0, 1.0)
 			bluem.play("nyul")
 			await var_(1.4)
-			await Krem.nyit(self)
+			var jo: bool = await Krem.nyit(self)
 			allj(bluem)
+			if jo:
+				_ragyog()
 			await var_(0.8)
 		2:
 			await setal(bluem, 234, 80)

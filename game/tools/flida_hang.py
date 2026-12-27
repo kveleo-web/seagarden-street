@@ -36,3 +36,6 @@ for i in (1, 2):
 # két nő a polcnál: szelektív, a magyar szomszédok, a drága autó (tools/forras/flida_nok.txt); szárazon, közelről, egyben, hogy a szünetek is övék legyenek
 a = be('tools/forras/flida_nok.mp3'); a = sav(a, 100, 8500, 1); a = a / np.sqrt(np.mean(a[abs(a) > .02] ** 2)) * .17; a = np.tanh(a * 1.1) / 1.1
 w = np.where(abs(a) > .015)[0]; a = a[max(0, w[0] - 400):w[-1] + 1500]; ki('flida_nok', a, min(.8, abs(a).max()))
+# a biztonsági őr három mondata (tools/forras/flida_or.mp3): szláv akcentusú, folyékony osztrák német, kurtán (Virág, 2026-12-27)
+a = be('tools/forras/flida_or.mp3'); a = sav(a, 90, 9000, 1); a = a / np.sqrt(np.mean(a[abs(a) > .02] ** 2)) * .19; a = np.tanh(a * 1.1) / 1.1
+for i, (k, v) in enumerate(((.02, 2.28), (2.46, 5.28), (5.46, 7.7))): ki(f'sz_f_o{i + 1}', a[int(k * R):int(v * R)], min(.85, abs(a).max()))

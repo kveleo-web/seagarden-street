@@ -13,6 +13,15 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - **Mágikus jelenségek:** alapból csendes átmenet (paletta, fény, áttűnés, hang). A legfontosabb fordulópontokon lehet néhány látványosabb pillanat. Öncélú villogás (baljós pillanatban a világítás villódzhat), glitch, remegő felirat nincs. Kivétel (Virág, 2026-12-27): szörnyalak vagy démonárnyék közelében alig hallható dübörgés, nagyon enyhe neonköd és alig észrevehető képcsúszás van (`eroter.gd`); feliraton soha. Ugyanez telíti a levegőt az ebédlőben, miközben a többiek beszélnek, ott érezhetően erősebben (Virág, 2026-12-27). A mértéke a Hangulat beállítást követi.
 - **Nyelv:** nyelvenként külön szűrünk. Az angolban mehet a természetes észak-amerikai fordulat, a magyarban nem lehet tükörfordítás. Mindkettőben tilos az általános, bárkire illő, AI-szagú mondat.
 - **Hallott foszlány leírt párbeszéd helyett (Virág, 2026-12-27):** a körülötte zajló életet hallani, felirat és buborék nélkül, hétköznapi, félbehagyott, nem színészes mondatokban. Buborék annak jár, aki Bluemhez szól. A terek tele vannak tárgyakkal: nincs visszhang, a távolságot hangerő, tompaság és oldal adja.
+- **A nyomasztás szabályai (Virág, 2026-12-27), a már kész és az ezután jövő részekre is:**
+  - A háttérből jön: hallott, hétköznapi foszlányokból, amelyek nem Bluemnek szólnak. Akinek szóba kerül az élete, az sosem ő, mégis talál.
+  - Mosolyogva, udvariasan, becézve marnak. Nem kiabálnak, nem gonoszkodnak nyíltan.
+  - Az önigazolás minden témába beszivárog (pénz, gyerek, ház, spórolás, főzés), és a túladagolásától lesz fojtó.
+  - Saját magukat buktatják le egy apró részlettel. Senki nem mondja ki, mi a gáz: a szöveg, a felirat és Bluem sem.
+  - Akit kibeszélnek, abból kiderül, hogy rendes.
+  - A levegő a beszéddel együtt sűrűsödik (köd, dübörgés, képcsúszás), és megáll, amikor elhallgatnak.
+  - Más-más helyen más-más téma: ebédlő, lift, folyosó, bolt. Ugyanazok a hangok visszatérnek.
+  - Az ellenpont világos: Ausztria, a karácsonyi könyv, a jól elkent krém. Ami jólesik Bluemnek, az látszik rajta.
 - **Ausztria világos (Virág, 2026-12-27):** ott az esős, sötét ősz ellenére is meleg és nyugodt minden odabent. Az emberek egy-egy jó holmit vesznek, nem pazarolnak, és nem beszélnek a pénzről. Ez a viselkedésükből látszik, magyarázat nélkül.
 - **Megmutatjuk, nem meséljük el:** a következményeket és az érzéseket nem írjuk ki („Bluem már nem érzi magát…”). Mindig cselekvésben látszanak.
 - **Iroda (Virág, 2026-12-27):** Bluem sosem teszi személyessé az irodai helyét: nincs ott fénykép, emléktárgy, saját dísz. Ami ott van, az céges.

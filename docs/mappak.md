@@ -85,3 +85,4 @@
 - `game/tools/parbeszed.py`: két hang egyben felvett párbeszéde (ElevenLabs, kreditbe kerül). Az irodai hangok forrása: `game/tools/forras/iroda/`, ebből készít hangfájlt a `game/tools/iroda_hang.py` (`kn_*.wav`, a hosszabb foszlányok `game/hang/*_hu_*.ogg`, `*_en_*.ogg`).
 - `game/tools/szohatar.py <felvétel.mp3> [nyelv]`: a sorok valódi határai. Új párbeszédnél mindig kell, a `parbeszed.py` idejei pontatlanok.
 - `game/tools/flida_feny.py`: a világos FLIDA (`flida_fenyes`, `flida_pult`, `flida_vitrin_fenyes`). `game/tools/kantin_ruha.py`: a spórolósok kimosott pulcsija; egyszer futott, ne futtasd újra.
+- `game/tools/bolt_hang.py`: a BOMIDO listája, a zenedoboz (`stille.ogg`), a krém csillanása és a tinderes beszélgetés. `game/tools/dal.py`: kitalált dal ElevenLabsszel, kreditbe kerül.
