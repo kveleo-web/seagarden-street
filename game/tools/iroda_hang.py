@@ -76,7 +76,7 @@ def beszelgetes(nev, sorok_, oldal, tavol, eves_=()):
     m = np.zeros((max(k + len(y) for k, y in ki_), 2))
     for k, y in ki_: m[k:k + len(y)] += y
     with wave.open(f'/tmp/_{nev}.wav', 'w') as w: w.setparams((2, 2, R, len(m), 'NONE', '')); w.writeframes((np.clip(m, -.98, .98) * 32767).astype('<i2').tobytes())
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'/tmp/_{nev}.wav', '-c:a', 'libvorbis', '-q:a', '3', f'hang/{nev}.ogg'], check=True); os.remove(f'/tmp/_{nev}.wav'); print(nev, round(len(m) / R, 1), 'mp')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'/tmp/_{nev}.wav', '-c:a', 'libvorbis', '-q:a', '3', f'hang/{nev}.ogg'], check=True); os.remove(f'/tmp/_{nev}.wav'); print(nev, round(len(m) / R, 1), 'mp'); return [round(k / R, 1) for k, _ in ki_]
 if __name__ == '__main__':
     KOZEL = (-.3, -.6)
     # a 8. sor („Vagy keressen mást”) kimarad: ne a férfi mondja ki előbb, amit a nő fog
@@ -88,6 +88,9 @@ if __name__ == '__main__':
         beszelgetes('lift_' + ny, sorai('duo4' + v), (.45, -.5), (.12, .12)); beszelgetes('koltozes_' + ny, sorai('telepules' + v), (-.7, .65), (.3, .3))
         beszelgetes('folyoso_' + ny, sorai('szerver' + v, None, {3: 11.9 if v else 9.22}), (-.5, -.35), (.2, .5))      # elmaradnak mögötte
         beszelgetes('lap_' + ny, sorai('lap' + v), (-.6, -.3), (.22, .22)); beszelgetes('taps_' + ny, sorai('taps' + v), (.35, .65), (.25, .25))      # a paraván mögött; a sarok mögött
+    # a vonaton két néni: a mondataik kezdete a vonat.gd-be megy, mert aki beszél, az mozdul
+    sk = {ny: beszelgetes('vonat_' + ny, sorai('vonat' + v), (-.3, .1), (.1, .1)) for ny, v in (('hu', ''), ('en', '_en'))}
+    s = open('scripts/vonat.gd').read(); i = s.index('const SOROK'); open('scripts/vonat.gd', 'w').write(s[:i] + 'const SOROK := ' + json.dumps(sk) + s[s.index('\n', i):])
     # egyetlen taps, kis helyiségben
     t = np.arange(int(.35 * R)) / R; x = sav(r.normal(size=len(t)), 700, 3200, 2) * np.exp(-t * 55) + .5 * sav(r.normal(size=len(t)), 400, 1500, 2) * np.exp(-((t - .006) / .004) ** 2); ki('taps', x, .2)
 # ebédlői moraj: sok mondat egyszerre, távolról, rajta evőeszköz

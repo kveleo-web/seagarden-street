@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Vonat: két néni a Judit lányáról
+- **Mit:** a hátsó kocsiban a két fürdőbe utazó néni egy ismerősük lányáról beszél, aki egyedül jár haza ezzel a vonattal. Áramszünetkor elhallgatnak, az első kocsiba alig hallatszik át. A végén a néni ugyanolyan kedvesen kérdezi meg Bluemet, hogy ő is a fürdőbe megy-e. Magyarul és angolul.
+- **Miért:** Virág kérte: Magyarországon végig elszórva ilyen emberek, először a vonaton.
+- **Nyom:** `vonat.gd` (`_ketten`), `tools/forras/iroda/vonat*`, `tools/iroda_hang.py`. Hangok: Vica (idős néni), Réka (zöld kabátos). ElevenLabs: 566 kredit.
+- **Ellenőrzés:** végigjátszó próba elöl és hátul, képek a kocsiról, a kész hangfájl leiratozva. A hangerőt füllel nem ellenőriztem.
+
 ## 2026-12-27 – Zsolti az iroda céltáblája, és Bluem visszafogja magát
 - **Mit:**
   - Ebédlő: mélyebb, alattomosabb Zsolti-rész (szívecskék, kitették az ebédes csoportból, ő meg megszereli a nő telefonját).

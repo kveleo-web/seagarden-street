@@ -6,7 +6,7 @@ extends Node
 const BESZED := ["sz_f_a1", "sz_f_a1b", "sz_f_hivas", "sz_f_a2", "sz_f_a3", "sz_f_a3b", "sz_f_a3c", "sz_f_a4", "sz_f_a5", "sz_f_o1", "sz_f_o2", "sz_f_o3", "flida_penz1", "flida_penz2", "flida_nok", "kn_17", "kn_18", "kn_19", "kn_20", "kn_21", "kn_22",
 	"sz_d_1", "sz_d_2", "sz_d_3", "sz_d_4", "sz_d_5", "sz_d_6", "sz_d_7", "sz_d_8", "sz_d_9", "sz_d_10", "sz_d_11",
 	"sz_d_h1", "sz_d_h1b", "sz_d_h2", "sz_d_h2b", "sz_d_h3", "sz_d_h3b", "sz_d_h4"]      # tools/iroda_hang.py
-const FOSZLANY := ["duo_hu", "duo_en", "alfredo_hu", "alfredo_en", "lift_hu", "lift_en", "koltozes_hu", "koltozes_en", "folyoso_hu", "folyoso_en", "tinder_hu", "tinder_en", "csillam", "lap_hu", "lap_en", "taps_hu", "taps_en"]      # hallott beszélgetések, egy-egy fájlban
+const FOSZLANY := ["duo_hu", "duo_en", "alfredo_hu", "alfredo_en", "lift_hu", "lift_en", "koltozes_hu", "koltozes_en", "folyoso_hu", "folyoso_en", "tinder_hu", "tinder_en", "csillam", "lap_hu", "lap_en", "taps_hu", "taps_en", "vonat_hu", "vonat_en"]      # hallott beszélgetések, egy-egy fájlban
 signal valtozott
 signal eszkoz            # billentyűről kontrollerre váltott, vagy vissza
 

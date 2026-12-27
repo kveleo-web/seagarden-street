@@ -31,6 +31,7 @@ var _ulo: Sprite2D
 var _ulhely := 0.0
 var _ulido := 0.0
 var _neni: Sprite2D
+var _zold: Sprite2D
 var _kalapos: Sprite2D
 var _feny := 1.0
 var _ablak := {}              # melyik ablak mennyire van letolva
@@ -88,7 +89,9 @@ func _bemondo(kulcs: String, auto := 2.2) -> void:
 	Beall.hang(kulcs, -10.0 if kulcs.begins_with("vo_p") else -9.0)
 	# a felirat addig marad, amíg a bemondó beszél (a visszhang végét már nem várja meg)
 	auto = maxf(auto, Beall.hossz(kulcs) - (2.0 if kulcs.begins_with("vo_p") else 0.4) - Beall.t(kulcs).length() / Beall.betutempo())
+	_bemondja = true
 	await mond(null, kulcs, {"hol": Vector2(240, 58), "auto": auto})
+	_bemondja = false
 
 # --- a peron ---
 func _peron() -> void:
@@ -226,7 +229,7 @@ func _kocsi() -> void:
 	Rajz.uj(_f, 7, _sotet_rajz)
 	fenyforras([[Vector2(180, 16), 230.0, Color(1.0, 0.92, 0.72, 0.8)], [Vector2(420, 16), 200.0, Color(1.0, 0.92, 0.72, 0.7)], [Vector2(720, 16), 260.0, Color(1.0, 0.92, 0.72, 0.8)]])
 	_neni = _ulni("neni", ABLAK[0] + 21.0, 216.0, false)
-	_ulni("vevo_b", ABLAK[0] + 75.0, 216.0, true)
+	_zold = _ulni("vevo_b", ABLAK[0] + 75.0, 216.0, true)
 	_kalapos = _ulni("vevo_a", ABLAK[2] + 75.0, 216.0, true)
 	_ulni("kollega", ABLAK[3] + 21.0, 216.0, false)
 	_ulni("vevo_b", ABLAK[5] + 75.0, 216.0, true)
@@ -270,13 +273,58 @@ func _var_ut(t: float) -> void:
 	while _ut < t:
 		await get_tree().process_frame
 
+# A két néni a fürdőbe megy (Virág, 2026-12-27). Egy ismerősük lányáról beszélnek, aki egyedül szokott ezzel a vonattal hazajárni.
+# Nem Bluemről van szó. Ha elmegy az áram, elhallgatnak; a másik kocsiba alig hallatszik át.
+const SOROK := {"hu": [0.0, 4.2, 5.3, 8.1, 11.4, 16.1, 19.4, 23.6, 24.5, 26.8, 28.6, 34.4, 36.0, 41.1, 42.6, 44.0, 46.6, 49.1, 50.3, 51.3], "en": [0.0, 4.0, 5.2, 8.0, 11.5, 15.9, 18.7, 23.2, 24.1, 26.2, 28.8, 35.0, 36.3, 40.6, 42.3, 44.1, 46.6, 49.0, 50.5, 51.9]}
+var _beszelnek := false
+var _bemondja := false
+func _ketten() -> void:
+	var n := "vonat_" + Beall.nyelv
+	var sorok: Array = SOROK[Beall.nyelv]
+	var p := Beall.szol(self, n, -50.0)
+	var f := Node2D.new()
+	f.set_meta("szorny", 0.0)
+	add_child(f)
+	szorny(f)
+	_beszelnek = true
+	var ido := 0.0
+	var hossz := Beall.hossz(n)
+	while ido < hossz and _fazis == "kocsi" and _ut < 63.0 and is_instance_valid(p):
+		await get_tree().process_frame
+		var dt := get_process_delta_time()
+		var csend := _feny < 0.5
+		var hol: float = _ulhely if _ulo else bluem.position.x
+		var cel := -23.0 if _elol() else lerpf(-5.0, -10.0, clampf((hol - 60.0) / 380.0, 0.0, 1.0))
+		if csend:
+			cel = -50.0
+		elif _bemondja or _telefonozik():
+			cel -= 6.0
+		p.volume_db = move_toward(p.volume_db, cel, dt * (130.0 if csend else 45.0))
+		p.stream_paused = csend and p.volume_db < -49.0
+		f.set_meta("szorny", 0.15 if csend else (0.35 if _elol() else 1.0) * minf(1.2, 0.2 + ido / hossz * 1.2))
+		if p.stream_paused:
+			_neni.frame = 0
+			_zold.frame = 0
+			continue
+		ido += dt
+		var i := 0
+		while i + 1 < sorok.size() and sorok[i + 1] <= ido:
+			i += 1
+		var kez := 1 + (i / 2) % 2 if ido - sorok[i] < 1.1 and i % 4 != 3 else 0      # nem minden mondathoz mozdul
+		_neni.frame = kez if i % 2 == 0 else 0
+		_zold.frame = kez if i % 2 == 1 else 0
+	_beszelnek = false
+	f.queue_free()
+	if is_instance_valid(_neni):
+		_neni.frame = 0
+		_zold.frame = 0
+	if is_instance_valid(p):
+		create_tween().tween_property(p, "volume_db", -50.0, 0.4)
+
 func _menet() -> void:
+	_ketten()
 	await _var_ut(4.0)
 	await _bemondo("vo_h1", 2.6)
-	await _var_ut(13.0)
-	await _letette()
-	if not _elol() and not _telefonozik():
-		await mond(_neni, "vo_n2", {"auto": 1.8})
 	await _var_ut(20.0)
 	await _letette(33.0)
 	if _ut < 33.0:
@@ -303,6 +351,12 @@ func _menet() -> void:
 		_el_onnan2(f)
 	await _var_ut(60.0)
 	_cel_v = 0.0
+	while _beszelnek and _ut < 63.0:
+		await get_tree().process_frame
+	if not _elol() and not _telefonozik():      # aztán ugyanolyan kedvesen odafordul Bluemhez
+		_neni.frame = 1
+		await mond(_neni, "vo_n2", {"auto": 1.8})
+		_neni.frame = 0
 	await _var_ut(63.0)
 	await _bemondo("vo_h3", 2.6)
 	await _var_ut(70.0)
@@ -440,7 +494,7 @@ func _process(dt: float) -> void:
 	_csengo = maxf(0.0, _csengo - dt)
 	if _fazis != "kocsi":
 		return
-	_ut += dt
+	_ut += dt * (0.78 if _beszelnek else 1.0)      # amíg beszélnek, lassabban telik az út
 	_seb_v = move_toward(_seb_v, _cel_v, 60.0 * dt)
 	var e := _tav
 	_tav += _seb_v * dt

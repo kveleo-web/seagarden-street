@@ -412,8 +412,51 @@ Angolul:
 - Nő: So engaged.
 
 ## Hova jöhetnek még ilyen emberek Magyarországon (ötletek, Virág dönt)
-- Vonat: két nő Bluem mögött egy harmadikról, aki egyedül utazik.
 - Pláza: egy házaspár ajándékot választ a sógornőnek, lehetőleg olyat, amiből ért.
 - A pesti ház lépcsőháza: a közös költségről és arról, ki hogy köszön.
 - Óvoda előtt, 1988: két anyuka a kapunál, a másik gyerek uzsonnájáról.
 - Táncóra: anyukák a padon, valaki más lányának a lábáról.
+
+## Vonat: a két néni (`vonat.txt`), KÉSZ
+- Idős néni: A Judit lánya is ezzel szokott hazajönni. Minden pénteken.
+- Zöld kabátos: Egyedül?
+- Idős néni: Egyedül. Egy táskával.
+- Zöld kabátos: Jaj, szegénykém. Pedig milyen csinos.
+- Idős néni: Csinos, persze. Csak hát, harminc.
+- Zöld kabátos: Az én Krisztám harmincra már a másodikkal volt.
+- Idős néni: Mondtam is az anyjának, hogy ne aggódj, majd jön valaki.
+- Zöld kabátos: És?
+- Idős néni: Azt mondta, nem aggódik.
+- Zöld kabátos: Hát, mit mondjon.
+- Idős néni: A múltkor föltette a bőröndömet. Még teát is hozott. Végig mosolygott.
+- Zöld kabátos: Muszáj neki.
+- Idős néni: Kérdeztem tőle, van-e valakije. Azt mondta, jól van.
+- Zöld kabátos: Az nem válasz.
+- Idős néni: Hát nem.
+- Zöld kabátos: Szóltál az uradnak, hogy elindultunk?
+- Idős néni: Hívtam. Nem vette föl.
+- Zöld kabátos: Meccs van.
+- Idős néni: Meccs van.
+- Zöld kabátos: Az enyém se veszi. De legalább van kit hívni.
+
+Angolul:
+- Idős néni: Judit's daughter takes this one home too. Every Friday.
+- Zöld kabátos: On her own?
+- Idős néni: On her own. With one bag.
+- Zöld kabátos: Oh, poor thing. And such a pretty girl.
+- Idős néni: Pretty, sure. It's just, well, she's thirty.
+- Zöld kabátos: My Kriszta was on her second by thirty.
+- Idős néni: I told her mother, don't you worry, somebody will come along.
+- Zöld kabátos: And?
+- Idős néni: She said she isn't worried.
+- Zöld kabátos: Well, what else is she going to say.
+- Idős néni: Last time she put my suitcase up for me. Even brought me a tea. Smiled the whole way.
+- Zöld kabátos: She has to.
+- Idős néni: I asked if she had anybody. She said she was doing fine.
+- Zöld kabátos: That's not an answer.
+- Idős néni: No, it isn't.
+- Zöld kabátos: Did you tell your husband we got off all right?
+- Idős néni: I called. He didn't pick up.
+- Zöld kabátos: The match is on.
+- Idős néni: The match is on.
+- Zöld kabátos: Mine never picks up either. But at least there's somebody to call.
