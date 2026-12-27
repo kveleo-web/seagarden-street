@@ -1,0 +1,65 @@
+"""A konyha és a ház beszéde, 2. változat (Virág, 2026-12-28: „sokkal jobb voiceover a konyhában és otthon”).
+A mondatok párbeszédként készülnek, hogy egymásnak feleljenek; mindenki a saját, Virág választotta hangján szól. Angolul amerikai hangok.
+A mélyítés a hang jellegét megtartja (formáns), a szoba csak lehelet, 32 kHz. A sorok közti hangerőkülönbség megmarad.
+python3 tools/csalad_hang.py felvesz [név eleje]   (kreditbe kerül; ami megvan, azt nem veszi újra)
+python3 tools/csalad_hang.py vag"""
+import sys, os, re, json, base64, subprocess, wave, urllib.request, numpy as np
+from concurrent.futures import ThreadPoolExecutor
+from scipy.signal import butter, sosfilt
+F = 'tools/forras/csalad/'; R = 32000
+T = {k: (h, e) for k, h, e in re.findall(r'"(\w+)": \["((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\]', open('scripts/szovegek.gd').read())}
+HANG = {'hu': {'y': 'xjlfQQ3ynqiEyRpArrT8', 'a': 'dhkvh0NEl1MzSwcemtpw', 'p': 'zqSgQYLgidMI4Wt9Eiri', 'n': 'GR7sEEuYK7zwbszBt9zK'},
+        'en': {'y': 'MnUw1cSnpiLoLhpd3Hqp', 'a': '1SM7GgM6IMuvQlz2BwM3', 'p': 'pqHfZKP75CvOlQylNhV4', 'n': '5u41aNhyCU6hXOcjPPv0'}}
+MAG = {'y': .92, 'a': 1, 'p': 1, 'n': 1}      # y: anyu, a: apu, p: papa, n: nagyi
+KI, HA, SO = '[calling to the next room] ', '[quietly] ', '[sighs] '
+# (terem, sorok): ki, kulcs, játékmód
+J = {
+ 'konyha1': ('konyha', [('y', 'h_neni'), ('y', 'h_1'), ('y', 'h_3'), ('y', 'h_5', HA), ('y', 'h_jo3', HA), ('y', 'h_r1', HA), ('y', 'h_r2', HA), ('y', 'h_r1_d', HA)]),
+ 'konyha2': ('konyha', [('y', 'h_puszta2'), ('y', 'hp_na'), ('y', 'hp_v_lovak'), ('y', 'hp_v_lanyok'), ('y', 'hp_v_milyen'), ('y', 'hp_v_sose'), ('y', 'hp_v_nemtetszik'), ('y', 'hp_v_messze'), ('y', 'hp_v_semmi'), ('y', 'hp_majd', SO), ('y', 'h_puszta2_d'), ('y', 'hp_majd_d')]),
+ 'konyha3': ('konyha', [('y', 'hr_honnan'), ('y', 'hr_v_johetek'), ('y', 'hr_v_kerdezzem'), ('y', 'hr_v_szeretnem'), ('y', 'hr_v_semmit'), ('y', 'hr_v_semmi'), ('y', 'hr_tilt'), ('y', 'hr_masanya'), ('y', 'hr_v_nemmegyek'), ('y', 'hr_tilt_d')]),
+ 'haz_rud': ('haz', [('a', 'haz_be1', SO), ('y', 'haz_be2', KI), ('a', 'haz_fent1', KI), ('p', 'haz_fent2', KI), ('y', 'haz_fent3', KI), ('n', 'haz_fent4', KI), ('n', 'haz_lent1'), ('a', 'haz_lent2', KI), ('p', 'haz_lent3', KI), ('y', 'haz_lent4', KI), ('a', 'haz_jaj')]),
+ 'haz_egy': ('haz', [('y', 'haz_egy1'), ('p', 'haz_egy2'), ('n', 'haz_egy3', KI), ('y', 'haz_fogmosas', KI)]),
+ 'haz_sor': ('haz', [('y', 'haz_s1'), ('a', 'haz_s2'), ('y', 'haz_s3'), ('y', 'haz_k1'), ('a', 'haz_k2'), ('y', 'haz_k3'), ('a', 'haz_k4'), ('y', 'haz_k5'), ('y', 'haz_k6'), ('y', 'haz_k6_d')]),
+ 'haz_film': ('haz', [('n', 'haz_g1'), ('p', 'haz_g2'), ('n', 'haz_g3'), ('p', 'haz_g4'), ('p', 'haz_h3'), ('n', 'haz_h4'), ('a', 'haz_h1'), ('y', 'haz_h2')]),
+ 'haz_hetv': ('haz', [('n', 'haz_hiv1', KI), ('a', 'haz_hiv2', KI), ('n', 'haz_hiv3', KI), ('a', 'haz_hiv4', KI), ('a', 'haz_f1'), ('y', 'haz_f2'), ('a', 'haz_f3'), ('p', 'haz_v1'), ('n', 'haz_v2', HA), ('p', 'haz_v3')]),
+ 'haz_baba': ('haz', [('y', 'haz_b1', KI), ('y', 'szob_haz'), ('y', 'haz_b2'), ('y', 'haz_b2_d', HA), ('y', 'haz_b4', '[softly, tired] '), ('a', 'haz_b5'), ('y', 'haz_b6', HA), ('n', 'haz_b3')]),
+}
+TEREM = {'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
+os.makedirs(F, exist_ok=True)
+munka = [(n, ny) for n in J for ny in ('hu', 'en') if len(sys.argv) < 3 or n.startswith(sys.argv[2])]
+def felvesz(q):
+    n, ny = q; ki = f'{F}{n}_{ny}.mp3'
+    if os.path.exists(ki): return n, ny, 'megvan'
+    inp = [{'text': (s[2] if len(s) > 2 else '') + T[s[1]][ny == 'en'], 'voice_id': HANG[ny][s[0]]} for s in J[n][1]]
+    r = urllib.request.Request('https://api.elevenlabs.io/v1/text-to-dialogue/with-timestamps?output_format=mp3_44100_128', json.dumps({'model_id': 'eleven_v3', 'language_code': ny, 'settings': {'stability': .5}, 'inputs': inp}).encode(), {'xi-api-key': 'kornyezet', 'content-type': 'application/json'})
+    try: v = urllib.request.urlopen(r, timeout=110)
+    except urllib.error.HTTPError as e: return n, ny, e.code, e.read()[:300]
+    kr = v.headers.get('character-cost'); d = json.load(v); open(ki, 'wb').write(base64.b64decode(d['audio_base64']))
+    json.dump([[s['dialogue_input_index'], s['start_time_seconds'], s['end_time_seconds']] for s in d['voice_segments']], open(ki + '.json', 'w'))
+    return n, ny, 'kredit', kr
+def vag(q):
+    n, ny = q; ki = f'{F}{n}_{ny}.mp3'; terem, sor = J[n]
+    if not os.path.exists(ki): return n, ny, 'nincs felvétel'
+    sz = json.load(open(ki + '.json'))
+    def be(m): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', ki] + ([] if m == 1 else ['-af', f'rubberband=pitch={m}:formant=preserved:pitchq=quality']) + ['-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768
+    hang = {m: be(m) for m in {MAG[s[0]] if ny == 'hu' else 1 for s in sor}}; e0 = []
+    ref = {}      # beszélőnként egy hangerő
+    for i, s in enumerate(sor):
+        x = hang[MAG[s[0]] if ny == 'hu' else 1]; ref.setdefault(s[0], []).append(x[int(min(q[1] for q in sz if q[0] == i) * R):int(max(q[2] for q in sz if q[0] == i) * R)])
+    ref = {k: np.sqrt(np.mean(np.concatenate(v)[abs(np.concatenate(v)) > .02] ** 2)) for k, v in ref.items()}
+    for i, s in enumerate(sor):
+        x = hang[MAG[s[0]] if ny == 'hu' else 1]; a, b = min(q[1] for q in sz if q[0] == i), max(q[2] for q in sz if q[0] == i)
+        el = max([q[2] for q in sz if q[0] < i], default=0); ko = min([q[1] for q in sz if q[0] > i], default=len(x) / R)
+        x = x[int(max((el + a) / 2, a - .12) * R):int(min((ko + b) / 2, b + .3) * R)].copy()
+        x = sosfilt(butter(2, [80, 13500], 'band', fs=R, output='sos'), x); x = np.tanh(x / ref[s[0]] * .17) 
+        ir, hz = TEREM[terem]; y = np.concatenate([x, np.zeros(1200)])
+        for ms, v in ir: d = int(ms * R / 1000); y[d:d + len(x)] += sosfilt(butter(1, 3800, fs=R, output='sos'), x) * v
+        y = sosfilt(butter(1, hz, fs=R, output='sos'), y)
+        z = np.flatnonzero(np.sqrt(np.convolve(y ** 2, np.ones(640) / 640, 'same')) > .009); y = y[max(0, z[0] - 900):z[-1] + 3000]
+        y[:300] *= np.linspace(0, 1, 300); y[-1800:] *= np.linspace(1, 0, 1800); y *= min(1, .85 / abs(y).max())
+        nev = s[1]; e0.append(round(len(y) / R, 1))
+        with wave.open(f'hang/sz_{nev}{"_en" if ny == "en" else ""}.wav', 'w') as w: w.setparams((1, 2, R, len(y), 'NONE', '')); w.writeframes((y * 32767).astype('<i2').tobytes())
+    return n, ny, e0
+if __name__ == '__main__':
+    with ThreadPoolExecutor(3) as p:
+        for x in p.map(felvesz if sys.argv[1] == 'felvesz' else vag, munka): print(*x, flush=True)

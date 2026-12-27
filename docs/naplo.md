@@ -2,6 +2,23 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 · Nyugat, antenna, papa képe, anyu tartása, Huntázia a falakon
+
+- **Mit:**
+  - Határ: nagy, kivilágított WIEN-tábla nyíllal, a GRENZE nyila is a menetirányba mutat, nyíl az úton, a túloldalon meleg horizont fenyőkkel és templommal (`tools/nyugat.py`; ugyanaz a kép a címlapon és 1988-ban).
+  - Fenyők helyett keleten jegenye, kopasz akác, bokor, szalmabála (táj a kocsiból, a határ bal oldala); az alkotótábor ablakában lombos fák és nyírfa. Fenyő csak nyugat felé maradt.
+  - Antenna: lendülettel fordul, egérrel húzni lehet, a három jó állás megfogja és ott tartja; nagyobb, jobban látszik a fordulása (`haz.gd` `_antenna`).
+  - Papa: fekete-fehér portré, urna, kalap, szájharmonika, orgona közelről (`tools/papa_kep.py`, `_papahoz`), a falon kicsiben is; a ház záró képe is ez, a harmonika alatt.
+  - Anyu: a babák számával egyre görnyedtebb (`tools/anyu_tartas.py`), a virág a szekrényen elhervad, a végén baba ül az ölében, és annak mondja, hogy maradjon. Szöveg nem magyarázza.
+  - Hang: a konyha magyarul és (a rákérdezés kivételével) angolul, a ház két jelenete (sorozat a kanapén, babák) magyarul újra felvéve, párbeszédként; apu és nagyi itt is a saját hangján szól (`tools/csalad_hang.py`).
+  - Huntázia: P-táblák és rongyos zászló a körúton, koncertplakát az aluljáróban, 20.34-es vonat a kijelzőn, cetli a lépcsőházban, matrica az automatán; a szám egy csukott ablak mögül szól a lépcsőházban (`tools/huntazia.py`).
+  - Terrence UI/UX-es: a párbeszéd a gombról szól, a gép fölött három képernyőterve lóg, a gomb kékje mindháromon más.
+  - A hangok csak akkor töltődnek be, amikor először kellenek (`beall.gd` `hangja`).
+- **Miért:** Virág üzenetei (2026-12-28). A „sisshevrledseg” olvasata: kis levertség.
+- **Nyom:** a dalszöveg Virág száma, a hangfájl adataiból (`huntazia-parkplacc.mp3`, csak olvasva).
+- **Ellenőrzés:** új `tools/majom_robot.gd` véletlenül nyomkod minden jelenetet, és méri az akadást: 60 ms-nál hosszabb képkocka egyikben sincs, beragadás nem volt; teljes lánc 0–9 VÉGIG; antenna nyíllal és húzással mindhárom állásba eljut. Böngészőben az indulás 2–3 mp-ig áll (szoftveres rajzolással mérve), ez a motor indulása, a hangok átírása nem rövidítette.
+- **Nincs kész:** a kulcs havi kerete betelt (20 000). Hátravan: `konyha3` angolul, `haz_rud`, `haz_egy`, `haz_film`, `haz_hetv` mindkét nyelven, `haz_sor` és `haz_baba` angolul (`python3 tools/csalad_hang.py felvesz`, aztán `vag`).
+
 ## 2026-12-28: letölthető demó
 
 **Mit:** windowsos zip készült a mostani állapotból (nincs a repóban). Az export sablonja a Godot 4.8 hivatalos `windows_release_x86_64.exe` fájlja, beágyazás nélkül.

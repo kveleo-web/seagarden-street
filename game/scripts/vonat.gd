@@ -260,9 +260,12 @@ func _peron_elol(r: Rajz) -> void:
 	Iras.rajzol(r, "17.10", Vector2(118, 57), c)
 	Iras.rajzol(r, "Seagarden", Vector2(146, 57), c)
 	Iras.rajzol(r, _tabla.vagany, Vector2(212, 57), c)
+	Iras.rajzol(r, "20.34", Vector2(118, 83), Color("a8762e"))
+	Iras.rajzol(r, "Huntázia", Vector2(146, 83), Color("a8762e"))
+	Iras.rajzol(r, "1", Vector2(212, 83), Color("a8762e"))
 	var s := Beall.t("vo_keses") % _tabla.keses
 	if fposmod(_t, 1.6) < 1.2:
-		Iras.rajzol(r, s, Vector2(118, 74), Color("ff6a62"))
+		Iras.rajzol(r, s, Vector2(118, 69), Color("ff6a62"))
 
 # --- a kocsik ---
 var _allomasi: Array = []

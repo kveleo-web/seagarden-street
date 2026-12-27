@@ -91,6 +91,7 @@
 - `game/scripts/lepcsohaz.gd`: a pesti ház udvara, a lakás előtt (`jatek.gd`, `_este`). Kép: `art/lepcsohaz/` (Pixelwright). A `lepcso_fal_*` hang ugyanaz az ajtón át, a lakásból.
 - `game/tools/krampusz.py`: Krampusz négy képe. `game/tools/baba_hang.py`: a babák zenedoboza (`hang/babak.wav`), saját dallam.
 - `game/scripts/utca.gd` (körúti séta), `rohanas.gd` (aluljáró), `nyel.gd` (lenyelt mondat). Rajz: `game/tools/korut.py` (a betűk: `aluljaro.py`); az aluljáró: Pixelwright `aluljaro_uj`, a peron: `peron_uj`. Hang: `game/tools/varos_hang.py` (utcazaj, villamos, csengő, sziréna), `game/tools/tini_zene.py`, `game/tools/anyu_hang.py felvesz|vag` (a felvétel kreditbe kerül). Fejhallgatós Bluem: `FULES` a `game/tools/figurak.js`-ben.
+- Otthoni beszéd párbeszédként: `game/tools/csalad_hang.py felvesz|vag` (forrás: `tools/forras/csalad/`). Képek: `nyugat.py` (határ, táj, tábor ablaka), `papa_kep.py`, `anyu_tartas.py`, `huntazia.py`; az eredetik a `tools/forras/keptar/`-ban. Véletlen nyomkodó próba: `game/tools/majom_robot.gd`.
 - `game/scripts/levego.gd`, `game/shaders/levego.gdshader`: a jelenet közös levegője (nyugati fény, koromsötét, visszatéréskor szűkebb)
 - `game/tools/to_hang.py`: a nyaraló hangjai és a visszafelé beszélő suttogás
 - `game/tools/forras/radio/`: a rádiós hangjáték

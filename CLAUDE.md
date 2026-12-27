@@ -50,6 +50,8 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - **Ne legyen gyakorlatsor (Virág, 2026-12-27):** gombot tartani csak ott kell, ahol a gombnyomás maga az érzés (lenyelni, visszatartani, levegőt venni). Tea, zuhany, postaláda sima mozdulat. Kevés fajta mozdulat van, és azok térnek vissza más súllyal: az ebédlőben könnyű, a hívásban nehezebb, anyunál hiába tartja. Két ilyen jelenet közé mindig jut egy, ahol csak sétál és hallgatózik. Ha egy ismerős hely megváltozik, azon egy korábbi döntés látszik. Jumpscare nincs.
 - **Súgósorok (Virág, 2026-12-27):** szavak helyett mindig kis pixelikon (`ikonok.gd`), felirat nincs (Virág, 2026-12-28); a lenyelésé áthúzott száj.
 - **A morajlás (Virág, 2026-12-28):** titokzatos, távoli erő, mintha erőmű lenne a település határában, vagy kezdődő migrén. Sosem egyforma, néha elhallgat.
+- **Huntázia (Virág, 2026-12-28):** Virág számának (Huntázia Parkplacc) szövege több helyen visszaköszön: falon, táblán, cetlin, kijelzőn. A világ lehet falloutszerű, csak gagyibb; felirat nem magyarázza.
+- **Fák (Virág, 2026-12-28):** alpesi fenyves csak nyugat felé. Itthon jegenye, akác, nyír, bokor. A fenyők minősége marad a mérce.
 - **Tömeg (Virág, 2026-12-28):** a lift népe a minta (`docs/kepi-irany.md`). A multisok kapucnis pulóverben, kopaszon, fekete garbóban, kockás ingben járnak, a nők bubifrizurával.
 - **Emlékek és iroda (Virág, 2026-12-27):** az emlékekben minimális CRT-csíkozás és ritka rebbenés lehet, feliraton soha. Az irodában vibráló fénycsövek és bántóbb, de mosolygós mondatok. A sötét mód szemcsés szétesése maradjon; háromszög ne legyen.
 - **Angol hangok (Virág, 2026-12-27):** az angol beszéd amerikai, akcentus nélkül, természetes fordulatokkal.

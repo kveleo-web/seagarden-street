@@ -68,12 +68,12 @@ func _ready() -> void:
 	for n in ["hullam", "tucsok", "siraly", "arboc", "suttog", "only4you", "varos", "varos_t", "villamos", "villcseng", "szirena", "nesz_dzseki1", "nesz_dzseki2", "nesz_papir", "nesz_dobol", "nesz_sohaj", "nesz_taska", "betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "agyrugo", "babak", "eroter", "ero_bzz", "ero_brrt", "ero_shh", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj", "anyu_konyha", "anyu_szoba", "feszultseg"] + BESZED + ANYU:
 		if not ResourceLoader.exists("res://hang/%s.wav" % n):      # még nincs felvéve
 			continue
-		_hangok[n] = load("res://hang/%s.wav" % n)
+		_hangok[n] = "res://hang/%s.wav" % n
 	for f in ResourceLoader.list_directory("res://hang"):      # minden kimondott mondat, ami fel van véve; kézi lista nem kell hozzá
 		if f.begins_with("sz_") and f.ends_with(".wav") and not _hangok.has(f.get_basename()):
-			_hangok[f.get_basename()] = load("res://hang/" + f)
+			_hangok[f.get_basename()] = "res://hang/" + f
 	for n in FOSZLANY:
-		_hangok[n] = load("res://hang/%s.ogg" % n)
+		_hangok[n] = "res://hang/%s.ogg" % n
 	for i in 6:
 		var p := AudioStreamPlayer.new()
 		add_child(p)
@@ -82,6 +82,7 @@ func _ready() -> void:
 	_hatter2 = AudioStreamPlayer.new(); add_child(_hatter2)
 	_hangulat_be()
 	alkalmaz()
+	_elore()
 
 # Útmutató (Virág, 2026-12-27: „túl szájbarágós”): egy sor egyszer jelenik meg, aztán csak annak, aki elakadt.
 var tetlen := 0.0      # mióta nem nyomott semmit
@@ -318,10 +319,23 @@ func sotetje(kulcs: String) -> String:
 	return kulcs + "_d" if hangulat == 3 and Sz.T.has(kulcs + "_d") else kulcs
 
 # --- hangok ---
+# a rövid zörejek a címkép alatt, képkockánként egy: játék közben ezekre se kelljen várni
+func _elore() -> void:
+	for n in _hangok.keys():
+		if not n.begins_with("sz_") and _hangok[n] is String and _hangok[n].ends_with(".wav"):
+			await get_tree().process_frame
+			hangja(n)
+
+# minden hang akkor töltődik be, amikor először kell: nyolcszáz egyszerre másodpercekre megállította az indulást (Virág, 2026-12-28: „ahol lefagy”)
+func hangja(nev: String) -> AudioStream:
+	if _hangok[nev] is String:
+		_hangok[nev] = load(_hangok[nev])
+	return _hangok[nev]
+
 func hang(nev: String, db := 0.0, pitch := 1.0) -> void:
 	for p in _egyszeri:
 		if not p.playing:
-			p.stream = _hangok[nev]
+			p.stream = hangja(nev)
 			p.volume_db = db
 			p.pitch_scale = pitch
 			p.play()
@@ -350,7 +364,7 @@ func hurok(hova: Node, nev: String, honnan := 0.0) -> AudioStreamPlayer:
 # egy mondat a jelenet saját lejátszójában; a végén magától eltűnik
 func szol(hova: Node, nev: String, db := -6.0) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
-	p.stream = _hangok[nev]
+	p.stream = hangja(nev)
 	p.volume_db = db
 	hova.add_child(p)
 	p.finished.connect(p.queue_free)
@@ -386,7 +400,7 @@ func foszlany(hova: Node, nev: String, db: float) -> void:
 	await get_tree().create_timer(hossz(n), false).timeout
 
 func hossz(nev: String) -> float:
-	return _hangok[nev].get_length()
+	return hangja(nev).get_length()
 
 var _hatter_tw := {}
 func hatterhang(nev: String, db := -6.0, masodik := false) -> void:

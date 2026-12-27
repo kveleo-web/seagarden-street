@@ -661,6 +661,19 @@ func _rajzat() -> void:
 	await var_(0.8)
 
 func _emlekek(r: Rajz) -> void:
+	# Terrence képernyőtervei a gép fölött: háromszor ugyanaz, a gomb kékje más, és egyre lejjebb csúszik (Virág, 2026-12-28)
+	for i in 3:
+		var x := 16.0 + i * 15.0
+		var y: float = 148.0 + [0.0, 1.0, 0.0][i]
+		r.p(x + 1, y + 1, 12, 19, Color(0.03, 0.08, 0.07, 0.45))
+		r.p(x, y, 12, 19, Color("ece6da"))
+		r.p(x + 1, y + 1, 10, 2, Color("b2b2bc"))
+		r.p(x + 2, y + 5, 8, 4, Color("d0cabc"))
+		r.p(x + 2, y + 10, 6, 1, Color("b8b0a0"))
+		r.p(x + 3, y + 12 + i * 2, 6, 2, Color(["3e6cae", "4a82c4", "2f5a9a"][i]))
+		r.p(x + 4, y - 1, 4, 2, Color("e8c96a"))
+	r.p(38, 159, 5, 1, Color("c23446"))
+	r.p(37, 158, 1, 1, Color("c23446"))
 	if Beall.rajza == 2:
 		_rajzt += r.dt
 		var e := minf(1.0, _rajzt / 1.5) * clampf((14.0 - _rajzt) / 6.0, 0.0, 1.0)

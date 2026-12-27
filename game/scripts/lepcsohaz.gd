@@ -49,6 +49,16 @@ func _ready() -> void:
 	fenyforras([[Vector2(246, 84), 130.0, Color(1.0, 0.85, 0.6, 0.5)], [Vector2(142, 172), 120.0, Color(1.0, 0.85, 0.6, 0.5)], [Vector2(34, 200), 80.0, Color(1.0, 0.8, 0.5, 0.5)]])
 	legkor({"feny": Vector2(246, 90), "sugar": Vector2(300, 190), "sotet": 0.35, "por": 0.0}, 480.0)
 	Beall.hatterhang("eso", -20.0)
+	var dal: AudioStreamOggVorbis = load("res://hang/parkplacc_ablak.ogg")      # valaki fent, csukott ablak mögött ugyanazt hallgatja
+	dal.loop = true
+	var ab := AudioStreamPlayer2D.new()
+	ab.stream = dal
+	ab.position = Vector2(312, 30)
+	ab.volume_db = -11.0
+	ab.max_distance = 420.0
+	ab.attenuation = 1.2
+	add_child(ab)
+	ab.play(randf() * 30.0)
 	_neni = figura("szomszed_a", 284, FENT.y, true)
 	_bacsi = figura("szomszed_b", 252, FENT.y)
 	_fiu = figura("szomszed_fiu", 296, 62, true)
@@ -353,6 +363,12 @@ func _tabla_rajz(r: Rajz) -> void:
 	for i in 40:
 		var a := i / 40.0 * TAU
 		r.p(330 + roundf(cos(a) * 14), 138 + roundf(sin(a) * 13), 1, 1, c)
+	# a harmadik cetli: valaki a közös konyháról és a huzatról (a Huntázia-számból, Virág, 2026-12-28)
+	r.p(276, 190, 116, 36, Color("5a4938"))
+	r.p(274, 188, 116, 36, Color("e8c96a"))
+	r.p(329, 185, 4, 4, Color("4a6ea0"))
+	for n in 3:
+		Iras.rajzol(r, Beall.t("lh_z%d" % (n + 1)), Vector2(281, 192 + n * 10), s)
 	r.p(324, 133, 2, 3, c)
 	r.p(334, 133, 2, 3, c)
 	for i in 11:

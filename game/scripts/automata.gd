@@ -95,6 +95,7 @@ func _draw() -> void:
 	jegy(self, Vector2(130, 164), true)
 	Iras.rajzol(self, Beall.t("am_matr"), Vector2(212, 168), Color("8a8296"))
 	Iras.rajzol(self, Beall.t("am_matr2"), Vector2(212, 180), Color("8a8296"))
+	Iras.rajzol(self, Beall.t("am_kartya"), Vector2(212, 193), Color("c89a4e"))
 	# kiadó
 	draw_rect(Rect2(150, 206, 180, 44), Color("15131c")); draw_rect(Rect2(152, 208, 176, 40), Color("0a0a10"))
 	if _esik >= 0.0:

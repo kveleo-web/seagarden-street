@@ -35,7 +35,7 @@ Nagy, tömör kabátfolt, benne egy árnyékforma, egy fénysík, egy-két redő
 - Később máshol is felbukkanhat ilyen: egy strucc, egy kéregető galamb.
 - Virág régi kedvenc festményeinek hangulata a minta; saját rajzok készülnek, a képeket nem másoljuk.
 
-## Következő: a határátkelőn legyen feltűnő, merre van nyugat (Virág, 2026-12-28)
+## Kész (2026-12-28): a határátkelőn feltűnő, merre van nyugat (Virág, 2026-12-28)
 
 Most egy kis GRENZE tábla mutatja a sötét, esős oldalon. Terv: nagyobb, megvilágított tábla, nyugat felől melegebb fény az úton és az ég alján. A címkép és az autós jelenet együtt változzon; a régi mellé téve kell megnézni.
 
