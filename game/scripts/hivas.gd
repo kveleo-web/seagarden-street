@@ -241,7 +241,9 @@ func _menet() -> void:
 	await _r("hv_5")
 	if Beall.nyelt > 0:      # amit lenyelt, az itt beleegyezés
 		await _r("hv_egy")
-		await var_(2.4)
+		if not await Nyel.fut(self, _ul, "hv_egy_b", 6.0, Vector2(272, 187), 1):
+			await _r("hv_ra")
+		await var_(1.6)
 	await _szun()
 	await _r("hv_6")
 	await _kereses()

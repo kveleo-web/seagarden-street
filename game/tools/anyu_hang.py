@@ -42,5 +42,5 @@ else:
         hatar.append(len(a)); assert len(hatar) == len(k) + 1, (nev, ny, len(hatar), len(k))
         for n, x0, x1 in zip(k, hatar, hatar[1:]):
             x = a[x0:x1]; b = np.flatnonzero(e[x0:x1] > .012); x = x[max(0, b[0] - 1300):b[-1] + 2600].copy(); x[:200] *= np.linspace(0, 1, 200); x[-900:] *= np.linspace(1, 0, 900)
-            with wave.open(f'hang/sz_{n}{"_en" if ny == "en" else ""}.wav', 'w') as w: w.setparams((1, 2, R, len(x), 'NONE', '')); w.writeframes((x / max(1, abs(x).max() / .85) * 32767).astype('<i2').tobytes())
+            with wave.open(f'hang/sz_{dict(szob_mit="szob_mita").get(n, n)}{"_en" if ny == "en" else ""}.wav', 'w') as w: w.setparams((1, 2, R, len(x), 'NONE', '')); w.writeframes((x / max(1, abs(x).max() / .85) * 32767).astype('<i2').tobytes())
         print(nev, ny, [round((y - x) / R, 1) for x, y in zip(hatar, hatar[1:])])

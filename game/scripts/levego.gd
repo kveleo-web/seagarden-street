@@ -28,7 +28,7 @@ func _ready() -> void:
 	_lap.visible = false
 	add_child(_lap)
 	var n: String = j.get_script().resource_path.get_file()
-	_szuk = mini(Beall.jart.get(n, 0), 3) / 3.0
+	_szuk = (mini(Beall.nyelt, 3) / 3.0 if Beall.jart.get(n, 0) > 0 else 0.0)      # csak annak szűkül, aki lenyelte a mondatait
 	Beall.jart[n] = Beall.jart.get(n, 0) + 1
 
 func _process(dt: float) -> void:

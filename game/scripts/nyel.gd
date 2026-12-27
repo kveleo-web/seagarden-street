@@ -15,13 +15,15 @@ var _a := 0.0
 var _tart := false
 var _veg := 0        # 1 lenyelte, 2 kimondta
 var _y := 0.0
+var _nehez := 0      # ugyanaz a mozdulat egyre nehezebb: 0 az ebédlőben, 1 a hívásban, 2 anyunál, ahol már hiába tartja
 
 # igaz, ha lenyelte; ha kimondta, a mondat végét is megvárja
-static func fut(jel: Jelenet, fig: Node2D, kulcs: String, _hossz := 6.0, pont := Vector2.ZERO) -> bool:
+static func fut(jel: Jelenet, fig: Node2D, kulcs: String, _hossz := 6.0, pont := Vector2.ZERO, nehez := 0) -> bool:
 	var n := Nyel.new()
 	n.j = jel
 	n.f = fig
 	n.hol = pont
+	n._nehez = nehez
 	n._sz = Beall.t(kulcs)
 	n._y = fig.position.y
 	jel.ui.add_child(n)
@@ -55,9 +57,11 @@ func _process(dt: float) -> void:
 		return
 	_a = minf(1.0, _a + dt * 4.0)
 	var makacs := mini(Beall.nyelt, 9)
-	if _tart:
+	if _tart and _nehez == 2:
+		_p += dt * 0.09
+	elif _tart:
 		_tartott += dt
-		_p = maxf(0.0, _p - dt * 0.6 / (1.0 + makacs * 0.07))
+		_p = maxf(0.0, _p - dt * [0.6, 0.3][_nehez] / (1.0 + makacs * 0.07))
 	else:
 		_p += dt * 0.19 * (1.0 + makacs * 0.07)
 	f.position.y = _y - roundf(clampf(_p, 0.0, 1.0) * 1.4)      # a mellkasa emelkedik vele

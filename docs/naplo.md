@@ -2,6 +2,18 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27: Ritkítás, nehezedő lenyelés, anyu új hangjai
+
+**Mit:** a tea, a zuhany, a porolás, a postaláda és a jegyautomata megint sima mozdulat. A lenyelésnek súlya van (`Nyel.fut` utolsó paramétere): 0 az ebédlőben és a liftben, 1 a hívásban (`hv_egy_b`), 2 az első látogatáskor anyunál (`ht_k4b`), ahol hiába tartja. A képszél csak annak szűkül visszatéréskor, aki lenyelte a mondatait. A samli látogatásonként távolabb áll a kanapétól, a konyhai és a tévés döntés szerint. Aki elhitte a tévé előtti ítéletet, annak a gyerekkori két mondat visszajön, és egy válasza hiányzik. Anyu hangja: haz_en, szoba_en, oreg hu/en, konyha hu/en, dallas hu/en elkészült.
+
+**Miért:** Virág: „semmiképpen ne legyen gyakorlatsor”.
+
+**Nyom:** `nyel.gd`, `hivas.gd`, `hazateres.gd`, `levego.gd`, `tools/forras/anyu/`.
+
+**Ellenőrzés:** próbajátékosok végigmentek (látogatás, hívás, lépcsőház, lakás, vonat), 88 jelenet és script betölt. A hangok hossza és hangereje mérve, füllel nem ellenőrizve.
+
+**Nyitva:** a koromsötét fokozat mondatai (`sotet` hu/en, kb. 1350 kredit): a kulcs 18 000-es kerete is elfogyott.
+
 ## 2026-12-27: A nyugati fény visszavéve
 
 **Mit:** a `levego.gdshader` világosítása töredékére csökkent; a legvilágosabb és legsötétebb színekhez alig nyúl, az elszürkülés is enyhébb.

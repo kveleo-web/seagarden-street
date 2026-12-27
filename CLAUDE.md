@@ -47,6 +47,8 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - **Egységes stílus (Virág, 2026-12-25):** időről időre végig kell nézni az összes beküldött referenciát, és a játékot ehhez igazítani. A közös szabályok a `docs/kepi-irany.md` elején vannak. Amit Virág Claude rajzaiból hibaként küldött vissza, az nem referencia, csak „így ne” tanulság.
 - **Nyelvi természetesség (Virág, 2026-12-25):** a magyar és a német mondat élő beszéd, a jelenet korának szavaival: a gyerekkori részekben a rendszerváltás körüli fordulatok (ott még nincs „teszter”, csak „kipróbálós”), az irodában a maiak. Egyik mondat a másikból következik, és a félmondatok minden párosításban értelmesek.
 - **Járás (Virág, 2026-12-25):** a figurák lépnek, nem csúsznak: a képkockát a megtett út adja, a talpon lévő láb áll.
+- **Ne legyen gyakorlatsor (Virág, 2026-12-27):** gombot tartani csak ott kell, ahol a gombnyomás maga az érzés (lenyelni, visszatartani, levegőt venni). Tea, zuhany, postaláda sima mozdulat. Kevés fajta mozdulat van, és azok térnek vissza más súllyal: az ebédlőben könnyű, a hívásban nehezebb, anyunál hiába tartja. Két ilyen jelenet közé mindig jut egy, ahol csak sétál és hallgatózik. Ha egy ismerős hely megváltozik, azon egy korábbi döntés látszik. Jumpscare nincs.
+- **Angol hangok (Virág, 2026-12-27):** az angol beszéd amerikai, akcentus nélkül, természetes fordulatokkal.
 - **Mondatok (Virág, 2026-12-25):** félmondatokból választ a játékos, nem szavakból rakosgat.
 - **Változatlanul érvényes:** nincs terapeuta-hang, nincs munkafüzet-döntés, nincs játékgépes csecsebecse és pontszám, nincs funkció a funkció kedvéért, és a felismerhető valódi embereket át kell írni.
 

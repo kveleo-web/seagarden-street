@@ -95,6 +95,10 @@ func _dolga(kulcs: String, szint: int, x: float, r: Rect2, fn: Callable) -> void
 func _fodolog(d: Dictionary) -> bool:
 	return d.get("mit", "") in ["ul", "kapu"]
 
+# látogatásról látogatásra messzebb áll a kanapétól, annál inkább, mennyi mindent hagyott rá másokra; szóba nem hozza senki
+func _samlix() -> float:
+	return SAMLI - _ev * (2.0 + (2.5 if Beall.otthon != "" else 0.0) + (2.5 if Beall.itelet else 0.0))
+
 # --- egy látogatás ---
 func _latogatas() -> void:
 	_volt = {}
@@ -126,7 +130,7 @@ func _latogatas() -> void:
 	if _terr:
 		_terr_be()
 	_dolga("kutya", 0, 84, Rect2(8, 200, 82, 68), _udvarra)
-	_dolga("ul", 1, SAMLI, Rect2(SAMLI - 9, 174, 20, 16), _leulok)
+	_dolga("ul", 1, _samlix(), Rect2(_samlix() - 9, 174, 20, 16), _leulok)
 	_dolga("kep", 1, 112, Rect2(96, 134, 26, 20), _igazit)
 	_nyit = 0.0
 	_dolga("szoba", 1, 226, Rect2(222, 142, 24, 30), _szobanal)
@@ -236,7 +240,7 @@ func _nagyinal() -> void:
 func _leulok() -> void:
 	_ul = true
 	_bl.visible = false
-	_ulo = _leul(KIK[_ev], SAMLI + 4.0, PADLO[1])
+	_ulo = _leul(KIK[_ev], _samlix() + 4.0, PADLO[1])
 	_ulo.z_index = 1
 	sugo("")
 	_kozelit(2.0, Vector2(252, 156))
@@ -253,6 +257,14 @@ func _leulok() -> void:
 		await _szolal("anyu", "ht_c0", 1.6)
 		await _szolal("anyu", "ht_c2", 1.8)
 		_viszi = 2
+		if Beall.itelet:      # ugyanaz a két mondat, mint gyerekkorában; most is a tévéhez beszélnek
+			await var_(1.4)
+			levego.kezi = -0.9
+			await _szolal("anyu", "haz_k3", 1.8)
+			await var_(1.2)
+			await _szolal("apu_", "haz_k4", 1.8)
+			await var_(1.0)
+			levego.kezi = 0.0
 		await _szolal("apu_", "ht_t3", 1.6)
 		await var_(1.6)
 		await _szolal("apu_", "ht_c3" if Beall.allat else "ht_c3b", 2.2)
@@ -267,7 +279,7 @@ func _leulok() -> void:
 	_ulo.queue_free()
 	_ulo = null
 	_bl.visible = true
-	_s = _itt(1, SAMLI - 8.0)
+	_s = _itt(1, _samlix() - 8.0)
 	_bl.position = _hol(_s)[0]
 	allj(_bl)
 	_ul = false
@@ -308,7 +320,10 @@ func _estere() -> void:
 	await get_tree().create_timer(3.0, false).timeout
 	await _szolal("anyu", "ht_b4", 1.2)
 	# kitérni lehet, nemet mondani nem
-	var m: Array = await Mondat.fut(self, _ulo, [["ht_f1", ["ht_f1a", "ht_f1b"]], ["ht_f2", ["ht_f2a", "ht_f2b"]], ["ht_f3", ["ht_f3a"]]], 20.0)
+	var mit: Array = [["ht_f1", ["ht_f1a", "ht_f1b"]], ["ht_f2", ["ht_f2a", "ht_f2b"]], ["ht_f3", ["ht_f3a"]]]
+	if Beall.itelet:      # aki elhitte, amit a tévé előtt mondtak róla, az nem ígér több alkalmat
+		mit.pop_front()
+	var m: Array = await Mondat.fut(self, _ulo, mit, 20.0)
 	if m.size() == 2:
 		await _mondta(m)
 	else:
@@ -361,10 +376,11 @@ func _veszekszenek() -> void:
 		await _mondta(m)
 	await _szolal("anyu" if m.size() == 2 and m[0] == "ht_h2" else "apu_", "ht_k2" if m.size() == 2 and m[0] == "ht_h2" else "ht_k3", 1.5)
 	await _szolal("anyu", "ht_k4", 1.6)
+	await Nyel.fut(self, _ulo, "ht_k4b", 6.0, Vector2.ZERO, 2)
+	await _szolal("apu_", "ht_k5", 1.3)
 	m = await Mondat.fut(self, _ulo, [["ht_j1", ["ht_j1a", "ht_j1b"]], ["ht_j2", ["ht_j2a", "ht_j2b"]]], 20.0)
 	if m.size() == 2:
 		await _mondta(m)
-		await _szolal("apu_", "ht_k5", 1.3)
 	else:
 		await _szolal("apu_", "ht_k6", 1.3)
 	for i in 2:      # lent a járókeret koppan a padlón
@@ -580,10 +596,10 @@ func _kacat_rajz(r: Rajz) -> void:
 		for x in 22:
 			r.draw_texture_rect_region(_haz.texture, Rect2(98 + x, 134 + int(x * 0.24), 1, 15), Rect2(578 + x, 136, 1, 15))
 	# a samli a tévé előtt
-	r.p(SAMLI - 6, 178, 14, 2, Color("9a6a42"))
-	r.p(SAMLI - 6, 180, 14, 1, Color("5a3a26"))
-	r.p(SAMLI - 5, 181, 2, 9, Color("6e4a30"))
-	r.p(SAMLI + 5, 181, 2, 9, Color("6e4a30"))
+	r.p(_samlix() - 6, 178, 14, 2, Color("9a6a42"))
+	r.p(_samlix() - 6, 180, 14, 1, Color("5a3a26"))
+	r.p(_samlix() - 5, 181, 2, 9, Color("6e4a30"))
+	r.p(_samlix() + 5, 181, 2, 9, Color("6e4a30"))
 	if _ev > 0 or _keret:      # a járókeret a fotel mellett
 		for q in [[349, 0], [357, 1]]:
 			for j in 24:

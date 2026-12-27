@@ -349,26 +349,6 @@ func tartva(kulcs: String, ido: float, fn: Callable) -> float:
 	sugo(regi)
 	return u
 
-# Többször kell megnyomni: fn(i) minden ütésnél. Igaz, ha megvolt mind.
-func utve(kulcs: String, n: int, fn: Callable) -> bool:
-	var regi := _sugo_kulcs
-	sugo(kulcs)
-	var i := 0
-	var volt := true
-	var t := 0.0
-	while i < n and t < 1.8:
-		t += get_process_delta_time()
-		var most := _fogja()
-		if most and not volt:
-			i += 1
-			t = 0.0
-			fn.call(i)
-		volt = most
-		await get_tree().process_frame
-	_puffer = null
-	sugo(regi)
-	return i >= n
-
 func demon(s: Sprite2D, no := 1.4, tart := 1.2, vissza := 2.2) -> void:
 	if s.has_meta("tw") and s.get_meta("tw").is_valid():
 		s.get_meta("tw").kill()

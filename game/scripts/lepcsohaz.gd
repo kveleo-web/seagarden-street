@@ -273,14 +273,7 @@ func _kapcsol() -> void:
 func _postalada() -> void:
 	bluem.play("nyul")
 	await var_(0.25)
-	var x := bluem.position.x
-	var u := await tartva("sug_huzza", 1.1, func(u):      # szorul az ajtaja
-		bluem.position.x = x + (1.0 if fposmod(u * 9.0, 1.0) < 0.5 else 0.0))
-	bluem.position.x = x
-	Beall.hang("var_kapu", -16.0, 1.7 if u >= 1.0 else 2.4)
-	if u < 1.0:
-		allj(bluem)
-		return
+	Beall.hang("var_kapu", -16.0, 1.7)
 	if _posta < 3:
 		_posta += 1
 		_lap = 1.0
@@ -301,12 +294,12 @@ func _kukaz() -> void:
 	await var_(0.2)
 	allj(bluem)
 
-func _porol() -> void:      # üti, ameddig bírja; a porból egyre több száll
-	await utve("sug_uti", 7, func(i):
-		bluem.play("nyul")
-		_por = 0.0
-		Beall.hang("dobban", -11.0 + i, 0.95 - i * 0.04))
-	await var_(0.3)
+func _porol() -> void:
+	bluem.play("nyul")
+	await var_(0.25)
+	_por = 0.0
+	Beall.hang("dobban", -8.0, 0.8)
+	await var_(0.5)
 	allj(bluem)
 
 # a hirdetőtábla közelről: a névtelen lap, mellette a tartozók listája

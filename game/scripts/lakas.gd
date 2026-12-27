@@ -388,30 +388,10 @@ func _ablak() -> void:
 	Beall.hang("kattan", -30.0, 0.8)
 	await get_tree().create_timer(0.8, false).timeout
 
-func _tea() -> void:      # tölti, amíg nyomja; a bögre nem szól, mikor elég
+func _tea() -> void:
 	await _nyul(0.4)
 	Beall.hang("kattan", -14.0, 1.1)
-	var h := Beall.hurok(self, "eso")
-	var viz := [0.0]
-	var r_ := Rajz.uj(self, 6, func(r: Rajz):
-		var u: float = viz[0]
-		if u > 0.0 and u < 1.0:
-			r.p(359, 176, 1, 16, Color("c8703a"))
-		r.p(356, 199 - roundf(minf(1.0, u / 0.8) * 6.0), 6, 1, Color("c8703a"))
-		if u > 0.8:      # kifut
-			r.p(350, 200, roundf((u - 0.8) * 90.0), 1, Color("a85a2c"))
-			r.p(352, 200, 1, roundf((u - 0.8) * 60.0), Color("a85a2c")))
-	var u := await tartva("sug_onti", 2.6, func(u):
-		viz[0] = u
-		h.volume_db = -15.0
-		h.pitch_scale = 1.4 + u * 1.2)
-	h.queue_free()
-	if u >= 0.8:
-		Beall.hang("csepp", -8.0, 0.8)
-	if u > 0.35:
-		_teak = 9.0
-	await var_(0.8)
-	r_.queue_free()
+	_teak = 9.0
 
 func _huto_nyit() -> void:
 	bluem.flip_h = false
@@ -431,9 +411,7 @@ var _rajz := 0
 
 func _zuhanyoz() -> void:
 	await _nyul(0.4)
-	_zuhany = true      # addig áll alatta, amíg tartja
-	await tartva("sug_alla", 12.0, func(_u): pass)
-	_zuhany = false
+	_zuhany = not _zuhany
 	Beall.hang("csepp", -12.0, 1.1)
 
 func _fuzer_() -> void:

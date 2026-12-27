@@ -197,11 +197,9 @@ func _automata() -> void:
 	Beall.hang("kattan", -14.0, 0.8)
 	await var_(0.8)
 	allj(bluem)
-	if _volt.get("aut", 0) == 1 and await utve("sug_raver", 5, func(i): bluem.play("nyul"); Beall.hang("dobban", -13.0 + i, 0.8)):
-		Beall.hang("csippan", -12.0, 1.4)      # csak kiesik
+	if _volt.get("aut", 0) == 1:
+		Beall.hang("dobban", -12.0, 1.4)      # csak kiesik
 		await var_(0.5)
-	else:
-		allj(bluem)
 	_volt["aut"] = _volt.get("aut", 0) + 1
 	if _volt["aut"] == 1:
 		await mond(null, "vo_aut", {"hol": Vector2(90, 140), "auto": 1.6})
