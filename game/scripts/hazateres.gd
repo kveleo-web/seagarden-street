@@ -3,7 +3,7 @@ extends "res://scripts/haz.gd"
 # Onnantól telik a ház: gyűlnek a babák és a piaci holmik, a házban, az udvaron és a nyitott fészerben; a két szülő öregszik.
 # Látogatások: 30 (nagyi járókerettel; Krampusz; egész hétvége), 37 (nagyi már nincs; egy nap), 41 (Dorka; egy-két óra). Az okot szöveg nem mondja ki.
 
-const KIK := ["bluem_30", "bluem_37", "bluem_felnott"]
+const KIK := ["bluem_30", "bluem_37", "bluem_samli"]
 const FIGURA := ["bluem_30", "bluem_37", "felnott"]
 # [melyik, x közép, talp]: ebben a sorrendben gyűlnek
 const HOLMI := [[4, 468, 264], [13, 443, 264], [12, 443, 240],

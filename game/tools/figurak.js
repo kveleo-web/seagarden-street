@@ -67,11 +67,13 @@ ALAK.nagyi_nyar_ul.n = R('bkabat', 0, 1, 2, 3);      // ülve hosszú, sötét s
 ALAK.papa_nyar_ul.haj = 'fiu'; ALAK.papa_nyar_ul.sap = 0;      // bent nincs rajta kalap
 ALAK.bluem_kamasz = { ...ALAK.bluem_felnott, h: ['4e3e2e', '6e5c3c', ...R('khaj', 0, 1)], k: R('viz', 2, 3, 4, 5), v: 10.6, d: 9, c_: 11.4, mag: .95 };
 ALAK.bluem_tini = { ...ALAK.bluem_kamasz, haj: 'tupir', k: R('kruha', 0, 1, 2, 3), v: 12.4, c_: 13.4, alja: 29, cipzar: 0, gomb: 1, pattanas: 1, gorny: 2, mag: .97 };      // tizennégy: tupírozott frufru, apu kockás inge, pattanások (Virág, 2026-12-27)
+Object.assign(ALAK.bluem_ovis_ul, { ules: 18, comb: 12.5 });      // a samlin: gyerekláb, nem felnőtt székhez
 ALAK.bluem_kamasz_ul = { ...ALAK.bluem_kamasz, ul: 1 };
 // évtizedekkel később, otthon (scripts/hazateres.gd): Bluem 30, 37 és 41 évesen, az idősödő szülők, nagyi járókerettel
 ALAK.bluem_30 = { ...ALAK.bluem_felnott, h: ['16121a', '1e1a22', '2a2630', '3e3a4a'], k: R('kruha', 0, 0, 1, 2) };
 ALAK.bluem_37 = { ...ALAK.bluem_felnott, h: ['2e1610', '4a2218', '6a3220', '8a4a2c'], k: R('lsky', 0, 1, 2, 3) };
-for (const n of ['bluem_30', 'bluem_37', 'bluem_felnott']) ALAK[n + '_ul'] = { ...ALAK[n], ul: 1 };
+ALAK.bluem_felnott_ul = { ...ALAK.bluem_felnott, ul: 1 };
+for (const [n, m] of [['bluem_30', 'bluem_30'], ['bluem_37', 'bluem_37'], ['bluem_samli', 'bluem_felnott']]) ALAK[n + '_ul'] = { ...ALAK[m], ul: 1, ules: 19.5, terd: 5, comb: 16 };      // alacsony samli: a térd magasabban, mint a csípő
 ALAK.anyu_oreg_ul = { ...ALAK.anyu_ul, h: SZURKE, k: R('am', 0, 1, 2, 3), gorny: 4.5, mag: .95, has: 1.6, v: 12.4, d: 12 };
 ALAK.apu_oreg = { ...ALAK.apu_nyar, h: SZURKE, k: R('ut', 0, 0, 1, 2), rov: 0, gorny: 4.6, mag: .99, has: 3, d: 13.6 };
 ALAK.apu_dzseki = { ...ALAK.apu_nyar, k: R('ut', 0, 0, 1, 2), rov: 0, gorny: 1.6, has: 1.5 };
@@ -114,7 +116,7 @@ function kep(A, F) {
   const by = -(A.gugg || 0) + (A.ul ? 0 : walk ? -.7 + 1.1 * Math.cos(4 * PI * (p - .3)) * (kid ? .7 : 1) : (F == 17 ? -.8 : 0) - (A.rogy || 0) - (kid || A.dem || A.rogy ? 0 : .7));      // állva a térd nincs kifeszítve
   // a hajlott hát a csípőtől fölfelé előre viszi a testet
   const g = (A.gorny || 0) * (kid ? .6 : 1) + (walk ? .8 : 0), dol = h => { const q = Math.max(0, h - m.hip) / (m.all - m.hip); return g * Math.pow(q, 1.5); };
-  const hipY = A.ul ? 27 : 0, SX = A.ul ? -4 : 0;                       // ülve a csípő lejjebb és hátrébb van
+  const hipY = A.ul ? A.ules || 27 : 0, SX = A.ul ? -4 : 0;                       // ülve a csípő lejjebb és hátrébb van
   const H = h => (h > m.hip ? m.hip + (h - m.hip) * M : h * M) + by - (A.ul ? m.hip * M - hipY : 0);
   const P = ([x, h]) => [CX + (x + dol(h) + SX) * s, TALP + .45 - H(h) * s];     // testpont → képpont
   const L = ([x, h]) => [CX + x * s, TALP + .45 - h * s];                        // talajhoz mért pont
@@ -170,7 +172,7 @@ function kep(A, F) {
   const labak = [];
   const leg = (q, far) => {
     const cs = (far ? 1 : -1) * (kid ? 1.5 : 2.2), bk = m.boka; let J, ang = 0;
-    if (A.ul) J = [[SX + cs * .4, hipY + .5], [SX + 17, hipY + 1.5], [SX + 17.5 + (far ? 2 : 0), bk]];
+    if (A.ul) J = [[SX + cs * .4, hipY + .5], [SX + (A.comb || 17), hipY + (A.terd || 1.5)], [SX + (A.comb || 17) + .5 + (far ? 2 : 0), bk]];
     else { const f = walk ? labk(q) : [cs * (kid ? 1.35 : A.dem ? 1.15 : 1.5) * ter, 0, 0]; ang = f[2]; J = ik(cs, m.hip * M + by, cs * (walk ? .5 : 1) + f[0], bk + f[1], m.th * M, m.sha * M); }
     labak.push(J);
     const n = A.n, C = far ? [n[0], n[0], n[1]] : [n[1], n[2], n[3]], Q = J.map(L), [ax, ay] = Q[2], c = Math.cos(ang), z = Math.sin(ang), B = far ? [A.c[0], A.c[0], A.c[1]] : A.c;
