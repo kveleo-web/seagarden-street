@@ -1,6 +1,6 @@
 """A Huntázia Parkplacc szövege a világ falain (Virág, 2026-12-28: „több helyen köszönjön vissza”, gagyi, de okés utóvilág).
 Hivatalos tábla, firka, koncertplakát, cetli: mindig valami hétköznapi felületen, magyarázat nélkül. Az eredetiből dolgozik: python3 tools/huntazia.py"""
-import re, unicodedata
+import re, math, unicodedata
 from PIL import Image, ImageDraw
 F = 'tools/forras/keptar/'; C = lambda h: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 G = {k: v.split('/') for k, v in re.findall(r'"(.)": "([#./]+)"', open('scripts/betuk.gd').read())}
@@ -42,6 +42,18 @@ def utca():
             if j > 17 and (k * 7 + j) % 5 == 0: continue
             c = ('8e3a44', 'a8a4a2', '4a6a4e')[min(2, k // 6)]; c = c if (k + j // 9) % 5 else {'8e3a44': '6a2a34', 'a8a4a2': '86828a', '4a6a4e': '38523e'}[c]
             im.putpixel((X + k, 95 + u), C(c))
+    # „FOGVA TART A LÉ” (Virág kedvenc sora): lekopott, falra festett üdítőreklám, a megálló fölött
+    X, Y = 1660, 13; f = Image.new('RGBA', im.size); g = ImageDraw.Draw(f); s = 'FOGVA TART A LÉ';
+    e = Image.new('RGB', (szel(s) + 2, 14)); ir(e, s, 0, 4, 'ffffff'); e = e.resize((e.width * 2, 28), 0).convert('L'); g.rectangle([X, Y, X + 222, Y + 31], C('b8863a') + (255,)); g.rectangle([X + 2, Y + 2, X + 220, Y + 29], outline=C('d8b468') + (255,))
+    f.paste(Image.new('RGBA', e.size, C('5e2430') + (255,)), (X + 9, Y + 1), e); [f.paste(Image.new('RGBA', e.size, C('f0dca6') + (255,)), (X + q, Y), e) for q in (7, 8)]
+    bx = X + 194      # a dobozos lé, szívószállal, alul kicsordul
+    g.polygon([(bx, Y + 9), (bx + 14, Y + 9), (bx + 14, Y + 27), (bx, Y + 27)], C('c4502e') + (255,)); g.rectangle([bx + 11, Y + 9, bx + 14, Y + 27], C('8e3424') + (255,)); g.rectangle([bx, Y + 14, bx + 10, Y + 20], C('f0dca6') + (255,)); g.ellipse([bx + 2, Y + 14, bx + 8, Y + 20], C('d8782e') + (255,))
+    g.line([(bx + 4, Y + 9), (bx + 6, Y + 4), (bx + 11, Y + 4)], C('f0dca6') + (255,)); g.line([(bx + 6, Y + 28), (bx + 6, Y + 38)], C('d8782e') + (255,)); g.line([(bx + 9, Y + 28), (bx + 9, Y + 33)], C('d8782e') + (255,))
+    for x in range(X, X + 223):      # kopás: ahol lepergett, kilátszik a fal, és az éjszaka rajta ül
+        for y in range(Y, Y + 40):
+            r, gg, b, a = f.getpixel((x, y)); kop = math.sin(x * .13 + y * .31) + math.sin(x * .047 - y * .22) + math.sin(x * .29) * .5
+            if not a or (kop > 1.75 if (r, gg, b) != C('f0dca6') else kop > 2.2) or (kop > 1.4 and (x + y) % 2 and (r, gg, b) != C('f0dca6')): continue
+            w = im.getpixel((x, y)); t = .8; im.putpixel((x, y), tuple(int(p * t + q * (1 - t)) for p, q in zip((r, gg, b), w)))
     # cetli a kapun
     d.rectangle([410, 146, 424, 162], C('ecdeb8')); [d.line([(412, y), (412 + w, y)], C('5a4938')) for y, w in ((149, 9), (152, 10), (155, 7), (158, 10))]
     return im

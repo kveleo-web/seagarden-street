@@ -366,6 +366,12 @@ func _uj(nev: String) -> Node:
 
 func _vege() -> void:
 	_fut = false
+	var kp := Koszono.new()      # képeslap: köszönet, alatta a refrén
+	_szin.add_child(kp)
+	await _vilagosit(1.6)
+	await kp.vege
+	await _sotetit(1.2)
+	kp.queue_free()
 	var v := Node2D.new()
 	v.draw.connect(func():
 		v.draw_rect(Rect2(0, 0, 480, 270), Color(0.03, 0.03, 0.05))
