@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – ElevenLabs bekötve, hangpróbák
+- **Mit:** `tools/beszed.py` beszédet készít az ElevenLabsszel, `tools/allomas_hang.py` pályaudvari hangszórót és visszhangot tesz rá, a `tools/vizallas_hang.py` más felvétellel is fut. Próbák: a vízállásjelentés Andris hangján, az első vonatos bemondás Matilda, Alice és Andris hangján. A játékba még egyik sem került be, Virág választ.
+- **Miért:** Virág összekötötte a fiókját; „Mehet a próba”.
+- **Nyom:** a kulcs a felhős környezetben van, a repóban nincs. Magyarhoz az `eleven_v3` modell kell; egyszerre legfeljebb három kérés mehet.
+- **Ellenőrzés:** beszédfelismerővel visszaírattam: a nyolc sor recsegéssel együtt is szó szerint érthető.
+
 ## 2026-12-27 – Szól a vízállásjelentés; az irodában nincs személyes tárgy
 - **Mit:** Az autó és a konyha rádiójában Virág felvétele szól, régi kazettás-rádiós hanggal: szűk kis hangszóró, nyávogó szalag, rövid kiesések, sistergés, búgás, recsegés, halk fütty. A felirat a kimondott sorral együtt vált. Az irodából kikerült Argosz fényképe, a patkó és a tengerpartos kép; a kép helyén céges asztalrend-lap van. A fénykép és a patkó Bluem lakásának falán lóg, ha megszerezte.
 - **Miért:** Virág: „ne pusztán tedd be, hanem pls tegyél rá old cassette band noiseokat vagy recsegést”; „Bluem sosem perszonalizálja az office space-ét”.

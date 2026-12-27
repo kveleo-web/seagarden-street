@@ -1,10 +1,12 @@
 # A vízállásjelentés az autórádióban: Virág felvétele (tools/forras/vizallas.mp3, ElevenLabs-hang) régi kazettán és gyenge adáson át.
-# Kell hozzá ffmpeg. Kimenet: hang/vizallas.wav, körbeér.  A sorok kezdete a scripts/radio.gd KEZD listájában van.
-import subprocess, wave, os, numpy as np
+# Más felvétellel: python3 tools/vizallas_hang.py <forrás.mp3> <kimenet.wav>. Kell hozzá ffmpeg. Kimenet: hang/vizallas.wav, körbeér.  A sorok kezdete a scripts/radio.gd KEZD listájában van.
+import subprocess, sys, wave, os, numpy as np
 from scipy.signal import butter, sosfilt, sosfiltfilt
 R = 22050; r = np.random.default_rng(12)
 ELO, UTO = 1.4, 4.2      # ennyi puszta sistergés előtte és utána
 m = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'forras', 'vizallas.mp3')
+ki = 'hang/vizallas.wav'
+if len(sys.argv) > 2: m, ki = sys.argv[1:3]
 a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', m, '-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768
 a = np.concatenate([np.zeros(int(ELO * R)), a, np.zeros(int(UTO * R))]); n = len(a); t = np.arange(n) / R; T = n / R
 def sav(x, lo, hi, k=2): return sosfilt(butter(k, [lo, hi], 'band', fs=R, output='sos'), x)
@@ -37,7 +39,7 @@ y = 0.42 * x + sz + bug + rec + fut
 # keresgélés az elején: a hang a sistergésből úszik elő; a kör vége az elejére simul
 k = int(0.25 * R); g = np.linspace(0, 1, k); y[:k] = y[:k] * g + y[-k:] * (1 - g); y = y[:-k]
 y = np.tanh(y * 1.25); y *= 0.8 / abs(y).max()
-with wave.open('hang/vizallas.wav', 'w') as w:
+with wave.open(ki, 'w') as w:
     w.setparams((1, 2, R, len(y), 'NONE', '')); w.writeframes((y * 32767).astype('<i2').tobytes())
 def db(v): return 20 * np.log10(np.sqrt(np.mean(v ** 2)))
 c = lambda p, q: y[int((ELO + p) * R):int((ELO + q) * R)]
