@@ -13,6 +13,35 @@ var _lap: ColorRect
 var _hang: AudioStreamPlayer
 var _fesz: AudioStreamPlayer      # nagyfeszültség: ami tompán feszíti a fejét (tools/feszultseg_hang.py)
 
+# A morajlás él (Virág, 2026-12-28: „titokzatos, távoli erő”): hullámokban jön, néha egészen elhallgat, és sosem ugyanúgy.
+# Időnként búg egyet, megreccsen, és sistergésbe fullad (tools/eroter_hang.py).
+var _hullam := 0.4
+var _hcel := 1.0
+var _hido := 4.0
+var _mely := 1.0
+var _esemeny := 5.0
+var _lanc: Array = []
+func _morajlik(dt: float) -> void:
+	_hido -= dt
+	if _hido < 0.0:
+		_hido = randf_range(3.0, 11.0)
+		_hcel = 0.0 if randf() < 0.22 else randf_range(0.35, 1.25)      # van, hogy egyszerűen nincs ott
+		_mely = randf_range(0.8, 1.06)
+	_hullam = move_toward(_hullam, _hcel, dt * 0.22)
+	_hang.pitch_scale = move_toward(_hang.pitch_scale, _mely, dt * 0.025)
+	_esemeny -= dt
+	if _esemeny > 0.0 or ero < 0.25:
+		return
+	if _lanc.is_empty():
+		_lanc = [["bzz", "shh"], ["brrt"], ["bzz", "brrt", "shh"], ["shh"], ["brrt", "bzz"], ["bzz"]].pick_random().duplicate()
+	var e: String = _lanc.pop_front()
+	var tavol := randf_range(0.0, 7.0)      # hol közelebbről, hol messziről
+	Beall.hang("ero_" + e, linear_to_db(maxf(0.001, minf(ero, 1.8) * minf(Beall.nyomas(), 1.8))) - {"bzz": 17.0, "brrt": 19.0, "shh": 20.0}[e] - tavol, randf_range(0.82, 1.1))
+	if _lanc.is_empty():
+		_esemeny = randf_range(7.0, 21.0)
+	else:
+		_esemeny = {"bzz": 2.3, "brrt": 0.7, "shh": 3.0}[e] * randf_range(0.8, 1.3)
+
 func _ready() -> void:
 	layer = 5      # a jelenet fölött, a feliratok (10) alatt
 	_lap = ColorRect.new()
@@ -54,8 +83,9 @@ func _process(dt: float) -> void:
 		_hang.play()
 		_fesz.play()
 	var ny := Beall.nyomas()      # a hangulat beállítása
-	_hang.volume_db = linear_to_db(maxf(0.0001, ero * minf(ny, 1.8))) + HANG
-	_fesz.volume_db = linear_to_db(maxf(0.0001, pow(minf(ero, 2.4) / 1.6, 1.4) * minf(ny, 1.8))) - 13.0      # későn jön, és akkor nagyon
+	_morajlik(dt)
+	_hang.volume_db = linear_to_db(maxf(0.0001, ero * _hullam * minf(ny, 1.8))) + HANG
+	_fesz.volume_db = linear_to_db(maxf(0.0001, pow(minf(ero, 2.4) / 1.6, 1.4) * (0.35 + 0.65 * _hullam) * minf(ny, 1.8))) - 13.0      # későn jön, és akkor nagyon
 	_fesz.pitch_scale = 0.94 + 0.05 * minf(ero, 2.4)
 	_t += dt
 	_kov -= dt

@@ -48,7 +48,9 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - **Nyelvi természetesség (Virág, 2026-12-25):** a magyar és a német mondat élő beszéd, a jelenet korának szavaival: a gyerekkori részekben a rendszerváltás körüli fordulatok (ott még nincs „teszter”, csak „kipróbálós”), az irodában a maiak. Egyik mondat a másikból következik, és a félmondatok minden párosításban értelmesek.
 - **Járás (Virág, 2026-12-25):** a figurák lépnek, nem csúsznak: a képkockát a megtett út adja, a talpon lévő láb áll.
 - **Ne legyen gyakorlatsor (Virág, 2026-12-27):** gombot tartani csak ott kell, ahol a gombnyomás maga az érzés (lenyelni, visszatartani, levegőt venni). Tea, zuhany, postaláda sima mozdulat. Kevés fajta mozdulat van, és azok térnek vissza más súllyal: az ebédlőben könnyű, a hívásban nehezebb, anyunál hiába tartja. Két ilyen jelenet közé mindig jut egy, ahol csak sétál és hallgatózik. Ha egy ismerős hely megváltozik, azon egy korábbi döntés látszik. Jumpscare nincs.
-- **Súgósorok (Virág, 2026-12-27):** szavak helyett kis pixelikon (`ikonok.gd`), ahol az magában érthető.
+- **Súgósorok (Virág, 2026-12-27):** szavak helyett mindig kis pixelikon (`ikonok.gd`), felirat nincs (Virág, 2026-12-28); a lenyelésé áthúzott száj.
+- **A morajlás (Virág, 2026-12-28):** titokzatos, távoli erő, mintha erőmű lenne a település határában, vagy kezdődő migrén. Sosem egyforma, néha elhallgat.
+- **Tömeg (Virág, 2026-12-28):** a lift népe a minta (`docs/kepi-irany.md`). A multisok kapucnis pulóverben, kopaszon, fekete garbóban, kockás ingben járnak, a nők bubifrizurával.
 - **Emlékek és iroda (Virág, 2026-12-27):** az emlékekben minimális CRT-csíkozás és ritka rebbenés lehet, feliraton soha. Az irodában vibráló fénycsövek és bántóbb, de mosolygós mondatok. A sötét mód szemcsés szétesése maradjon; háromszög ne legyen.
 - **Angol hangok (Virág, 2026-12-27):** az angol beszéd amerikai, akcentus nélkül, természetes fordulatokkal.
 - **Mondatok (Virág, 2026-12-25):** félmondatokból választ a játékos, nem szavakból rakosgat.

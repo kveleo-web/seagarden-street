@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2fhye17wyolx"
-path="res://.godot/imported/lift.png-8f63362b1b578c274b30bf48a7bf0fe8.ctex"
+uid="uid://dktqyssg0dqki"
+path="res://.godot/imported/liftes_hatas.png-53eaa3c55a9be8e1f577d685e1d251f5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/intermezzo/lift.png"
-dest_files=["res://.godot/imported/lift.png-8f63362b1b578c274b30bf48a7bf0fe8.ctex"]
+source_file="res://art/intermezzo/liftes_hatas.png"
+dest_files=["res://.godot/imported/liftes_hatas.png-53eaa3c55a9be8e1f577d685e1d251f5.ctex"]
 
 [params]
 

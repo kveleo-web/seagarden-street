@@ -2,6 +2,18 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28: a lift népe, a morajlás
+
+**Mit:**
+- Új liftes figurák: nagy, tömör, festői foltok, lehajtott vagy elfordított fejek. Multis típusok: kapucnis pulóver, kopasz fej, fekete garbó, pocakra feszülő kockás ing, a nőkön hátul rövid, elöl hosszú, melírozott haj. A tükörben ugyanők látszanak, a gömbfejek eltűntek. A jelenet rögtön a közeli képpel nyit.
+- A morajlás hullámokban jön, néha elhallgat, a mélysége változik, és rendszertelenül búg, reccsen, sistergésbe fullad.
+
+**Miért:** Virág: „a figurák nem elég artsy-jellegtelen creepyk”, „kikerekedett gömbfejek vannak”; „mintha egy erőmű lenne a település határában, vagy kezdődő migrén”. Az új képre: „ez a festőiség elég király, máshol is lehet rá példa”.
+
+**Nyom:** `tools/liftesek.py`, `lift.gd`, `eroter.gd` (`_morajlik`), `tools/eroter_hang.py`.
+
+**Ellenőrzés:** a régi mellé téve megnézve; a lift, az ebédlő és a hívás végigfut. A morajlást füllel nem ellenőrizte senki.
+
 ## 2026-12-28: mentés a hosszú jeleneteken belül, ikonok a súgófeliratok helyett
 
 **Mit:**

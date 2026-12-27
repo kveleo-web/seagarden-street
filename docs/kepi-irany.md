@@ -25,6 +25,16 @@ Miből készült: Virág külső referenciáiból, meg abból, amit a játékban
 
 **Időről időre** (új jelenet előtt, és ha sok új kép gyűlt össze) az összes referenciát újra végig kell nézni egy lapon, mellé tenni a játék jeleneteit, és ami kilóg, azt igazítani.
 
+## Minta: a lift népe (Virág, 2026-12-28: „ez a festőiség elég király, máshol is lehet rá példa”)
+
+Nagy, tömör kabátfolt, benne egy árnyékforma, egy fénysík, egy-két redő. A fej kicsi, lehajtva vagy elfordulva, állkapoccsal és tarkóval, sosem gömb. Mindenkinek más a tömege és a tartása, és egymást takarják, nem egyforma távolságra állnak. Így készül: `game/tools/liftesek.py`. Sorra vehető vele: folyosó, ebédlő, ahol még egyforma figurák állnak.
+
+## Később: állatok a tömegben (Virág, 2026-12-28; még nem épül)
+
+- Krokodilok és zsiráfok a vasúti aluljáróban, a hétfői tömegben. Senki nem nézi meg őket, szöveg nem említi őket.
+- Később máshol is felbukkanhat ilyen: egy strucc, egy kéregető galamb.
+- Virág régi kedvenc festményeinek hangulata a minta; saját rajzok készülnek, a képeket nem másoljuk.
+
 ## Amit minden jelenetnél ellenőrzünk
 
 1. **Egy fényforrás** (lámpa, tűz, ablak, cégér). Ami messze van tőle, sötét, de nem üres.
