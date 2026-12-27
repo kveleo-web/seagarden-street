@@ -117,9 +117,30 @@ func _huto() -> void:
 	await _kozelrol("res://art/fejezet1/prospektus.png")
 	bluem.flip_h = true
 	await mond(bluem, "h_puszta1")
+	elenged()
+	bluem.set_meta("buborek_x", 34.0)
+	_odafordul()
 	demon(arnyek)
 	await mond(anyu, "h_puszta2")
-	await var_(1.1)
+	# Bluem felelhet, de mindegyikre van egy mondat; a „majd meglátjuk” után már csak a csap folyik
+	var m := await Mondat.fut(self, bluem, [
+		["hp_e1", ["hp_lovak", "hp_lanyok"]],
+		["hp_e2", ["hp_milyen", "hp_sose"]],
+		["hp_e3", ["hp_nemtetszik", "hp_messze"]],
+	], 18.0, [[9.0, anyu, "hp_na", -1]])
+	if m.size() == 2:
+		await _mondja(m)
+		await var_(0.3)
+		await mond(anyu, str(m[1]).replace("hp_", "hp_v_"))
+	else:
+		await mond(anyu, "hp_v_semmi")
+	await var_(0.5)
+	await mond(anyu, "hp_majd")
+	_mosogat()
+	await var_(0.9)
+	await mond(bluem, "hp_mikor")
+	await var_(1.8)
+	iranyit(bluem, 184, 432, 50)
 
 # A német karácsonyi szakácskönyv: csak nézi.
 func _konyv() -> void:

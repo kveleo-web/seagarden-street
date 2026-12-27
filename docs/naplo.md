@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – A hűtő előtt Bluem felelhet
+- **Mit:** Az „Érdekelne ez téged egyáltalán?” után Bluem két félmondatból válaszol (hat változat), anyunak mindegyikre van egy mondata. Aztán „Majd meglátjuk.”, visszafordul a mosogatáshoz, és Bluem kérdésére („Az mikor lesz?”) már csak a csap folyik.
+- **Miért:** Virág: „itt is legyen vmi párbeszéd, ha már”.
+- **Nyom:** `otthon.gd` (`_huto`), `szovegek.gd` (`hp_…`). A mondatok Claude vázlatai.
+- **Ellenőrzés:** betöltési próba, robot mind a hat válasszal és a hallgatással, böngészős képek.
+
 ## 2026-12-27 – Íves autóablakok, a tárgyak saját fénye
 - **Mit:** Az autó oldalablakának és a két első kis oldalablaknak a sarka folyamatos ív, a kárpit széle és az első ülés válla is. Az aktiválható dolgok körül nincs többé udvar vagy keret: maga a tárgy melegszik fel enyhén, rajta az egérrel jobban. A fehér fénypont maradt.
 - **Miért:** Virág: „az ilyen szélek lehetnének majd szép seamlessly ívesek”; „az aura lehet kisebb”, „kevéssé keretszerű, inkább maguk a spriteok kapjanak egy enyhe fényt”.
