@@ -87,20 +87,21 @@ if __name__ == '__main__':
     KOZEL = (-.3, -.6)
     # a 8. sor („Vagy keressen mást”) kimarad: ne a férfi mondja ki előbb, amit a nő fog
     d = sorai('duo2', None, {6: 42.66, 8: 46.21}); d[1] = sorai('apgar')[0]; d.pop(7); beszelgetes('duo_hu', d, KOZEL, (0, 0), (3, 9, 11))
-    d = sorai('duo_en', None, {6: 44.52, 8: 49.82}); d.pop(7); beszelgetes('duo_en', d, KOZEL, (0, 0), (3, 9, 11))
+    d = sorai('duo_en'); d.pop(7); beszelgetes('duo_en', d, KOZEL, (0, 0), (3, 9, 11))
     beszelgetes('alfredo_hu', sorai('otven') + sorai('duo3', range(1, 12)) + sorai('zsolti2'), KOZEL, (0, 0), (3, 6, 11, 16, 24))
     beszelgetes('alfredo_en', sorai('duo3_en_uj', range(0, 12)) + sorai('zsolti2_en'), KOZEL, (0, 0), (3, 6, 11, 16, 24))
     for ny, v in (('hu', ''), ('en', '_en')):
         beszelgetes('lift_' + ny, sorai('duo4' + v), (.45, -.5), (.12, .12)); beszelgetes('koltozes_' + ny, sorai('telepules' + v), (-.7, .65), (.3, .3))
-        beszelgetes('folyoso_' + ny, sorai('szerver' + v, None, {3: 11.9 if v else 9.22}), (-.5, -.35), (.2, .5))      # elmaradnak mögötte
+        beszelgetes('folyoso_' + ny, sorai('szerver' + v, None, {} if v else {3: 9.22}), (-.5, -.35), (.2, .5))      # elmaradnak mögötte
         beszelgetes('lap_' + ny, sorai('lap' + v), (-.6, -.3), (.22, .22)); beszelgetes('taps_' + ny, tapsolos(v), (.35, .65), (.25, .25))      # a paraván mögött; a sarok mögött
     # a vonaton két néni: a mondataik kezdete a vonat.gd-be megy, mert aki beszél, az mozdul
-    sk = {ny: beszelgetes('vonat_' + ny, [(w, melyebb(x, .86) if w == 'B' else x, c) for w, x, c in sorai('vonat' + v)], (-.3, .1), (.1, .1)) for ny, v in (('hu', ''), ('en', '_en'))}
+    sk = {ny: beszelgetes('vonat_' + ny, [(w, melyebb(x, .86) if w == 'B' and not v else x, c) for w, x, c in sorai('vonat' + v)], (-.3, .1), (.1, .1)) for ny, v in (('hu', ''), ('en', '_en'))}
     s = open('scripts/vonat.gd').read(); i = s.index('const SOROK'); open('scripts/vonat.gd', 'w').write(s[:i] + 'const SOROK := ' + json.dumps(sk) + s[s.index('\n', i):])
     # a pesti ház gangján két szomszéd (lepcsohaz.gd): ugyanígy, a sorok kezdetével, mert onnan folytatják, ahol abbahagyták
     sk = {ny: beszelgetes('lepcso_' + ny, sorai('lepcso' + v), (.12, -.15), (.14, .14)) for ny, v in (('hu', ''), ('en', '_en'))}
     for ny in sk: subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'hang/lepcso_{ny}.ogg', '-af', 'lowpass=f=620:p=2,lowpass=f=1100,volume=1.7', '-ac', '1', '-c:a', 'libvorbis', '-q:a', '2', f'hang/lepcso_fal_{ny}.ogg'], check=True)      # ugyanaz az ajtón át, a lakásból
     s = open('scripts/lepcsohaz.gd').read(); i = s.index('const SOROK'); open('scripts/lepcsohaz.gd', 'w').write(s[:i] + 'const SOROK := ' + json.dumps(sk) + s[s.index('\n', i):])
+    for ny, v in (('hu', ''), ('en', '_en')): beszelgetes('harmadik_' + ny, sorai('../radio/harmadik' + v), (0, 0), (.16, .16))      # hangjáték a rádióból (hangolo.gd)
     # egyetlen taps, kis helyiségben
     t = np.arange(int(.35 * R)) / R; x = sav(r.normal(size=len(t)), 700, 3200, 2) * np.exp(-t * 55) + .5 * sav(r.normal(size=len(t)), 400, 1500, 2) * np.exp(-((t - .006) / .004) ** 2); ki('taps', x, .2)
 # ebédlői moraj: sok mondat egyszerre, távolról, rajta evőeszköz

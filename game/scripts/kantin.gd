@@ -158,15 +158,15 @@ var _hallva := 0.0      # mennyi hangzott el a szomszéd asztal beszélgetéséb
 var _csend := false
 var _beszel: Array = []
 func _hangos() -> float:      # falatról falatra közelebb
-	return lerpf(-9.0, -3.0, _falat / 5.0) + (1.5 if Beall.hangulat == 2 else 0.0)
+	return lerpf(-9.0, -3.0, _falat / 5.0) + (1.5 if Beall.hangulat >= 2 else 0.0)
 
 # A pult fölött a három étlap helyén palatábla (Virág, 2026-12-27): amit a szomszéd asztalnál mondanak, krétával felírva, mint céges szlogen.
 # Halvány, és a beszélgetéssel együtt íródik át. [mikor (a beszélgetés hányadánál), első sor, második sor]
 var _most := ""
 var _hol := 0.0
 const SZLOGEN := {
-	"duo_": [[0.0, ["Húszmillió önrész.", "Bleibe verbunden."], ["Twenty million down.", "Bleibe verbunden."]], [0.11, ["Tízes Apgar.", "Jó kezdés."], ["Apgar: ten.", "A good start."]], [0.22, ["Nem saját lakás.", "Saját gyerekszoba."], ["Not your own flat.", "Your own nursery."]], [0.34, ["Három év otthon.", "Így beszéltük meg."], ["Three years at home.", "That's the deal."]], [0.44, ["Kati jól van.", "Persze."], ["Kati is fine.", "Sure."]], [0.52, ["Kertes ház,", "vagy keressen mást."], ["House and garden,", "or somebody else."]], [0.6, ["Tízet futunk.", "Na jó, ötöt."], ["We run ten.", "All right, five."]], [0.68, ["Ha nem vagyunk ott,", "nem csinálnak semmit."], ["If we're not there,", "nothing gets done."]], [0.8, ["Éjjel nem kelünk.", "Másnap munka."], ["We don't do nights.", "Work tomorrow."]], [0.87, ["Kétszer?", "Kétszer."], ["Twice?", "Twice."]], [0.93, ["A motor marad.", "beliBE"], ["The bike stays.", "beliBE"]]],
-	"alfredo_": [[0.0, ["Ötvenezer. Húsz perc.", "Legalább ránk néz."], ["Fifty thousand.", "At least he looks at us."]], [0.13, ["Ez most alfredo?", "Ki van írva."], ["Is this alfredo?", "It's on the sign."]], [0.3, ["Selymes.", "Majonézzel."], ["Silky.", "With mayo."]], [0.5, ["Zsolti főz.", "Öt doboz cukkini."], ["Zsolti cooks.", "Five boxes of courgette."]], [0.72, ["Nem rossz ember.", "Hát, ő..."], ["Not a bad person.", "He's just..."]], [0.88, ["A pogácsa jó volt.", "Egy kicsit sós."], ["The scones were good.", "A bit salty."]]]}
+	"duo_": [[0.0, ["Húszmillió önrész.", "Bleibe verbunden."], ["Twenty million down.", "Bleibe verbunden."]], [0.11, ["Tízes Apgar.", "Jó kezdés."], ["Apgar: ten.", "A good start."]], [0.22, ["Nem saját lakás.", "Saját gyerekszoba."], ["Not your own flat.", "Your own nursery."]], [0.34, ["Három év otthon.", "Így beszéltük meg."], ["Three years at home.", "That's the deal."]], [0.44, ["Kati jól van.", "Persze."], ["Kati is fine.", "Sure."]], [0.52, ["Kertes ház,", "vagy keressen mást."], ["House with a yard,", "or somebody else."]], [0.6, ["Tízet futunk.", "Na jó, ötöt."], ["We run ten.", "All right, five."]], [0.68, ["Ha nem vagyunk ott,", "nem csinálnak semmit."], ["If we're not there,", "nothing gets done."]], [0.8, ["Éjjel nem kelünk.", "Másnap munka."], ["We don't do nights.", "Work tomorrow."]], [0.87, ["Kétszer?", "Kétszer."], ["Twice?", "Twice."]], [0.93, ["A motor marad.", "beliBE"], ["The bike stays.", "beliBE"]]],
+	"alfredo_": [[0.0, ["Ötvenezer. Húsz perc.", "Legalább ránk néz."], ["Fifty thousand.", "At least he looks at us."]], [0.13, ["Ez most alfredo?", "Ki van írva."], ["Is this alfredo?", "It's on the sign."]], [0.3, ["Selymes.", "Majonézzel."], ["Silky.", "With mayo."]], [0.5, ["Zsolti főz.", "Öt doboz cukkini."], ["Zsolti cooks.", "Five boxes of zucchini."]], [0.72, ["Nem rossz ember.", "Hát, ő..."], ["Not a bad person.", "He's just..."]], [0.88, ["A pogácsa jó volt.", "Egy kicsit sós."], ["The biscuits were good.", "A bit salty."]]]}
 var _szl := -1
 var _szlt := 0.0
 func _palatabla(r: Rajz) -> void:

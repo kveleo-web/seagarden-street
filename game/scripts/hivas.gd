@@ -239,6 +239,9 @@ func _menet() -> void:
 	await _r("hv_4")
 	await _szun()
 	await _r("hv_5")
+	if Beall.nyelt > 0:      # amit lenyelt, az itt beleegyezés
+		await _r("hv_egy")
+		await var_(2.4)
 	await _szun()
 	await _r("hv_6")
 	await _kereses()
@@ -362,7 +365,10 @@ func _szun() -> void:
 		return
 	_mondat = true
 	sugo("")
-	var ki: Array = await Mondat.fut(self, _ul, [["hq_a", ["hq_a1", "hq_a2", "hq_a3"]], ["hq_b", ["hq_b1", "hq_b2"]], ["hq_c", ["hq_c1", "hq_c2"]]], 22.0)
+	var mit: Array = [["hq_a", ["hq_a1", "hq_a2", "hq_a3"]], ["hq_b", ["hq_b1", "hq_b2"]], ["hq_c", ["hq_c1", "hq_c2"]]]
+	for i in mini(Beall.nyelt, 2):      # ahányat lenyelt, annyival kevesebb kérdése maradt
+		mit[0][1].pop_front()
+	var ki: Array = await Mondat.fut(self, _ul, mit, 22.0)
 	_ul.frame = 1
 	await mond_szoveg(null, Mondat.szoveg(ki), {"hol": Vector2(272, 187), "auto": 1.0})
 	_mondat = false

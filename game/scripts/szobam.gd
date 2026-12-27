@@ -94,14 +94,28 @@ func _menet() -> void:
 		targy(28, 64, _ir.bind(0), Rect2(8, 74, 76, 44), Vector2(46, 94))
 		targy(92, 124, _ir.bind(2), Rect2(86, 20, 44, 52), Vector2(108, 34))
 		targy(138, 170, _ir.bind(1), Rect2(140, 64, 44, 24), Vector2(154, 68))
-		for h in helyek:
-			h.fo = true
+		helyek[0]["mit"] = func(): return "ajtocs" if _ajtocel < 0.5 else "ajtony"
+		for i in 3:
+			helyek[i + 1]["mit"] = ["naplo", "ablak", "magno"][i]
+		# előbb megmutatja, miért kell a csukott ajtó: ír, benyitnak, és nyitva hagyják
+		_bl.position = Vector2(90, TALP)
+		_ajto = 1.0
+		_ajtocel = 1.0
 		await _sotet(false, 1.0)
-		await setal(_bl, 176, 34)
+		await setal(_bl, 58, 34)
+		await var_(0.8)
+		Beall.hang("lepes", -14.0, 0.8)
+		await var_(0.6)
+		_bl.flip_h = false
+		await _benyit()
+		await var_(0.5)
 		iranyit(_bl, 20, 222, 44)
 		sugo("sug_szobam")
 		get_tree().create_timer(75.0, false).timeout.connect(func(): _eleg = true)      # akkor is este lesz, ha csak az ajtót csukogatja (Virág, 2026-12-27: „ne ejtsen foglyul”)
 		while not _eleg or _latogat or _gond >= 0:
+			helyek[0].fo = _ajtocel < 0.5      # nyitott ajtónál az ajtó a dolga, csukottnál a gondolatai
+			for i in 3:
+				helyek[i + 1].fo = _ajtocel > 0.5 and not _kesz_.max()
 			await get_tree().process_frame
 		while _latogat or _gond >= 0:
 			await get_tree().process_frame
@@ -117,6 +131,7 @@ func _menet() -> void:
 	_bl.position = Vector2(150, TALP)
 	targy(28, 70, func(): _elbujt.emit(), Rect2(8, 74, 76, 44), Vector2(46, 94))
 	helyek[-1].fo = true
+	helyek[-1]["mit"] = "paplan"
 	get_tree().create_timer(40.0, false).timeout.connect(func(): if not _paplan: _elbujt.emit())
 	await _sotet(false, 1.2)
 	await _szol("anyu", "szob_ej", 1.6)
@@ -191,7 +206,7 @@ func _benyit() -> void:
 	_vendeg.queue_free()
 	_vendeg = null
 	_latogat = false
-	if _kesz_.max() or _hanyadik >= 3:      # egy végiggondolt gondolat elég, és nélküle is este lesz
+	if _kesz_.max() or _hanyadik >= 4:      # egy végiggondolt gondolat elég, és nélküle is este lesz
 		_eleg = true
 
 # aki benyit, csak az ajtónyílásban látszik: a tok és a fal eltakarja
@@ -470,6 +485,7 @@ func _becs() -> void:
 			var m := 1.0 + i % 3 * 0.5
 			r.p(fposmod(i * 47.3 + sin(r.t * 0.7 + i) * 8.0 + _kavar * sin(_ho * 0.5 + i * 0.9) * 26.0, 480.0), fposmod(i * 31.7 + _ho * 9.0 * m, 138.0) - 3.0, 2 if i % 9 == 0 else 1, 2 if i % 9 == 0 else 1, Color(1, 1, 1, 0.5 + 0.15 * (i % 3))))
 	_becsben = true
+	levego.kezi = 0.5
 	helyek.clear()
 	_bl.visible = true
 	_bl.z_index = 25
@@ -494,10 +510,12 @@ func _becs() -> void:
 				await get_tree().process_frame
 			allj(_bl), Rect2(88, 70, 46, 42), Vector2(110, 80), true)
 	helyek[-1].fo = true
+	helyek[-1]["mit"] = "csillag"
 	fuleles(_bl)
 	tergi("eso", Vector2(50, 92), -14.0, 170.0, 2.3, g)      # sistereg a puncs
 	for q in [[50, _puncs], [316, _hogomb], [376, _kisvonat], [434, _harang]]:
 		targy(q[0] - 18, q[0] + 20, q[1], Rect2(q[0] - 24, 70, 50, 42), Vector2(q[0], 80), true)
+		helyek[-1]["mit"] = "stand"
 	get_tree().create_timer(110.0, false).timeout.connect(func(): _reggel.emit())
 	_fara()
 	await _reggel
@@ -507,6 +525,8 @@ func _becs() -> void:
 	await _sotet(true, 1.6)
 	z.queue_free()
 	_becsben = false
+	levego.kezi = 0.0
+	levego._volt = false
 	g.queue_free()
 
 # A bódék (Virág, 2026-12-27: „a bécsi vásárban legyen akkor vmi”). Amihez hozzáér, attól egy fény a fára száll.
@@ -689,6 +709,8 @@ func _tini() -> void:
 	helyek[-1].fo = true
 	targy(174, 194, _tancol, Rect2(139, 14, 48, 47), Vector2(164, 18))
 	helyek[-1].fo = true
+	for i in 5:
+		helyek[i]["mit"] = ["ki", "puszi", "radio", "tukor", "tanc"][i]
 	await _reggel
 	elenged()
 	sugo("")

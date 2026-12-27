@@ -184,6 +184,25 @@ func _kor(dt: float) -> void:
 	for f in [ute, uwe, ingrid, heidi]:
 		f.modulate = FENY.lerp(Color(1.0, 0.82, 0.74), 0.35 + 0.5 * _huvos)
 
+# sirály húz el a tó fölött: a hangja vele megy
+func _siralyok() -> void:
+	while is_inside_tree():
+		await get_tree().create_timer(randf_range(6.0, 13.0), false).timeout
+		if jatekos == null:
+			continue
+		var p := AudioStreamPlayer2D.new()
+		p.stream = load("res://hang/siraly.wav")
+		p.volume_db = -13.0
+		p.max_distance = 520.0
+		p.panning_strength = 1.8
+		p.pitch_scale = randf_range(0.92, 1.1)
+		var b := randf() < 0.5
+		p.position = Vector2(60 if b else 430, 60)
+		add_child(p)
+		p.play()
+		p.create_tween().tween_property(p, "position:x", 430.0 if b else 60.0, 2.4)
+		p.finished.connect(p.queue_free)
+
 func _visszafordul(f: AnimatedSprite2D) -> void:
 	f.flip_h = {ute: false, uwe: false, ingrid: false, heidi: true}[f]
 
@@ -196,6 +215,7 @@ func _fut() -> void:
 	await mond(ingrid, "n_i1", {"idegen": true, "auto": 1.2})
 	await mond(heidi, "n_h1", {"idegen": true, "auto": 1.2})
 	iranyit(bluem, 14, 462, 40)
+	_siralyok()
 	_anyu_nemet()
 	sugo("sug_seta")
 	_fecsegnek()
@@ -461,7 +481,7 @@ func _indulas() -> void:
 	await var_(0.9)
 	await mond(anyu, "n_g3", {"idegen": true, "auto": 1.0})
 	kovetkezo_arny(1.7, 2.0)
-	await mond(anyu, "n_a5", {"auto": 1.3})
+	await mond(anyu, {"csend": "n_a5c", "nem": "n_a5n"}.get(Beall.otthon, "n_a5"), {"auto": 1.3})
 	await mond(anyu, "n_a1")
 	Beall.hatterhang("", 0)
 	await var_(0.7)

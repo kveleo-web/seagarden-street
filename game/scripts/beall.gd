@@ -3,6 +3,7 @@ extends Node
 # Nyelv, hangerő, szövegtempó, teljes képernyő; mentés a user:// mappába.
 # Itt jönnek létre az irányítás akciói is (billentyű, egér, kontroller), és itt szólnak a hangok.
 
+const ANYU := ["sz_hr_honnan", "sz_hr_honnan_en", "sz_hr_v_johetek", "sz_hr_v_johetek_en", "sz_hr_v_kerdezzem", "sz_hr_v_kerdezzem_en", "sz_hr_v_szeretnem", "sz_hr_v_szeretnem_en", "sz_hr_v_semmit", "sz_hr_v_semmit_en", "sz_hr_v_semmi", "sz_hr_v_semmi_en", "sz_hr_tilt", "sz_hr_tilt_en", "sz_hr_masanya", "sz_hr_masanya_en", "sz_hr_v_nemmegyek", "sz_hr_v_nemmegyek_en", "sz_hp_na", "sz_hp_na_en", "sz_hp_v_lovak", "sz_hp_v_lovak_en", "sz_hp_v_lanyok", "sz_hp_v_lanyok_en", "sz_hp_v_milyen", "sz_hp_v_milyen_en", "sz_hp_v_sose", "sz_hp_v_sose_en", "sz_hp_v_nemtetszik", "sz_hp_v_nemtetszik_en", "sz_hp_v_messze", "sz_hp_v_messze_en", "sz_n_a5c", "sz_n_a5c_en", "sz_n_a5n", "sz_n_a5n_en", "sz_haz_k1", "sz_haz_k1_en", "sz_haz_k3", "sz_haz_k3_en", "sz_haz_k5", "sz_haz_k5_en", "sz_haz_k6", "sz_haz_k6_en", "sz_ht_szep", "sz_ht_szep_en", "sz_n_a5_d", "sz_n_a5_d_en", "sz_n_a1_d", "sz_n_a1_d_en", "sz_n_a3_d", "sz_n_a3_d_en", "sz_n_r0_d", "sz_n_r0_d_en", "sz_n_r3_d", "sz_n_r3_d_en", "sz_n_r4_d", "sz_n_r4_d_en", "sz_h_puszta2_d", "sz_h_puszta2_d_en", "sz_hp_majd_d", "sz_hp_majd_d_en", "sz_hr_tilt_d", "sz_hr_tilt_d_en", "sz_szob_v1_d", "sz_szob_v1_d_en", "sz_szob_haz_d", "sz_szob_haz_d_en", "sz_haz_b2_d", "sz_haz_b2_d_en", "sz_haz_k6_d", "sz_haz_k6_d_en", "sz_ht_a7_d", "sz_ht_a7_d_en", "sz_ht_k4_d", "sz_ht_k4_d_en", "sz_h_r1_d", "sz_h_r1_d_en"]      # a felvételükre várnak; ami már megvan, az szól
 const BESZED := ["sz_f_a1_en", "sz_f_a1b_en", "sz_f_hivas_en", "sz_f_a3_en", "sz_h_1", "sz_h_1_en", "sz_h_3", "sz_h_3_en", "sz_h_5", "sz_h_5_en", "sz_h_jo3", "sz_h_jo3_en", "sz_h_neni", "sz_h_neni_en", "sz_hp_majd", "sz_hp_majd_en", "sz_hp_v_semmi", "sz_hp_v_semmi_en", "sz_h_r1", "sz_h_r1_en", "sz_h_r2", "sz_h_r2_en", "sz_haz_fent3", "sz_haz_fent3_en", "sz_haz_lent4", "sz_haz_lent4_en", "sz_haz_egy1", "sz_haz_egy1_en", "sz_haz_f2", "sz_haz_f2_en", "sz_haz_h2", "sz_haz_h2_en", "sz_haz_s1", "sz_haz_s1_en", "sz_haz_s3", "sz_haz_s3_en", "sz_haz_be2", "sz_haz_be2_en", "sz_haz_fogmosas", "sz_haz_fogmosas_en", "sz_haz_b1", "sz_haz_b1_en", "sz_haz_b2", "sz_haz_b2_en", "sz_szob_v1", "sz_szob_v1_en", "sz_szob_v4", "sz_szob_v4_en", "sz_szob_ej", "sz_szob_ej_en", "sz_szob_haz", "sz_szob_haz_en", "sz_szob_mita", "sz_szob_mita_en", "sz_pc_szamla", "sz_pc_szamla_en", "sz_pc_kit2", "sz_pc_kit2_en", "sz_pc_level", "sz_pc_level_en", "sz_pc_elromlott", "sz_pc_elromlott_en", "sz_pc_vissza", "sz_pc_vissza_en", "sz_vd_menjunk", "sz_vd_menjunk_en", "sz_vd_indulunk", "sz_vd_indulunk_en", "sz_vd_utolso", "sz_vd_utolso_en", "sz_ht_a1", "sz_ht_a1_en", "sz_ht_c1", "sz_ht_c1_en", "sz_ht_t1", "sz_ht_t1_en", "sz_ht_b2", "sz_ht_b2_en", "sz_ht_c0", "sz_ht_c0_en", "sz_ht_c2", "sz_ht_c2_en", "sz_ht_a6", "sz_ht_a6_en", "sz_ht_a7", "sz_ht_a7_en", "sz_ht_b4", "sz_ht_b4_en", "sz_ht_a2", "sz_ht_a2_en", "sz_ht_a3", "sz_ht_a3_en", "sz_ht_a5", "sz_ht_a5_en", "sz_ht_k1", "sz_ht_k1_en", "sz_ht_k4", "sz_ht_k4_en", "sz_ht_jo2", "sz_ht_jo2_en", "sz_ht_c4", "sz_ht_c4_en", "sz_a_anyu1", "sz_a_anyu2", "sz_h_puszta2", "sz_h_puszta2_en", "sz_p_1", "sz_p_2", "sz_p_3", "sz_p_4", "sz_p_5", "sz_p_6", "sz_p_uwe", "sz_as_v1", "sz_as_v2", "sz_as_v3", "sz_as_v1_en", "sz_as_v2_en", "sz_as_v3_en", "sz_n_i1", "sz_n_i0", "sz_n_i2", "sz_n_i3", "sz_n_i4", "sz_n_i5", "sz_n_i6", "sz_n_h1", "sz_n_h2", "sz_n_h3", "sz_n_h4", "sz_n_h5", "sz_n_h6", "sz_n_h7", "sz_n_h8", "sz_n_h9", "sz_n_g1b", "sz_n_u1", "sz_n_u2", "sz_n_u3", "sz_n_u4", "sz_n_u5", "sz_n_w1", "sz_n_w2", "sz_n_g1", "sz_n_g2", "sz_n_g3", "sz_n_a0", "sz_n_a5", "sz_n_a1", "sz_n_a2", "sz_n_a3", "sz_n_r0", "sz_n_r1", "sz_n_r2", "sz_n_r3", "sz_n_r4", "sz_n_a0_en", "sz_n_a5_en", "sz_n_a1_en", "sz_n_a2_en", "sz_n_a3_en", "sz_n_r0_en", "sz_n_r1_en", "sz_n_r2_en", "sz_n_r3_en", "sz_n_r4_en", "sz_f_a1", "sz_f_a1b", "sz_f_hivas", "sz_f_a2", "sz_f_a3", "sz_f_a3b", "sz_f_a3c", "sz_f_a4", "sz_f_a5", "sz_f_o1", "sz_f_o2", "sz_f_o3", "flida_penz1", "flida_penz2", "flida_nok", "kn_17", "kn_18", "kn_19", "kn_20", "kn_21", "kn_22",
 	"sz_d_1", "sz_d_2", "sz_d_3", "sz_d_4", "sz_d_5", "sz_d_6", "sz_d_7", "sz_d_8", "sz_d_9", "sz_d_10", "sz_d_11",
 	"sz_d_h1", "sz_d_h1b", "sz_d_h2", "sz_d_h2b", "sz_d_h3", "sz_d_h3b", "sz_d_h4"]      # tools/iroda_hang.py
@@ -22,10 +23,13 @@ var valasz := 0         # 0: ráérős, 1: szoros idő a válaszokra
 var teljes := false
 # Hangulat (Virág, 2026-12-27): 0 világosabb (gyengébb szörnyek, alig csúszik a kép), 1 normál, 2 sötét (fakó, tompa, teljes erővel nyom)
 var hangulat := 1
-const NYOMAS := [0.35, 1.0, 2.0]
+const NYOMAS := [0.35, 1.0, 2.0, 2.7]
 var rajz := PackedByteArray()   # amit a játékos az otthoni gépen rajzolt (56×32 szín), a vége-képen visszajön
 var patko := false      # a pusztán szerezte; otthon ott van a falán
 var nyelt := 0         # hány mondatot nyelt le (nyel.gd): minden következő nehezebb
+var otthon := ""       # mit felelt a konyhában a Pusztafahrtra: "csend" vagy "nem"; anyu a nyaralóban ezt használja (Virág, 2026-12-27)
+var itelet := false    # hallotta-e a tévé előtt, hogy őróla is mondanak valamit; felnőttként is kihúzza magát (haz.gd, jelenet.gd)
+var jart := {}         # hányszor járt egy helyen: minden visszatéréskor egy hajszálnyit szűkebb (levego.gd)
 var fules := 1         # melyik fejhallgatója van rajta (utca.gd): a színe
 var kati := 0          # mit mondott a liftben az apukának: 1 a számot, 2 Kati felől kérdezett, 3 mellélőtt
 var illat := 0          # hányszor fújta magára a tesztereket a BOMIDO-ban; négy fölött később is érzik (Virág, 2026-12-27)
@@ -43,7 +47,9 @@ func _ready() -> void:
 	_akciok()
 	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
-	for n in ["only4you", "varos", "varos_t", "villamos", "villcseng", "szirena", "nesz_dzseki1", "nesz_dzseki2", "nesz_papir", "nesz_dobol", "nesz_sohaj", "nesz_taska", "betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "agyrugo", "babak", "eroter", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj"] + BESZED:
+	for n in ["hullam", "tucsok", "siraly", "arboc", "suttog", "only4you", "varos", "varos_t", "villamos", "villcseng", "szirena", "nesz_dzseki1", "nesz_dzseki2", "nesz_papir", "nesz_dobol", "nesz_sohaj", "nesz_taska", "betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "agyrugo", "babak", "eroter", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj"] + BESZED + ANYU:
+		if not ResourceLoader.exists("res://hang/%s.wav" % n):      # még nincs felvéve
+			continue
 		_hangok[n] = load("res://hang/%s.wav" % n)
 	for n in FOSZLANY:
 		_hangok[n] = load("res://hang/%s.ogg" % n)
@@ -150,7 +156,7 @@ func _betolt() -> void:
 	tempo = c.get_value("b", "tempo", tempo)
 	valasz = c.get_value("b", "valasz", valasz)
 	teljes = c.get_value("b", "teljes", teljes)
-	hangulat = clampi(c.get_value("b", "hangulat", hangulat), 0, 2)
+	hangulat = clampi(c.get_value("b", "hangulat", hangulat), 0, 3)
 	patko = c.get_value("b", "patko", patko)
 	vett = c.get_value("b", "vett", vett)
 	allat = c.get_value("b", "allat", allat)
@@ -189,9 +195,9 @@ func nyomas() -> float:
 	return NYOMAS[hangulat]
 
 func alkalmaz() -> void:
-	RenderingServer.global_shader_parameter_set("demon_ero", [0.45, 1.0, 1.3][hangulat])
-	_fakit.visible = hangulat == 2
-	_mely.volume_db = -29.0 if hangulat == 2 else -80.0
+	RenderingServer.global_shader_parameter_set("demon_ero", [0.45, 1.0, 1.3, 1.6][hangulat])
+	_fakit.visible = hangulat >= 2
+	_mely.volume_db = [-80.0, -80.0, -29.0, -23.0][hangulat]
 	AudioServer.set_bus_mute(0, hangero == 0)
 	AudioServer.set_bus_volume_db(0, linear_to_db(max(hangero, 1) / 10.0))
 	var mod := DisplayServer.WINDOW_MODE_FULLSCREEN if teljes else DisplayServer.WINDOW_MODE_WINDOWED
@@ -203,7 +209,11 @@ func betutempo() -> float:
 	return TEMPOK[tempo]
 
 func t(kulcs: String) -> String:
-	return Sz.t(kulcs, nyelv)
+	return Sz.t(sotetje(kulcs), nyelv)
+
+# koromsötétben a mondat keményebb változata, ha van
+func sotetje(kulcs: String) -> String:
+	return kulcs + "_d" if hangulat == 3 and Sz.T.has(kulcs + "_d") else kulcs
 
 # --- hangok ---
 func hang(nev: String, db := 0.0, pitch := 1.0) -> void:
@@ -247,10 +257,12 @@ func szol(hova: Node, nev: String, db := -6.0) -> AudioStreamPlayer:
 
 # van-e felolvasva a felirat (a magyarul mondott sorok angol felirattal némák)
 func felolvasva(kulcs: String) -> bool:
-	return _hangok.has("sz_" + kulcs) and (nyelv == "hu" or _hangok.has("sz_%s_en" % kulcs) or not kulcs in ["d_9", "d_10", "f_a1", "f_a1b", "f_hivas", "f_a2", "f_a3", "f_a3b", "f_a3c"])
+	kulcs = sotetje(kulcs)
+	return _hangok.has("sz_" + kulcs) and (nyelv == "hu" or _hangok.has("sz_%s_en" % kulcs) or not (kulcs.get_slice("_", 0) in ["haz", "szob", "ht", "pc", "vd"] or kulcs in ["d_9", "d_10", "f_a1", "f_a1b", "f_hivas", "f_a2", "f_a3", "f_a3b", "f_a3c"]))
 
 # a mondat hangja; ha van angolul is felvéve, angol felirattal az
 func sorhang(kulcs: String) -> String:
+	kulcs = sotetje(kulcs)
 	return "sz_%s_en" % kulcs if nyelv == "en" and _hangok.has("sz_%s_en" % kulcs) else "sz_" + kulcs
 
 # hosszabb, körbeérő zene (ogg) egy jelenet saját lejátszójában; ahol az óra tart, ott lép be, mintha addig is szólt volna

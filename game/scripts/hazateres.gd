@@ -90,6 +90,10 @@ func _beallit() -> void:
 
 func _dolga(kulcs: String, szint: int, x: float, r: Rect2, fn: Callable) -> void:
 	_dolog(szint, x, r, func(): _volt[kulcs] = true; fn.call())
+	_dolgok[-1]["mit"] = kulcs
+
+func _fodolog(d: Dictionary) -> bool:
+	return d.get("mit", "") in ["ul", "kapu"]
 
 # --- egy látogatás ---
 func _latogatas() -> void:
@@ -146,6 +150,7 @@ func _latogatas() -> void:
 	_dolgok[0].r = Rect2(8, 240, 34, 28)
 	var ki := {"b": false}
 	_dolog(0, 84, Rect2(64, 200, 26, 58), func(): ki.b = true)
+	_dolgok[-1]["mit"] = "kapu"
 	while not ki.b:
 		await get_tree().process_frame
 	_szabad = false
@@ -311,12 +316,12 @@ func _estere() -> void:
 	await _szolal("anyu", {"ht_f1a": "ht_g1", "ht_f1b": "ht_g1", "ht_f2a": "ht_g2", "ht_f2b": "ht_g3", "ht_f3a": "ht_g4"}.get(m[1] if m.size() == 2 else "", "ht_g5"), 1.6)
 
 func _kozelit(z: float, p: Vector2) -> void:
-	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	tw.tween_property(_kam, "zoom", Vector2(z, z), 1.2)
-	tw.tween_property(_kam, "position", p, 1.2)
+	ugrik(_kam, roundf(z), p, 0.7)
 
 # Amíg mást mond, mindig van rá válasz. Erre az egyre előbb csak csend jön.
 func _kimondja() -> void:
+	if Beall.itelet:
+		await _szolal("anyu", "ht_szep", 1.6)
 	await _szolal("anyu", "ht_a2", 1.2)
 	var n := 0
 	while true:

@@ -3,13 +3,16 @@ python3 tools/anyu_hang.py felvesz   (kreditbe kerül; ami már megvan, azt nem 
 python3 tools/anyu_hang.py vag       (mondatokra vágja; a hang magassága és hangereje itt áll)"""
 import re, sys, os, json, subprocess, wave, numpy as np
 from scipy.signal import butter, sosfilt
-R = 22050; HANG = 'xjlfQQ3ynqiEyRpArrT8'; F = 'tools/forras/anyu/'
+R = 22050; HANG = {'hu': 'xjlfQQ3ynqiEyRpArrT8', 'de': 'xjlfQQ3ynqiEyRpArrT8', 'en': 'MnUw1cSnpiLoLhpd3Hqp'}; F = 'tools/forras/anyu/'      # angolul amerikai hang, akcentus nélkül (Virág, 2026-12-27)
 T = {k: (h, e) for k, h, e in re.findall(r'"(\w+)": \["((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\]', open('scripts/szovegek.gd').read())}
 CS = {      # egy felvétel egy hangulat; a szám a hangmagasság (idősebb anyu mélyebb)
  'flida': (.9, 'f_a1 f_a1b f_hivas f_a3'), 'nyar': (.9, 'n_a0 n_a5 n_a1 n_a2 n_a3 n_r0 n_r1 n_r2 n_r3 n_r4'),
  'otthon': (.9, 'h_1 h_3 h_5 h_jo3 h_neni hp_majd hp_v_semmi h_r1 h_r2'), 'haz': (.9, 'haz_fent3 haz_lent4 haz_egy1 haz_f2 haz_h2 haz_s1 haz_s3 haz_be2 haz_fogmosas haz_b1 haz_b2'),
  'szoba': (.9, 'szob_v1 szob_v4 szob_ej szob_haz szob_mit pc_szamla pc_kit2 pc_level pc_elromlott pc_vissza vd_menjunk vd_indulunk vd_utolso'),
  'oreg': (.84, 'ht_a1 ht_c1 ht_t1 ht_b2 ht_c0 ht_c2 ht_a6 ht_a7 ht_b4 ht_a2 ht_a3 ht_a5 ht_k1 ht_k4 ht_jo2 ht_c4'),
+ 'konyha': (.9, 'hr_honnan hr_v_johetek hr_v_kerdezzem hr_v_szeretnem hr_v_semmit hr_v_semmi hr_tilt hr_masanya hr_v_nemmegyek hp_na hp_v_lovak hp_v_lanyok hp_v_milyen hp_v_sose hp_v_nemtetszik hp_v_messze h_puszta2 n_a5c n_a5n'),
+ 'dallas': (.9, 'haz_k1 haz_k3 haz_k5 haz_k6 ht_szep'),
+ 'sotet': (.9, 'n_a5_d n_a1_d n_a3_d n_r0_d n_r3_d n_r4_d h_puszta2_d hp_majd_d hr_tilt_d szob_v1_d szob_haz_d haz_b2_d haz_k6_d ht_a7_d ht_k4_d h_r1_d'),
  'nemet': (.9, 'n_g1 n_g2 n_g3 a_anyu1 a_anyu2 f_a4 f_a5')}
 def lista():
     for nev, (m, k) in CS.items():
@@ -20,14 +23,15 @@ if sys.argv[1] == 'felvesz':
     def f(a):
         nev, _, k, ny = a; ki = f'{F}{nev}_{ny}.mp3'
         if os.path.exists(ki): return ki, 'megvan'
-        r = subprocess.run([sys.executable, 'tools/beszed.py', HANG, ki, '\n'.join(T[x][ny == 'en'] for x in k), 'eleven_v3', ny, '0.0'], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, 'tools/beszed.py', HANG[ny], ki, '\n'.join(T[x][ny == 'en'] for x in k), 'eleven_v3', ny, '0.0'], capture_output=True, text=True)
         return ki, (r.stdout + r.stderr).strip().split('\n')[-1]
     with ThreadPoolExecutor(3) as p:
         for x in p.map(f, lista()): print(*x, flush=True)
 else:
     for nev, mag, k, ny in lista():
         p = f'{F}{nev}_{ny}.mp3'
-        a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-af', f'rubberband=pitch={mag}', '-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768
+        if not os.path.exists(p): print('nincs még felvéve:', nev, ny); continue
+        a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-af', f'rubberband=pitch={mag if ny != "en" else mag + .08}', '-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768
         a = sosfilt(butter(2, [90, 9500], 'band', fs=R, output='sos'), a); a = np.tanh(a / np.sqrt(np.mean(a[abs(a) > .02] ** 2)) * .19 * 1.1) / 1.1
         j = json.load(open(p + '.json')); c = j['characters']; kt, vt = j['character_start_times_seconds'], j['character_end_times_seconds']
         e = np.sqrt(np.convolve(a ** 2, np.ones(660) / 660, 'same')); hatar = [0]

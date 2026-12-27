@@ -177,6 +177,13 @@ func fenyforras(lista: Array) -> void:
 	elfeny_anyag.set_shader_parameter("fenyszin", szin)
 
 # a szörnyalakok és a démonná növő árnyékok maguktól ide kerülnek
+var levego := _levego_uj()
+func _levego_uj() -> Levego:
+	var l := Levego.new()
+	l.j = self
+	add_child(l)
+	return l
+
 var _eroter: Eroter
 func szorny(f: Node2D) -> void:
 	if _eroter == null:
@@ -212,6 +219,7 @@ func tergi(nev: String, hely: Vector2, db := -8.0, tav := 300.0, magas := 1.0, h
 
 # Ami egy-egy helyen magától szól, a tárgy helyéről: [hang, x, y, hangerő, hallótáv, magasság]. Az első lépéskor indul (iranyit).
 const TERHANG := {
+	"nyaralo": [["hullam", 245, 150, -5.0, 420.0, 1.0], ["tucsok", 216, 196, -15.0, 260.0, 1.0], ["arboc", 236, 128, -15.0, 240.0, 1.0], ["csepp", 22, 150, -11.0, 130.0, 1.2], ["radio", 470, 120, -24.0, 160.0, 1.0]],
 	"lepcsohaz": [["varos_t", 14, 214, -4.0, 210.0, 1.0], ["radio", 312, 26, -15.0, 170.0, 0.94], ["kantin_moraj", 282, 118, -13.0, 120.0, 0.8], ["csepp", 262, 250, -9.0, 200.0, 0.9]],
 	"lakas": [["varos_t", 190, 110, -6.0, 330.0, 1.0], ["eso", 190, 120, -13.0, 260.0, 1.0], ["zsongas", 394, 200, -12.0, 170.0, 0.8], ["zsongas", 30, 188, -16.0, 130.0, 1.5], ["csepp", 428, 200, -12.0, 130.0, 1.1]],
 	"haz": [["eso", 362, 240, -15.0, 150.0, 2.1], ["ora", 292, 206, -16.0, 150.0, 1.0]],
@@ -222,6 +230,7 @@ const TERHANG := {
 	"asztal": [["motor", 44, 130, -14.0, 190.0, 0.5], ["zsongas", 238, 160, -14.0, 120.0, 1.4], ["zsongas", 380, 160, -14.0, 120.0, 1.3], ["varos_t", 620, 60, -10.0, 420.0, 1.0]],
 }
 var _terszol := false
+var terhangok: Array = []
 func _terhang(f: Node2D) -> void:
 	var n: String = get_script().resource_path.get_file().get_basename()
 	if _terszol or not TERHANG.has(n):
@@ -229,7 +238,9 @@ func _terhang(f: Node2D) -> void:
 	_terszol = true
 	fuleles(f)
 	for q in TERHANG[n]:
-		tergi(q[0], Vector2(q[1], q[2]), q[3], q[4], q[5])
+		terhangok.append(tergi(q[0], Vector2(q[1], q[2]), q[3], q[4], q[5]))
+		terhangok[-1].set_meta("db", q[3])
+		terhangok[-1].set_meta("mag", terhangok[-1].pitch_scale)
 
 # innentől az ő fülével hallani
 func fuleles(f: Node2D) -> void:
@@ -318,6 +329,46 @@ func _pontok(tex: AtlasTexture) -> Array:
 
 # Bántó mondatnál az illető árnyéka démonná nő, aztán visszahúzódik (Virág, 2026-12-25).
 # Csak az árnyék változik, az ember nem, és szöveg nem beszél róla.
+# Tartani kell: fn(u) minden képkockában megkapja, hol tart (0..1). Visszaadja, meddig jutott, mire elengedték.
+func _fogja() -> bool:
+	return Input.is_action_pressed("ok") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+
+func tartva(kulcs: String, ido: float, fn: Callable) -> float:
+	var regi := _sugo_kulcs
+	sugo(kulcs)
+	var t := 0.0
+	while not _fogja() and t < 2.2:
+		t += get_process_delta_time()
+		await get_tree().process_frame
+	var u := 0.0
+	while _fogja() and u < 1.0:
+		u = minf(1.0, u + get_process_delta_time() / ido)
+		fn.call(u)
+		await get_tree().process_frame
+	_puffer = null
+	sugo(regi)
+	return u
+
+# Többször kell megnyomni: fn(i) minden ütésnél. Igaz, ha megvolt mind.
+func utve(kulcs: String, n: int, fn: Callable) -> bool:
+	var regi := _sugo_kulcs
+	sugo(kulcs)
+	var i := 0
+	var volt := true
+	var t := 0.0
+	while i < n and t < 1.8:
+		t += get_process_delta_time()
+		var most := _fogja()
+		if most and not volt:
+			i += 1
+			t = 0.0
+			fn.call(i)
+		volt = most
+		await get_tree().process_frame
+	_puffer = null
+	sugo(regi)
+	return i >= n
+
 func demon(s: Sprite2D, no := 1.4, tart := 1.2, vissza := 2.2) -> void:
 	if s.has_meta("tw") and s.get_meta("tw").is_valid():
 		s.get_meta("tw").kill()
@@ -333,6 +384,8 @@ func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprit
 	f.sprite_frames = load(ALAK[nev][0])
 	if nev.ends_with("_arny"):
 		szorny(f)
+	if nev in Levego.NYUGAT:
+		levego.kik.append(f)
 	var fh: int = ALAK[nev][1]
 	# a lapok talpra vannak állítva (tools/talpra.py): a legalsó festett sor felnőttnél a 60., gyereknél a 45.
 	var talp_sor := 45 if fh == GYEREK else 90 if fh == NAGY else 150 if fh == 160 else 60
@@ -425,6 +478,25 @@ var valasz_x := 14.0      # a választék bal széle
 func fej(f: Node2D) -> Vector2:
 	var v := get_viewport().get_canvas_transform() * (f.position + Vector2(0, -float(f.get_meta("mag"))))
 	return v + Vector2(f.get_meta("buborek_x", 0.0), -3)   # oldalra tolható, hogy ne takarja a másikat
+
+# Közelítés minőségromlás nélkül (Virág, 2026-12-27): a kamera csak egész nagyításra ugrik, így minden képpont egyforma marad;
+# az ugrást az előző kép áttűnése takarja el.
+func ugrik(kam: Camera2D, z: float, p: Vector2, ido := 0.4) -> void:
+	var l := CanvasLayer.new()
+	l.layer = 9
+	var k := TextureRect.new()
+	k.texture = ImageTexture.create_from_image(get_viewport().get_texture().get_image()) if DisplayServer.get_name() != "headless" else null
+	k.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	k.size = Vector2(480, 270)
+	k.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	l.add_child(k)
+	add_child(l)
+	var fel := Vector2(240, 135) / z
+	kam.zoom = Vector2(z, z)
+	kam.position = p.clamp(fel, Vector2(480, 270) - fel).round()
+	var tw := l.create_tween()
+	tw.tween_property(k, "modulate:a", 0.0, ido)
+	tw.tween_callback(l.queue_free)
 
 func kepernyo(v: Vector2) -> Vector2:
 	return get_viewport().get_canvas_transform() * v
@@ -553,8 +625,22 @@ func _labpor(ir: float) -> void:
 	for i in 5:
 		_labporok.append([jatekos.position + Vector2(randf_range(-3, 3), -1), Vector2(ir * randf_range(6, 26), randf_range(-13, -3)), 0.0, 1 + i % 2])
 
+# ha megáll, és nem figyel oda, kicsit összeesik; aztán eszébe jut, és kihúzza magát
+var _osszeesik := 0.0
+func _kihuz(dt: float) -> void:
+	if not Beall.itelet or jatekos == null or not jatekos is AnimatedSprite2D or jatekos.has_meta("mag"):
+		return
+	var all: bool = jatekos.animation != "walk"
+	if not jatekos.has_meta("off"):
+		jatekos.set_meta("off", jatekos.offset.y)
+	_osszeesik = _osszeesik + dt if all else 0.0
+	jatekos.offset.y = jatekos.get_meta("off") + (1.0 if _osszeesik > 2.4 and _osszeesik < 4.2 else 0.0)
+	if _osszeesik > 4.2 and _osszeesik - dt <= 4.2:
+		Beall.hang("nesz_dzseki1", -20.0, 1.3)
+
 func _process(delta: float) -> void:
 	_leptet()
+	_kihuz(delta)
 	if not _labporok.is_empty():
 		for p in _labporok:
 			p[0] += p[1] * delta

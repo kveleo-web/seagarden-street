@@ -388,10 +388,30 @@ func _ablak() -> void:
 	Beall.hang("kattan", -30.0, 0.8)
 	await get_tree().create_timer(0.8, false).timeout
 
-func _tea() -> void:
+func _tea() -> void:      # tölti, amíg nyomja; a bögre nem szól, mikor elég
 	await _nyul(0.4)
 	Beall.hang("kattan", -14.0, 1.1)
-	_teak = 9.0
+	var h := Beall.hurok(self, "eso")
+	var viz := [0.0]
+	var r_ := Rajz.uj(self, 6, func(r: Rajz):
+		var u: float = viz[0]
+		if u > 0.0 and u < 1.0:
+			r.p(359, 176, 1, 16, Color("c8703a"))
+		r.p(356, 199 - roundf(minf(1.0, u / 0.8) * 6.0), 6, 1, Color("c8703a"))
+		if u > 0.8:      # kifut
+			r.p(350, 200, roundf((u - 0.8) * 90.0), 1, Color("a85a2c"))
+			r.p(352, 200, 1, roundf((u - 0.8) * 60.0), Color("a85a2c")))
+	var u := await tartva("sug_onti", 2.6, func(u):
+		viz[0] = u
+		h.volume_db = -15.0
+		h.pitch_scale = 1.4 + u * 1.2)
+	h.queue_free()
+	if u >= 0.8:
+		Beall.hang("csepp", -8.0, 0.8)
+	if u > 0.35:
+		_teak = 9.0
+	await var_(0.8)
+	r_.queue_free()
 
 func _huto_nyit() -> void:
 	bluem.flip_h = false
@@ -411,7 +431,9 @@ var _rajz := 0
 
 func _zuhanyoz() -> void:
 	await _nyul(0.4)
-	_zuhany = not _zuhany
+	_zuhany = true      # addig áll alatta, amíg tartja
+	await tartva("sug_alla", 12.0, func(_u): pass)
+	_zuhany = false
 	Beall.hang("csepp", -12.0, 1.1)
 
 func _fuzer_() -> void:
@@ -449,19 +471,14 @@ func _kanape() -> void:
 	var h: Vector2 = kamera.position
 	var k := kovet
 	kovet = null
-	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	tw.tween_property(kamera, "zoom", z * 1.6, 5.0)
-	tw.tween_property(kamera, "position", Vector2(190, 184), 5.0)
+	ugrik(kamera, z.x * 2.0, Vector2(190, 184), 2.4)
 	Beall.hatterhang("eso", -20.0)
 	await get_tree().create_timer(3.0, false).timeout
 	if beszel:
 		await _melo()
 	await var_nyomas()
-	tw.kill()
-	tw = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	tw.tween_property(kamera, "zoom", z, 0.9)
-	tw.tween_property(kamera, "position", h, 0.9)
-	await tw.finished
+	ugrik(kamera, z.x, h, 0.7)
+	await var_(0.5)
 	kovet = k
 	Beall.hatterhang("eso", -26.0)
 	_bl_ul.queue_free()

@@ -197,9 +197,11 @@ func _automata() -> void:
 	Beall.hang("kattan", -14.0, 0.8)
 	await var_(0.8)
 	allj(bluem)
-	if _volt.get("aut", 0) == 1:
-		Beall.hang("dobban", -12.0, 1.4)      # csak kiesik
+	if _volt.get("aut", 0) == 1 and await utve("sug_raver", 5, func(i): bluem.play("nyul"); Beall.hang("dobban", -13.0 + i, 0.8)):
+		Beall.hang("csippan", -12.0, 1.4)      # csak kiesik
 		await var_(0.5)
+	else:
+		allj(bluem)
 	_volt["aut"] = _volt.get("aut", 0) + 1
 	if _volt["aut"] == 1:
 		await mond(null, "vo_aut", {"hol": Vector2(90, 140), "auto": 1.6})
@@ -328,7 +330,7 @@ func _var_ut(t: float) -> void:
 
 # A két néni a fürdőbe megy (Virág, 2026-12-27). Egy ismerősük lányáról beszélnek, aki egyedül szokott ezzel a vonattal hazajárni.
 # Nem Bluemről van szó. Ha elmegy az áram, elhallgatnak; a másik kocsiba alig hallatszik át.
-const SOROK := {"hu": [0.0, 4.0, 5.5, 7.9, 11.2, 14.8, 18.2, 22.2, 23.0, 24.8, 26.9, 30.6, 31.8, 35.0, 36.5, 38.2, 39.1, 40.3, 41.3, 45.2, 46.6, 49.0, 51.5, 53.6, 54.8, 56.3], "en": [0.0, 4.0, 5.6, 8.3, 11.7, 16.1, 18.9, 24.5, 25.4, 27.1, 30.0, 34.0, 35.5, 39.1, 40.6, 42.4, 43.9, 45.6, 46.9, 50.6, 52.1, 55.4, 58.2, 60.5, 61.9, 64.0]}
+const SOROK := {"hu": [0.0, 4.0, 5.5, 7.9, 11.2, 14.8, 18.2, 22.2, 23.0, 24.8, 26.9, 30.6, 31.8, 35.0, 36.5, 38.2, 39.1, 40.3, 41.3, 45.2, 46.6, 49.0, 51.5, 53.6, 54.8, 56.3], "en": [0.0, 4.5, 6.0, 9.0, 12.7, 18.5, 21.6, 27.3, 28.3, 30.0, 33.8, 38.4, 40.2, 44.0, 45.7, 47.5, 49.2, 50.8, 52.1, 56.2, 57.8, 62.1, 65.0, 67.5, 69.1, 71.5]}
 var _beszelnek := false
 var _bemondja := false
 func _ketten() -> void:

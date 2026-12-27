@@ -141,7 +141,7 @@ Rezzenéstelen arccal; senki nem nevet rajta.
 - Férfi: Szólunk Borsodba, reggelre nyoma se lesz.
 - Nő: Ja. Oké. Azt a sót ideadod?
 
-### Angol játék, ugyanazokkal a hangokkal
+### Angol játék (2026-12-27-től amerikai hangokkal, akcentus nélkül)
 - Nő: So it's twenty million down, and the rest is... mortgage. Thirty years. So what.
 - Férfi: (evés közben) Mm. Ours got a ten on the Apgar. A ten. I mean, that's her dad right there.
 - Nő: My sister's got a place too, but, like... our parents have the right to live in it. That's not owning a home, that's... that's a bedroom.
@@ -534,3 +534,7 @@ Angolul (`lepcso_en.txt`):
 - Néni: I don't owe anything. That's been discussed.
 - Bácsi: With who?
 - Néni: Well, I keep the list.
+
+## Hangjáték a rádióban (`tools/forras/radio/harmadik*.txt`)
+
+A néni mondatai később mind visszajönnek: „Ez már az övé”, „Nagyon jó kérdés. Felírom.”, „Az a lakás a miénk is”, „Hagyja csak nyitva”, „És egyébként?”, „Magától is rájött”.

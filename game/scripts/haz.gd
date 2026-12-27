@@ -314,6 +314,7 @@ func _mozog(dt: float) -> void:
 # közelebb: Z, vagy az egér görgője; a kép Bluemet követi (Virág, 2026-12-27)
 var _nagy := 1.0
 var _nagyc := 1.0
+var _kovp := Vector2.ZERO
 func _nagyitas(dt: float) -> void:
 	if _ul or _fog or _bl == null or _kam == null or not _kam.is_current():
 		return
@@ -321,10 +322,15 @@ func _nagyitas(dt: float) -> void:
 		_nagyc = 1.0
 	if _nagy == 1.0 and _nagyc == 1.0:
 		return
-	_nagy = move_toward(_nagy, _nagyc, dt * (0.6 + absf(_nagyc - _nagy) * 3.0))
-	_kam.zoom = Vector2(_nagy, _nagy)
+	var hova := _bl.position - Vector2(0, 26)
+	if _nagy != _nagyc:      # egész nagyítás, áttűnéssel: menet közben sem torzulnak a képpontok
+		_nagy = _nagyc
+		_kovp = hova
+		ugrik(_kam, _nagy, hova if _nagy > 1.0 else Vector2(240, 135))
+		return
+	_kovp = _kovp.lerp(hova, minf(1.0, dt * 5.0))
 	var fel := Vector2(240, 135) / _nagy
-	_kam.position = (_kam.position.lerp(_bl.position - Vector2(0, 26), minf(1.0, dt * 5.0)) if _nagy < 3.0 else _bl.position).clamp(fel, Vector2(480, 270) - fel)
+	_kam.position = (_kovp.clamp(fel, Vector2(480, 270) - fel) * _nagy).round() / _nagy
 
 func _unhandled_input(e: InputEvent) -> void:
 	if _szabad and not _ul and not _fog and _bl != null:
@@ -472,6 +478,7 @@ func _rud() -> void:
 
 func _enged() -> void:
 	_fog = false
+	_forgatta = true
 	allj(_bl)
 	sugo("sug_haz")
 	if absf(_szog) < 0.12:      # középen nem áll meg magától
@@ -566,15 +573,14 @@ func _samli(szint: int) -> void:
 	_ulo = _leul("bluem_ovis", SAMLI + 4.0, PADLO[szint])
 	_ulo.z_index = 1
 	sugo("sug_haz_ul")
-	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	tw.tween_property(_kam, "zoom", Vector2(2.4, 2.4), 1.4)
-	tw.tween_property(_kam, "position", Vector2(248, PADLO[szint] - 40.0), 1.4)
+	ugrik(_kam, 2.0, Vector2(248, PADLO[szint] - 40.0), 0.7)
 	_beszelget(szint)
 	await _allj_fel
+	levego.kezi = 0.0
 	_ult += 1
-	tw = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	tw.tween_property(_kam, "zoom", Vector2.ONE, 0.9)
-	tw.tween_property(_kam, "position", Vector2(240, 135), 0.9)
+	ugrik(_kam, 1.0, Vector2(240, 135), 0.6)
+	_nagy = 1.0
+	_nagyc = 1.0
 	_ulo.queue_free()
 	_ulo = null
 	_bl.visible = true
@@ -594,13 +600,20 @@ func _beszelget(szint: int) -> void:
 	elif _tiszta(szint) < 0.6:
 		sor = [["apu_", "haz_h1"], ["anyu", "haz_h2"]] if szint == 1 else [["papa", "haz_h3"], ["nagy", "haz_h4"]]
 	elif szint == 1:
-		sor = [["anyu", "haz_s1"], ["apu_", "haz_s2"], ["anyu", "haz_s3"]]
+		sor = [["anyu", "haz_s1"], ["apu_", "haz_s2"], ["anyu", "haz_s3"], ["anyu", "haz_k1"], ["apu_", "haz_k2"], ["anyu", "haz_k3"], ["apu_", "haz_k4"], ["anyu", "haz_k5"], ["anyu", "haz_k6"]]
 	else:
 		sor = [["nagy", "haz_g1"], ["papa", "haz_g2"], ["nagy", "haz_g3"], ["papa", "haz_g4"]]
 	for m in sor:
 		if not _ul or _ult != n:
 			return
+		if m[1] == "haz_k5":      # innen már nem a képernyőről beszélnek; felállni bármikor fel lehet
+			levego.kezi = -0.9
 		await _szolal(m[0], m[1], 1.5)
+		if m[1] == "haz_k6":      # amit egyszer mondtak rá, az úgy marad (Virág, 2026-12-27)
+			Beall.itelet = true
+			if _ulo:
+				_ulo.offset.y -= 1.0
+				Beall.hang("nesz_dzseki1", -14.0, 1.3)
 		await var_(1.1)
 
 # --- apróságok ---
@@ -784,8 +797,41 @@ func _pont_rajz(r: Rajz) -> void:
 		var rajta: bool = t < 16.0 or (Beall.eger and d.r.has_point(eg)) or is_same(d, _celdolog)
 		var c: Vector2 = d.r.get_center()
 		var z: float = _kam.zoom.x
+		var fo := _fodolog(d)
+		var q := kepernyo(Vector2(c.x, d.r.position.y + 2))
+		if fo:      # ez viszi tovább: meleg fény, fölötte lefelé mutató nyíl
+			Jelzo.nyil(r, q, _t)
+		if (t < 16.0 and is_same(d, _legkozelebb())) if not Beall.eger else d.r.has_point(eg):
+			Jelzo.cimke(r, Vector2(q.x, q.y - (22.0 if fo else 12.0)), _mit(d))
 		Jelzo.aura(r, Rect2(kepernyo(c) - d.r.size * z / 2.0, d.r.size * z), rajta, 1.0 if rajta or t < 90.0 else 0.6, _t)
-		Jelzo.pont(r, kepernyo(Vector2(c.x, d.r.position.y + 2)), rajta, 1.0 if rajta or t < 90.0 else 0.45, _t)
+		Jelzo.pont(r, q, rajta, 1.0 if fo or rajta or t < 90.0 else 0.45, _t, fo)
+
+func _legkozelebb() -> Dictionary:
+	var jo := {}
+	for d in _dolgok:
+		if _el(d) and absf(d.s - _s) < 16.0 and (jo.is_empty() or absf(d.s - _s) < absf(jo.s - _s)):
+			jo = d
+	return jo
+
+# kiírja, mit fog csinálni, mielőtt megnyomja (Virág, 2026-12-27: a házban nem volt egyértelmű)
+func _mit(d: Dictionary) -> String:
+	if d.has("mit"):
+		return d.mit
+	var n: String = {"_rud": "rud", "_samli": "samli", "_simogat": "macska", "_simogat2": "macska", "_diot": "dio", "_csiripel": "madar", "_telefon": "tel", "_kalyha": "kalyha", "_szobaajto": "ajto"}.get(d.fn.get_method(), "egyeb")
+	if d.fn.get_method() == "_agynal":
+		n = "agytele" if _kor == 2 else "agy" if _babak.any(func(b): return b.agy) else "agyul"
+	elif n == "egyeb":
+		n = "borond" if _resz == 3 and _emelet() == 0 else "kabat" if _emelet() == 2 else "egyeb"
+	return n
+
+# mi viszi tovább az estét
+func _fodolog(d: Dictionary) -> bool:
+	match _resz:
+		1: return d.fn == _rud if not _forgatta else d.fn.get_method() == "_samli"
+		2: return d.fn.get_method() == "_samli" and int(d.s > _itt(0, 470.0)) == (1 if _ult % 2 == 0 else 0)
+		3: return d.fn == _agynal if _kor < 2 else _mit(d) == "borond"
+	return false
+var _forgatta := false
 
 # --- a három rész ---
 func _sotet(be_: bool, t := 1.0) -> void:

@@ -123,7 +123,7 @@ func _allit(d: int) -> void:
 	match _tetelek[_val]:
 		"nyelv": Beall.nyelv = "en" if Beall.nyelv == "hu" else "hu"
 		"hangero": Beall.hangero = clamp(Beall.hangero + d, 0, 10)
-		"hangulat": Beall.hangulat = (Beall.hangulat + d + 3) % 3
+		"hangulat": Beall.hangulat = (Beall.hangulat + d + 4) % 4
 		"tempo": Beall.tempo = (Beall.tempo + d + 3) % 3
 		"valasz": Beall.valasz = 1 - Beall.valasz
 		"teljes": Beall.teljes = not Beall.teljes

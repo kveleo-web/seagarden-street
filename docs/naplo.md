@@ -2,6 +2,18 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27: Lenyelés, amerikai angol, nyugati fény, koromsötét, konyha, ház, gyerekszoba, ítélet
+
+**Mit:** a szobaajtóban álló alakok csak a nyílásban látszanak; a bécsi vásáron minden bódé csinál valamit. A lenyelt mondat a gombbal együtt jelenik meg (`nyel.gd`). Az angol szöveg végig észak-amerikai. Az angol beszélgetések és anyu angol mondatainak egy része amerikai hangokkal (`parbeszed.py`, `anyu_hang.py`). A nyaralóban víz, tücsök, árboc, csap, sirály. Ahol nyugatiak vannak, világosabb és élénkebb a kép, utánuk szürkébb (`levego.gd`). Új hangulatfokozat: koromsötét, keményebb mondatokkal (`_d` végű kulcsok). A konyhában három kör a Pusztafahrtról; amit ott mond vagy elhallgat, azt anyu a nyaralóban felhasználja (`Beall.otthon`). A lenyelt mondat a hívásban beleegyezés, és kevesebb kérdés marad. Tartani vagy ütni kell: porolás, postaláda, köszönés, tea, zuhany, automata (`tartva`, `utve`). A házban és a gyerekszobában felirat mutatja, mit fog csinálni, nyíl azt, ami továbbvisz (`Jelzo.cimke`, `nyil`). A nagyítás csak egész számú, áttűnéssel (`ugrik`). A tévé előtti „ki hogy néz ki” beszélgetés a képernyőről Bluemre csúszik (`Beall.itelet`), ezután felnőttként is kihúzza magát. A rádióban új hangjáték 103,2-nél, minden mondata visszajön később (`harmadik_*`).
+
+**Miért:** Virág kérései (2026-12-27).
+
+**Nyom:** `docs/irodai-foszlanyok.md`, `tools/to_hang.py`, `tools/forras/radio/`.
+
+**Ellenőrzés:** próbajátékosok végigmentek, képek átnézve; a hangokat fül nem ellenőrizte.
+
+**Nyitva:** az ElevenLabs-kulcs kerete (15 000) elfogyott. Hátravan: `python3 tools/anyu_hang.py felvesz`, majd `vag`: haz_en, szoba_en, oreg_en, konyha, dallas, sotet (kb. 4400 kredit). Az oreg_hu régi, visszafogottabb felvétel. Addig ezek csak felirattal mennek.
+
 ## 2026-12-27: Gyors jelenetek, saját mozdulatok, körúti séta, térbeli hangok, anyu új hangja
 **Mit:**
 - `rohanas.gd`: a vonatos jelenetben a harmadik vágányra kell átérni az aluljárón át. Fel-le kikerül, jobbra siet; aki nekimegy valakinek, megtorpan. Ha lekési, a következőre ugyanígy fut, sötétebben. Harmadszorra mindenképp eléri.

@@ -1,0 +1,15 @@
+A: Jó estét. Maga jött a harmadikra?
+B: Igen. Azt mondták, itt vár rám egy szék.
+A: Várt. De ez már az övé.
+B: Kié?
+A: Nagyon jó kérdés. Felírom.
+B: És én hova üljek?
+A: Álljon csak nyugodtan. Nem zavar minket.
+B: Akkor inkább hazamennék.
+A: Haza? Az a lakás a miénk is, ugye tudja?
+B: Legalább az ajtót hadd csukjam be.
+A: Hagyja csak nyitva. Hadd járjon a levegő.
+B: Kérem.
+A: És egyébként?
+B: Egyébként semmi.
+A: Na látja. Ugye, hogy magától is rájött?

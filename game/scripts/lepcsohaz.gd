@@ -6,7 +6,7 @@ extends Jelenet
 const KEP := preload("res://art/lepcsohaz/lepcsohaz.png")
 const KORLAT := preload("res://art/lepcsohaz/korlat.png")
 const CICA := preload("res://art/lakas/lakas_targy.png")
-const SOROK := {"hu": [0.0, 2.3, 4.8, 10.5, 11.2, 12.9, 14.0, 15.2, 17.5, 22.5, 23.8, 27.1, 29.9, 31.4, 32.3, 35.4, 36.6, 41.2, 43.7, 48.4, 50.3, 52.3, 54.8, 60.2, 61.5, 63.9, 67.1, 70.0, 70.9], "en": [0.0, 4.2, 6.5, 11.9, 12.7, 14.7, 15.8, 17.1, 19.2, 24.9, 26.3, 31.1, 33.9, 35.8, 36.8, 40.1, 41.3, 46.6, 49.6, 54.1, 56.6, 58.9, 61.3, 66.9, 68.0, 70.4, 74.0, 77.6, 78.5]}
+const SOROK := {"hu": [0.0, 2.3, 4.8, 10.5, 11.2, 12.9, 14.0, 15.2, 17.5, 22.5, 23.8, 27.1, 29.9, 31.4, 32.3, 35.4, 36.6, 41.2, 43.7, 48.4, 50.3, 52.3, 54.8, 60.2, 61.5, 63.9, 67.1, 70.0, 70.9], "en": [0.0, 3.3, 6.0, 11.7, 12.6, 14.3, 15.4, 16.6, 18.6, 24.3, 25.8, 30.4, 33.3, 35.1, 36.1, 39.4, 40.7, 46.4, 48.9, 54.4, 56.9, 59.1, 61.2, 67.3, 68.5, 70.8, 74.2, 77.6, 78.5]}
 const LE := Vector2(320, 244)
 const FENT := Vector2(408, 152)
 const HATAR := [[16.0, 466.0], [48.0, 466.0]]
@@ -171,14 +171,20 @@ func _koszon() -> void:
 	if bluem.position.x > 222.0:      # előttük áll meg, nem közéjük furakszik
 		await setal(bluem, 318, 30)
 	bluem.flip_h = _neni.position.x < bluem.position.x
-	await var_(0.5)
-	Beall.hang("dobban", -14.0, 1.6)
-	_galamb = 0.0
-	_folebred = 9.0
-	await mond(bluem, "lh_b1", {"auto": 0.7})
+	await var_(0.3)
+	var y := bluem.position.y      # mekkora levegőt vesz: halkan köszön, vagy zeng tőle a gang
+	var u := await tartva("sug_levego", 1.4, func(u): bluem.position.y = y - roundf(u * 2.0))
+	bluem.position.y = y
+	if u > 0.55:
+		Beall.hang("dobban", -14.0, 1.6)
+		_galamb = 0.0
+		_folebred = 9.0
+		await mond(bluem, "lh_b1", {"auto": 0.7})
+	else:
+		await mond(bluem, "lh_b2", {"auto": 0.7})
 	await var_(0.9)      # csend
 	_mozdul(_neni, 2)
-	await mond(_neni, "lh_a1", {"auto": 1.6})
+	await mond(_neni, "lh_a1" if u > 0.55 else "lh_a2", {"auto": 1.6})
 	_mozdul(_neni, 0)
 	_helyek()
 
@@ -267,7 +273,14 @@ func _kapcsol() -> void:
 func _postalada() -> void:
 	bluem.play("nyul")
 	await var_(0.25)
-	Beall.hang("var_kapu", -16.0, 1.7)
+	var x := bluem.position.x
+	var u := await tartva("sug_huzza", 1.1, func(u):      # szorul az ajtaja
+		bluem.position.x = x + (1.0 if fposmod(u * 9.0, 1.0) < 0.5 else 0.0))
+	bluem.position.x = x
+	Beall.hang("var_kapu", -16.0, 1.7 if u >= 1.0 else 2.4)
+	if u < 1.0:
+		allj(bluem)
+		return
 	if _posta < 3:
 		_posta += 1
 		_lap = 1.0
@@ -288,12 +301,12 @@ func _kukaz() -> void:
 	await var_(0.2)
 	allj(bluem)
 
-func _porol() -> void:
-	bluem.play("nyul")
-	await var_(0.25)
-	_por = 0.0
-	Beall.hang("dobban", -8.0, 0.8)
-	await var_(0.5)
+func _porol() -> void:      # üti, ameddig bírja; a porból egyre több száll
+	await utve("sug_uti", 7, func(i):
+		bluem.play("nyul")
+		_por = 0.0
+		Beall.hang("dobban", -11.0 + i, 0.95 - i * 0.04))
+	await var_(0.3)
 	allj(bluem)
 
 # a hirdetőtábla közelről: a névtelen lap, mellette a tartozók listája

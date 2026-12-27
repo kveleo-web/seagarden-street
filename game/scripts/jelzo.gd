@@ -42,7 +42,7 @@ func _draw() -> void:
 		if h.apro and not rajta:      # az apróságok messziről is látszanak, csak halványabban
 			a *= 1.0 - (0.45 if h.fo else 0.7) * smoothstep(60.0, 170.0, absf(j.jatekos.position.x - (h.x0 + h.x1) / 2.0))
 		if a > 0.02:
-			var z: float = j.kamera.zoom.x if j.kamera else 1.0
+			var z: float = j.get_viewport().get_canvas_transform().x.x
 			var ter: Rect2 = h.klikk
 			var kp := j.kepernyo(ter.get_center() if ter.has_area() else h.jel)
 			aura(self, Rect2(kp - ter.size * z / 2.0, ter.size * z), rajta, a, _t)
@@ -55,6 +55,10 @@ func _draw() -> void:
 					var v := Vector2.from_angle(i * TAU / 20.0) * (4.0 + 9.0 * q)
 					draw_rect(Rect2((hol + v).round(), Vector2.ONE), Color("ffd27a", a * 0.85 * (1.0 - q)))
 			pont(self, hol, rajta, a, _t, h.fo)
+			if h.has("mit") and h.fo:
+				nyil(self, hol, _t, _a)
+			if h.has("mit") and (is_same(h, alatta) if Beall.eger else is_same(h, itt)):
+				cimke(self, hol - Vector2(0, 22 if h.fo else 12), h.mit.call() if h.mit is Callable else h.mit)
 	for i in 2:
 		if szele[i]:
 			var x := (6.0 if i == 0 else 473.0) + roundf(sin(_t * 2.6) * 1.4) * (-1.0 if i == 0 else 1.0)
@@ -64,6 +68,20 @@ func _draw() -> void:
 					var p := Vector2(x + (k if i == 0 else -k), 150 + e * k)
 					draw_rect(Rect2(p + Vector2(0, 1), Vector2(2, 1)), Color(0.04, 0.05, 0.12, c.a * 0.7))
 					draw_rect(Rect2(p, Vector2(2, 1)), c)
+
+# lefelé mutató meleg nyíl afölött, ami továbbvisz
+static func nyil(n: CanvasItem, p: Vector2, t: float, a := 1.0) -> void:
+	var q := (p + Vector2(0, -9 - roundf(1.5 + 1.5 * sin(t * 3.4)))).round()
+	for i in 4:
+		n.draw_rect(Rect2(q + Vector2(-4 + i, i), Vector2(9 - 2 * i, 2)), Color(0.05, 0.04, 0.08, 0.8 * a))
+	for i in 4:
+		n.draw_rect(Rect2(q + Vector2(-3 + i, i), Vector2(7 - 2 * i, 1)), Color("ffd27a", a))
+
+# mit fog csinálni, mielőtt megnyomja: [gomb] ige (Virág, 2026-12-27)
+static func cimke(n: CanvasItem, p: Vector2, mit: String) -> void:
+	var s := "%s: %s" % [Beall.sugo("do_gomb"), Beall.t("do_" + mit)]
+	var w := Iras.sugo_szeles(s)
+	Iras.sugosor(n, s, clampf(p.x + w / 2.0, w + 8.0, 472.0), maxf(8.0, p.y - 10.0), 1.0)
 
 # A tárgy maga kap enyhe meleg fényt (derites.gd); ha rajta az egér, vagy Bluem ott áll, erősebbet, és az lélegzik.
 static func aura(n: CanvasItem, ter: Rect2, rajta: bool, a: float, t: float) -> void:

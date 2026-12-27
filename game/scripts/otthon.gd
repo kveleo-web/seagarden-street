@@ -135,11 +135,39 @@ func _huto() -> void:
 	else:
 		await mond(anyu, "hp_v_semmi")
 	await var_(0.5)
-	await mond(anyu, "hp_majd")
-	_mosogat()
-	await var_(0.9)
-	await mond(bluem, "hp_mikor")
-	await var_(1.8)
+	# nem kiabál, mosolyog. Minden mondata ésszerű, és minden körrel kevesebb a mondható (Virág, 2026-12-27: „keményebb”)
+	await mond(anyu, "hr_honnan")
+	demon(arnyek, 1.8, 14.0, 2.6)
+	m = await Mondat.fut(self, bluem, [
+		["hr_e1", ["hr_johetek", "hr_kerdezzem"]],
+		["hr_e2", ["hr_szeretnem", "hr_semmit"]],
+	], 14.0, [[7.0, anyu, "hp_na", -1]])
+	if m.size() == 2:
+		await _mondja(m)
+		await var_(0.4)
+		await mond(anyu, str(m[1]).replace("hr_", "hr_v_"))
+	else:
+		await mond(anyu, "hr_v_semmi")
+	await var_(0.6)
+	await mond(anyu, "hr_tilt")
+	await mond(anyu, "hr_masanya")
+	m = await Mondat.fut(self, bluem, [["hr_e3", ["hr_nemmegyek", "hr_mehetek"]]], 11.0)
+	if m.size() == 2:
+		await _mondja(m)
+	await var_(1.0)
+	if m.size() == 2 and m[1] == "hr_nemmegyek":
+		Beall.otthon = "nem"
+		await mond(anyu, "hr_v_nemmegyek")
+		_mosogat()
+		await var_(1.6)
+	else:
+		if m.size() < 2:
+			Beall.otthon = "csend"
+		await mond(anyu, "hp_majd")
+		_mosogat()
+		await var_(0.9)
+		await mond(bluem, "hp_mikor")
+		await var_(1.8)      # csak a csap folyik
 	iranyit(bluem, 184, 432, 50)
 
 # A német karácsonyi szakácskönyv: csak nézi.

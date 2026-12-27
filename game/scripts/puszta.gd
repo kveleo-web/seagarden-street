@@ -32,6 +32,7 @@ func _ready() -> void:
 	super._ready()
 	_lanyok = [_atfest({"c23446": "fffbe6", "9c2438": "b2b2bc", "dc5660": "fffbe6"}), _atfest({"c23446": "fffbe6", "9c2438": "b2b2bc", "dc5660": "fffbe6", "b8a172": "802c1e", "ecdeb8": "a44228", "8c7a52": "5c2018", "8a5632": "7c8094", "6a4026": "4a4e62", "a46c3e": "b2b2bc", "4a2e1e": "363f60"})]
 	fenyforras([[Vector2(330, 130), 420.0, Color(1.0, 0.86, 0.56, 1.0)]])      # az alacsony nap
+	levego.kezi = 0.75      # velük van
 	_r = Rajz.uj(self, 0, _tavol)
 	Rajz.uj(self, 0, _kozel).material = elfeny_anyag
 	Rajz.uj(self, 0, _elol)
