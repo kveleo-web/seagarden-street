@@ -27,7 +27,7 @@ const KEP := {
 const SZAVAK := {
 	"jar": ["séta", "jár", "megy", "helyezkedik", "be a házba", "jár, lépcsőzik"],
 	"lepcso": ["lépcső", "mászik"],
-	"szem": ["megnéz", "megnézi", "körülnéz", "odanéz", "közelebb", "megnézi a kabátot", "megnézi magát", "megnézi, mi az", "megnézi a babákat", "benéz a szobájába", "keresgél"],
+	"szem": ["megnéz", "megnézi", "körülnéz", "odanéz", "közelebb", "megnézi a kabátot", "megnézi magát", "megnézi, mi az", "megnézi a babákat", "megnézi, mi van benne", "benéz a szobájába", "keresgél"],
 	"szol": ["megszólal", "kimondja", "ezt mondja", "válasz", "hozzászól", "szól anyunak"],
 	"kez": ["kézbe vesz", "elveszi", "csinálja", "simogat", "megsimogatja", "fölveszi, leteszi", "nyitja, csukja", "megpróbálja", "bedugja", "kattint", "megfog egy babát", "elveszi a csillagot"],
 	"villa": ["megeszi", "egy falat", "megkóstolja"],

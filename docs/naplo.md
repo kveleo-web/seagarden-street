@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27: Käthe, Gréta, Terrence
+
+**Mit:** Käthe levele nagyi kekszesdobozában (`level_olvas.gd`, `tools/kathe_rajz.py`), apu `greti.doc`-ja, Terrence régi blogja (`tools/blog_rajz.py`) és felvillanó telefonja.
+
+**Miért:** kellett egy végighúzódó kérdés; Virág adta a történetet, a betűtípust, a „Karl” megszólítást és az orgonát.
+
+**Nyom:** `docs/fejezetek/09-kathe-greta.md`.
+
+**Ellenőrzés:** mindhárom nyomot végigkattintotta egy próba, képen megnézve. A betűk (La Belle Aurore, Petit Formal Script) szabad, OFL-licencűek. Hollómagas nevű településre a kereső sem talált.
+
 ## 2026-12-27: asztali hangok, három új döntés és öröm, mentés, ikonok, sötét mód
 
 **Mit**

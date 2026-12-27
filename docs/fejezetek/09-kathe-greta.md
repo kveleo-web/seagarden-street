@@ -1,0 +1,30 @@
+# Käthe, Gréta és Terrence (a végighúzódó szál)
+
+Virág döntése, 2026-12-27. A kérdés, ami miatt tudni akarjuk, mi jön: **kit szerettek igazán, és öröklődik-e?** A játék nem válaszol rá, és nem is mondja ki.
+
+## Szabály
+
+Minden nyom mellé jut egy ellenkező is. Aki azt hiszi, tudja a választ, a következő tárgynál elbizonytalanodik.
+
+## Ami kész
+
+| Nyom | Hol | Amit mutat | Ami ellene szól |
+|---|---|---|---|
+| Käthe levele, 1945 | `hazateres.gd`, a nagyi halála utáni látogatásoktól, a kekszesdobozban a fotelján | várja vissza Karlt Badenbe | nagyi tette el, a gombjai közé, szalaggal átkötve: tudta, és megőrizte |
+| Papa borítéka | ugyanott, a levél alatt | megcímezte, bélyeget is tett rá, a feladó „Karl” | nincs rajta pecsét: nem adta fel |
+| `greti.doc` | `pc.gd`, APA mappa | „Nekem minden leveled megvan.” Tizennégyszer mentette el | feleségének sütött tortát; a levelet nem nyomtatta ki |
+| Terrence régi blogja | `lakas.gd`, a kisszoba gépe | M.-ről ír, a kék pulóverről; bluem hozzászólt | „egyszer neked is lesz ilyen” |
+| Terrence telefonja | `lakas.gd`, magától | este felvillan, ő odanéz | „A nyomda.” Lehet, hogy tényleg |
+
+A levél egy része elázott és kikopott, Bluem is csak töredékesen olvassa. Az orgona (nagypapa kedvenc virága) sora tiszta, és egy préselt ág van a lap aljára téve.
+
+Aki a levelet vagy a `greti.doc`-ot megtalálta (`Beall.kathe`, `Beall.greti`), annál Bluem a szoba túlsó végéből is odafordul, ha Terrence telefonja felvillan.
+
+## Ötletek, még nincs kész
+
+- Orgonabokor a ház kertjében; papa minden tavasszal levág egy ágat, és nem mondja, kinek.
+- Nagyi egyszer Karcsinak szólítja papát, hogy a „Karl” feltűnjön.
+- Gréta és a rádió: ugyanaz a dal apu kocsijában és Bluem fülhallgatójában.
+- A demó vége a folyosón: a régi, recsegő rádióváltozat (`docs/demo-es-titok-javaslat.md`).
+
+**M., a kék pulóver és a blog szövege Claude kitalációja**, Virág átírhatja a sajátjára.

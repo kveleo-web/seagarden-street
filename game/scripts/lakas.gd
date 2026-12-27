@@ -63,6 +63,7 @@ func _ready() -> void:
 	legkor({"feny": Vector2(248, 110), "sugar": Vector2(330, 190), "sotet": 0.35, "por": 0.15}, 480.0)
 	Beall.hatterhang("eso", -26.0)
 	_teri = _ulo("terrence", 178, 235, false)
+	Rajz.uj(self, 3, _tel_rajz)
 	if este:
 		_dob[0].x = 380.0
 		_dob[0].y = 128.0
@@ -364,6 +365,71 @@ func _gep() -> void:
 	bluem.flip_h = false
 	Beall.hang("betu", -14.0)
 	await _nyul(0.9)
+	await LevelOlvas.fut(self, [{"kep": load("res://art/fejezet3/blog_lap.png"), "p": Vector2(80, 24), "rajz": _blog}], true)
+	bluem.flip_h = false      # a szoba túlsó végében ott ül, akiről szól
+	await get_tree().create_timer(1.2, false).timeout
+	_teltel = 0.0
+
+# Terrence régi blogja, a mentett lapok közt. Akkor még csak olvasta (Virág, 2026-12-27: bloggerként ismerkedtek meg).
+func _blog(n: Node2D, p: Vector2) -> void:
+	var v := Color("e9e4d4")
+	Iras.rajzol(n, Beall.t("bl_cim"), p + Vector2(22, 41), Color("f6d88a"))
+	Iras.rajzol(n, Beall.t("bl_lap"), p + Vector2(8, 5), v)
+	Iras.rajzol(n, Beall.t("bl_regi"), p + Vector2(238, 70), Color("94bcd8"))
+	var y := 68
+	for k in ["bl_ido", "bl_szov", "bl_k", "bl_k1", "bl_k2"]:
+		var sor := ""
+		for w in (Beall.t(k) + " ¤").split(" "):
+			if w == "¤" or Iras.szeles(sor + " " + w) > 196:
+				Iras.rajzol(n, sor, p + Vector2(23, y), Color("94bcd8") if k in ["bl_ido", "bl_k"] else v)
+				y += 12
+				sor = w
+			else:
+				sor = (sor + " " + w).strip_edges()
+		y += 5
+
+# Terrence telefonja néha felvillan, ő mosolyogva odanéz, aztán lefelé fordítja. Hogy ki ír, nem derül ki.
+# Aki látta Käthe levelét vagy a greti.doc-ot, az a szoba másik végéből is odafordul.
+var _teltel := 99.0
+var _telkov := 16.0
+var _ki_irt := false
+func _tel_rajz(r: Rajz) -> void:
+	if not _teri.visible or _agyban:
+		return
+	_teltel += r.dt
+	_telkov -= r.dt
+	if _telkov < 0.0 and not _foglalt:
+		_telkov = randf_range(28.0, 55.0)
+		_teltel = 0.0
+	if _teltel < r.dt * 1.5:
+		Beall.hang("ertesites", -24.0, 0.8)
+		_telre()
+	if _teltel < 3.2:
+		var e := minf(1.0, _teltel * 5.0) * clampf((3.2 - _teltel) * 6.0, 0.0, 1.0)
+		var p := _teri.position + Vector2(17, -21)
+		r.p(p.x - 2, p.y - 1, 6, 4, Color("16121a"))
+		r.p(p.x - 1, p.y, 4, 2, Color(Color("cfe6f4"), e))
+		Ragyogas.fenyfolt(r, p + Vector2(-6, -8), 34, 38, Color(0.62, 0.82, 1.0, 0.3 * e))
+
+func _telre() -> void:
+	if jatekos == null or _foglalt or _szint != 0:
+		return
+	var kozel := absf(bluem.position.x - _teri.position.x) < 90.0
+	if not (kozel or Beall.kathe or Beall.greti) or _v != 0.0:
+		return
+	await get_tree().create_timer(0.35, false).timeout
+	if jatekos == null or _foglalt or _v != 0.0:
+		return
+	bluem.flip_h = _teri.position.x < bluem.position.x
+	if kozel and not _ki_irt:
+		_ki_irt = true
+		_foglalt = true
+		await get_tree().create_timer(2.6, false).timeout
+		await mond(bluem, "tn_1", {"auto": 1.2})
+		await get_tree().create_timer(0.7, false).timeout
+		await mond(_teri, "tn_2", {"auto": 1.4})
+		await mond(bluem, "tn_3", {"auto": 1.0})
+		_foglalt = false
 
 func _szekreny() -> void:      # nem nyílik rendesen, tele van
 	await _nyul(0.3)

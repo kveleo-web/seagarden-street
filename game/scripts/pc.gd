@@ -7,7 +7,8 @@ extends Jelenet
 const K := Vector2(70, 14)          # a képernyő bal felső sarka, 288×180
 const TARS := "rainboat"
 const IKONOK := ["ARCHIPEL", "INTERNET", "KVAK", "PALETTA"]
-const APA := ["monza.bmp", "szamla.xls", "szerzodes.doc", "szerzodes jo.doc", "szerzodes ez a jo.doc", "NE TOROLD.txt"]
+const APA := ["monza.bmp", "szamla.xls", "szerzodes.doc", "szerzodes jo.doc", "szerzodes ez a jo.doc", "NE TOROLD.txt", "greti.doc"]
+var _apasel := 5
 const FW := 104                     # a festő vászna, kétképpontos pontokkal
 const FH := 64
 const FESTEK := [Color("f8f5ea"), Color("1e1520"), Color("26406a"), Color("3e6cae"), Color("94bcd8"), Color("c23446"), Color("f6b85a"), Color("4c8444"), Color("c85690")]
@@ -572,9 +573,21 @@ func _unhandled_input(e: InputEvent) -> void:
 				if _vonal != "tarcsaz" and _lampa == 0.0:
 					_tarcsaz()
 		"apa":
-			if ok or (katt and Rect2(K + Vector2(88, 50), Vector2(142, 80)).has_point(e.position)):      # apa jegyzete a gép kezeléséről
+			var hol := Rect2(K + Vector2(88, 52), Vector2(142, APA.size() * 12))
+			if katt and hol.has_point(e.position):
+				_apasel = clampi(int((e.position.y - hol.position.y) / 12.0), 0, APA.size() - 1)
+			elif lep != 0:
+				_apasel = posmod(_apasel + lep, APA.size())
+				Beall.hang("betu", -12.0, 1.2)
+			if ok or (katt and hol.has_point(e.position)):
 				Beall.hang("kattan", -14.0, 1.4)
-				_ablak = "jegyzet"
+				if _apasel == 5:      # apa jegyzete a gép kezeléséről
+					_ablak = "jegyzet"
+				elif _apasel == 6:
+					Beall.greti = true
+					_ablak = "greti"
+				else:
+					Beall.hang("ding", -20.0, 0.5)
 		"uzenet" when _vonal != "el" and _vonal != "tarcsaz" and (ok or (katt and Rect2(K + Vector2(4, 122), Vector2(280, 44)).has_point(e.position))):      # megszakadt: innen is vissza lehet hívni a hálót
 			_nyit(1)
 		"uzenet":
@@ -874,6 +887,28 @@ func _kep_rajz(r: Rajz) -> void:
 		"apa":
 			_asztal(r)
 			_apa_mappa(r)
+		"greti":      # apu levele, tizennégyszer elmentve, el nem küldve
+			_asztal(r)
+			_apa_mappa(r)
+			_tab(r, 60, 14, 220, 150)
+			_cim(r, "greti.doc", 62, 16, 216)
+			r.p(K.x + 64, K.y + 30, 212, 118, Color("f8f5ea"))
+			var gy := 35
+			for b in Beall.t("pc_greti").split("\n"):
+				var sor := ""
+				for w in b.split(" "):
+					if Iras.szeles(sor + " " + w) > 198:
+						_sz(r, sor, 70, gy)
+						gy += 11
+						sor = w
+					else:
+						sor = (sor + " " + w).strip_edges()
+				_sz(r, sor, 70, gy)
+				if b != "":
+					gy += 13
+			if fposmod(r.t, 1.0) < 0.55:
+				r.p(K.x + 70, K.y + gy, 1, 8, TINTA)
+			_sz(r, Beall.t("pc_mentve"), 66, 152, SOTET)
 		"jegyzet":
 			_asztal(r)
 			_apa_mappa(r)
@@ -949,10 +984,12 @@ func _ures(r: Rajz, x: float, y: float) -> void:
 				r.p(x + a, y + b, 1, 1, Color("1c3f5c"))
 
 func _apa_mappa(r: Rajz) -> void:
-	_tab(r, 84, 34, 150, 100)
+	_tab(r, 84, 34, 150, 112)
 	_cim(r, Beall.t("pc_apa"), 86, 36, 146)
-	r.p(K.x + 88, K.y + 50, 142, 80, Color("f8f5ea"))
+	r.p(K.x + 88, K.y + 50, 142, 92, Color("f8f5ea"))
 	for i in APA.size():
+		if i == _apasel:
+			r.p(K.x + 90, K.y + 53 + i * 12, 138, 11, Color("c4d4e4"))
 		r.p(K.x + 93, K.y + 54 + i * 12, 6, 8, SOTET); r.p(K.x + 94, K.y + 55 + i * 12, 4, 6, Color("c23446") if i == 0 else Color("ffffff"))
 		_sz(r, APA[i], 104, 54 + i * 12)
 

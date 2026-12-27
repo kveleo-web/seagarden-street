@@ -9,6 +9,7 @@ Minden fejezetnek van saját lapja. Új fejezet lapja a rajz előtt készül el,
 | 2. | `03-nyaralo-es-pusztafahrt.md` | német telefon, a hívás | nyaraló, Pusztafahrt | játszható |
 | 2–3. között | `07-otletek-haromszintes-haz.md` | nincs | a ház, 1988-tól az elköltözésig | játszható |
 | 3. | `05-tancora.md` | a levél | az óra, a szóló | a közepéig játszható |
+| végig | `09-kathe-greta.md` | Terrence telefonja, a régi blog | Käthe levele, a greti.doc | az első nyomok játszhatók |
 | később | `04-otletek-kirakat.md` | – | az utca, karikatúrák | ötlet |
 
 ## Ami végigfut a játékon

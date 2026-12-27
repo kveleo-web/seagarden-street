@@ -138,6 +138,7 @@ func _latogatas() -> void:
 	if _ev == 0:
 		_dolga("nagyi", 0, 290, Rect2(286, 206, 74, 50), _nagyinal)
 	else:
+		_dolga("doboz", 0, 312, Rect2(306, 226, 18, 14), _doboz_nyit)
 		_dolga("izzo", 1, 300, Rect2(288, 124, 26, 14), _izzot)
 		_dolga("baba", 2, 262, Rect2(244, 84, 70, 32), func(): _bpislog = 0.2)
 	_szabad = true
@@ -485,6 +486,20 @@ func _igazit() -> void:
 		_volt["jo"] = true
 		await _szolal("apu_", "ht_jo", 1.4)
 
+# Nagyi gombjai közt egy levél, amit nem ő kapott, alatta egy boríték papa írásával. Bélyeg van rajta, pecsét nincs.
+func _doboz_nyit() -> void:
+	Beall.hang("koppan", -14.0, 1.7)
+	Beall.kathe = true
+	var sorok := []
+	for i in 7:
+		sorok.append("kl_%d" % i)
+	await LevelOlvas.fut(self, [
+		{"kep": load("res://art/haz/kathe_doboz.png"), "p": Vector2(135, 32)},
+		{"kep": load("res://art/haz/kathe_level.png"), "p": Vector2(90, 12), "sorok": sorok, "sav": [[2, 22], [22, 22], [42, 42], [82, 22], [102, 42], [142, 42], [184, 26]]},
+		{"kep": load("res://art/haz/kathe_boritek.png"), "p": Vector2(142, 72)}])
+	Beall.hang("koppan", -16.0, 1.5)
+	await get_tree().create_timer(0.8, false).timeout
+
 func _izzot() -> void:
 	if _izzo > 0.0:
 		return
@@ -602,6 +617,12 @@ func _kacat_rajz(r: Rajz) -> void:
 	r.p(_samlix() - 6, 180, 14, 1, Color("5a3a26"))
 	r.p(_samlix() - 5, 181, 2, 9, Color("6e4a30"))
 	r.p(_samlix() + 5, 181, 2, 9, Color("6e4a30"))
+	if _ev > 0:      # nagyi kekszesdoboza a fotelján; gombok vannak benne
+		r.p(307, 232, 16, 6, Color("26406a"))
+		r.p(308, 231, 14, 1, Color("94bcd8"))
+		r.p(307, 232, 16, 1, Color("3e6cae"))
+		r.p(309, 234, 4, 2, Color("d8c596"))
+		r.p(307, 237, 16, 1, Color("16244a"))
 	if _ev > 0 or _keret:      # a járókeret a fotel mellett
 		for q in [[349, 0], [357, 1]]:
 			for j in 24:

@@ -94,3 +94,5 @@
 - `game/scripts/levego.gd`, `game/shaders/levego.gdshader`: a jelenet közös levegője (nyugati fény, koromsötét, visszatéréskor szűkebb)
 - `game/tools/to_hang.py`: a nyaraló hangjai és a visszafelé beszélő suttogás
 - `game/tools/forras/radio/`: a rádiós hangjáték
+
+**Újabb scriptek (2026-12-27):** `esotanc.gd` (tánc az esőben), `ikonok.gd` (súgóikonok), `level_olvas.gd` (levél és régi blog kézben). Rajzok: `tools/kathe_rajz.py`, `tools/blog_rajz.py`; betűk: `tools/forras/betu/`.
