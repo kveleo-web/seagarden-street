@@ -333,5 +333,6 @@ for (const n of ['bluem_ovis', 'bluem_kamasz', 'bluem_30', 'bluem_37', 'bluem_fe
 }
 const FULES = [['6e6a62', 'b8b2a4', 'ece6d6'], ['14424a', '24707a', '4aa4aa'], ['5a1a3a', 'a8386e', 'e07aa8'], ['8a5a18', 'd09a34', 'f6d06a'], ['3a2a66', '6a4ea8', 'a88ad8']];      // Bluem fejhallgatói
 FULES.forEach((f, i) => { ALAK['bluem_f' + i] = { ...ALAK.bluem_felnott, fules: f }; ALAK['bluem_f' + i + '_ul'] = { ...ALAK.bluem_felnott, ul: 1, fules: f }; });
+ALAK.ul_f = { ...ALAK.ul, fules: FULES[1] };      // az étkezőben, amíg a dal szól
 const ki = {}; for (const n in ALAK) ki[n] = Array.from({ length: ALAK[n].orias ? 72 : ALAK[n].ul ? 3 : n === 'bluem_ovis' ? 34 : n === 'anyu_nagy' || ALAK[n].dem ? 28 : 24 }, (_, F) => { BOR = ALAK[n].bor || FEHERBOR; return kep(ALAK[n], F); });
 require('fs').writeFileSync(process.argv[2], JSON.stringify(ki));

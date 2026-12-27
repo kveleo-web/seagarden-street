@@ -28,8 +28,8 @@ for nev, kk in adat.items():
     if nev.endswith('_ul'):
         ki.save(f'art/haz/{nev}.png')
         continue
-    if nev == 'ul':
-        for k in range(n): ki.crop((k * m, 0, k * m + m, m)).save(f'art/kantin/bluem_ul_{k}.png')
+    if nev in ('ul', 'ul_f'):
+        for k in range(n): ki.crop((k * m, 0, k * m + m, m)).save(f'art/kantin/bluem_{nev}_{k}.png')
         continue
     if lab: csusz[nev] = round(max(lab) - min(lab), 1)
     ki.save(f'art/fejezet1/{nev}.png')

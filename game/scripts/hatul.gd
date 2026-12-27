@@ -146,7 +146,7 @@ func _indul() -> void:
 	bemenet = _nez
 	sugo("sug_hatul")
 	# ha a játékos csak ül, anyu magától is gyakorol
-	await var_(9.0)
+	await var_(4.0)
 	if _nezelodik and not _beszel and _volt.is_empty():
 		_megszolal("anyu")
 
@@ -259,7 +259,7 @@ func _megszolal(ki: String) -> void:
 		await var_(0.5)
 		await _kinal()
 	_beszel = false
-	if _volt.has("anyu") and _volt.has("apu") and (evett or _kinalt >= 3):
+	if _volt.has("anyu") and (evett or _kinalt >= 2):
 		await var_(0.8)
 		_ablakhoz()
 	elif _hol == 0:
@@ -402,7 +402,7 @@ func _ablakhoz() -> void:
 		if not tett and not evett and ido > 4.0:
 			tett = true
 			_letesz()
-		if not volt_or and (ido > 11.0 or (_para.rajzolt > 420.0 and ido > 6.5)):
+		if not volt_or and (ido > 8.0 or (_para.rajzolt > 420.0 and ido > 5.0)):
 			volt_or = true
 			await _megallnak()
 		var kesz: bool = jobb or Input.is_action_just_pressed("ok")
@@ -473,8 +473,7 @@ func _megallnak() -> void:
 	await var_(1.7)
 	_feny_megy(Vector2(338, 128), 1.6)
 	await var_(2.0)
-	_feny_megy(Vector2(176, 168), 1.0)
-	await var_(4.2)
+	await var_(0.6)
 	Beall.hang("kattan", -14.0, 0.7)
 	_feny.visible = false
 	await _atvalt(load("res://art/auto/szorny_kozel.png"), Vector2i(8, 9), 56, true, Vector2(240.0 - ORKOZEP, ORFENT), 0.7)      # leoltja, és oldalt fordulva továbbmegy

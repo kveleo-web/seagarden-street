@@ -54,8 +54,8 @@ func _fut() -> void:
 	await var_(0.9)
 	_cso.indul()
 	lepett.connect(_lepes)
-	create_tween().tween_method(_sotetul, 0.5, 0.82, 3.6)
-	await setal(_arny, 180.0, 60.0)
+	create_tween().tween_method(_sotetul, 0.5, 0.82, 2.1)
+	await setal(_arny, 180.0, 104.0)
 	await var_(0.5)
 	# a lámpa alatt emberré húzódik össze
 	Beall.hang("ding", -26.0, 0.4)
@@ -70,20 +70,7 @@ func _fut() -> void:
 	_cso.megall()
 	create_tween().tween_property(_or, "modulate", Color(0.86, 0.86, 0.96), 0.5)
 	await var_(0.6)
-	# bevilágít: a fény végigmegy a hátsó ülésen
-	Beall.hang("kattan", -12.0, 1.1)
 	_or.play("nyul")
-	await var_(0.35)
-	_nyalab = 1.0
-	_irany = -0.16
-	var tf := create_tween().set_trans(Tween.TRANS_SINE)
-	tf.tween_property(self, "_irany", 0.02, 0.9)
-	tf.tween_interval(0.3)
-	tf.tween_property(self, "_irany", -0.2, 0.7)
-	await tf.finished
-	await var_(0.25)
-	_nyalab = 0.0
-	Beall.hang("kattan", -12.0, 1.0)
 	await var_(0.3)
 	# kettőt koppint a kocsira: mehetnek
 	for k in 2:
@@ -97,7 +84,7 @@ func _fut() -> void:
 		await var_(0.12)
 	await var_(0.3)
 	_or.set_meta("hang", -14.0)
-	await setal(_or, 408.0, 46.0)
+	await setal(_or, 300.0, 62.0)
 	var tw := create_tween()
 	tw.tween_property(_or, "modulate:a", 0.0, 0.3)
 	await var_(0.7)
@@ -106,7 +93,7 @@ func _fut() -> void:
 	Beall.hang("kattan", -14.0, 0.8)
 	await var_(0.4)
 	var tw2 := create_tween()
-	tw2.tween_property(self, "_sorompo", 1.0, 1.5).set_trans(Tween.TRANS_SINE)
+	tw2.tween_property(self, "_sorompo", 1.0, 0.9).set_trans(Tween.TRANS_SINE)
 	await tw2.finished
 	Beall.hatterhang("motor", -11.0)
 	var kerek := Beall.hurok(self, "kerek")      # a jelenettel együtt elhallgat, nem lóg át a boltba
@@ -114,8 +101,8 @@ func _fut() -> void:
 	tk.tween_property(kerek, "volume_db", -14.0, 0.6)
 	tk.tween_property(kerek, "volume_db", -60.0, 1.8).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
 	var tw3 := create_tween()
-	tw3.tween_property(_kocsi, "position:x", 520.0, 3.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	await var_(2.8)
+	tw3.tween_property(_kocsi, "position:x", 520.0, 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	await var_(2.4)
 	vege.emit(null)
 
 func _sotetul(v: float) -> void:

@@ -2,6 +2,18 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27: Nyitány, homokvár, nyugalomszigete, samli
+
+**Mit:** az étkezőben Bluem fülesben eszik, szól a Huntázia-dal; egy kolléga megszólítja, le kell vennie, és elkéri a széket. Ha lenyeli a választ, viszik; ha szól, a szék ott marad üresen. A szomszéd asztal csak ezután kezd beszélni, hogy a dal alatt ne vesszen el; az utolsó falathoz a beszélgetés 85 százaléka kell. Az autóban nagyi két kínálás után hagyja az ablakot, a határőr lámpája egyszer megy végig, a kinti jelenet kb. feleannyi. A homokvárnál a tó külön kattintható, felirat és nyíl mutatja a sorrendet, a vizes homok sötét; a kéz és apu ásója kikerült (`tools/homok_targyak.py`). A lakásban a füles a fogason lóg: fülessel csak a dal szól, nem csöngetnek, a fényfüzér lassan hullámzik; a szomszédok beszéde az ajtón át kikerült. A samlin a gyerek Bluem lába gyerekláb, a felnőtt nem lebeg.
+
+**Miért:** Virág kérései (2026-12-27).
+
+**Nyom:** `kantin.gd`, `hatul.gd`, `auto.gd`, `homokvar.gd`, `lakas.gd`, `tools/figurak.js`.
+
+**Ellenőrzés:** próbajátékosok és képek; hangot ember nem ellenőrzött.
+
+**Hangok (nyitott):** a halasbódé asztalánál mindenki a saját hangján szóljon. Nagyi: kedves női hang, mélyítés nélkül, enyhén vidékies. Papa: művelt, cinikus, de hétköznapi, nem színész. Apu: férfias, ráhagyós („igeeen, jól van, mucikám, peersze”), közben bizonytalan, panaszkodós és cinikus, alapvetően jó fej. A kész minták nem döntenek; saját mondaton kell próbafelvétel.
+
 ## 2026-12-27: Ritkítás, nehezedő lenyelés, anyu új hangjai
 
 **Mit:** a tea, a zuhany, a porolás, a postaláda és a jegyautomata megint sima mozdulat. A lenyelésnek súlya van (`Nyel.fut` utolsó paramétere): 0 az ebédlőben és a liftben, 1 a hívásban (`hv_egy_b`), 2 az első látogatáskor anyunál (`ht_k4b`), ahol hiába tartja. A képszél csak annak szűkül visszatéréskor, aki lenyelte a mondatait. A samli látogatásonként távolabb áll a kanapétól, a konyhai és a tévés döntés szerint. Aki elhitte a tévé előtti ítéletet, annak a gyerekkori két mondat visszajön, és egy válasza hiányzik. Anyu hangja: haz_en, szoba_en, oreg hu/en, konyha hu/en, dallas hu/en elkészült.

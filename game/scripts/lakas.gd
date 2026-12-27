@@ -62,7 +62,6 @@ func _ready() -> void:
 	fenyforras([[Vector2(248, 90), 230.0, Color(1.0, 0.85, 0.6, 0.6)], [Vector2(345, 160), 120.0, Color(1.0, 0.8, 0.5, 0.5)], [Vector2(50, 185), 110.0, Color(1.0, 0.8, 0.5, 0.5)]])
 	legkor({"feny": Vector2(248, 110), "sugar": Vector2(330, 190), "sotet": 0.35, "por": 0.15}, 480.0)
 	Beall.hatterhang("eso", -26.0)
-	_ajton_at()
 	_teri = _ulo("terrence", 178, 235, false)
 	if este:
 		_dob[0].x = 380.0
@@ -98,20 +97,6 @@ func _keszlet() -> void:
 func _letesz(i: int) -> void:
 	var h: Array = HELY[mini(_dob.size(), HELY.size() - 1)]
 	_dob.append({"i": i, "x": h[0], "y": h[1], "sz": h[2], "nyit": este and _dob.is_empty(), "k": [1, 0, 3, 2, 3, 1, 1, 0][mini(_dob.size(), 7)]})
-
-# a két szomszéd az ajtón át: tovább beszélnek, tompán, az ajtónál hallani a legjobban
-func _ajton_at() -> void:
-	if Beall.lepcso_hol < 0.0:
-		return
-	var p := Beall.szol(self, "lepcso_fal_" + Beall.nyelv, -30.0)
-	p.seek(Beall.lepcso_hol)
-	Beall.lepcso_hol = -1.0
-	while is_instance_valid(p) and p.playing:
-		await get_tree().process_frame
-		if not is_instance_valid(p):
-			return
-		var x := bluem.position.x if bluem else 311.0
-		p.volume_db = lerpf(-7.0, -17.0, clampf(absf(x - 311.0) / 220.0, 0.0, 1.0)) - (6.0 if _szint > 0 else 0.0) - (14.0 if _zuhany else 0.0)
 
 func _ulo(nev: String, x: float, talp: float, bal: bool) -> Sprite2D:
 	var s := Sprite2D.new()
@@ -174,6 +159,8 @@ func _helyek() -> void:
 			targy(148, 156, _kopog, Rect2(146, 100, 8, 60), Vector2(150, 140))
 			targy(176, 214, _kanape, Rect2(158, 196, 60, 40), Vector2(200, 186))
 			targy(160, 174, _ablak, Rect2(168, 46, 46, 134), Vector2(190, 110))
+			targy(280, 296, _fuleset, Rect2(280, 186, 14, 18), Vector2(287, 184))      # a fogason, az ajtó mellett
+			helyek[-1]["mit"] = func(): return "fules_le" if _fules else "fules"
 			targy(302, 322, _bejarat, Rect2(296, 146, 30, 94), Vector2(311, 150))
 			targy(352, 370, _tea, Rect2(350, 184, 16, 16), Vector2(358, 180))
 			targy(384, 402, _huto_nyit, Rect2(386, 158, 17, 82), Vector2(394, 172))
@@ -434,7 +421,7 @@ func _konyv() -> void:
 # leül Terrence mellé. Itt nem jön se tenger, se csillag: esik az eső, ég a lámpa.
 func _kanape() -> void:
 	bluem.visible = false
-	_bl_ul = _ulo("bluem_felnott", 203, 235, true)
+	_bl_ul = _ulo(("bluem_f%d" % Beall.fules) if _fules else "bluem_felnott", 203, 235, true)
 	Beall.hang("dobban", -24.0, 1.3)
 	if not _tanyer:
 		await get_tree().create_timer(0.8, false).timeout
@@ -486,6 +473,8 @@ func _lefekszik() -> void:
 	jatekos = null
 	helyek.clear()
 	sugo("")
+	if _fules:
+		_fuleset_vesz()
 	await setal(bluem, 324, 40)
 	bluem.visible = false
 	_agyban = true
@@ -536,7 +525,8 @@ func _process(dt: float) -> void:
 	_t += dt
 	if not _repul.is_empty():
 		_repul.t = minf(1.0, _repul.t + dt * 0.45)
-	if _csenget > 0.0 and jatekos != null and not _foglalt and _lepcso < 0:
+	_sziget(dt)
+	if _csenget > 0.0 and not _fules and jatekos != null and not _foglalt and _lepcso < 0:
 		_csenget = maxf(0.0, _csenget - dt)
 		if _csenget == 0.0:
 			Beall.hang("ding", -8.0, 0.7)
@@ -592,6 +582,7 @@ func _emlekek(r: Rajz) -> void:
 
 func _hatul(r: Rajz) -> void:
 	_emlekek(r)
+	_sziget_rajz(r)
 	if _szomszed:      # szemben eloltják a villanyt, máshol fölgyullad
 		r.p(198, 111, 8, 13, Color("22283e"))
 		r.p(177, 109, 8, 13, Color("f6d38a"))
@@ -709,3 +700,58 @@ func _fent(r: Rajz) -> void:
 					r.p(290 + (i * 37) % 112, 34 + (i * 23) % 70, 1, 1, Color(0.95, 0.92, 0.7, _sotet * (0.5 + 0.3 * sin(_t + i))))
 		else:
 			r.p(0, 0, 480, 270, s)
+
+# --- nyugalomszigete (Virág, 2026-12-27) ---
+# Fülessel a fülén a saját dala szól, az eső alig, nem csönget senki, és addig marad így, ameddig jólesik. A lakás vele lélegzik.
+var _fules := false
+var _sz := 0.0
+var _dal: AudioStreamPlayer
+var _ablakok := 0.0
+func _fuleset() -> void:
+	bluem.flip_h = true
+	bluem.play("nyul")
+	await get_tree().create_timer(0.4, false).timeout
+	_fuleset_vesz()
+	allj(bluem)
+
+func _fuleset_vesz() -> void:
+	_fules = not _fules
+	Beall.hang("nesz_dzseki1", -14.0, 1.3)
+	var a := bluem.animation
+	bluem.sprite_frames = load(ALAK[("bluem_f%d" % Beall.fules) if _fules else "felnott"][0])
+	bluem.play(a)
+	if _dal == null:
+		_dal = Beall.zene(self, "parkplacc", -50.0, true)
+	if _fules and not _dal.playing:
+		_dal.play()
+
+func _sziget(dt: float) -> void:
+	_sz = move_toward(_sz, 1.0 if _fules else 0.0, dt * (0.5 if _fules else 1.2))
+	if _dal:
+		_dal.volume_db = lerpf(-60.0, -8.0, sqrt(_sz)) - (4.0 if _agyban else 0.0)
+	if _sz > 0.0:
+		_ablakok += dt * _sz
+		if _macska < 0.0 and fmod(_ablakok, 23.0) < dt:
+			_macska = 0.0
+
+const SZEMKOZT := [Vector2(177, 61), Vector2(198, 61), Vector2(177, 79), Vector2(198, 96), Vector2(177, 96)]
+func _sziget_rajz(r: Rajz) -> void:
+	if not _fules:      # a fogason lóg
+		var c := Color(preload("res://scripts/utca.gd").SZIN[Beall.fules])
+		r.p(286, 186, 3, 2, Color("6e4a30"))
+		r.p(284, 188, 7, 1, c.darkened(0.25))
+		r.p(283, 189, 1, 4, c.darkened(0.25))
+		r.p(291, 189, 1, 4, c.darkened(0.25))
+		r.p(281, 192, 4, 6, c)
+		r.p(290, 192, 4, 6, c)
+		r.p(284, 193, 1, 4, c.darkened(0.45))
+		r.p(290, 193, 1, 4, c.darkened(0.45))
+	if _sz <= 0.0:
+		return
+	if _fuzer:      # a fényfüzér sorban, lassan fölfénylik
+		for i in 9:
+			var u := pow(maxf(0.0, sin(_t * 1.5 - i * 0.55)), 3.0) * _sz
+			var p := Vector2(12 + i * 9, 42 + roundf(sin(i / 8.0 * 3.14) * 5))
+			r.p(p.x, p.y, 2, 2, Color(1.0, 0.86, 0.5, 0.9 * u))
+			r.p(p.x - 1, p.y, 4, 2, Color(1.0, 0.75, 0.4, 0.28 * u))
+			r.p(p.x, p.y - 1, 2, 4, Color(1.0, 0.75, 0.4, 0.28 * u))
