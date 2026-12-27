@@ -150,3 +150,6 @@ Két minta: a sapkás munkás, és a szélben álló, bő kabátos lány sziluet
 **Önellenőrzés minden új rajznál:** a végtag a testhez tartozik, a kéz fog; a tárgy a saját nevén felismerhető; a stílus egyezik a többi jelenettel; a forma mögött van logika (mi tartja, mire való); semmi nem lóg át a szomszéd felületre.
 
 **Kisebbségi érzés, képben:** a többiek egymás felé fordulnak, a fény és a szín az ő oldalukon van, Bluem egy fél lépéssel a körön kívül áll, a szavak lyukasan érnek oda. Kiírva sehol.
+
+- **Ívek (Virág, 2026-12-27):** ami a valóságban hajlik (autóablak sarka, kárpit széle, háttámla), az folyamatos ív, nem egymáshoz tört egyenes szakaszok.
+- **Jelzés (Virág, 2026-12-27):** az aktiválható tárgy maga kap enyhe fényt a körvonalán belül; keret és udvar nincs.

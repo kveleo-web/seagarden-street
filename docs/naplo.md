@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Íves autóablakok, a tárgyak saját fénye
+- **Mit:** Az autó oldalablakának és a két első kis oldalablaknak a sarka folyamatos ív, a kárpit széle és az első ülés válla is. Az aktiválható dolgok körül nincs többé udvar vagy keret: maga a tárgy melegszik fel enyhén, rajta az egérrel jobban. A fehér fénypont maradt.
+- **Miért:** Virág: „az ilyen szélek lehetnének majd szép seamlessly ívesek”; „az aura lehet kisebb”, „kevéssé keretszerű, inkább maguk a spriteok kapjanak egy enyhe fényt”.
+- **Nyom:** Pixelwright `auto_belso_bal` (2. képkocka) és `auto_elol`; `art/auto/oldalablak.png`, `szelvedo.png`, `szelvedo_eso.png`; `scripts/derites.gd`, `shaders/derites.gdshader`, `jelzo.gd`.
+- **Ellenőrzés:** betöltési próba, robotok, böngészős képek.
+
 ## 2026-12-26 – Régi jelenetek csiszolása: lift, nyaraló, közös fények
 - **Mit:** A liftben a tömeg közelről saját, nagy méretű figurákból áll (eddig a kicsik voltak kétszeresre nagyítva), új fülkével: tükör a hátakkal, gombtábla, terhelési tábla, letépett sarkú hirdetmény, matrica. A piros gomb egy pillanatra megállítja a liftet. Nagy felület köré nem kerül udvar, csak fénypont. A szélek sötétítő pöttyei halványabbak, így nem ütnek át a figurákon. Anyu árnyéka a nyaralóban halkabb, csak a bántó mondatnál erősödik meg. A súgósor vékony sötét peremet kapott.
 - **Miért:** Virág: „Csiszold a régieket”. Egymás mellé téve a lift maradt el a legjobban a lakás és a ház mögött.
