@@ -3,10 +3,10 @@ extends Node
 # Nyelv, hangerő, szövegtempó, teljes képernyő; mentés a user:// mappába.
 # Itt jönnek létre az irányítás akciói is (billentyű, egér, kontroller), és itt szólnak a hangok.
 
-const BESZED := ["flida_penz1", "flida_penz2", "flida_nok", "kn_1", "kn_2", "kn_3", "kn_4", "kn_5", "kn_6", "kn_7", "kn_8", "kn_9", "kn_10", "kn_11", "kn_12", "kn_13", "kn_14", "kn_15", "kn_16", "kn_17", "kn_18", "kn_19", "kn_20", "kn_21", "kn_22",
+const BESZED := ["flida_penz1", "flida_penz2", "flida_nok", "kn_17", "kn_18", "kn_19", "kn_20", "kn_21", "kn_22",
 	"sz_d_1", "sz_d_2", "sz_d_3", "sz_d_4", "sz_d_5", "sz_d_6", "sz_d_7", "sz_d_8", "sz_d_9", "sz_d_10", "sz_d_11",
 	"sz_d_h1", "sz_d_h1b", "sz_d_h2", "sz_d_h2b", "sz_d_h3", "sz_d_h3b", "sz_d_h4"]      # tools/iroda_hang.py
-const FOSZLANY := ["alfredo_hu", "alfredo_en", "lift_hu", "lift_en", "koltozes_hu", "koltozes_en", "folyoso_hu", "folyoso_en", "duo_en"]
+const FOSZLANY := ["duo_hu", "duo_en", "alfredo_hu", "alfredo_en", "lift_hu", "lift_en", "koltozes_hu", "koltozes_en", "folyoso_hu", "folyoso_en"]      # hallott beszélgetések, egy-egy fájlban
 signal valtozott
 signal eszkoz            # billentyűről kontrollerre váltott, vagy vissza
 
@@ -40,11 +40,8 @@ func _ready() -> void:
 	_betolt()
 	for n in ["betu", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "eroter", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj"] + BESZED:
 		_hangok[n] = load("res://hang/%s.wav" % n)
-	for n in FOSZLANY:      # több mondatos, hallott beszélgetések: nev_nyelv_1.ogg, _2.ogg...
-		var i := 1
-		while ResourceLoader.exists("res://hang/%s_%d.ogg" % [n, i]):
-			_hangok["%s_%d" % [n, i]] = load("res://hang/%s_%d.ogg" % [n, i])
-			i += 1
+	for n in FOSZLANY:
+		_hangok[n] = load("res://hang/%s.ogg" % n)
 	for i in 6:
 		var p := AudioStreamPlayer.new()
 		add_child(p)
@@ -246,17 +243,11 @@ func szol(hova: Node, nev: String, db := -6.0) -> AudioStreamPlayer:
 func felolvasva(kulcs: String) -> bool:
 	return _hangok.has("sz_" + kulcs) and (nyelv == "hu" or not kulcs in ["d_9", "d_10"])
 
-func van_hang(nev: String) -> bool:
-	return _hangok.has(nev)
-
-# Egy hallott beszélgetés, felirat nélkül, a játék nyelvén. A mehet dönti el, folytatják-e.
-func foszlany(hova: Node, nev: String, db: float, mehet: Callable) -> void:
-	var i := 1
-	while is_instance_valid(hova) and hova.is_inside_tree() and mehet.call() and van_hang("%s_%s_%d" % [nev, nyelv, i]):
-		var n := "%s_%s_%d" % [nev, nyelv, i]
-		szol(hova, n, db).add_to_group("foszlany")
-		await get_tree().create_timer(hossz(n) * 0.95 + 0.12, false).timeout
-		i += 1
+# Egy hallott beszélgetés, felirat nélkül, a játék nyelvén
+func foszlany(hova: Node, nev: String, db: float) -> void:
+	var n := nev + "_" + nyelv
+	szol(hova, n, db).add_to_group("foszlany")
+	await get_tree().create_timer(hossz(n), false).timeout
 
 func hossz(nev: String) -> float:
 	return _hangok[nev].get_length()

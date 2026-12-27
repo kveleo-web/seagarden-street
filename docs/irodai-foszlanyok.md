@@ -66,9 +66,9 @@ Német nő telefonhangja, vékony vonalon: udvarias, egyre türelmetlenebb.
 ## Hosszabb foszlányok (2026-12-27, `hang/*.ogg`)
 Virág iránya: az ilyen hallott foszlány ezerszer jobb, mint a leírt párbeszéd; a későbbi jelenetekbe is kell, az irányt ő mondja. Nem mind az ebédlőbe való: lift, folyosó is. A nő és az apuka az irodában is visszatér: előbb hallani őket, mint látni. Senki nem mondja ki, hogy a spórolásuk már póz, és azt sem, hogy Zsolti csak jóhiszemű.
 
-### Ebédlő: nőgyógyász, alfredo, Zsolti (`duo3.txt`)
-Minden második beüléskor ezzel kezdik.
-- Nő: Amúgy a nőgyógyász, öö, harmincötezer volt. Húsz perc.
+### Ebédlő: nőgyógyász, alfredo, Zsolti (`otven.txt`, `duo3.txt`, `zsolti.txt`)
+Minden második beüléskor ezzel kezdik. Zsoltit mosolyogva marják.
+- Nő: Amúgy a nőgyógyász, öö, ötvenezer volt. Húsz perc.
 - Férfi: Kati is fizetősre jár. Hát, ezen ne spóroljunk.
 - Nő: Legalább rám néz, miközben beszél.
 - Férfi: (evés közben) Te, ez, öö... ez most alfredo?
@@ -80,20 +80,21 @@ Minden második beüléskor ezzel kezdik.
 - Férfi: Cukor? Na jó, de akkor ketchup is mehet.
 - Nő: A gyerekeknek azzal csinálom.
 - Férfi: Az olaszok is így csinálják. Csak ott más a tejszín.
-- Nő: A Zsolti meg hozza a kis dobozait. Vasárnap megfőz öt napra.
-- Férfi: Food prepping.
-- Nő: Cukkini. Öt doboz cukkini.
-- Férfi: Aranyos gyerek amúgy.
-- Nő: Nagyon aranyos.
-- Férfi: Bement a főnökhöz, hogy ő szívesen marad tovább, ha kell. Ingyen.
-- Nő: Jaj. Hát, ő... ő ilyen lelkes.
-- Férfi: Nem rossz ember. Csak hát, tudod. Nem egy észkombájn.
-- Nő: És amikor pogácsát hozott? Az egész emeletnek. Az anyja sütötte.
-- Férfi: Mert hogy születésnapja volt.
-- Nő: Senki nem tudta. Ott állt a tálcával, szegény.
-- Férfi: Szegény.
-- Nő: A pogácsa mondjuk jó volt.
-- Férfi: Az jó volt. Egy kis majonézzel.
+- Nő: A Zsolti meg hozza a kis dobozait. Öt napra megfőzve.
+- Férfi: Food prepping. Öt doboz cukkini.
+- Nő: Imádom. Olyan kis... rendes.
+- Férfi: Nagyon rendes. Bement a főnökhöz, hogy ő szívesen marad tovább. Ingyen.
+- Nő: Jaj. És mit mondtak neki?
+- Férfi: Megköszönték. Azóta minden szombaton bent van.
+- Nő: De cuki.
+- Férfi: Mondtam is neki, hogy Zsolti, te vagy itt a legfontosabb ember.
+- Nő: És elhitte?
+- Férfi: Kihúzta magát.
+- Nő: És a pogácsa? A születésnapjára. Az anyukája sütötte.
+- Férfi: Ott állt a tálcával. Harmincnyolc évesen.
+- Nő: Mondtam neki, hogy anyukádnak puszi. Fel is hívta. Ott, előttem.
+- Férfi: Drága. A pogácsa mondjuk jó volt.
+- Nő: Jó volt. Egy kis majonézzel.
 
 ### Lift: kiárusítás (`duo4.txt`)
 - Nő: Pénteken lesz megint kiárusítás. A B épületben.
@@ -133,6 +134,7 @@ Bluem régi pesti házban lakik. Nem szól közbe.
 - Nő: Ott csak az lakik, aki beleragadt.
 
 ### Folyosó, a kártyaolvasónál: szerverek (`szerver.txt`)
+A só kimarad a játékból, mert a folyosón nem esznek.
 Rezzenéstelen arccal; senki nem nevet rajta.
 - Férfi: A régi szervereket meg a nyomtatót csak ki kell tenni a folyosóra.
 - Nő: Minek?
@@ -196,8 +198,7 @@ Rezzenéstelen arccal; senki nem nevet rajta.
 - Férfi: We call the scrap guys in Borsod, and by morning there is no trace.
 - Nő: Oh. Okay. Can you pass the salt?
 
-**Felvételre vár** (`duo3_en_uj.txt`, 486 kredit; addig a korábbi, rizses változat szól):
-- Nő: So the gynecologist was, uh, thirty-five thousand. Twenty minutes.
+- Nő: So the gynecologist was, uh, fifty thousand. Twenty minutes.
 - Férfi: Kati goes private too. That's not where you save money.
 - Nő: At least mine looks at me when she's talking.
 - Férfi: (evés közben) Hey, is this, uh... is this supposed to be alfredo?
@@ -209,20 +210,21 @@ Rezzenéstelen arccal; senki nem nevet rajta.
 - Férfi: Sugar? Okay, but then you might as well do ketchup.
 - Nő: That's how I make it for the kids.
 - Férfi: That's how the Italians do it. They just have different cream.
-- Nő: And then Zsolti with his little containers. Cooks on Sunday for the whole week.
-- Férfi: Meal prep.
-- Nő: Zucchini. Five boxes of zucchini.
-- Férfi: He's a sweet kid, though.
-- Nő: So sweet.
-- Férfi: He went to the boss and said he's happy to stay late if anyone needs him. For free.
-- Nő: Oh no. Well, he's... he's very enthusiastic.
-- Férfi: He's not a bad guy. He's just, you know. Not the sharpest.
-- Nő: And when he brought in those biscuits? For the whole floor. His mom made them.
-- Férfi: Because it was his birthday.
-- Nő: Nobody knew. He just stood there with the tray, poor thing.
-- Férfi: Poor thing.
-- Nő: The biscuits were good, though.
-- Férfi: They were good. With a little mayo.
+- Nő: And Zsolti with his little containers. Cooked for the whole week.
+- Férfi: Meal prep. Five boxes of zucchini.
+- Nő: I love him. He's just so... nice.
+- Férfi: So nice. He went to the boss and said he's happy to stay late. For free.
+- Nő: Oh no. And what did they say?
+- Férfi: They said thank you. He's been in every Saturday since.
+- Nő: That's adorable.
+- Férfi: I told him, Zsolti, you're the most important person here.
+- Nő: And he bought it?
+- Férfi: He stood up straighter.
+- Nő: And the biscuits? For his birthday. His mommy made them.
+- Férfi: Just standing there with the tray. Thirty-eight years old.
+- Nő: I said, give your mom a kiss from me. He called her. Right there, in front of me.
+- Férfi: Bless him. The biscuits were good, though.
+- Nő: They were good. With a little mayo.
 
 ## Jóváhagyott nyomasztó jelenetek, sorrendben (Virág, 2026-12-27)
 1. Lift: mindenki a hétvégéjéről beszél, és amikor Bluem beszáll, elhallgatnak.
@@ -245,3 +247,5 @@ Rezzenéstelen arccal; senki nem nevet rajta.
 - B: Nie. Ein Kind braucht doch frische Luft.
 - A: Na ja. Nimmst wieder die Rosencreme?
 - B: Freilich. Die nehm ich seit zwanzig Jahren.
+
+**Változás (2026-12-27):** a „Vagy keressen mást”-ot csak a nő mondja, a férfi nem előzi meg. Az Apgar-mondat új: „Nekünk meg tízes lett az Apgár. Tízes. Hát, az apja lánya.”

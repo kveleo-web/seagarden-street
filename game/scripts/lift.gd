@@ -276,8 +276,10 @@ func _kozel_goz(n: Node2D) -> void:
 
 var _hallani := true
 func _beszelnek() -> void:
-	await Beall.foszlany(self, "lift", -5.0, func(): return _hallani)
-	await Beall.foszlany(self, "koltozes", -6.0, func(): return _hallani)
+	await Beall.foszlany(self, "lift", -5.0)
+	await var_(0.8)
+	if _hallani:
+		await Beall.foszlany(self, "koltozes", -6.0)
 
 func _fut() -> void:
 	Beall.hatterhang("zsongas", -22.0)

@@ -164,34 +164,46 @@ func _lampafeny() -> void:
 var _falat := 0
 var _csend := false
 var _beszel: Array = []
-func _asztal() -> void:      # a szomszéd asztal; újra beülve a másik témával kezdik
-	var t := [["duo_en", [1, 7, 10, 13]] if Beall.nyelv == "en" else ["kn", [1, 7, 10, 13, 14], 16], ["alfredo_" + Beall.nyelv, [4, 7, 10, 19]]]
+func _hangos() -> float:      # falatról falatra közelebb
+	return lerpf(-9.0, -3.0, _falat / 5.0) + (1.5 if Beall.hangulat == 2 else 0.0)
+
+func _asztal() -> void:      # a szomszéd asztal, egyben felvéve; újra beülve a másik témával kezdik
+	var t := ["duo_", "alfredo_"]
 	if Beall.kantin_kor % 2 == 1:
 		t.reverse()
 	Beall.kantin_kor += 1
 	Beall.ment()
 	for b in t:
-		await _duma(b[0], 1, b[2] if b.size() > 2 else 99, 0.15, 0.0, b[1])
+		var n: String = b + Beall.nyelv
+		var p := Beall.szol(self, n, _hangos())
+		_beszel.append(p)
+		var ido := 0.0
+		var lok := 0.0
+		while ido < Beall.hossz(n) + 0.8:
+			await get_tree().process_frame
+			if not _figyel and _falat > 0:
+				return
+			var dt := get_process_delta_time()
+			if is_instance_valid(p):      # ha mindenki elhallgat, ők is; onnan folytatják, ahol abbahagyták
+				p.volume_db = move_toward(p.volume_db, -50.0 if _csend else _hangos(), dt * (130.0 if _csend or p.volume_db < -12.0 else 6.0))
+				p.stream_paused = _csend and p.volume_db <= -49.0
+			if _csend:
+				continue
+			ido += dt
+			lok += dt
+			if lok > 4.5:
+				lok = 0.0
+				_lok = 0.5
 
-# a „vag” sorok végébe már belebeszél a másik
-func _duma(nev: String, elso: int, utolso: int, szunet: float, db: float, vag := []) -> void:
-	for i in range(elso, utolso + 1):      # a sorrend és a távolság: tools/iroda_hang.py
-		var n := "%s_%d" % [nev, i]
-		if not Beall.van_hang(n):
-			return
+func _tavoli() -> void:      # a távolabbi asztalok, alattuk
+	for i in range(17, 23):
 		while _csend:
 			await get_tree().process_frame
 		if not _figyel and _falat > 0:
 			return
-		if elso == 1:
-			_lok = 0.5
-		_beszel.append(Beall.szol(self, n, db + lerpf(-9.0, -3.0, _falat / 5.0) + (1.5 if Beall.hangulat == 2 else 0.0)))
-		# belebeszélnek egymás kortyába, aztán egyre jobban egymás szavába vágnak
-		var var_ido := Beall.hossz(n) * (0.8 if i in vag else 0.94) * lerpf(1.0, 0.85, _falat / 5.0) + szunet * lerpf(1.0, 0.0, _falat / 5.0)
-		var ido := 0.0
-		while ido < var_ido:
-			await get_tree().process_frame
-			ido += get_process_delta_time()
+		var n := "kn_%d" % i
+		_beszel.append(Beall.szol(self, n, _hangos() - 3.0))
+		await var_(Beall.hossz(n) + 3.0)
 
 # Ahogy a többiek beszélnek, megtelik a levegő (Virág, 2026-12-27): ugyanaz az erőtér, mint a szörnyek körül, csak itt nincs szörny.
 # Falatról falatra nő, akkor is, ha Bluem nem eszik tovább; minden mondattal lök egyet. Amikor mindenki elhallgat, a levegő is megáll.
@@ -210,8 +222,8 @@ func _levego(dt: float) -> void:
 # mindenki elhallgat, és ide figyel
 func _elhallgat() -> void:
 	_csend = true
-	for b in _beszel:
-		if is_instance_valid(b):
+	for b in _beszel.slice(1):      # a szomszéd asztal magától halkul (_asztal)
+		if is_instance_valid(b) and b.stream is AudioStreamWAV:
 			create_tween().tween_property(b, "volume_db", -50.0, 0.35)
 
 # --- az üres szék ---
@@ -287,7 +299,7 @@ func _run() -> void:
 	szorny(_feszult)
 	_asztal()
 	if Beall.nyelv != "en":
-		_duma("kn", 17, 22, 3.0, -3.0)      # a távolabbi asztalok, alattuk
+		_tavoli()
 	_jon()
 	await var_(1.4)
 	_figyel = true

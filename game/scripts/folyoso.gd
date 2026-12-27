@@ -91,7 +91,7 @@ func _fut(m: CanvasModulate) -> void:
 	_labnyom.clear()
 	Beall.hatterhang("zsongas", -18.0, true)
 	await var_(0.7)
-	await Beall.foszlany(self, "folyoso", -5.0, func(): return true)      # mögötte beszélnek, ő meg ott áll a kártyával
+	await Beall.foszlany(self, "folyoso", -5.0)      # mögötte beszélnek, ő meg ott áll a kártyával
 	await var_(0.5)
 	allj(bluem)
 	await var_(0.9)

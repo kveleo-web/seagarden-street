@@ -1,4 +1,4 @@
-A: Amúgy a nőgyógyász, öö, harmincötezer volt. Húsz perc.
+A: Amúgy a nőgyógyász, öö, ötvenezer volt. Húsz perc.
 B: Kati is fizetősre jár. Hát, ezen ne spóroljunk.
 A: Legalább rám néz, miközben beszél.
 B: [chewing] Te, ez, öö... ez most alfredo?
@@ -10,17 +10,18 @@ A: Selymes? Én ételízesítővel. Meg egy kicsi cukorral.
 B: Cukor? Na jó, de akkor ketchup is mehet.
 A: A gyerekeknek azzal csinálom.
 B: Az olaszok is így csinálják. Csak ott más a tejszín.
-A: A Zsolti meg hozza a kis dobozait. Vasárnap megfőz öt napra.
-B: Food prepping.
-A: Cukkini. Öt doboz cukkini.
-B: Aranyos gyerek amúgy.
-A: Nagyon aranyos.
-B: Bement a főnökhöz, hogy ő szívesen marad tovább, ha kell. Ingyen.
-A: Jaj. Hát, ő... ő ilyen lelkes.
-B: Nem rossz ember. Csak hát, tudod. Nem egy észkombájn.
-A: És amikor pogácsát hozott? Az egész emeletnek. Az anyja sütötte.
-B: Mert hogy születésnapja volt.
-A: Senki nem tudta. Ott állt a tálcával, szegény.
-B: Szegény.
-A: A pogácsa mondjuk jó volt.
-B: Az jó volt. Egy kis majonézzel.
+A: A Zsolti meg hozza a kis dobozait. Öt napra megfőzve.
+B: Food prepping. Öt doboz cukkini.
+A: Imádom. Olyan kis... rendes.
+B: Nagyon rendes. Bement a főnökhöz, hogy ő szívesen marad tovább. Ingyen.
+A: Jaj. És mit mondtak neki?
+B: Megköszönték. Azóta minden szombaton bent van.
+A: De cuki.
+B: Mondtam is neki, hogy Zsolti, te vagy itt a legfontosabb ember.
+A: És elhitte?
+B: Kihúzta magát.
+A: És a pogácsa? A születésnapjára. Az anyukája sütötte.
+B: Ott állt a tálcával. Harmincnyolc évesen.
+A: Mondtam neki, hogy anyukádnak puszi. Fel is hívta. Ott, előttem.
+B: Drága. A pogácsa mondjuk jó volt.
+A: Jó volt. Egy kis majonézzel.

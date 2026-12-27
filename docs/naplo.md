@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Folyamatos beszélgetések, alattomosabb Zsolti-blokk
+- **Mit:** az ebédlő, a lift és a folyosó beszélgetései egyben szólnak, nem mondatonként. A nőgyógyász ötvenezer. A férfi nem mondja ki előre a „Vagy keressen mást”-ot. Zsoltit mosolyogva, maróbban húzzák le. Az angol alfredo is megvan.
+- **Miért:** Virág akadósnak hallotta. Az ok: a felvételhez kapott soridők kihagyják a szüneteket, és a csúszás 11 másodpercig nőtt, ezért szó közben vágtunk, és a két hang helyet cserélt.
+- **Nyom:** `tools/szohatar.py` (szóra pontos sorhatárok beszédfelismerővel, `*.hatar.json`), `tools/iroda_hang.py` (`sorai`, `beszelgetes`), `kantin.gd` (`_asztal`), `beall.gd` (`foszlany`). ElevenLabs: kb. 880 kredit.
+- **Ellenőrzés:** a kész hangokat beszédfelismerő visszaírta, beszélőnként szétválasztva: a sorrend és a két hang mindenhol stimmel. Végigjátszó próbák rendben. Füllel nem ellenőriztem.
+
 ## 2026-12-27 – Spórolósok az ebédlőben, a liftben és a folyosón; angol hangok
 - **Mit:**
   - Ebédlő: új beszélgetés (fizetős nőgyógyász, majonézes alfredo, Zsolti). Beülésenként felváltva más témával kezdik. A szomszéd asztalnál ketten ugyanabban a kimosott céges pulcsiban ülnek.

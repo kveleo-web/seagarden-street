@@ -1,5 +1,5 @@
 # Az ebédlő, az iroda és a német telefon hangjai (ElevenLabs; szövegek: docs/irodai-foszlanyok.md): tools/forras/iroda/*.mp3 -> hang/
-#  kn_1..kn_16: a szomszéd asztal párbeszéde, evés közben, kn_17..kn_22: a távolabbiak, térben elosztva (sztereó); kantin_moraj, iroda_moraj: összemosódó, körbeérő háttér
+#  duo_*, alfredo_*: a szomszéd asztal, kn_17..kn_22: a távolabbiak, térben elosztva (sztereó); kantin_moraj, iroda_moraj: összemosódó, körbeérő háttér
 #  sz_d_*: a német kolléga a folyosón; sz_d_h*: a hívás másik vége, telefonvonalon
 import os, subprocess, json, wave, numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -51,23 +51,42 @@ duo[10] = ra(duo[10], eves[:int(5 * R)], 1, .35)
 duo[12] = ra(duo[12], eves[int(3 * R):], .3, .35)
 KN = [(x, -.3 if i % 2 == 0 else -.6, 0 if i % 2 == 0 else .05) for i, x in enumerate(duo)]
 KN += [(haz[1], -.95, .75), (no[0], .75, .4), (haz[2], -.95, .8), (no[1], .75, .45), (haz[4], -.95, .7), (no[2], .8, .5)]      # kn_17-től: a távolabbi asztalok
-for i, (x, o, t) in enumerate(KN): ki2(f'kn_{i + 1}', x, o, t)
+for i, (x, o, t) in enumerate(KN[16:]): ki2(f'kn_{i + 17}', x, o, t)
 kn = [x[0] for x in KN]
-# Hosszabb foszlányok: alfredo = ebédlő folytatása, duo_en = az eleje angolul, lift = kiárusítás és költözés, folyoso = szerverek. Ogg-ban, mert hosszúak.
-def blokk(nev, sorok, oldal, tavol):      # oldal: (A, B), tavol: (első, utolsó mondat)
-    for i, (ki_, x) in enumerate(sorok):
-        t = tavol[0] + (tavol[1] - tavol[0]) * i / max(1, len(sorok) - 1); ki2('_t', x, oldal[ki_ == 'B'], t)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'hang/_t.wav', '-c:a', 'libvorbis', '-q:a', '3', f'hang/{nev}_{i + 1}.ogg'], check=True)
-    os.remove('hang/_t.wav')
-def ketten(f, ki_hagy=()): a = be(f); return [(w, vag(a[int(k * R):int(v * R)])) for i, (w, k, v, _) in enumerate(json.load(open(F + f + '.mp3.json'))) if i not in ki_hagy]
-def eszik(l, hol): return [(w, ra(x, eves[int(k * R):int((k + 2.4) * R)], .2, .35) if i in hol else x) for i, (w, x) in enumerate(l) for k in [(i * 1.3) % 3]]
-# az angol duo3 még a régi szöveg, a szerverek nélkül; az új (duo3_en_uj.txt) felvételre vár, akkor a kihagyás is törlendő
-for ny, v in (('hu', ''), ('en', '_en')):
-    blokk('alfredo_' + ny, eszik(ketten('duo3' + v, (9, 10, 11, 12) if v else ()), (3, 6, 11, 16, 24)), (-.3, -.6), (0, .05))
-    blokk('lift_' + ny, ketten('duo4' + v), (.45, -.5), (.12, .12))
-    blokk('koltozes_' + ny, ketten('telepules' + v), (-.7, .65), (.3, .3))
-    blokk('folyoso_' + ny, ketten('szerver' + v), (-.5, -.35), (.2, .5))      # elmaradnak mögötte
-blokk('duo_en', eszik(ketten('duo_en'), (3, 10, 12)), (-.3, -.6), (0, .05))
+# Összefüggő beszélgetések, egy fájlban, a felvétel saját tempójában. A sorok határát a tools/szohatar.py méri ki
+# (.hatar.json), mert a felvételhez kapott idők kihagyják a szüneteket. Az oldal és a távolság soronként más lehet.
+def sorai(f, kell=None, vege={}):      # [(ki, hang, szünet utána)]; vege: a sor eddig tart, a lelógó szó nélkül
+    a = be(f); j = json.load(open(F + f + '.mp3.hatar.json')); o = []
+    for i, (w, k, v, sz) in enumerate(j):
+        if kell is None or i in kell:
+            v = vege.get(i, v); e = j[i - 1][2] if i else 0; u = j[i + 1][1] if i + 1 < len(j) else len(a) / R
+            ra_ = min(1.1 if sz.startswith('[') else .12, max(.02, (k - e) * .8)); n = .04 if i in vege else min(.3, max(.03, (u - v) * .6))
+            o.append((w, a[max(0, int((k - ra_) * R)):int((v + n) * R)], (u - v) * .22))
+    return o
+def beszelgetes(nev, sorok_, oldal, tavol, eves_=()):
+    ero = {w: np.sqrt(np.mean(np.concatenate([x[abs(x) > abs(x).max() * .06] for v, x, _ in sorok_ if v == w]) ** 2)) for w in {s[0] for s in sorok_}}
+    ki_, t, N = [], 0, len(sorok_)
+    for i, (w, x, cs) in enumerate(sorok_):
+        tav = tavol[0] + (tavol[1] - tavol[0]) * i / max(1, N - 1); old = oldal[w == 'B']; y = np.concatenate([x / ero[w] * .17, np.zeros(400)])
+        if i in eves_: k = int(((i * 1.3) % 3) * R); y = ra(y, eves[k:k + int(2.4 * R)], .2, .3)[:max(len(y), int(2.6 * R))]
+        y = np.tanh(sav(y, 90, 9500 * (1 - tav) ** 1.6 + 1300 * tav, 2 if tav > .4 else 1) * (1 - .74 * tav) * 1.1) / 1.1
+        n = int(.006 * R); y[:n] *= np.linspace(0, 1, n); y[-4 * n:] *= np.linspace(1, 0, 4 * n)
+        a = (old + 1) * np.pi / 4; ki_.append((t, np.stack([y * np.cos(a), y * np.sin(a)], 1) * 1.3))
+        t += len(x) + int(np.clip(sorok_[i + 1][2] if i + 1 < N else .3, .04, .35) * R)
+    m = np.zeros((max(k + len(y) for k, y in ki_), 2))
+    for k, y in ki_: m[k:k + len(y)] += y
+    with wave.open('/tmp/_t.wav', 'w') as w: w.setparams((2, 2, R, len(m), 'NONE', '')); w.writeframes((np.clip(m, -.98, .98) * 32767).astype('<i2').tobytes())
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_t.wav', '-c:a', 'libvorbis', '-q:a', '3', f'hang/{nev}.ogg'], check=True); os.remove('/tmp/_t.wav'); print(nev, round(len(m) / R, 1), 'mp')
+if __name__ == '__main__':
+    KOZEL = (-.3, -.6)
+    # a 8. sor („Vagy keressen mást”) kimarad: ne a férfi mondja ki előbb, amit a nő fog
+    d = sorai('duo2', None, {6: 42.66, 8: 46.21}); d[1] = sorai('apgar')[0]; d.pop(7); beszelgetes('duo_hu', d, KOZEL, (0, 0), (3, 9, 11))
+    d = sorai('duo_en', None, {6: 44.52, 8: 49.82}); d.pop(7); beszelgetes('duo_en', d, KOZEL, (0, 0), (3, 9, 11))
+    beszelgetes('alfredo_hu', sorai('otven') + sorai('duo3', range(1, 12)) + sorai('zsolti'), KOZEL, (0, 0), (3, 6, 11, 16, 24))
+    beszelgetes('alfredo_en', sorai('duo3_en_uj'), KOZEL, (0, 0), (3, 6, 11, 16, 24))
+    for ny, v in (('hu', ''), ('en', '_en')):
+        beszelgetes('lift_' + ny, sorai('duo4' + v), (.45, -.5), (.12, .12)); beszelgetes('koltozes_' + ny, sorai('telepules' + v), (-.7, .65), (.3, .3))
+        beszelgetes('folyoso_' + ny, sorai('szerver' + v, None, {3: 11.9 if v else 9.22}), (-.5, -.35), (.2, .5))      # elmaradnak mögötte
 # ebédlői moraj: sok mondat egyszerre, távolról, rajta evőeszköz
 def moraj(l, hossz, db, hi):
     k = np.zeros(int(hossz * R))
