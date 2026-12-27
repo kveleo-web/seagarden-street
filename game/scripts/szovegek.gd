@@ -488,6 +488,7 @@ const T := {
 	"szob_v3": ["Nincs nálad a távirányító? Na mindegy.", "You haven't got the remote, have you? Never mind."],
 	"szob_v4": ["Csak a ruhákat hoztam. Ne csukd be.", "Just your clothes. Don't shut it."],
 	"szob_v5": ["Nem fázol így, bezárkózva?", "Aren't you cold, shut in here?"],
+	"becs_csill": ["Nimm nur. Der ist für dich.", "Nimm nur. Der ist für dich."],
 	"szob_mita": ["Mit csinálsz?", "What are you doing?"],
 	"sug_ful_k": ["Balra, jobbra: melyiket    Space: felveszi", "Left, right: which one    Space: put it on"],
 	"sug_ful_p": ["Kar: melyiket    A: felveszi", "Stick: which one    A: put it on"],
