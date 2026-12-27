@@ -173,12 +173,12 @@ func _allomas(nev: String) -> void:
 	if _ment:
 		Beall.allas_ki(nev, _ut)
 
-func _innentol(nev: String) -> bool:      # igaz, ha a folyosónál megállt
+func _innentol(nev: String) -> bool:      # igaz, ha a demó végénél megállt
 	var i := maxi(0, SORREND.find(nev))
 	while i < SORREND.size():
 		_allomas(SORREND[i])
 		await _lepes(SORREND[i])
-		if SORREND[i] == "lift":      # itt zárul az első adag; a címlapon a Folytatás innen visz tovább
+		if SORREND[i] == "haz":      # itt zárul a demó, amikor Bluem elköltözik (a folyosó fejezetzárás); a címlapon a Folytatás innen visz tovább
 			_allomas(SORREND[i + 1])
 			return true
 		i += 2 if SORREND[i] == "level" else 1      # a levélből az óra elsötétülés nélkül nyílik

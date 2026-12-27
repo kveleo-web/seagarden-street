@@ -1379,6 +1379,7 @@ const T := {
 	"do_agytele": ["megfog egy babát", "pick up a doll"],
 	"do_ajto": ["benyit", "open the door"],
 	"do_borond": ["fogja a bőröndöt", "take the suitcase"],
+	"do_harm": ["belefúj papa szájharmonikájába", "try grandpa's harmonica"],
 	"do_egyeb": ["megnézi", "look"],
 	"do_gomb_k": ["Space", "Space"],
 	"do_gomb_p": ["A", "A"],

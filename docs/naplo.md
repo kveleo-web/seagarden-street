@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28: hosszabb demó, a ház a vége
+
+**Mit:** a demó nem a folyosónál, hanem a ház végén áll meg. Bekerült: német telefon, nyaraló, puszta, ház (a gyerekszobával). A folyosó fejezetzárás, szünet nélkül megy tovább. A házban papa halála után a kalapja mellett ott a szájharmonika; Bluem az első két hangot tudja rajta. Amikor kiköltözött és a tévék kialudtak, a harmonika az üres házban még két sort játszik.
+
+**Miért:** Virág: „mehetne több jelenet a demóba, ami egymás mögé illene”. A keringő a halasbódétól a házig ér körbe.
+
+**Nyom:** `jatek.gd` (`_innentol`), `haz.gd` (`_fujja`, `_elmegy`).
+
+**Ellenőrzés:** a lánc az elejétől a házig, és onnan a Folytatással a végéig végigfut; a zárás képen megnézve.
+
 ## 2026-12-28: papa szájharmonikázik, itt ér véget a demó
 
 **Mit:** a halasbódénál papa a gróf keringőjét játssza szájharmonikán, amikor nem a korsót nézi; ha visszanéz, elhallgat, és a harmonika az asztalon fekszik. Alkonyatkor még két sort játszik, a lift csengése vágja el. A folyosón Bluem a háta mögötti csevegés közepén felveszi a fülest, a saját dala átúszik a recsegő keringőbe, valaki szájharmonikázik mellé, a lámpák kialszanak fölötte. Utána a „demó vége” lap jön. A Folytatás a német telefonnál viszi tovább.

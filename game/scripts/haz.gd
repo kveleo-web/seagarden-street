@@ -65,6 +65,7 @@ var _fedo: ColorRect
 var _kam: Camera2D
 var _sepru := 0.0
 var _kalap := false
+var _fujt := 0.0            # Bluem belefúj papa szájharmonikájába
 var _ures := false          # évtizedekkel később: nincs már se pinty, se cica
 var _babak: Array = []       # [{p: talp, k: melyik, agy: az ágyon ül-e, hova, t: mozdul, l: pislog}]
 var _babatex: Texture2D = load("res://art/haz/haz_babak.png")
@@ -752,6 +753,8 @@ func _elol_rajz(r: Rajz) -> void:
 		r.p(268, 232, 9, 4, Color("8a5632"))
 		r.p(269, 231, 6, 1, Color("a46c3e"))
 		r.p(268, 235, 9, 1, Color("2e1e16"))
+		r.p(279, 236 if _fujt <= 0.0 else -40, 6, 1, Color("ccd4da"))      # és a szájharmonikája
+		r.p(279, 237 if _fujt <= 0.0 else -40, 6, 1, Color("7a3a34"))
 	var m := 0 if fposmod(_t, 1.6) < 1.1 else 1
 	if _macska.simi > 1.2:
 		m = 3
@@ -818,7 +821,7 @@ func _legkozelebb() -> Dictionary:
 func _mit(d: Dictionary) -> String:
 	if d.has("mit"):
 		return d.mit
-	var n: String = {"_rud": "rud", "_samli": "samli", "_simogat": "macska", "_simogat2": "macska", "_diot": "dio", "_csiripel": "madar", "_telefon": "tel", "_kalyha": "kalyha", "_szobaajto": "ajto"}.get(d.fn.get_method(), "egyeb")
+	var n: String = {"_rud": "rud", "_samli": "samli", "_simogat": "macska", "_simogat2": "macska", "_diot": "dio", "_csiripel": "madar", "_telefon": "tel", "_kalyha": "kalyha", "_szobaajto": "ajto", "_fujja": "harm"}.get(d.fn.get_method(), "egyeb")
 	if d.fn.get_method() == "_agynal":
 		n = "agytele" if _kor == 2 else "agy" if _babak.any(func(b): return b.agy) else "agyul"
 	elif n == "egyeb":
@@ -1058,6 +1061,8 @@ func _kesobb() -> void:
 		_dolog(1, 394, Rect2(394, 160, 18, 16), _telefon)
 		_dolog(0, 364, Rect2(350, 202, 28, 54), _kalyha)
 		_dolog(0, 392, Rect2(382, 214, 32, 22), _simogat2)
+		if _kalap:
+			_dolog(0, 290, Rect2(264, 228, 24, 14), _fujja)
 		var kesz := {"b": false}
 		if kor == 2:
 			_borond = Vector2(104, 257)
@@ -1094,6 +1099,22 @@ func _kesobb() -> void:
 			_ul = false
 	await _elmegy()
 
+# papa kalapja mellett a szájharmonika: Bluem az első két hangot tudja (Virág, 2026-12-28)
+func _fujja() -> void:
+	if _fujt > 0.0:
+		return
+	_fujt = 1.0
+	_bl.play("nyul")
+	await var_(0.4)
+	var h := Beall.hurok(self, "harmonika")
+	h.volume_db = -13.0
+	await get_tree().create_timer(1.36, false).timeout
+	h.queue_free()
+	if _bl:
+		allj(_bl)
+	await get_tree().create_timer(0.5, false).timeout
+	_fujt = 0.0
+
 # kilép az ajtón, a kertben balra el; Argosz a kapuig kíséri. Fent égve marad a lámpa.
 func _elmegy() -> void:
 	_szabad = false
@@ -1126,6 +1147,12 @@ func _elmegy() -> void:
 		await tw.finished
 		for k in ["papa", "nagy"] if i == 0 else ["apu_", "anyu"]:
 			_csalad[k].visible = false
-	await get_tree().create_timer(2.6, false).timeout
+	await get_tree().create_timer(1.8, false).timeout
+	# a tévé már nem szól, a keringő mégis: papa szájharmonikáján, az üres házban
+	var h := Beall.hurok(self, "harmonika")
+	h.volume_db = -12.0
+	await get_tree().create_timer(2.9, false).timeout
 	_bpislog = 0.16      # egyszerre pislognak
-	await get_tree().create_timer(2.8, false).timeout
+	await get_tree().create_timer(2.56, false).timeout
+	h.stop()
+	await get_tree().create_timer(1.2, false).timeout
