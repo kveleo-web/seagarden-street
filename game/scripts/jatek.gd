@@ -50,6 +50,7 @@ func _ready() -> void:
 				return
 			if p[-1] in ["allattal", "allatnelkul"]:      # próbához: megsimogatta-e a kutyát
 				Beall.allat = p[-1] == "allattal"
+				Beall.patko = Beall.allat
 				p.resize(p.size() - 1)
 			var n = _uj(p[0])
 			if p.size() > 1:

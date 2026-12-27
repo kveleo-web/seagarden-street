@@ -78,10 +78,6 @@ func _ready() -> void:
 		_fej.append(a)
 	_elol = hatter(load("res://art/fejezet3/iroda_elol.png"), 1, -8)
 	Rajz.uj(self, -7, _kepernyo)
-	if patkos:
-		Beall.patko = true
-	if Beall.patko:      # aki a pusztán minden akadályt átugratott, annak itt a nyoma; senki nem szól róla
-		_targyak.append([Rect2(372, 236, 22, 24), _patko_szol])
 	Rajz.uj(self, 3, _aprosag)
 	_sotet = ColorRect.new()
 	_sotet.color = Color(0.03, 0.03, 0.05, 0.0)
@@ -555,20 +551,10 @@ func _noveny() -> void:
 		_level.append([Vector2([14, 45, 22, 38, 33, 19, 30][_level.size()], [124, 126, 114, 116, 122, 132, 110][_level.size()]), 0.0])
 	Beall.hang("betu", -20.0, 0.5)
 
-var _argosz: Texture2D = load("res://art/haz/haz_allatok.png")
-var _patko_t := 9.0
 var _mit := 0
-var patkos := false      # próbához
 var gyorsan := false     # próbához: oktatások nélkül
 var halas := false       # próbához: rögtön a próbalevél előtt
 var tuzes := false       # próbához: rögtön a tűzvédelmi oktatás
-func _patko_szol() -> void:
-	_patko_t = 0.0
-	Beall.hang("ding", -12.0, 1.7)
-	for i in 9:      # vágta, messziről
-		await get_tree().create_timer(0.24 if i % 3 == 2 else 0.12).timeout
-		Beall.hang("lepes", -10.0 - i * 1.6, [0.62, 0.7, 0.56][i % 3])
-
 func _bogre() -> void:
 	Beall.hang("csepp", -14.0, 0.8)
 	for i in 5:
@@ -600,18 +586,6 @@ func _ablakkeret(r: Rajz) -> void:
 func _aprosag(r: Rajz) -> void:
 	if _allapot == "vege":
 		return
-	if Beall.patko:
-		_patko_t += r.dt
-		var b := roundf(sin(_patko_t * 14.0) * 2.5 * maxf(0.0, 1.0 - _patko_t))
-		r.p(374, 256, 18, 2, Color(0.1, 0.05, 0.05, 0.45))
-		r.draw_texture_rect_region(Etel.LAP, Rect2(374 + b, 237, 18, 20), Rect2(0, 52, 18, 20))
-	if Beall.allat:      # Argosz fényképe a táblán
-		r.p(442, 190, 22, 19, Color(0.03, 0.04, 0.1, 0.45))
-		r.p(441, 189, 22, 19, Color("ece6da"))
-		r.p(443, 191, 18, 13, Color("7fa06a"))
-		r.p(443, 191, 18, 5, Color("a9c4cc"))
-		r.draw_texture_rect_region(_argosz, Rect2(444, 191, 17, 13), Rect2(13 * 32 + 14, 5, 17, 13))
-		r.p(451, 187, 3, 3, Color("c23446"))
 	for l in _level:
 		l[1] += r.dt
 		var t: float = minf(l[1], 2.0)

@@ -10,7 +10,7 @@ HANG = {
     'dobban': 'effekt - öt lány dobbant', 'eso': 'háttér - eső (körbeér)', 'harsanas': 'effekt - uborkaharsanás', 'kattan': 'effekt - kattanás',
     'lepes': 'effekt - lépés', 'meghajto': 'gép - lemezmeghajtó', 'modem': 'gép - betárcsázás', 'morajlas': 'gép - a varázsló elmerül',
     'motor': 'háttér - régi kocsi motorja (körbeér)', 'ora': 'háttér - falióra (körbeér)', 'plaza': 'háttér - pláza (körbeér)',
-    'radio': 'háttér - rádió az autóban (körbeér)', 'uzenet': 'gép - üzenet érkezik', 'zsongas': 'háttér - irodai zsongás (körbeér)',
+    'radio': 'háttér - távoli rádiómormolás (körbeér)', 'vizallas': 'háttér - vízállásjelentés az autórádióban (körbeér)', 'uzenet': 'gép - üzenet érkezik', 'zsongas': 'háttér - irodai zsongás (körbeér)',
     'torna': 'zene - tornaóra 112bpm', 'szolo': 'zene - a szóló', 'cd_alter': 'zene - postán jött CD, első szám 104bpm', 'cd_metal': 'zene - postán jött CD, metál 168bpm'}
 be = {f[:-4] for f in os.listdir('hang') if f.endswith('.wav')}
 assert be == set(HANG), f'nincs neve: {be ^ set(HANG)}'

@@ -27,4 +27,4 @@ Folyosó (kolléga telefonál) → nyaraló → anyu kérdése → póni, fogat 
 
 ## Frissítés (2026-12-25 este)
 
-Szirmok a német család körül, anyu hibás német mondatai, pólós szidás, felismerhető papucs. Hibátlan lovaglás után csikós kíséri Bluemet, a patkó a 3. fejezet irodai asztalán marad; szöveg nem említi. A hívásban egyre több a nyelvtani hiba.
+Szirmok a német család körül, anyu hibás német mondatai, pólós szidás, felismerhető papucs. Hibátlan lovaglás után csikós kíséri Bluemet, a patkó Bluem lakásában lóg a falon (az irodában nincs személyes tárgya); szöveg nem említi. A hívásban egyre több a nyelvtani hiba.

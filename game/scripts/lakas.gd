@@ -153,6 +153,8 @@ func _helyek() -> void:
 			hely(130, 146, _maszik.bind(1), false, false, Vector2(136, 196))
 			hely(230, 243, _maszik.bind(2), false, false, Vector2(240, 196))
 			targy(18, 44, _gep, Rect2(19, 177, 24, 17), Vector2(31, 172))
+			if Beall.patko:
+				targy(228, 246, _patko_szol, Rect2(227, 98, 20, 22), Vector2(237, 100))
 			targy(66, 82, _szekreny, Rect2(64, 152, 18, 88), Vector2(73, 160))
 			targy(148, 156, _kopog, Rect2(146, 100, 8, 60), Vector2(150, 140))
 			targy(176, 214, _kanape, Rect2(158, 196, 60, 40), Vector2(200, 186))
@@ -530,7 +532,31 @@ func _db(r: Rajz, i: int, p: Vector2) -> void:
 	var c: Rect2 = HOLMI[i][0]
 	r.draw_texture_rect_region(T, Rect2((p - Vector2(c.size.x / 2.0, c.size.y)).round(), c.size), c)
 
+# ami az életéből megmaradt, itthon van a falon, az irodában soha (Virág, 2026-12-27)
+var _patko_t := 9.0
+var _allatkep: Texture2D = load("res://art/haz/haz_allatok.png")
+func _patko_szol() -> void:
+	_patko_t = 0.0
+	Beall.hang("ding", -12.0, 1.7)
+	for i in 9:      # vágta, messziről
+		await get_tree().create_timer(0.24 if i % 3 == 2 else 0.12, false).timeout
+		Beall.hang("lepes", -10.0 - i * 1.6, [0.62, 0.7, 0.56][i % 3])
+
+func _emlekek(r: Rajz) -> void:
+	if Beall.patko:
+		_patko_t += r.dt
+		var b := roundf(sin(_patko_t * 14.0) * 2.0 * maxf(0.0, 1.0 - _patko_t))
+		r.draw_texture_rect_region(Etel.LAP, Rect2(228 + b, 100, 18, 20), Rect2(0, 52, 18, 20))
+	if Beall.allat:      # Argosz
+		r.p(51, 65, 22, 19, Color(0.03, 0.06, 0.08, 0.45))
+		r.p(50, 64, 22, 19, Color("8a5a38"))
+		r.p(50, 64, 22, 1, Color("a8744a"))
+		r.p(52, 66, 18, 15, Color("7fa06a"))
+		r.p(52, 66, 18, 6, Color("a9c4cc"))
+		r.draw_texture_rect_region(_allatkep, Rect2(53, 68, 17, 13), Rect2(13 * 32 + 14, 5, 17, 13))
+
 func _hatul(r: Rajz) -> void:
+	_emlekek(r)
 	if _szomszed:      # szemben eloltják a villanyt, máshol fölgyullad
 		r.p(198, 111, 8, 13, Color("22283e"))
 		r.p(177, 109, 8, 13, Color("f6d38a"))

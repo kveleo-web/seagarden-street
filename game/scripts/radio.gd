@@ -1,13 +1,15 @@
 class_name Radio
 extends Node2D
-# Régi rádió: be- és kikapcsolható. A bemondó hangja csak mormolás, a szöveg fölötte fut.
+# Régi rádió: be- és kikapcsolható. A vízállásjelentés szól (tools/vizallas_hang.py), a felirat a hanggal együtt vált.
 
 const SOROK := ["r_1", "r_2", "r_3", "r_4", "r_5", "r_6", "r_7", "r_8"]
+const KEZD := [1.4, 3.5, 5.64, 10.12, 13.78, 17.02, 21.34, 25.34]      # mikor kezdődik a sor a felvételen (mp)
+const VEGE := 28.6
 
 var be := false
 var skala := Rect2()        # a világító skála
 var hol := Vector2.ZERO     # a szöveg alsó közepe
-var ero := -13.0
+var ero := -12.0
 var _hang: AudioStreamPlayer
 var _i := -1
 var _t := 0.0
@@ -15,7 +17,7 @@ var _t := 0.0
 func _ready() -> void:
 	_hang = AudioStreamPlayer.new()
 	add_child(_hang)
-	var s: AudioStreamWAV = load("res://hang/radio.wav")
+	var s: AudioStreamWAV = load("res://hang/vizallas.wav")
 	s.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	s.loop_end = int(s.get_length() * s.mix_rate)
 	_hang.stream = s
@@ -25,7 +27,7 @@ func kapcsol() -> void:
 	be = not be
 	if be:
 		_i = -1
-		_t = 0.9          # előbb csak a skála gyullad ki
+		_t = 0.0
 		_hang.volume_db = -40.0
 		_hang.play()
 		create_tween().tween_property(_hang, "volume_db", ero, 0.8)
@@ -36,10 +38,12 @@ func kapcsol() -> void:
 func _process(dt: float) -> void:
 	if not be:
 		return
-	_t -= dt
-	if _t <= 0.0:
-		_i = (_i + 1) % SOROK.size()
-		_t = 1.9 + Beall.t(SOROK[_i]).length() * 0.055
+	_t = fmod(_t + dt, _hang.stream.get_length())      # saját óra: a böngészőben a hang helye nem kérdezhető le megbízhatóan
+	_i = -1
+	if _t < VEGE:
+		for k in KEZD.size():
+			if _t >= KEZD[k]:
+				_i = k
 	queue_redraw()
 
 func _draw() -> void:

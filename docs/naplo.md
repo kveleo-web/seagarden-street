@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Szól a vízállásjelentés; az irodában nincs személyes tárgy
+- **Mit:** Az autó és a konyha rádiójában Virág felvétele szól, régi kazettás-rádiós hanggal: szűk kis hangszóró, nyávogó szalag, rövid kiesések, sistergés, búgás, recsegés, halk fütty. A felirat a kimondott sorral együtt vált. Az irodából kikerült Argosz fényképe, a patkó és a tengerpartos kép; a kép helyén céges asztalrend-lap van. A fénykép és a patkó Bluem lakásának falán lóg, ha megszerezte.
+- **Miért:** Virág: „ne pusztán tedd be, hanem pls tegyél rá old cassette band noiseokat vagy recsegést”; „Bluem sosem perszonalizálja az office space-ét”.
+- **Nyom:** `tools/vizallas_hang.py`, `tools/forras/vizallas.mp3` (ElevenLabsszel készült hang; közzététel előtt meg kell nézni, mit enged a csomag), `hang/vizallas.wav`, `radio.gd` (`KEZD`), `level.gd`, `lakas.gd` (`_emlekek`), `tools/iroda_lap.py`, `CLAUDE.md`. Próba: `lakas=allattal`, `lakas=allatnelkul`.
+- **Ellenőrzés:** hangszínkép (a sorok kezdete egyezik), autós, konyhai és lakásos végigjátszás, böngészős képek. Füllel nem ellenőriztem.
+
 ## 2026-12-27 – A kutyának következménye van; lazább szöveg, feszesebb tempó
 - **Mit:** Aki a FLIDA előtt megsimogatja a kutyát, annál lesznek állatok az életben: a pinty, a két cica, Argosz, később Krampusz és Dorka, a kertben az ól mellett egyre több kis halom virággal, az irodai táblán Argosz fényképe. Aki elmegy mellette, annál üres az ól és a perzsa helye, nincs kalitka, a végén dobozok állják el a szobaajtót, és három mondat is másképp szól. A kutya hozzábújik, megrázza magát, vakkant, és elinduláskor utánaugrik, ameddig a póráz engedi. A „homokvár” kikerült a kimondott szövegből („És ki épít velem várat?”), vagy harminc mondat rövidebb lett, a hosszú szünetek rövidebbek.
 - **Miért:** Virág: „az akcióknak legyen vmi következménye néha”; „lazuljon a szöveg… nem kell túlmagyarázni. legyen dinamikusabb az egész”.
