@@ -7,7 +7,10 @@ extends Jelenet
 const K := Vector2(70, 14)          # a képernyő bal felső sarka, 288×180
 const TARS := "rainboat"
 const IKONOK := ["ARCHIPEL", "INTERNET", "KVAK", "PALETTA"]
-const APA := ["monza.bmp", "szamla.xls", "szerzodes.doc", "szerzodes jo.doc", "szerzodes ez a jo.doc", "NE TOROLD.txt", "greti.doc"]
+const APA := ["monza.bmp", "szamla.xls", "szerzodes.doc", "szerzodes jo.doc", "szerzodes ez a jo.doc", "NE TOROLD.txt", "greti.doc", "leveleim.exe"]
+var _jelszo := 0                    # apu jelszava: Bluem születésnapja; csak ő tudja, a dátum sosem látszik
+var _lev := 0
+var _levnyit := false
 var _apasel := 5
 const FW := 104                     # a festő vászna, kétképpontos pontokkal
 const FH := 64
@@ -515,7 +518,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if _ablak == "kep" or _fedo.color.a > 0.3:
 		return
-	if e.is_action_pressed("megse") or (katt and _ablak != "asztal" and Rect2(K + Vector2(274, 0), Vector2(14, 12)).has_point(e.position)):
+	if e.is_action_pressed("megse") or (katt and _ablak != "asztal" and Rect2(K + Vector2(274, 0), Vector2(14, 12)).has_point(e.position)) or (katt and _iksz().has_point(e.position)):
 		if _ablak != "asztal":
 			if _ablak == "paletta":
 				_vazat_latjak()
@@ -586,8 +589,34 @@ func _unhandled_input(e: InputEvent) -> void:
 				elif _apasel == 6:
 					Beall.greti = true
 					_ablak = "greti"
+				elif _apasel == 7:
+					_ablak = "posta"
+					_levnyit = false
 				else:
 					Beall.hang("ding", -20.0, 0.5)
+		"posta":
+			if _jelszo < 8:      # minden nyomás egy számjegy; Bluem gondolkodás nélkül beírja
+				if ok or katt:
+					_jelszo += 1
+					Beall.hang("betu", -10.0, randf_range(0.9, 1.1))
+					if _jelszo == 8:
+						Beall.hang("ding", -18.0, 1.2)
+			elif _levnyit:
+				if ok or katt:
+					_levnyit = false
+					Beall.hang("kattan", -14.0, 1.2)
+			else:
+				var lista := Rect2(K + Vector2(48, 44), Vector2(212, 48))
+				if katt and lista.has_point(e.position):
+					_lev = clampi(int((e.position.y - lista.position.y) / 16.0), 0, 2)
+				elif lep != 0:
+					_lev = posmod(_lev + lep, 3)
+					Beall.hang("betu", -12.0, 1.2)
+				if ok or (katt and lista.has_point(e.position)):
+					Beall.hang("kattan", -14.0, 1.4)
+					_levnyit = true
+					if _lev == 0:
+						Beall.greti = true
 		"uzenet" when _vonal != "el" and _vonal != "tarcsaz" and (ok or (katt and Rect2(K + Vector2(4, 122), Vector2(280, 44)).has_point(e.position))):      # megszakadt: innen is vissza lehet hívni a hálót
 			_nyit(1)
 		"uzenet":
@@ -893,22 +922,13 @@ func _kep_rajz(r: Rajz) -> void:
 			_tab(r, 60, 14, 220, 150)
 			_cim(r, "greti.doc", 62, 16, 216)
 			r.p(K.x + 64, K.y + 30, 212, 118, Color("f8f5ea"))
-			var gy := 35
-			for b in Beall.t("pc_greti").split("\n"):
-				var sor := ""
-				for w in b.split(" "):
-					if Iras.szeles(sor + " " + w) > 198:
-						_sz(r, sor, 70, gy)
-						gy += 11
-						sor = w
-					else:
-						sor = (sor + " " + w).strip_edges()
-				_sz(r, sor, 70, gy)
-				if b != "":
-					gy += 13
+			var gy := _bekezdes(r, Beall.t("pc_greti"), 70, 35, 198)
 			if fposmod(r.t, 1.0) < 0.55:
 				r.p(K.x + 70, K.y + gy, 1, 8, TINTA)
 			_sz(r, Beall.t("pc_mentve"), 66, 152, SOTET)
+		"posta":
+			_asztal(r)
+			_posta(r)
 		"jegyzet":
 			_asztal(r)
 			_apa_mappa(r)
@@ -983,10 +1003,62 @@ func _ures(r: Rajz, x: float, y: float) -> void:
 			if a * a + b * b <= 40 and (a + 4) * (a + 4) + (b - 3) * (b - 3) <= 68:
 				r.p(x + a, y + b, 1, 1, Color("1c3f5c"))
 
+# az épp nyitott apró ablak bezárógombja
+func _iksz() -> Rect2:
+	var p: Vector2 = {"apa": Vector2(220, 37), "greti": Vector2(266, 17), "jegyzet": Vector2(266, 23), "posta": Vector2(232, 47) if _jelszo < 8 else Vector2(254, 17)}.get(_ablak, Vector2(-99, -99))
+	return Rect2(K + p, Vector2(11, 10))
+
+func _bekezdes(r: Rajz, szov: String, x: float, y: float, w: float) -> float:
+	for b in szov.split("\n"):
+		var sor := ""
+		for z in b.split(" "):
+			if Iras.szeles(sor + " " + z) > w:
+				_sz(r, sor, x, y)
+				y += 11
+				sor = z
+			else:
+				sor = (sor + " " + z).strip_edges()
+		_sz(r, sor, x, y)
+		y += 13
+	return y
+
+# Apu postafiókja. Az emlékeztető szerint a jelszó a nap, amikor Bluem született (Virág, 2026-12-27).
+func _posta(r: Rajz) -> void:
+	if _jelszo < 8:
+		_tab(r, 64, 44, 182, 84)
+		_cim(r, Beall.t("pc_po"), 66, 46, 178)
+		_sz(r, Beall.t("pc_po_jelszo"), 74, 66)
+		_tab(r, 74, 79, 162, 14, true)
+		r.p(K.x + 75, K.y + 80, 160, 12, Color("f8f5ea"))
+		for i in _jelszo:
+			r.p(K.x + 80 + i * 8, K.y + 84, 4, 4, TINTA)
+			r.p(K.x + 81 + i * 8, K.y + 83, 2, 6, TINTA)
+		if fposmod(r.t, 1.0) < 0.55:
+			r.p(K.x + 80 + _jelszo * 8, K.y + 82, 1, 8, TINTA)
+		_sz(r, Beall.t("pc_po_eml"), 74, 101, SOTET)
+		return
+	_tab(r, 40, 14, 228, 148)
+	_cim(r, Beall.t("pc_po"), 42, 16, 224)
+	r.p(K.x + 44, K.y + 30, 220, 128, Color("f8f5ea"))
+	if _levnyit:
+		r.p(K.x + 44, K.y + 30, 220, 28, Color("dcd8cc"))
+		_sz(r, Beall.t("pc_po_f%d" % _lev), 50, 33)
+		_sz(r, Beall.t("pc_po_t%d" % _lev), 50, 45)
+		_bekezdes(r, Beall.t("pc_po_l%d" % _lev), 50, 65, 206)
+		return
+	for i in 3:
+		if i == _lev:
+			r.p(K.x + 46, K.y + 44 + i * 16, 216, 15, Color("c4d4e4"))
+		r.p(K.x + 50, K.y + 48 + i * 16, 9, 7, SOTET)
+		r.p(K.x + 51, K.y + 49 + i * 16, 7, 5, Color("ffffff"))
+		r.p(K.x + 53, K.y + 51 + i * 16, 3, 1, SOTET)
+		_sz(r, Beall.t("pc_po_f%d" % i), 64, 47 + i * 16)
+		_sz(r, Beall.t("pc_po_t%d" % i), 128, 47 + i * 16)
+
 func _apa_mappa(r: Rajz) -> void:
-	_tab(r, 84, 34, 150, 112)
+	_tab(r, 84, 34, 150, 124)
 	_cim(r, Beall.t("pc_apa"), 86, 36, 146)
-	r.p(K.x + 88, K.y + 50, 142, 92, Color("f8f5ea"))
+	r.p(K.x + 88, K.y + 50, 142, 104, Color("f8f5ea"))
 	for i in APA.size():
 		if i == _apasel:
 			r.p(K.x + 90, K.y + 53 + i * 12, 138, 11, Color("c4d4e4"))

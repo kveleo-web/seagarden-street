@@ -2,6 +2,8 @@
 
 Virág döntése, 2026-12-27. A kérdés, ami miatt tudni akarjuk, mi jön: **kit szerettek igazán, és öröklődik-e?** A játék nem válaszol rá, és nem is mondja ki.
 
+**Ki kicsoda:** papa (Karl, itthon Karcsi) és nagyi (mama) anyu szülei, papa apunak az apósa (Virág, 2026-12-28). Apu egérkéje a saját receptje, papához és Käthéhez nincs köze. A két férfi története tehát nem vér szerint ismétlődik, hanem ugyanabban a házban.
+
 ## Szabály
 
 Minden nyom mellé jut egy ellenkező is. Aki azt hiszi, tudja a választ, a következő tárgynál elbizonytalanodik.
@@ -12,7 +14,8 @@ Minden nyom mellé jut egy ellenkező is. Aki azt hiszi, tudja a választ, a kö
 |---|---|---|---|
 | Käthe levele, 1945 | `hazateres.gd`, a nagyi halála utáni látogatásoktól, a kekszesdobozban a fotelján | várja vissza Karlt Badenbe | nagyi tette el, a gombjai közé, szalaggal átkötve: tudta, és megőrizte |
 | Papa borítéka | ugyanott, a levél alatt | megcímezte, bélyeget is tett rá, a feladó „Karl” | nincs rajta pecsét: nem adta fel |
-| `greti.doc` | `pc.gd`, APA mappa | „Nekem minden leveled megvan.” Tizennégyszer mentette el | feleségének sütött tortát; a levelet nem nyomtatta ki |
+| `greti.doc` | `pc.gd`, APA mappa | „Nekem minden leveled megvan.” Tizennégyszer mentette el | egérkét süt a felesége születésnapjára; a levelet nem nyomtatta ki |
+| Apu postafiókja | `pc.gd`, APA mappa, `leveleim.exe` | Gréta válaszolt: „Vegyél fel valami kéket” (a kék Terrence pulóverében tér vissza) | a jelszó Bluem születésnapja (Virág), csak ő tudja; mellette az egérke receptje, „dupla fahéj, úgy szereti”, és Bluem első próbalevele, amit eltett |
 | Terrence régi blogja | `lakas.gd`, a kisszoba gépe | M.-ről ír, a kék pulóverről; bluem hozzászólt | „egyszer neked is lesz ilyen” |
 | Terrence telefonja | `lakas.gd`, magától | este felvillan, ő odanéz | „A nyomda.” Lehet, hogy tényleg |
 
@@ -20,7 +23,10 @@ A levél egy része elázott és kikopott, Bluem is csak töredékesen olvassa. 
 
 Aki a levelet vagy a `greti.doc`-ot megtalálta (`Beall.kathe`, `Beall.greti`), annál Bluem a szoba túlsó végéből is odafordul, ha Terrence telefonja felvillan.
 
+**Az egérke** (Virág, 2026-12-28): égetett tésztából, evőkanállal szaggatott, fahéjas fánk; farkincája van, az olajban magától megfordul. Virág gyűjtése szerint a francia konyhából jött, a Monarchián át terjedt el. Ausztriában élesztős rokona a *Gebackene Mäuse*. A születési dátum a játékban sosem látszik.
+
 ## Ötletek, még nincs kész
+
 
 - Orgonabokor a ház kertjében; papa minden tavasszal levág egy ágat, és nem mondja, kinek.
 - Nagyi egyszer Karcsinak szólítja papát, hogy a „Karl” feltűnjön.

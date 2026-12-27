@@ -27,7 +27,7 @@ static func fut(j: Jelenet, l: Array, monitor := false) -> void:
 func _bem(e: InputEvent) -> void:
 	if _zar or _all < 0.35:
 		return
-	if e.is_action_pressed("vissza"):
+	if e.is_action_pressed("vissza") or e.is_action_pressed("megse"):
 		_zarul()
 	elif e.is_action_pressed("fel") and _s > 0:
 		_s -= 1

@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28: apu postafiókja, egérke
+
+**Mit:** apu tortája helyett egérkét süt, az „ide ne írj” kimaradt. Új: `leveleim.exe`, jelszóval, benne három levél.
+
+**Miért:** Virág: apunak külön fiókja van, a jelszó Bluem születésnapja, amit csak ő tud.
+
+**Nyom:** `pc.gd`, `_posta`; `docs/fejezetek/09-kathe-greta.md`.
+
+**Ellenőrzés:** a próba beírta a jelszót, megnyitotta mind a három levelet, képen megnézve magyarul; a `greti.doc` angolul is.
+
 ## 2026-12-27: Käthe, Gréta, Terrence
 
 **Mit:** Käthe levele nagyi kekszesdobozában (`level_olvas.gd`, `tools/kathe_rajz.py`), apu `greti.doc`-ja, Terrence régi blogja (`tools/blog_rajz.py`) és felvillanó telefonja.
