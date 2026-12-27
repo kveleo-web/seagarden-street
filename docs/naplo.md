@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – BOMIDO: a két polc azt árulja, ami ki van írva
+- **Mit:** a PARFÜM alatt parfümös üvegek állnak (hasáb, gömb, csepp, karcsú, gumilabdás), a KRÉM alatt pumpás flakon, csavaros tégely és tubus.
+- **Miért:** Virág kérte. Addig mindkét polcon ugyanazok a dobozok voltak.
+- **Nyom:** `tools/bolt_polcok.py`, `art/bolt/bomido_bent.png`, `mutatvany.gd` (`darab`: a sorba igazítható krémek).
+- **Ellenőrzés:** böngészős kép, végigjátszó próba.
+
 ## 2026-12-27 – Karácsonyi könyv, BOMIDO-lista, tinderes biztiőr, a krém jólesik
 - **Mit:**
   - Szakácskönyv: csilingelő Stille Nacht, égő gyertyák, csillanó cukor. A felolvasott Zimtsterne-recept szövege kész, felvételre vár.

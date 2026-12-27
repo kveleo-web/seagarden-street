@@ -606,7 +606,7 @@ static func bolt(j: Jelenet) -> void:
 			await j.setal(j.orseg, clampf(j.bluem.position.x + 34.0, 100.0, 118.0), 24)
 			j.orseg.flip_h = true), Rect2(70, 144, 14, 64), Vector2(76, 151))
 	# a krémek összevissza állnak: Bluem egyenlő közökre igazítja őket. Egy a végén mégis visszacsúszik.
-	var darab := [[294, 7], [302, 6], [310, 7], [318, 7], [333, 5], [343, 7], [359, 7]]
+	var darab := [[294, 6], [301, 6], [310, 7], [323, 6], [331, 7], [345, 6], [354, 6]]      # tools/bolt_polcok.py írja
 	var po := {"u": 0.0, "cel": 0.0, "v": 0.0}
 	var tex: Texture2D = load("res://art/bolt/bomido_bent.png")
 	Rajz.uj(j, -9, func(n: Rajz):
