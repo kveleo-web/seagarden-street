@@ -2,6 +2,14 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28: letölthető demó
+
+**Mit:** windowsos zip készült a mostani állapotból (nincs a repóban). Az export sablonja a Godot 4.8 hivatalos `windows_release_x86_64.exe` fájlja, beágyazás nélkül.
+
+**Miért:** Virág kérése.
+
+**Ellenőrzés:** a csomag tartalma Linuxon hiba nélkül elindul; Windowson nem próbálta senki. Böngészőben a mentés akkor is megmarad, ha a játék saját tárát törlöm.
+
 ## 2026-12-28: a lift népe, a morajlás
 
 **Mit:**
