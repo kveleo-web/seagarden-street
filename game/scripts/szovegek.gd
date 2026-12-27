@@ -170,7 +170,7 @@ const T := {
 	"b_2b": ["Nem kell, jó lesz.", "No need, it'll be fine."],
 	"b_3": ["Nem, köszönöm.", "No, thank you."],
 	# 1987: apu haza akar érni, anyu napozna; a homokvárat mindig apu építi (Virág, 2026-12-25)
-	"i_v1": ["Nemsokára menjünk. Haza akarok menni forma-1-et nézni a tévében.", "Let's go soon. I want to go home and watch Formula One on TV."],
+	"i_v1": ["Lassan menjünk, kezdődik a Forma-1.", "We should get going, Formula One's about to start."],
 	"i_v2": ["És ki fog velem homokvárat építeni?", "But who's going to build a sandcastle with me?"],
 	"i_v3": ["Eleget vagyunk a strandon úgyis.", "We're at the beach plenty as it is."],
 	"i_v4": ["Amúgy is csak plusz egy fagyit vennénk.", "All we'd do is buy one more ice cream anyway."],

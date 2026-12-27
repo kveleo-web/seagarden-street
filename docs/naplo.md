@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Apu mondata a halasbódénál
+- **Mit:** „Lassan menjünk, kezdődik a Forma-1.” a régi, kétmondatos változat helyett.
+- **Miért:** Virág mondata.
+- **Nyom:** `szovegek.gd` (`i_v1`).
+- **Ellenőrzés:** betöltési próba, böngészős kép.
+
 ## 2026-12-27 – A hűtő előtt Bluem felelhet
 - **Mit:** Az „Érdekelne ez téged egyáltalán?” után Bluem két félmondatból válaszol (hat változat), anyunak mindegyikre van egy mondata. Aztán „Majd meglátjuk.”, visszafordul a mosogatáshoz, és Bluem kérdésére („Az mikor lesz?”) már csak a csap folyik.
 - **Miért:** Virág: „itt is legyen vmi párbeszéd, ha már”.
