@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27: A három leggyengébb kép újrarajzolva
+
+**Mit:** a 28 jelenetet egymás mellé téve a peron, az aluljáró és az asztalos iroda volt a leglaposabb. A peronon alkonyi ég, íves vasoszlopok, a túloldalon meleg fényű váró. Az aluljáróban lángosos, újságos, zárt bodega, fényképautomata, lépcsők, nedves kő; a harmadik vágány feljárata ugyanilyen lépcső. Az irodában hajnali város, a cég tornya, falpanelek, szőnyeglapok, beeső fény.
+
+**Miért:** Virág: „ez is menjen” (a leggyengébbek a legjobbak szintjére).
+
+**Nyom:** Pixelwright: `peron_uj`, `aluljaro_uj`, `iroda_ter`; `art/vonat/vonat.png` első képe, `art/vonat/aluljaro.png`, `art/fejezet3/iroda_ter.png`; `scripts/rohanas.gd`. A `tools/aluljaro.py` már csak a pixelbetűket tartja a `korut.py`-nak.
+
+**Ellenőrzés:** próbajátékosok (betöltés 88/0, vonat, asztal), képek, böngésző.
+
 ## 2026-12-27: Nyitány, homokvár, nyugalomszigete, samli
 
 **Mit:** az étkezőben Bluem fülesben eszik, szól a Huntázia-dal; egy kolléga megszólítja, le kell vennie, és elkéri a széket. Ha lenyeli a választ, viszik; ha szól, a szék ott marad üresen. A szomszéd asztal csak ezután kezd beszélni, hogy a dal alatt ne vesszen el; az utolsó falathoz a beszélgetés 85 százaléka kell. Az autóban nagyi két kínálás után hagyja az ablakot, a határőr lámpája egyszer megy végig, a kinti jelenet kb. feleannyi. A homokvárnál a tó külön kattintható, felirat és nyíl mutatja a sorrendet, a vizes homok sötét; a kéz és apu ásója kikerült (`tools/homok_targyak.py`). A lakásban a füles a fogason lóg: fülessel csak a dal szól, nem csöngetnek, a fényfüzér lassan hullámzik; a szomszédok beszéde az ajtón át kikerült. A samlin a gyerek Bluem lába gyerekláb, a felnőtt nem lebeg.

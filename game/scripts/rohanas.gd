@@ -28,14 +28,12 @@ func _ready() -> void:
 		for i in 2:
 			r.draw_texture(KEP, Vector2(roundf(_kamx - o + i * 1440.0), 0))
 		# a hármas följárata a végén: fény jön le
-		var v := HOSSZ + 20.0
-		r.p(v, 62, 150, 116, Color("101018"))
-		for i in 12:
-			r.p(v + 4 + i * 5, 174 - i * 9, 142 - i * 5, 4, Color("9a9486") if i % 2 else Color("b0a894"))
-			r.p(v + 4 + i * 5, 178 - i * 9, 142 - i * 5, 5, Color("5a564e"))
-		r.p(v + 34, 46, 82, 15, Color("1c2c5a"))
-		Iras.rajzol(r, "3. V", Vector2(v + 58, 50), Color("f4f0e0"))
-		Ragyogas.fenyfolt(r, Vector2(v + 90, 90), 170, 130, Color(1.0, 0.86, 0.6, 0.4)))
+		var v := HOSSZ - 16.0
+		r.draw_texture_rect_region(KEP, Rect2(v, 46, 98, 134), Rect2(24, 46, 98, 134))
+		r.p(v + 23, 50, 6, 10, Color("2e3a54"))
+		for i in 5:      # a tábla számából hármas lesz
+			r.p(v + (23 if i in [0, 4] else 25 if i == 2 else 27), 50 + i * 2, 6 if i in [0, 4] else 4 if i == 2 else 2, 2, Color("fff0d0"))
+		Ragyogas.fenyfolt(r, Vector2(v + 66, 84), 130, 110, Color(1.0, 0.86, 0.6, 0.4)))
 	Rajz.uj(self, 1, _dolog_rajz)
 	_m = CanvasModulate.new()
 	add_child(_m)
@@ -176,7 +174,7 @@ func _process(dt: float) -> void:
 	_kamx = lerpf(kamera.position.x, _x + 70.0 + _sebr * 0.35, minf(1.0, dt * 4.0)) - 240.0
 	_kamx = maxf(0.0, _kamx)
 	kamera.position = Vector2(roundf(_kamx) + 240.0, 135)
-	if _x > HOSSZ + 40.0:
+	if _x > HOSSZ + 8.0:
 		_rohan = false
 		_veg()
 
@@ -192,7 +190,7 @@ func _veg() -> void:
 	# föl a lépcsőn
 	_b.speed_scale = 1.8
 	var tw := create_tween()
-	tw.tween_property(_b, "position", Vector2(HOSSZ + 110.0, 104), 1.5)
+	tw.tween_property(_b, "position", Vector2(HOSSZ + 52.0, 108), 1.5)
 	tw.parallel().tween_property(_b, "modulate:a", 0.0, 0.4).set_delay(1.1)
 	if not elerte:      # fent becsukódik az ajtó, és elmegy
 		Beall.hang("dobban", -4.0, 0.7)
