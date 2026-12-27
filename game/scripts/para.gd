@@ -15,8 +15,11 @@ var _ujj := Vector2(240, 118)
 var _cseppek: Array = []
 var _elozo_eger := Vector2(-1, -1)
 var _valtozott := false
+var _hang: AudioStreamPlayer      # nyiszeg az ujja a vizes üvegen, amíg húzza
+var _nyom := 0.0
 
 func _ready() -> void:
+	_hang = Beall.hurok(self, "uveg")
 	_kep = Image.create(480, 270, false, Image.FORMAT_RGBA8)
 	var pol := PackedVector2Array(UVEG)
 	for y in range(28, 193):
@@ -45,6 +48,7 @@ func _huz(a: Vector2, b: Vector2) -> void:
 	for i in n + 1:
 		_torol(a.lerp(b, float(i) / n).round(), 2.0)
 	rajzolt += a.distance_to(b)
+	_nyom = minf(1.0, _nyom + a.distance_to(b) * 0.09)
 	if randf() < a.distance_to(b) * 0.012:
 		_cseppek.append({"p": b.round() + Vector2(0, 3), "ut": randf_range(12, 46), "v": randf_range(9, 20)})
 
@@ -64,6 +68,9 @@ func _process(dt: float) -> void:
 			_ujj = m
 		else:
 			_elozo_eger = Vector2(-1, -1)
+	_nyom = move_toward(_nyom, 0.0, dt * 5.0)
+	_hang.volume_db = linear_to_db(0.0001 + _nyom * 0.55)
+	_hang.pitch_scale = lerpf(_hang.pitch_scale, 0.86 + _nyom * 0.22, minf(1.0, dt * 6.0))
 	for c in _cseppek:
 		var l: float = c.v * dt * randf_range(0.2, 1.8)
 		c.p.y += l

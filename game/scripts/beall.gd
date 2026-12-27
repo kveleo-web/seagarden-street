@@ -30,7 +30,7 @@ func _ready() -> void:
 	_akciok()
 	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
-	for n in ["betu", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5"]:
+	for n in ["betu", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "eroter", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5"]:
 		_hangok[n] = load("res://hang/%s.wav" % n)
 	for i in 6:
 		var p := AudioStreamPlayer.new()
@@ -172,6 +172,18 @@ func hang(nev: String, db := 0.0, pitch := 1.0) -> void:
 			p.pitch_scale = pitch
 			p.play()
 			return
+
+# körbeérő hang egy jelenet saját lejátszójában: némán indul, a hangerejét a jelenet állítja
+func hurok(hova: Node, nev: String, honnan := 0.0) -> AudioStreamPlayer:
+	var s: AudioStreamWAV = _hangok[nev]
+	s.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	s.loop_end = int(s.get_length() * s.mix_rate)
+	var p := AudioStreamPlayer.new()
+	p.stream = s
+	p.volume_db = -60.0
+	hova.add_child(p)
+	p.play(honnan)
+	return p
 
 func hossz(nev: String) -> float:
 	return _hangok[nev].get_length()

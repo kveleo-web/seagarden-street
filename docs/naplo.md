@@ -2,6 +2,18 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Erőtér a szörnyalakok körül; az ablaknál lépkedő szörny
+- **Mit:** Ha szörnyalak vagy démonná nőtt árnyék van a képen, alig hallható dübörgés és fülledt nyomás szól, a környezetben nagyon enyhe neonköd rezeg, és ritkán néhány képsor egy-két képponttal megcsúszik. Az alakkal együtt jön és múlik el, a feliratokhoz nem ér. A párás ablaknál rajzolás közben szarvas alak jön végig az út szélén, rendesen lépkedve, és az ablaknál megy össze őrré. Az ujj nyiszeg a vizes üvegen, amíg húzza.
+- **Miért:** Virág kérte; az őr eddig derékig látszó képként úszott be.
+- **Nyom:** `scripts/eroter.gd`, `shaders/eroter.gdshader`, `tools/eroter_hang.py`, `jelenet.gd` (`szorny()`: a `*_arny` figurák és a `demon`-os falárnyékok maguktól bekerülnek), `hatul.gd` (`_megallnak`, `_or_jar`), `para.gd`.
+- **Ellenőrzés:** böngészős képsor, végigjátszó próbák. Füllel nem ellenőriztem.
+
+## 2026-12-27 – A FLIDA és a krém hangjai
+- **Mit:** Bolti rádió: kitalált osztrák műsor és saját, 80-as évekbeli hangzású zene, tompán, a mennyezetről; kívülről alig hallani. Alapzaj pénztárgéppel, kosárral. A tégely lecsavarása, visszacsavarása, a krém cuppogása (annyira szól, amilyen gyorsan keni). A kocsikerék hangja nem lóg át többé az autós jelenetből a boltba, és bent az eső sem hallatszik.
+- **Miért:** Virág kérte, a nedves betonos hang zavarta.
+- **Nyom:** `tools/flida_hang.py`, `tools/zorejek.py`, `flida.gd`, `krem.gd`, `vitrin.gd`, `auto.gd`, `beall.gd` (`hurok()`).
+- **Ellenőrzés:** a műsort beszédfelismerő visszaírta, végigjátszó próbák.
+
 ## 2026-12-27 – Zörejek: kutya, cica, evés, vár, varázsló, KVAK
 - **Mit:** Virág felvételei: a FLIDA előtti kutya nyüszít, majd örül (a vakkantás helyett), a kertben Argosz is; a cica hallhatóan földet ér; nagyi szendvicsét rágja Bluem; a telefonos rendelés visszajelez; a gumi a vizes úton annyira hangos, amilyen gyorsan araszol a kocsi. Újak: sült hal, sör, uborka, uborkasaláta, lapát, vödör, omló vár, KVAK, a varázslónál kulcs, szörny, kapu, elmerülés.
 - **Miért:** Virág küldte, illetve kérte.

@@ -156,6 +156,8 @@ func _kezbe(i: int) -> void:
 	Beall.hang("kattan", -20.0, 1.8)
 	queue_redraw()
 	await j.var_(0.25)
+	if i == 0:      # mozog a teteje: elfordul az ujja alatt
+		Beall.hang("tegely_ra", -12.0, 1.1)
 	await j.mond(null, "f_t%d" % i, {"hol": Vector2(240, 58)})
 	cetli.ad(SZO[i], Vector2(200, 130))
 	await _szunet()

@@ -32,6 +32,7 @@ var _kez: Kar
 var _radio: Radio
 var _kez_tex: Array = []   # [egész, megharapott]
 var _arny: Array = []      # a határőr: a pára mögött és rajta átderengve
+const ORTALP := 190.0      # az út széle az oldalablakban
 var _feny: Sprite2D
 
 func _ready() -> void:
@@ -56,14 +57,7 @@ func _ready() -> void:
 			_szem.draw_rect(Rect2(0, 270 - h, 480, h), Color(0.03, 0.03, 0.05)))
 	ui.add_child(_szem)
 	Beall.hatterhang("motor", -20.0)
-	_kerek = AudioStreamPlayer.new()      # a gumi a vizes úton: olyan hangos, amilyen gyorsan megy a kocsi
-	var ks: AudioStreamWAV = load("res://hang/kerek.wav")
-	ks.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	ks.loop_end = int(ks.get_length() * ks.mix_rate)
-	_kerek.stream = ks
-	_kerek.volume_db = -60.0
-	add_child(_kerek)
-	_kerek.play()
+	_kerek = Beall.hurok(self, "kerek")      # a gumi a vizes úton: olyan hangos, amilyen gyorsan megy a kocsi
 	Beall.hatterhang("eso", -16.0, true)
 	_indul()
 
@@ -82,14 +76,15 @@ func _oldalt() -> void:
 	_oldal.add_child(_taj)
 	_oldal.add_child(Hatas.uj("eso", [Rect2(44, 30, 392, 160)], 46, [Color(0.75, 0.82, 0.95, 0.4), Color(0.6, 0.7, 0.9, 0.3)]))
 	for i in 2:
-		var ar := Sprite2D.new()
-		ar.texture = load("res://art/auto/hatar_arny.png")
-		ar.centered = false
-		ar.position = Vector2(470, 14)
-		ar.modulate.a = 1.0 if i == 0 else 0.5
+		var ar := AnimatedSprite2D.new()
+		ar.sprite_frames = load("res://art/fejezet1/or_arny.tres")
+		ar.position = Vector2(520, ORTALP - 70)      # a 160-as lapon a 150. sor a talp
+		ar.flip_h = true
+		ar.modulate.a = 1.0 if i == 0 else 0.45
 		ar.visible = false      # az első nézetbe belógna
 		_arny.append(ar)
 	_oldal.add_child(_arny[0])
+	szorny(_arny[0])
 	_para = Para.new()
 	_oldal.add_child(_para)
 	_feny = Sprite2D.new()
@@ -422,7 +417,8 @@ func _letesz() -> void:
 	_kez_megy(Vector2(-26, 150), 1.0)
 	await mond(null, "a_nagyi5", {"hol": Vector2(110, 128), "auto": 1.1})
 
-# Leáll a motor, a táj megáll. Odakint lépések, egy zseblámpa fénye a párán, aztán valaki az ablak előtt.
+# Leáll a motor, a táj megáll. Miközben Bluem rajzol, odakint az út szélén szarvas árnyalak közeledik; a vonalak közt látszik.
+# Megáll az ablaknál, és összemegy őrré. Bevilágít, aztán továbbmegy.
 # Senki nem szól. Nincs semmi baj, és ezt senki nem mondja ki.
 func _megallnak() -> void:
 	sugo("")
@@ -431,32 +427,49 @@ func _megallnak() -> void:
 		_radio.kapcsol()                       # apa kikapcsolja
 	Beall.hatterhang("", 0)
 	Beall.hatterhang("eso", -30.0, true)
-	await var_(1.6)
-	_para.aktiv = false
+	await var_(1.0)
 	if _kez.visible:
 		_kez_megy(Vector2(-310, 240), 1.6)      # nagyi is visszahúzza a kezét
-	_feny.visible = true
 	for a in _arny:
 		a.visible = true
-	_feny.position = Vector2(520, 150)
-	_feny_megy(Vector2(400, 90), 1.6)
-	for i in 5:
-		Beall.hang("lepes", -22.0 + i * 3.0, 0.62)
-		await _arny_lep(-63.0)
-	_feny_megy(Vector2(120, 130), 1.5)
-	await var_(1.7)
-	_feny_megy(Vector2(248, 92), 1.0)
-	await var_(3.6)
+	await _or_jar(262.0, 54.0, 48.0 * 1.36, -20.0, -6.0)
+	_para.aktiv = false
+	for a in _arny:
+		a.animation = "idle"
+		a.frame = 0
+	await var_(0.9)
+	Beall.hang("ding", -26.0, 0.4)
+	for a in _arny:
+		a.play("emberre")
+	await _arny[0].animation_finished
+	for a in _arny:
+		a.sprite_frames = load("res://art/fejezet1/or.tres")
+		a.position.y = ORTALP - 29      # a 64-es lapon a 60. sor a talp
+		a.play("idle")
+	_arny[0].modulate = Color(0.12, 0.13, 0.2)
+	create_tween().tween_property(_arny[0], "modulate", Color(0.8, 0.82, 0.96), 0.5)
+	await var_(0.8)
+	for a in _arny:
+		a.play("nyul")
+	await var_(0.4)
+	Beall.hang("kattan", -14.0, 1.1)
+	_feny.position = _arny[0].position + Vector2(-14, -4)
+	_feny.visible = true
+	_feny.scale = Vector2(0.3, 0.3)
+	create_tween().tween_property(_feny, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_SINE)
+	await var_(0.5)
+	_feny_megy(Vector2(120, 130), 1.3)
+	await var_(1.5)
+	_feny_megy(Vector2(238, 92), 1.0)
+	await var_(2.4)
 	Beall.hang("kattan", -14.0, 0.7)
 	_feny.visible = false
-	await var_(2.2)
-	for i in 6:
-		Beall.hang("lepes", -8.0 - i * 3.0, 0.62)
-		await _arny_lep(-63.0)
+	await var_(1.0)
+	await _or_jar(20.0, 42.0, 32.0, -10.0, -24.0)
 	for a in _arny:
 		a.visible = false
 	_kez.visible = false
-	await var_(1.0)
+	await var_(0.6)
 	_all = false
 	Beall.hatterhang("motor", -20.0)
 	Beall.hatterhang("eso", -16.0, true)
@@ -466,12 +479,25 @@ func _megallnak() -> void:
 func _feny_megy(p: Vector2, t: float) -> void:
 	create_tween().tween_property(_feny, "position", p, t).set_trans(Tween.TRANS_SINE)
 
-func _arny_lep(dx: float) -> void:
-	var tw := create_tween().set_parallel()
+# lépked: a képkockát a megtett út adja (kor: egy teljes lépéspár hossza), így a talpon lévő láb nem csúszik
+func _or_jar(cel: float, seb: float, kor: float, db0: float, db1: float) -> void:
+	var x0: float = _arny[0].position.x
+	var ut := 0.0
+	var teljes := absf(cel - x0)
+	var lab := -1
 	for a in _arny:
-		tw.tween_property(a, "position:x", a.position.x + dx, 0.5).set_trans(Tween.TRANS_SINE)
-	await tw.finished
-	await var_(0.1)
+		a.play("walk")
+		a.pause()
+	while ut < teljes:
+		await get_tree().process_frame
+		ut = minf(teljes, ut + seb * minf(get_process_delta_time(), 0.05))
+		var f := int(ut / kor * 16.0) % 16
+		for a in _arny:
+			a.frame = f
+			a.position.x = roundf(x0 + signf(cel - x0) * ut)
+		if f / 8 != lab:
+			lab = f / 8
+			Beall.hang("lepes", lerpf(db0, db1, ut / teljes), 0.55 if kor > 40.0 else 0.8)
 
 # két lassú pislogás, a harmadikra csukva marad
 func _elalszik() -> void:

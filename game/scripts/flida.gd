@@ -19,6 +19,9 @@ var _alakok: Array = []
 var _kiirt := ""
 var _neon: Neon
 var _cso: Villodzas
+var _radio: AudioStreamPlayer      # a mennyezeti hangszóró: az utcára csak tompán szűrődik ki
+var _bolt: AudioStreamPlayer
+var _eso: AudioStreamPlayer        # csak odakint hallatszik
 
 func _ready() -> void:
 	super._ready()
@@ -44,8 +47,10 @@ func _ready() -> void:
 	cetli = Szocetli.new()
 	ui.add_child(cetli)
 	kamerat(1.0, 135.0, bluem, 720)
-	Beall.hatterhang("zsongas", -8.0)
-	Beall.hatterhang("eso", -20.0, true)
+	Beall.hatterhang("zsongas", -14.0)
+	_radio = Beall.hurok(self, "flida_radio", 12.0)
+	_bolt = Beall.hurok(self, "flida_bolt")
+	_eso = Beall.hurok(self, "eso")
 	hely(100, 160, func(): await mond(bluem, "f_ablak"), false, true, Vector2(130, 112))
 	hely(222, 254, func(): await mond(bluem, "f_kosar"); _szo("w_kosar"), false, true, Vector2(238, 158))
 	hely(262, 332, func(): await _polc(296, "f_c1", "f_polc1", "w_eper"), false, true, Vector2(296, 112))
@@ -80,6 +85,11 @@ func _szo(k: String) -> void:
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	if bluem and _radio:
+		var bent := smoothstep(110.0, 230.0, bluem.position.x)
+		_radio.volume_db = lerpf(_radio.volume_db, lerpf(-34.0, -19.0, bent), minf(1.0, delta * 3.0))
+		_bolt.volume_db = lerpf(_bolt.volume_db, lerpf(-40.0, -13.0, bent), minf(1.0, delta * 3.0))
+		_eso.volume_db = lerpf(_eso.volume_db, lerpf(-24.0, -52.0, bent), minf(1.0, delta * 3.0))
 	if bluem == null:
 		return
 	# kint hideg, bent meleg a fény: az ajtóban vált át
@@ -159,9 +169,10 @@ func _krem(i: int) -> void:
 	anyu.flip_h = false
 	anyu.play("nyul")
 	await var_(0.9)
-	Beall.hang("kattan", -6.0)
+	Beall.hang("tegely_le", -5.0)
 	_cso.indul()
 	await var_(0.8)
+	Beall.hang("krem", -12.0)
 	kovet = orseg
 	orseg.set_meta("hang", -10.0)
 	await setal(orseg, 540, 44)

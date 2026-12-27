@@ -10,7 +10,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 
 - **Színek:** bátrabb, festőibb színek is mehetnek, ha Virág referenciarajzai ezt kérik. Ez eltér a Plum Street „meleg szürkék, egy halk kiemelés” mércéjétől. Neon mehet, akcentusként (Virág, 2026-12-25): jelenetenként legfeljebb egy. A neon és a világítás baljósan villódzhat, ha a jelenet indokolja; máskor egyenletesen ég. Öncélú csicsa továbbra sem.
 - **Humor:** mehet, ha egy szereplőből jön, mert tényleg így beszél (gyors, száraz, szellemes párbeszéd). Narrátor-kacsintás, gúnynév, paródia továbbra sem.
-- **Mágikus jelenségek:** alapból csendes átmenet (paletta, fény, áttűnés, hang). A legfontosabb fordulópontokon lehet néhány látványosabb pillanat. Öncélú villogás (baljós pillanatban a világítás villódzhat), glitch, remegő felirat nincs.
+- **Mágikus jelenségek:** alapból csendes átmenet (paletta, fény, áttűnés, hang). A legfontosabb fordulópontokon lehet néhány látványosabb pillanat. Öncélú villogás (baljós pillanatban a világítás villódzhat), glitch, remegő felirat nincs. Kivétel (Virág, 2026-12-27): szörnyalak vagy démonárnyék közelében alig hallható dübörgés, nagyon enyhe neonköd és alig észrevehető képcsúszás van (`eroter.gd`); feliraton soha.
 - **Nyelv:** nyelvenként külön szűrünk. Az angolban mehet a természetes észak-amerikai fordulat, a magyarban nem lehet tükörfordítás. Mindkettőben tilos az általános, bárkire illő, AI-szagú mondat.
 - **Megmutatjuk, nem meséljük el:** a következményeket és az érzéseket nem írjuk ki („Bluem már nem érzi magát…”). Mindig cselekvésben látszanak.
 - **Iroda (Virág, 2026-12-27):** Bluem sosem teszi személyessé az irodai helyét: nincs ott fénykép, emléktárgy, saját dísz. Ami ott van, az céges.

@@ -109,7 +109,10 @@ func _fut() -> void:
 	tw2.tween_property(self, "_sorompo", 1.0, 1.5).set_trans(Tween.TRANS_SINE)
 	await tw2.finished
 	Beall.hatterhang("motor", -11.0)
-	Beall.hang("kerek", -10.0, 0.9)
+	var kerek := Beall.hurok(self, "kerek")      # a jelenettel együtt elhallgat, nem lóg át a boltba
+	var tk := create_tween()
+	tk.tween_property(kerek, "volume_db", -14.0, 0.6)
+	tk.tween_property(kerek, "volume_db", -60.0, 1.8).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
 	var tw3 := create_tween()
 	tw3.tween_property(_kocsi, "position:x", 520.0, 3.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	await var_(2.8)

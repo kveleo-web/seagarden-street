@@ -160,6 +160,14 @@ func fenyforras(lista: Array) -> void:
 	elfeny_anyag.set_shader_parameter("feny", hol)
 	elfeny_anyag.set_shader_parameter("fenyszin", szin)
 
+# a szörnyalakok és a démonná növő árnyékok maguktól ide kerülnek
+var _eroter: Eroter
+func szorny(f: Node2D) -> void:
+	if _eroter == null:
+		_eroter = Eroter.new()
+		add_child(_eroter)
+	_eroter.forras.append(f)
+
 func falarnyek(opt := {}, z := -5) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.z_index = z
@@ -169,6 +177,8 @@ func falarnyek(opt := {}, z := -5) -> Sprite2D:
 		m.set_shader_parameter(k, opt[k])
 	s.material = m
 	add_child(s)
+	if "demon" in opt:
+		szorny(s)
 	return s
 
 func arnyek_kovet(s: Sprite2D, f: AnimatedSprite2D, hol: Vector2, nagy: float) -> void:
@@ -229,6 +239,8 @@ func demon(s: Sprite2D, no := 1.4, tart := 1.2, vissza := 2.2) -> void:
 func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprite2D:
 	var f := AnimatedSprite2D.new()
 	f.sprite_frames = load(ALAK[nev][0])
+	if nev.ends_with("_arny"):
+		szorny(f)
 	var fh: int = ALAK[nev][1]
 	# a lapok talpra vannak állítva (tools/talpra.py): a legalsó festett sor felnőttnél a 60., gyereknél a 45.
 	var talp_sor := 45 if fh == GYEREK else 90 if fh == NAGY else 150 if fh == 160 else 60

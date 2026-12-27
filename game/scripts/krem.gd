@@ -17,13 +17,17 @@ var _van: Array = []          # a krémes képpontok
 var _tart := 0.0              # mennyi krém van még az ujján
 var _a := 0.0
 var _kesz := false
+var _hang: AudioStreamPlayer
+var _kent := 0.0              # milyen gyorsan keni: ettől szól
 
 static func nyit(jel: Jelenet) -> void:
 	var k := Krem.new()
 	jel.ui.add_child(k)
 	jel.sugo("sug_krem")
+	Beall.hang("tegely_le", -8.0)
 	await k._vege
 	jel.sugo("")
+	Beall.hang("tegely_ra", -8.0)
 	var tw := k.create_tween()
 	tw.tween_property(k, "_a", 0.0, 0.4)
 	await tw.finished
@@ -31,6 +35,7 @@ static func nyit(jel: Jelenet) -> void:
 
 func _ready() -> void:
 	z_index = -1
+	_hang = Beall.hurok(self, "krem")
 	_alap = load("res://art/bolt/kez_krem.png")
 	var im := _alap.get_image()
 	im.convert(Image.FORMAT_RGBA8)
@@ -76,6 +81,10 @@ func _process(dt: float) -> void:
 		_ujj = _ujj.clamp(Vector2(88, 84), Vector2(370, 232))
 		if regi != _ujj:
 			_huz(regi, _ujj)
+			_kent = minf(1.0, _kent + regi.distance_to(_ujj) * 0.03)
+	# amíg van krém az ujján, cuppog; ahogy beszívódik, elhalkul
+	_kent = move_toward(_kent, 0.0, dt * 3.0)
+	_hang.volume_db = linear_to_db(0.0001 + _kent * (0.15 + 1.0 * _tart) * _a)
 	# beszívódik
 	for i in int(ceilf(_van.size() * dt * 0.28)):
 		if _van.is_empty():

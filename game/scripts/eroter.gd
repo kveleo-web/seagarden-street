@@ -1,0 +1,61 @@
+class_name Eroter
+extends CanvasLayer
+# Ha szörnyalak vagy démonná nőtt árnyék van a képen (Virág, 2026-12-27): alig hallható dübörgés, fülledt nyomás, rezgő neonköd
+# és ritka, egy-két képpontos csúszás. Az alakkal együtt jön, és elmúlik, ahogy az visszahúzódik. A feliratokhoz nem ér.
+
+const HANG := -13.0
+var forras: Array = []
+var ero := 0.0
+var _t := 0.0
+var _kov := 1.5
+var _csusz := 0.0
+var _lap: ColorRect
+var _hang: AudioStreamPlayer
+
+func _ready() -> void:
+	layer = 5      # a jelenet fölött, a feliratok (10) alatt
+	_lap = ColorRect.new()
+	_lap.size = Vector2(480, 270)
+	_lap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_lap.material = ShaderMaterial.new()
+	_lap.material.shader = load("res://shaders/eroter.gdshader")
+	_lap.visible = false
+	add_child(_lap)
+
+func _mennyi(f) -> float:
+	if not is_instance_valid(f) or not f.is_inside_tree() or not f.is_visible_in_tree():
+		return 0.0
+	if f is AnimatedSprite2D:
+		if not f.sprite_frames.resource_path.ends_with("_arny.tres"):
+			return 0.0      # már ember
+		return f.modulate.a * (1.0 - f.frame / 11.0 if f.animation == "emberre" else 1.0)
+	var s = f.material.get_shader_parameter("suru")
+	return f.material.get_shader_parameter("demon") * f.modulate.a * minf(1.0, s if s != null else 1.0)
+
+func _process(dt: float) -> void:
+	var cel := 0.0
+	for f in forras:
+		cel = maxf(cel, _mennyi(f))
+	ero = move_toward(ero, cel, dt * (0.7 if cel > ero else 0.9))
+	_lap.visible = ero > 0.01
+	if not _lap.visible:
+		if _hang and _hang.playing:
+			_hang.stop()
+		return
+	if _hang == null:
+		_hang = Beall.hurok(self, "eroter")
+	elif not _hang.playing:
+		_hang.play()
+	_hang.volume_db = linear_to_db(maxf(0.0001, ero)) + HANG
+	_t += dt
+	_kov -= dt
+	_csusz -= dt
+	if _kov < 0.0:
+		_kov = randf_range(1.3, 3.4)
+		_csusz = randf_range(0.05, 0.1)
+		_lap.material.set_shader_parameter("sav", Vector2(randi_range(20, 220), randi_range(2, 7)))
+		_lap.material.set_shader_parameter("csuszas", (1.0 if randf() < 0.7 else 2.0) * (1.0 if randf() < 0.5 else -1.0))
+	elif _csusz < 0.0:
+		_lap.material.set_shader_parameter("csuszas", 0.0)
+	_lap.material.set_shader_parameter("ero", ero)
+	_lap.material.set_shader_parameter("ido", _t)
