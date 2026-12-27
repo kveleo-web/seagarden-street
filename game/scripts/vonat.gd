@@ -127,7 +127,8 @@ func _peron() -> void:
 	await _bemondo("vo_p2")
 	for f in _varok:      # futás a harmadik vágányra
 		_el_onnan(f, 510.0)
-	await get_tree().create_timer(5.5, false).timeout
+	await get_tree().create_timer(1.2, false).timeout
+	await _rohan()
 	_tabla.keses = 40
 	# itt áll be
 	Beall.hatterhang("motor", -20.0, true)
@@ -139,6 +140,47 @@ func _peron() -> void:
 	helyek[-1].klikk = Rect2(206, 98, 64, 100)
 	for f in _varok:
 		_el_onnan(f, 238.0)
+
+# az aluljárón át a hármasra: rohanas.gd. Ha lekési, vár a következőre: sötétebb lesz, és megint ugyanaz.
+func _rohan() -> void:
+	while _foglalt or _ulo != null:
+		await get_tree().process_frame
+	elenged()
+	sugo("")
+	helyek.clear()
+	var fed := ColorRect.new()
+	fed.size = Vector2(480, 270)
+	fed.color = Color(0.03, 0.03, 0.05, 0.0)
+	fed.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(fed)
+	var kor := 0
+	while true:
+		await create_tween().tween_property(fed, "color:a", 1.0, 0.35).finished
+		var ro := Rohanas.new()
+		ro.kor = kor
+		ro.process_priority = 1
+		visible = false
+		get_parent().add_child(ro)
+		create_tween().tween_property(fed, "color:a", 0.0, 0.35)
+		var jo: bool = await ro.vege
+		await create_tween().tween_property(fed, "color:a", 1.0, 0.2).finished
+		ro.queue_free()
+		visible = true
+		kamera.make_current()
+		if jo:
+			break
+		kor += 1
+		_tabla.keses += 25
+		bluem.position = Vector2(300, PERON)
+		bluem.flip_h = false
+		bluem.z_index = 2
+		await create_tween().tween_property(fed, "color:a", 0.0, 0.5).finished
+		await var_(1.6)      # nézi az üres sínt
+		await _bemondo("vo_p2", 1.0)
+	bluem.position = Vector2(380, PERON)
+	Beall.hatterhang("plaza", -20.0)
+	create_tween().tween_property(fed, "color:a", 0.0, 0.5)
+	iranyit(bluem, 16, 466, 50)
 
 func _el_onnan(f: AnimatedSprite2D, x: float) -> void:
 	await setal(f, x, 62)

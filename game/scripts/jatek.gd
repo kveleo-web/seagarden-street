@@ -343,6 +343,7 @@ func _tanc(innen := 0) -> void:
 
 # hétfő este: a gangos ház udvarán át haza
 func _este() -> void:
+	await _jelenet(_uj("utca"))      # gyalog a villamosig: nincs autója
 	await _jelenet(_uj("lepcsohaz"))
 	await _jelenet(_uj("lakas"))
 

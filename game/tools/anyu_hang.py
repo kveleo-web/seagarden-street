@@ -1,0 +1,42 @@
+"""Anyu összes kimondott mondata (Vera hangja, Virág választása 2026-12-27) -> tools/forras/anyu/*.mp3, hang/sz_*.wav.
+python3 tools/anyu_hang.py felvesz   (kreditbe kerül; ami már megvan, azt nem veszi föl újra)
+python3 tools/anyu_hang.py vag       (mondatokra vágja; a hang magassága és hangereje itt áll)"""
+import re, sys, os, json, subprocess, wave, numpy as np
+from scipy.signal import butter, sosfilt
+R = 22050; HANG = 'xjlfQQ3ynqiEyRpArrT8'; F = 'tools/forras/anyu/'
+T = {k: (h, e) for k, h, e in re.findall(r'"(\w+)": \["((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\]', open('scripts/szovegek.gd').read())}
+CS = {      # egy felvétel egy hangulat; a szám a hangmagasság (idősebb anyu mélyebb)
+ 'flida': (.9, 'f_a1 f_a1b f_hivas f_a3'), 'nyar': (.9, 'n_a0 n_a5 n_a1 n_a2 n_a3 n_r0 n_r1 n_r2 n_r3 n_r4'),
+ 'otthon': (.9, 'h_1 h_3 h_5 h_jo3 h_neni hp_majd hp_v_semmi h_r1 h_r2'), 'haz': (.9, 'haz_fent3 haz_lent4 haz_egy1 haz_f2 haz_h2 haz_s1 haz_s3 haz_be2 haz_fogmosas haz_b1 haz_b2'),
+ 'szoba': (.9, 'szob_v1 szob_v4 szob_ej szob_haz szob_mit pc_szamla pc_kit2 pc_level pc_elromlott pc_vissza vd_menjunk vd_indulunk vd_utolso'),
+ 'oreg': (.84, 'ht_a1 ht_c1 ht_t1 ht_b2 ht_c0 ht_c2 ht_a6 ht_a7 ht_b4 ht_a2 ht_a3 ht_a5 ht_k1 ht_k4 ht_jo2 ht_c4'),
+ 'nemet': (.9, 'n_g1 n_g2 n_g3 a_anyu1 a_anyu2 f_a4 f_a5')}
+def lista():
+    for nev, (m, k) in CS.items():
+        for ny in (['de'] if nev == 'nemet' else ['hu', 'en']): yield nev, m, k.split(), ny
+os.makedirs(F, exist_ok=True)
+if sys.argv[1] == 'felvesz':
+    from concurrent.futures import ThreadPoolExecutor
+    def f(a):
+        nev, _, k, ny = a; ki = f'{F}{nev}_{ny}.mp3'
+        if os.path.exists(ki): return ki, 'megvan'
+        r = subprocess.run([sys.executable, 'tools/beszed.py', HANG, ki, '\n'.join(T[x][ny == 'en'] for x in k), 'eleven_v3', ny, '0.0'], capture_output=True, text=True)
+        return ki, (r.stdout + r.stderr).strip().split('\n')[-1]
+    with ThreadPoolExecutor(3) as p:
+        for x in p.map(f, lista()): print(*x, flush=True)
+else:
+    for nev, mag, k, ny in lista():
+        p = f'{F}{nev}_{ny}.mp3'
+        a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-af', f'rubberband=pitch={mag}', '-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768
+        a = sosfilt(butter(2, [90, 9500], 'band', fs=R, output='sos'), a); a = np.tanh(a / np.sqrt(np.mean(a[abs(a) > .02] ** 2)) * .19 * 1.1) / 1.1
+        j = json.load(open(p + '.json')); c = j['characters']; kt, vt = j['character_start_times_seconds'], j['character_end_times_seconds']
+        e = np.sqrt(np.convolve(a ** 2, np.ones(660) / 660, 'same')); hatar = [0]
+        for i, ch in enumerate(c):
+            if ch == '\n':      # a sorok közti legcsendesebb pont, a jelzett határ körül
+                q0, q1 = int((vt[i - 1] - .12) * R), int((kt[min(i + 1, len(c) - 1)] + .12) * R); s = e[q0:q1]
+                cs = np.flatnonzero(s <= max(s.min() * 1.5, .004)); hatar.append(q0 + int(np.median(cs)))
+        hatar.append(len(a)); assert len(hatar) == len(k) + 1, (nev, ny, len(hatar), len(k))
+        for n, x0, x1 in zip(k, hatar, hatar[1:]):
+            x = a[x0:x1]; b = np.flatnonzero(e[x0:x1] > .012); x = x[max(0, b[0] - 1300):b[-1] + 2600].copy(); x[:200] *= np.linspace(0, 1, 200); x[-900:] *= np.linspace(1, 0, 900)
+            with wave.open(f'hang/sz_{n}{"_en" if ny == "en" else ""}.wav', 'w') as w: w.setparams((1, 2, R, len(x), 'NONE', '')); w.writeframes((x / max(1, abs(x).max() / .85) * 32767).astype('<i2').tobytes())
+        print(nev, ny, [round((y - x) / R, 1) for x, y in zip(hatar, hatar[1:])])

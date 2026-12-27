@@ -24,6 +24,7 @@ func _ready() -> void:
 	legkor({"sotet": 0.0, "kod": Vector2(120, 168), "kod_ero": 0.8, "kod_szin": Color(0.5, 0.58, 0.72)}, 352.0, 0)
 	Rajz.uj(self, 0, _level_rajz)
 	_osztas()
+	Rajz.uj(self, 0, _palatabla)
 	_apro()
 	var s := ColorRect.new()
 	s.size = Vector2(480, 270)
@@ -81,15 +82,6 @@ func _apro() -> void:
 		_piszka.be(Rect2(x - 10, 76, 21, 13), func():
 			l.lok(4.0, 4.0)
 			Beall.hang("kattan", -16.0, 1.6), 3.0)
-	for i in 3:
-		var x := 366 + i * 38
-		var folt: Array = []
-		for q in 4:
-			folt.append([Rect2(x, 64, 32, 7 if q < 3 else 3), Vector2(x, 72 + q * 7)])
-		var m := Targy.uj(self, HATTER, Rect2(x, 72, 32, 24), folt, PackedVector2Array(), 0)
-		_piszka.be(Rect2(x, 72, 32, 24), func():
-			m.lok(3.0, 7.0)
-			Beall.hang("betu", -8.0, 0.6), 2.0)
 	var poh := Targy.uj(self, HATTER, Rect2(450, 124, 25, 6), [[Rect2(450, 117, 25, 6), Vector2(450, 124)]], PackedVector2Array(), 0)
 	poh.alul_all = true
 	_piszka.be(Rect2(448, 121, 29, 11), func():
@@ -168,6 +160,52 @@ var _beszel: Array = []
 func _hangos() -> float:      # falatról falatra közelebb
 	return lerpf(-9.0, -3.0, _falat / 5.0) + (1.5 if Beall.hangulat == 2 else 0.0)
 
+# A pult fölött a három étlap helyén palatábla (Virág, 2026-12-27): amit a szomszéd asztalnál mondanak, krétával felírva, mint céges szlogen.
+# Halvány, és a beszélgetéssel együtt íródik át. [mikor (a beszélgetés hányadánál), első sor, második sor]
+var _most := ""
+var _hol := 0.0
+const SZLOGEN := {
+	"duo_": [[0.0, ["Húszmillió önrész.", "Bleibe verbunden."], ["Twenty million down.", "Bleibe verbunden."]], [0.11, ["Tízes Apgar.", "Jó kezdés."], ["Apgar: ten.", "A good start."]], [0.22, ["Nem saját lakás.", "Saját gyerekszoba."], ["Not your own flat.", "Your own nursery."]], [0.34, ["Három év otthon.", "Így beszéltük meg."], ["Three years at home.", "That's the deal."]], [0.44, ["Kati jól van.", "Persze."], ["Kati is fine.", "Sure."]], [0.52, ["Kertes ház,", "vagy keressen mást."], ["House and garden,", "or somebody else."]], [0.6, ["Tízet futunk.", "Na jó, ötöt."], ["We run ten.", "All right, five."]], [0.68, ["Ha nem vagyunk ott,", "nem csinálnak semmit."], ["If we're not there,", "nothing gets done."]], [0.8, ["Éjjel nem kelünk.", "Másnap munka."], ["We don't do nights.", "Work tomorrow."]], [0.87, ["Kétszer?", "Kétszer."], ["Twice?", "Twice."]], [0.93, ["A motor marad.", "beliBE"], ["The bike stays.", "beliBE"]]],
+	"alfredo_": [[0.0, ["Ötvenezer. Húsz perc.", "Legalább ránk néz."], ["Fifty thousand.", "At least he looks at us."]], [0.13, ["Ez most alfredo?", "Ki van írva."], ["Is this alfredo?", "It's on the sign."]], [0.3, ["Selymes.", "Majonézzel."], ["Silky.", "With mayo."]], [0.5, ["Zsolti főz.", "Öt doboz cukkini."], ["Zsolti cooks.", "Five boxes of courgette."]], [0.72, ["Nem rossz ember.", "Hát, ő..."], ["Not a bad person.", "He's just..."]], [0.88, ["A pogácsa jó volt.", "Egy kicsit sós."], ["The scones were good.", "A bit salty."]]]}
+var _szl := -1
+var _szlt := 0.0
+func _palatabla(r: Rajz) -> void:
+	var a := smoothstep(1.5, 4.0, r.t)
+	if a <= 0.0:
+		return
+	r.p(360, 67, 116, 34, Color(Color("6e4426"), a))
+	r.p(360, 67, 116, 1, Color(Color("a46c3e"), a))
+	r.p(362, 69, 112, 30, Color(Color("22302f"), a))
+	for i in 5:      # letörölt kréta foltja
+		r.p(368 + i * 21, 73 + i * 7 % 18, 14, 3, Color(0.8, 0.9, 0.86, 0.05 * a))
+	if not SZLOGEN.has(_most):
+		return
+	var i := 0
+	for q in SZLOGEN[_most].size():
+		if _hol >= SZLOGEN[_most][q][0]:
+			i = q
+	if i != _szl:
+		_szl = i
+		_szlt = 0.0
+	_szlt += r.dt if not _csend else 0.0
+	var s: Array = SZLOGEN[_most][i][2 if Beall.nyelv == "en" else 1]
+	var n := int(_szlt * 13.0)
+	for k in 2:
+		var sor: String = s[k].left(maxi(0, n - (s[0].length() + 4 if k else 0)))
+		if sor != "":
+			Iras.rajzol(r, sor, Vector2(roundf(418 - Iras.szeles(s[k]) / 2.0), 74 + k * 12), Color(0.86, 0.94, 0.88, (0.62 if k == 0 else 0.46) * a))
+
+# Ami közben Bluemben feljön (nyel.gd). Ha kimondja, a szomszéd asztal elhallgat, és odanéz; ha lenyeli, beszélnek tovább.
+const NYELES := [[0.33, "ny_k1"], [0.5, "ny_k2"], [0.85, "ny_k3"]]
+var _nyi := 0
+func _feljon(k: String) -> void:
+	if _csend:
+		return
+	if not await Nyel.fut(self, _bluem, k, 5.0, Vector2(238, 142)):
+		_csend = true
+		await get_tree().create_timer(2.6, false).timeout
+		_csend = false
+
 func _asztal() -> void:      # a szomszéd asztal, egyben felvéve; újra beülve a másik témával kezdik
 	var t := ["duo_", "alfredo_"]
 	if Beall.kantin_kor % 2 == 1:
@@ -191,6 +229,11 @@ func _asztal() -> void:      # a szomszéd asztal, egyben felvéve; újra beülv
 			if _csend:
 				continue
 			ido += dt
+			_most = b
+			_hol = ido / Beall.hossz(n)
+			if b == "duo_" and _nyi < NYELES.size() and _hol > NYELES[_nyi][0] and _figyel:
+				_feljon(NYELES[_nyi][1])
+				_nyi += 1
 			if b == t[0]:
 				_hallva = minf(1.0, ido / Beall.hossz(n))
 			lok += dt

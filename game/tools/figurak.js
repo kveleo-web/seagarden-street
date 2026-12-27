@@ -302,6 +302,10 @@ function kep(A, F) {
   }
   if (A.szakall) { haj([[-2.4, 5.4], [-.6, 4.2], [2, 4.3], [4.9, 4.4], [5.4, 2.2], [4.8, -1.4], [2.4, -2.8], [-.6, -1.4], [-2.8, 2]], Z[1]); haj([[2.6, 3.2], [4.8, 3], [4.6, .2], [3, -1.4], [2, .4]], Z[2], Z); haj([[2.6, 3.3], [4.6, 3.3], [4.6, 2.7], [2.6, 2.7]], BOR[1], Z); }
   if (A.bajusz) haj([[2.4, 4.2], [4.9, 4.2], [4.9, 3.5], [2.4, 3.5]], BARNA[2], BOR);
+  if (A.fules) {      // nagy, fület elfedő fejhallgató: pánt a haj fölött, kagyló a fülön
+    const L = A.fules; haj([[-3.2, 6], [-4.4, 10.6], [-2.6, 13.6], [.4, 14.6], [1.6, 14.2], [.6, 13.4], [-1.8, 12.4], [-3, 10], [-1.8, 6]], L[1]);
+    haj([[-3.6, 8.6], [-.6, 9.2], [1.2, 7.4], [1.2, 4], [-.4, 2.2], [-3.2, 2.6], [-4.4, 4.6], [-4.4, 7.2]], (x, y, a, b) => x < a + 1.2 ? L[0] : x > b - 1.4 ? L[2] : L[1]);
+  }
   arm(sw, 0, po);
   if (A.keret) {      // járókeret: két ferde láb, fogó a tenyérben, keresztrúd
     const x = Math.round(kez[0]) + 1, y = Math.round(kez[1]) + 1;
@@ -325,5 +329,7 @@ for (const n of ['bluem_ovis', 'bluem_kamasz', 'bluem_30', 'bluem_37', 'bluem_fe
   if (!kid) ALAK[n + '_g1'] = { ...ALAK[n], gugg: 8, gorny: g + 9 };
   ALAK[n + '_g2'] = { ...ALAK[n], maszik: 0, lenyul: !kid, gugg: kid ? 5 : n == 'bluem_kamasz' ? 17 : 18, gorny: g + (kid ? 6 : n == 'bluem_kamasz' ? 14 : 17) };
 }
+const FULES = [['6e6a62', 'b8b2a4', 'ece6d6'], ['14424a', '24707a', '4aa4aa'], ['5a1a3a', 'a8386e', 'e07aa8'], ['8a5a18', 'd09a34', 'f6d06a'], ['3a2a66', '6a4ea8', 'a88ad8']];      // Bluem fejhallgatói
+FULES.forEach((f, i) => { ALAK['bluem_f' + i] = { ...ALAK.bluem_felnott, fules: f }; ALAK['bluem_f' + i + '_ul'] = { ...ALAK.bluem_felnott, ul: 1, fules: f }; });
 const ki = {}; for (const n in ALAK) ki[n] = Array.from({ length: ALAK[n].orias ? 72 : ALAK[n].ul ? 3 : n === 'bluem_ovis' ? 34 : n === 'anyu_nagy' || ALAK[n].dem ? 28 : 24 }, (_, F) => { BOR = ALAK[n].bor || FEHERBOR; return kep(ALAK[n], F); });
 require('fs').writeFileSync(process.argv[2], JSON.stringify(ki));

@@ -79,10 +79,85 @@ func _process(dt: float) -> void:
 			Beall.hang("kattan", -20.0, 0.6)
 	_legkor.set_shader_parameter("bal", _bal)
 
+# Végigmegy, és közben szembe jönnek (Virág, 2026-12-27: időzítés). Ha jókor néz a telefonjára, elmennek mellette; ha későn, köszönni kell;
+# ha túl korán, azt is szóvá teszik. Akinek a liftben Kati felől kérdezett, az csak odabiccent.
+var _tel := false
+var _telt := 0.0
+func _vegig() -> void:
+	fuleles(bluem)
+	tergi("eso", Vector2(200, 130), -13.0, 420.0)
+	tergi("iroda_moraj", Vector2(640, 140), -8.0, 460.0)
+	tergi("zsongas", Vector2(560, 60), -16.0, 240.0)
+	Rajz.uj(self, 2, func(r: Rajz):
+		if _tel:
+			var p := bluem.position + Vector2(-9 if bluem.flip_h else 6, -31)
+			Ragyogas.fenyfolt(r, p + Vector2(1, 2), 22, 22, Color(0.7, 0.85, 1.0, 0.45))
+			r.p(p.x, p.y, 3, 5, Color("d8ecf8")))
+	iranyit(bluem, 40, 536, 40)
+	sugo("sug_foly")
+	for i in 2:
+		_szembe(["vevo_a", "kollega"][i], 640.0 + i * 260.0, i)
+	while bluem.position.x < 528.0:
+		var dt := get_process_delta_time()
+		var nyom := Input.is_action_pressed("ok") or (Beall.eger and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and absf(vilag(get_viewport().get_mouse_position()).x - bluem.position.x) < 16.0)
+		if nyom and not _tel and not _foglalt:
+			_tel = true
+			_telt = 0.0
+			_foglalt = true
+			bluem.play("nyul")
+			bluem.frame = 1
+			bluem.pause()
+			Beall.hang("ertesites", -26.0, 1.4)
+		elif _tel and not nyom:
+			_tel = false
+			_foglalt = false
+			allj(bluem)
+		if _tel:
+			_telt += dt
+		await get_tree().process_frame
+	_tel = false
+	elenged()
+	sugo("")
+
+func _szembe(ki: String, x: float, i: int) -> void:
+	var f := figura(ki, x, 212, true)
+	f.set_meta("hang", -16.0)
+	f.play("walk")
+	var kesz_ := false
+	while is_instance_valid(f) and f.position.x > -30.0 and not _itt:
+		var dt := get_process_delta_time()
+		f.position.x -= 34.0 * dt
+		var tav := f.position.x - bluem.position.x
+		if not kesz_ and tav < 34.0 and tav > -10.0:
+			kesz_ = true
+			var bicc: bool = i == 0 and Beall.kati == 2
+			if bicc:      # ő az: biccent, és megy tovább
+				f.position.y += 1.0
+				await var_(0.25)
+				f.position.y -= 1.0
+			elif not (_tel and _telt < 2.6):
+				var kor := _tel
+				if not _tel:
+					_foglalt = true
+				allj(f)
+				if not _tel:
+					allj(bluem)
+				await mond(f, "fo_2" if kor else "fo_1", {"auto": 1.0, "vazlat": false})
+				if not kor:
+					await mond(bluem, "fo_1v", {"auto": 0.8, "vazlat": false})
+					await var_(0.5)
+					if not _tel:
+						_foglalt = false
+				f.play("walk")
+		await get_tree().process_frame
+	if is_instance_valid(f):
+		var tw := create_tween()
+		tw.tween_property(f, "modulate:a", 0.0, 0.4)
+
 func _fut(m: CanvasModulate) -> void:
 	Beall.hatterhang("eso", -24.0)
 	await var_(0.8)
-	await setal(bluem, 530, 46)
+	await _vegig()
 	await var_(0.3)
 	bluem.play("nyul")
 	await var_(0.8)

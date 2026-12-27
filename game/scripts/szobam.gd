@@ -183,7 +183,7 @@ func _benyit() -> void:
 	_bl.flip_h = false
 	await var_(0.7)
 	if rajtakap:
-		await _mondja(_vendeg, "szob_mit")
+		await _mondja(_vendeg, "szob_mita" if k[0] == "anyu" else "szob_mit")
 		await _mondja(_bl, "szob_semmit")
 	if k[0] == "papa_nyar":
 		_alma = true
@@ -247,6 +247,15 @@ func _unhandled_input(e: InputEvent) -> void:
 		if e.is_action_pressed("ok") or e.is_action_pressed("vissza") or e.is_action_pressed("balra") or e.is_action_pressed("jobbra") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
 			get_viewport().set_input_as_handled()
 			_abba()
+		return
+	if _tanc_megy:
+		for i in 4:
+			if e.is_action_pressed(UT[i]):
+				_nyomta = i
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			var d: Vector2 = vilag(e.position) - (_bl.position - Vector2(0, 26))
+			_nyomta = (0 if d.x < 0 else 1) if absf(d.x) > absf(d.y) else (2 if d.y < 0 else 3)
+		get_viewport().set_input_as_handled()
 		return
 	if _tukor_ and _tukor_.nyom(e):
 		get_viewport().set_input_as_handled()
@@ -512,15 +521,8 @@ func _tini() -> void:
 	helyek[-1].fo = true
 	targy(94, 122, _tukorhoz, Rect2(86, 20, 44, 52), Vector2(108, 34))
 	helyek[-1].fo = true
-	targy(174, 194, func():      # a fiúegyüttes koreográfiája, ahogy ő tudja
-		for i in 3:
-			_bl.flip_h = i % 2 == 0
-			_bl.play("nyul")
-			Beall.hang("lepes", -14.0, 1.2)
-			await var_(0.42)
-			allj(_bl)
-			await var_(0.12)
-		Beall.hang("dobban", -12.0, 0.8), Rect2(139, 14, 48, 47), Vector2(164, 18))
+	targy(174, 194, _tancol, Rect2(139, 14, 48, 47), Vector2(164, 18))
+	helyek[-1].fo = true
 	await _reggel
 	elenged()
 	sugo("")
@@ -550,7 +552,7 @@ func _puszi() -> void:
 	_bl.flip_h = false
 	allj(_bl)
 	await var_(0.5)
-	await _mondja(_vendeg, "szob_mit")
+	await _mondja(_vendeg, "szob_mita")
 	await _mondja(_bl, "szob_semmit")
 	await var_(0.6)
 	await setal(_vendeg, 184, 26)
@@ -578,3 +580,144 @@ func _hangol() -> void:
 	_hang_.queue_free()
 	_hang_ = null
 	sugo("sug_szobam")
+
+# Tánc csukott ajtónál (Virág, 2026-12-27: gyors jelenet): a plakáton megmozdulnak, négy ütem múlva ő jön ugyanazzal.
+# Ha lépés hallatszik a folyosón, mozdulatlanul kell állni, amíg elmennek; különben benyitnak.
+const BPM := 118.0
+const UT := ["balra", "jobbra", "fel", "le"]
+var _mutat := -1
+var _mutatt := 0.0
+var _ugras := 0.0
+var _tancfeny := 0.0
+var _nyomta := -1
+var _tanc_megy := false
+func _tancol() -> void:
+	sugo("sug_tanc")
+	_ajtocel = 1.0
+	_csukva = 0.0
+	_tanc_megy = true
+	_bl.position.x = 132
+	allj(_bl)
+	var z := AudioStreamPlayer.new()
+	z.stream = Beall.koros("only4you")
+	z.volume_db = -9.0
+	add_child(z)
+	z.play()
+	var poszter: Texture2D = load("res://art/haz/kamasz_poszter.png")
+	var r_ := Rajz.uj(self, -4, func(r: Rajz):
+		# a plakáton az öt fiú egyszerre mozdul
+		if _mutatt > 0.0:
+			var e: Vector2 = [Vector2(-3, 0), Vector2(3, 0), Vector2(0, -3), Vector2(0, 3)][_mutat] * sin(minf(1.0, _mutatt * 2.2) * PI)
+			r.p(139, 19, 48, 34, Color("4aa4aa"))
+			r.draw_texture_rect_region(poszter, Rect2(141 + roundf(e.x), 20 + maxf(0.0, roundf(e.y)), 44, 33 - absf(roundf(e.y))), Rect2(141, 20 - minf(0.0, roundf(e.y)), 44, 33 - absf(roundf(e.y))))
+			_mutatt -= r.dt
+		if _tancfeny > 0.0:      # diszkófények, ahogy ő látja
+			for i in 5:
+				var f := r.t * (0.7 + i * 0.13) + i * 1.3
+				Ragyogas.fenyfolt(r, Vector2(120 + cos(f) * 95.0, 62 + sin(f * 1.4) * 40.0), 40, 32, Color([Color("f0a8c4"), Color("94d2c8"), Color("f6b85a"), Color("7a5ab0"), Color("f2c14e")][i], 0.34 * _tancfeny)))
+	var ut := 60.0 / BPM
+	var jo := 0
+	var lebukott := false
+	for kor in 5:
+		var minta := []
+		for i in 4:
+			minta.append(randi() % 4)
+		var lepes := kor in [2, 4]      # ilyenkor jön valaki
+		# mutatják
+		for i in 4:
+			_mutat = minta[i]
+			_mutatt = 0.45
+			await _utemre(z, ut)
+		if lepes:
+			_csukva = JON[mini(_hanyadik, JON.size() - 1)] - 2.0
+			var mozdult := false
+			create_tween().tween_property(z, "volume_db", -26.0, 0.25)      # lehalkítja
+			sugo("")
+			var t := 0.0
+			_nyomta = -1
+			while t < 3.4:
+				var dt := get_process_delta_time()
+				t += dt
+				if fposmod(t, 0.44) < dt:
+					Beall.hang("lepes", -17.0 + 8.0 * sin(t / 3.4 * PI), 0.75)
+				_csukva += dt * (0.62 if t < 1.6 else 0.0)
+				if t > 1.8:
+					_csukva = move_toward(_csukva, 0.0, dt * 6.0)
+				if _nyomta >= 0 and t > 0.35:
+					mozdult = true
+					break
+				await get_tree().process_frame
+			_csukva = 0.0
+			if mozdult:
+				lebukott = true
+				break
+			create_tween().tween_property(z, "volume_db", -9.0, 0.3)
+			sugo("sug_tanc")
+			await _utemre(z, ut)
+			continue
+		# ő jön
+		for i in 4:
+			_nyomta = -1
+			var t := 0.0
+			while t < ut * 1.5 and _nyomta < 0:
+				t += get_process_delta_time()
+				await get_tree().process_frame
+			if _nyomta == minta[i]:
+				jo += 1
+				_tancfeny = minf(1.0, _tancfeny + 0.14)
+				await _mozdulat(_nyomta, maxf(0.12, ut - t))
+			else:      # rossz lábra lép
+				_tancfeny = maxf(0.0, _tancfeny - 0.2)
+				Beall.hang("dobban", -14.0, 0.8)
+				_bl.position.x += 3.0 if i % 2 else -3.0
+				await get_tree().create_timer(0.12, false).timeout
+	_tanc_megy = false
+	var tw := create_tween().set_parallel()
+	tw.tween_property(z, "volume_db", -50.0, 0.4 if lebukott else 1.6)
+	tw.tween_property(self, "_tancfeny", 0.0, 0.3 if lebukott else 2.4)
+	allj(_bl)
+	if lebukott:
+		_ajtocel = 0.0
+		Beall.hang("kattan", -8.0, 0.8)
+		_vendeg = figura("anyu", 211, 107, true)
+		_vendeg.z_index = -9
+		_bl.flip_h = false
+		await var_(0.6)
+		await _mondja(_vendeg, "szob_mita")
+		await _mondja(_bl, "szob_semmit")
+		await setal(_vendeg, 184, 26)
+		_vendeg.queue_free()
+		_vendeg = null
+	elif jo >= 9:      # végig megvolt: pukedli a plakátnak
+		_bl.flip_h = false
+		await _mozdulat(3, 0.8)
+	await var_(0.8)
+	z.queue_free()
+	r_.queue_free()
+	_ajtocel = 1.0
+	sugo("sug_szobam")
+
+func _utemre(z: AudioStreamPlayer, ut: float) -> void:      # a következő leütésig
+	var p := z.get_playback_position()
+	await get_tree().create_timer(maxf(0.1, ut - fmod(p, ut)), false).timeout
+
+func _mozdulat(m: int, t: float) -> void:
+	var y := _bl.position.y
+	Beall.hang("lepes", -14.0, 1.3)
+	var tw := create_tween().set_trans(Tween.TRANS_SINE)
+	match m:
+		0, 1:
+			_bl.flip_h = m == 0
+			_bl.play("nyul")
+			tw.tween_property(_bl, "position:x", clampf(_bl.position.x + (-9.0 if m == 0 else 9.0), 104, 164), t * 0.6)
+		2:
+			_bl.play("nyul")
+			tw.tween_property(_bl, "position:y", y - 9.0, t * 0.35)
+			tw.tween_property(_bl, "position:y", y, t * 0.3)
+		3:
+			tw.tween_property(_bl, "scale:y", 0.86, t * 0.35)
+			tw.tween_property(_bl, "scale:y", 1.0, t * 0.3)
+	await get_tree().create_timer(t, false).timeout
+	_bl.position.y = y
+	_bl.scale.y = 1.0
+	allj(_bl)

@@ -30,7 +30,7 @@ var targyalo := false      # próbához: a tárgyalótól
 var bluem: AnimatedSprite2D
 var _hatter_: Sprite2D
 var _ul: Sprite2D
-var _ulo: Texture2D = load("res://art/haz/bluem_felnott_ul.png")
+var _ulo: Texture2D = load("res://art/haz/bluem_f%d_ul.png" % Beall.fules)      # a saját fejhallgatójában hívja őket, nem a céges mikrofonosban
 var _int_kep: Texture2D = load("res://art/haz/bluem_int_ul.png")
 var _fazis := ""
 var _t := 0.0

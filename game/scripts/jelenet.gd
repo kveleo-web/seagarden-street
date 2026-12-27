@@ -18,6 +18,11 @@ const ALAK := {
 	"ovono": ["res://art/fejezet1/ovono.tres", FELNOTT],
 	"or": ["res://art/fejezet1/or.tres", FELNOTT],
 	"felnott": ["res://art/fejezet1/bluem_felnott.tres", FELNOTT],
+	"bluem_f0": ["res://art/fejezet1/bluem_f0.tres", FELNOTT],
+	"bluem_f1": ["res://art/fejezet1/bluem_f1.tres", FELNOTT],
+	"bluem_f2": ["res://art/fejezet1/bluem_f2.tres", FELNOTT],
+	"bluem_f3": ["res://art/fejezet1/bluem_f3.tres", FELNOTT],
+	"bluem_f4": ["res://art/fejezet1/bluem_f4.tres", FELNOTT],
 	"bluem_tini": ["res://art/fejezet1/bluem_tini.tres", FELNOTT],
 	"bluem_kamasz": ["res://art/fejezet1/bluem_kamasz.tres", FELNOTT],
 	"bluem_30": ["res://art/fejezet1/bluem_30.tres", FELNOTT],
@@ -189,6 +194,30 @@ func hallja(nev: String, db: float, ero := 1.0) -> void:
 	tw.tween_method(func(v: float): f.set_meta("szorny", v), 0.0, ero, Beall.hossz(nev + "_" + Beall.nyelv) * 0.8)
 	await Beall.foszlany(self, nev, db)
 	f.queue_free()
+
+# Hang egy helyről a jelenetben (Virág, 2026-12-27): ahogy Bluem közeledik, erősödik, és onnan jön, ahol van. tav: ennyi képpontról már nem hallani.
+var _ful_: AudioListener2D
+func tergi(nev: String, hely: Vector2, db := -8.0, tav := 300.0, magas := 1.0, hova: Node = null) -> AudioStreamPlayer2D:
+	var p := AudioStreamPlayer2D.new()
+	p.stream = Beall.koros(nev)
+	p.position = hely
+	p.volume_db = db
+	p.max_distance = tav
+	p.attenuation = 1.4
+	p.panning_strength = 1.6
+	p.pitch_scale = magas
+	(hova if hova else self).add_child(p)
+	p.play(randf() * minf(4.0, p.stream.get_length()))
+	return p
+
+# innentől az ő fülével hallani
+func fuleles(f: Node2D) -> void:
+	if not is_instance_valid(_ful_):
+		_ful_ = AudioListener2D.new()
+	if _ful_.get_parent():
+		_ful_.get_parent().remove_child(_ful_)
+	f.add_child(_ful_)
+	_ful_.make_current()
 
 # Túlfújta magát: pasztell illatfelhő megy vele, és akihez közel ér, az elhajol (Virág, 2026-12-27)
 func illatos(f: Node2D, m := 1.0) -> void:

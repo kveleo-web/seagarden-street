@@ -314,9 +314,128 @@ func _neszek() -> void:
 				tw.tween_property(f, "position:y", y - (q + 1) % 2, 0.18)
 			tw.tween_property(f, "position:y", y, 0.1)
 
+# Helyet találni (Virág, 2026-12-27): a rés, ahol elfér, a tömeggel együtt vándorol. Akihez hozzáér, az elhúzódik és ránéz.
+var _erint := 0.0
+func _helykereses(mp: float) -> void:
+	var bal: AnimatedSprite2D = _emberek[1]
+	var kozt: AnimatedSprite2D = _emberek[2]
+	var szel: AnimatedSprite2D = _emberek[3]
+	var regi := [bal.position.x, kozt.position.x, szel.position.x]
+	var z := bal.z_index
+	bal.z_index = 1
+	iranyit(bluem, 292, 420, 34)
+	sugo("sug_lift")
+	var t := 0.0
+	var c := 322.0
+	var cel := 322.0
+	var kov := 2.4
+	while t < mp:
+		var dt := get_process_delta_time()
+		t += dt
+		kov -= dt
+		if kov < 0.0:      # emeletenként átrendeződnek
+			kov = randf_range(2.6, 3.6)
+			cel = clampf(cel + (36.0 if cel < 345.0 else -36.0) * (1.0 if randf() < 0.75 else -0.6), 312.0, 384.0)
+			Beall.hang("ding", -22.0, 0.7)
+		c = move_toward(c, cel, dt * 15.0)
+		var res := lerpf(29.0, 22.0, t / mp)
+		for q in [[bal, c - res], [kozt, c + res], [szel, c + res + 44.0]]:
+			var f: AnimatedSprite2D = q[0]
+			var d: float = q[1] - f.position.x
+			if absf(d) > 1.5:
+				f.position.x += signf(d) * minf(absf(d), dt * (46.0 if absf(d) > 30.0 else 20.0))
+				if f.animation != "walk":
+					f.play("walk")
+					f.speed_scale = 0.5
+			elif f.animation == "walk":
+				allj(f)
+		_erint = maxf(0.0, _erint - dt)
+		for f in [bal, kozt]:
+			if absf(f.position.x - bluem.position.x) < 15.0 and _erint <= 0.0:
+				_erint = 1.1
+				Beall.hang("nesz_dzseki1", -3.0, 1.1)
+				f.flip_h = bluem.position.x < f.position.x      # ránéz
+				bluem.position.x = clampf(bluem.position.x + signf(bluem.position.x - f.position.x) * 7.0, 292, 420)
+		await get_tree().process_frame
+	elenged()
+	sugo("")
+	setal(bal, regi[0], 40, false)
+	setal(kozt, regi[1], 26, false)
+	setal(szel, regi[2], 26, false)
+	await setal(bluem, 304, 26)
+	bluem.flip_h = true
+	bal.z_index = z
+
+# A kantinos apuka megmutatja a kicsit. Bluemben sorra jön föl, mit mondhatna; amit nem nyel le, az hangzik el (Virág, 2026-12-27).
+var _apuka_ := false
+func _kicsi() -> void:
+	_apuka_ = true
+	for p in get_children():
+		if p is AudioStreamPlayer and p.is_in_group("foszlany"):
+			create_tween().tween_property(p, "volume_db", -22.0, 0.8)
+	var a: AnimatedSprite2D = _mogott[3]
+	var h := a.position.x
+	create_tween().tween_property(a, "modulate", Color(0.96, 0.95, 0.98), 0.6)
+	a.z_index = 1
+	await setal(a, 340, 16)
+	a.flip_h = true
+	bluem.flip_h = false
+	await mond(a, "li_1", {"auto": 1.2, "vazlat": false})
+	a.play("nyul")
+	await var_(0.35)
+	a.pause()
+	var tel := Rajz.uj(self, 3, func(r: Rajz):      # a telefon a kezében, rajta a kicsi
+		var p := a.position + Vector2(-26, -66)
+		Ragyogas.fenyfolt(r, p + Vector2(4, 7), 40, 40, Color(0.8, 0.9, 1.0, 0.3))
+		r.p(p.x, p.y, 9, 15, Color("1e1a28"))
+		r.p(p.x + 1, p.y + 1, 7, 12, Color("c4e4dc"))
+		r.p(p.x + 2, p.y + 4, 5, 5, Color("e8b896"))
+		r.p(p.x + 1, p.y + 9, 7, 4, Color("f6f0e0"))
+		r.p(p.x + 3, p.y + 6, 1, 1, Color("4a2e2a"))
+		r.p(p.x + 5, p.y + 6, 1, 1, Color("4a2e2a")))
+	var mondta := ""
+	for k in ["li_9", "li_10", "li_kati"]:
+		if not await Nyel.fut(self, bluem, k, 3.6):
+			mondta = k
+			break
+		await var_(0.3)
+	var o := {"auto": 1.4, "vazlat": false}
+	match mondta:
+		"li_9":
+			Beall.kati = 3
+			await mond(a, "li_9v", o)
+			tel.queue_free()
+			allj(a)
+			a.flip_h = false
+			await var_(2.6)
+		"li_10":
+			Beall.kati = 1
+			await mond(a, "li_10v", o)
+			await var_(1.2)
+			await mond(a, "li_10w", o)
+			await var_(1.8)
+		"li_kati":
+			Beall.kati = 2
+			await var_(0.9)
+			await mond(a, "li_kv", o)
+			await var_(2.4)      # nézi tovább a képet, és nem lapoz
+		_:
+			await mond(bluem, "li_cuki", o)
+			await mond(a, "li_ugye", o)
+	if is_instance_valid(tel):
+		tel.queue_free()
+	allj(a)
+	setal(a, h, 14, false)
+	a.z_index = 0
+	create_tween().tween_property(a, "modulate", Color(0.55, 0.58, 0.74), 1.5)
+	bluem.flip_h = true
+	_apuka_ = false
+
 var _hallani := true
 func _beszelnek() -> void:
 	await Beall.foszlany(self, "lift", -5.0)
+	while _apuka_:      # amíg vele beszél, a többiek hallgatnak
+		await get_tree().process_frame
 	await var_(0.8)
 	if _hallani:
 		await Beall.foszlany(self, "koltozes", -6.0)
@@ -342,6 +461,8 @@ func _fut() -> void:
 		for f in _emberek:
 			if f != _emberek[4]:
 				setal(f, f.position.x + (15.0 if f.position.x > bluem.position.x else -13.0), 12.0, false)
+	await _helykereses(17.0)
+	await _kicsi()
 	await setal(_emberek[1], 164, 18)
 	await var_(0.4)
 	_emberek[2].flip_h = true

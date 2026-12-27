@@ -3,8 +3,9 @@
 # A betűk idejét <kimenet>.json-ba írja (sorok kezdete a feliratozáshoz).
 import sys, json, base64, urllib.request, urllib.error
 hang, ki, szoveg = sys.argv[1:4]; modell = sys.argv[4] if len(sys.argv) > 4 else 'eleven_v3'; nyelv = sys.argv[5] if len(sys.argv) > 5 else 'hu'
+stab = float(sys.argv[6]) if len(sys.argv) > 6 else 0.5      # v3: 0.0 szenvedélyes, 0.5 természetes, 1.0 egyenletes
 k = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{hang}/with-timestamps?output_format=mp3_44100_128',
-    json.dumps({'text': szoveg, 'model_id': modell, 'language_code': nyelv, 'voice_settings': {'stability': 0.5, 'similarity_boost': 0.75}}).encode(),
+    json.dumps({'text': szoveg, 'model_id': modell, 'language_code': nyelv, 'voice_settings': {'stability': stab, 'similarity_boost': 0.75}}).encode(),
     {'Content-Type': 'application/json', 'xi-api-key': 'kornyezet'})
 try:
     v = urllib.request.urlopen(k, timeout=55); d = json.load(v)
