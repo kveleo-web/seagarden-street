@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Kevésbé színészes kantin
+- **Mit:** a sárkány és az apuka egyben felvett párbeszédben felelget egymásnak, élőbb szöveggel. A távolabbi asztalok külön, alattuk beszélnek.
+- **Miért:** Virág: „lehetnek még ezek a hangok kevésbé színészesek”. A mondatonként adott rendezői utasítás („hencegve”) tette őket azzá.
+- **Nyom:** `tools/parbeszed.py`, `tools/forras/iroda/duo.txt`, `duo.mp3`, `tools/iroda_hang.py`, `kantin.gd` (`_duma`). Öt felvétel készült (1360 kredit), az ötödik van benne. A két korábbi hang (`sarkany`, `apuka`) már nem szól.
+- **Ellenőrzés:** hangsúlyterjedelem mérése, visszaírás beszédfelismerővel, végigjátszó próba, böngészős kép. Füllel Virág dönt.
+
 ## 2026-12-27 – A sárkány mondata: a húga lakása
 - **Mit:** az „Aki negyven fölött albérletben él…” helyett: „A húgomnak is van lakása. A szüleink haszonélvezetével. Hát, az nem saját lakás, az gyerekszoba.”
 - **Miért:** Bluem a saját lakásában él, a szülei haszonélvezeti jogával (`docs/sztori-a-kartyakbol.md`). A mondat másról szól, Bluem füle hallatára; senki nem magyarázza. Virág jóváhagyta.

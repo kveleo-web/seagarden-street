@@ -163,15 +163,15 @@ func _lampafeny() -> void:
 var _falat := 0
 var _csend := false
 var _beszel: Array = []
-func _duma() -> void:
-	for i in range(1, 19):      # a sorrend és a távolság: tools/iroda_hang.py (KN)
+func _duma(elso := 1, utolso := 12, szunet := 0.15, db := 0.0) -> void:
+	for i in range(elso, utolso + 1):      # a sorrend és a távolság: tools/iroda_hang.py (KN)
 		while _csend:
 			await get_tree().process_frame
 		if not _figyel and _falat > 0:
 			return
-		_beszel.append(Beall.szol(self, "kn_%d" % i, lerpf(-9.0, -3.0, _falat / 5.0) + (1.5 if Beall.hangulat == 2 else 0.0)))
+		_beszel.append(Beall.szol(self, "kn_%d" % i, db + lerpf(-9.0, -3.0, _falat / 5.0) + (1.5 if Beall.hangulat == 2 else 0.0)))
 		# eleinte megvárják egymást, aztán egyre jobban egymás szavába vágnak
-		var var_ido := Beall.hossz("kn_%d" % i) * lerpf(1.0, 0.55, _falat / 5.0) + lerpf(0.5, 0.0, _falat / 5.0)
+		var var_ido := Beall.hossz("kn_%d" % i) * lerpf(1.0, 0.8, _falat / 5.0) + szunet * lerpf(1.0, 0.0, _falat / 5.0)
 		var ido := 0.0
 		while ido < var_ido:
 			await get_tree().process_frame
@@ -253,6 +253,7 @@ func _run() -> void:
 	_zaj = Beall.hurok(self, "kantin_moraj")
 	create_tween().tween_property(_zaj, "volume_db", -26.0, 1.5)
 	_duma()
+	_duma(13, 18, 3.0, -3.0)      # a távolabbi asztalok, alattuk
 	_jon()
 	await var_(1.4)
 	_figyel = true

@@ -1,5 +1,5 @@
 # Az ebédlő, az iroda és a német telefon hangjai (ElevenLabs; szövegek: docs/irodai-foszlanyok.md): tools/forras/iroda/*.mp3 -> hang/
-#  kn_1..kn_18: a szomszéd asztalok mondatai egyenként, térben elosztva (sztereó); kantin_moraj, iroda_moraj: összemosódó, körbeérő háttér
+#  kn_1..kn_12: a szomszéd asztal párbeszéde, kn_13..kn_18: a távolabbiak, térben elosztva (sztereó); kantin_moraj, iroda_moraj: összemosódó, körbeérő háttér
 #  sz_d_*: a német kolléga a folyosón; sz_d_h*: a hívás másik vége, telefonvonalon
 import subprocess, json, wave, numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -31,11 +31,12 @@ def ki2(nev, x, old, tav):
     m[(k if old > 0 else 0):(len(x) + (k if old > 0 else 0)), 0] = x * np.cos(a) * 1.3; m[(k if old < 0 else 0):(len(x) + (k if old < 0 else 0)), 1] = x * np.sin(a) * 1.3
     with wave.open(f'hang/{nev}.wav', 'w') as w: w.setparams((2, 2, R, len(m), 'NONE', '')); w.writeframes((np.clip(m, -.98, .98) * 32767).astype('<i2').tobytes())
     print(nev, round(len(m) / R, 2), 'mp, csúcs', round(abs(m).max(), 2))
-haz, no, sa, ap = sorok('haz'), sorok('no'), sorok('sarkany'), sorok('apuka')
-sa[4] = sorok('sarkany2')[0]      # az albérletes mondat helyett (Virág, 2026-12-27)
-ap[0] = sorok('apuka2')[0]      # az első felvételen elharapta az Apgart
-KN = [(sa[0], -.35, 0), (ap[0], -.6, .06), (sa[4], -.3, 0), (ap[1], -.55, 0), (haz[1], -.95, .75), (sa[1], -.3, .02), (ap[5], -.55, .05), (no[0], .7, .3), (ap[2], -.6, .05), (sa[2], -.4, .12),
-      (haz[2], -.95, .8), (ap[3], -.55, .1), (sa[3], -.35, .05), (no[1], .75, .35), (ap[4], -.6, .02), (sa[5], -.35, .1), (haz[4], -.95, .7), (no[2], .8, .4)]
+haz, no = sorok('haz'), sorok('no')
+# a szomszéd asztal egyben felvett párbeszéde (tools/parbeszed.py, duo.txt), mondatpáronként; aki kapkod, az is hallja a húg lakását és Katit
+def vag(x): i = np.where(abs(x) > .012)[0]; return x[max(0, i[0] - 400):i[-1] + 1500]
+a = be('duo'); duo = [vag(a[int(k * R):int(v * R)]) for _, k, v, _ in json.load(open(F + 'duo.mp3.json'))]
+KN = [(duo[i], -.3 if i % 2 == 0 else -.6, 0 if i % 2 == 0 else .05) for i in (0, 1, 2, 3, 10, 11, 4, 5, 6, 7, 8, 9)]
+KN += [(haz[1], -.95, .75), (no[0], .75, .4), (haz[2], -.95, .8), (no[1], .75, .45), (haz[4], -.95, .7), (no[2], .8, .5)]      # kn_13-tól: a távolabbi asztalok
 for i, (x, o, t) in enumerate(KN): ki2(f'kn_{i + 1}', x, o, t)
 kn = [x[0] for x in KN]
 # ebédlői moraj: sok mondat egyszerre, távolról, rajta evőeszköz
