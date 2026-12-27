@@ -80,6 +80,9 @@ def beszelgetes(nev, sorok_, oldal, tavol, eves_=()):
     for k, y in ki_: m[k:k + len(y)] += y
     with wave.open(f'/tmp/_{nev}.wav', 'w') as w: w.setparams((2, 2, R, len(m), 'NONE', '')); w.writeframes((np.clip(m, -.98, .98) * 32767).astype('<i2').tobytes())
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'/tmp/_{nev}.wav', '-c:a', 'libvorbis', '-q:a', '3', f'hang/{nev}.ogg'], check=True); os.remove(f'/tmp/_{nev}.wav'); print(nev, round(len(m) / R, 1), 'mp'); return [round(k / R, 1) for k, _ in ki_]
+def tapsolos(v):      # a „szekunder szégyen” mondat külön felvétel, a nő többi mondatának hangerejére igazítva
+    e = lambda x: np.sqrt(np.mean(x[abs(x) > abs(x).max() * .06] ** 2)); d = sorai('taps' + v); w, x, _ = sorai('szekunder' + v)[2]
+    d[8] = (w, x * np.mean([e(y) for q, y, _ in d if q == w]) / e(x), d[8][2]); return d
 if __name__ == '__main__':
     KOZEL = (-.3, -.6)
     # a 8. sor („Vagy keressen mást”) kimarad: ne a férfi mondja ki előbb, amit a nő fog
@@ -90,7 +93,7 @@ if __name__ == '__main__':
     for ny, v in (('hu', ''), ('en', '_en')):
         beszelgetes('lift_' + ny, sorai('duo4' + v), (.45, -.5), (.12, .12)); beszelgetes('koltozes_' + ny, sorai('telepules' + v), (-.7, .65), (.3, .3))
         beszelgetes('folyoso_' + ny, sorai('szerver' + v, None, {3: 11.9 if v else 9.22}), (-.5, -.35), (.2, .5))      # elmaradnak mögötte
-        beszelgetes('lap_' + ny, sorai('lap' + v), (-.6, -.3), (.22, .22)); beszelgetes('taps_' + ny, sorai('taps' + v), (.35, .65), (.25, .25))      # a paraván mögött; a sarok mögött
+        beszelgetes('lap_' + ny, sorai('lap' + v), (-.6, -.3), (.22, .22)); beszelgetes('taps_' + ny, tapsolos(v), (.35, .65), (.25, .25))      # a paraván mögött; a sarok mögött
     # a vonaton két néni: a mondataik kezdete a vonat.gd-be megy, mert aki beszél, az mozdul
     sk = {ny: beszelgetes('vonat_' + ny, [(w, melyebb(x, .86) if w == 'B' else x, c) for w, x, c in sorai('vonat' + v)], (-.3, .1), (.1, .1)) for ny, v in (('hu', ''), ('en', '_en'))}
     s = open('scripts/vonat.gd').read(); i = s.index('const SOROK'); open('scripts/vonat.gd', 'w').write(s[:i] + 'const SOROK := ' + json.dumps(sk) + s[s.index('\n', i):])
@@ -120,3 +123,5 @@ for n, x in zip(['d_1', 'd_2', 'd_3', 'd_4', 'd_5', 'd_6', 'd_7', 'd_8', 'd_11']
 for n, x in zip(['d_9', 'd_10'], sorok('kolmagyar')): ki('sz_' + n, terem(sav(x, 120, 7000), .009, .14), .17)
 for n, x in zip(['d_h1', 'd_h1b', 'd_h2', 'd_h2b', 'd_h3', 'd_h3b', 'd_h4'], sorok('hivas')):
     x = np.tanh(sav(x, 420, 3000, 3) / .1) ; ki('sz_' + n, x + sav(r.normal(size=len(x)), 500, 3000) * .02, .13)
+for v in ('', '_en'):      # a vezető a babának mutatkozik be (asztal.gd): a sárkány hangján
+    for i, (_, x, _) in enumerate(sorai('vezeto' + v)): ki(f'sz_as_v{i + 1}{v}', terem(sav(x, 110, 7500), .008, .1), .17)

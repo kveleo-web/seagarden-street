@@ -81,13 +81,14 @@ func _fut() -> void:
 
 # egymásnak beszélnek, nem Bluemnek
 func _beszel() -> void:
-	for sor in [[2.6, "p_1", 0], [5.2, "p_2", 1], [9.0, "p_3", 0], [15.0, "p_4", 1], [18.0, "p_5", 0], [24.0, "p_6", 1]]:
+	for sor in [[2.6, "p_1", 0], [5.2, "p_2", 1], [9.0, "p_3", 0], [15.0, "p_4", 1], [18.0, "p_5", 0], [24.0, "p_6", 0]]:
 		while _t < float(sor[0]):
 			await get_tree().process_frame
 		if _ut > VEG - 200.0:
 			return
 		var h := Vector2(150 - int(sor[2]) * 26, 136) if fogat else Vector2(352 + int(sor[2]) * 60, 130)
-		mond_szoveg(null, Akado.foszlany(Beall.t(sor[1]), 0.34), {"hol": h, "idegen": true, "auto": 1.3})
+		Beall.szol(self, "sz_" + sor[1], -9.0)
+		mond_szoveg(null, Akado.foszlany(Beall.t(sor[1]), 0.34), {"hol": h, "idegen": true, "auto": 1.3, "neman": true})
 
 func _unhandled_input(e: InputEvent) -> void:
 	if not _megy_:

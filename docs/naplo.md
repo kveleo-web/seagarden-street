@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Új hangok: német család, a baba vezetője, Ági lapja
+- **Mit:** Heidi gyerekesebb, Ingrid emelt hangon szól (a „Papa! Wann geht's los?” a régi). Uwe új hangja és mondatai: „Na, die Damen? Die Pferde warten schon, und ich auch.” Anyu németje folyékony, enyhe akcentussal. A pusztai mondatok is hallhatók; a „Kommst du, Heidi?”-t már Ingrid mondja. A babát a fehér pulcsis nő a sárkány hangján köszönti. Az Ági lapjáról szóló beszélgetés nője más hangon szól. „Nekem ilyenkor szekunder szégyenem van.”
+- **Miért:** Virág kérte és jóváhagyta.
+- **Nyom:** `nyaralo_hang.py`, `iroda_hang.py` (`tapsolos`), `puszta.gd`, `beall.gd`, `tools/forras/nyaralo/OLVASS.md`.
+- **Ellenőrzés:** beszédfelismerővel a szavak, végigjátszó próbák. Füllel nem ellenőriztem.
+
 ## 2026-12-27 – Érthetőbb játékmenet, szándékosan szemét hívás, német család
 - **Mit:**
   - Ami továbbviszi a történetet, azon nagyobb, meleg fényű pont van; a mellékes apróság kicsi, fehér, és messziről alig látszik. A tábori moziban szándékosan egyforma minden. A lépcsőház súgót kapott.
@@ -10,7 +16,6 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
   - Kigyomlálva: két használaton kívüli script (`idozites.gd`, `fenykeve.gd`) és egy sosem látszó szöveg.
 - **Miért:** Virág: „ellenőrizd, hogy érthető-e a játékmenet, és gyomlálj”; a hívásnál „süssön át a játék szándékos gecisége”; Uwe „sportos, magas, egzotikusabb, jó svádájú”, a kislányok szépek; Ute franciás, frufrus; az ágy „ne kattogjon, hanem rugózzon”; „moominszerű mesefigura” a fogszabályzón.
 - **Nyom:** `jelzo.gd`, `jelenet.gd` (`fo`), `hivas.gd` (`_figyel`, `_reagal`), `figurak.js` (`francia`, `bor`), `tools/fogszabalyzo.py`, `tools/agy_hang.py`.
-- **Függőben (felvétel, jóváhagyásra vár):** Ingrid és Heidi kislányosabb, folyamatosabb hangon (a „Papa! Wann geht's los?” marad); anyu németje folyékonyabban, enyhébb akcentussal; Uwe jó svádával; a pusztai mondatok hanggal.
 - **Ellenőrzés:** 26 jelenet kezdőképe, hogy mit lát a játékos, amikor először rajta a sor; végigjátszó próbák (hívás, nyaraló), 81 jelenet betöltése. A hangokat füllel nem ellenőriztem.
 
 ## 2026-12-27 – Lépcsőház, vita Terrence miatt, Krampusz, érthetőbb babás iroda
