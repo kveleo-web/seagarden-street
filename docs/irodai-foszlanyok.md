@@ -293,3 +293,127 @@ Angolul:
 - Dann Sterne ausstechen. Die Form immer wieder in Zucker tauchen.
 - Mit dem Guss bestreichen, bis in jede Spitze.
 - Und nicht backen. Nur trocknen, ganz sanft. Sie sollen weiß bleiben.
+
+## Zsolti (2026-12-27)
+Mosolyogva marják, és közben kiderül, hogy ő az egyetlen rendes ember köztük.
+
+### Ebédlő (a régi Zsolti-rész helyén) (`zsolti2.txt`)
+- Nő: A Zsolti meg hozza a kis dobozait. Öt napra megfőzve.
+- Férfi: Öt doboz cukkini. Föl is címkézi.
+- Nő: Imádom. Olyan kis... rendes.
+- Férfi: Nagyon rendes. Nekem is ő csinálja a hó végi táblázatot.
+- Nő: Nekem is.
+- Férfi: Mondtam is neki, hogy Zsolti, te vagy itt a legfontosabb ember.
+- Nő: És elhitte?
+- Férfi: Kihúzta magát. Azóta szombaton is bejön.
+- Nő: De cuki. A csoportból meg ki kellett tennünk, szegényt.
+- Férfi: Melyikből?
+- Nő: Az ebédesből. Mindenre rátette azt a kis szívecskét. Mindenre.
+- Férfi: Észrevette?
+- Nő: Megkérdezte, hogy nem romlott-e el nála valami.
+- Férfi: Mit mondtál?
+- Nő: Hogy de. Biztos elromlott.
+- Férfi: Drága.
+- Nő: Erre elkérte az én telefonomat is, hogy megnézi. Fél órát ült vele.
+- Férfi: És?
+- Nő: Hát, azóta gyorsabb.
+- Férfi: A pogácsája mondjuk jó volt.
+- Nő: Jó volt. Az anyukája sütötte. Harmincnyolc éves.
+- Férfi: Az anyukája?
+- Nő: A Zsolti.
+
+Angolul:
+- Nő: And Zsolti with his little containers. Cooked for the whole week.
+- Férfi: Five boxes of zucchini. He puts labels on them.
+- Nő: I love him. He's just so... nice.
+- Férfi: So nice. He does my month-end spreadsheet too.
+- Nő: Mine too.
+- Férfi: I told him, Zsolti, you're the most important person here.
+- Nő: And he bought it?
+- Férfi: He stood up straighter. He's been coming in Saturdays ever since.
+- Nő: That's adorable. We had to take him out of the group, though, poor thing.
+- Férfi: Which one?
+- Nő: The lunch one. He kept putting that little heart on everything. Everything.
+- Férfi: Did he notice?
+- Nő: He asked if maybe something was broken on his end.
+- Férfi: What did you say?
+- Nő: I said yeah. Must be broken.
+- Férfi: Bless him.
+- Nő: So then he asked for my phone, so he could take a look. Sat there with it for half an hour.
+- Férfi: And?
+- Nő: Well, it's faster now.
+- Férfi: His biscuits were good, though.
+- Nő: They were good. His mom made them. Thirty-eight years old.
+- Férfi: His mom?
+- Nő: Zsolti.
+
+### Bluem asztala mögött (`lap.txt`)
+- Nő: Az Ági lapját aláírta már mindenki?
+- Férfi: A Zsolti írt bele egy verset.
+- Nő: Jaj, ne.
+- Férfi: De. Rímel.
+- Nő: És mekkora?
+- Férfi: Hát, a bal oldal az övé.
+- Nő: Nekem hagyott helyet?
+- Férfi: A sarokban. Oda én is csak annyit írtam, hogy gratulálok.
+- Nő: Ponttal vagy felkiáltójellel?
+- Férfi: Ponttal.
+- Nő: Ponttal, persze. A felkiáltójel, az már egy kicsit...
+- Férfi: Az már Zsolti.
+- Nő: Na, de aranyos, hogy így tud örülni. Más babájának.
+
+Angolul:
+- Nő: Has everybody signed Ági's card?
+- Férfi: Zsolti wrote a poem in it.
+- Nő: Oh no.
+- Férfi: Oh yes. It rhymes.
+- Nő: How long is it?
+- Férfi: Well, the left side's his.
+- Nő: Did he leave me any room?
+- Férfi: In the corner. I just put congratulations.
+- Nő: Period or exclamation mark?
+- Férfi: Period.
+- Nő: Period, obviously. An exclamation mark is a little bit...
+- Férfi: That's a little bit Zsolti.
+- Nő: It's sweet, though, that he can be that happy. About someone else's baby.
+
+### A hívás előtt, a sarok mögött (`taps.txt`)
+- Nő: Te ott voltál, amikor a Zsolti tapsolt?
+- Férfi: Az évzárón? Egyedül.
+- Nő: Egyedül. És nem hagyta abba.
+- Férfi: Hát, várta, hogy beszálljunk.
+- Nő: Én már majdnem. Aztán ránéztem a többiekre.
+- Férfi: Meg az a kérdés, a végén. Amikor már mindenki menne.
+- Nő: Csak egy gyors kérdés.
+- Férfi: És fölteszi a kezét. Kamerába. Integet, hogy lássák.
+- Nő: Én ilyenkor annyira... szégyellem magam helyette.
+- Férfi: Én lehalkítom. De mosolygok.
+- Nő: Mondtam is neki, hogy nagyon jó kérdés volt, Zsolti.
+- Férfi: És mi volt a kérdés?
+- Nő: Nem tudom. Valami, hogy mi lesz azokkal, akiket elküldenek.
+- Férfi: Na jó, de legalább benne van.
+- Nő: Nagyon benne van.
+
+Angolul:
+- Nő: Were you there when Zsolti clapped?
+- Férfi: At the year-end thing? All by himself.
+- Nő: All by himself. And he didn't stop.
+- Férfi: Well, he was waiting for us to join in.
+- Nő: I almost did. Then I looked at everybody else.
+- Férfi: And then the question, at the end. When everybody's trying to leave.
+- Nő: Just one quick question.
+- Férfi: And he puts his hand up. On camera. Waves it, so they'll see him.
+- Nő: I get so... embarrassed for him.
+- Férfi: I turn the sound down. But I smile.
+- Nő: I did tell him, that was a very good question, Zsolti.
+- Férfi: What was the question?
+- Nő: I don't know. Something about what happens to the people they let go.
+- Férfi: Okay, but at least he's engaged.
+- Nő: So engaged.
+
+## Hova jöhetnek még ilyen emberek Magyarországon (ötletek, Virág dönt)
+- Vonat: két nő Bluem mögött egy harmadikról, aki egyedül utazik.
+- Pláza: egy házaspár ajándékot választ a sógornőnek, lehetőleg olyat, amiből ért.
+- A pesti ház lépcsőháza: a közös költségről és arról, ki hogy köszön.
+- Óvoda előtt, 1988: két anyuka a kapunál, a másik gyerek uzsonnájáról.
+- Táncóra: anyukák a padon, valaki más lányának a lábáról.

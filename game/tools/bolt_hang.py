@@ -69,6 +69,14 @@ for nev, ir in (('trap', trap), ('nyar', nyar)):
     else: y = ir()
     y = np.stack([g['sav'](y[:, c], 190, 5200, 1) for c in (0, 1)], 1); y = np.tanh(y / y.std() * .35); n = int(1.5 * R); y[-n:] *= np.linspace(1, 0, n)[:, None]; y[:400] *= np.linspace(0, 1, 400)[:, None]; szamok += [y, np.zeros((int(.9 * R), 2))]
 print('a második szám kezdete:', round((len(szamok[0]) + len(szamok[1])) / R, 2)); ki('bomido_lista', np.concatenate(szamok), .7)
+# --- a bolt zajai: vásárlók, pénztárgép, kosár, üvegcsék ---
+def zorej(n): y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'tools/forras/zorej/{n}.mp3', '-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768; return y / abs(y).max()
+v = zorej('vasarlok'); n = R; e = np.linspace(0, 1, n); v[:n] = v[:n] * e ** .5 + v[-n:] * (1 - e) ** .5; v = v[:-n]; x = np.zeros((3 * len(v), 2))
+for i in range(3): tesz(x, i * len(v) / R, v[::1], .8, (-.35, .3, 0)[i])
+H = len(x) / R
+for nev, l in (('penztar', ((.13, .4), (.47, .32), (.8, .36))), ('kosar', ((.3, .26), (.66, .2))), ('uveg', ((.08, .1), (.38, .13), (.58, .09), (.9, .12)))):
+    for hol, g_ in l: tesz(x, hol * H, zorej(nev), g_, .6 if nev == 'penztar' else -.4 + hol)
+x = np.tanh(x / x.std() * .16); ki('bolt_zaj', x, .8)
 # --- beszéd ---
 for ny, v in (('hu', ''), ('en', '_en')): g['beszelgetes']('tinder_' + ny, g['sorai']('../bolt/tinder' + v), (.45, -.45), (.12, .12))
 if os.path.exists('tools/forras/zimtsterne.mp3'): g['beszelgetes']('zimtsterne', g['sorai']('../zimtsterne'), (0, 0), (0, 0))

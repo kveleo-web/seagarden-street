@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Zsolti az iroda céltáblája, és Bluem visszafogja magát
+- **Mit:**
+  - Ebédlő: mélyebb, alattomosabb Zsolti-rész (szívecskék, kitették az ebédes csoportból, ő meg megszereli a nő telefonját).
+  - Bluem asztala mögött (`asztal.gd`): Zsolti verse Ági lapján, pont vagy felkiáltójel. Utána Bluem ír alá közelképen (`lap.gd`): a felkiáltójelet áthúzza, és paca lesz; a pontból négy lesz.
+  - A hívás előtt (`hivas.gd`): Zsolti egyedül tapsolt, és a kamerába integetett. A hívás akkor indul, amikor abbahagyták. Bluem a lámpának először csak kicsit int, arra nem gyullad ki. A hívás végén mindenki tapsol és szívecskét küld; Bluem keze félúton megáll, aztán a csendben tapsol egyet.
+  - Mind magyarul és angolul is.
+  - BOMIDO: a zene halk háttér, fölötte vásárlók, pénztárgép, üvegcsék. Anyu szépen mondja az „Entschuldigung”-ot.
+- **Miért:** Virág kérte. Hogy Bluem magára érti, amit Zsoltiról mondanak, azt senki nem mondja ki; a főnök ugyanazt mondja Bluemnek („ennyire benne vagy”), amit Zsoltiról a folyosón.
+- **Nyom:** `tools/iroda_hang.py`, `tools/forras/iroda/{zsolti2,lap,taps}*`, `tools/bolt_hang.py` (`bolt_zaj`), `jelenet.gd` (`hallja`). ElevenLabs: kb. 1500 kredit.
+- **Ellenőrzés:** végigjátszó próbák, képek a lapról és a hívásról. A hangerőket mérőszámmal állítottam be, füllel nem ellenőriztem.
+
 ## 2026-12-27 – Anyu hangja, a felolvasott recept, énekelt BOMIDO-dalok
 - **Mit:** anyu mondatai a FLIDA-ban hanggal szólnak (Annika, Virág választása), a német két mondat magyaros akcentussal. A magyar mondatok az angol játékban némák, mint a többi magyar beszéd. A karácsonyi könyvben egy női hang németül olvassa fel a Zimtsterne-receptet a Stille Nacht fölött. A BOMIDO mindkét száma énekelt.
 - **Miért:** Virág kérte: anyu magyar, akcentusos németet kell beszélnie.

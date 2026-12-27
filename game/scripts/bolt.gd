@@ -43,12 +43,14 @@ func _ready() -> void:
 	hely(0, 18, _ki, true, true)
 	Mutatvany.bolt(self)
 	_nezelodo(v)
-	_zene = Beall.zene(self, "bomido_lista", -13.0)
+	_zene = Beall.zene(self, "bomido_lista", ZENE)      # halk háttér (Virág, 2026-12-27), fölötte a bolt zajai
+	Beall.zene(self, "bolt_zaj", -17.0)
 	_kijelzo()
 	_duma()
 	_indul()
 
 # A bolt listája a pult képernyőjén: két lejátszási sor, az egyik épp megy. (Kitalált előadók, saját zene.)
+const ZENE := -25.0
 const MASODIK := 32.98      # itt kezdődik a listán a második szám (tools/bolt_hang.py írja ki)
 var _zene: AudioStreamPlayer
 func _elso_szam() -> bool:
@@ -78,14 +80,14 @@ func _duma() -> void:
 	if _kesz:
 		return
 	var p := Beall.szol(self, "tinder_" + Beall.nyelv, -4.0)
-	create_tween().tween_property(_zene, "volume_db", -18.0, 0.8)
+	create_tween().tween_property(_zene, "volume_db", ZENE - 3.0, 0.8)
 	var ido := 0.0
 	while ido < Beall.hossz("tinder_" + Beall.nyelv) and not _kesz:
 		await get_tree().process_frame
 		ido += get_process_delta_time()
 	if is_instance_valid(p):
 		create_tween().tween_property(p, "volume_db", -50.0, 0.5)
-	create_tween().tween_property(_zene, "volume_db", -13.0, 1.5)
+	create_tween().tween_property(_zene, "volume_db", ZENE, 1.5)
 
 # A jól elkent krém után egy ideig meleg fény és néhány csillanás kíséri
 func _ragyog() -> void:

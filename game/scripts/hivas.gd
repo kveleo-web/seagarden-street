@@ -122,6 +122,7 @@ func _folyoso() -> void:
 	bluem.z_index = 2
 	await setal(bluem, 40, 40)
 	Beall.hang("ding", -12.0, 1.4)
+	_hallgat()
 	await mond(null, "hv_on", {"hol": Vector2(240, 56), "auto": 2.4})
 	targy(10, 40, _kave, Rect2(4, 120, 36, 78), Vector2(21, 134))
 	targy(64, 118, func(): await mond(null, "hv_a", {"hol": Vector2(92, 82), "auto": 2.0}), Rect2(52, 76, 76, 126), Vector2(90, 118))
@@ -130,6 +131,14 @@ func _folyoso() -> void:
 	targy(372, 400, _noveny, Rect2(372, 160, 28, 46), Vector2(386, 170))
 	iranyit(bluem, 16, 466, 50)
 	sugo("sug_szobam")
+
+# A sarok mögött ketten Zsoltiról beszélnek: egyedül tapsolt, és a kamerába integet, ha kérdése van. Az ajtón is áthallatszik;
+# a hívás akkor kezdődik, amikor abbahagyták. Bluemnek ezután kell integetnie a lámpának, a kamera előtt.
+var _hallatszik := false
+func _hallgat() -> void:
+	_hallatszik = true
+	await hallja("taps", -4.0, 1.2)
+	_hallatszik = false
 
 func _kave() -> void:      # csak forró víz jön
 	bluem.flip_h = true
@@ -168,6 +177,9 @@ func _be() -> void:
 	tw.tween_property(bluem, "modulate:a", 0.0, 0.8)
 	await tw.finished
 	Beall.hang("dobban", -16.0, 1.2)
+	for p in get_children():      # az ajtó tompít rajtuk
+		if p is AudioStreamPlayer and p.is_in_group("foszlany"):
+			create_tween().tween_property(p, "volume_db", -10.0, 0.6)
 	await _valtas(_hivas)
 
 # --- a hívás ---
@@ -201,6 +213,10 @@ func _r(kulcs: String, ki := 0, auto := 1.5) -> void:      # valaki beszél: a s
 	_beszel = -1
 
 func _menet() -> void:
+	_dia = "var"
+	while _hallatszik:
+		await get_tree().process_frame
+	await get_tree().create_timer(0.8, false).timeout
 	_dia = "asztal"
 	await get_tree().create_timer(1.4, false).timeout
 	await _r("hv_1")
@@ -245,6 +261,7 @@ func _menet() -> void:
 	await get_tree().create_timer(2.0, false).timeout
 	_beszel = -1
 	await _r("hv_12")
+	await _taps()
 	_kez = 0.0
 	await _szun()
 	await _r("hv_13")
@@ -355,9 +372,68 @@ func _szun() -> void:
 	elif ki[0] == "hq_a" and _nyitott == "":
 		_nyitott = "k"
 
+# Mindenki szívecskét küld és tapsol. Bluem keze elindul, aztán megáll. Mire mégis tapsol egyet, már csend van.
+var _tapsol := false
+var _tapsok := 0
+var _magaban := 0.0
+var _szivek: Array = []
+func _taps() -> void:
+	if _sotet:
+		_sotet = false
+		Beall.hang("kattan", -12.0, 0.9)
+	await _r("hv_t", 0, 0.8)
+	_tapsol = true
+	sugo("sug_taps")
+	var ido := 0.0
+	while ido < (6.0 if _tapsok == 0 else 4.6):
+		await get_tree().process_frame
+		var dt := get_process_delta_time()
+		ido += dt
+		if randf() < dt * 9.0:
+			var i: int = [0, 1, 2, 3, 4, 5, 7].pick_random()
+			if _van.get(i, false):
+				_szivek.append([Vector2(CSEMPE[i][0] + randf_range(8, 48), CSEMPE[i][1] + 26), 0.0])
+				Beall.hang("taps", -20.0, randf_range(0.85, 1.2))
+	_tapsol = false
+	sugo("")
+	_ul.frame = 0
+	await get_tree().create_timer(2.1, false).timeout      # mindenki abbahagyta
+	_ul.frame = 2
+	await get_tree().create_timer(0.3, false).timeout
+	_ul.frame = 1
+	Beall.hang("taps", -2.0, 0.92)
+	_magaban = 2.6
+	_szivek.append([Vector2(CSEMPE[BLUEM][0] + 30, CSEMPE[BLUEM][1] + 26), 0.0])
+	await get_tree().create_timer(0.5, false).timeout
+	_ul.frame = 0
+	await get_tree().create_timer(1.9, false).timeout
+	await _r("hv_rn")
+
+func _tapsna() -> void:      # félúton meggondolja magát
+	if _ul.frame != 0:
+		return
+	_tapsok += 1
+	_ul.frame = 1
+	await get_tree().create_timer(0.22, false).timeout
+	if _tapsol:
+		_ul.frame = 2 if _tapsok % 2 else 1
+		Beall.hang("lepes", -28.0, 1.8)
+		await get_tree().create_timer(0.45, false).timeout
+	if _tapsol:
+		_ul.frame = 0
+
 # --- mozdulatok ---
+# A lámpának először csak kicsit int, hogy a kamerán ne látsszon. Arra nem gyullad ki.
+var _felenk := 2
+var _apro := 0.0
 func _integet() -> void:
-	if _int > 0.0:
+	if _int > 0.0 or _apro > 0.0:
+		return
+	if _sotet and _felenk > 0:
+		_felenk -= 1
+		_apro = 0.8
+		_ul.frame = 1 if _felenk > 0 else 2
+		Beall.hang("lepes", -28.0, 1.9)
 		return
 	_int = 1.3
 	_all = 0.0
@@ -448,6 +524,10 @@ func _unhandled_input(e: InputEvent) -> void:
 	if _fazis != "hivas":
 		super._unhandled_input(e)
 		return
+	if _tapsol:
+		if e.is_action_pressed("ok") and not e.is_echo() or e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			_tapsna()
+		return
 	if _mondat:
 		return
 	var katt: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
@@ -485,6 +565,14 @@ func _process(dt: float) -> void:
 	_t += dt
 	_pislog = maxf(0.0, _pislog - dt)
 	_kez = maxf(0.0, _kez - dt)
+	_magaban = maxf(0.0, _magaban - dt)
+	for s in _szivek:
+		s[1] += dt
+	_szivek = _szivek.filter(func(s): return s[1] < 1.6)
+	if _apro > 0.0:
+		_apro -= dt
+		if _apro <= 0.0 and is_instance_valid(_ul):
+			_ul.frame = 0
 	if _viz > 0.0:
 		_viz = minf(_viz + dt, 1.0)
 	if _b_feny > 0.0:
@@ -501,10 +589,11 @@ func _process(dt: float) -> void:
 		elif volt > 0.0:
 			_ul.texture = _ulo
 			_ul.frame = 0
-	if _fazis == "hivas" and _dia == "abra" and not _sotet and not _mondat and _hany < 4:
+	if _fazis == "hivas" and _dia == "abra" and not _sotet and not _mondat and not _tapsol and _magaban <= 0.0 and _hany < 4:
 		_all += dt
 		if _all > _var_lampa:
 			_sotet = true
+			_felenk = 2 if _var_lampa < 19.0 else 1
 			_var_lampa = 19.0
 			Beall.hang("kattan", -10.0, 0.6)
 			sugo("sug_integet")
@@ -613,6 +702,12 @@ func _hivas_rajz(r: Rajz) -> void:
 	_dia_rajz(r)
 	for i in 9:
 		_csempe_rajz(r, i)
+	for s in _szivek:
+		var u: float = s[1] / 1.6
+		var q: Vector2 = s[0] + Vector2(roundf(sin(s[1] * 5.0 + s[0].x) * 2.0), -roundf(u * 24.0))
+		r.minta([".aa.aa.", "abaaaaa", "aaaaaaa", ".aaaaa.", "..aaa..", "...a..."], q - Vector2(3, 3), {"a": Color(0.86, 0.34, 0.38, minf(1.0, (1.0 - u) * 2.5)), "b": Color(1, 0.8, 0.78, minf(1.0, (1.0 - u) * 2.5))})
+	if _magaban > 0.0:
+		_keret(r, Rect2(CSEMPE[BLUEM][0], CSEMPE[BLUEM][1], 60, 36), Color("f6b85a"))
 	_gomb_rajz(r)
 	if _val.x >= 0.0 and not _mondat:
 		for c in _celok():
@@ -640,6 +735,11 @@ func _cimke(r: Rajz, h: Rect2, s: String) -> void:      # a doboz szövege köze
 func _dia_rajz(r: Rajz) -> void:
 	var d := DIA
 	match _dia:
+		"var":
+			var s := Beall.t("hv_var")
+			Iras.rajzol(r, s, Vector2(roundf(d.get_center().x - Iras.szeles(s) / 2.0), d.get_center().y - 5), Color("9caec7"))
+			for i in 3:
+				r.p(d.get_center().x - 8 + i * 7, d.get_center().y + 14, 3, 3, Color("f6b85a") if int(_t * 2.0) % 3 == i else Color("3e4c6a"))
 		"asztal":      # Roland asztala: tele mappákkal
 			r.p(d.position.x, d.position.y, d.size.x, d.size.y, Color("286e82"))
 			for i in 8:

@@ -21,6 +21,8 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - Akit kibeszélnek, abból kiderül, hogy rendes.
   - A levegő a beszéddel együtt sűrűsödik (köd, dübörgés, képcsúszás), és megáll, amikor elhallgatnak.
   - Más-más helyen más-más téma: ebédlő, lift, folyosó, bolt. Ugyanazok a hangok visszatérnek.
+  - A magyarországi jelenetekben végig, elszórva felbukkannak ilyen mosolyogva maró emberek (Virág, 2026-12-27), minden helyen más témával. Zsolti a visszatérő céltábla az irodában; Bluem hallja, és ezért fogja vissza magát. Hogy magára érti, azt senki nem mondja ki: abból látszik, hogy a visszafogottság sikerül kínosra.
+  - A hallott beszélgetések egyszerre készülnek magyarul és angolul, ugyanazokkal a hangokkal.
   - Az ellenpont világos: Ausztria, a karácsonyi könyv, a jól elkent krém. Ami jólesik Bluemnek, az látszik rajta.
 - **Ausztria világos (Virág, 2026-12-27):** ott az esős, sötét ősz ellenére is meleg és nyugodt minden odabent. Az emberek egy-egy jó holmit vesznek, nem pazarolnak, és nem beszélnek a pénzről. Ez a viselkedésükből látszik, magyarázat nélkül.
 - **Megmutatjuk, nem meséljük el:** a következményeket és az érzéseket nem írjuk ki („Bluem már nem érzi magát…”). Mindig cselekvésben látszanak.

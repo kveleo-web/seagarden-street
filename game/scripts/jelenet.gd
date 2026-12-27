@@ -173,6 +173,17 @@ func szorny(f: Node2D) -> void:
 		add_child(_eroter)
 	_eroter.forras.append(f)
 
+# Hallott beszélgetés, amitől közben megtelik a levegő (Virág szabálya, 2026-12-27); a végén a levegő is kiürül.
+func hallja(nev: String, db: float, ero := 1.0) -> void:
+	var f := Node2D.new()
+	f.set_meta("szorny", 0.0)
+	add_child(f)
+	szorny(f)
+	var tw := f.create_tween()
+	tw.tween_method(func(v: float): f.set_meta("szorny", v), 0.0, ero, Beall.hossz(nev + "_" + Beall.nyelv) * 0.8)
+	await Beall.foszlany(self, nev, db)
+	f.queue_free()
+
 func falarnyek(opt := {}, z := -5) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.z_index = z

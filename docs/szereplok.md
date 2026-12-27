@@ -29,5 +29,5 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 
 ## Hallott mellékszereplők (Virág, 2026-12-27)
 - **A sárkány és az apuka** (Bleibe): házhiteles, harmincas, főnökösködő nő, és tökéletes, vagánykodó férfi. Kiárusításon vett székek, kimosott céges pulcsi 2016-ból. Ebédlő, lift, folyosó; az irodában is visszatérnek, ugyanazzal a két hanggal, előbb hallani őket, mint látni.
-- **Zsolti:** sosem látjuk. Csak jóhiszemű; ezt senki nem mondja ki.
+- **Zsolti:** sosem látjuk. Csak jóhiszemű; ezt senki nem mondja ki. Verset ír, szívecskét küld, egyedül tapsol, és mindenkinek segít. Bluem attól tart, hogy őt is ilyennek látják; ez csak a mozdulataiból derül ki.
 - **FLIDA:** a pénztárosnő, három vevő (sárga kabátos nő, vörös hajú nő, kalapos úr), nyugodtak és kedvesek. A két nő a magyar szomszédokról beszél Bluem mellett, németül.

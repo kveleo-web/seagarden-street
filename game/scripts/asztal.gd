@@ -245,9 +245,15 @@ func _leul() -> void:
 	Beall.hang("lepes", -14.0, 0.7)
 	await var_(1.8)
 
-# Körbejár a gratulációs boríték. Mindenkinek gyűjtöttek már; Bluem aláírja, és nem felel.
+# Körbejár a gratulációs boríték. Mindenkinek gyűjtöttek már; Bluem aláírja (lap.gd), és nem felel.
 var _bor := Vector2(-99, -99)
+var _lap: Lap
 func _boritek() -> void:
+	# mögötte, a paraván túloldalán a lapról beszélnek; Bluem a képernyőt nézi
+	create_tween().tween_property(_moraj, "volume_db", -27.0, 0.8)
+	await hallja("lap", -5.0, 1.1)
+	create_tween().tween_property(_moraj, "volume_db", -19.0, 1.2)
+	await var_(0.6)
 	var v := figura("vevo_b", 452, TALP + 2)
 	v.z_index = 2
 	v.modulate.a = 0.0
@@ -260,11 +266,18 @@ func _boritek() -> void:
 	Beall.hang("lepes", -20.0, 1.6)
 	await var_(0.7)
 	allj(v)
-	for i in 3:
-		_ul.frame = 1 if i % 2 == 0 else 0
-		Beall.hang("betu", -10.0, 0.8 + i * 0.1)
-		await var_(0.35)
+	_ul.frame = 1
+	sugo("sug_lap")
+	_lap = Lap.nyit(ui)
+	await _lap.kesz
+	_lap = null
+	sugo("")
 	_ul.frame = 0
+	await var_(0.5)
+	v.flip_h = true
+	await var_(1.1)      # megnézi, mit írt
+	await mond(v, "as_b1b", {"auto": 1.3})
+	v.flip_h = false
 	await mond(v, "as_b2", {"auto": 1.7})
 	v.play("nyul")
 	await var_(0.5)
@@ -309,6 +322,10 @@ func _estig() -> void:
 	await get_tree().create_timer(2.4, false).timeout
 
 func _unhandled_input(e: InputEvent) -> void:
+	if _lap:
+		_lap.bem(e)
+		get_viewport().set_input_as_handled()
+		return
 	if _kerdes >= 0 and not _felelt:
 		if e.is_action_pressed("balra"):
 			_kerdes = maxi(_kerdes - 1, 0)
