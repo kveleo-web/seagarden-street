@@ -96,6 +96,7 @@ func _menet() -> void:
 	targy(318, 382, _kabat, Rect2(326, 166, 44, 52), Vector2(350, 172))
 	targy(462, 520, _noveny, Rect2(466, 146, 44, 72), Vector2(490, 146))
 	targy(606, 716, _sajat, Rect2(608, 146, 100, 72), Vector2(D_X, 142))
+	helyek[-1].fo = true
 	targy(738, 800, _telefonos, Rect2(738, 72, 58, 140), Vector2(767, 90))
 	targy(856, 940, _gyumolcs, Rect2(884, 126, 44, 28), Vector2(906, 132), true)
 	targy(100, 156, func(): Beall.hang("kattan", -14.0, 0.7), Rect2(100, 152, 56, 46), Vector2(128, 162))

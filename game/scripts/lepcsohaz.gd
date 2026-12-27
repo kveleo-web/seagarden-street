@@ -233,6 +233,7 @@ func _haza() -> void:
 # --- mit lehet csinálni ---
 func _szintre(n: int) -> void:
 	_szint = n
+	sugo("sug_szobam")
 	iranyit(bluem, HATAR[n][0], HATAR[n][1], 27)      # halkan lépked, amíg beszélnek
 	_helyek()
 

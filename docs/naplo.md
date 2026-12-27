@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Érthetőbb játékmenet, szándékosan szemét hívás, német család
+- **Mit:**
+  - Ami továbbviszi a történetet, azon nagyobb, meleg fényű pont van; a mellékes apróság kicsi, fehér, és messziről alig látszik. A tábori moziban szándékosan egyforma minden. A lépcsőház súgót kapott.
+  - Hívás: mire a kijelölés a némításhoz ér, a kéz gombja csúszik a helyére („Frissítettünk! A gombok új helyre kerültek.”). A fölemelt kezet nem lehet letenni, a gomb szívecskét küld. Mielőtt szólítják, mindenki elhallgat, és Bluemet nézi.
+  - Uwe, Ingrid, Heidi és Ute új rajza. A fogszabályzón saját tervezésű, kerek hasú meselény ül. Az ágy rugózik, nem kattan.
+  - Kigyomlálva: két használaton kívüli script (`idozites.gd`, `fenykeve.gd`) és egy sosem látszó szöveg.
+- **Miért:** Virág: „ellenőrizd, hogy érthető-e a játékmenet, és gyomlálj”; a hívásnál „süssön át a játék szándékos gecisége”; Uwe „sportos, magas, egzotikusabb, jó svádájú”, a kislányok szépek; Ute franciás, frufrus; az ágy „ne kattogjon, hanem rugózzon”; „moominszerű mesefigura” a fogszabályzón.
+- **Nyom:** `jelzo.gd`, `jelenet.gd` (`fo`), `hivas.gd` (`_figyel`, `_reagal`), `figurak.js` (`francia`, `bor`), `tools/fogszabalyzo.py`, `tools/agy_hang.py`.
+- **Függőben (felvétel, jóváhagyásra vár):** Ingrid és Heidi kislányosabb, folyamatosabb hangon (a „Papa! Wann geht's los?” marad); anyu németje folyékonyabban, enyhébb akcentussal; Uwe jó svádával; a pusztai mondatok hanggal.
+- **Ellenőrzés:** 26 jelenet kezdőképe, hogy mit lát a játékos, amikor először rajta a sor; végigjátszó próbák (hívás, nyaraló), 81 jelenet betöltése. A hangokat füllel nem ellenőriztem.
+
 ## 2026-12-27 – Lépcsőház, vita Terrence miatt, Krampusz, érthetőbb babás iroda
 - **Mit:**
   - Új jelenet a hazaérés előtt: a régi pesti ház udvara. Két szomszéd a harmadikos fiúról beszél, a fiú fönt meghallja. Be lehet köszönni, el lehet menni szó nélkül, föl lehet nézni a fiúra. Ha Bluem bemegy, a lakásban az ajtón át tompán tovább hallani őket.

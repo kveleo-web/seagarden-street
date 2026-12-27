@@ -5,7 +5,7 @@
 const PAL = {'rozsa.0': '4a1a34', 'rozsa.1': '7a2652', 'rozsa.2': 'a8386e', 'rozsa.3': 'c85690', 'viz.2': '286e82', 'viz.3': '358a98', 'viz.4': '4aa4aa', 'viz.5': '6cbcb8', 'lomb.0': '2c4a3c', 'lomb.1': '3e5e44', 'lomb.2': '56744c', 'lomb.3': '7a8c5a', 'eg.0': '7a9c9a', 'eg.1': '93b2ae', 'eg.2': 'aec6c0', 'eg.3': 'c8dad2', 'ut.0': '2e4a4e', 'ut.1': '3c5c5e', 'ut.2': '4c6e6e', 'sovany.1': '1c3832', 'sovany.2': '26483e', 'sovany.3': '34584a', 'sovany.4': '4a6c5a', 'fek.1': 'a8202e', 'belso.0': '141618', 'belso.1': '1e2224', 'belso.2': '2a3032', 'belso.3': '383f40', 'kod.0': '8e9c98', 'kod.1': 'a1ada6', 'kod.2': 'b2bcb3', 'kod.4': 'd2d7cc', 'osz.0': '6e6450', 'osz.1': '86775a', 'osz.2': '9c8962', 'osz.3': 'b09c70', 'terem.0': '1c2224', 'terem.5': '5b6764', 'bkabat.0': '221e30', 'bkabat.1': '302a44', 'bkabat.2': '403858', 'bkabat.3': '52486c', 'kruha.0': '6e1a2c', 'kruha.1': '9c2438', 'kruha.2': 'c23446', 'kruha.3': 'dc5660', 'khaj.0': '8c7a52', 'khaj.1': 'b8a172', 'khaj.2': 'd8c596', 'khaj.3': 'ecdeb8', 'kbor.0': '9a644c', 'kbor.1': 'c08666', 'kbor.2': 'daa07c', 'kbor.3': 'e8b896', 'kcipo.0': '22283e', 'kcipo.1': '363f60', 'adzs.0': '2e4452', 'adzs.1': '3e5a6a', 'adzs.2': '527484', 'adzs.3': '6c8e9a', 'farmer.0': '222a3e', 'farmer.1': '2e3a54', 'farmer.2': '3e4c6a', 'farmer.3': '52628a', 'orz.0': '2a2a2c', 'orz.1': '3a3a3c', 'orz.2': '4c4b4a', 'orz.3': '625f5a', 'ohaj.0': '2c241e', 'ohaj.1': '43362a', 'ohaj.2': '5a4938', 'ules.0': '2e1e16', 'ules.1': '4a2e1e', 'ules.2': '6a4026', 'ules.3': '8a5632', 'ules.4': 'a46c3e', 'ap.0': '0d0b17', 'ap.1': '161328', 'am.0': '1e1520', 'am.1': '2e1f2c', 'am.2': '45303e', 'am.3': '644656', 'lsky.0': '1f3a5a', 'lsky.1': '2f5677', 'lsky.2': '4c7490', 'lsky.3': '7d8fa6', 'lbor.1': '4e3440', 'pg.0': '4a4e62', 'pg.1': '7c8094', 'pg.2': 'b2b2bc', 'pp.0': '2a2a30', 'pp.1': '3e3c40', 'pp.2': '58524e', 'sarga.0': '3a2e26', 'sarga.1': '5e4a36', 'sarga.2': '82684a', 'okabat.1': '33382a', 'okabat.2': '474e3a', 'okabat.3': '5e664c', 'okabat.4': '78805e', 'vhaj.0': '3a1610', 'vhaj.1': '5c2018', 'vhaj.2': '802c1e', 'vhaj.3': 'a44228', 'csizma.0': '16121a', 'csizma.1': '26222e', 'csizma.2': '38333f'};
 const PI = Math.PI, mix = (a, b, t) => a + (b - a) * t, cl = (v, a, b) => Math.max(a, Math.min(b, v));
 const R = (n, ...i) => i.map(k => { const c = PAL[n + '.' + k]; if (!c) throw Error(n + '.' + k); return c; });
-const BOR = R('kbor', 0, 1, 2, 3), SOT = '7a4a3c';
+let BOR = R('kbor', 0, 1, 2, 3); const FEHERBOR = BOR, KREOL = ['5c3424', '86502f', 'aa6c40', 'c98a58'], SOT = '7a4a3c';      // bor: egy alak saját bőrszíne
 const SZOKE = ['6e5c3c', ...R('khaj', 0, 1, 2)], BARNA = [...R('ohaj', 0, 1, 2), '6e5c46'], VOROS = R('vhaj', 0, 1, 2, 3), SZURKE = [...R('pg', 0, 1, 2), 'd0d0d6'], LILA = R('am', 0, 1, 2, 3), OSZT = R('ules', 0, 1, 2, 3);
 // v, d, c: törzs szélessége vállnál, deréknál, csípőnél · t: végtagok vastagsága · mag: testmagasság · gorny: hajlott hát ·
 // has: pocak · alja: a ruha alja (egység a földtől) · bo: a ruha aljának bősége · rov: rövid ujj · csupasz: csupasz lábszár · lepes: karlendítés
@@ -41,10 +41,10 @@ ALAK.bluem_nagy = { ...ALAK.bluem_ovis, nagy: 1, maszik: 0 };
 // 2. fejezet, a nyaraló: a német család és Bluem nyári ruhában, illetve a hosszú fehér pólóban
 const LAB = [SOT, ...R('kbor', 0, 1, 2)], FEHER = [...R('pg', 1, 2), ...R('khaj', 3), 'fffbe6'], SZANDAL = R('osz', 0, 1, 2);
 ALAK.anyu_nyar_nagy = { ...ALAK.anyu_nyar, nagy: 1 };
-ALAK.ingrid_nagy = { nagy: 1, haj: 'hossz', h: SZOKE, k: FEHER, n: LAB, c: SZANDAL, v: 14.6, d: 14.4, c_: 15.4, alja: 30, bo: 1.4, rov: 1, mag: .86, t: .9, minta: 'smiley' };
-ALAK.heidi_nagy = { nagy: 1, haj: 'bozont', h: VOROS, k: FEHER, n: LAB, c: SZANDAL, v: 14.2, d: 14.4, c_: 15.4, alja: 27, bo: 1.6, rov: 1, mag: .78, t: .86, minta: 'csillag' };
-ALAK.ute_nagy = { nagy: 1, haj: 'bob', h: VOROS, k: R('kruha', 0, 1, 2, 3), n: LAB, c: SZANDAL, v: 12.6, d: 11, c_: 13.4, alja: 22, bo: 2, rov: 1, mag: .98 };
-ALAK.uwe_nagy = { nagy: 1, haj: 'kalap', h: SZOKE, sap: R('khaj', 0, 1, 2, 3), k: R('lomb', 0, 1, 2, 3), n: R('khaj', 0, 0, 1, 2), c: SZANDAL, v: 15, d: 14, c_: 13, has: 2.4, alja: 39, rov: 1, mag: 1, t: 1.06 };
+ALAK.ingrid_nagy = { nagy: 1, haj: 'hossz', h: ['8a6a34', 'b8924a', 'dcbc74', 'f4e2a8'], k: FEHER, n: LAB, c: SZANDAL, v: 11.6, d: 9.8, c_: 11.6, alja: 27, bo: 1.5, rov: 1, mag: .86, t: .82, minta: 'smiley' };
+ALAK.heidi_nagy = { nagy: 1, haj: 'copf', h: ['6e2a1c', '9c4224', 'c8643a', 'e8965e'], k: FEHER, n: LAB, c: SZANDAL, v: 11.2, d: 9.8, c_: 11.6, alja: 25, bo: 1.6, rov: 1, mag: .78, t: .8, minta: 'csillag' };
+ALAK.ute_nagy = { nagy: 1, haj: 'francia', h: VOROS, k: R('kruha', 0, 1, 2, 3), n: LAB, c: SZANDAL, v: 12.6, d: 11, c_: 13.4, alja: 22, bo: 2, rov: 1, mag: .98 };
+ALAK.uwe_nagy = { nagy: 1, haj: 'bozont', h: ['17110f', '2a1d18', '40291f', '5e3e2c'], bor: KREOL, k: FEHER, n: R('farmer', 0, 1, 2, 3), c: SZANDAL, v: 16.4, d: 11.8, c_: 11.4, alja: 40, rov: 1, mag: 1.07, gugg: 1, t: 1.1 };      // magas, sportos, jó svádájú (Virág, 2026-12-27)
 ALAK.bluem_nyar_nagy = { ...ALAK.bluem_nagy, k: R('kruha', 0, 1, 2, 3), n: LAB, c: R('kod', 0, 2, 4), alja: 14, c_: 10.6, rov: 1, mag: 1.12 };
 ALAK.bluem_polo_nagy = { ...ALAK.bluem_nyar_nagy, k: FEHER, v: 11.4, d: 12, c_: 12.6, alja: 9.5, minta: 'smiley' };
 ALAK.kollega_de = { haj: 'fiu', h: SZOKE, k: R('lsky', 0, 1, 2, 3), n: R('orz', 0, 1, 2, 3), c: R('ules', 0, 1, 2), v: 12.6, d: 10.8, c_: 12, alja: 37, gomb: 1, mag: 1.01, telefon: 1 };
@@ -261,6 +261,11 @@ function kep(A, F) {
   const alap = [[4.3, 9.2], [3.6, 12], [.4, 13.3], [-3.6, 12.2], [-5.5, 8.6], [-5.2, 5], [-3.8, 3.4], [-2.4, 4.6], [-2, 7.6], [-.4, 9.4], [2.2, 9.8]];
   const feny = () => haj([[.6, 12.8], [3.2, 11.4], [1.6, 10.2], [-1.6, 10.6], [-2.8, 11.8]], Z[3], Z);
   if (fh === 'bob') { haj([[4.4, 9.4], [3.4, 12.2], [0, 13.4], [-4, 12.2], [-6, 8.4], [-6.4, 3.4], [-6 + lib * .4, -.6], [-3.8, -2], [-2.2, -.4], [-2, 4], [-1.2, 8], [2, 10]], Z[2]); haj([[-3.4, 12], [-6.2, 8], [-6.6, 3], [-6, -1], [-4.4, -1.4], [-4.6, 5]], Z[1], Z); feny(); }
+  if (fh === 'francia') {      // vállig érő, laza, frufruval (Ute, Virág, 2026-12-27)
+    haj([[4.9, 9], [4.2, 12.2], [.6, 13.8], [-3.8, 12.6], [-6.4, 8.8], [-7.2, 3.6], [-7.4 + lib * .4, -1.4], [-6.4 + lib * .7, -4.6], [-4.6 + lib * .6, -3.6], [-3, -4.4], [-1.8, -1.6], [-1.6, 3], [-1, 7.2], [1.6, 8.6]], Z[2]);
+    haj([[-3.6, 12.2], [-6.5, 8], [-7.3, 2.6], [-7.2 + lib * .4, -2], [-6 + lib * .6, -4], [-5, -1.6], [-4.8, 5]], Z[1], Z);
+    haj([[1, 12.6], [4.6, 11.4], [5.6, 8.8], [5, 7.2], [3.6, 8], [2.4, 7], [.4, 7.4], [-.8, 9.6]], Z[2]); haj([[2.6, 12], [4.8, 10.8], [5.2, 9.2], [3.6, 9.6]], Z[3], Z); feny();
+  }
   if (fh === 'hossz') { haj([[4.4, 9.4], [3.4, 12.4], [0, 13.6], [-4, 12.4], [-6.2, 8], [-7, 1], [-7.6 + lib * .6, -8], [-6.4 + lib, -13.4], [-4 + lib, -11], [-2.6, -5], [-2.2, 2], [-1.2, 8], [2, 10]], Z[2]); haj([[-3.4, 12], [-6.4, 7], [-7.2, -1], [-7.4 + lib, -10], [-6 + lib, -12.6], [-5.2, -4], [-4.8, 5]], Z[1], Z); haj([[-3.6, 3], [-3, 0], [-3.4, -6], [-4.2 + lib, -9], [-4.4, -2]], Z[3], Z); feny(); }
   // Bluem haja: a derekáig ér, a hátán fekszik, a vége lépésenként egy kicsit leng
   if (fh === 'derekig') { const l = lib * 1.3; haj([[4.4, 9.4], [3.4, 12.4], [0, 13.6], [-4, 12.4], [-6.4, 8], [-7.4, 1], [-8.6, -8], [-9 + lib, -16], [-8 + l, -22.5], [-6.4 + l, -20.5], [-4.8 + l, -22], [-3.6 + lib, -14], [-2.8, -5], [-2.2, 2], [-1.2, 8], [2, 10]], Z[2]); haj([[-3.4, 12], [-6.6, 7], [-7.6, -1], [-9 + lib * .5, -11], [-8.4 + l, -21], [-7 + l, -20], [-6.4, -8], [-5, 5]], Z[1], Z); haj([[-3.6, 3], [-3, 0], [-3.6, -8], [-4.6 + lib, -17], [-5 + lib, -10], [-4.4, -2]], Z[3], Z); feny(); }
@@ -313,5 +318,5 @@ for (const n of ['bluem_ovis', 'bluem_kamasz', 'bluem_30', 'bluem_37', 'bluem_fe
   if (!kid) ALAK[n + '_g1'] = { ...ALAK[n], gugg: 8, gorny: g + 9 };
   ALAK[n + '_g2'] = { ...ALAK[n], maszik: 0, lenyul: !kid, gugg: kid ? 5 : n == 'bluem_kamasz' ? 17 : 18, gorny: g + (kid ? 6 : n == 'bluem_kamasz' ? 14 : 17) };
 }
-const ki = {}; for (const n in ALAK) ki[n] = Array.from({ length: ALAK[n].orias ? 72 : ALAK[n].ul ? 3 : n === 'bluem_ovis' ? 34 : n === 'anyu_nagy' || ALAK[n].dem ? 28 : 24 }, (_, F) => kep(ALAK[n], F));
+const ki = {}; for (const n in ALAK) ki[n] = Array.from({ length: ALAK[n].orias ? 72 : ALAK[n].ul ? 3 : n === 'bluem_ovis' ? 34 : n === 'anyu_nagy' || ALAK[n].dem ? 28 : 24 }, (_, F) => { BOR = ALAK[n].bor || FEHERBOR; return kep(ALAK[n], F); });
 require('fs').writeFileSync(process.argv[2], JSON.stringify(ki));

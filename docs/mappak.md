@@ -49,7 +49,6 @@
 - `game/scripts/uborka.gd`: a tányér a konyhaasztalon. `game/scripts/tocsa.gd`: tócsák.
 - Az autó közelképei: `game/art/auto/papa_kozel.png`, `nagyi_kozel.png`, `nagyi_kez.png`, `hatar_or_kozel.png` (Pixelwright, azonos vagy hasonló nevű sprite-ok), `hatar_arny.png` (régi, már nem használt). A közeli szarvas alak: `szorny_kozel.png` (`tools/figurak.js` + `tools/szorny_kozel.py`).
 - `game/scripts/szocetli.gd`: a boltban szerzett szavak papírcetlijei a kép tetején.
-- `game/scripts/fenykeve.gd`: ablakon beeső fénysávok és szálló por.
 - `game/scripts/neon.gd`: egy neoncégér derengése és tükröződése (jelenetenként legfeljebb egy).
 - `game/scripts/villodzas.gd`: hibás fénycső baljós pillanatokra. `game/scripts/ovi_kint.gd`: út az oviba.
 - `game/shaders/tukor.gdshader`: tükröződés a nedves aszfalton és a bolt padlóján.

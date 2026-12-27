@@ -1,6 +1,7 @@
 class_name Jelzo
 extends Node2D
 # Útmutató: éles fehér fénypont azon, amivel lehet valamit csinálni; az egér alatt, vagy ha Bluem ott áll, kinyúlnak a sugarai.
+# A meleg fényű, nagyobb pont viszi tovább a történetet, a kis fehér csak megpiszkálható apróság (Virág, 2026-12-27: érthető játékmenet).
 # Beszélgetés közben nem látszik.
 
 var j: Jelenet
@@ -36,13 +37,13 @@ func _draw() -> void:
 		var rajta: bool = is_same(h, alatta) or is_same(h, j._celhely) or is_same(h, itt)
 		var a := _a
 		if h.apro and not rajta:      # az apróságok messziről is látszanak, csak halványabban
-			a *= 1.0 - 0.45 * smoothstep(60.0, 170.0, absf(j.jatekos.position.x - (h.x0 + h.x1) / 2.0))
+			a *= 1.0 - (0.45 if h.fo else 0.7) * smoothstep(60.0, 170.0, absf(j.jatekos.position.x - (h.x0 + h.x1) / 2.0))
 		if a > 0.02:
 			var z: float = j.kamera.zoom.x if j.kamera else 1.0
 			var ter: Rect2 = h.klikk
 			var kp := j.kepernyo(ter.get_center() if ter.has_area() else h.jel)
 			aura(self, Rect2(kp - ter.size * z / 2.0, ter.size * z), rajta, a, _t)
-			pont(self, j.kepernyo(h.jel).round(), rajta, a, _t)
+			pont(self, j.kepernyo(h.jel).round(), rajta, a, _t, h.fo)
 
 # A tárgy maga kap enyhe meleg fényt (derites.gd); ha rajta az egér, vagy Bluem ott áll, erősebbet, és az lélegzik.
 static func aura(n: CanvasItem, ter: Rect2, rajta: bool, a: float, t: float) -> void:
@@ -51,17 +52,18 @@ static func aura(n: CanvasItem, ter: Rect2, rajta: bool, a: float, t: float) -> 
 
 # Apró, éles fehér fénypont (Virág, 2026-12-25): egy képpontnyi mag, tűhegyes sugarakkal. Ha rajta az egér,
 # vagy Bluem ott áll, a sugarak kinyúlnak.
-static func pont(n: CanvasItem, p: Vector2, rajta: bool, a: float, t: float) -> void:
+static func pont(n: CanvasItem, p: Vector2, rajta: bool, a: float, t: float, fo := false) -> void:
 	p = p.round()
-	var l := (6 if fposmod(t * 1.6, 1.0) < 0.5 else 5) if rajta else (3 if fposmod(t * 0.7 + p.x * 0.13, 1.0) < 0.16 else 2)
+	var l := (6 if fposmod(t * 1.6, 1.0) < 0.5 else 5) if rajta else (3 if fposmod(t * 0.7 + p.x * 0.13, 1.0) < 0.16 else 2) + (1 if fo else 0)
+	var sz := Color("ffd27a") if fo else Color.WHITE
 	var s := Color(0.04, 0.05, 0.12, 0.5 * a)
 	n.draw_rect(Rect2(p - Vector2(2, 1), Vector2(5, 3)), s)      # vékony árnyék, hogy fehér papíron is látsszon
 	n.draw_rect(Rect2(p - Vector2(1, 2), Vector2(3, 5)), s)
 	for i in range(1, l + 1):
-		var c := Color(1, 1, 1, a * (1.0 - 0.75 * float(i - 1) / l))
+		var c := Color(sz, a * (1.0 - 0.75 * float(i - 1) / l))
 		for d in [Vector2(i, 0), Vector2(-i, 0), Vector2(0, i), Vector2(0, -i)]:
 			n.draw_rect(Rect2(p + d, Vector2.ONE), c)
-	if rajta:
+	if rajta or fo:
 		for d in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
-			n.draw_rect(Rect2(p + d, Vector2.ONE), Color(1, 1, 1, 0.7 * a))
+			n.draw_rect(Rect2(p + d, Vector2.ONE), Color(sz, 0.7 * a))
 	n.draw_rect(Rect2(p, Vector2.ONE), Color(1, 1, 1, a))

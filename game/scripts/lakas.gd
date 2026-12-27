@@ -186,6 +186,7 @@ func _helyek() -> void:
 			hely(290, 298, _maszik.bind(0), false, false, Vector2(292, 84))
 			if _dob.is_empty() or _dob[0].nyit:
 				targy(308, 344, _lefekszik, Rect2(294, 104, 58, 24), Vector2(326, 98))
+				helyek[-1].fo = true
 			targy(364, 398, _konyv, Rect2(362, 60, 40, 66), Vector2(382, 66))
 			targy(350, 362, _allolampa, Rect2(348, 78, 16, 50), Vector2(356, 76))
 

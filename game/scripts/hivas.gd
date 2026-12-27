@@ -128,6 +128,7 @@ func _folyoso() -> void:
 	targy(64, 118, func(): await mond(null, "hv_a", {"hol": Vector2(92, 82), "auto": 2.0}), Rect2(52, 76, 76, 126), Vector2(90, 118))
 	targy(184, 236, _foglalt_fulke, Rect2(172, 76, 76, 126), Vector2(210, 118))
 	targy(304, 358, _be, Rect2(292, 76, 76, 126), Vector2(330, 118))
+	helyek[-1].fo = true
 	targy(372, 400, _noveny, Rect2(372, 160, 28, 46), Vector2(386, 170))
 	iranyit(bluem, 16, 466, 50)
 	sugo("sug_szobam")
@@ -344,9 +345,15 @@ func _szun() -> void:
 	if not _kam and not _van.has("kam"):
 		_van["kam"] = true
 		await _r("hv_kam")
+	if _szivet and not _van.has("sziv"):
+		_van["sziv"] = true
+		await _r("hv_sz")
 	if not _jel:
 		return
 	_jel = false
+	_magaban = 1.4      # mindenki elhallgat, és Bluemet nézi
+	_kez = 5.0
+	await get_tree().create_timer(1.3, false).timeout
 	_hany += 1
 	if _hany > 3:
 		return
@@ -427,6 +434,9 @@ func _tapsna() -> void:      # félúton meggondolja magát
 var _felenk := 2
 var _apro := 0.0
 func _integet() -> void:
+	if _kez > 0.0 and not _sotet and _dia == "abra":
+		_reagal()
+		return
 	if _int > 0.0 or _apro > 0.0:
 		return
 	if _sotet and _felenk > 0:
@@ -447,8 +457,46 @@ func _integet() -> void:
 		_jel = true
 		_kez = 5.0
 
+# A felület direkt szívatja (Virág, 2026-12-27): mire a némításhoz ér, a kéz gombja csúszik alá; a fölemelt kezet
+# nem lehet letenni, a gomb szívecskét küld helyette. Szemmel látható, hogy a gomb mozdul, nem a játékos ront.
+var _gx := [226.0, 254.0, 282.0]      # némítás, kamera, kéz
+var _csel := 0
+var _csere := false
+var _tost := ""
+var _tost_t := 0.0
+var _szivet := false
 func _gombok() -> Array:
-	return [Rect2(226, 232, 22, 13), Rect2(254, 232, 22, 13), Rect2(282, 232, 22, 13)]
+	return _gx.map(func(x): return Rect2(roundf(x), 232, 22, 13))
+
+func _figyel() -> void:      # a kijelölés vagy az egér a némításra ért
+	if _csere or _csel >= 3 or _dia != "abra" or _kartya > 0 or _kilephet or not _gombok()[0].has_point(_val):
+		return
+	_csel += 1
+	_csere = true
+	await get_tree().create_timer(0.16, false).timeout
+	var a: float = _gx[0]
+	var b: float = _gx[2]
+	Beall.hang("csippan", -20.0, 1.6)
+	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	tw.tween_method(func(x: float): _gx[0] = x, a, b, 0.2)
+	tw.tween_method(func(x: float): _gx[2] = x, b, a, 0.2)
+	if _csel == 1:
+		_uzen("hv_uj")
+	await tw.finished
+	_csere = false
+
+func _uzen(kulcs: String) -> void:
+	_tost = Beall.t(kulcs)
+	_tost_t = 3.4
+
+func _reagal() -> void:      # a kéz fent marad, a gomb mást csinál
+	_kez = 5.0
+	_szivet = true
+	_all = 0.0
+	Beall.hang("ding", -16.0, 1.9)
+	_uzen("hv_re")
+	for i in 5:
+		_szivek.append([Vector2(CSEMPE[BLUEM][0] + 10 + i * 10, CSEMPE[BLUEM][1] + 24), -0.12 * i])
 
 func _ki_gomb() -> Rect2:
 	return Rect2(316, 232, 30, 13)
@@ -513,6 +561,7 @@ func _lep(d: Vector2) -> void:
 	if jo.x >= 0.0:
 		_val = jo
 		Beall.hang("betu", -20.0, 1.3)
+		_figyel()
 
 func _unhandled_input(e: InputEvent) -> void:
 	if _fazis == "targyalo":
@@ -553,6 +602,8 @@ func _unhandled_input(e: InputEvent) -> void:
 				_val = c[0].get_center()
 				if katt:
 					c[1].call()
+				else:
+					_figyel()
 				return
 	elif e.is_action_pressed("ok"):
 		for c in _celok():
@@ -565,6 +616,7 @@ func _process(dt: float) -> void:
 	_t += dt
 	_pislog = maxf(0.0, _pislog - dt)
 	_kez = maxf(0.0, _kez - dt)
+	_tost_t = maxf(0.0, _tost_t - dt)
 	_magaban = maxf(0.0, _magaban - dt)
 	for s in _szivek:
 		s[1] += dt
@@ -703,12 +755,19 @@ func _hivas_rajz(r: Rajz) -> void:
 	for i in 9:
 		_csempe_rajz(r, i)
 	for s in _szivek:
+		if s[1] < 0.0:
+			continue
 		var u: float = s[1] / 1.6
 		var q: Vector2 = s[0] + Vector2(roundf(sin(s[1] * 5.0 + s[0].x) * 2.0), -roundf(u * 24.0))
 		r.minta([".aa.aa.", "abaaaaa", "aaaaaaa", ".aaaaa.", "..aaa..", "...a..."], q - Vector2(3, 3), {"a": Color(0.86, 0.34, 0.38, minf(1.0, (1.0 - u) * 2.5)), "b": Color(1, 0.8, 0.78, minf(1.0, (1.0 - u) * 2.5))})
 	if _magaban > 0.0:
 		_keret(r, Rect2(CSEMPE[BLUEM][0], CSEMPE[BLUEM][1], 60, 36), Color("f6b85a"))
 	_gomb_rajz(r)
+	if _tost_t > 0.0:
+		var sz := Iras.szeles(_tost)
+		r.p(272 - sz / 2.0 - 6, 28, sz + 12, 14, Color("e08a2a"))
+		r.p(272 - sz / 2.0 - 5, 29, sz + 10, 12, Color("ece6da"))
+		Iras.rajzol(r, _tost, Vector2(roundf(272 - sz / 2.0), 29), Color("22283e"))
 	if _val.x >= 0.0 and not _mondat:
 		for c in _celok():
 			if c[0].has_point(_val):

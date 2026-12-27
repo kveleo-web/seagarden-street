@@ -601,13 +601,14 @@ func _hely(h: Dictionary) -> void:
 # jel: erre a pontra kerül a fénypont (világkoordináta)
 var jelek: Array = []      # nyilak olyan jelenetben, ahol Bluem nem sétál (képernyő-koordináta)
 func hely(x0: float, x1: float, fn: Callable, erint := false, egyszer := false, jel := Vector2.ZERO) -> void:
-	helyek.append({"jel": jel if jel != Vector2.ZERO else Vector2((x0 + x1) / 2.0, 140.0), "x0": x0, "x1": x1, "fn": fn, "erint": erint, "egyszer": egyszer, "volt": false, "ter": Rect2(), "klikk": Rect2(), "apro": false})
+	helyek.append({"jel": jel if jel != Vector2.ZERO else Vector2((x0 + x1) / 2.0, 140.0), "x0": x0, "x1": x1, "fn": fn, "erint": erint, "egyszer": egyszer, "volt": false, "ter": Rect2(), "klikk": Rect2(), "apro": false, "fo": not erint})      # fo: ez viszi tovább a történetet, meleg fényű (jelzo.gd)
 
 # Megpiszkálható apróság (Mutatvany): közelről csillan meg rajta a fénypont; egérrel a klikk területre kell kattintani.
 func targy(x0: float, x1: float, fn: Callable, klikk: Rect2, jel := Vector2.ZERO, egyszer := false) -> void:
 	hely(x0, x1, fn, false, egyszer, jel if jel != Vector2.ZERO else klikk.get_center())
 	helyek[-1].klikk = klikk
 	helyek[-1].apro = true
+	helyek[-1].fo = false
 
 # amit a Space most megfogna: a legközelebbi közepű hely, amelyikben Bluem áll (a rejtettek is, de azokat semmi nem jelzi)
 func hely_kozel() -> Dictionary:

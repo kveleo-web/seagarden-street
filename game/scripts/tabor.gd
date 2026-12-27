@@ -323,6 +323,8 @@ func _elokeszul() -> void:
 	await mond(_bent[2].n, "tb_esik", {"auto": 1.3})
 	hely(384, 414, _kotel, false, false, Vector2(399, 78))
 	hely(424, 446, _ablakhoz, false, true, Vector2(448, 120))
+	for h in helyek:      # itt senki nem árulja el, mi a dolga (Virág)
+		h.fo = false
 	targy(96, 160, _agyagos, Rect2(103, 184, 46, 26))
 	targy(206, 252, _kosaras, Rect2(218, 214, 30, 40))
 	iranyit(_jar, 70.0, 440.0, 44.0)

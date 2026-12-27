@@ -32,4 +32,5 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 - **Zsolti:** sosem látjuk. Csak jóhiszemű; ezt senki nem mondja ki. Verset ír, szívecskét küld, egyedül tapsol, és mindenkinek segít. Bluem attól tart, hogy őt is ilyennek látják; ez csak a mozdulataiból derül ki.
 - **FLIDA:** a pénztárosnő, három vevő (sárga kabátos nő, vörös hajú nő, kalapos úr), nyugodtak és kedvesek. A két nő a magyar szomszédokról beszél Bluem mellett, németül.
 - **A pesti ház szomszédai:** pongyolás néni (Aggie) és kardigános bácsi (Pál) az első emeleti gangon. A harmadikos fiú, akit kibeszélnek, rendes; hang nélkül, csak a mozdulatai.
+- **Uwe:** magas, sportos, kreolos bőrű, sötét hajú, jó svádájú. **Ute:** vállig érő, frufrus, franciás vörös haj. **Ingrid** hosszú szőke, **Heidi** vörös copfos; kislányok (Virág, 2026-12-27).
 - **Krampusz:** 30 évesen eleven, 37 évesen sovány, fekszik, koromfekete pötty a bokáján és az ínyénél; 41 évesen a sírja látszik.
