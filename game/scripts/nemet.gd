@@ -36,10 +36,10 @@ func _ready() -> void:
 	Beall.hatterhang("eso", -24.0)
 	Beall.hatterhang("zsongas", -26.0, true)
 	targy(380, 440, _automata, Rect2(408, 105, 48, 102), Vector2(431, 128))
-	targy(316, 372, _bolya_lok, Rect2(328, 184, 22, 24), Vector2(339, 190))
-	targy(290, 380, _tabla, Rect2(300, 95, 84, 56), Vector2(366, 104))
+	diszlet(316, 372, _bolya_lok, Rect2(328, 184, 22, 24), Vector2(339, 190))
+	diszlet(290, 380, _tabla, Rect2(300, 95, 84, 56), Vector2(366, 104))
 	targy(140, 200, _ablak, Rect2(138, 92, 64, 72), Vector2(170, 124))
-	targy(462, 516, _noveny, Rect2(470, 150, 34, 56), Vector2(488, 158))
+	diszlet(462, 516, _noveny, Rect2(470, 150, 34, 56), Vector2(488, 158))
 	_cso = Villodzas.uj([Rect2(286, 52, 60, 4)], Rect2(256, 50, 120, 158), 0.3)
 	add_child(_cso)
 	if Tuske.van:

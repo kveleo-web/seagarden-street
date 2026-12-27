@@ -11,10 +11,11 @@ var _all := 0.0      # mióta nem történt semmi: aki elakad, annak a továbbvi
 
 func _process(dt: float) -> void:
 	_t += dt
+	j._sugo_lep(dt)
 	_a = move_toward(_a, 1.0 if j.jatekos != null and not j._foglalt else 0.0, dt * 4.0)
 	_all = _all + dt if j.jatekos != null and not j._foglalt else 0.0
 	queue_redraw()
-	var folott: bool = _a > 0.0 and j.jatekos != null and not j._foglalt and Beall.eger and not j.hely_itt(j.vilag(get_viewport().get_mouse_position())).is_empty()
+	var folott: bool = _a > 0.0 and j.jatekos != null and not j._foglalt and Beall.eger and not j.hely_itt(j.vilag(get_viewport().get_mouse_position())).get("rejtett", j.hely_itt(j.vilag(get_viewport().get_mouse_position())).is_empty())
 	for p in j.jelek:
 		folott = folott or (Beall.eger and get_viewport().get_mouse_position().distance_to(p + Vector2(0, 14)) < 30.0)
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if folott else Input.CURSOR_ARROW)
@@ -33,7 +34,7 @@ func _draw() -> void:
 	var itt := j.hely_kozel()
 	var szele := [false, false]
 	for h in j.helyek:
-		if h.ter.has_area() or ((h.egyszer or h.erint) and h.volt):
+		if h.ter.has_area() or h.has("rejtett") or ((h.egyszer or h.erint) and h.volt):
 			continue
 		if h.erint and h.x1 - h.x0 > 70.0 and h.jel.y == 140.0:
 			continue
@@ -55,7 +56,7 @@ func _draw() -> void:
 					var v := Vector2.from_angle(i * TAU / 20.0) * (4.0 + 9.0 * q)
 					draw_rect(Rect2((hol + v).round(), Vector2.ONE), Color("ffd27a", a * 0.85 * (1.0 - q)))
 			pont(self, hol, rajta, a, _t, h.fo)
-			if h.has("mit") and h.fo:
+			if h.has("mit") and h.fo and _all > 7.0:
 				nyil(self, hol, _t, _a)
 			if h.has("mit") and (is_same(h, alatta) if Beall.eger else is_same(h, itt)):
 				cimke(self, hol - Vector2(0, 22 if h.fo else 12), h.mit.call() if h.mit is Callable else h.mit)
@@ -77,8 +78,10 @@ static func nyil(n: CanvasItem, p: Vector2, t: float, a := 1.0) -> void:
 	for i in 4:
 		n.draw_rect(Rect2(q + Vector2(-3 + i, i), Vector2(7 - 2 * i, 1)), Color("ffd27a", a))
 
-# mit fog csinálni, mielőtt megnyomja: [gomb] ige (Virág, 2026-12-27)
+# mit fog csinálni, mielőtt megnyomja: [gomb] ige. Az első kettőnél, utána csak annak, aki tanácstalanul áll fölötte (Virág, 2026-12-27: „túl szájbarágós”)
 static func cimke(n: CanvasItem, p: Vector2, mit: String) -> void:
+	if Beall.cimkek >= 2 and Beall.tetlen < 6.0:
+		return
 	var s := "%s: %s" % [Beall.sugo("do_gomb"), Beall.t("do_" + mit)]
 	var w := Iras.sugo_szeles(s)
 	Iras.sugosor(n, s, clampf(p.x + w / 2.0, w + 8.0, 472.0), maxf(8.0, p.y - 10.0), 1.0)

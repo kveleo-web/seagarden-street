@@ -80,8 +80,8 @@ func _ready() -> void:
 	hely(454, 524, func(): await _polc(488, "f_c3", "f_polc3", "w_csillog"), false, true, Vector2(488, 112))
 	hely(545, 695, _vitrin, false, false, Vector2(632, 132))
 	Mutatvany.flida(self)
-	targy(334, 356, _kosarban, Rect2(334, 166, 22, 42), Vector2(344, 166))
-	targy(526, 546, _csapot, Rect2(530, 124, 18, 82), Vector2(539, 152))
+	diszlet(334, 356, _kosarban, Rect2(334, 166, 22, 42), Vector2(344, 166))
+	diszlet(526, 546, _csapot, Rect2(530, 124, 18, 82), Vector2(539, 152))
 	_viz = Beall.hurok(self, "eso")
 	_viz.pitch_scale = 2.1
 	Rajz.uj(self, -2, _vizsugar)

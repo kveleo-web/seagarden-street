@@ -248,10 +248,10 @@ func _helyek() -> void:
 	if _szint == 0:
 		targy(64, 77, _kapcsol, Rect2(66, 202, 14, 16), Vector2(73, 202))
 		targy(82, 122, _postalada, Rect2(78, 186, 46, 31), Vector2(101, 184))
-		targy(136, 166, _tabla, Rect2(134, 182, 34, 32), Vector2(151, 181))
-		targy(184, 222, _kukaz, Rect2(181, 212, 44, 33), Vector2(193, 212))
+		diszlet(136, 166, _tabla, Rect2(134, 182, 34, 32), Vector2(151, 181))
+		diszlet(184, 222, _kukaz, Rect2(181, 212, 44, 33), Vector2(193, 212))
 		hely(313, 334, _maszik.bind(1), false, false, Vector2(322, 206))
-		targy(428, 462, _porol, Rect2(424, 194, 46, 52), Vector2(444, 192))
+		diszlet(428, 462, _porol, Rect2(424, 194, 46, 52), Vector2(444, 192))
 	else:
 		targy(311, 326, _kapcsol, Rect2(312, 114, 14, 16), Vector2(319, 114))
 		hely(400, 416, _maszik.bind(0), false, false, Vector2(408, 112))

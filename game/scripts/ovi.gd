@@ -80,7 +80,7 @@ func _fut() -> void:
 	Rajz.uj(self, -8, func(r: Rajz):
 		if r.d.van:
 			r.draw_texture_rect_region(Etel.LAP, Rect2(352, 182, 24, 15), Rect2(204, 84, 24, 15)), tej)
-	targy(373, 383, func():
+	diszlet(373, 383, func():
 		elenged()
 		tej.van = false
 		await Etel.nyit(self, "tej")

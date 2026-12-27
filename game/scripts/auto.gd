@@ -1,7 +1,6 @@
 extends Jelenet
 # A határ kívülről: a fakó okker FranChia a sorompónál áll. Bent csak szürke profilok látszanak.
-# A sötétből egy szarvas, túl nagy alak jön a kocsi felé, lépésenként kialszik előtte a fény. A hátsó ablaknál, a lámpa
-# alatt összehúzódik: egy fáradt határőr. Bevilágít, kettőt koppint a tetőre, és visszamegy (Virág, 2026-12-25: „démonból emberré váló”).
+# Bentről (hatul.gd) szarvas alak jött az ablakhoz; innen nézve egy fáradt határőr koppint kettőt a tetőre, és visszamegy (Virág, 2026-12-27: feszesebb eleje).
 # A kocsi egyenletesen gurul, zökkenő nélkül (Virág, 2026-12-25: „ne zökkenjen”). Szöveg nincs, magyarázat sincs.
 
 const MEGALL := 196.0
@@ -10,8 +9,6 @@ const FORGO := Vector2(446, 186)
 var _kocsi: Sprite2D
 var _cso: Villodzas
 var _or: AnimatedSprite2D
-var _arny: AnimatedSprite2D
-var _legkor: ShaderMaterial
 var _nyalab := 0.0        # a zseblámpa ereje
 var _irany := 0.0         # merre néz a fénye
 var _elol: Node2D
@@ -29,10 +26,8 @@ func _ready() -> void:
 	_kocsi.position = Vector2(MEGALL, 156)
 	_kocsi.modulate = Color(0.86, 0.84, 0.94)
 	add_child(_kocsi)
-	_arny = figura("or_arny", -40, 217)
-	_arny.set_meta("hang", -8.0)
 	_or = figura("or", 184, 216)
-	_or.visible = false
+	_or.modulate = Color(0.86, 0.86, 0.96)
 	_cso = Villodzas.uj([Rect2(231, 88, 26, 2), Rect2(285, 88, 26, 2)], Rect2(158, 86, 322, 120), 0.3)
 	add_child(_cso)
 	_elol = Node2D.new()
@@ -41,7 +36,7 @@ func _ready() -> void:
 	add_child(_elol)
 	add_child(Hatas.uj("zapor", [Rect2(0, 0, 150, 210), Rect2(150, 0, 330, 88)], 130, [Color(0.7, 0.78, 0.95, 0.24), Color(0.82, 0.88, 1.0, 0.16)]))
 	fenyforras([[Vector2(80, 98), 150.0, Color(1.0, 0.93, 0.74, 0.75)], [Vector2(240, 90), 170.0, Color(0.7, 0.88, 1.0, 0.7)], [Vector2(362, 145), 110.0, Color(1.0, 0.86, 0.55, 0.8)]])      # utcalámpa, tető alatti csövek, az őrbódé ablaka
-	_legkor = legkor({"feny": Vector2(330, 150), "sugar": Vector2(280, 170), "sotet": 0.5, "kod": Vector2(160, 210), "kod_ero": 0.7, "kod_szin": Color(0.42, 0.48, 0.66)})
+	legkor({"feny": Vector2(330, 150), "sugar": Vector2(280, 170), "sotet": 0.5, "kod": Vector2(160, 210), "kod_ero": 0.7, "kod_szin": Color(0.42, 0.48, 0.66)})
 	tukor(480.0, 217.0, 0.0, 0.5)
 	_apro()
 	Beall.hatterhang("motor", -12.0)
@@ -51,25 +46,7 @@ func _ready() -> void:
 func _fut() -> void:
 	_elozo = _kocsi.position.x
 	Beall.hatterhang("", 0)
-	await var_(0.9)
-	_cso.indul()
-	lepett.connect(_lepes)
-	create_tween().tween_method(_sotetul, 0.5, 0.82, 2.1)
-	await setal(_arny, 180.0, 104.0)
-	await var_(0.5)
-	# a lámpa alatt emberré húzódik össze
-	Beall.hang("ding", -26.0, 0.4)
-	create_tween().tween_method(_sotetul, 0.82, 0.5, 1.3)
-	_arny.speed_scale = 1.0
-	_arny.play("emberre")
-	await _arny.animation_finished
-	_or.position.x = _arny.position.x
-	_or.visible = true
-	_or.modulate = Color(0.12, 0.13, 0.2)
-	_arny.visible = false
-	_cso.megall()
-	create_tween().tween_property(_or, "modulate", Color(0.86, 0.86, 0.96), 0.5)
-	await var_(0.6)
+	await var_(0.4)
 	_or.play("nyul")
 	await var_(0.3)
 	# kettőt koppint a kocsira: mehetnek
@@ -105,32 +82,9 @@ func _fut() -> void:
 	await var_(2.4)
 	vege.emit(null)
 
-func _sotetul(v: float) -> void:
-	_legkor.set_shader_parameter("sotet", v)
-
-# az árnyalak lépései alatt felfröccsen a víz, és megremeg a kocsi
-func _lepes(f: Node) -> void:
-	if f != _arny:
-		return
-	for i in 7:
-		_csepp.append({"p": _arny.position + Vector2(randf_range(-6, 30), -1), "v": Vector2(randf_range(-40, 40), randf_range(-46, -16)), "e": randf_range(0.25, 0.5)})
-	if _arny.position.x > 90.0:
-		_kocsi.position.y = 157
-		await var_(0.08)
-		_kocsi.position.y = 156
-
-# apróságok, amíg várnak: tábla, tócsák, és szempár a fák között
+# apróság, amíg várnak: szempár a fák között
 func _apro() -> void:
 	var p := Piszka.uj(self)
-	var kep := "res://art/auto/hatar.png"
-	var tabla := Targy.uj(self, kep, Rect2(92, 138, 34, 21), [[Rect2(126, 138, 33, 21), Vector2(92, 138)]], PackedVector2Array(), -9)
-	p.be(Rect2(92, 138, 34, 20), func():
-		tabla.lok(3.0, 7.0)
-		Beall.hang("kattan", -8.0, 0.4), 2.5)
-	for x in [26, 246]:
-		p.be(Rect2(x, 221 if x < 100 else 235, 54, 10), func():
-			Beall.hang("csepp", -4.0, 0.7)
-			Mutatvany.szor(self, 4, 34, Rect2(x + 10, 226 if x < 100 else 238, 34, 3), Vector2(-40, 40), Vector2(-80, -24), 220.0, 0.8, [Color("7c8fae"), Color("b2c0d8")]), 1.0)
 	p.be(Rect2(90, 172, 40, 14), func():      # a szempár a fák között
 		Beall.hang("eso", -8.0, 2.0)
 		var r := Rajz.uj(self, -8, func(r: Rajz):

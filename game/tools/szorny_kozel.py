@@ -19,6 +19,9 @@ FEJ = [
     ('16121a', [(-57, 13), (-37, 15), (-16, 12), (-16, 20), (-36, 22), (-56, 21)]), ('16121a', [(-30, 20), (-15, 18), (-3, 25), (-6, 28), (-20, 25)]),
     ('a87820', [(-20, 6), (-15, 6), (-15, 13), (-18, 14), (-20, 11)]),
 ]
+# Emberként ugyanakkora, mint a szemközti arckép (Virág, 2026-12-27: „szemből és oldalról tök más arányú”): 1.3-szoros, a sapka teteje helyben marad.
+NAGY, KOZEP = 1.3, (111, 48)
+SOT = {'daa07c': '10131f', 'c08666': '0b0c15', '9a644c': '0b0c15', 'e8b896': '2c3653', '3a3a3c': '0d0f19', '3a3a3c': '0d0f19', '2a2a2c': '0d0f19', '16121a': '07080f', 'a87820': '2c3653'}
 rgba = lambda c: tuple(int(c[j:j + 2], 16) for j in (0, 2, 4)) + (255,)
 
 def sima(Q):
@@ -29,14 +32,22 @@ def sima(Q):
             t = j / 5; o.append(tuple(.5 * (2 * b[m] + (c[m] - a[m]) * t + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * t * t + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * t ** 3) for m in (0, 1)))
     return o
 
-def fej(q):
+def nagyit(q, m):
+    P = {tuple(map(int, p.split(','))): c for p, c in q.items()}; r = {}
+    for y in range(H):
+        for x in range(W):
+            c = P.get((int((x - KOZEP[0]) / m + KOZEP[0] + .5), int((y - KOZEP[1]) / m + KOZEP[1] + .5)))
+            if c: r[f'{x},{y}'] = c
+    return r
+
+def fej(q, sotet=False):
     """a fej fölötte marad a gallérnak: a ruha a nyak elé kerül"""
     P = {tuple(map(int, p.split(','))): c for p, c in q.items()}; te = min(y for _, y in P)
-    he = max(x for x, y in P if y < te + 26); al = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(al)
-    for c, Q in FEJ: d.polygon([(he + x, te + 4 + y) for x, y in (sima(Q) if len(Q) > 4 else Q)], fill=rgba(c))
+    he = max(x for x, y in P if y < te + 26 * NAGY); al = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(al)
+    for c, Q in FEJ: d.polygon([(he + x * NAGY, te + (4 + y) * NAGY) for x, y in (sima(Q) if len(Q) > 4 else Q)], fill=rgba(SOT.get(c, '07080f') if sotet else c))
     r = {}
     for (x, y), c in P.items():
-        if y >= te + 56 and int(c[:2], 16) < 0x78: r[x, y] = c      # a gallértól lefelé a ruha marad
+        if y >= te + 56 * NAGY and int(c[:2], 16) < 0x78: r[x, y] = c      # a gallértól lefelé a ruha marad
     a = al.load()
     for y in range(H):
         for x in range(W):
@@ -44,9 +55,20 @@ def fej(q):
     return {f'{x},{y}': c for (x, y), c in r.items()}
 
 k = json.load(open(sys.argv[1]))['or_arny_oriasi']
+t = [tuple(map(int, p.split(','))) for p in nagyit(k[56], NAGY)]; CEL = (max(x for x, y in t if y < min(b for _, b in t) + 34), min(b for _, b in t))
 ki = Image.new('RGBA', (W * 8, H * 9)); px = ki.load()
 for i, q in enumerate(k):
-    if i >= 56: q = fej(q)
+    e = min(1, max(0, (i - 26) / 28)); e = e * e * (3 - 2 * e)
+    if e: q = nagyit(q, 1 + (NAGY - 1) * e)
+    if 40 <= i < 56:      # odaigazodik, ahol emberként állni fog, hogy a megvilágításkor semmi ne ugorjon
+        t = [tuple(map(int, p.split(','))) for p in q]; te = min(y for _, y in t); he = max(x for x, y in t if y < te + 34)
+        f = min(1, (i - 39) / 14); dx, dy = round((CEL[0] - he) * f), round((CEL[1] - te) * f)
+        q = {f'{x + dx},{y + dy}': c for (x, y), c in zip(t, q.values()) if 0 < y + dy < H}
+        if dy < 0:
+            for (x, y), c in zip(t, list(q.values())):
+                if y == H - 1:
+                    for g in range(H + dy, H): q[f'{x + dx},{g}'] = c
+    if i >= 54: q = fej(q, i < 56)
     for p, c in q.items():
         x, y = map(int, p.split(',')); px[i % 8 * W + x, i // 8 * H + y] = tuple(int(c[j:j + 2], 16) for j in (0, 2, 4)) + (255,)
     xs = [int(p.split(',')[0]) for p in q]; assert min(xs) > 0 and max(xs) < W - 1, (i, min(xs), max(xs))

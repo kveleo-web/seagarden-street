@@ -399,6 +399,7 @@ func _draw() -> void:
 		var kov := _kovetkezo()
 		for i in 4:
 			Jelzo.pont(self, HELY[i], i == _hol, _a, _t, i == kov)
-		Jelzo.nyil(self, HELY[kov], _t, _a)
+		if Beall.tetlen > 7.0:
+			Jelzo.nyil(self, HELY[kov], _t, _a)
 		Jelzo.cimke(self, HELY[_hol] - Vector2(0, 20 if _hol == kov else 10), _mit(_hol))
 	_katica_rajz()

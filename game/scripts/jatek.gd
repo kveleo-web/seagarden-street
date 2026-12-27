@@ -130,7 +130,7 @@ func _hangsor() -> void:
 	n.modulate.a = 0.0
 	create_tween().tween_property(n, "modulate:a", 1.0, 0.5)
 	var ido := 0.0
-	while ido < 3.6 and not (ido > 0.6 and Input.is_action_just_pressed("ok")):
+	while ido < 2.2 and not (ido > 0.6 and Input.is_action_just_pressed("ok")):
 		await get_tree().process_frame
 		ido += get_process_delta_time()
 	var tw := create_tween()
@@ -142,7 +142,7 @@ func _indit() -> void:
 	_menu.visible = false
 	_fut = true
 	Beall.csend()
-	await _sotetit(1.0)
+	await _sotetit(0.6)
 	_cim.queue_free()
 	await _hangsor()
 	match _menu.honnan:      # fejezetválasztó a címképen
@@ -232,7 +232,7 @@ func _fejezet() -> void:
 	await k.vege
 	Beall.hang("harsanas", -2.0)
 	Beall.hatterhang("", 0)
-	var a = _uj("ablak")
+	var a = _uj("uvegen_at")
 	a.kantin = k
 	_szin.add_child(a)
 	await a.vege

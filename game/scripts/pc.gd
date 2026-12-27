@@ -265,7 +265,7 @@ func _kimegy() -> void:
 	tw.tween_callback(a.queue_free)
 
 func _ejszaka() -> void:
-	_tobbi[2].el = false
+	_tobbi[2].el = not _tobbi[2].vege()      # aki félbehagyta vele, annál éjjel is fent van (Virág, 2026-12-27: „nem tudtam rákattintani”)
 	_tobbi[1].el = true
 	var k: Sziget = _kesz_kep
 	await _o("you are back!!")
@@ -574,6 +574,8 @@ func _unhandled_input(e: InputEvent) -> void:
 			if ok or (katt and Rect2(K + Vector2(88, 50), Vector2(142, 80)).has_point(e.position)):      # apa jegyzete a gép kezeléséről
 				Beall.hang("kattan", -14.0, 1.4)
 				_ablak = "jegyzet"
+		"uzenet" when _vonal != "el" and _vonal != "tarcsaz" and (ok or (katt and Rect2(K + Vector2(4, 122), Vector2(280, 44)).has_point(e.position))):      # megszakadt: innen is vissza lehet hívni a hálót
+			_nyit(1)
 		"uzenet":
 			for i in 4:
 				if katt and Rect2(K + Vector2(4 + i * 70, 13), Vector2(69, 11)).has_point(e.position):
@@ -1324,6 +1326,10 @@ func _uzenet(r: Rajz) -> void:
 		_sz(r, sorok[i][0], 9 + sorok[i][2], 31 + (i - tol) * 11, sorok[i][1])
 	if _vonal != "el":
 		_sz(r, Beall.t("pc_nincs"), 8, 128, SOTET)
+		if _vonal != "tarcsaz":
+			_tab(r, 98, 142, 92, 16)
+			var b := Beall.t("pc_tarcsaz")
+			_sz(r, b, 144 - floorf(Iras.szeles(b) / 2.0), 146)
 	if _felt >= 0.0 and _kesz_kep and m == null:      # a kép, ahogy odaát látszik
 		r.p(K.x + 178, K.y + 27, 106, 67, SOTET)
 		r.p(K.x + 179, K.y + 28, 104, 65, Color("d4cfc4"))

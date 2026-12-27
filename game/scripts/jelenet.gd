@@ -578,8 +578,22 @@ func _ujra_sugo() -> void:
 func sugo(kulcs: String) -> void:
 	_sugo_kulcs = kulcs
 	_sugo_szoveg = Beall.sugo(kulcs) if kulcs != "" else ""
-	var tw := create_tween()
-	tw.tween_method(func(a): _sugo_a = a; _sugo.queue_redraw(), _sugo_a, 1.0 if kulcs != "" else 0.0, 0.5)
+	_sugo_t = 0.0
+
+# Ami az egér gombja is egyben, az mindig ott van. A többi egyszer látszik néhány másodpercig, utána csak akkor jön vissza, ha a játékos elakadt.
+var _sugo_t := 0.0
+func _sugo_lep(dt: float) -> void:
+	_sugo_t += dt
+	var cel := 0.0
+	if _sugo_kulcs != "" and _sugo_szoveg != "":
+		var ismeri: bool = Beall.sugott.has(_sugo_kulcs)
+		if (_sugo_kulcs in ITT and Beall.eger) or _sugo_kulcs in SUGO_MARAD or (not ismeri and _sugo_t < 6.0) or minf(Beall.tetlen, _sugo_t) > (11.0 if ismeri else 9.0):
+			cel = 1.0
+		if _sugo_t > 6.0:
+			Beall.sugott[_sugo_kulcs] = true
+	if _sugo_a != cel:
+		_sugo_a = move_toward(_sugo_a, cel, dt * 2.0)
+		_sugo.queue_redraw()
 
 func _sugo_rajz() -> void:
 	if _sugo_szoveg == "" or _sugo_a <= 0.0:
@@ -780,6 +794,11 @@ var jelek: Array = []      # nyilak olyan jelenetben, ahol Bluem nem sétál (k�
 func hely(x0: float, x1: float, fn: Callable, erint := false, egyszer := false, jel := Vector2.ZERO) -> void:
 	helyek.append({"jel": jel if jel != Vector2.ZERO else Vector2((x0 + x1) / 2.0, 140.0), "x0": x0, "x1": x1, "fn": fn, "erint": erint, "egyszer": egyszer, "volt": false, "ter": Rect2(), "klikk": Rect2(), "apro": false, "fo": not erint})      # fo: ez viszi tovább a történetet, meleg fényű (jelzo.gd)
 
+# Ami nem hat a történetre, azt semmi nem jelzi (Virág, 2026-12-27: a megnézendők felét kivenni). Ha valaki magától rákattint, megmozdul.
+func diszlet(x0: float, x1: float, fn: Callable, klikk: Rect2, jel := Vector2.ZERO, egyszer := false) -> void:
+	targy(x0, x1, fn, klikk, jel, egyszer)
+	helyek[-1]["rejtett"] = true
+
 # Megpiszkálható apróság (Mutatvany): közelről csillan meg rajta a fénypont; egérrel a klikk területre kell kattintani.
 func targy(x0: float, x1: float, fn: Callable, klikk: Rect2, jel := Vector2.ZERO, egyszer := false) -> void:
 	hely(x0, x1, fn, false, egyszer, jel if jel != Vector2.ZERO else klikk.get_center())
@@ -795,7 +814,7 @@ func hely_kozel() -> Dictionary:
 		return jo
 	var x := jatekos.position.x
 	for h in helyek:
-		if h.erint or (h.egyszer and h.volt) or x < h.x0 or x > h.x1:
+		if h.erint or h.has("rejtett") or (h.egyszer and h.volt) or x < h.x0 or x > h.x1:
 			continue
 		var q := absf(x - (h.x0 + h.x1) / 2.0)
 		if q < d:
@@ -828,6 +847,7 @@ var bemenet := Callable()   # az időzített pillanat figyelője
 
 # Egérrel a jobb alsó súgósor gomb is: ami ott „Itt: …”, az jobb kattintásnak számít.
 # A jobb felső két vonal a szünet.
+const SUGO_MARAD := ["sug_kiad", "sug_parna", "sug_kinal"]      # aki ezt nem tudja, nem jut ki belőle
 const ITT := ["sug_uborka", "sug_krem", "sug_para", "sug_vitrin"]
 const SZUNET_HELY := Rect2(458, 0, 22, 20)
 var jobb := false      # jobb kattintás volt

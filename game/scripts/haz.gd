@@ -799,7 +799,7 @@ func _pont_rajz(r: Rajz) -> void:
 		var z: float = _kam.zoom.x
 		var fo := _fodolog(d)
 		var q := kepernyo(Vector2(c.x, d.r.position.y + 2))
-		if fo:      # ez viszi tovább: meleg fény, fölötte lefelé mutató nyíl
+		if fo and Beall.tetlen > 7.0:      # ez viszi tovább: meleg fény, fölötte lefelé mutató nyíl
 			Jelzo.nyil(r, q, _t)
 		if (t < 16.0 and is_same(d, _legkozelebb())) if not Beall.eger else d.r.has_point(eg):
 			Jelzo.cimke(r, Vector2(q.x, q.y - (22.0 if fo else 12.0)), _mit(d))

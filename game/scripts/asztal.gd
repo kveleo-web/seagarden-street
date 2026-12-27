@@ -93,13 +93,13 @@ func _menet() -> void:
 	await setal(bluem, 96, 36)
 	await _app("as_on")
 	targy(206, 262, _elso, Rect2(188, 158, 62, 60), Vector2(222, 158))
-	targy(318, 382, _kabat, Rect2(326, 166, 44, 52), Vector2(350, 172))
-	targy(462, 520, _noveny, Rect2(466, 146, 44, 72), Vector2(490, 146))
+	diszlet(318, 382, _kabat, Rect2(326, 166, 44, 52), Vector2(350, 172))
+	diszlet(462, 520, _noveny, Rect2(466, 146, 44, 72), Vector2(490, 146))
 	targy(606, 716, _sajat, Rect2(608, 146, 100, 72), Vector2(D_X, 142))
 	helyek[-1].fo = true
 	targy(738, 800, _telefonos, Rect2(738, 72, 58, 140), Vector2(767, 90))
-	targy(856, 940, _gyumolcs, Rect2(884, 126, 44, 28), Vector2(906, 132), true)
-	targy(100, 156, func(): Beall.hang("kattan", -14.0, 0.7), Rect2(100, 152, 56, 46), Vector2(128, 162))
+	diszlet(856, 940, _gyumolcs, Rect2(884, 126, 44, 28), Vector2(906, 132), true)
+	diszlet(100, 156, func(): Beall.hang("kattan", -14.0, 0.7), Rect2(100, 152, 56, 46), Vector2(128, 162))
 	iranyit(bluem, 30, 936, 50)
 	sugo("sug_szobam")
 

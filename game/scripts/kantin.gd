@@ -74,25 +74,12 @@ func _kep(t: Texture2D, p: Vector2) -> Sprite2D:
 	add_child(s)
 	return s
 
-# megpiszkálható apróságok: lámpák, étlapok, poharak, tálak, fák
+# megpiszkálható apróság: a fák az ablakon túl
 var _level: Array = []
 var _piszka: Piszka
 const HATTER := "res://art/kantin/kantin_uj.png"
 func _apro() -> void:
 	_piszka = Piszka.uj(self)
-	for x in [36, 106, 246, 316]:
-		var l := Targy.uj(self, HATTER, Rect2(x - 10, 64, 21, 26), [[Rect2(x - 32, 64, 21, 26), Vector2(x - 10, 64)]], PackedVector2Array([Vector2(x - 1, 63), Vector2(x + 2, 63), Vector2(x + 2, 78), Vector2(x + 11, 87), Vector2(x + 11, 90), Vector2(x - 10, 90), Vector2(x - 10, 87), Vector2(x - 1, 78)]), 0)
-		_piszka.be(Rect2(x - 10, 76, 21, 13), func():
-			l.lok(4.0, 4.0)
-			Beall.hang("kattan", -16.0, 1.6), 3.0)
-	var poh := Targy.uj(self, HATTER, Rect2(450, 124, 25, 6), [[Rect2(450, 117, 25, 6), Vector2(450, 124)]], PackedVector2Array(), 0)
-	poh.alul_all = true
-	_piszka.be(Rect2(448, 121, 29, 11), func():
-		poh.lok(1.4, 26.0)
-		Beall.hang("ding", -18.0, 2.4))
-	_piszka.be(Rect2(373, 146, 36, 12), func():      # a tálakból gőz csap föl
-		Beall.hang("eso", -16.0, 1.4)
-		Mutatvany.szor(self, 0, 60, Rect2(375, 143, 32, 5), Vector2(-4, 4), Vector2(-26, -10), -4.0, 2.2, [Color(1, 0.96, 0.86, 0.6), Color(0.78, 0.86, 0.82, 0.5)], 999.0, 3.0), 2.0)
 	for a in [Rect2(18, 106, 44, 34), Rect2(84, 118, 30, 28), Rect2(174, 98, 44, 36), Rect2(304, 106, 40, 36)]:
 		_piszka.be(a, func():      # széllökés kint: levél szakad le a fáról
 			Beall.hang("eso", -9.0, 0.7)
@@ -300,7 +287,7 @@ func _szekek(asz: Sprite2D) -> void:
 func _jon() -> void:
 	_ember = figura("kollega_nagy", -24.0, 209.0)
 	_ember.reparent(_retegek)
-	await setal(_ember, 300.0, 74.0)
+	await setal(_ember, 300.0, 112.0)
 	_ember.flip_h = true
 	_elment = true
 
@@ -374,7 +361,7 @@ func _run() -> void:
 	_dal.play()
 	create_tween().tween_property(_dal, "volume_db", -9.0, 0.8)
 	_jon()
-	await var_(1.0)
+	await var_(0.3)
 	_figyel = true
 	_elviszi()
 	sugo("sug_falat")
@@ -386,7 +373,7 @@ func _run() -> void:
 				await get_tree().process_frame
 			_kert = false
 			# A beszélgetés nem veszhet el (Virág, 2026-12-27): aki előreszalad a kattintással, annál Bluem csak piszkálja az ételt.
-			if i < 1 or (not _fuleben and _hallva >= [0.0, 0.0, 0.2, 0.42, 0.64, 0.85][mini(i, 5)]):
+			if i < 1 or (not _fuleben and _hallva >= [0.0, 0.0, 0.08, 0.2, 0.36, 0.52][mini(i, 5)]):
 				break
 			for k in [1, 0, 1, 0]:
 				_bk(k)

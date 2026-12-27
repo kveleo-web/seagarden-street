@@ -113,10 +113,10 @@ func _peron() -> void:
 	for f in _varok:
 		f.z_index = 1
 	await setal(bluem, 70, 40)
-	targy(14, 62, _automata, Rect2(18, 146, 34, 64), Vector2(35, 160))
+	diszlet(14, 62, _automata, Rect2(18, 146, 34, 64), Vector2(35, 160))
 	targy(130, 206, _kijelzo, Rect2(112, 50, 112, 44), Vector2(168, 92))
-	targy(262, 322, _pad, Rect2(260, 174, 64, 36), Vector2(292, 180))
-	targy(412, 466, _menetrend, Rect2(418, 118, 46, 62), Vector2(441, 126))
+	diszlet(262, 322, _pad, Rect2(260, 174, 64, 36), Vector2(292, 180))
+	diszlet(412, 466, _menetrend, Rect2(418, 118, 46, 62), Vector2(441, 126))
 	iranyit(bluem, 16, 466, 50)
 	fuleles(bluem)
 	_allomasi = [tergi("zsongas", Vector2(18, 175), -9.0, 150.0, 0.9), tergi("zsongas", Vector2(151, 70), -15.0, 190.0, 1.6), tergi("varos_t", Vector2(470, 120), -8.0, 420.0)]
@@ -632,8 +632,8 @@ func _allomas() -> void:
 	await var_(0.8)
 	Beall.hang("ding", -12.0, 1.4)
 	await mond(null, "vo_s2" if _kesett else "vo_s1", {"hol": Vector2(240, 56), "auto": 2.0})
-	targy(186, 232, func(): _csengo = 0.6; Beall.hang("csippan", -16.0, 2.0), Rect2(190, 174, 42, 30), Vector2(212, 180))      # a bicikli másé
-	targy(84, 124, func(): Beall.hang("dobban", -12.0, 0.9), Rect2(84, 118, 40, 86), Vector2(104, 140))
+	diszlet(186, 232, func(): _csengo = 0.6; Beall.hang("csippan", -16.0, 2.0), Rect2(190, 174, 42, 30), Vector2(212, 180))      # a bicikli másé
+	diszlet(84, 124, func(): Beall.hang("dobban", -12.0, 0.9), Rect2(84, 118, 40, 86), Vector2(104, 140))
 	iranyit(bluem, 20, 292, 50)
 	sugo("sug_szobam")
 	await var_(1.5 if _kesett else 5.0)

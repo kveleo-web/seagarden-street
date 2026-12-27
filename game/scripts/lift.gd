@@ -215,20 +215,6 @@ var _gomb := {}
 var _para := 0.0
 func _apro() -> void:
 	_piszka = Piszka.uj(self)
-	for f in _emberek:
-		if f == _emberek[4]:
-			continue
-		_piszka.be(Rect2(f.position.x - 13, 164, 26, 62), func():
-			var x: float = f.position.x
-			var ir: float = signf(x - bluem.position.x)
-			f.flip_h = ir < 0.0
-			await setal(f, x + ir * 10.0, 22.0)
-			await var_(1.4)
-			await setal(f, x, 14.0), 4.5)
-	var lap := Targy.uj(self, "res://art/intermezzo/lift_bent.png", Rect2(62, 58, 40, 50), [[Rect2(62, 192, 40, 50), Vector2(62, 58)]], PackedVector2Array(), -9)
-	_piszka.be(Rect2(62, 54, 40, 54), func():
-		lap.lok(4.0, 6.0)
-		Beall.hang("betu", -8.0, 0.7), 2.0)
 	_piszka.be(Rect2(394, 98, 36, 62), func():
 		for i in 10:
 			if not _gomb.has(i):

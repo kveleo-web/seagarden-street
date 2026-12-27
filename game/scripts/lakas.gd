@@ -155,27 +155,27 @@ func _helyek() -> void:
 			targy(18, 44, _gep, Rect2(19, 177, 24, 17), Vector2(31, 172))
 			if Beall.patko:
 				targy(228, 246, _patko_szol, Rect2(227, 98, 20, 22), Vector2(237, 100))
-			targy(66, 82, _szekreny, Rect2(64, 152, 18, 88), Vector2(73, 160))
-			targy(148, 156, _kopog, Rect2(146, 100, 8, 60), Vector2(150, 140))
+			diszlet(66, 82, _szekreny, Rect2(64, 152, 18, 88), Vector2(73, 160))
+			diszlet(148, 156, _kopog, Rect2(146, 100, 8, 60), Vector2(150, 140))
 			targy(176, 214, _kanape, Rect2(158, 196, 60, 40), Vector2(200, 186))
-			targy(160, 174, _ablak, Rect2(168, 46, 46, 134), Vector2(190, 110))
+			diszlet(160, 174, _ablak, Rect2(168, 46, 46, 134), Vector2(190, 110))
 			targy(280, 296, _fuleset, Rect2(280, 186, 14, 18), Vector2(287, 184))      # a fogason, az ajtó mellett
 			helyek[-1]["mit"] = func(): return "fules_le" if _fules else "fules"
 			targy(302, 322, _bejarat, Rect2(296, 146, 30, 94), Vector2(311, 150))
 			targy(352, 370, _tea, Rect2(350, 184, 16, 16), Vector2(358, 180))
-			targy(384, 402, _huto_nyit, Rect2(386, 158, 17, 82), Vector2(394, 172))
-			targy(411, 432, _tukor, Rect2(413, 150, 20, 26), Vector2(422, 158))
+			diszlet(384, 402, _huto_nyit, Rect2(386, 158, 17, 82), Vector2(394, 172))
+			diszlet(411, 432, _tukor, Rect2(413, 150, 20, 26), Vector2(422, 158))
 			targy(450, 466, _zuhanyoz, Rect2(446, 142, 24, 90), Vector2(456, 150))
 		1:
 			hely(82, 92, _maszik.bind(0), false, false, Vector2(88, 84))
-			targy(16, 40, _fuzer_, Rect2(10, 38, 78, 14), Vector2(28, 54))
+			diszlet(16, 40, _fuzer_, Rect2(10, 38, 78, 14), Vector2(28, 54))
 		2:
 			hely(290, 298, _maszik.bind(0), false, false, Vector2(292, 84))
 			if _dob.is_empty() or _dob[0].nyit:
 				targy(308, 344, _lefekszik, Rect2(294, 104, 58, 24), Vector2(326, 98))
 				helyek[-1].fo = true
 			targy(364, 398, _konyv, Rect2(362, 60, 40, 66), Vector2(382, 66))
-			targy(350, 362, _allolampa, Rect2(348, 78, 16, 50), Vector2(356, 76))
+			diszlet(350, 362, _allolampa, Rect2(348, 78, 16, 50), Vector2(356, 76))
 
 # A lépcsőn is ő irányítja: fel, le vagy oldalt; megállhat és visszafordulhat.
 var _lepcso := -1            # 0: a kisszobáé, 1: a nagyszobáé

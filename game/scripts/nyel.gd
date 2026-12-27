@@ -84,7 +84,7 @@ func _draw() -> void:
 	Iras.rajzol(self, _sz, Vector2(x + 5, y + 4), Color(1.0, 0.91, 0.77, 0.2 * _a))
 	if n > 0:
 		Iras.rajzol(self, _sz.left(n), Vector2(x + 5, y + 4), Color(1.0, 0.91, 0.77, _a))
-	if _veg == 0:      # a gomb a mondat alatt; amíg tartja, benyomva
+	if _veg == 0 and (Beall.nyelt < 1 or _tart or _p > 0.5):      # a gomb a mondat alatt; amíg tartja, benyomva
 		var s := Beall.sugo("sug_nyel")
 		var w := Iras.sugo_szeles(s)
 		Iras.sugosor(self, s, clampf(p.x + w / 2.0, w + 8.0, 472.0), y + 24 + (1 if _tart else 0), _a * (0.7 if _tart else 1.0))

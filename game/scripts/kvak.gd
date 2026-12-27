@@ -74,6 +74,10 @@ func _init(n: String, kesik: float) -> void:
 	nev = n
 	_t = kesik
 
+# mindent elmondott, és Bluemnek sincs mit felelnie
+func vege() -> bool:
+	return opc.is_empty() and not EST[nev][_cs].has("v") and not EST[nev][_cs].has("kocka") and _i >= EST[nev][_cs].o.size()
+
 func lep(dt: float, latszik: bool) -> void:
 	if not el or not opc.is_empty():
 		ir = -1.0

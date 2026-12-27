@@ -43,7 +43,7 @@ static func flida(j: Jelenet) -> void:
 		elif n.d.x > -20.0:
 			n.d.x -= 74.0 * n.dt
 			n.minta(CICA[int(n.d.x / 5.0) % 2], Vector2(n.d.x, 203), {"a": Color("0a0c15")}, true), cica)
-	j.targy(28, 62, func(): await _nyul(j, func():
+	j.diszlet(28, 62, func(): await _nyul(j, func():
 		Beall.hang("lepes", -8.0, 0.6)
 		szor(j, 1, 46, Rect2(8, 84, 74, 60), Vector2(-12, 14), Vector2(6, 26), 16.0, 5.0, [Color("c25e36"), Color("a44228"), Color("e08a2a")], 206.0, 2.0)
 		cica.fut = true
@@ -108,7 +108,7 @@ static func flida(j: Jelenet) -> void:
 			for y in range(-int(x * 0.3) - 1, int(x * 0.3) + 2):
 				if (x + y) % 2 == 0 and x < 34.0 * (1.0 - n.d.i / 1.7) + 6.0:
 					n.p(137 - x, 194 + y, 1, 1, Color(1.0, 0.92, 0.66, 0.42 * (1.0 - x / 40.0))), bici)
-	j.targy(138, 162, func(): await _nyul(j, func():
+	j.diszlet(138, 162, func(): await _nyul(j, func():
 		bici.i = 0.0
 		Beall.hang("ding", -9.0, 1.9)
 		await j.var_(0.16)
@@ -121,7 +121,7 @@ static func flida(j: Jelenet) -> void:
 		for i in fenyek.size():
 			if n.d.i > 0.05 + i * 0.03 and n.d.i < 1.5 + i * 0.42 and not (n.d.i > 1.3 + i * 0.42 and fposmod(n.d.i, 0.12) < 0.06):
 				n.p(fenyek[i][0], fenyek[i][1], fenyek[i][2], fenyek[i][3], Color("161328")), utca)
-	j.targy(106, 125, func(): await _nyul(j, func():
+	j.diszlet(106, 125, func(): await _nyul(j, func():
 		Beall.hang("kattan", -4.0, 0.5)
 		utca.i = 0.0
 		j._neon.visible = false
@@ -207,7 +207,7 @@ static func ovi_kint(j: Jelenet) -> void:
 			n.p(q.x, q.y, 3, 1, c)
 			n.p(q.x - 2, q.y - [2, 0, -1][f], 2, 1, c)
 			n.p(q.x + 3, q.y - [2, 0, -1][f], 2, 1, c), v)
-	j.targy(22, 56, func(): await _nyul(j, func():
+	j.diszlet(22, 56, func(): await _nyul(j, func():
 		if v.i > 8.0:
 			v.i = 0.0
 		for i in 5:
@@ -230,7 +230,7 @@ static func ovi_kint(j: Jelenet) -> void:
 			if u > 0.9:
 				n.p(x + 6 + k, y - 1, 2, 3, Color("4e3440"))
 				n.p(x + 5 + k * 0.5, y + 2, 1, 7, Color("4e3440")), ab)
-	j.targy(318, 352, func(): await _nyul(j, func():
+	j.diszlet(318, 352, func(): await _nyul(j, func():
 		Beall.hang("kattan", -10.0, 1.3)
 		if ab.i > 5.5:
 			ab.i = 0.0), Rect2(306, 138, 66, 52), Vector2(338, 146))
@@ -308,13 +308,13 @@ static func ovi(j: Jelenet) -> void:
 			var r := 6.0 if i % 2 else 5.0
 			var q := Vector2(cos(a), sin(a)) * r
 			n.p(b.x + q.x - 1, b.y - b.h + q.y - 1, 3, 2, Color("dfe9e2")), l)
-	j.targy(322, 346, func(): await _nyul(j, func():
+	j.diszlet(322, 346, func(): await _nyul(j, func():
 		l.v = 118.0 if j.bluem.position.x < l.x + 4.0 else -96.0
 		l.vh = 90.0
 		Beall.hang("lepes", -4.0, 0.9)), Rect2(318, 231, 26, 26), Vector2(330, 236))
 	# építőkocka: a zöld lezuhan, aztán vissza lehet tenni
 	var z := Targy.uj(j, P, Rect2(357, 231, 12, 14), [[Rect2(378, 231, 12, 13), Vector2(357, 231)]], PackedVector2Array(), 3)
-	j.targy(350, 372, func(): await _nyul(j, func():
+	j.diszlet(350, 372, func(): await _nyul(j, func():
 		z.aktiv = true
 		var le := z.elt == Vector2.ZERO
 		var tw := z.create_tween()
@@ -343,7 +343,7 @@ static func ovi(j: Jelenet) -> void:
 		for q in 9:
 			var w: float = [1, 1, 3, 9, 13, 11, 7, 3, 1][q]
 			n.p(x - floorf(w / 2.0) + roundf(d * (8 - q) / 8.0), y - 9 + q, w, 1, c[(int(n.d.i * 20.0) + q) % 4] if q > 2 else Color("ecdeb8")), cs)
-	j.targy(400, 430, func(): await _nyul(j, func():
+	j.diszlet(400, 430, func(): await _nyul(j, func():
 		cs.i = 0.0
 		Beall.hang("harsanas", -20.0, 2.4)), Rect2(404, 132, 24, 22), Vector2(416, 137))
 	# a gurulós kacsa leugrik a polcról, és végigsétál a padlón
@@ -367,7 +367,7 @@ static func ovi(j: Jelenet) -> void:
 		else:
 			hol = Vector2(380.0 - (u - 0.5) * 19.0, 213.0 - absf(sin(u * 8.0)) * 2.0)
 		n.draw_texture(kt, hol.round()), k)
-	j.targy(384, 399, func(): await _nyul(j, func():
+	j.diszlet(384, 399, func(): await _nyul(j, func():
 		k.i = 0.0
 		for i in 3:
 			Beall.hang("csippan", -20.0, 0.45 + i * 0.03)
@@ -404,11 +404,11 @@ static func otthon(j: Jelenet, lk: ShaderMaterial) -> void:
 		for y in 66:
 			n.p(282 + lampa.elt.x * y / 66.0, 14 + y, 1, 1, Color("1d1922"))
 		lk.set_shader_parameter("feny", Vector2(282.0 + lampa.elt.x * 5.0, 150)))
-	j.targy(291, 299, func(): await _nyul(j, func():
+	j.diszlet(291, 299, func(): await _nyul(j, func():
 		lampa.lok(9.0, 2.6)
 		Beall.hang("kattan", -14.0, 0.7)), Rect2(256, 78, 54, 30), Vector2(268, 104))
 	var paprika := Targy.uj(j, P, Rect2(238, 73, 14, 50), [])
-	j.targy(238, 249, func(): await _nyul(j, func():
+	j.diszlet(238, 249, func(): await _nyul(j, func():
 		paprika.lok(6.0, 6.0)
 		Beall.hang("harsanas", -22.0, 1.8)), Rect2(236, 72, 18, 52), Vector2(245, 76))
 	# az óra: a mutatók visszafelé szaladnak, aztán minden megy tovább
@@ -434,7 +434,7 @@ static func otthon(j: Jelenet, lk: ShaderMaterial) -> void:
 			await j.var_(0.05 + absf(i - 7) * 0.03)), Rect2(292, 48, 28, 28), Vector2(306, 52))
 	# pirospaprika a polcon: felszáll, és Bluem tüsszent
 	var uveg := Targy.uj(j, P, Rect2(341, 103, 6, 12), [[Rect2(333, 96, 1, 1), Vector2(-9, -9)]])
-	j.targy(328, 346, func(): await _nyul(j, func():
+	j.diszlet(328, 346, func(): await _nyul(j, func():
 		uveg.lok(4.0, 16.0)
 		Beall.hang("kattan", -12.0, 1.7)
 		szor(j, 9, 40, Rect2(338, 100, 12, 6), Vector2(-16, 12), Vector2(-6, 14), 12.0, 3.2, [Color("e0303c"), Color("c23446"), Color("e08a2a")])
@@ -446,7 +446,7 @@ static func otthon(j: Jelenet, lk: ShaderMaterial) -> void:
 			tw.tween_property(j.bluem, "position:y", y, 0.12)
 			Beall.hang("betu", -4.0, 0.35)), Rect2(326, 98, 38, 20), Vector2(344, 101))
 	# szódásszifon a hűtő tetején
-	j.targy(400, 418, func(): await _nyul(j, func():
+	j.diszlet(400, 418, func(): await _nyul(j, func():
 		Beall.hang("eso", -6.0, 2.4)
 		for i in 5:
 			szor(j, 9, 12, Rect2(396, 109, 1, 1), Vector2(-86, -50), Vector2(-26, 4), 150.0, 1.1, [Color("c4e8dc"), Color("eef2ee"), Color("6cbcb8")], 229.0, 2.0)
@@ -476,7 +476,7 @@ static func plaza(j: Jelenet) -> void:
 		for x in 104:
 			var y := roundf(99.0 + 0.833 * x)
 			n.draw_texture_rect_region(plaza_kep, Rect2(x, y, 1, 206.0 - y), Rect2(x, y, 1, 206.0 - y)), lep)
-	j.targy(86, 116, func():
+	j.diszlet(86, 116, func():
 		await j.setal(j.bluem, 98, 60)
 		j.bluem.flip_h = true
 		var tw := j.create_tween()
@@ -539,7 +539,7 @@ static func plaza(j: Jelenet) -> void:
 	var h: Callable = func(): await _nyul(j, func():
 		ro.ir = signf(ro.x - j.bluem.position.x)
 		Beall.hang("csippan", -14.0, 1.5))
-	j.targy(-9, -8, h, Rect2(0, 0, 0, 0))
+	j.diszlet(-9, -8, h, Rect2(0, 0, 0, 0))
 	var bejegyzes: Dictionary = j.helyek[-1]
 	Rajz.uj(j, 0, func(_n: Rajz):      # a hely a robottal együtt mozog
 		bejegyzes.x0 = ro.x - 26.0
@@ -604,7 +604,7 @@ static func bolt(j: Jelenet) -> void:
 		if n.d.i < 2.4 and fposmod(n.d.i, 0.6) < 0.34:
 			n.p(74, 149, 4, 4, Color("ff6a62"))
 			n.p(75, 150, 2, 2, Color("fff0d0")), ka)
-	j.targy(62, 90, func(): await _nyul(j, func():
+	j.diszlet(62, 90, func(): await _nyul(j, func():
 		ka.i = 0.0
 		for i in 4:
 			Beall.hang("csippan", -9.0, 0.7)
@@ -630,7 +630,7 @@ static func bolt(j: Jelenet) -> void:
 				hol += roundf(smoothstep(1.6, 1.9, n.d.v) * 2.0)
 			n.draw_texture_rect_region(tex, Rect2(hol, 145, darab[i][1], 15), Rect2(darab[i][0], 145, darab[i][1], 15))
 			x += darab[i][1] + 4.33, po)
-	j.targy(304, 368, func(): await _nyul(j, func():
+	j.diszlet(304, 368, func(): await _nyul(j, func():
 		j.bluem.flip_h = false
 		po.cel = 1.0 - po.cel
 		for i in 7:

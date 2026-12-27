@@ -124,12 +124,12 @@ func _folyoso() -> void:
 	Beall.hang("ding", -12.0, 1.4)
 	_hallgat()
 	await mond(null, "hv_on", {"hol": Vector2(240, 56), "auto": 2.4})
-	targy(10, 40, _kave, Rect2(4, 120, 36, 78), Vector2(21, 134))
-	targy(64, 118, func(): await mond(null, "hv_a", {"hol": Vector2(92, 82), "auto": 2.0}), Rect2(52, 76, 76, 126), Vector2(90, 118))
+	diszlet(10, 40, _kave, Rect2(4, 120, 36, 78), Vector2(21, 134))
+	diszlet(64, 118, func(): await mond(null, "hv_a", {"hol": Vector2(92, 82), "auto": 2.0}), Rect2(52, 76, 76, 126), Vector2(90, 118))
 	targy(184, 236, _foglalt_fulke, Rect2(172, 76, 76, 126), Vector2(210, 118))
 	targy(304, 358, _be, Rect2(292, 76, 76, 126), Vector2(330, 118))
 	helyek[-1].fo = true
-	targy(372, 400, _noveny, Rect2(372, 160, 28, 46), Vector2(386, 170))
+	diszlet(372, 400, _noveny, Rect2(372, 160, 28, 46), Vector2(386, 170))
 	iranyit(bluem, 16, 466, 50)
 	sugo("sug_szobam")
 

@@ -62,7 +62,14 @@ func _ready() -> void:
 	_hangulat_be()
 	alkalmaz()
 
+# Útmutató (Virág, 2026-12-27: „túl szájbarágós”): egy sor egyszer jelenik meg, aztán csak annak, aki elakadt.
+var tetlen := 0.0      # mióta nem nyomott semmit
+var sugott := {}       # melyik sort látta már
+var cimkek := 0        # hány feliratos dolgot csinált meg; kettő után már tudja
+
 func _input(e: InputEvent) -> void:
+	if e.is_pressed() and not e.is_echo() or (e is InputEventJoypadMotion and abs(e.axis_value) > 0.5):
+		tetlen = 0.0
 	if e is InputEventJoypadButton or (e is InputEventJoypadMotion and abs(e.axis_value) > 0.5):
 		_eszkoz(true)
 	elif e is InputEventKey:
@@ -84,6 +91,7 @@ const KAR_KI := 0.3
 var _kar := {"balra": 0.0, "jobbra": 0.0, "fel": 0.0, "le": 0.0}
 
 func _process(_dt: float) -> void:
+	tetlen += _dt
 	var v := Vector2.ZERO
 	for d in Input.get_connected_joypads():
 		for t in [[JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y], [JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y]]:
