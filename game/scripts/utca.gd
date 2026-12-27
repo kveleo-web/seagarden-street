@@ -22,6 +22,7 @@ var _valaszt := -1
 var _val_kesz := false
 var _csepp: Array = []
 var _madar := 0.0
+var _tl := false
 
 func _ready() -> void:
 	super._ready()
@@ -64,6 +65,10 @@ func _process(dt: float) -> void:
 		q[0].volume_db = q[1] - 13.0 * k
 	var cel := clampf(bluem.position.x + (26.0 if not bluem.flip_h else -26.0), 240.0, 1680.0)
 	kamera.position = Vector2(roundf(lerpf(kamera.position.x, cel, minf(1.0, dt * 3.0))), 135)
+	var tl := _tancolna()
+	if tl != _tl and jatekos != null and not _foglalt:
+		_tl = tl
+		sugo("sug_esotanc" if tl else "sug_utca")
 	_kocsi(dt, k)
 	_villamos(dt, k)
 
@@ -83,6 +88,10 @@ func _unhandled_input(e: InputEvent) -> void:
 					_valaszt = i
 					_val_kesz = true
 		get_viewport().set_input_as_handled()
+		return
+	if _tancolna() and (e.is_action_pressed("fel") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and absf(vilag(e.position).x - LAMPA) < 40.0 and vilag(e.position).y > 186.0 and absf(vilag(e.position).x - bluem.position.x) > 11.0)):
+		get_viewport().set_input_as_handled()
+		_tanc()
 		return
 	var ra: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and Rect2(bluem.position - Vector2(11, 58), Vector2(22, 60)).has_point(vilag(e.position))
 	if (e.is_action_pressed("ok") and not (_vill.get("nyitva", false) and bluem.position.x > 1650.0)) or ra:
@@ -138,6 +147,18 @@ func _fut() -> void:
 	create_tween().tween_property(_z, "volume_db", -40.0, 1.0)
 	Beall.fulesben = _rajta      # úgy lép be a házba, ahogy az utcán jött
 	vege.emit()
+
+# A HASZNÁLT előtti lámpa alatt, amíg szól a dal (esotanc.gd)
+const LAMPA := 1029.0
+func _tancolna() -> bool:
+	return jatekos != null and not _foglalt and _rajta and absf(bluem.position.x - LAMPA) < 34.0
+func _tanc() -> void:
+	_foglalt = true
+	allj(bluem)
+	sugo("sug_tancol")
+	await Esotanc.fut(self, bluem, _z)
+	_foglalt = false
+	sugo("sug_utca")
 
 func _fejh(r: Rajz, x: float, y: float, i: int) -> void:      # fejhallgató kicsit oldalról: párnázott pánt, ovális kagylók
 	var s := Color(SZIN[i])

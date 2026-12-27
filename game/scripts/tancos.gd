@@ -207,6 +207,8 @@ static func kep(p: Dictionary, a: Dictionary) -> Image:
 	if p.hf > 0.05:
 		hatul = false
 	_fej(im, q, a, 1.0 if fx >= 0.0 else -1.0, absf(fx), hatul, bor)
+	if a.has("fules"):
+		_fejhallgato(im, q, a, absf(fx), 1.0 if fx >= 0.0 else -1.0)
 	if szem > 0.75:      # szemből és hátulról mindkét kar a törzs mellett lóg
 		kar.call(mogott, false)
 	kar.call(elol, false)
@@ -264,6 +266,20 @@ static func _fej(im: Image, q: Dictionary, a: Dictionary, ir: float, sz: float, 
 		_tag(im, hat + fel * 3.2, hat + fel * 3.8 - elo * 0.8, 4.8, 4.4, haj)
 	elif a.haj == "copf" and not szembol:
 		im.set_pixelv(Vector2i((hat + fel * 1.5).round()).clamp(Vector2i.ZERO, Vector2i(M - 1, M - 1)), Color("dc5660"))
+
+# Bluem nagy fejhallgatója: pánt a haj fölött, kagyló a fülön (esotanc.gd)
+static func _fejhallgato(im: Image, q: Dictionary, a: Dictionary, sz: float, ir: float) -> void:
+	var s := [Color(a.fules[0]), Color(a.fules[1]), Color(a.fules[1]).lightened(0.25)]
+	var fel: Vector2 = (q.fej - q.nyak).normalized()
+	var elo := Vector2(-fel.y, fel.x) * ir
+	var r: float = a.fej
+	for i in 9:
+		var w := lerpf(-1.25, 1.25, i / 8.0) if sz < 0.4 else lerpf(-0.1, 0.75, i / 8.0)
+		var c: Vector2 = (q.fej + fel * cos(w) * (r + 0.6) + elo * sin(w) * (r + 0.6) * (-1.0 if sz >= 0.4 else 1.0)).round()
+		im.set_pixelv(Vector2i(c).clamp(Vector2i.ZERO, Vector2i(M - 1, M - 1)), s[0])
+	for o in ([-1.0, 1.0] if sz < 0.4 else [0.0]):
+		var f: Vector2 = q.fej + (elo * o * r * 0.95 if sz < 0.4 else -elo * r * 0.15)
+		_tag(im, f + fel * 0.9, f - fel * 1.3, 2.4 if sz < 0.4 else 3.6, 2.2 if sz < 0.4 else 3.2, s)
 
 # --- koreográfia: [idő, eltérés az alappóztól] ---
 static func _teljes(d: Dictionary) -> Dictionary:

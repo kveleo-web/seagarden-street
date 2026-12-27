@@ -74,6 +74,7 @@ func _bent() -> void:
 	_mogott.clear()
 	_lift_bent = true
 	hatter(load("res://art/intermezzo/lift_bent.png"))
+	Villodzas.iroda(self, [Rect2(288, 12, 92, 10)])
 	Rajz.uj(self, -9, _fal_rajz)
 	for a in [["kollega_de", 34, 281, false], ["elado", 128, 279, false], ["ovono", 208, 280, true], ["vevo_a", 344, 280, true], ["neni", 452, 283, true]]:
 		var f := figura(a[0] + "_kozel", a[1], a[2], a[3])

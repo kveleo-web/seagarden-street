@@ -41,6 +41,9 @@ func _epit() -> void:
 			if not OS.has_feature("web"):
 				_tetelek.append("kilepes")
 			_y0 = 204
+			if Beall.van_allas():
+				_tetelek.push_front("tovabbi")
+				_y0 = 188
 		"fejezetek":
 			_tetelek = ["fejezet1", "fejezet2", "haz", "fejezet3", "vonat", "hazateres", "asztal", "hivas", "lakas", "vissza"]
 			_y0 = 100
@@ -136,6 +139,9 @@ func _allit(d: int) -> void:
 func _valaszt() -> void:
 	_hang()
 	match _tetelek[_val]:
+		"tovabbi":
+			honnan = 0
+			inditas.emit()
 		"inditas":
 			honnan = 1
 			jelenet = 0

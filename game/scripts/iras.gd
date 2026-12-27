@@ -63,8 +63,11 @@ static func sugo_szeles(s: String) -> int:
 		var g := _gombok(r)
 		for k in g[0]:
 			w += 11 if k is int else szeles(k) + 8
-		w += (3 if not g[0].is_empty() else 0) + szeles(g[1]) + 12
+		w += (3 if not g[0].is_empty() else 0) + _szo(g[1]) + 12
 	return w - 12
+
+static func _szo(t: String) -> int:
+	return 11 if Ikonok.nev(t) != "" else szeles(t)
 
 static func sugosor(ci: CanvasItem, s: String, jobb: float, y: float, a: float) -> void:
 	var x := jobb - sugo_szeles(s)
@@ -95,7 +98,11 @@ static func sugosor(ci: CanvasItem, s: String, jobb: float, y: float, a: float) 
 			x += w + 2
 		if not g[0].is_empty():
 			x += 3
-		for d in [Vector2(-1, 0), Vector2(1, 0), Vector2(0, -1), Vector2(0, 1)]:      # vékony sötét perem: homokon, füvön is olvasható
-			rajzol(ci, g[1], Vector2(x, y) + d, ar)
-		rajzol(ci, g[1], Vector2(x, y), c, 1, ar)
-		x += szeles(g[1]) + 12
+		var ik := Ikonok.nev(g[1]) if not g[0].is_empty() else ""
+		if ik != "":
+			Ikonok.rajzol(ci, ik, Vector2(x, y), c, ar)
+		else:
+			for d in [Vector2(-1, 0), Vector2(1, 0), Vector2(0, -1), Vector2(0, 1)]:      # vékony sötét perem: homokon, füvön is olvasható
+				rajzol(ci, g[1], Vector2(x, y) + d, ar)
+			rajzol(ci, g[1], Vector2(x, y), c, 1, ar)
+		x += _szo(g[1]) + 12

@@ -25,6 +25,8 @@ var teljes := false
 var hangulat := 1
 const NYOMAS := [0.35, 1.0, 2.0, 2.7]
 var rajz := PackedByteArray()   # amit a játékos az otthoni gépen rajzolt (56×32 szín), a vége-képen visszajön
+var rajza := 0         # a gyerekkori rajza: 1 megmutatta a vendégeknek (a szülei falán lóg), 2 megtartotta (a sajátján) (gep.gd)
+var kiallt := false    # megmondta, hogy nem Zsolti rontotta el (asztal.gd); este derül ki, mi lett belőle (lakas.gd)
 var patko := false      # a pusztán szerezte; otthon ott van a falán
 var nyelt := 0         # hány mondatot nyelt le (nyel.gd): minden következő nehezebb
 var otthon := ""       # mit felelt a konyhában a Pusztafahrtra: "csend" vagy "nem"; anyu a nyaralóban ezt használja (Virág, 2026-12-27)
@@ -65,6 +67,9 @@ func _ready() -> void:
 		if not ResourceLoader.exists("res://hang/%s.wav" % n):      # még nincs felvéve
 			continue
 		_hangok[n] = load("res://hang/%s.wav" % n)
+	for f in ResourceLoader.list_directory("res://hang"):      # minden kimondott mondat, ami fel van véve; kézi lista nem kell hozzá
+		if f.begins_with("sz_") and f.ends_with(".wav") and not _hangok.has(f.get_basename()):
+			_hangok[f.get_basename()] = load("res://hang/" + f)
 	for n in FOSZLANY:
 		_hangok[n] = load("res://hang/%s.ogg" % n)
 	for i in 6:
@@ -192,6 +197,39 @@ func _betolt() -> void:
 	vett = c.get_value("b", "vett", vett)
 	allat = c.get_value("b", "allat", allat)
 	kantin_kor = c.get_value("b", "kantin_kor", kantin_kor)
+
+# Hol tart a játék, és mit döntött eddig: minden jelenet elején elmenti, a címképről folytatható.
+const ALLAS := "user://allas.cfg"
+var DONTES := {"rajz": PackedByteArray(), "rajza": 0, "kiallt": false, "patko": false, "nyelt": 0, "otthon": "", "itelet": false, "jart": {}, "kati": 0, "illat": 0, "allat": true, "vett": []}
+func uj_jatek() -> void:
+	for k in DONTES:
+		var v = DONTES[k]
+		set(k, v.duplicate() if v is Array or v is Dictionary or v is PackedByteArray else v)
+
+func allas_ki(hol: String, ut: Dictionary) -> void:
+	var c := ConfigFile.new()
+	c.set_value("a", "hol", hol)
+	c.set_value("a", "ut", ut)
+	c.set_value("a", "fules", fules)
+	for k in DONTES:
+		c.set_value("d", k, get(k))
+	c.save(ALLAS)
+
+func van_allas() -> bool:
+	return FileAccess.file_exists(ALLAS)
+
+func allas_be() -> Dictionary:
+	var c := ConfigFile.new()
+	if c.load(ALLAS) != OK:
+		return {}
+	for k in DONTES:
+		set(k, c.get_value("d", k, DONTES[k]))
+	fules = c.get_value("a", "fules", fules)
+	return {"hol": c.get_value("a", "hol", "auto"), "ut": c.get_value("a", "ut", {})}
+
+func allas_torol() -> void:
+	if van_allas():
+		DirAccess.remove_absolute(ALLAS)
 
 func ment() -> void:
 	var c := ConfigFile.new()

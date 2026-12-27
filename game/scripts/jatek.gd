@@ -51,12 +51,13 @@ void fragment() {
 			_fut = true
 			_menu.visible = false
 			if p[0] == "tanc":
-				await _tanc()
+				await _innentol("level")
 				get_tree().reload_current_scene()
 				return
 			if p[0] in ["kozjatek", "masodik"]:
 				if p[0] == "kozjatek":
 					await _kozjatek()
+				await _lepes("nemet")
 				await _nyaralo()
 				get_tree().reload_current_scene()
 				return
@@ -146,46 +147,79 @@ func _indit() -> void:
 	await _sotetit(0.6)
 	_cim.queue_free()
 	await _hangsor()
-	match _menu.honnan:      # fejezetválasztó a címképen
-		2:
+	_ment = true
+	if _menu.honnan == 0:      # ott folytatja, ahol abbahagyta
+		var allas := Beall.allas_be()
+		_ut = allas.get("ut", {})
+		await _innentol(allas.get("hol", "auto"))
+	elif _menu.honnan == 1:
+		Beall.uj_jatek()
+		_ut = {}
+		await _fejezet()
+	elif _menu.honnan == 3:
+		await _innentol(["level", "ora", "vendeg", "gep", "tabor", "szolo", "pc"][_menu.jelenet])
+	else:
+		await _innentol({2: "nemet", 4: "haz", 5: "hazateres", 6: "asztal", 7: "vonat", 8: "hivas", 9: "utca"}[_menu.honnan])
+	Beall.allas_torol()
+	_vege()
+
+# A játék sorrendje. Minden állomásnál ment, onnan folytatható (Beall.allas_ki).
+const SORREND := ["auto", "flida", "ovi_kint", "ovi", "otthon", "jelen", "bolt", "lift", "nemet", "nyaralo", "haz", "level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "evek", "vonat", "hazateres", "asztal", "hivas", "utca", "lepcsohaz", "lakas"]
+var _ment := false
+var _ut := {}      # amit az első fejezet jelenetei egymásnak továbbadnak
+func _allomas(nev: String) -> void:
+	if _ment:
+		Beall.allas_ki(nev, _ut)
+
+func _innentol(nev: String) -> void:
+	var i := maxi(0, SORREND.find(nev))
+	while i < SORREND.size():
+		_allomas(SORREND[i])
+		await _lepes(SORREND[i])
+		i += 2 if SORREND[i] == "level" else 1      # a levélből az óra elsötétülés nélkül nyílik
+
+func _lepes(nev: String) -> void:
+	match nev:
+		"flida":
+			_ut.szavak = await _jelenet(_uj("flida"))
+		"ovi_kint":
+			_ut.koszont = await _jelenet(_uj("ovi_kint"))
+		"ovi":
+			var o = _uj("ovi")
+			o.szavak = _ut.get("szavak", [])
+			_ut.ovi = await _jelenet(o)
+		"otthon":
+			var h = _uj("otthon")
+			h.szavak = _ut.get("szavak", [])
+			h.koszont = _ut.get("koszont", true)
+			h.szenya = _ut.get("szenya", false)
+			h.csendes = _ut.get("ovi") == "jo"
+			var e = await _jelenet(h)
+			_ut.feloldas = 1 if _ut.get("ovi") == "jo" else (2 if e == "jo" else 3)
+		"jelen":
+			var j = _uj("jelen")
+			j.feloldas = _ut.get("feloldas", 1)
+			_ut.bolt = await _jelenet(j)
+		"bolt":
+			if _ut.get("bolt", true):
+				var b = _uj("bolt")
+				b.feloldas = _ut.get("feloldas", 1)
+				await _jelenet(b)
+		"lift":
+			await _kozjatek()
+		"nemet":
+			Tuske.van = false
+			await _jelenet(_uj("nemet"))
+		"nyaralo":
 			await _nyaralo()
-			await _jelenet(_uj("haz"))
-			await _tanc()
-			_vege()
-		4:
-			await _jelenet(_uj("haz"))
-			await _tanc()
-			_vege()
-		8:
-			await _jelenet(_uj("hivas"))
-			await _este()
-			_vege()
-		9:
-			await _este()
-			_vege()
-		7:
-			await _jelenet(_uj("vonat"))
-			await _jelenet(_uj("hazateres"))
-			await _jelenet(_uj("asztal"))
-			await _jelenet(_uj("hivas"))
-			await _este()
-			_vege()
-		6:
-			await _jelenet(_uj("asztal"))
-			await _jelenet(_uj("hivas"))
-			await _este()
-			_vege()
-		5:
-			await _jelenet(_uj("hazateres"))
-			await _jelenet(_uj("asztal"))
-			await _jelenet(_uj("hivas"))
-			await _este()
-			_vege()
-		3:
-			await _tanc(_menu.jelenet)
-			_vege()
+		"level":
+			await _level()
+		"evek":
+			var ev = _uj("ora")
+			ev.evek = true
+			await _jelenet(ev)
 		_:
-			await _fejezet()
+			await _jelenet(_uj(nev))
 
 # Időfelirat a jelenet elején: a jelenben mindig ugyanaz a hétfő. Ahol nem tudni, mikor vagyunk, ott nincs (a tábornál szándékosan).
 const MIKOR := {"kantin": "hetfo", "auto": "1988", "ovi_kint": "masnap", "jelen": "hetfo", "nemet": "hetfo", "nyaralo": "nyar", "haz": "pentek", "level": "hetfo", "asztal": "hetfo", "hivas": "hetfo", "lepcsohaz": "hetfo"}
@@ -245,35 +279,10 @@ func _fejezet() -> void:
 	k.queue_free()
 	await hatul.vege
 	await _sotetit(0.3)
-	var szenya: bool = not hatul.evett
+	_ut.szenya = not hatul.evett
 	hatul.queue_free()
 	Beall.csend()
-	await _jelenet(_uj("auto"))
-	var szavak: Array = await _jelenet(_uj("flida"))
-	var feloldas := 1
-	var koszont: bool = await _jelenet(_uj("ovi_kint"))
-	var o = _uj("ovi")
-	o.szavak = szavak
-	var ovi = await _jelenet(o)
-	var h = _uj("otthon")
-	h.szavak = szavak
-	h.koszont = koszont
-	h.szenya = szenya
-	h.csendes = ovi == "jo"
-	var otthon = await _jelenet(h)
-	if ovi != "jo":
-		feloldas = 2 if otthon == "jo" else 3
-	var j = _uj("jelen")
-	j.feloldas = feloldas
-	if await _jelenet(j):
-		var b = _uj("bolt")
-		b.feloldas = feloldas
-		await _jelenet(b)
-	await _kozjatek()
-	await _nyaralo()
-	await _jelenet(_uj("haz"))
-	await _tanc()
-	_vege()
+	await _innentol("auto")
 
 # 1987: lift, halasbódé, folyosó
 func _kozjatek() -> void:
@@ -295,8 +304,6 @@ func _kozjatek() -> void:
 
 # 2. fejezet: német telefon a folyosón -> nyaraló, anyu kérdése -> póni, fogat vagy marad -> a hívás a jelenben
 func _nyaralo() -> void:
-	Tuske.van = false
-	await _jelenet(_uj("nemet"))
 	var hova: String = await _jelenet(_uj("nyaralo"))
 	if hova != "marad":
 		var p = _uj("puszta")
@@ -306,47 +313,21 @@ func _nyaralo() -> void:
 	n.vissza = true
 	await _jelenet(n)
 
-# 3. fejezet: a levél -> az óra -> a fiús ház -> az otthoni gép -> a tábori mozi -> a szóló -> a betárcsázós gép (docs/fejezetek/05-tancora.md)
-func _tanc(innen := 0) -> void:
-	if innen == 0:
-		var l = _uj("level")
-		_szin.add_child(l)
-		_idofelirat(l)
-		await _vilagosit(0.9)
-		await l.vege
-		# a kollégák feje átér a következő jelenetbe, elsötétülés nélkül
-		var o = _uj("ora")
-		_szin.add_child(o)
-		l.queue_free()
-		await o.vege
-		await _sotetit(0.3)
-		Beall.csend()
-		o.queue_free()
-	elif innen == 1:
-		await _jelenet(_uj("ora"))
-	if innen <= 2:
-		await _jelenet(_uj("vendeg"))
-	if innen <= 3:
-		await _jelenet(_uj("gep"))
-	if innen <= 4:
-		await _jelenet(_uj("tabor"))
-	if innen <= 5:
-		await _jelenet(_uj("szolo"))
-	await _jelenet(_uj("pc"))
-	var ev = _uj("ora")
-	ev.evek = true
-	await _jelenet(ev)
-	await _jelenet(_uj("vonat"))
-	await _jelenet(_uj("hazateres"))
-	await _jelenet(_uj("asztal"))
-	await _jelenet(_uj("hivas"))
-	await _este()
-
-# hétfő este: a gangos ház udvarán át haza
-func _este() -> void:
-	await _jelenet(_uj("utca"))      # gyalog a villamosig: nincs autója
-	await _jelenet(_uj("lepcsohaz"))
-	await _jelenet(_uj("lakas"))
+# A levél és az óra: a kollégák feje átér a következő jelenetbe, elsötétülés nélkül (docs/fejezetek/05-tancora.md)
+func _level() -> void:
+	var l = _uj("level")
+	_szin.add_child(l)
+	_idofelirat(l)
+	await _vilagosit(0.9)
+	await l.vege
+	_allomas("ora")
+	var o = _uj("ora")
+	_szin.add_child(o)
+	l.queue_free()
+	await o.vege
+	await _sotetit(0.3)
+	Beall.csend()
+	o.queue_free()
 
 func _uj(nev: String) -> Node:
 	var n := Node2D.new()

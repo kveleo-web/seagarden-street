@@ -456,7 +456,7 @@ func allj(f: AnimatedSprite2D) -> void:
 # A feje fölötti pont képernyő-koordinátában (kamerával is).
 var valasz_x := 14.0      # a választék bal széle
 func fej(f: Node2D) -> Vector2:
-	var v := get_viewport().get_canvas_transform() * (f.position + Vector2(0, -float(f.get_meta("mag"))))
+	var v := get_viewport().get_canvas_transform() * (f.position + Vector2(0, -float(f.get_meta("mag", 0.0))))
 	return v + Vector2(f.get_meta("buborek_x", 0.0), -3)   # oldalra tolható, hogy ne takarja a másikat
 
 # Közelítés minőségromlás nélkül (Virág, 2026-12-27): a kamera csak egész nagyításra ugrik, így minden képpont egyforma marad;

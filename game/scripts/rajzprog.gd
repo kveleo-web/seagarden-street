@@ -3,6 +3,31 @@ extends Node2D
 # A „tekenen” lemez: kezdetleges rajzprogram, 56×32 nagy pont, nyolc szín. A nyilak a kurzort viszik, a Space húzza a vonalat;
 # a vászon alatt a színek vannak. Egérrel közvetlenül lehet rajzolni.
 
+# A kész rajz képként, bekeretezve; fele akkorában is megmaradnak a vonalai (hazateres.gd, lakas.gd).
+static var _keptar := {}
+static func falra(r: CanvasItem, p: Vector2, fel := false) -> void:
+	if Beall.rajz.size() != W * H:
+		return
+	var o := 2 if fel else 1
+	var k := [o, hash(Beall.rajz)]
+	if not _keptar.has(k):
+		var im := Image.create(W / o, H / o, false, Image.FORMAT_RGBA8)
+		var hat: int = Beall.rajz[0]
+		for y in H / o:
+			for x in W / o:
+				var c: int = Beall.rajz[y * o * W + x * o]
+				for q in o * o:
+					var d: int = Beall.rajz[(y * o + q / o) * W + x * o + q % o]
+					if d != hat:
+						c = d
+				im.set_pixel(x, y, SZINEK[c])
+		_keptar[k] = ImageTexture.create_from_image(im)
+	var m := Vector2(W / o, H / o)
+	r.draw_rect(Rect2(p + Vector2(1, 1), m + Vector2(4, 4)), Color(0.03, 0.03, 0.06, 0.4))
+	r.draw_rect(Rect2(p, m + Vector2(4, 4)), Color("6e4a30"))
+	r.draw_rect(Rect2(p, Vector2(m.x + 4, 1)), Color("9a6a42"))
+	r.draw_texture(_keptar[k], p + Vector2(2, 2))
+
 const W := 56
 const H := 32
 const SZINEK := [Color("16122c"), Color("eef2ee"), Color("e0303c"), Color("f6b85a"), Color("62a052"), Color("4aa4aa"), Color("4c7490"), Color("c85690"), Color("a46c3e")]

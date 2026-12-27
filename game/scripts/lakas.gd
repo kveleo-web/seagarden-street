@@ -111,7 +111,20 @@ func _ulo(nev: String, x: float, talp: float, bal: bool) -> Sprite2D:
 	add_child(s)
 	return s
 
+# Zsolti este ír, ha Bluem délután kiállt érte (asztal.gd). Ha nem, este csend van.
+func _zsolti() -> void:
+	await get_tree().create_timer(14.0, false).timeout
+	while jatekos == null or _foglalt:
+		await get_tree().process_frame
+	Beall.hang("ertesites", -10.0)
+	await var_(0.7)
+	for k in ["la_zs1", "la_zs2"]:
+		await mond(null, k, {"tabla": true, "hol": Vector2(240, 44), "auto": 2.4, "vazlat": false})
+	Beall.kiallt = false
+
 func _futas() -> void:
+	if Beall.kiallt:
+		_zsolti()
 	_ajto = 1.0
 	bluem = figura("felnott", 311, 238)
 	bluem.z_index = 2
@@ -155,6 +168,8 @@ func _helyek() -> void:
 			targy(18, 44, _gep, Rect2(19, 177, 24, 17), Vector2(31, 172))
 			if Beall.patko:
 				targy(228, 246, _patko_szol, Rect2(227, 98, 20, 22), Vector2(237, 100))
+			if Beall.rajza == 2:
+				targy(228, 246, _rajzat, Rect2(229, 64, 60, 36), Vector2(259, 78))
 			diszlet(66, 82, _szekreny, Rect2(64, 152, 18, 88), Vector2(73, 160))
 			diszlet(148, 156, _kopog, Rect2(146, 100, 8, 60), Vector2(150, 140))
 			targy(176, 214, _kanape, Rect2(158, 196, 60, 40), Vector2(200, 186))
@@ -568,7 +583,29 @@ func _patko_szol() -> void:
 		await get_tree().create_timer(0.24 if i % 3 == 2 else 0.12, false).timeout
 		Beall.hang("lepes", -10.0 - i * 1.6, [0.62, 0.7, 0.56][i % 3])
 
+# A rajz, amit gyerekként nem adott oda. Ha megáll előtte, megszólal a régi lemez dallama, és egy darabig jó ott lenni.
+var _rajzt := 99.0
+func _rajzat() -> void:
+	bluem.flip_h = false
+	_rajzt = 0.0
+	for i in 16:
+		var n: int = [0, 4, 7, 4, 9, 7, 4, 2, 0, 4, 7, 12, 11, 7, 9, 12][i]
+		Beall.hang("ding", -18.0, 0.6 * pow(2.0, n / 12.0))
+		await get_tree().create_timer(0.24, false).timeout
+	await var_(0.8)
+
 func _emlekek(r: Rajz) -> void:
+	if Beall.rajza == 2:
+		_rajzt += r.dt
+		var e := minf(1.0, _rajzt / 1.5) * clampf((14.0 - _rajzt) / 6.0, 0.0, 1.0)
+		if e > 0.0:
+			Ragyogas.fenyfolt(r, Vector2(259, 82), 130, 96, Color(1.0, 0.84, 0.56, 0.42 * e))
+			Ragyogas.fenyfolt(r, bluem.position + Vector2(0, -34), 90, 110, Color(1.0, 0.84, 0.56, 0.4 * e))
+		RajzProg.falra(r, Vector2(229, 64))
+		if e > 0.0:
+			for i in 5:
+				var u := fposmod(_rajzt * 0.5 + i * 0.37, 1.0)
+				Ragyogas.csillan(r, Vector2(236 + (i * 23) % 52, 98 - u * 40.0), u, Color(1.0, 0.96, 0.8, 0.9 * e))
 	if Beall.patko:
 		_patko_t += r.dt
 		var b := roundf(sin(_patko_t * 14.0) * 2.0 * maxf(0.0, 1.0 - _patko_t))

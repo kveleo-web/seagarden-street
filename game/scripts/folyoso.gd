@@ -8,6 +8,7 @@ var bluem: AnimatedSprite2D
 func _ready() -> void:
 	super._ready()
 	hatter(load("res://art/intermezzo/folyoso.png"))
+	Villodzas.iroda(self, [Rect2(45, 52, 62, 4), Rect2(285, 52, 62, 4)])
 	Leng.fenyek(self, load("res://art/intermezzo/folyoso.png"), Rect2i(140, 95, 136, 66))
 	Ablak.uj(self, [Rect2(217, 96, 29, 64), Rect2(253, 96, 24, 64)], [{"mi": "lufi", "ido": 11.0, "x": 226.0}], -9, 1.5)
 	add_child(Hatas.uj("zapor", [Rect2(140, 95, 60, 66), Rect2(216, 95, 60, 66)], 16, [Color(0.75, 0.83, 0.92, 0.32), Color(0.85, 0.9, 0.97, 0.22)]))

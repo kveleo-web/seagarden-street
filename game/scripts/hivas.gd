@@ -73,6 +73,7 @@ signal _elfogadta
 func _ready() -> void:
 	super._ready()
 	_hatter_ = hatter(KEP, 1, -10)
+	Villodzas.iroda(self, [Rect2(64, 23, 52, 2), Rect2(412, 23, 52, 2)], -9)
 	_hatter_.region_enabled = true
 	Rajz.uj(self, -8, _hatul)
 	Rajz.uj(self, 3, _elol)

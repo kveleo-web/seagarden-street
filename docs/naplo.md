@@ -2,6 +2,24 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27: asztali hangok, három új döntés és öröm, mentés, ikonok, sötét mód
+
+**Mit**
+- A lakásbeli asztal négy hangja (nagyi, papa, apu, anyu) megszólal. A `beall.gd` minden `sz_*.wav` fájlt magától betölt, nincs többé kézi lista.
+- **Rajz** (`gep.gd`): vendégek jönnek, Bluem megmutatja vagy megtartja. Megmutatva a szülei falán lóg, megtartva a sajátján, és ha megáll előtte, megszólal a régi lemez dallama.
+- **Zsolti** (`asztal.gd` → `lakas.gd`): kiáll érte vagy nem. Ha igen, este üzenetet kap tőle. Ha nem, csend van.
+- **Tánc az esőben** (`esotanc.gd`, a HASZNÁLT előtti lámpánál, fülhallgatóval): minden iránynak saját mozdulata van, a sötét ablakok sorra kigyulladnak. Nincs pont.
+- **Mentés:** minden jelenet elején (`Beall.allas_ki`), a döntésekkel együtt; a címképen „Folytatás”. A jelenetek sorrendje egyetlen lista (`jatek.gd`, `SORREND`). Új játéknál a régi döntések törlődnek.
+- **Ikonok** a súgósorok szavai helyett (`ikonok.gd`); szó csak ott maradt, ahol nincs egyértelmű kép.
+- **Koromsötét:** a sarkokból és a homályos részekből kúszik be, a lámpák, ablakok és Bluem körül megmarad a szín. A háromszögek helyett szivárgó neonköd. A szemcsés szétesés Virágnak tetszik, marad.
+- **Emlékek:** alig látható képernyőcsíkozás és ritka rebbenés (`levego.gd`, `EMLEK`). **Iroda:** hibás fénycsövek a folyosón, a liftben, az asztaloknál és a hívásnál (`Villodzas.iroda`), és bántóbb, de mosolygós mondatok.
+
+**Miért:** Virág: „kevés az igazi döntés”, „kevés az öröm”, „az oxenfree-jellegű háromszögek ne legyenek”, „ne az egész sötétedjen be”, „minimál crt-csíkozás”, „kis ikonok lennének”.
+
+**Nyom:** `rajza`, `kiallt` és a többi döntés: `beall.gd`, `DONTES`.
+
+**Ellenőrzés:** a teljes lánc végigfut elejétől és mentésből is, mind a két döntés mindkét ága lefut, 92 fájl betölt, böngészőben hiba nélkül indul. Füllel senki nem hallgatta végig.
+
 ## 2026-12-27: Fülhallgató, magasfeszültség, anyu körüli zaj, lélegző figurák
 
 **Mit:**

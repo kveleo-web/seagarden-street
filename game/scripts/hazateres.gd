@@ -595,6 +595,8 @@ func _kacat_rajz(r: Rajz) -> void:
 		r.draw_texture_rect_region(_haz.texture, Rect2(98, 136, 22, 15), Rect2(578, 152, 22, 15))
 		for x in 22:
 			r.draw_texture_rect_region(_haz.texture, Rect2(98 + x, 134 + int(x * 0.24), 1, 15), Rect2(578 + x, 136, 1, 15))
+	if Beall.rajza == 1:      # amit a vendégeknek megmutatott, azóta itt lóg
+		RajzProg.falra(r, Vector2(125, 131), true)
 	# a samli a tévé előtt
 	r.p(_samlix() - 6, 178, 14, 2, Color("9a6a42"))
 	r.p(_samlix() - 6, 180, 14, 1, Color("5a3a26"))

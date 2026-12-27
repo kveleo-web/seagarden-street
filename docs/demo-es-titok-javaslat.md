@@ -25,7 +25,5 @@ Alapja Virág mondata: nagypapának és apunak is volt titkos, igazán világos,
 
 ## Kiadás előtt
 
-- a felismerhető kollégák részletei, Ingrid, Heidi, Ute és Uwe neve;
-- a feltöltött dalok és a hangok felhasználási joga;
 - öt idegen játékos, szó nélkül figyelve: hol állnak meg;
 - hang, valódi fülhallgatóval végighallgatva.

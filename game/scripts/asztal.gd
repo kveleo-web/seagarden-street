@@ -46,6 +46,7 @@ func _ready() -> void:
 	Rajz.uj(self, 4, _elol_rajz)
 	Rajz.uj(ui, 5, _ui_rajz)
 	_kollega = Sprite2D.new()
+	Villodzas.iroda(self, [Rect2(284, 24, 52, 4), Rect2(664, 24, 52, 4), Rect2(844, 24, 52, 4)], -9)
 	_kollega.texture = load("res://art/haz/kollega_ul.png")
 	_kollega.hframes = 3
 	_kollega.position = Vector2(222, 218)
@@ -181,6 +182,7 @@ func _kiultet() -> void:
 	await _vezeto()
 	await _leul()
 	await _boritek()
+	await _pentek()
 	await _felmeres()
 	await _estig()
 	vege.emit(true)
@@ -313,6 +315,32 @@ func _boritek() -> void:
 	create_tween().tween_property(_moraj, "volume_db", -17.0, 1.2)
 	await _el(v, 430.0)
 	await var_(1.2)
+
+# Mosolyogva kérik, hogy ő is Zsoltira emlékezzen. A borítékban még az ő neve is ott van (Virág, 2026-12-27: „több igazi döntés”).
+func _pentek() -> void:
+	var v := figura("vevo_a", 452, TALP + 2)
+	v.z_index = 2
+	v.modulate.a = 0.0
+	create_tween().tween_property(v, "modulate:a", 1.0, 0.4)
+	await setal(v, 604, 50)
+	var o := {"auto": 1.5}
+	await mond(v, "as_z1", o)
+	await mond(v, "as_z2", o)
+	_ul.frame = 1
+	var h := Node2D.new()
+	h.position = _ul.position + Vector2(0, -10)
+	add_child(h)
+	var m: Array = await Mondat.fut(self, h, [["as_ze1", ["as_zv1", "as_zv2"], ["as_zm1"]], ["as_ze2", ["as_zv3", "as_zv4"], ["as_zm2"]]], 14.0, [[5.0, v, "as_z3", 0]])
+	Beall.kiallt = m.size() > 1 and m[1] in ["as_zv1", "as_zv2", "as_zv3"]
+	if not m.is_empty():
+		await mond_szoveg(h, Mondat.szoveg(m), {"auto": 1.3})
+	h.queue_free()
+	_ul.frame = 0
+	await var_(0.9)
+	await mond(v, "as_zk" if Beall.kiallt else "as_zn", o)
+	v.flip_h = true
+	await _el(v, 430.0)
+	await var_(0.8)
 
 func _felmeres() -> void:
 	Beall.hang("ding", -12.0, 1.4)

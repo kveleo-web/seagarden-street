@@ -44,7 +44,10 @@ func _ready() -> void:
 	sugo("sug_gep")
 
 func _unhandled_input(e: InputEvent) -> void:
-	if _ki >= 0.0:
+	if bemenet.is_valid():      # épp a mondatát válogatja
+		super._unhandled_input(e)
+		return
+	if _ki != -1.0:
 		return
 	var katt: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
 	if _bent >= 0:
@@ -150,6 +153,7 @@ func _kiad() -> void:
 	if _prog:
 		if _bent == 3 and _prog.huzott > 0:
 			Beall.rajz = _prog.kep.duplicate()
+			_rajzolt = true
 		_prog.queue_free()
 		_prog = null
 	sugo("")
@@ -158,7 +162,38 @@ func _kiad() -> void:
 	tw.tween_property(self, "_be", 0.0, 0.45).set_trans(Tween.TRANS_SINE)
 	await tw.finished
 	_bent = -1
+	if Beall.rajza == 0 and Beall.rajz.size() == RajzProg.W * RajzProg.H and _rajzolt:
+		await _vendegek()
 	sugo("sug_gep")
+
+# Vendégek jöttek, és anyu kéri a rajzot (docs/sztori-a-kartyakbol.md: vendégek előtt rajzolnia kell, „milyen tehetséges a gyerek”).
+# Mindkettőnek ára van: amit megmutat, az már az övék is, és rögtön kell a következő; amit megtart, arról senki nem tud.
+var _rajzolt := false
+func _vendegek() -> void:
+	_ki = -2.0      # közben a géphez nem nyúl
+	Beall.rajza = 1
+	await var_(0.7)
+	Beall.hang("ding", -14.0, 0.8)
+	await var_(0.8)
+	var ajto := {"hol": Vector2(420, 60), "auto": 1.6}
+	await mond(null, "gp_a", ajto)
+	var h := Node2D.new()
+	h.position = Vector2(232, 176)
+	add_child(h)
+	var m: Array = await Mondat.fut(self, h, [["gp_e1", ["gp_v1", "gp_v2"]], ["gp_e2", ["gp_v3", "gp_v4"]]], 16.0)
+	var megtart: bool = m.size() > 1 and m[1] != "gp_v1"
+	if not m.is_empty():
+		await mond_szoveg(h, Mondat.szoveg(m), {"auto": 1.2})
+	if megtart:
+		Beall.rajza = 2
+		await mond(null, "gp_jo", ajto)
+		await var_(0.8)
+	else:
+		await mond(null, "gp_kep", ajto)
+		await var_(1.1)
+		await mond(null, "gp_meg", ajto)      # a másik felét már nem Bluemnek szánja
+	h.queue_free()
+	_ki = -1.0
 
 # Space a szöveges lemezeken
 func _nyom() -> void:
