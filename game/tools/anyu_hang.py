@@ -1,4 +1,4 @@
-"""Anyu összes kimondott mondata (Vera hangja, Virág választása 2026-12-27) -> tools/forras/anyu/*.mp3, hang/sz_*.wav.
+"""A család kimondott mondatai (Virág választásai, 2026-12-27: anyu Vera, papa Miklós, apu „Fake Apu”) -> tools/forras/anyu/*.mp3, hang/sz_*.wav.
 python3 tools/anyu_hang.py felvesz   (kreditbe kerül; ami már megvan, azt nem veszi föl újra)
 python3 tools/anyu_hang.py vag       (mondatokra vágja; a hang magassága és hangereje itt áll)"""
 import re, sys, os, json, subprocess, wave, numpy as np
@@ -14,16 +14,21 @@ CS = {      # egy felvétel egy hangulat; a szám a hangmagasság (idősebb anyu
  'dallas': (.9, 'haz_k1 haz_k3 haz_k5 haz_k6 ht_szep'),
  'sotet': (.9, 'n_a5_d n_a1_d n_a3_d n_r0_d n_r3_d n_r4_d h_puszta2_d hp_majd_d hr_tilt_d szob_v1_d szob_haz_d haz_b2_d haz_k6_d ht_a7_d ht_k4_d h_r1_d'),
  'nemet': (.9, 'n_g1 n_g2 n_g3 a_anyu1 a_anyu2 f_a4 f_a5')}
+# a halasbódé asztala, mindenki a saját hangján, mélyítés nélkül; angolul még nincs hozzájuk amerikai hang
+CS |= {'asztal_anyu': (.9, 'i_v9 i_v6 i_h2 i_h3'), 'asztal_apu': (1, 'i_v1 i_v3 i_v4 i_v8 i_v5 i_v7'), 'asztal_papa': (1, 'i_p1 i_p2 i_s1 i_s3 i_h5'), 'asztal_nagyi': (1, 'i_n1 i_n2 i_n3 i_s2 i_h4')}
+KIE = {'asztal_apu': 'dhkvh0NEl1MzSwcemtpw', 'asztal_papa': 'zqSgQYLgidMI4Wt9Eiri', 'asztal_nagyi': ''}      # nagyié még nincs kiválasztva
+ELO = {'i_v4': '[sighs] ', 'i_v5': '[clears throat] '}
 def lista():
     for nev, (m, k) in CS.items():
-        for ny in (['de'] if nev == 'nemet' else ['hu', 'en']): yield nev, m, k.split(), ny
+        for ny in (['de'] if nev == 'nemet' else ['hu'] if nev in KIE or nev == 'asztal_anyu' else ['hu', 'en']): yield nev, m, k.split(), ny
 os.makedirs(F, exist_ok=True)
 if sys.argv[1] == 'felvesz':
     from concurrent.futures import ThreadPoolExecutor
     def f(a):
         nev, _, k, ny = a; ki = f'{F}{nev}_{ny}.mp3'
         if os.path.exists(ki): return ki, 'megvan'
-        r = subprocess.run([sys.executable, 'tools/beszed.py', HANG[ny], ki, '\n'.join(T[x][ny == 'en'] for x in k), 'eleven_v3', ny, '0.0'], capture_output=True, text=True)
+        if not KIE.get(nev, 'x'): return nev, 'nincs hozzá hang'
+        r = subprocess.run([sys.executable, 'tools/beszed.py', KIE.get(nev, HANG[ny]), ki, '\n'.join(ELO.get(x, '') + T[x][ny == 'en'] for x in k), 'eleven_v3', ny, '0.5' if nev in KIE else '0.0'], capture_output=True, text=True)
         return ki, (r.stdout + r.stderr).strip().split('\n')[-1]
     with ThreadPoolExecutor(3) as p:
         for x in p.map(f, lista()): print(*x, flush=True)

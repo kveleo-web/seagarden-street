@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27: Az asztalnál mindenki a maga helyéről szól (előkészítve)
+
+**Mit:** aki nem látszik, annak a hangja onnan jön, ahol a buboréka van. Apu, papa és anyu asztali mondatai fel vannak véve a felvételi listára; nagyi hangja még nincs kiválasztva. A felvétel az API-kulcs keretére vár.
+
+**Miért:** Virág: „halljam, mikor melyikük beszél”.
+
+**Nyom:** `jelenet.gd` (`_oldalrol`), `beall.gd`, `tools/anyu_hang.py`.
+
+**Ellenőrzés:** próbajátékosok (betöltés, halasbódé, homokvár, ház); hang még nincs.
+
 ## 2026-12-27: A három leggyengébb kép újrarajzolva
 
 **Mit:** a 28 jelenetet egymás mellé téve a peron, az aluljáró és az asztalos iroda volt a leglaposabb. A peronon alkonyi ég, íves vasoszlopok, a túloldalon meleg fényű váró. Az aluljáróban lángosos, újságos, zárt bodega, fényképautomata, lépcsők, nedves kő; a harmadik vágány feljárata ugyanilyen lépcső. Az irodában hajnali város, a cég tornya, falpanelek, szőnyeglapok, beeső fény.

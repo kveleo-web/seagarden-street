@@ -39,5 +39,5 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 
 - **Papa:** Miklós (ElevenLabs `zqSgQYLgidMI4Wt9Eiri`). Művelt, cinikus, hétköznapi ember, nem színész.
 - **Nagyi:** még nincs kiválasztva. Kedves hangú nő, mélyítés nélkül, enyhén vidékies.
-- **Apu:** még nincs kiválasztva (Miklós már papáé). Férfias, de nem magabiztos: ráhagyós („igeeen, jól van, mucikám, peersze”), közben bizonytalan, cinikus, panaszkodós, néha vidám.
-- Anyu hangja Vera (`game/tools/anyu_hang.py`).
+- **Apu:** „Fake Apu”, Virág saját hangja hozzá (ElevenLabs `dhkvh0NEl1MzSwcemtpw`). Férfias, de nem magabiztos: ráhagyós („igeeen, jól van, mucikám, peersze”), közben bizonytalan, cinikus, panaszkodós, néha vidám.
+- **Anyu:** Vera. Mindannyian: `game/tools/anyu_hang.py` (az asztali mondatok `asztal_*`, felvételre várnak).

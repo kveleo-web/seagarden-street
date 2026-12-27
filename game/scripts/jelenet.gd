@@ -509,13 +509,28 @@ func mond_szoveg(f: Node2D, szoveg: String, opt := {}) -> void:
 	ui.add_child(b)
 	await b.mond(szoveg, fej(f) if f else opt.get("hol", Vector2(240, 60)), opt)
 
+func _oldalrol(nev: String, x: float, db: float) -> void:
+	var p := AudioStreamPlayer2D.new()
+	p.stream = Beall._hangok[nev]
+	p.volume_db = db
+	p.max_distance = 4000.0
+	p.attenuation = 0.5
+	p.panning_strength = 1.4
+	add_child(p)
+	p.global_position = get_viewport().get_canvas_transform().affine_inverse() * Vector2(x, 135)
+	p.finished.connect(p.queue_free)
+	p.play()
+
 func mond(f: Node2D, kulcs: String, opt := {}) -> void:
 	var b := Buborek.new()
 	ui.add_child(b)
 	if f and f.has_meta("buborek_x"):
 		opt = opt.merged({"tolt": f.get_meta("buborek_x")})
 	if Beall.felolvasva(kulcs):      # a buborék megvárja a végét
-		Beall.szol(self, Beall.sorhang(kulcs), opt.get("db", -5.0))
+		if f == null and opt.has("hol"):      # aki nem látszik, onnan hallatszik, ahol a buboréka van
+			_oldalrol(Beall.sorhang(kulcs), opt.hol.x, opt.get("db", -5.0))
+		else:
+			Beall.szol(self, Beall.sorhang(kulcs), opt.get("db", -5.0))
 		opt = opt.merged({"neman": true, "auto": maxf(opt.get("auto", 1.0), Beall.hossz(Beall.sorhang(kulcs)) - Beall.t(kulcs).length() / Beall.betutempo())}, true)
 	await b.mond(Beall.t(kulcs), fej(f) if f else opt.get("hol", Vector2(240, 60)), opt)
 

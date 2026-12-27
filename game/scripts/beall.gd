@@ -258,7 +258,7 @@ func szol(hova: Node, nev: String, db := -6.0) -> AudioStreamPlayer:
 # van-e felolvasva a felirat (a magyarul mondott sorok angol felirattal némák)
 func felolvasva(kulcs: String) -> bool:
 	kulcs = sotetje(kulcs)
-	return _hangok.has("sz_" + kulcs) and (nyelv == "hu" or _hangok.has("sz_%s_en" % kulcs) or not (kulcs.get_slice("_", 0) in ["haz", "szob", "ht", "pc", "vd"] or kulcs in ["d_9", "d_10", "f_a1", "f_a1b", "f_hivas", "f_a2", "f_a3", "f_a3b", "f_a3c"]))
+	return _hangok.has("sz_" + kulcs) and (nyelv == "hu" or _hangok.has("sz_%s_en" % kulcs) or not (kulcs.get_slice("_", 0) in ["haz", "szob", "ht", "pc", "vd", "i"] or kulcs in ["d_9", "d_10", "f_a1", "f_a1b", "f_hivas", "f_a2", "f_a3", "f_a3b", "f_a3c"]))
 
 # a mondat hangja; ha van angolul is felvéve, angol felirattal az
 func sorhang(kulcs: String) -> String:
