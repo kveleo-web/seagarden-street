@@ -115,7 +115,18 @@ var _papa_t := 0.0
 var _papa_ido := 2.4
 var _elhuzva := 0.0
 var _iszik := false
+# Amíg nem a korsót nézi, dúdol: a gróf keringőjét, ami később otthon a tévéből szól (Virág, 2026-12-28). Ha visszanéz, elhallgat.
+var _dudol: AudioStreamPlayer
+var _duda := false         # a végén, alkonyatkor magától dúdol
+func _dudolas(dt: float) -> void:
+	if _dudol == null:
+		_dudol = Beall.hurok(self, "dudol")
+	var szol := _duda or ((_valaszt or _iszik) and _papa_a < 0.5 and _elhuzva <= 0.0)
+	_dudol.volume_db = move_toward(_dudol.volume_db, -7.0 if szol else -60.0, dt * (110.0 if szol else 190.0))
+	_dudol.stream_paused = not szol and _dudol.volume_db <= -59.0      # onnan folytatja, ahol abbahagyta
+
 func _papa_figyel(dt: float) -> void:
+	_dudolas(dt)
 	if _elhuzva > 0.0:
 		_elhuzva -= dt
 		if _elhuzva <= 0.0:
@@ -458,9 +469,13 @@ func _fut() -> void:
 	await var_(1.0)
 	allj(nagyi)
 	allj(bluem)
-	create_tween().tween_property(_este, "color", Color(0.5, 0.38, 0.5), 2.6)
-	await var_(1.8)
+	create_tween().tween_property(_este, "color", Color(0.5, 0.38, 0.5), 4.6)
+	_dudol.stream_paused = false
+	_dudol.seek(0.0)
+	_duda = true
+	await get_tree().create_timer(5.9, false).timeout      # két sor a dalból; a harmadikat a lift csengése vágja el
 	Beall.hatterhang("", 0)
+	_dudol.stop()
 	Beall.hang("ding", -4.0)
 	await var_(0.8)
 	vege.emit(null)

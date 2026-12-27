@@ -14,6 +14,10 @@ func _ready() -> void:
 	add_child(Hatas.uj("zapor", [Rect2(140, 95, 60, 66), Rect2(216, 95, 60, 66)], 16, [Color(0.75, 0.83, 0.92, 0.32), Color(0.85, 0.9, 0.97, 0.22)]))
 	_tukrok()
 	Rajz.uj(self, 0, _nyomok)
+	Rajz.uj(self, 0, func(r: Rajz):      # ami kialudt, annak a csöve is sötét
+		for x in [45, 165, 285, 405, 525, 645]:
+			if _bal >= x + 60.0:
+				r.p(x, 52, 62, 4, Color("3c4254")))
 	bluem = figura("felnott", 57, 209)
 	illatos(bluem)
 	lepett.connect(func(f):
@@ -208,8 +212,45 @@ func _fut(m: CanvasModulate) -> void:
 	_labnyom.clear()
 	Beall.hatterhang("zsongas", -18.0, true)
 	await var_(0.7)
-	await Beall.foszlany(self, "folyoso", -5.0)      # mögötte beszélnek, ő meg ott áll a kártyával
-	await var_(0.5)
+	Beall.foszlany(self, "folyoso", -5.0)      # mögötte beszélnek, ő meg ott áll a kártyával, és a közepén rájuk húzza a fülest
+	await get_tree().create_timer(5.0, false).timeout
 	allj(bluem)
-	await var_(0.9)
+	await var_(0.6)
+	await _dal()
 	vege.emit(null)
+
+# Felveszi a fülest, és a saját dala átcsúszik abba, amit papa dúdolt a halasbódénál. Nem megy tovább: a mozgásérzékelős lámpák
+# rákapcsolnak, az ajtó visszazár. Szöveg nincs (Virág, 2026-12-28).
+var _derul := 0.0
+func _dal() -> void:
+	var volt := Beall.fulesben
+	if not volt:
+		bluem.play("nyul")
+		await var_(0.5)
+		fules.vesz(true)
+		allj(bluem)
+	await get_tree().create_timer(2.6, false).timeout
+	var regi := Beall.hurok(self, "valcer")      # egyszerre indulnak, egy ütemben
+	var papa := Beall.hurok(self, "dudol")
+	for p in [regi, papa]:
+		p.bus = &"Fej"
+	var tw := create_tween().set_parallel()
+	tw.tween_property(fules, "halkul", 1.0, 2.4)
+	tw.tween_property(regi, "volume_db", -10.0, 1.8).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+	tw.tween_property(papa, "volume_db", -9.0, 1.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO).set_delay(4.1)
+	await get_tree().create_timer(3.4, false).timeout
+	_ajtozar()
+	Rajz.uj(self, 60, func(r: Rajz):      # a sötétben csak a füles világít
+		Ragyogas.fenyfolt(r, bluem.position + Vector2(1, -36), 58, 64, Color(0.5, 0.72, 1.0, 0.42 * _derul)))
+	create_tween().tween_property(self, "_derul", 1.0, 5.0).set_ease(Tween.EASE_IN)
+	for x in [570.0, 660.0, 900.0]:
+		await get_tree().create_timer(1.38, false).timeout      # ütemre alszanak ki
+		_bal = x
+		Beall.hang("kattan", -16.0, 0.6)
+	await get_tree().create_timer(3.4, false).timeout
+	create_tween().tween_property(regi, "volume_db", -60.0, 1.2).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_EXPO)      # a végén csak papa marad
+	await get_tree().create_timer(2.2, false).timeout
+	Beall.fulesben = volt
+
+func _ajtozar() -> void:
+	Beall.hang("csippan", -14.0, 0.6)

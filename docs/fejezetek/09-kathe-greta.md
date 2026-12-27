@@ -23,6 +23,8 @@ A levél egy része elázott és kikopott, Bluem is csak töredékesen olvassa. 
 
 Aki a levelet vagy a `greti.msg`-ot megtalálta (`Beall.kathe`, `Beall.greti`), annál Bluem a szoba túlsó végéből is odafordul, ha Terrence telefonja felvillan.
 
+**A dallam:** papa a halasbódénál a gróf keringőjét dúdolja; ez szól Bluem fülesében a demó végén, és otthon a tévéből. Hogy kire gondol közben, nem derül ki.
+
 **Az egérke** (Virág, 2026-12-28): égetett tésztából, evőkanállal szaggatott, fahéjas fánk; farkincája van, az olajban magától megfordul. Virág gyűjtése szerint a francia konyhából jött, a Monarchián át terjedt el. Ausztriában élesztős rokona a *Gebackene Mäuse*. A születési dátum a játékban sosem látszik.
 
 ## Ötletek, még nincs kész

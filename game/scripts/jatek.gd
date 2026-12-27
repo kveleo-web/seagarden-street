@@ -148,19 +148,21 @@ func _indit() -> void:
 	_cim.queue_free()
 	await _hangsor()
 	_ment = true
+	var allt := false
 	if _menu.honnan == 0:      # ott folytatja, ahol abbahagyta
 		var allas := Beall.allas_be()
 		_ut = allas.get("ut", {})
-		await _innentol(allas.get("hol", "auto"))
+		allt = await _innentol(allas.get("hol", "auto"))
 	elif _menu.honnan == 1:
 		Beall.uj_jatek()
 		_ut = {}
-		await _fejezet()
+		allt = await _fejezet()
 	elif _menu.honnan == 3:
-		await _innentol(["level", "ora", "vendeg", "gep", "tabor", "szolo", "pc"][_menu.jelenet])
+		allt = await _innentol(["level", "ora", "vendeg", "gep", "tabor", "szolo", "pc"][_menu.jelenet])
 	else:
-		await _innentol({2: "nemet", 4: "haz", 5: "hazateres", 6: "asztal", 7: "vonat", 8: "hivas", 9: "utca"}[_menu.honnan])
-	Beall.allas_torol()
+		allt = await _innentol({2: "nemet", 4: "haz", 5: "hazateres", 6: "asztal", 7: "vonat", 8: "hivas", 9: "utca"}[_menu.honnan])
+	if not allt:
+		Beall.allas_torol()
 	_vege()
 
 # A játék sorrendje. Minden állomásnál ment, onnan folytatható (Beall.allas_ki).
@@ -171,12 +173,16 @@ func _allomas(nev: String) -> void:
 	if _ment:
 		Beall.allas_ki(nev, _ut)
 
-func _innentol(nev: String) -> void:
+func _innentol(nev: String) -> bool:      # igaz, ha a folyosónál megállt
 	var i := maxi(0, SORREND.find(nev))
 	while i < SORREND.size():
 		_allomas(SORREND[i])
 		await _lepes(SORREND[i])
+		if SORREND[i] == "lift":      # itt zárul az első adag; a címlapon a Folytatás innen visz tovább
+			_allomas(SORREND[i + 1])
+			return true
 		i += 2 if SORREND[i] == "level" else 1      # a levélből az óra elsötétülés nélkül nyílik
+	return false
 
 func _lepes(nev: String) -> void:
 	match nev:
@@ -257,7 +263,7 @@ func _jelenet(n: Node) -> Variant:
 	await get_tree().create_timer(0.12, false).timeout
 	return e
 
-func _fejezet() -> void:
+func _fejezet() -> bool:
 	# kantin és átcsúszás
 	Beall.hatterhang("zsongas", -10.0)
 	var k := KANTIN.instantiate()
@@ -282,7 +288,7 @@ func _fejezet() -> void:
 	_ut.szenya = not hatul.evett
 	hatul.queue_free()
 	Beall.csend()
-	await _innentol("auto")
+	return await _innentol("auto")
 
 # 1987: lift, halasbódé, folyosó
 func _kozjatek() -> void:

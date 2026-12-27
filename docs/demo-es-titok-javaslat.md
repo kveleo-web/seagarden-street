@@ -1,5 +1,7 @@
 # Demó és családi titok (javaslat, 2026-12-27)
 
+**Megépült (2026-12-28):** a dúdolás és a folyosói zárás. A táncoló férfi az ablakban kimaradt.
+
 Virág kérdése: hol legyen kerek az első adag, hol legyen a függővég, és mi legyen a titok nagypapa, apu és a „moody nők” körül. **A titokból a játékban még semmi nincs, Virág dönt.** Amit Virág nem mondott, az itt ötlet, nem életrajz.
 
 ## A demó

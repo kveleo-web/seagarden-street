@@ -8,6 +8,7 @@ const DAL := -9.0
 var j: Jelenet
 var _dal: AudioStreamPlayer
 var _t := 0.0
+var halkul := 0.0          # 1: a saját dala elúszik (folyoso.gd, a végén)
 
 static func ad(jel: Jelenet) -> Fules:
 	var n := Fules.new()
@@ -57,7 +58,7 @@ func _process(dt: float) -> void:
 		_dal.play(Beall.dalhol)
 	Beall.burok = move_toward(Beall.burok, 1.0 if be else 0.0, dt * (0.9 if be else 2.2))
 	if _dal:
-		_dal.volume_db = lerpf(-60.0, DAL, sqrt(Beall.burok))
+		_dal.volume_db = lerpf(-60.0, DAL, sqrt(Beall.burok) * (1.0 - halkul))
 		if Beall.burok <= 0.0 and _dal.playing:
 			Beall.dalhol = _dal.get_playback_position()
 			_dal.queue_free()
