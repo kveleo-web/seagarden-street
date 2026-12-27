@@ -36,8 +36,11 @@ void fragment() {
 	c *= 1.0 - 0.3 * szuk * step(b, smoothstep(0.7, 1.35, sq));
 	float f = max(feny, 0.0);
 	float l2 = dot(c, vec3(0.3, 0.55, 0.15));
-	c = mix(vec3(l2), c, 1.0 + 0.2 * f + 0.55 * min(feny, 0.0));
-	c += (1.0 - c) * c * 0.42 * f + vec3(0.05, 0.032, 0.008) * f * (1.0 - l2);      // a középtónusok világosodnak, a fehér nem ég ki
-	c *= 1.0 + 0.16 * min(feny, 0.0);
+	// Csak finoman (Virág, 2026-12-27: „pixelartnak kell maradnia”): ugyanaz a szín mindenhol ugyanazzá válik, a világos foltok
+	// és a sötét vonalak a helyükön maradnak, semmi nem ég ki és nem olvad össze.
+	float kozep = 4.0 * l2 * (1.0 - l2);
+	c = mix(vec3(l2), c, 1.0 + (0.1 * f + 0.25 * min(feny, 0.0)) * kozep);
+	c += vec3(0.03, 0.018, 0.0) * f * kozep;
+	c *= 1.0 + 0.06 * min(feny, 0.0);
 	COLOR = vec4(clamp(c, 0.0, 1.0), 1.0);
 }

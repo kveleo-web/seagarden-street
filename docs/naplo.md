@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27: A nyugati fény visszavéve
+
+**Mit:** a `levego.gdshader` világosítása töredékére csökkent; a legvilágosabb és legsötétebb színekhez alig nyúl, az elszürkülés is enyhébb.
+
+**Miért:** Virág: „pixelartnak kell maradnia”.
+
+**Nyom:** `game/shaders/levego.gdshader`, `CLAUDE.md`.
+
+**Ellenőrzés:** nyaraló és puszta az eredetivel egymás mellett: átlagos eltérés 3 a 255-ből, kiégett terület nem nőtt.
+
 ## 2026-12-27: Lenyelés, amerikai angol, nyugati fény, koromsötét, konyha, ház, gyerekszoba, ítélet
 
 **Mit:** a szobaajtóban álló alakok csak a nyílásban látszanak; a bécsi vásáron minden bódé csinál valamit. A lenyelt mondat a gombbal együtt jelenik meg (`nyel.gd`). Az angol szöveg végig észak-amerikai. Az angol beszélgetések és anyu angol mondatainak egy része amerikai hangokkal (`parbeszed.py`, `anyu_hang.py`). A nyaralóban víz, tücsök, árboc, csap, sirály. Ahol nyugatiak vannak, világosabb és élénkebb a kép, utánuk szürkébb (`levego.gd`). Új hangulatfokozat: koromsötét, keményebb mondatokkal (`_d` végű kulcsok). A konyhában három kör a Pusztafahrtról; amit ott mond vagy elhallgat, azt anyu a nyaralóban felhasználja (`Beall.otthon`). A lenyelt mondat a hívásban beleegyezés, és kevesebb kérdés marad. Tartani vagy ütni kell: porolás, postaláda, köszönés, tea, zuhany, automata (`tartva`, `utve`). A házban és a gyerekszobában felirat mutatja, mit fog csinálni, nyíl azt, ami továbbvisz (`Jelzo.cimke`, `nyil`). A nagyítás csak egész számú, áttűnéssel (`ugrik`). A tévé előtti „ki hogy néz ki” beszélgetés a képernyőről Bluemre csúszik (`Beall.itelet`), ezután felnőttként is kihúzza magát. A rádióban új hangjáték 103,2-nél, minden mondata visszajön később (`harmadik_*`).
