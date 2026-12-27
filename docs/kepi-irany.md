@@ -39,6 +39,11 @@ Nagy, tömör kabátfolt, benne egy árnyékforma, egy fénysík, egy-két redő
 
 Most egy kis GRENZE tábla mutatja a sötét, esős oldalon. Terv: nagyobb, megvilágított tábla, nyugat felől melegebb fény az úton és az ég alján. A címkép és az autós jelenet együtt változzon; a régi mellé téve kell megnézni.
 
+## Következő: osztrák ég és a FLIDA hangja (Virág, 2026-12-28)
+
+- **Ég:** Ausztriában száraz idő ellenére is lehetnek játékos, színes felhők, a puszta egének módján (nagy, lapos, szabálytalan foltok).
+- **FLIDA, hang:** csak az szóljon hangosan, ami mellett Bluem áll. A többi halk és tompa.
+
 ## Amit minden jelenetnél ellenőrzünk
 
 1. **Egy fényforrás** (lámpa, tűz, ablak, cégér). Ami messze van tőle, sötét, de nem üres.
