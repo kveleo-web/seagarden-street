@@ -34,3 +34,10 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 - **A pesti ház szomszédai:** pongyolás néni (Aggie) és kardigános bácsi (Pál) az első emeleti gangon. A harmadikos fiú, akit kibeszélnek, rendes; hang nélkül, csak a mozdulatai.
 - **Uwe:** magas, sportos, kreolos bőrű, sötét hajú, jó svádájú. **Ute:** vállig érő, frufrus, franciás vörös haj. **Ingrid** hosszú szőke, **Heidi** vörös copfos; kislányok (Virág, 2026-12-27).
 - **Krampusz:** 30 évesen eleven, 37 évesen sovány, fekszik, koromfekete pötty a bokáján és az ínyénél; 41 évesen a sírja látszik.
+
+## A család hangja (Virág, 2026-12-27)
+
+- **Papa:** Miklós (ElevenLabs `zqSgQYLgidMI4Wt9Eiri`). Művelt, cinikus, hétköznapi ember, nem színész.
+- **Nagyi:** még nincs kiválasztva. Kedves hangú nő, mélyítés nélkül, enyhén vidékies.
+- **Apu:** még nincs kiválasztva (Miklós már papáé). Férfias, de nem magabiztos: ráhagyós („igeeen, jól van, mucikám, peersze”), közben bizonytalan, cinikus, panaszkodós, néha vidám.
+- Anyu hangja Vera (`game/tools/anyu_hang.py`).
