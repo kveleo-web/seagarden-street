@@ -63,6 +63,9 @@ def sorai(f, kell=None, vege={}):      # [(ki, hang, szünet utána)]; vege: a s
             ra_ = min(1.1 if sz.startswith('[') else .12, max(.02, (k - e) * .8)); n = .04 if i in vege else min(.3, max(.03, (u - v) * .6))
             o.append((w, a[max(0, int((k - ra_) * R)):int((v + n) * R)], (u - v) * .22))
     return o
+def melyebb(x, m):      # fiatal hangból idősebb: a hangszín is lejjebb megy, a tempó marad
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-af', f'rubberband=pitch={m}', '-f', 'f32le', '-'], input=x.astype('<f4').tobytes(), capture_output=True, check=True)
+    return np.frombuffer(p.stdout, '<f4').astype(float)
 def beszelgetes(nev, sorok_, oldal, tavol, eves_=()):
     ero = {w: np.sqrt(np.mean(np.concatenate([x[abs(x) > abs(x).max() * .06] for v, x, _ in sorok_ if v == w]) ** 2)) for w in {s[0] for s in sorok_}}
     ki_, t, N = [], 0, len(sorok_)
@@ -89,7 +92,7 @@ if __name__ == '__main__':
         beszelgetes('folyoso_' + ny, sorai('szerver' + v, None, {3: 11.9 if v else 9.22}), (-.5, -.35), (.2, .5))      # elmaradnak mögötte
         beszelgetes('lap_' + ny, sorai('lap' + v), (-.6, -.3), (.22, .22)); beszelgetes('taps_' + ny, sorai('taps' + v), (.35, .65), (.25, .25))      # a paraván mögött; a sarok mögött
     # a vonaton két néni: a mondataik kezdete a vonat.gd-be megy, mert aki beszél, az mozdul
-    sk = {ny: beszelgetes('vonat_' + ny, sorai('vonat' + v), (-.3, .1), (.1, .1)) for ny, v in (('hu', ''), ('en', '_en'))}
+    sk = {ny: beszelgetes('vonat_' + ny, [(w, melyebb(x, .86) if w == 'B' else x, c) for w, x, c in sorai('vonat' + v)], (-.3, .1), (.1, .1)) for ny, v in (('hu', ''), ('en', '_en'))}
     s = open('scripts/vonat.gd').read(); i = s.index('const SOROK'); open('scripts/vonat.gd', 'w').write(s[:i] + 'const SOROK := ' + json.dumps(sk) + s[s.index('\n', i):])
     # egyetlen taps, kis helyiségben
     t = np.arange(int(.35 * R)) / R; x = sav(r.normal(size=len(t)), 700, 3200, 2) * np.exp(-t * 55) + .5 * sav(r.normal(size=len(t)), 400, 1500, 2) * np.exp(-((t - .006) / .004) ** 2); ki('taps', x, .2)

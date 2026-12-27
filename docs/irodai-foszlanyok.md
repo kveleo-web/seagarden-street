@@ -419,44 +419,56 @@ Angolul:
 
 ## Vonat: a két néni (`vonat.txt`), KÉSZ
 - Idős néni: A Judit lánya is ezzel szokott hazajönni. Minden pénteken.
-- Zöld kabátos: Egyedül?
-- Idős néni: Egyedül. Egy táskával.
-- Zöld kabátos: Jaj, szegénykém. Pedig milyen csinos.
-- Idős néni: Csinos, persze. Csak hát, harminc.
+- Zöld kabátos: Még mindig egyedül?
+- Idős néni: Még mindig. Egy táskával.
+- Zöld kabátos: Jaj, szegénykém. Pedig hát nem csúnya.
+- Idős néni: Nem, nem csúnya. Csak hát, harminc.
 - Zöld kabátos: Az én Krisztám harmincra már a másodikkal volt.
-- Idős néni: Mondtam is az anyjának, hogy ne aggódj, majd jön valaki.
+- Idős néni: Kérdeztem is az anyját, hogy te Judit, nincs ezzel a lánnyal valami?
 - Zöld kabátos: És?
-- Idős néni: Azt mondta, nem aggódik.
-- Zöld kabátos: Hát, mit mondjon.
-- Idős néni: A múltkor föltette a bőröndömet. Még teát is hozott. Végig mosolygott.
-- Zöld kabátos: Muszáj neki.
-- Idős néni: Kérdeztem tőle, van-e valakije. Azt mondta, jól van.
-- Zöld kabátos: Az nem válasz.
-- Idős néni: Hát nem.
+- Idős néni: Azt mondta, boldog.
+- Zöld kabátos: Hát, mit mondjon szegény.
+- Idős néni: A múltkor föltette a bőröndömet. Még teát is hozott.
+- Zöld kabátos: Van ideje.
+- Idős néni: Mondtam neki, hogy olyan aranyos vagy, kár érted.
+- Zöld kabátos: Ezt mondtad neki?
+- Idős néni: Hát, szeretettel.
+- Zöld kabátos: És ő?
+- Idős néni: Megköszönte.
+- Zöld kabátos: Drága.
+- Idős néni: Karácsonyra vettem neki egy kis fazekat. Egyszemélyeset.
+- Zöld kabátos: Az praktikus.
+- Idős néni: Elsírta magát. Úgy örült.
 - Zöld kabátos: Szóltál az uradnak, hogy elindultunk?
 - Idős néni: Hívtam. Nem vette föl.
 - Zöld kabátos: Meccs van.
-- Idős néni: Meccs van.
-- Zöld kabátos: Az enyém se veszi. De legalább van kit hívni.
+- Idős néni: Tegnap is meccs volt.
+- Zöld kabátos: Na de legalább van kit hívni.
 
 Angolul:
 - Idős néni: Judit's daughter takes this one home too. Every Friday.
-- Zöld kabátos: On her own?
-- Idős néni: On her own. With one bag.
-- Zöld kabátos: Oh, poor thing. And such a pretty girl.
-- Idős néni: Pretty, sure. It's just, well, she's thirty.
+- Zöld kabátos: Still on her own?
+- Idős néni: Still on her own. With one bag.
+- Zöld kabátos: Oh, poor thing. And she's not even ugly.
+- Idős néni: No, no, not ugly. It's just, well, thirty.
 - Zöld kabátos: My Kriszta was on her second by thirty.
-- Idős néni: I told her mother, don't you worry, somebody will come along.
+- Idős néni: I did ask her mother. I said, Judit, is there something the matter with that girl?
 - Zöld kabátos: And?
-- Idős néni: She said she isn't worried.
-- Zöld kabátos: Well, what else is she going to say.
-- Idős néni: Last time she put my suitcase up for me. Even brought me a tea. Smiled the whole way.
-- Zöld kabátos: She has to.
-- Idős néni: I asked if she had anybody. She said she was doing fine.
-- Zöld kabátos: That's not an answer.
-- Idős néni: No, it isn't.
+- Idős néni: She said she's happy.
+- Zöld kabátos: Well, what else can she say, poor woman.
+- Idős néni: Last time she put my suitcase up for me. Even brought me a tea.
+- Zöld kabátos: She's got the time.
+- Idős néni: I told her, you're such a sweetheart, what a waste.
+- Zöld kabátos: You said that to her?
+- Idős néni: Well, with love.
+- Zöld kabátos: And what did she say?
+- Idős néni: She said thank you.
+- Zöld kabátos: Bless her.
+- Idős néni: I got her a little saucepan for Christmas. For one.
+- Zöld kabátos: That's practical.
+- Idős néni: She burst into tears. That's how happy she was.
 - Zöld kabátos: Did you tell your husband we got off all right?
 - Idős néni: I called. He didn't pick up.
 - Zöld kabátos: The match is on.
-- Idős néni: The match is on.
-- Zöld kabátos: Mine never picks up either. But at least there's somebody to call.
+- Idős néni: There was a match on yesterday, too.
+- Zöld kabátos: Well, at least there's somebody to call.

@@ -55,6 +55,8 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - A felismerhető kollégák (Bence, Viki, Dóra, Edit, Asztrid, Gogger/Gogu) azonosító részleteit nyilvánosság előtt át kell írni. A Mounjaro-részlet kimarad (Virág, 2026-12-23). A repó privát.
 - **Testvér (Virág, 2026-12-25):** Bluem sosem akart testvért, és anyu sem akart neki. A „ha lenne tesód” mondatot csak papa és nagyi mondja; Bluem és anyu nem felel rá.
 - **Ingrid, Heidi, Ute, Uwe (Virág, 2026-12-25):** csak németül beszélnek, kedvesek Bluemmel, de igazán semmibe sem veszik be.
+- **Ingrid és Heidi (Virág, 2026-12-27)** kicsit tomboyok, és vagánykodnak: laza, nyers beszéd, nem cuki kislányhang.
+- **A szülők sosem alszanak, ha Bluem hazaér (Virág, 2026-12-27):** apu egy modernebb kocsival kijön elé az állomásra. Bluem nem tud biciklizni.
 - **A játék célja (Virág, 2026-12-25):** izgalmas point and click adventure egy egyszerű élet nehéz lelki kalandjairól (`docs/PROJEKT.md`). Lelki kórképre soha nincs szöveges utalás, az élmény viszont ott van. A sikerek is kellenek, nem csak a kudarcok.
 - **Apróságok (Virág, 2026-12-25):** kedves és nyomasztó, megpiszkálható részletek bőven mehetnek minden jelenetbe, kérdés nélkül. Szöveg nem magyarázza őket, és a továbbjutáshoz nem kellenek. A furcsaságokat is kérdés nélkül javítsd.
 - **Kéz, test, tárgy fotó alapján (Virág, 2026-12-25):** Claude magától keres mintát (Virág képei, fotók, a játék saját jól sikerült tárgyai), és ahhoz igazít. Virág nem mikromenedzsel, a hibát nem neki kell megtalálnia.
@@ -66,7 +68,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - Az alkotótábor kisvárosi színházteremben volt (fekete linópadló), és a valóságban is ebből lett tornaterem.
   - Szocreál csak az óvodáskori jelenetekben. Mire Bluem iskolás, nincs szocializmus és nincs határőr; mindenki németül és angolul akar tudni. A szülők a németet erőltetik, az angolt mindenki jobban viszi.
   - A felnövő Bluemet a felnövés, a gimi és a szabadság reménye ragyogja körül. A jószagú külföldiek jele szirom és enyhe aura, nem csík.
-  - Anyu jobban tud németül, de nyelvtani hibákkal. Az irodai német hívásban egyre több a nyelvtani hiba, nem betűk hullanak ki.
+  - Anyu jól tud németül: a nyelvtana jó, a kiejtése túlzóan magyaros, pattogós, a tempója lassabb a németekénél (Virág, 2026-12-27). Az irodai német hívásban egyre több a nyelvtani hiba, nem betűk hullanak ki.
   - A magyar szöveg természetes legyen, élő fordulatokkal.
   - **Ég:** a puszta felhőrajza (nagy, lapos, szabálytalan szélű foltok) a minta minden jelenethez, borult és éjszakai időhöz is.
   - **Növények:** a határ fenyői a mérce: csipkés szél, több réteg, mögötte halványabb sor.

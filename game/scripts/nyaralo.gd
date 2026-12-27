@@ -29,7 +29,8 @@ var _lampa := 0.0            # az induló autó fényszórója a falon (0–1)
 func _ready() -> void:
 	super._ready()
 	alak_feny = FENY
-	hatter(load("res://art/fejezet2/nyaralo.png"))
+	hatter(NYARALO)
+	Rajz.uj(self, -7, _agy_rajz)
 	Ablak.uj(self, [Rect2(203, 58, 40, 114), Rect2(251, 58, 40, 114)], [{"mi": "hal", "ido": 6.0, "x": 254.0, "y": 142.0, "szunet": 8.0}, {"mi": "golya", "ido": 10.0, "y": 92.0}], -9, 6.0)
 	Rajz.uj(self, -9, _to_rajz)
 	Rajz.uj(self, -8, _elo_rajz)
@@ -62,7 +63,7 @@ func _ready() -> void:
 	targy(84, 146, _torolkozo, Rect2(80, 58, 66, 84), Vector2(126, 76))
 	targy(196, 296, _siel, Rect2(176, 110, 138, 60), Vector2(272, 136))
 	targy(322, 337, _papucsok, Rect2(332, 203, 44, 36), Vector2(354, 202), true)
-	targy(60, 130, _agy, Rect2(58, 146, 82, 50), Vector2(98, 166))
+	targy(74, 134, _agy, Rect2(58, 146, 82, 50), Vector2(98, 166))
 	# a levegő: a lányok sarka felé minden színesebb
 	var l := ColorRect.new()
 	l.size = Vector2(480, 270)
@@ -227,7 +228,8 @@ func _fecsegnek() -> void:
 		sor[0].flip_h = sor[0] == heidi
 		# minél messzebb áll tőlük, annál lyukasabban ér oda
 		var q := clampf(absf(bluem.position.x - sor[0].position.x) / 420.0, 0.12, 0.6)
-		await mond_szoveg(sor[0], Akado.foszlany(Beall.t(sor[1]), q), {"idegen": true, "auto": 1.2})
+		Beall.szol(self, "sz_" + sor[1], lerpf(-6.0, -20.0, q / 0.6))
+		await mond_szoveg(sor[0], Akado.foszlany(Beall.t(sor[1]), q), {"idegen": true, "auto": 1.2, "neman": true})
 
 func _rea(f: AnimatedSprite2D, kulcs: String) -> void:
 	f.flip_h = bluem.position.x < f.position.x
@@ -322,21 +324,56 @@ func _papucsok() -> void:      # belebújik a nagy szandálba: csattog
 	Beall.hang("kattan", -8.0, 0.6)
 	await var_(0.3)
 
-func _agy() -> void:      # ugrál egyet az ágyon
-	var y := bluem.position.y
-	await setal(bluem, 98, 60)
-	bluem.z_index = -6
-	for m in [20.0, 30.0, 24.0]:
-		var tw := create_tween().set_trans(Tween.TRANS_QUAD)
-		tw.tween_property(bluem, "position:y", 174.0 - m, 0.24).set_ease(Tween.EASE_OUT)
-		tw.tween_property(bluem, "position:y", 176.0, 0.22).set_ease(Tween.EASE_IN)
+const NYARALO := preload("res://art/fejezet2/nyaralo.png")
+var _supped := 0.0      # mennyire süpped be az ágy Bluem alatt
+var _parna := 0.0
+func _agy_rajz(r: Rajz) -> void:
+	for i in range(-13, 12):
+		var d := roundf(_supped * (1.0 - absf(i) / 14.0))
+		if d > 0.0:
+			r.p(79 + i, 162, 1, d, Color("4a2e1e"))
+			r.draw_texture_rect_region(NYARALO, Rect2(79 + i, 162 + d, 1, 12), Rect2(79 + i, 162, 1, 12))
+	var p := roundf(_parna)
+	if p > 0.0:
+		r.draw_texture_rect_region(NYARALO, Rect2(62, 150, 28, 12), Rect2(92, 150, 28, 12))
+		r.draw_texture_rect_region(NYARALO, Rect2(62, 162, 28, 2), Rect2(94, 162, 28, 2))
+		r.draw_texture_rect_region(NYARALO, Rect2(62, 150 - p, 26, 13), Rect2(62, 150, 26, 13))
+
+func _agy() -> void:      # leül az ágy szélére, és rugózik rajta, amíg anyu oda nem néz
+	await setal(bluem, 86, 60)
+	var ul := Sprite2D.new()
+	ul.texture = load("res://art/haz/bluem_%s_ul.png" % ("polo" if "polo" in bluem.sprite_frames.resource_path else "nyar"))
+	ul.hframes = 3
+	ul.offset = Vector2(0, -43)
+	ul.position = Vector2(84, 196)
+	ul.modulate = bluem.modulate
+	ul.material = bluem.material
+	ul.z_index = -6
+	add_child(ul)
+	bluem.visible = false
+	var tw: Tween
+	for m in [0.0, 4.0, 8.0, 11.0, 13.0, 9.0]:
+		ul.frame = 1 if m > 7.0 else 0
+		tw = create_tween()      # berogy, és a rugó feldobja
+		tw.tween_property(self, "_supped", 4.0, 0.09)
+		tw.parallel().tween_property(ul, "position:y", 198.0, 0.09)
+		tw.tween_callback(func(): Beall.hang("agyrugo", -9.0, randf_range(0.92, 1.1)))
+		tw.tween_property(self, "_supped", 2.0 if m < 1.0 else 0.0, 0.1)
+		tw.parallel().tween_property(ul, "position:y", 196.0 - m, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.parallel().tween_property(self, "_parna", m * 0.5, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.tween_property(ul, "position:y", 196.0, 0.17 if m > 1.0 else 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tw.parallel().tween_property(self, "_parna", 0.0, 0.16)
 		await tw.finished
-		Beall.hang("lepes", -6.0, 0.45)
-		bluem.flip_h = not bluem.flip_h
-	bluem.z_index = 0
-	var t2 := create_tween()
-	t2.tween_property(bluem, "position:y", y, 0.25).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	await t2.finished
+	var elozo := anyu.flip_h
+	anyu.flip_h = not elozo
+	ul.frame = 0
+	_supped = 2.0
+	await var_(1.0)      # megáll, mint aki csak ott üldögél
+	_supped = 0.0
+	ul.queue_free()
+	bluem.visible = true
+	await var_(0.3)
+	anyu.flip_h = elozo
 
 # --- a tó az ablakban: vízisíző húz el a motorcsónak mögött ---
 func _ki(r: Rajz, x: float, y: float, w: float, c: Color) -> void:      # csak az üvegre rajzol, a függönyre és a keretre nem

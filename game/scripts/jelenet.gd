@@ -21,6 +21,7 @@ const ALAK := {
 	"bluem_kamasz": ["res://art/fejezet1/bluem_kamasz.tres", FELNOTT],
 	"bluem_30": ["res://art/fejezet1/bluem_30.tres", FELNOTT],
 	"bluem_37": ["res://art/fejezet1/bluem_37.tres", FELNOTT],
+	"apu_dzseki": ["res://art/fejezet1/apu_dzseki.tres", FELNOTT],
 	"apu_oreg": ["res://art/fejezet1/apu_oreg.tres", FELNOTT],
 	"nagyi_keret": ["res://art/fejezet1/nagyi_keret.tres", FELNOTT],
 	"bluem_26": ["res://art/fejezet1/bluem_26.tres", FELNOTT],
@@ -387,8 +388,8 @@ func mond(f: Node2D, kulcs: String, opt := {}) -> void:
 	if f and f.has_meta("buborek_x"):
 		opt = opt.merged({"tolt": f.get_meta("buborek_x")})
 	if Beall.felolvasva(kulcs):      # a buborék megvárja a végét
-		Beall.szol(self, "sz_" + kulcs, opt.get("db", -5.0))
-		opt = opt.merged({"neman": true, "auto": maxf(opt.get("auto", 1.0), Beall.hossz("sz_" + kulcs) - Beall.t(kulcs).length() / Beall.betutempo())}, true)
+		Beall.szol(self, Beall.sorhang(kulcs), opt.get("db", -5.0))
+		opt = opt.merged({"neman": true, "auto": maxf(opt.get("auto", 1.0), Beall.hossz(Beall.sorhang(kulcs)) - Beall.t(kulcs).length() / Beall.betutempo())}, true)
 	await b.mond(Beall.t(kulcs), fej(f) if f else opt.get("hol", Vector2(240, 60)), opt)
 
 # Odasétál: nekilendül, lassít, és összezárt lábbal áll meg (a lépéshossz az útra igazodik).

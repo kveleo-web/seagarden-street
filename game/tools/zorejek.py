@@ -7,7 +7,7 @@ R = 22050
 L = {'kerek': (2.0, 6.0, 0, .5), 'ertesites': (0, .6, 0, .6), 'cica': (0, .6, 8, .6), 'kutya_nyusz': (.1, 2.7, 10, .7), 'kutya_orul': (0, 1.5, 10, .7), 'szendvics': (0, 5, 0, .7),
      'hal': (0, 1.6, 6, .7), 'sor': (0, 1, 6, .7), 'salata': (0, 1, 6, .7), 'uborka': (0, .8, 6, .8), 'as': (0, 1.2, 6, .6), 'omlik': (0, 2, 0, .6), 'vodor': (0, 1, 6, .7),
      'tegely_le': (0, 1.2, 0, .6), 'tegely_ra': (0, 1, 0, .6), 'krem': (0, 2, 0, .6), 'uveg': (.5, 2.3, 0, .6),
-     'var_kulcs': (0, .8, 0, .5), 'var_szorny': (0, .8, 0, .5), 'var_elmerul': (0, 1.8, 0, .6), 'kvak': (0, .27, 6, .6), 'var_kapu': (0, 1, 0, .5)}
+     'var_kulcs': (0, .8, 0, .5), 'var_szorny': (0, .8, 0, .5), 'var_elmerul': (0, 1.8, 0, .6), 'kvak': (0, .27, 6, .6), 'var_kapu': (0, 1, 0, .5), 'agyrugo': (.27, .3, 6, .6)}
 for nev, (k, h, zaj, cs) in L.items():
     sz = 'highpass=f=70' + (f',afftdn=nr={zaj}:nf=-50' if zaj else '')
     a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(k), '-t', str(h), '-i', f'tools/forras/zorej/{nev}.mp3', '-af', sz, '-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768

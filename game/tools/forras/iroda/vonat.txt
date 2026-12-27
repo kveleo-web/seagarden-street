@@ -1,20 +1,26 @@
 A: A Judit lánya is ezzel szokott hazajönni. Minden pénteken.
-B: Egyedül?
-A: Egyedül. Egy táskával.
-B: Jaj, szegénykém. Pedig milyen csinos.
-A: Csinos, persze. Csak hát, harminc.
+B: Még mindig egyedül?
+A: Még mindig. Egy táskával.
+B: Jaj, szegénykém. Pedig hát nem csúnya.
+A: Nem, nem csúnya. Csak hát, harminc.
 B: Az én Krisztám harmincra már a másodikkal volt.
-A: Mondtam is az anyjának, hogy ne aggódj, majd jön valaki.
+A: Kérdeztem is az anyját, hogy te Judit, nincs ezzel a lánnyal valami?
 B: És?
-A: Azt mondta, nem aggódik.
-B: Hát, mit mondjon.
-A: A múltkor föltette a bőröndömet. Még teát is hozott. Végig mosolygott.
-B: Muszáj neki.
-A: Kérdeztem tőle, van-e valakije. Azt mondta, jól van.
-B: Az nem válasz.
-A: Hát nem.
+A: Azt mondta, boldog.
+B: Hát, mit mondjon szegény.
+A: A múltkor föltette a bőröndömet. Még teát is hozott.
+B: Van ideje.
+A: Mondtam neki, hogy olyan aranyos vagy, kár érted.
+B: Ezt mondtad neki?
+A: Hát, szeretettel.
+B: És ő?
+A: Megköszönte.
+B: Drága.
+A: Karácsonyra vettem neki egy kis fazekat. Egyszemélyeset.
+B: Az praktikus.
+A: Elsírta magát. Úgy örült.
 B: Szóltál az uradnak, hogy elindultunk?
 A: Hívtam. Nem vette föl.
 B: Meccs van.
-A: Meccs van.
-B: Az enyém se veszi. De legalább van kit hívni.
+A: Tegnap is meccs volt.
+B: Na de legalább van kit hívni.

@@ -73,6 +73,7 @@ ALAK.bluem_37 = { ...ALAK.bluem_felnott, h: ['2e1610', '4a2218', '6a3220', '8a4a
 for (const n of ['bluem_30', 'bluem_37', 'bluem_felnott']) ALAK[n + '_ul'] = { ...ALAK[n], ul: 1 };
 ALAK.anyu_oreg_ul = { ...ALAK.anyu_ul, h: SZURKE, k: R('am', 0, 1, 2, 3), gorny: 4.5, mag: .95, has: 1.6, v: 12.4, d: 12 };
 ALAK.apu_oreg = { ...ALAK.apu_nyar, h: SZURKE, k: R('ut', 0, 0, 1, 2), rov: 0, gorny: 4.6, mag: .99, has: 3, d: 13.6 };
+ALAK.apu_dzseki = { ...ALAK.apu_nyar, k: R('ut', 0, 0, 1, 2), rov: 0, gorny: 1.6, has: 1.5 };
 ALAK.apu_oreg_ul = { ...ALAK.apu_oreg, ul: 1 };
 // a nyitott iroda (scripts/asztal.gd)
 ALAK.bluem_int_ul = { ...ALAK.bluem_felnott_ul, int: 1 };      // ülve integet a lámpának
@@ -300,5 +301,7 @@ function kep(A, F) {
   }
   return Object.fromEntries(px);
 }
+// a nyaraló ágyának szélén ülve (scripts/nyaralo.gd)
+for (const n of ['bluem_nyar', 'bluem_polo']) ALAK[n + '_ul'] = { ...ALAK[n + '_nagy'], ul: 1, gatya: ALAK[n + '_nagy'].k.slice(-3) };      // ülve a ruha a combon térdig fekszik
 const ki = {}; for (const n in ALAK) ki[n] = Array.from({ length: ALAK[n].orias ? 72 : ALAK[n].ul ? 3 : n === 'bluem_ovis' ? 34 : n === 'anyu_nagy' || ALAK[n].dem ? 28 : 24 }, (_, F) => kep(ALAK[n], F));
 require('fs').writeFileSync(process.argv[2], JSON.stringify(ki));

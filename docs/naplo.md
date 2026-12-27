@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Vonat, állomás, nyaraló: Virág javításai
+- **Mit:** a két néni durvábban és alattomosabban mar, a zöld kabátos új, hétköznapibb hangot kapott. A vagon jóval alacsonyabb, a teteje el van metszve, fölötte felhős, itt-ott csillagos ég. A kisállomásra apu jön ki egy modernebb kocsival; ha Bluem késve ér oda, lehullott levelek borítják a kocsit, és apu azt mondja, most jött. A „Halkan gyere, alszunk” és a „délután apád alszik” kikerült. A nyaralóban mindenki megszólal, Bluem kivételével. Az ágynál Bluem nem ugrik fel a semmiből: leül a szélére, és azon rugózik, amíg anyu oda nem fordul.
+- **Miért:** Virág: túl színészes hang, durvább és alattomosabb marás; alacsonyabb mennyezet, metszet, ég; a szülei sosem aludtak, ha hazaért; nem tud biciklizni; anyu nyelvtana jó, a kiejtése pattogós; Ingrid és Heidi kicsit tomboy; „miért ugrik fel?”
+- **Nyom:** `vonat.gd`, `art/vonat/` (`vonat_eg`, `apu_kocsi`), `apu_dzseki`, `bluem_nyar_ul`, `bluem_polo_ul` (`figurak.js`), `nyaralo.gd`, `tools/nyaralo_hang.py`, `tools/forras/nyaralo/OLVASS.md`, `Beall.sorhang`. ElevenLabs: vonat 700, nyaraló 770, ágyrugó 13 kredit. A zöld kabátos hangja Vivianna, géppel mélyítve.
+- **Ellenőrzés:** végigjátszó próbák (vonat elöl és hátul, nyaraló magyarul és angolul), képek, anyu németje leiratozva. A hangerőt és a hanghordozást füllel nem ellenőriztem.
+
 ## 2026-12-27 – Vonat: két néni a Judit lányáról
 - **Mit:** a hátsó kocsiban a két fürdőbe utazó néni egy ismerősük lányáról beszél, aki egyedül jár haza ezzel a vonattal. Áramszünetkor elhallgatnak, az első kocsiba alig hallatszik át. A végén a néni ugyanolyan kedvesen kérdezi meg Bluemet, hogy ő is a fürdőbe megy-e. Magyarul és angolul.
 - **Miért:** Virág kérte: Magyarországon végig elszórva ilyen emberek, először a vonaton.
