@@ -48,6 +48,11 @@ ALAK.uwe_nagy = { nagy: 1, haj: 'kalap', h: SZOKE, sap: R('khaj', 0, 1, 2, 3), k
 ALAK.bluem_nyar_nagy = { ...ALAK.bluem_nagy, k: R('kruha', 0, 1, 2, 3), n: LAB, c: R('kod', 0, 2, 4), alja: 14, c_: 10.6, rov: 1, mag: 1.12 };
 ALAK.bluem_polo_nagy = { ...ALAK.bluem_nyar_nagy, k: FEHER, v: 11.4, d: 12, c_: 12.6, alja: 9.5, minta: 'smiley' };
 ALAK.kollega_de = { haj: 'fiu', h: SZOKE, k: R('lsky', 0, 1, 2, 3), n: R('orz', 0, 1, 2, 3), c: R('ules', 0, 1, 2), v: 12.6, d: 10.8, c_: 12, alja: 37, gomb: 1, mag: 1.01, telefon: 1 };
+// a FLIDA nyugodt, jól öltözött vevői és a pénztárosnő (Virág, 2026-12-27)
+ALAK.flida_nola = { haj: 'bob', h: SZURKE, k: ['8a5a1c', 'b87a24', 'dca03a', 'f0c468'], n: R('viz', 2, 2, 3, 4), c: R('kruha', 0, 1, 2), v: 11.8, d: 10, c_: 12.4, alja: 27, bo: 1.4, gomb: 1, mag: 1 };
+ALAK.flida_ur = { haj: 'kalap', h: SZURKE, sap: R('khaj', 0, 1, 2, 3), k: ['1c5a68', '286e82', '358a98', '6cbcb8'], n: R('khaj', 0, 0, 1, 2), c: R('ules', 0, 1, 2), v: 13.4, d: 12, c_: 12.6, alja: 27, gomb: 1, mag: 1 };
+ALAK.flida_voros = { haj: 'konty', h: VOROS, k: ['8a2c58', 'b8447a', 'dc6a9c', 'f0a0c0'], n: R('khaj', 1, 1, 2, 3), c: R('ules', 0, 1, 2), v: 11.2, d: 9.2, c_: 12, alja: 34, cipzar: 0, bo: .6, mag: .98 };
+ALAK.flida_penz = { haj: 'goendor', h: SZOKE, k: FEHER, n: R('belso', 0, 1, 2, 3), c: R('ules', 0, 1, 2), v: 12, d: 11.4, c_: 13, alja: 30, bo: .6, gomb: 1, mag: .97 };
 // a határőr árnyalakja: 0-15 séta, 16-27 összehúzódik emberré (dem: 1 → 0); a kontúrján vékony fény fut
 const ARNY = ['07080f', '0b0c15', '0d0f19', '46557c'];
 ALAK.or_arny = { ...ALAK.or, dem: 1, k: ARNY, n: ['07080f', '090a12', '0b0c15', '2c3653'], c: ARNY, h: ARNY, sap: ARNY, ov: 0, bajusz: 0 };

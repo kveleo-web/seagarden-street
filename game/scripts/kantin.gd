@@ -54,6 +54,7 @@ func _ready() -> void:
 	_run()
 
 func _process(dt: float) -> void:
+	_levego(dt)
 	super._process(dt)
 	# közelítéskor a tükörvonal együtt mozog a képpel
 	_tm.set_shader_parameter("vonal", roundf(position.y + VONAL * scale.y))
@@ -163,19 +164,48 @@ func _lampafeny() -> void:
 var _falat := 0
 var _csend := false
 var _beszel: Array = []
-func _duma(elso := 1, utolso := 12, szunet := 0.15, db := 0.0) -> void:
-	for i in range(elso, utolso + 1):      # a sorrend és a távolság: tools/iroda_hang.py (KN)
+func _asztal() -> void:      # a szomszéd asztal; újra beülve a másik témával kezdik
+	var t := [["duo_en", [1, 7, 10, 13]] if Beall.nyelv == "en" else ["kn", [1, 7, 10, 13, 14], 16], ["alfredo_" + Beall.nyelv, [4, 7, 10, 19]]]
+	if Beall.kantin_kor % 2 == 1:
+		t.reverse()
+	Beall.kantin_kor += 1
+	Beall.ment()
+	for b in t:
+		await _duma(b[0], 1, b[2] if b.size() > 2 else 99, 0.15, 0.0, b[1])
+
+# a „vag” sorok végébe már belebeszél a másik
+func _duma(nev: String, elso: int, utolso: int, szunet: float, db: float, vag := []) -> void:
+	for i in range(elso, utolso + 1):      # a sorrend és a távolság: tools/iroda_hang.py
+		var n := "%s_%d" % [nev, i]
+		if not Beall.van_hang(n):
+			return
 		while _csend:
 			await get_tree().process_frame
 		if not _figyel and _falat > 0:
 			return
-		_beszel.append(Beall.szol(self, "kn_%d" % i, db + lerpf(-9.0, -3.0, _falat / 5.0) + (1.5 if Beall.hangulat == 2 else 0.0)))
-		# eleinte megvárják egymást, aztán egyre jobban egymás szavába vágnak
-		var var_ido := Beall.hossz("kn_%d" % i) * lerpf(1.0, 0.8, _falat / 5.0) + szunet * lerpf(1.0, 0.0, _falat / 5.0)
+		if elso == 1:
+			_lok = 0.5
+		_beszel.append(Beall.szol(self, n, db + lerpf(-9.0, -3.0, _falat / 5.0) + (1.5 if Beall.hangulat == 2 else 0.0)))
+		# belebeszélnek egymás kortyába, aztán egyre jobban egymás szavába vágnak
+		var var_ido := Beall.hossz(n) * (0.8 if i in vag else 0.94) * lerpf(1.0, 0.85, _falat / 5.0) + szunet * lerpf(1.0, 0.0, _falat / 5.0)
 		var ido := 0.0
 		while ido < var_ido:
 			await get_tree().process_frame
 			ido += get_process_delta_time()
+
+# Ahogy a többiek beszélnek, megtelik a levegő (Virág, 2026-12-27): ugyanaz az erőtér, mint a szörnyek körül, csak itt nincs szörny.
+# Falatról falatra nő, akkor is, ha Bluem nem eszik tovább; minden mondattal lök egyet. Amikor mindenki elhallgat, a levegő is megáll.
+var _feszult: Node2D
+var _regota := 0.0
+var _lok := 0.0
+func _levego(dt: float) -> void:
+	if _feszult == null:
+		return
+	_lok = move_toward(_lok, 0.0, dt * 0.35)
+	if not _csend:
+		_regota += dt
+	var cel := 0.3 + 0.32 * _falat + minf(0.8, _regota / 45.0) + _lok
+	_feszult.set_meta("szorny", 0.25 if _csend else minf(2.4, cel))
 
 # mindenki elhallgat, és ide figyel
 func _elhallgat() -> void:
@@ -252,8 +282,12 @@ func _input(e: InputEvent) -> void:
 func _run() -> void:
 	_zaj = Beall.hurok(self, "kantin_moraj")
 	create_tween().tween_property(_zaj, "volume_db", -26.0, 1.5)
-	_duma()
-	_duma(13, 18, 3.0, -3.0)      # a távolabbi asztalok, alattuk
+	_feszult = Node2D.new()
+	add_child(_feszult)
+	szorny(_feszult)
+	_asztal()
+	if Beall.nyelv != "en":
+		_duma("kn", 17, 22, 3.0, -3.0)      # a távolabbi asztalok, alattuk
 	_jon()
 	await var_(1.4)
 	_figyel = true
@@ -282,6 +316,7 @@ func _run() -> void:
 			_figyel = false
 			_piszka.el = false
 			await var_(0.25)
+			_feszult.visible = false
 			_zaj.stop()      # a harsanásra minden elnémul
 			for b in _beszel:
 				if is_instance_valid(b):

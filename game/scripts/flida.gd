@@ -11,7 +11,19 @@ var orseg: AnimatedSprite2D
 const TALP := 212.0
 const AJTO := 172.0
 const KINT := Color(0.5, 0.52, 0.72)     # esős este az utcán
-const BENT := Color(1.0, 0.95, 0.88)     # a bolt meleg fénye
+const BENT := Color(1.1, 1.06, 1.0)      # a bolt meleg fénye
+# Odabent világos és nyugodt minden (Virág, 2026-12-27): a vevők egy-egy jó krémért jönnek, fizetnek, mennek; a csapot elzárják,
+# az AKTION-kosárhoz nem nyúlnak. Senki nem magyarázza. Amikor az őr elindul, a fény visszahúzódik.
+const PENZTAR := 232.0
+const CSAP := 538.0
+const TASKA := ["zzz", "z.z", "zzzzz", "zfffz", "zzzzz", "zzzzz", "zzzzz"]
+var _vilagos: Sprite2D                    # flida_fenyes.png
+var _fenyero := 0.0
+var _nyugalom := 1.0
+var _homaly: ShaderMaterial
+var _csap := -1.0                         # mióta folyik a víz (-1: el van zárva)
+var _viz: AudioStreamPlayer
+var _pultos: AnimatedSprite2D
 var _el := true
 var cetli: Szocetli
 var _allas := {"ido": 0.0}
@@ -27,14 +39,24 @@ func _ready() -> void:
 	super._ready()
 	hatter(load("res://art/fejezet1/flida_este.png"))
 	add_child(Hatas.uj("zapor", [Rect2(0, 0, 168, 206), Rect2(168, 0, 276, 88), Rect2(444, 0, 276, 88)], 150, [Color(0.62, 0.66, 0.9, 0.22), Color(0.75, 0.78, 0.95, 0.14)]))
-	orseg = figura("or", 240, TALP)
+	_vilagos = hatter(load("res://art/fejezet1/flida_fenyes.png"), 1, -9)
+	_pultos = figura("flida_penz", 197, 207)
+	_pultos.z_index = -4
+	var pult := Sprite2D.new()      # a pult a pénztárosnő előtt
+	pult.texture = load("res://art/fejezet1/flida_pult.png")
+	pult.centered = false
+	pult.position = Vector2(183, 162)
+	pult.z_index = -3
+	add_child(pult)
+	orseg = figura("or", 258, TALP)
 	orseg.set_meta("hang", -24.0)
-	var va := figura("vevo_a", 330, TALP - 2)
-	var vb := figura("vevo_b", 470, TALP + 1, true)
+	var va := figura("flida_nola", 401, TALP - 2)
+	var vb := figura("flida_ur", 470, TALP + 1, true)
+	var vc := figura("flida_voros", 429, TALP - 2, true)
 	anyu = figura("anyu", 92, TALP)
 	bluem = figura("bluem", 66, TALP)
 	bluem.z_index = 2
-	_alakok = [orseg, va, vb, anyu, bluem]
+	_alakok = [orseg, va, vb, vc, _pultos, anyu, bluem]
 	tukor(720.0, 213.0, 168.0)
 	_neon = Neon.uj(Rect2(146, 49, 17, 79), Color("ff3d92"), 0.34)
 	add_child(_neon)
@@ -42,7 +64,7 @@ func _ready() -> void:
 	_cso = Villodzas.uj([Rect2(530, 106, 60, 3), Rect2(616, 106, 60, 3)], Rect2(168, 88, 552, 182), 0.26)
 	add_child(_cso)
 	fenyforras([[Vector2(300, 108), 260.0, Color(1.0, 0.86, 0.66, 0.8)], [Vector2(620, 140), 240.0, Color(1.0, 0.72, 0.76, 0.8)], [Vector2(154, 90), 110.0, Color(1.0, 0.45, 0.7, 0.7)]])      # bolti csövek, rózsaszín vitrin, neoncégér
-	legkor({"feny": Vector2(440, 160), "sugar": Vector2(420, 190), "sotet": 0.4, "por": 0.5}, 720.0)
+	_homaly = legkor({"feny": Vector2(440, 160), "sugar": Vector2(420, 190), "sotet": 0.4, "por": 0.5}, 720.0)
 	legkor({"sotet": 0.0, "kod": Vector2(168, 212), "kod_ero": 0.8, "kod_szin": Color(0.46, 0.4, 0.66)}, 168.0, -8)
 	cetli = Szocetli.new()
 	ui.add_child(cetli)
@@ -58,26 +80,149 @@ func _ready() -> void:
 	hely(454, 524, func(): await _polc(488, "f_c3", "f_polc3", "w_csillog"), false, true, Vector2(488, 112))
 	hely(545, 695, _vitrin, false, false, Vector2(632, 132))
 	Mutatvany.flida(self)
-	_vasarlo(va, 270, 380)
-	_vasarlo(vb, 400, 530)
+	targy(334, 356, _kosarban, Rect2(334, 166, 22, 42), Vector2(344, 166))
+	targy(526, 546, _csapot, Rect2(530, 124, 18, 82), Vector2(539, 152))
+	_viz = Beall.hurok(self, "eso")
+	_viz.pitch_scale = 2.1
+	Rajz.uj(self, -2, _vizsugar)
+	_ketten(va, vc)
+	_vasarlo(vb, 2, [500.0, 566.0], 5.0)
 	_or_all()
 	_indul()
 
-# a vásárlók lassan járnak a polcok közt, meg-megállnak
-func _vasarlo(f: AnimatedSprite2D, a: float, b: float) -> void:
-	await var_(randf_range(0.5, 2.0))
+# Két nő a polcnál, közvetlenül Bluem mellett: szelektív, magyar szomszédok, drága autó. Felirat nincs, Bluem úgysem érti.
+var _nok: AudioStreamPlayer
+func _ketten(a: AnimatedSprite2D, b: AnimatedSprite2D) -> void:
+	await var_(1.0)
+	while _el and bluem.position.x < 214.0:      # akkor kezdik, amikor Bluem beér
+		await get_tree().process_frame
+	if not _el:
+		return
+	_nok = Beall.szol(self, "flida_nok", -30.0)
+	var ido := 0.0      # órával, mert a böngésző nem mindig jelzi a hang végét
+	while _el and ido < Beall.hossz("flida_nok") and is_instance_valid(_nok):
+		ido += get_process_delta_time()
+		var kozel := 1.0 - clampf((absf(bluem.position.x - 418.0) - 30.0) / 260.0, 0.0, 1.0)
+		_nok.volume_db = lerpf(_nok.volume_db, lerpf(-21.0, -2.0, kozel), 0.1)
+		_nokozel = kozel
+		await get_tree().process_frame
+	_nokozel = 0.0
+	if not _el:      # megjött az őr: elhallgatnak
+		if is_instance_valid(_nok):
+			create_tween().tween_property(_nok, "volume_db", -60.0, 0.5)
+		return
+	_vasarlo(a, 1, [604.0], 0.6)
+	_vasarlo(b, 1, [470.0], 2.4)
+
+var _nokozel := 0.0
+
+# Egy vevő: odamegy, levesz egy tégelyt, fizet, és a kis papírzacskóval, esernyő alatt hazamegy. Később jön a következő.
+func _vasarlo(f: AnimatedSprite2D, hang: int, polcok: Array, kesik: float) -> void:
+	var d := {"f": f, "kez": "", "szin": [Color("d8456a"), Color("e0a83c"), Color("4aa4aa")][int(kesik) % 3]}
+	Rajz.uj(self, 1, _keznel, d)
 	while _el and is_instance_valid(f):
-		await setal(f, randf_range(a, b), 18.0, false)
+		await var_(kesik)
 		if not _el:
 			return
-		f.flip_h = randf() < 0.5
-		await var_(randf_range(2.0, 4.5))
+		await _setal_be(f, polcok.pick_random())
+		if not _el:
+			return
+		f.flip_h = false
+		await var_(1.6)
+		if not _el:
+			return
+		f.play("nyul")
+		await var_(0.9)
+		d.kez = "tegely"
+		allj(f)
+		await var_(1.4)
+		await _setal_be(f, PENZTAR)
+		if not _el:
+			return
+		f.flip_h = true
+		_pultos.flip_h = false
+		d.kez = ""
+		Beall.szol(self, "flida_penz%d" % hang, lerpf(-34.0, -7.0, _fenyero))
+		await var_(1.6)
+		_pultos.play("nyul")
+		await var_(1.2)
+		d.kez = "taska"
+		allj(_pultos)
+		await var_(maxf(0.0, Beall.hossz("flida_penz%d" % hang) - 2.8))
+		if not _el:
+			return
+		await setal(f, -40.0, 24.0, false)
+		d.kez = ""
+		kesik = randf_range(7.0, 14.0)
+
+# menet közben, ha folyik a csap, valamelyikük elzárja; szó nélkül
+func _setal_be(f: AnimatedSprite2D, x: float) -> void:
+	if _csap > 1.0 and _el:
+		_csap = 0.01      # más már nem indul érte
+		await setal(f, CSAP - 7.0, 30.0, false)
+		if not _el:
+			return
+		f.flip_h = false
+		f.play("nyul")
+		await var_(0.6)
+		if _csap >= 0.0:
+			Beall.hang("kattan", -14.0, 1.5)
+		_csap = -1.0
+		await var_(0.6)
+		allj(f)
+	if _el:
+		await setal(f, x, 24.0, false)
+
+func _csapot() -> void:
+	bluem.play("nyul")
+	await var_(0.4)
+	Beall.hang("kattan", -10.0, 1.3)
+	_csap = -1.0 if _csap >= 0.0 else 1.1
+	await var_(0.4)
+	allj(bluem)
+
+func _vizsugar(n: Rajz) -> void:
+	if _csap < 0.0:
+		return
+	n.p(534, 161, 1, 6, Color("d8f0f4"))
+	n.p(533 + int(n.t * 14.0) % 3, 166, 2, 1, Color("f4ffff"))
+
+func _kosarban() -> void:
+	bluem.play("nyul")
+	await var_(0.4)
+	for i in 3:
+		Beall.hang("kattan", -16.0, randf_range(1.6, 2.4))
+		Mutatvany.szor(self, 3, 5, Rect2(338, 180, 13, 4), Vector2(-22, 22), Vector2(-52, -26), 190.0, 0.6, [Color("dc5660"), Color("e0c040"), Color("4aa4aa"), Color("7ab050")], 206.0)
+		await var_(0.22)
+	allj(bluem)
+
+# ami a kezükben van, és odakint az esernyő
+func _keznel(n: Rajz) -> void:
+	var f: AnimatedSprite2D = n.d.f
+	if not is_instance_valid(f):
+		return
+	var ir := -1.0 if f.flip_h else 1.0
+	var x := roundf(f.position.x)
+	var y := roundf(f.position.y)
+	if n.d.kez == "tegely":
+		n.p(x + ir * 7.0 - 2.0, y - 27.0, 5, 4, Color("f6f0e0"))
+		n.p(x + ir * 7.0 - 2.0, y - 29.0, 5, 2, Color("c23446"))
+	elif n.d.kez == "taska":
+		n.minta(TASKA, Vector2(x + ir * 5.0 - 2.0, y - 21.0), {"z": Color("f4e4c4"), "f": Color("a8386e")})
+	if f.position.x < AJTO - 4.0:      # kinyitja az ernyőt
+		var e: Color = n.d.szin
+		n.p(x + ir * 4.0, y - 57.0, 1, 30, Color("3a3040"))
+		for k in 7:
+			var fel := [4, 8, 11, 13, 14, 15, 15][k] as int
+			n.p(x + ir * 4.0 - fel, y - 64.0 + k, fel * 2 + 1, 1, e.lightened(0.18) if k < 2 else e)
+		for k in 3:
+			n.p(x + ir * 4.0 - 10 + k * 10, y - 57.0, 1, 1, e.darkened(0.3))
 
 # az őr az ajtónál áll, néha körbenéz
 func _or_all() -> void:
-	while _el and is_instance_valid(orseg) and orseg.position.x < 245:
+	while _el and is_instance_valid(orseg) and orseg.position.x < 262:
 		await var_(randf_range(2.5, 5.0))
-		if _el and orseg.position.x < 245:
+		if _el and orseg.position.x < 262:
 			orseg.flip_h = not orseg.flip_h
 
 func _szo(k: String) -> void:
@@ -87,8 +232,14 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	if bluem and _radio:
 		var bent := smoothstep(110.0, 230.0, bluem.position.x)
-		_radio.volume_db = lerpf(_radio.volume_db, lerpf(-27.0, -7.0, bent), minf(1.0, delta * 3.0))
+		_radio.volume_db = lerpf(_radio.volume_db, lerpf(-27.0, -7.0 - 6.0 * _nokozel, bent), minf(1.0, delta * 3.0))
 		_bolt.volume_db = lerpf(_bolt.volume_db, lerpf(-44.0, -11.0, bent), minf(1.0, delta * 3.0))
+		_fenyero = lerpf(_fenyero, lerpf(0.3, 1.0, bent) * _nyugalom, minf(1.0, delta * 2.0))
+		_vilagos.modulate.a = _fenyero
+		_homaly.set_shader_parameter("sotet", lerpf(0.4, 0.04, _fenyero))
+		_viz.volume_db = lerpf(_viz.volume_db, -19.0 if _csap >= 0.0 else -60.0, minf(1.0, delta * 12.0))
+		if _csap > 1.0:
+			_csap += delta
 		_eso.volume_db = lerpf(_eso.volume_db, lerpf(-24.0, -52.0, bent), minf(1.0, delta * 3.0))
 	if bluem == null:
 		return
@@ -171,6 +322,7 @@ func _krem(i: int) -> void:
 	await var_(0.9)
 	Beall.hang("tegely_le", -5.0)
 	_cso.indul()
+	create_tween().tween_property(self, "_nyugalom", 0.2, 2.2)
 	await var_(0.8)
 	Beall.hang("krem", -12.0)
 	kovet = orseg

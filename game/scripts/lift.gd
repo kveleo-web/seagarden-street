@@ -1,6 +1,7 @@
 extends Jelenet
 # Intermezzo, a keret eleje: egy másik őszi hétfő, túlzsúfolt lift az irodában. Valaki dobozban rántott húst hozott.
-# Bluem odanéz, beleszagol, és a kép átmegy 1987-be (halasbode.gd). Senki nem beszél.
+# Bluem odanéz, beleszagol, és a kép átmegy 1987-be (halasbode.gd). Hozzá senki nem szól; mellette a kiárusításról beszélnek,
+# aztán arról, ki hova költözött (Virág, 2026-12-27). Csak hallani őket. Ahogy beleszagol a dobozba, elhalkulnak.
 
 var bluem: AnimatedSprite2D
 var _emberek: Array = []
@@ -273,6 +274,11 @@ func _kozel_goz(n: Node2D) -> void:
 				if (Para.BAYER[(ay % 4) * 4 + posmod(ax, 4)] + 0.5) / 16.0 < (0.34 + 0.3 * _gozol) * sin(f * PI):
 					n.draw_rect(Rect2(ax, ay, 1, 1), Color(1, 0.97, 0.88, 0.55))
 
+var _hallani := true
+func _beszelnek() -> void:
+	await Beall.foszlany(self, "lift", -5.0, func(): return _hallani)
+	await Beall.foszlany(self, "koltozes", -6.0, func(): return _hallani)
+
 func _fut() -> void:
 	Beall.hatterhang("zsongas", -22.0)
 	_kozel = Node2D.new()
@@ -287,6 +293,7 @@ func _fut() -> void:
 	create_tween().tween_property(self, "_emel", 100.0, 1.4)
 	await var_(2.2)
 	await _bent()
+	_beszelnek()
 	await setal(_emberek[1], 164, 18)
 	await var_(0.4)
 	_emberek[2].flip_h = true
@@ -294,7 +301,7 @@ func _fut() -> void:
 	await var_(1.0)
 	_apro()
 	jelek.append(_doboz_hol - Vector2(0, 26))
-	await _var_ra("sug_doboz", 9.0)
+	await _var_ra("sug_doboz", 45.0)      # van idő végighallgatni őket
 	jelek.clear()
 	_piszka.el = false
 	goz.visible = true
@@ -306,6 +313,10 @@ func _fut() -> void:
 	await var_(0.9)
 	await _var_ra("sug_szag", 9.0)
 	# beleszagol: a lift zaja eltompul, a kép melegszik, a hús hallá válik
+	_hallani = false
+	for p in get_children():
+		if p is AudioStreamPlayer and p.is_in_group("foszlany"):
+			create_tween().tween_property(p, "volume_db", -50.0, 1.4)
 	Beall.hatterhang("", 0)
 	create_tween().tween_property(self, "_gozol", 1.0, 1.2)
 	create_tween().tween_property(hus, "modulate", Color(1.12, 1.0, 0.84), 1.2)

@@ -26,3 +26,8 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 ## Család
 
 - Virág: a család elég rasszista volt, aztán szépen lassan leszoktak róla.
+
+## Hallott mellékszereplők (Virág, 2026-12-27)
+- **A sárkány és az apuka** (Bleibe): házhiteles, harmincas, főnökösködő nő, és tökéletes, vagánykodó férfi. Kiárusításon vett székek, kimosott céges pulcsi 2016-ból. Ebédlő, lift, folyosó; az irodában is visszatérnek, ugyanazzal a két hanggal, előbb hallani őket, mint látni.
+- **Zsolti:** sosem látjuk. Csak jóhiszemű; ezt senki nem mondja ki.
+- **FLIDA:** a pénztárosnő, három vevő (sárga kabátos nő, vörös hajú nő, kalapos úr), nyugodtak és kedvesek. A két nő a magyar szomszédokról beszél Bluem mellett, németül.

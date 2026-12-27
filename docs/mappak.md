@@ -82,3 +82,5 @@
 - `game/scripts/etel.gd` + `game/art/etelek.png`, `game/art/fejezet1/franciasalata.png`: étel-közelképek. `game/tools/hal_foltok.py`: a fogyó hal; egyszer futott, ne futtasd újra.
 - `game/art/fejezet1/szocreal_*.png`: az óvodáskor szocreál részletei. `*_strand.png`: fürdőruhás figurák.
 - `game/shaders/lekopik.gdshader`: a színházterem átkopik tornateremmé (`ora.gd`).
+- `game/tools/parbeszed.py`: két hang egyben felvett párbeszéde (ElevenLabs, kreditbe kerül). Az irodai hangok forrása: `game/tools/forras/iroda/`, ebből készít hangfájlt a `game/tools/iroda_hang.py` (`kn_*.wav`, a hosszabb foszlányok `game/hang/*_hu_*.ogg`, `*_en_*.ogg`).
+- `game/tools/flida_feny.py`: a világos FLIDA (`flida_fenyes`, `flida_pult`, `flida_vitrin_fenyes`). `game/tools/kantin_ruha.py`: a spórolósok kimosott pulcsija; egyszer futott, ne futtasd újra.

@@ -2,6 +2,24 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Spórolósok az ebédlőben, a liftben és a folyosón; angol hangok
+- **Mit:**
+  - Ebédlő: új beszélgetés (fizetős nőgyógyász, majonézes alfredo, Zsolti). Beülésenként felváltva más témával kezdik. A szomszéd asztalnál ketten ugyanabban a kimosott céges pulcsiban ülnek.
+  - Lift: a kiárusításról beszélnek, aztán arról, ki hova költözött. Ahogy Bluem beleszagol a dobozba, elhalkulnak. A lift most 45 másodpercig vár a játékosra (eddig 9).
+  - Folyosó: a kártyaolvasónál mögötte beszélnek a kirakott szerverekről és a nyomtatóról.
+  - Angolra állítva ugyanezek a hangok angolul beszélnek; a távolabbi asztalok magyar mondatai ott nem szólnak.
+- **Miért:** Virág kérte. A hallott foszlány jobb, mint a leírt párbeszéd.
+- **Nyom:** `beall.gd` (`FOSZLANY`, `foszlany()`, `kantin_kor`), `kantin.gd` (`_asztal`, `_duma`), `lift.gd`, `folyoso.gd`, `tools/iroda_hang.py`, `tools/kantin_ruha.py`; szövegek: `docs/irodai-foszlanyok.md`. ElevenLabs: 2770 kredit, a kulcs 8000-es keretéből 265 maradt.
+- **Ellenőrzés:** visszaírás beszédfelismerővel, végigjátszó próbák, böngészős képek. A hangerőket füllel nem ellenőriztem. Az angol alfredo-beszélgetés nincs felvéve.
+
+## 2026-12-27 – Világos FLIDA, két nő a szomszédokról; élőbb kantin, feszült levegő
+- **Mit:**
+  - FLIDA: bent világos falak és kő, pénztárosnő, három új vevő. Egy tégelyért jönnek, fizetnek („Wie immer?” „Wie immer.”), és esernyő alatt hazamennek. Bluem megnyithatja a csapot, amit egy vevő elzár, és turkálhat az AKTION-kosárban. Két nő a polcnál a szelektívről és a magyar szomszédokról beszél (hang, felirat nélkül). Amikor az őr elindul, a bolt visszasötétedik, és ők is elhallgatnak.
+  - Kantin: félbehagyott, egymásba érő mondatok, korty, rágás, evőeszköz. Közben megtelik a levegő: dübörgés, köd, képcsúszás falatról falatra; amikor mindenki elhallgat, visszaesik.
+- **Miért:** Virág kérte. Ausztriában nincs gond a jó közérzettel, ott nem luxus.
+- **Nyom:** `flida.gd`, `tools/flida_feny.py` → `flida_fenyes.png`, `flida_pult.png`, `flida_vitrin_fenyes.png`; `tools/figurak.js` (`flida_*`), `tools/flida_hang.py`, `tools/forras/flida_nok.*`, `wieimmer*`; `kantin.gd` (`_levego`), `tools/forras/iroda/duo2.*`, `tools/iroda_hang.py`. ElevenLabs: 752 kredit.
+- **Ellenőrzés:** visszaírás beszédfelismerővel, böngészős képsorok, végigjátszó próbák. A hangerőket füllel nem ellenőriztem.
+
 ## 2026-12-27 – Kevésbé színészes kantin
 - **Mit:** a sárkány és az apuka egyben felvett párbeszédben felelget egymásnak, élőbb szöveggel. A távolabbi asztalok külön, alattuk beszélnek.
 - **Miért:** Virág: „lehetnek még ezek a hangok kevésbé színészesek”. A mondatonként adott rendezői utasítás („hencegve”) tette őket azzá.

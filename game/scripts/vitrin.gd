@@ -38,7 +38,7 @@ static func nyit(jel: Jelenet, c: Szocetli, all: Dictionary) -> int:
 	v.allas = all
 	v._or = load("res://art/fejezet1/or.tres")
 	v.j = jel
-	v._bg = load("res://art/fejezet1/flida_vitrin.png")
+	v._bg = load("res://art/fejezet1/flida_vitrin_fenyes.png")
 	v._tegely = load("res://art/fejezet1/flida_tegelyek.png")
 	jel.ui.add_child(v)
 	jel.sugo("sug_vitrin")

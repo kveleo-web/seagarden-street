@@ -7,18 +7,22 @@ A többi asztal felől jön, tompán, evőeszközcsörgés közt. Egyszerre egy 
 
 **A szomszéd asztal, Bluem mellett: a főnökösködő harmincas nő és a vagánykodó apuka**
 Egyben felvett párbeszéd, rendezői utasítás nélkül (`game/tools/parbeszed.py`), hogy ne legyen színészes.
-- Nő: Hát, húszmillió az önrész, a többi meg hitel. Harminc év. Na és.
-- Férfi: Az Apgarja tízes lett. Tízes. Hát, az apja lánya.
-- Nő: A húgomnak is van lakása, csak a szüleink haszonélvezetével. Hát, az nem saját lakás, az gyerekszoba.
-- Férfi: Kati most három évig otthon lesz vele, így beszéltük meg.
-- Nő: Én mondtam neki, hogy vagy kertes ház, vagy keressen mást.
-- Férfi: Ja. Én meg futok reggelente, tízet. Babakocsival. Na jó, ötöt.
-- Nő: Mindennap kint vagyok az építkezésen, mert ha nem állok ott, nem csinálnak semmit.
-- Férfi: Éjjel én nem kelek, nekem másnap dolgozni kell.
-- Nő: A konyhaszigetet már kétszer elbontattam velük.
-- Férfi: A motort azt nem adom el. Rendbe jön a hátam, aztán megint ráülök.
+- Nő: Hát húszmillió az önrész, a többi meg... hitel. Harminc év. Na és.
+- Férfi: (evés közben) Mm. Nekünk meg az Apgarja, figyelj, tízes lett. Tízes. Hát, az apja lánya.
+- Nő: A húgomnak is van lakása, de hát... a szüleink haszonélvezetével. Az nem saját lakás, az... az gyerekszoba.
+- Férfi: Ja, ja. Na, Kati meg most, öö, három évig otthon lesz vele. Így beszéltük meg.
 - Nő: És Kati hogy van?
-- Férfi: Kati? Jól van, persze. Fáradt.
+- Férfi: Kati? (evés közben) Jól van, persze. Fáradt.
+- Nő: Én mondtam neki, hogy figyelj, vagy kertes ház, vagy...
+- Férfi: Vagy keressen mást.
+- Nő: Vagy keressen mást, igen.
+- Férfi: Én meg futok reggelente. Tízet. Babakocsival. Na jó, hát, ötöt.
+- Nő: (evés közben) Nekem meg ott kell állnom, érted, az építkezésen, mindennap, mert ha nem vagyok ott, nem csinálnak semmit. Semmit.
+- Férfi: Éjjel én nem kelek. Hát nekem másnap dolgozni kell.
+- Nő: A konyhaszigetet, azt már kétszer elbontattam velük.
+- Férfi: Kétszer?
+- Nő: Kétszer.
+- Férfi: A motort, azt nem adom el. Rendbe jön a hátam, aztán... na. Majd megint ráülök.
 
 Az alábbiakból a távolabbi asztalok beszélnek (a „Férfi 2” kimaradt, az apuka vette át):
 
@@ -58,3 +62,186 @@ Anyanyelvi szintű, laza német, folyosói visszhanggal. Messziről csak a dalla
 
 ## A hívás másik vége (d_h1–d_h4)
 Német nő telefonhangja, vékony vonalon: udvarias, egyre türelmetlenebb.
+
+## Hosszabb foszlányok (2026-12-27, `hang/*.ogg`)
+Virág iránya: az ilyen hallott foszlány ezerszer jobb, mint a leírt párbeszéd; a későbbi jelenetekbe is kell, az irányt ő mondja. Nem mind az ebédlőbe való: lift, folyosó is. A nő és az apuka az irodában is visszatér: előbb hallani őket, mint látni. Senki nem mondja ki, hogy a spórolásuk már póz, és azt sem, hogy Zsolti csak jóhiszemű.
+
+### Ebédlő: nőgyógyász, alfredo, Zsolti (`duo3.txt`)
+Minden második beüléskor ezzel kezdik.
+- Nő: Amúgy a nőgyógyász, öö, harmincötezer volt. Húsz perc.
+- Férfi: Kati is fizetősre jár. Hát, ezen ne spóroljunk.
+- Nő: Legalább rám néz, miközben beszél.
+- Férfi: (evés közben) Te, ez, öö... ez most alfredo?
+- Nő: Ki van írva. Chicken alfredo.
+- Férfi: De ebben nincs majonéz.
+- Nő: Mert nem is kell bele. Tejszín kell, meg krémsajt.
+- Férfi: Én majonézzel kötöm. Egy nagy kanállal, a végén. Olyan selymes lesz.
+- Nő: Selymes? Én ételízesítővel. Meg egy kicsi cukorral.
+- Férfi: Cukor? Na jó, de akkor ketchup is mehet.
+- Nő: A gyerekeknek azzal csinálom.
+- Férfi: Az olaszok is így csinálják. Csak ott más a tejszín.
+- Nő: A Zsolti meg hozza a kis dobozait. Vasárnap megfőz öt napra.
+- Férfi: Food prepping.
+- Nő: Cukkini. Öt doboz cukkini.
+- Férfi: Aranyos gyerek amúgy.
+- Nő: Nagyon aranyos.
+- Férfi: Bement a főnökhöz, hogy ő szívesen marad tovább, ha kell. Ingyen.
+- Nő: Jaj. Hát, ő... ő ilyen lelkes.
+- Férfi: Nem rossz ember. Csak hát, tudod. Nem egy észkombájn.
+- Nő: És amikor pogácsát hozott? Az egész emeletnek. Az anyja sütötte.
+- Férfi: Mert hogy születésnapja volt.
+- Nő: Senki nem tudta. Ott állt a tálcával, szegény.
+- Férfi: Szegény.
+- Nő: A pogácsa mondjuk jó volt.
+- Férfi: Az jó volt. Egy kis majonézzel.
+
+### Lift: kiárusítás (`duo4.txt`)
+- Nő: Pénteken lesz megint kiárusítás. A B épületben.
+- Férfi: Tudom, már bent voltam. Félretettem két széket.
+- Nő: Mi az ebédlőbe is onnan vettük. Hat szék, háromezer.
+- Férfi: Darabja?
+- Nő: Összesen.
+- Férfi: Hm. Mi a babaszobába a tárgyalóasztalt. Egy kicsit ki kell kerülni, de tömör lap.
+- Nő: A gyerekek laptopja is ilyen. Nincs rajta sz betű.
+- Férfi: Minek az oda. Nálunk az egész ház három leselejtezett routerről megy.
+- Nő: És megy?
+- Férfi: Hát, a fürdőben nem.
+- Nő: Én ezt a pulcsit is még a csapatépítőn kaptam. Tizenhatban.
+- Férfi: Teljesen jó az. Kati is mondta, hogy menjünk el valahova hétvégére. Mondom, minek, van otthon kert.
+- Nő: Ötvenezer egy wellness. Egy éjszaka.
+- Férfi: És mit kapsz érte? Meleg vizet.
+- Nő: Aki ezt megengedi magának, az... nem tudom. Annak nincs más.
+- Férfi: Nincs. Azt a zsömlét megeszed? Mert akkor elviszem.
+
+### Lift, utána: ki hova költözött (`telepules.txt`)
+Bluem régi pesti házban lakik. Nem szól közbe.
+- Férfi: Hát, Gyál. De a jobbik fele.
+- Nő: Mi Érden néztünk. Hetven perc be. De ha fél hatkor elindulsz, simán ötven.
+- Férfi: A sógorom Vácon vett. Vonat van. Papíron.
+- Nő: A Petiék meg Gödön. Na, az igen. Az Duna-part.
+- Férfi: Az milliárdos.
+- Nő: A Niki viszont Dömsödre ment.
+- Férfi: Hova?
+- Nő: Dömsöd. Csak egyelőre.
+- Férfi: Az már majdnem Szeged.
+- Nő: Ráckevén meg ott a Duna. Mondja mindig. Hogy de ott a Duna.
+- Férfi: Szigethalom?
+- Nő: Hát, Szigethalom... HÉV az van.
+- Férfi: De legalább nem a belváros.
+- Nő: Jaj, a belvárosban én meg nem maradnék.
+- Férfi: Parkolni nem lehet, kosz van. A gyereket meg hova viszed le, a körútra?
+- Nő: Ott csak az lakik, aki beleragadt.
+
+### Folyosó, a kártyaolvasónál: szerverek (`szerver.txt`)
+Rezzenéstelen arccal; senki nem nevet rajta.
+- Férfi: A régi szervereket meg a nyomtatót csak ki kell tenni a folyosóra.
+- Nő: Minek?
+- Férfi: Szólunk Borsodba, reggelre nyoma se lesz.
+- Nő: Ja. Oké. Azt a sót ideadod?
+
+### Angol játék, ugyanazokkal a hangokkal
+- Nő: So it's twenty million down, and the rest is... mortgage. Thirty years. So what.
+- Férfi: (evés közben) Mm. Ours got a ten on the Apgar. A ten. I mean, that's her dad right there.
+- Nő: My sister's got a place too, but, like... our parents have the right to live in it. That's not owning a home, that's... that's a bedroom.
+- Férfi: Yeah, yeah. So Kati's, uh, staying home with her for three years. That's what we agreed on.
+- Nő: And how's Kati?
+- Férfi: Kati? (evés közben) Good, yeah. Tired.
+- Nő: I told him, look, it's either a house with a yard, or...
+- Férfi: Or find somebody else.
+- Nő: Or find somebody else, yeah.
+- Férfi: I run in the mornings, though. Ten K. With the stroller. Okay, five.
+- Nő: I have to be at the site every single day, because if I'm not standing there, they do nothing. Nothing.
+- Férfi: I don't do nights. I've got work the next day.
+- Nő: The kitchen island, I've made them rip that out twice now.
+- Férfi: Twice?
+- Nő: Twice.
+- Férfi: The bike, though, I'm not selling the bike. Once my back's better, I'll... you know. I'll get back on.
+
+- Nő: There's another clearance on Friday. In building B.
+- Férfi: I know, I've been in already. Got two chairs set aside.
+- Nő: That's where our dining chairs are from. Six of them, ten bucks.
+- Férfi: Each?
+- Nő: Total.
+- Férfi: Huh. We put the meeting table in the baby's room. You kind of have to squeeze around it, but it's solid.
+- Nő: The kids' laptop is from there too. The S key's missing.
+- Férfi: Who needs it. Our whole house runs on three routers they were throwing out.
+- Nő: And it works?
+- Férfi: I mean, not in the bathroom.
+- Nő: This sweater's from the team building, actually. Twenty sixteen.
+- Férfi: Nothing wrong with it. Kati said we should go away for a weekend. I said, what for, we have a yard.
+- Nő: You know what a spa costs? For one night?
+- Férfi: And what do you get? Hot water.
+- Nő: People who treat themselves like that, it's... I don't know. They've got nothing else.
+- Férfi: Nope. Are you going to finish that roll? Because I'll take it home.
+
+- Férfi: I mean, it's Gyál. But the nice half.
+- Nő: We looked in Érd. Seventy minutes in. But if you leave at five thirty, it's more like fifty.
+- Férfi: My brother-in-law bought in Vác. There's a train. On paper.
+- Nő: And Peti's family went to Göd. Now that, that's nice. That's right on the Danube.
+- Férfi: That's millionaires.
+- Nő: Niki went to Dömsöd, though.
+- Férfi: Where?
+- Nő: Dömsöd. Just for now.
+- Férfi: That's practically Serbia.
+- Nő: And Ráckeve's got the Danube. She says that every time. But it's got the Danube.
+- Férfi: Szigethalom?
+- Nő: Well, Szigethalom... it has a train.
+- Férfi: At least it's not downtown.
+- Nő: Oh God, I'd never stay downtown.
+- Férfi: You can't park, it's filthy. And where do you take a kid, out to the boulevard?
+- Nő: The only people living there are the ones who got stuck.
+
+- Férfi: The old servers and the printer, you just put those out in the hallway.
+- Nő: What for?
+- Férfi: We call the scrap guys in Borsod, and by morning there is no trace.
+- Nő: Oh. Okay. Can you pass the salt?
+
+**Felvételre vár** (`duo3_en_uj.txt`, 486 kredit; addig a korábbi, rizses változat szól):
+- Nő: So the gynecologist was, uh, thirty-five thousand. Twenty minutes.
+- Férfi: Kati goes private too. That's not where you save money.
+- Nő: At least mine looks at me when she's talking.
+- Férfi: (evés közben) Hey, is this, uh... is this supposed to be alfredo?
+- Nő: That's what the sign says. Chicken alfredo.
+- Férfi: There's no mayo in it, though.
+- Nő: Because it doesn't need mayo. It needs cream. And cream cheese.
+- Férfi: I finish it with mayo. One big spoon, right at the end. It gets so silky.
+- Nő: Silky? I do bouillon powder. And a little sugar.
+- Férfi: Sugar? Okay, but then you might as well do ketchup.
+- Nő: That's how I make it for the kids.
+- Férfi: That's how the Italians do it. They just have different cream.
+- Nő: And then Zsolti with his little containers. Cooks on Sunday for the whole week.
+- Férfi: Meal prep.
+- Nő: Zucchini. Five boxes of zucchini.
+- Férfi: He's a sweet kid, though.
+- Nő: So sweet.
+- Férfi: He went to the boss and said he's happy to stay late if anyone needs him. For free.
+- Nő: Oh no. Well, he's... he's very enthusiastic.
+- Férfi: He's not a bad guy. He's just, you know. Not the sharpest.
+- Nő: And when he brought in those biscuits? For the whole floor. His mom made them.
+- Férfi: Because it was his birthday.
+- Nő: Nobody knew. He just stood there with the tray, poor thing.
+- Férfi: Poor thing.
+- Nő: The biscuits were good, though.
+- Férfi: They were good. With a little mayo.
+
+## Jóváhagyott nyomasztó jelenetek, sorrendben (Virág, 2026-12-27)
+1. Lift: mindenki a hétvégéjéről beszél, és amikor Bluem beszáll, elhallgatnak.
+2. Iroda: körbejár egy babafotó; Bluem kezében mindenki várja, hogy mondjon valamit.
+3. Lakás: anyu hív, és csak ennyit kérdez: „És egyébként?”
+4. Vonat: egy vele egykorú nő két gyerekkel rámosolyog, és elveszi a táskáját, hogy Bluem le tudjon ülni.
+
+## FLIDA: két nő a polcnál (`game/tools/forras/flida_nok.txt`), felvéve
+- A: So, das Altglas hab ich heut schon weggebracht. Weiß extra, grün extra.
+- B: Brav. Und die Deckel?
+- A: Die Deckel kommen extra, eh klar.
+- B: Weißt, bei uns schmeißen s' alles in einen Kübel. Die neuen Nachbarn. Die sind aus Ungarn.
+- A: Geh. Sind s' nett?
+- B: Ja, schon nett, grüßen immer. Aber... ein halbes Jahr sind s' jetzt da, und schon steht ein neuer Wagen vor der Tür. So ein ganz teurer.
+- A: Und wo fahren s' damit hin?
+- B: Na, zum Bäcker.
+- A: Zum Bäcker? Das sind fünf Minuten zu Fuß!
+- B: Eben. Wir gehen ja alle zu Fuß, oder mit dem Radl. Und das Kind... also, das siehst nie draußen.
+- A: Gar nie?
+- B: Nie. Ein Kind braucht doch frische Luft.
+- A: Na ja. Nimmst wieder die Rosencreme?
+- B: Freilich. Die nehm ich seit zwanzig Jahren.

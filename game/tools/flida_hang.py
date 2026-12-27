@@ -25,3 +25,14 @@ for mp, g in ((2.6, .5), (9.4, .34), (14.8, .45)): tesz(e, p, mp, g)
 for mp, g in ((6.1, .3), (13.3, .18)): tesz(e, ko, mp, g)
 b = sav(b * .8 + e * .9, 90, 3200, 1)
 ki('flida_bolt', np.tanh(b / b.std() * .5), .6)      # az áru elnyeli a magasat
+# a pénztárnál: „Wie immer?” „Wie immer.” (tools/forras/wieimmer.txt)
+import json
+for i in (1, 2):
+    a = be(f'tools/forras/wieimmer_{i}.mp3'); a = sav(a, 110, 6000, 1); a = a / np.sqrt(np.mean(a[abs(a) > .02] ** 2)) * .16
+    o = np.zeros(0)
+    for n, (_, k, v, _) in enumerate(json.load(open(f'tools/forras/wieimmer_{i}.mp3.json'))):
+        x = a[int(k * R):int(v * R)]; w = np.where(abs(x) > .015)[0]; x = x[max(0, w[0] - 300):w[-1] + 1200]; o = np.concatenate([o, x, np.zeros(int(R * (.3, 1.7, .25, 0)[n]))])      # köztük csendben becsomagol
+    ki(f'flida_penz{i}', o, min(.75, abs(o).max()))
+# két nő a polcnál: szelektív, a magyar szomszédok, a drága autó (tools/forras/flida_nok.txt); szárazon, közelről, egyben, hogy a szünetek is övék legyenek
+a = be('tools/forras/flida_nok.mp3'); a = sav(a, 100, 8500, 1); a = a / np.sqrt(np.mean(a[abs(a) > .02] ** 2)) * .17; a = np.tanh(a * 1.1) / 1.1
+w = np.where(abs(a) > .015)[0]; a = a[max(0, w[0] - 400):w[-1] + 1500]; ki('flida_nok', a, min(.8, abs(a).max()))

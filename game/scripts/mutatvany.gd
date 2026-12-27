@@ -129,7 +129,7 @@ static func flida(j: Jelenet) -> void:
 		if is_instance_valid(j._neon):
 			j._neon.visible = true), Rect2(108, 108, 30, 98), Vector2(118, 115))
 	# a pult képernyője: a boltban mindenkit néznek; Bluem saját magát látja, és mögötte az őrt
-	Rajz.uj(j, -8, func(n: Rajz):
+	Rajz.uj(j, -2, func(n: Rajz):
 		n.p(204, 165, 9, 7, Color("1f566c"))
 		if j.bluem and j.orseg:
 			n.p(204 + clampf(j.bluem.position.x / 720.0, 0, 1) * 8, 168, 1, 3, Color("c4e8dc"))
