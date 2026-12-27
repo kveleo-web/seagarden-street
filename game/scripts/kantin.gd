@@ -164,14 +164,16 @@ var _falat := 0
 var _csend := false
 var _beszel: Array = []
 func _duma() -> void:
-	for i in [1, 2, 5, 10, 3, 4, 8, 9, 7, 11, 6, 12]:      # aki kapkod, az is hallja a feleségeket
+	for i in range(1, 19):      # a sorrend és a távolság: tools/iroda_hang.py (KN)
 		while _csend:
 			await get_tree().process_frame
 		if not _figyel and _falat > 0:
 			return
-		_beszel.append(Beall.szol(self, "kn_%d" % i, lerpf(-19.0, -6.0, _falat / 5.0) + (1.5 if Beall.hangulat == 2 else 0.0)))
+		_beszel.append(Beall.szol(self, "kn_%d" % i, lerpf(-9.0, -3.0, _falat / 5.0) + (1.5 if Beall.hangulat == 2 else 0.0)))
+		# eleinte megvárják egymást, aztán egyre jobban egymás szavába vágnak
+		var var_ido := Beall.hossz("kn_%d" % i) * lerpf(1.0, 0.55, _falat / 5.0) + lerpf(0.5, 0.0, _falat / 5.0)
 		var ido := 0.0
-		while ido < lerpf(4.2, 1.5, minf(1.0, _falat / 4.0)):
+		while ido < var_ido:
 			await get_tree().process_frame
 			ido += get_process_delta_time()
 
@@ -249,7 +251,7 @@ func _input(e: InputEvent) -> void:
 
 func _run() -> void:
 	_zaj = Beall.hurok(self, "kantin_moraj")
-	create_tween().tween_property(_zaj, "volume_db", -22.0, 1.5)
+	create_tween().tween_property(_zaj, "volume_db", -26.0, 1.5)
 	_duma()
 	_jon()
 	await var_(1.4)
@@ -261,7 +263,7 @@ func _run() -> void:
 		_kert = false
 		if i == 0:
 			sugo("")
-		create_tween().tween_property(_zaj, "volume_db", lerpf(-21.0, -5.0, i / 5.0), 0.6)
+		create_tween().tween_property(_zaj, "volume_db", lerpf(-25.0, -13.0, i / 5.0), 0.6)
 		_falat = i
 		var f: Array = FALATOK[i]
 		var lep := 0.52 / FALATOK.size()

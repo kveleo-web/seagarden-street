@@ -20,6 +20,7 @@ var _nyom := 0.0
 
 func _ready() -> void:
 	_hang = Beall.hurok(self, "uveg")
+	_hang.stop()
 	_kep = Image.create(480, 270, false, Image.FORMAT_RGBA8)
 	var pol := PackedVector2Array(UVEG)
 	for y in range(28, 193):
@@ -68,7 +69,13 @@ func _process(dt: float) -> void:
 			_ujj = m
 		else:
 			_elozo_eger = Vector2(-1, -1)
-	_nyom = move_toward(_nyom, 0.0, dt * 5.0)
+	_nyom = move_toward(_nyom, 0.0, dt * 9.0)
+	# csak rajzolás közben szól; ha megáll az ujja, a lejátszó is leáll
+	var kell := aktiv and _nyom > 0.02
+	if kell and not _hang.playing:
+		_hang.play(randf() * 0.5)
+	elif not kell and _hang.playing:
+		_hang.stop()
 	_hang.volume_db = linear_to_db(0.0001 + _nyom * 0.55)
 	_hang.pitch_scale = lerpf(_hang.pitch_scale, 0.86 + _nyom * 0.22, minf(1.0, dt * 6.0))
 	for c in _cseppek:

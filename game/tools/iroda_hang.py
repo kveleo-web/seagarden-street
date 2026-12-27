@@ -1,5 +1,5 @@
 # Az ebédlő, az iroda és a német telefon hangjai (ElevenLabs; szövegek: docs/irodai-foszlanyok.md): tools/forras/iroda/*.mp3 -> hang/
-#  kn_1..kn_12: a szomszéd asztalok mondatai egyenként, a terem visszhangjával; kantin_moraj, iroda_moraj: összemosódó, körbeérő háttér
+#  kn_1..kn_18: a szomszéd asztalok mondatai egyenként, térben elosztva (sztereó); kantin_moraj, iroda_moraj: összemosódó, körbeérő háttér
 #  sz_d_*: a német kolléga a folyosón; sz_d_h*: a hívás másik vége, telefonvonalon
 import subprocess, json, wave, numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -20,9 +20,23 @@ def sorok(f):
         i = np.where(abs(x) > .012)[0]; o.append(x[max(0, i[0] - 300):i[-1] + 1200])
     return o
 def tesz(k, x, mp, g): i = np.arange(len(x)) + int(mp * R); np.add.at(k, i % len(k), x * g)
-haz, gy, no = sorok('haz'), sorok('gyerek'), sorok('no')
-kn = [haz[0], gy[0], haz[1], no[0], gy[1], haz[2], gy[2], haz[3], no[1], gy[3], haz[4], no[2]]
-for i, x in enumerate(kn): ki(f'kn_{i + 1}', terem(sav(x, 160, 3400), .05, .3), .16)
+# Ebédlő (Virág, 2026-12-27): száraz, tiszta hang, mert a terem tele van tárgyakkal; a távolságot a hangerő, a tompaság és az oldal adja.
+# (mondat, oldal -1..1, távolság 0..1); a sárkány és a vagány apuka a szomszéd asztalnál ül, Bluem mellett
+def ki2(nev, x, old, tav):
+    x = sav(x, 90, 9500 * (1 - tav) ** 1.6 + 1300 * tav, 2 if tav > .4 else 1); x = x / np.sqrt(np.mean(x[abs(x) > abs(x).max() * .06] ** 2)) * .17 * (1 - .74 * tav); x = np.tanh(x * 1.1) / 1.1
+    if tav > .2:      # a messzebbi hang az asztallapokról is visszaver, de nem cseng
+        for ms, g in ((7, .3), (13, .2), (21, .12)): d = int(ms * R / 1000); x[d:] += x[:-d] * g * tav
+    n = int(.008 * R); x[:n] *= np.linspace(0, 1, n); x[-6 * n:] *= np.linspace(1, 0, 6 * n)
+    a = (old + 1) * np.pi / 4; k = int(abs(old) * .0005 * R); m = np.zeros((len(x) + k, 2))
+    m[(k if old > 0 else 0):(len(x) + (k if old > 0 else 0)), 0] = x * np.cos(a) * 1.3; m[(k if old < 0 else 0):(len(x) + (k if old < 0 else 0)), 1] = x * np.sin(a) * 1.3
+    with wave.open(f'hang/{nev}.wav', 'w') as w: w.setparams((2, 2, R, len(m), 'NONE', '')); w.writeframes((np.clip(m, -.98, .98) * 32767).astype('<i2').tobytes())
+    print(nev, round(len(m) / R, 2), 'mp, csúcs', round(abs(m).max(), 2))
+haz, no, sa, ap = sorok('haz'), sorok('no'), sorok('sarkany'), sorok('apuka')
+ap[0] = sorok('apuka2')[0]      # az első felvételen elharapta az Apgart
+KN = [(sa[0], -.35, 0), (ap[0], -.6, .06), (sa[1], -.3, .02), (ap[1], -.55, 0), (haz[1], -.95, .75), (sa[4], -.3, 0), (ap[5], -.55, .05), (no[0], .7, .3), (ap[2], -.6, .05), (sa[2], -.4, .12),
+      (haz[2], -.95, .8), (ap[3], -.55, .1), (sa[3], -.35, .05), (no[1], .75, .35), (ap[4], -.6, .02), (sa[5], -.35, .1), (haz[4], -.95, .7), (no[2], .8, .4)]
+for i, (x, o, t) in enumerate(KN): ki2(f'kn_{i + 1}', x, o, t)
+kn = [x[0] for x in KN]
 # ebédlői moraj: sok mondat egyszerre, távolról, rajta evőeszköz
 def moraj(l, hossz, db, hi):
     k = np.zeros(int(hossz * R))
@@ -32,14 +46,14 @@ def moraj(l, hossz, db, hi):
     return sav(np.concatenate([k, k]), 170, hi, 2)[len(k):]
 ir = sorok('ir1') + sorok('ir2') + sorok('ir3')
 def gyuru(x, db, cs): return terem(np.concatenate([x, x]), db, cs)[len(x):2 * len(x)]
-m = gyuru(moraj(kn, 19, 44, 1100), .06, .5); e = be('evoeszkoz'); e = e / abs(e).max(); q = np.zeros(len(m)); tesz(q, e, 0, 1); tesz(q, e, 9.4, .7)
+m = moraj(haz + no + kn[:4], 19, 34, 900); e = be('evoeszkoz'); e = e / abs(e).max(); q = np.zeros(len(m)); tesz(q, e, 0, 1); tesz(q, e, 9.4, .7)
 ki('kantin_moraj', m / m.std() + q / q.std() * .55, .1, False)
-k = gyuru(moraj(ir, 26, 40, 620), .05, .3); k = k / k.std(); v = np.zeros(len(k)); mp = 0
+k = gyuru(moraj(ir, 26, 40, 620), .012, .2); k = k / k.std(); v = np.zeros(len(k)); mp = 0
 for i in r.permutation(len(ir)): tesz(v, ir[i] / ir[i].std(), mp, .5); mp += 26 / len(ir)      # egy-egy mondat félig kiválik
 v = sav(np.concatenate([v, v]), 220, 1250, 1)[len(v):]
-ki('iroda_moraj', k + gyuru(v, .06, .3) * .9, .1, False)
+ki('iroda_moraj', k + gyuru(v, .012, .2) * .9, .1, False)
 kol = sorok('kolnemet')
-for n, x in zip(['d_1', 'd_2', 'd_3', 'd_4', 'd_5', 'd_6', 'd_7', 'd_8', 'd_11'], kol): ki('sz_' + n, terem(sav(x, 120, 6000), .035, .35), .17)
-for n, x in zip(['d_9', 'd_10'], sorok('kolmagyar')): ki('sz_' + n, terem(sav(x, 120, 6000), .035, .35), .17)
+for n, x in zip(['d_1', 'd_2', 'd_3', 'd_4', 'd_5', 'd_6', 'd_7', 'd_8', 'd_11'], kol): ki('sz_' + n, terem(sav(x, 120, 7000), .009, .14), .17)
+for n, x in zip(['d_9', 'd_10'], sorok('kolmagyar')): ki('sz_' + n, terem(sav(x, 120, 7000), .009, .14), .17)
 for n, x in zip(['d_h1', 'd_h1b', 'd_h2', 'd_h2b', 'd_h3', 'd_h3b', 'd_h4'], sorok('hivas')):
     x = np.tanh(sav(x, 420, 3000, 3) / .1) ; ki('sz_' + n, x + sav(r.normal(size=len(x)), 500, 3000) * .02, .13)

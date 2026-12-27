@@ -1,4 +1,4 @@
-"""A határőr szarvas alakja közelről, az oldalablakhoz: art/auto/szorny_kozel.png, 5×9 kocka, 400×191 (0-15 séta, 16-27 emberré válik, 28-43 őrként sétál).
+"""A határőr szarvas alakja közelről, az oldalablakhoz: art/auto/szorny_kozel.png, 8×9 kocka, 400×191 (0-15 séta, 16-55 emberré válik, 56-71 őrként sétál).
 Futtatás a game/ mappából: node tools/figurak.js /tmp/f.json && python3 tools/szorny_kozel.py /tmp/f.json"""
 import json, sys
 from PIL import Image, ImageDraw
@@ -44,10 +44,10 @@ def fej(q):
     return {f'{x},{y}': c for (x, y), c in r.items()}
 
 k = json.load(open(sys.argv[1]))['or_arny_oriasi']
-ki = Image.new('RGBA', (W * 5, H * 9)); px = ki.load()
+ki = Image.new('RGBA', (W * 8, H * 9)); px = ki.load()
 for i, q in enumerate(k):
-    if i >= 28: q = fej(q)
+    if i >= 56: q = fej(q)
     for p, c in q.items():
-        x, y = map(int, p.split(',')); px[i % 5 * W + x, i // 5 * H + y] = tuple(int(c[j:j + 2], 16) for j in (0, 2, 4)) + (255,)
+        x, y = map(int, p.split(',')); px[i % 8 * W + x, i // 8 * H + y] = tuple(int(c[j:j + 2], 16) for j in (0, 2, 4)) + (255,)
     xs = [int(p.split(',')[0]) for p in q]; assert min(xs) > 0 and max(xs) < W - 1, (i, min(xs), max(xs))
 ki.save('art/auto/szorny_kozel.png')

@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Tisztább, száraz hangok; finomabb átváltozás az ablaknál; a csiszorgás csak rajzoláskor
+- **Mit:**
+  - Kantin: nincs visszhang, a távolságot hangerő, tompaság és oldal adja (sztereó). A szomszéd asztalnál, Bluem mellett két új hang ül: főnökösködő harmincas nő (hitel, építkezés) és vagánykodó, már megtört apuka (Apgar, motor, Kati). A többiek távolabb.
+  - Ablak: a szarvas alak 40 kockán, lassan válik emberré; a szembefordulás és a továbbindulás pöttyönkénti áttűnés.
+  - A csiszorgás csak akkor szól, amikor Bluem ujja húz. A hiba oka: a körbejáróra állított hangfájlt egyszeri hangként is elindítottuk, és így nem állt le többé, a FLIDÁ-ban is szólt. A körbejáró hangok most külön példányok (`Beall.koros`).
+  - FLIDA: nincs visszhang és zúgás; vásárlók (zacskó, vállfa, kosár, pénztárgép) és hangosabb rádió.
+  - A német kolléga hangján is kevesebb a visszhang.
+- **Miért:** Virág kérte. A nálunk látható terek tele vannak tárgyakkal, ezért tompák.
+- **Nyom:** `tools/iroda_hang.py` (KN: sorrend, oldal, távolság), `tools/flida_hang.py`, `kantin.gd` (`_duma`), `flida.gd`, `para.gd`, `hatul.gd` (`_atvalt`), `shaders/para_mogott.gdshader`, `tools/figurak.js`, `tools/szorny_kozel.py` (8×9 kocka), `beall.gd`. ElevenLabs: 427 kredit.
+- **Ellenőrzés:** visszaírás beszédfelismerővel, böngészős képsorok, végigjátszó próbák. A hangerőket füllel nem ellenőriztem.
+
 ## 2026-12-27 – A többiek élete rányomul Bluemre; hangulat-fokozatok; ebédlői, irodai és német hangok
 - **Mit:**
   - Kantin: a szomszéd asztalok beszélgetései hallatszanak (ház, hitel, gyerek), falatról falatra közelebbről és sűrűbben; buborék nincs. Egy férfi elviszi Bluem asztalától az üres széket, miközben tele a szája. Ilyenkor mindenki elhallgat.

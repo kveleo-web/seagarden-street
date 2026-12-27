@@ -142,11 +142,7 @@ func _leul(nev: String, x: float, talp: float) -> Sprite2D:
 	return s
 
 func _szol(p: AudioStreamPlayer, nev: String, mag := 1.0) -> void:
-	var s: AudioStreamWAV = load("res://hang/%s.wav" % nev)
-	s.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	s.loop_begin = 0
-	s.loop_end = int(s.get_length() * s.mix_rate)
-	p.stream = s
+	p.stream = Beall.koros(nev)
 	p.pitch_scale = mag
 	p.play()
 

@@ -3,7 +3,7 @@ extends Node
 # Nyelv, hangerő, szövegtempó, teljes képernyő; mentés a user:// mappába.
 # Itt jönnek létre az irányítás akciói is (billentyű, egér, kontroller), és itt szólnak a hangok.
 
-const BESZED := ["kn_1", "kn_2", "kn_3", "kn_4", "kn_5", "kn_6", "kn_7", "kn_8", "kn_9", "kn_10", "kn_11", "kn_12",
+const BESZED := ["kn_1", "kn_2", "kn_3", "kn_4", "kn_5", "kn_6", "kn_7", "kn_8", "kn_9", "kn_10", "kn_11", "kn_12", "kn_13", "kn_14", "kn_15", "kn_16", "kn_17", "kn_18",
 	"sz_d_1", "sz_d_2", "sz_d_3", "sz_d_4", "sz_d_5", "sz_d_6", "sz_d_7", "sz_d_8", "sz_d_9", "sz_d_10", "sz_d_11",
 	"sz_d_h1", "sz_d_h1b", "sz_d_h2", "sz_d_h2b", "sz_d_h3", "sz_d_h3b", "sz_d_h4"]      # tools/iroda_hang.py
 signal valtozott
@@ -203,13 +203,21 @@ func hang(nev: String, db := 0.0, pitch := 1.0) -> void:
 			p.play()
 			return
 
+# a körbejáró változat külön példány: ha ugyanaz a fájl egyszer is megszólal valahol, az ne szóljon örökké
+var _korosek := {}
+func koros(nev: String) -> AudioStreamWAV:
+	if not _korosek.has(nev):
+		var s: AudioStreamWAV = load("res://hang/%s.wav" % nev).duplicate()
+		s.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		s.loop_begin = 0
+		s.loop_end = int(s.get_length() * s.mix_rate)
+		_korosek[nev] = s
+	return _korosek[nev]
+
 # körbeérő hang egy jelenet saját lejátszójában: némán indul, a hangerejét a jelenet állítja
 func hurok(hova: Node, nev: String, honnan := 0.0) -> AudioStreamPlayer:
-	var s: AudioStreamWAV = _hangok[nev]
-	s.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	s.loop_end = int(s.get_length() * s.mix_rate)
 	var p := AudioStreamPlayer.new()
-	p.stream = s
+	p.stream = koros(nev)
 	p.volume_db = -60.0
 	hova.add_child(p)
 	p.play(honnan)
@@ -244,11 +252,7 @@ func hatterhang(nev: String, db := -6.0, masodik := false) -> void:
 		tw.tween_callback(p.stop)
 		_hatter_tw[p] = tw
 		return
-	var s: AudioStreamWAV = _hangok[nev]
-	s.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	s.loop_begin = 0
-	s.loop_end = int(s.get_length() * s.mix_rate)
-	p.stream = s
+	p.stream = koros(nev)
 	p.volume_db = -40.0
 	p.play()
 	_hatter_tw[p] = create_tween()

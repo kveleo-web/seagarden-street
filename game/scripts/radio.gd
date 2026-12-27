@@ -17,10 +17,7 @@ var _t := 0.0
 func _ready() -> void:
 	_hang = AudioStreamPlayer.new()
 	add_child(_hang)
-	var s: AudioStreamWAV = load("res://hang/vizallas.wav")
-	s.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	s.loop_end = int(s.get_length() * s.mix_rate)
-	_hang.stream = s
+	_hang.stream = Beall.koros("vizallas")
 
 func kapcsol() -> void:
 	Beall.hang("kattan", -10.0, 1.3)

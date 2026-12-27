@@ -88,8 +88,8 @@ ALAK.nagyi_keret = { ...ALAK.nagyi_nyar, rov: 0, k: R('bkabat', 0, 1, 2, 3), n: 
 for (const n of ['kollega', 'kollega_de', 'elado', 'vevo_a', 'vevo_b', 'ovono', 'neni', 'bluem_felnott']) ALAK[n + '_kozel'] = { ...ALAK[n], kozel: 1 };
 
 function kep(A, F) {
-  const el = A.orias && F >= 28; if (el) { F -= 28; A = { ...ALAK.or, k: R('orz', 0, 0, 1, 2), orias: 1 }; }      // 28-43: már őrként sétál tovább, színesben
-  const D = A.dem && !el ? (F < 16 ? 1 : 1 - (F - 16) / 11) : 0;
+  const VALT = A.orias ? 40 : 12, el = A.orias && F >= 16 + VALT; if (el) { F -= 16 + VALT; A = { ...ALAK.or, k: R('orz', 0, 0, 1, 2), orias: 1 }; }      // 56-71: már őrként sétál tovább, színesben
+  const D = A.dem && !el ? (F < 16 ? 1 : 1 - (F - 16) / (VALT - 1)) : 0;
   if (D) A = { ...A, v: A.v + 3 * D, d: A.d - 1.5 * D, has: A.has * (1 - D), gorny: 17 * D, alja: A.alja - 22 * D, bo: 1.6 * D, t: A.t - .34 * D, rogy: 4 * D };
   const O = A.orias, kid = A.kid, s = O ? mix(4, 3.6, D) : A.dem ? mix(2 / 3, 1.36, D) : A.kozel ? 1.6 : A.lep || (A.nagy ? 1 : 2 / 3), W = O ? 400 : A.dem || A.kozel ? 160 : A.nagy ? 96 : kid ? 48 : 64, TALP = O ? 384 : A.dem || A.kozel ? 150 : A.nagy ? 90 : kid ? 45 : 60, CX = O ? 110 : W / 2 - .5, M = A.mag || 1, th = A.t || 1;
   const px = new Map(), walk = F < 16 && !A.ul, p = F / 16, kis = s < 1;
@@ -295,5 +295,5 @@ function kep(A, F) {
   }
   return Object.fromEntries(px);
 }
-const ki = {}; for (const n in ALAK) ki[n] = Array.from({ length: ALAK[n].orias ? 44 : ALAK[n].ul ? 3 : n === 'bluem_ovis' ? 34 : n === 'anyu_nagy' || ALAK[n].dem ? 28 : 24 }, (_, F) => kep(ALAK[n], F));
+const ki = {}; for (const n in ALAK) ki[n] = Array.from({ length: ALAK[n].orias ? 72 : ALAK[n].ul ? 3 : n === 'bluem_ovis' ? 34 : n === 'anyu_nagy' || ALAK[n].dem ? 28 : 24 }, (_, F) => kep(ALAK[n], F));
 require('fs').writeFileSync(process.argv[2], JSON.stringify(ki));

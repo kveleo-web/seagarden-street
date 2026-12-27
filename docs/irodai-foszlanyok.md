@@ -5,6 +5,24 @@ Virág kérése (2026-12-27). Felvéve 2026-12-27-én (`game/tools/iroda_hang.py
 ## Ebédlő: a szomszéd asztalok
 A többi asztal felől jön, tompán, evőeszközcsörgés közt. Egyszerre egy mondatfoszlány érthető, a többi alámosódik. Ahogy Bluem egyre gyorsabban eszik, úgy jönnek egyre sűrűbben.
 
+**A szomszéd asztal, Bluem mellett: a főnökösködő harmincas nő**
+- Húszmillió az önrész, a többi hitel. Harminc év. Na és?
+- Megmondtam neki: kertes ház, vagy keressen mást.
+- Mindennap kimegyek az építkezésre, mert ha nem állok ott, nem csinálnak semmit.
+- A konyhaszigetet már kétszer elbontattam velük.
+- Aki negyven fölött albérletben él, az magára vessen.
+- A terasz még nincs kész, de a kovácsoltvas kapu már áll.
+
+**Ugyanott: a vagánykodó apuka**
+- Tízes lett az Apgarja. Tízes! Hát, az apja lánya.
+- Három évig otthon marad vele. Így beszéltük meg.
+- Reggelente futok tízet, babakocsival. Na jó, ötöt.
+- Éjjel nem kelek, nekem másnap dolgozni kell.
+- A motort nem adom el. Rendbe jön a hátam, és megint ráülök.
+- Kati? Jól van, persze. Fáradt.
+
+Az alábbiakból a távolabbi asztalok beszélnek (a „Férfi 2” kimaradt, az apuka vette át):
+
 **Férfi 1 (a ház)**
 - Húszmillió az önrész, a többi hitel. Harminc év.
 - Kertes ház. Gyál, de a jobbik fele.

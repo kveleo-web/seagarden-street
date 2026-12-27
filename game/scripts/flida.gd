@@ -47,7 +47,7 @@ func _ready() -> void:
 	cetli = Szocetli.new()
 	ui.add_child(cetli)
 	kamerat(1.0, 135.0, bluem, 720)
-	Beall.hatterhang("zsongas", -14.0)
+	Beall.hatterhang("", 0)      # nincs zúgás: csak a vásárlók és a rádió
 	_radio = Beall.hurok(self, "flida_radio", 12.0)
 	_bolt = Beall.hurok(self, "flida_bolt")
 	_eso = Beall.hurok(self, "eso")
@@ -87,8 +87,8 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	if bluem and _radio:
 		var bent := smoothstep(110.0, 230.0, bluem.position.x)
-		_radio.volume_db = lerpf(_radio.volume_db, lerpf(-34.0, -19.0, bent), minf(1.0, delta * 3.0))
-		_bolt.volume_db = lerpf(_bolt.volume_db, lerpf(-40.0, -13.0, bent), minf(1.0, delta * 3.0))
+		_radio.volume_db = lerpf(_radio.volume_db, lerpf(-27.0, -7.0, bent), minf(1.0, delta * 3.0))
+		_bolt.volume_db = lerpf(_bolt.volume_db, lerpf(-44.0, -11.0, bent), minf(1.0, delta * 3.0))
 		_eso.volume_db = lerpf(_eso.volume_db, lerpf(-24.0, -52.0, bent), minf(1.0, delta * 3.0))
 	if bluem == null:
 		return

@@ -79,7 +79,7 @@ func _oldalt() -> void:
 	for i in 2:
 		var ar := Sprite2D.new()
 		ar.texture = load("res://art/auto/szorny_kozel.png")
-		ar.hframes = 5
+		ar.hframes = 8
 		ar.vframes = 9
 		ar.centered = false
 		ar.flip_h = true
@@ -447,27 +447,23 @@ func _megallnak() -> void:
 		a.position.x = 706.0 - ORKOZEP
 		a.visible = true
 	await _or_jar(628.0, 70.0, 0, 173.0, -20.0, -14.0)      # csak a karma látszik
-	Beall.hang("uveg", -12.0, 0.55)
 	await var_(1.5)
 	_arny[0].set_meta("szorny", 1.0)
 	await _or_jar(240.0, 96.0, 0, 173.0, -12.0, -3.0)
 	await var_(0.8)
 	Beall.hang("ding", -26.0, 0.4)
-	for f in range(16, 28):
+	# lassan indul, lassan ér véget; semmi sem ugrik
+	var t := 0.0
+	while t < 1.0:
+		await get_tree().process_frame
+		t = minf(1.0, t + minf(get_process_delta_time(), 0.05) / 3.8)
+		var e := smoothstep(0.0, 1.0, t)
 		for a in _arny:
-			a.frame = f
-		_arny[0].set_meta("szorny", 1.0 - (f - 16) / 11.0)
-		await get_tree().create_timer(0.09, false).timeout
-	await var_(0.5)
+			a.frame = 16 + int(e * 39.0)
+		_arny[0].set_meta("szorny", 1.0 - e)
+	await var_(0.4)
 	Beall.hang("kattan", -12.0, 1.1)
-	for a in _arny:      # a fényben szembefordul
-		a.hframes = 1
-		a.vframes = 1
-		a.frame = 0
-		a.flip_h = false
-		a.texture = load("res://art/auto/hatar_or_kozel.png")
-		a.position = Vector2(140, ORFENT + 26)
-	_arny[0].modulate = Color(1.0, 0.97, 0.9)
+	_atvalt(load("res://art/auto/hatar_or_kozel.png"), Vector2i.ONE, 0, false, Vector2(140, ORFENT + 26), 0.9)      # a fényben szembefordul
 	_feny.position = Vector2(206, 172)
 	_feny.scale = Vector2(0.4, 0.4)
 	_feny.visible = true
@@ -481,16 +477,9 @@ func _megallnak() -> void:
 	await var_(4.2)
 	Beall.hang("kattan", -14.0, 0.7)
 	_feny.visible = false
-	for a in _arny:      # leoltja, és oldalt fordulva továbbmegy
-		a.texture = load("res://art/auto/szorny_kozel.png")
-		a.hframes = 5
-		a.vframes = 9
-		a.frame = 28
-		a.flip_h = true
-		a.position = Vector2(240.0 - ORKOZEP, ORFENT)
-	_arny[0].modulate = Color.WHITE
+	await _atvalt(load("res://art/auto/szorny_kozel.png"), Vector2i(8, 9), 56, true, Vector2(240.0 - ORKOZEP, ORFENT), 0.7)      # leoltja, és oldalt fordulva továbbmegy
 	await var_(0.6)
-	await _or_jar(-40.0, 84.0, 28, 192.0, -5.0, -22.0)
+	await _or_jar(-40.0, 84.0, 56, 192.0, -5.0, -22.0)
 	for a in _arny:
 		a.visible = false
 	_kez.visible = false
@@ -499,6 +488,46 @@ func _megallnak() -> void:
 	Beall.hatterhang("motor", -20.0)
 	Beall.hatterhang("eso", -16.0, true)
 	sugo("sug_para")
+
+# más képre vált: az új pöttyönként jön elő, a régi ugyanott, ugyanúgy tűnik el
+func _atvalt(kep: Texture2D, lap: Vector2i, kocka: int, tukor: bool, hely: Vector2, ido: float) -> void:
+	if not _arny[0].material:
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/para_mogott.gdshader")
+		m.set_shader_parameter("arny", false)
+		m.set_shader_parameter("ero", 1.0)
+		m.set_shader_parameter("szin", Vector3(1.0, 0.97, 0.9))
+		m.set_shader_parameter("para", _feher())
+		_arny[0].material = m
+	var mind: Array = []
+	for a in _arny:
+		var regi := Sprite2D.new()
+		for n in ["texture", "hframes", "vframes", "frame", "flip_h", "centered", "position"]:
+			regi.set(n, a.get(n))
+		regi.material = a.material.duplicate()
+		regi.material.set_shader_parameter("para", a.material.get_shader_parameter("para"))
+		regi.material.set_shader_parameter("fogy", true)
+		a.add_sibling(regi)
+		a.frame = 0
+		a.texture = kep
+		a.hframes = lap.x
+		a.vframes = lap.y
+		a.frame = kocka
+		a.flip_h = tukor
+		a.position = hely
+		mind.append(regi)
+	var tw := create_tween()
+	tw.tween_method(func(v: float):
+		for n in _arny + mind:
+			n.material.set_shader_parameter("at", v), 0.0, 1.0, ido)
+	await tw.finished
+	for n in mind:
+		n.queue_free()
+
+func _feher() -> Texture2D:
+	var k := Image.create(1, 1, false, Image.FORMAT_RGBA8)
+	k.fill(Color.WHITE)
+	return ImageTexture.create_from_image(k)
 
 func _feny_megy(p: Vector2, t: float) -> void:
 	create_tween().tween_property(_feny, "position", p, t).set_trans(Tween.TRANS_SINE)
