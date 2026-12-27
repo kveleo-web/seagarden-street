@@ -122,7 +122,7 @@ func _dudolas(dt: float) -> void:
 	if _dudol == null:
 		_dudol = Beall.hurok(self, "dudol")
 	var szol := _duda or ((_valaszt or _iszik) and _papa_a < 0.5 and _elhuzva <= 0.0)
-	_dudol.volume_db = move_toward(_dudol.volume_db, -7.0 if szol else -60.0, dt * (110.0 if szol else 190.0))
+	_dudol.volume_db = move_toward(_dudol.volume_db, -4.5 if szol else -60.0, dt * (110.0 if szol else 190.0))
 	_dudol.stream_paused = not szol and _dudol.volume_db <= -59.0      # onnan folytatja, ahol abbahagyta
 
 func _papa_figyel(dt: float) -> void:

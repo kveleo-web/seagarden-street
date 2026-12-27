@@ -237,7 +237,7 @@ func _dal() -> void:
 	var tw := create_tween().set_parallel()
 	tw.tween_property(fules, "halkul", 1.0, 2.4)
 	tw.tween_property(regi, "volume_db", -10.0, 1.8).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
-	tw.tween_property(papa, "volume_db", -9.0, 1.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO).set_delay(4.1)
+	tw.tween_property(papa, "volume_db", -6.5, 1.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO).set_delay(4.1)
 	await get_tree().create_timer(3.4, false).timeout
 	_ajtozar()
 	Rajz.uj(self, 60, func(r: Rajz):      # a sötétben csak a füles világít

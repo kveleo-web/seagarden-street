@@ -8,7 +8,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 
 **Miért:** Virág: „Legyen dúdolás”. Ugyanez a keringő szól később a házban a tévéből és a rádióban (89.0). Szöveg nem magyarázza.
 
-**Nyom:** `tools/dudol_hang.py` (szintetizált hang, nem ElevenLabs), `halasbode.gd` (`_dudolas`), `folyoso.gd` (`_dal`), `fules.gd` (`halkul`), `jatek.gd` (`_innentol`).
+**Nyom:** `tools/dudol_hang.py` (papa ElevenLabs-hangján felvett szabad dúdolás, `tools/forras/dudol`, ráhangolva a keringőre; az első, teljesen gépi változat Virágnak nem kellett), `halasbode.gd` (`_dudolas`), `folyoso.gd` (`_dal`), `fules.gd` (`halkul`), `jatek.gd` (`_innentol`).
 
 **Ellenőrzés:** a dúdolás hangonként a dallamon van, a két változat egyforma hosszú; a jelenetek és a folytatás végigfutottak. Füllel nem hallgatta senki.
 
