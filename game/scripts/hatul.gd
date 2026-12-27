@@ -258,11 +258,13 @@ func _megszolal(ki: String) -> void:
 	if ki != "nagyi" and not evett and _kinalt < 4:
 		await var_(0.5)
 		await _kinal()
-	_beszel = false
 	if _volt.has("anyu") and (evett or _kinalt >= 2):
-		await var_(0.8)
+		await var_(0.8)      # közben nem szólalhat meg senki: nagyi újabb kínálására az ablaknál már nem lehetne felelni, és ott ragadna a képen
+		_beszel = false
 		_ablakhoz()
-	elif _hol == 0:
+		return
+	_beszel = false
+	if _hol == 0:
 		_ablakhoz()
 	else:
 		szel.ranez(SOR[_hol])
@@ -394,6 +396,8 @@ func _ablakhoz() -> void:
 	var tett := false
 	var volt_or := false
 	jobb = false
+	var utana := 0.0      # az őr után, rajzolás nélkül
+	var vonal := 0.0
 	while true:
 		await get_tree().process_frame
 		if get_tree().paused:
@@ -407,7 +411,10 @@ func _ablakhoz() -> void:
 			await _megallnak()
 		var kesz: bool = jobb or Input.is_action_just_pressed("ok")
 		jobb = false
-		if volt_or and kesz:
+		if volt_or:
+			utana = 0.0 if _para.rajzolt > vonal else utana + minf(get_process_delta_time(), 0.1)
+			vonal = _para.rajzolt
+		if volt_or and (kesz or utana > 14.0):      # magától is elalszik
 			break
 		if not volt_or and kesz:
 			ido = 100.0

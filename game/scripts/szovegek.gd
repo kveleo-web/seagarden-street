@@ -1226,6 +1226,9 @@ const T := {
 	"sug_izek_k": ["Balra, jobbra: választ    Space: megkóstolja", "Left, right: choose    Space: taste"],
 	"sug_izek_p": ["Kar: választ    A: megkóstolja", "Stick: choose    A: taste"],
 	"sug_izek_e": ["Kattints: megkóstolja", "Click what you want to taste"],
+	"ko_ai": ["Ez a játék AI segítségével készült.||Nem tudok kódolni,|és ilyen gyorsan a pixelrajzolás|minden csínját-bínját sem tudtam volna megtanulni.||De ez a történet már évek óta kikívánkozik.||Meg látszani akarok,|mint mindenki más.", "This game was made with the help of AI.||I can't code,|and I couldn't have learned|all the ins and outs of pixel art this fast.||But this story has been wanting out for years.||And I want to be seen,|like everybody else."],
+	"ko_fo": ["Vissza a főcímhez", "Back to the title"],
+	"ko_lap": ["Képeslap", "Postcard"],
 	"vege1": ["A demó itt véget ér.", "This is where the demo ends."],
 	# az autóban, hátul
 	"a_anyu1": ["Entschuldigung, wo finde ich bitte die Cremes?", "Entschuldigung, wo finde ich bitte die Cremes?"],

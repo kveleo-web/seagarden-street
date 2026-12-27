@@ -1,5 +1,5 @@
 """A demó záró képeslapja (Virág, 2026-12-28: „kézírásos köszi… iylen képeslapra mehet a szöveg majd”). python3 tools/koszono.py
-Eleje: a körút fele, ahol a játékos járt. Hátulja: köszönet, alatta a Huntázia Parkplacc utolsó refrénje. A betűk tollvonások; a
+Eleje: a körút fele, ahol a játékos járt. Hátulja: köszönet, alatta a Huntázia Parkplacc első refrénje. A betűk tollvonások; a
 koszono_toll.png képpontjainak színe a sorrend (R*256+G), abból írja ki a játék (scripts/koszono.gd). B: 1 köszönet, 2 refrén, 3 cím."""
 import math, random, unicodedata
 from PIL import Image, ImageDraw
@@ -91,17 +91,17 @@ def elol():
     return im
 SOR = [('Köszi', 20, 34, 1.5, 1), ('anyunak, apunak, F-nek', 20, 54, 1.08, 1), ('és a nagyszüleimnek!', 20, 73, 1.08, 1),
        ('semmi, semmi de semmi', 20, 104, 1, 2), ('nem imprúvszol', 28, 122, 1, 2), ('amíg magyar a magyar,', 20, 140, 1, 2), ('és a balsors tépi szét,', 20, 158, 1, 2),
-       ('meg arra várunk, hogy:', 20, 176, 1, 2), ('itt él-hal,', 28, 194, 1, 2), ('és isten áldja őt', 28, 212, 1, 2), ('Huntázia', 262, 126, 1.2, 3), ('Parkplacc', 262, 150, 1.2, 3)]
+       ('meg arra várunk, hogy:', 20, 176, 1, 2), ('isten áldja, itt él-hal,', 20, 194, 1, 2), ('isten áldja őt', 28, 212, 1, 2), ('Huntázia', 262, 126, 1.2, 3), ('Parkplacc', 262, 150, 1.2, 3)]
 def toll():
-    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); n = 0
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); n = 0; hol = []
     for k, (s, x, y, m, b) in enumerate(sorted(SOR, key=lambda q: q[4])):
-        ki, v = irat(s, x, y, m, k + 1); assert v < (222 if x < 200 else 400), (s, v)
+        hol.append((n, s)); ki, v = irat(s, x, y, m, k + 1); assert v < (222 if x < 200 else 400), (s, v)
         for z in ki:
             n += 1
             if z:
                 if im.getpixel(z)[3] == 0: im.putpixel(z, (n >> 8, n & 255, b, 255))
         n += 14
-    print('toll', n); return im
+    print('toll', n, hol); return im
 def ferden(im, fok=-2.6):
     """Ferdén az asztalon, 480x270-en: három egész képpontos csúsztatás, így egy képpont sem vész el és nem is kettőződik."""
     a = math.radians(fok); u, v = -math.tan(a / 2), math.sin(a); im = im.convert('RGBA'); p = im.load(); ki = Image.new('RGBA', (480, 270), (0, 0, 0, 0)); o = ki.load()

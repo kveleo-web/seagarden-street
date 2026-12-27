@@ -578,7 +578,8 @@ func _marad() -> void:
 	bluem.flip_h = true
 	await var_(1.7)
 	bluem.flip_h = false
-	await tw.finished
+	if tw.is_valid():
+		await tw.finished
 	_lampa = 0.0
 	Beall.hatterhang("", 0)
 	await var_(1.6)

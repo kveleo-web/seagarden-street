@@ -3,13 +3,15 @@ extends Node2D
 # A halasbódé után: apu elment, a kis lapát meg a vödör ott maradt. Bluem egyedül próbál várat építeni (Virág, 2026-12-25:
 # „kellene valami, amiből kijön, hogy egyedül mennyire nem vagyok talpraesett”).
 # A homok tényleg homok: oszlopokból áll, és ami meredek, leomlik. Szárazon rögtön; vizesen egy kicsit megáll, aztán az is.
-# Nem lehet jól csinálni, és ezt semmi nem mondja ki.
+# Virág, 2026-12-28: „lehessen sikeresen felépíteni apa nélkül, nagy nehezen”. A vizes, teli vödör első tornya még leomlik, de átáztatja
+# a helyét; ugyanoda a második már megáll (aki előbb vizet önt oda, annak rögtön). Két torony után jön a fal, a kapu és a zászló. Semmi nem mondja ki.
 
 signal vege
 const FOLD := 226.0
 const BAL := 128
 const SZEL := 210
-const HELY := [Vector2(210, 212), Vector2(96, 132), Vector2(232, 62), Vector2(424, 106)]      # homok, vödör, tó, anyu
+const TORONY := [192.0, 252.0]
+const HELY := [Vector2(296, 214), Vector2(96, 132), Vector2(232, 62), Vector2(424, 106)]      # homok, vödör, tó, anyu
 const TER := [Rect2(130, 150, 350, 120), Rect2(50, 96, 80, 114), Rect2(0, 38, 480, 50), Rect2(366, 92, 114, 34)]
 const PIHEN := Vector2(332, 190)      # itt fekszik a lapát
 
@@ -31,6 +33,11 @@ var _fog := false
 var _marok := false            # homok a lapáton
 var _tornyok := 0
 var _tett := 0
+var _all_mar := 0               # hány torony áll
+var _alap := [false, false]     # átázott-e a helye
+var _szilard := PackedByteArray()
+var _cx := PackedFloat32Array()
+var _disz := 0.0
 var _hivta := 0
 var _h := PackedFloat32Array()
 var _arny := PackedFloat32Array()    # a torony oldalának árnyéka, amíg áll
@@ -55,6 +62,8 @@ func _ready() -> void:
 	_h.resize(SZEL)
 	_arny.resize(SZEL)
 	_nedves.resize(SZEL)
+	_szilard.resize(SZEL)
+	_cx.resize(SZEL)
 	for i in SZEL:
 		_h[i] = 3.0 + 4.0 * exp(-pow((i - 100) / 46.0, 2.0)) + sin(i * 0.31) * 0.8
 	create_tween().tween_property(self, "_a", 1.0, 0.7)
@@ -62,13 +71,13 @@ func _ready() -> void:
 	_jatek()
 
 func _jatek() -> void:
-	while _tornyok < 3 and _tett < 14:
+	while _all_mar < 2 and _tett < 24:
 		jel.sugo("sug_homok" if _tett < 5 else "")
 		_valaszt = true
 		var i: int = await _valasztott
 		jel.sugo("")
 		_tett += 1
-		create_tween().tween_property(self, "_este", minf(1.0, _tett / 12.0), 1.5)
+		create_tween().tween_property(self, "_este", minf(1.0, _tett / 20.0), 1.5)
 		match i:
 			0: await _lapatol()
 			1: await _vodorrel()
@@ -76,7 +85,10 @@ func _jatek() -> void:
 			3: await _anyu()
 		if _tornyok > 0 and _hivta > 0:
 			await _teso()
-	await _teso()
+	if _all_mar >= 2:
+		await _kesz_var()
+	else:
+		await _teso()
 	await jel.var_(1.2)
 	await jel.mond(null, "i_h3", {"hol": Vector2(400, 88), "auto": 2.2})
 	_letette = true
@@ -131,17 +143,17 @@ func _magas(x: float) -> float:
 
 func _lapatol() -> void:
 	if _tele >= 2:      # a teli vödörről lepereg
-		await _kezhez(Vector2(200, FOLD - 6), 0.6)
+		await _kezhez(Vector2(300, FOLD - 6), 0.6)
 		_marok = true
 		await _kezhez(Vector2(104, 112), 0.7)
 		_marok = false
 		_szor(Vector2(100, 122), 26, 16.0)
 		await _vissza()
 		return
-	await _kezhez(Vector2(196 + _tele * 26, FOLD - 4), 0.6)
+	await _kezhez(Vector2(294 + _tele * 14, FOLD - 4), 0.6)
 	Beall.hang("as", -8.0, randf_range(0.94, 1.06))
 	for i in SZEL:
-		_h[i] = maxf(1.0, _h[i] - 5.0 * exp(-pow((i + BAL - 196 - _tele * 26) / 12.0, 2.0)))
+		_h[i] = maxf(1.0, _h[i] - 5.0 * exp(-pow((i + BAL - 294 - _tele * 14) / 9.0, 2.0)))
 	_marok = true
 	await _kezhez(Vector2(100, 108), 0.8)
 	_marok = false
@@ -169,19 +181,19 @@ func _merit() -> void:
 		Beall.hang("csepp", -12.0, 1.4 + i * 0.1)
 		_viz -= 0.1
 		_szor(_vodor + Vector2(35, 26), 7, 12.0, true)
-	await tw.finished
+	if tw.is_valid():      # ha a gép akadozik, addigra vége is lehet; akkor örökké várna
+		await tw.finished
 	if _tele > 0:
 		_viz = 0.0
 
 # csak víz van benne: kiönti, a homok ott besötétedik
 func _kiont() -> void:
-	await _mozdit("_vodor", Vector2(170, 116), 0.7)
+	await _mozdit("_vodor", Vector2(TORONY[_all_mar] - 35, 116), 0.7)
 	Beall.hang("eso", -8.0, 0.9)
-	_szor(Vector2(210, 150), 40, 14.0, true)
+	_szor(Vector2(TORONY[_all_mar], 150), 40, 14.0, true)
 	_viz = 0.0
 	await jel.var_(0.4)
-	for i in range(60, 116):
-		_nedves[i] = 1.0
+	_atazik(_all_mar)
 	_all = 1.6
 	await _mozdit("_vodor", Vector2(60, 118), 0.8)
 
@@ -192,7 +204,8 @@ func _vodorrel() -> void:
 		else:
 			await _merit()
 		return
-	var cx: float = 224.0 + [0.0, -26.0, 22.0][_tornyok % 3]
+	var cx: float = TORONY[_all_mar]
+	var megall: bool = _vizes and _tele >= 2 and _alap[_all_mar]
 	await _mozdit("_vodor", Vector2(cx - 35, 96), 0.7)
 	_fejjel = true
 	Beall.hang("vodor", -6.0)
@@ -206,8 +219,11 @@ func _vodorrel() -> void:
 		if d < 27.0:
 			_h[i] = alap + (m + (6.0 if m > 40.0 and posmod(int(i + BAL - cx) + 20, 12) < 7 else 0.0) if d < 20.0 else m * (27.0 - d) / 7.0)
 			_arny[i] = 1.0
+			_cx[i] = cx
+			_szilard[i] = 1 if megall else 0
 			_nedves[i] = 1.0 if _vizes else 0.0
-	_all = 2.6 if _vizes and _tele >= 2 else 0.7
+	var jo := _vizes and _tele >= 2
+	_all = 2.6 if jo else 0.7
 	_omlik = 0.0
 	_omlas_x = cx + (24.0 if _tornyok % 2 == 0 else -24.0)
 	_tele = 0
@@ -217,9 +233,62 @@ func _vodorrel() -> void:
 	create_tween().tween_property(self, "_vodor", Vector2(60, 118), 0.8).set_trans(Tween.TRANS_SINE)
 	while _all > 0.0:
 		await get_tree().process_frame
+	if megall:      # pereg egy kicsit, aztán mégis marad
+		_omlik = 9999.0
+		_szor(Vector2(cx, FOLD - m - 8), 7, 16.0)
+		Beall.hang("eso", -16.0, 1.5)
+		_all_mar += 1
+		if _all_mar < 2:
+			_atazik(1)
+		await jel.var_(0.9)
+		return
+	if jo:
+		_atazik(_all_mar)
 	Beall.hang("omlik", -7.0)
 	await jel.var_(2.1)
 	_tornyok += 1
+
+func _atazik(k: int) -> void:
+	_alap[k] = true
+	for i in SZEL:
+		if absf(i + BAL - TORONY[k]) < 27.0:
+			_nedves[i] = 1.0
+
+# a két torony közé falat tapaszt, aztán kapu, ablak, és zászlónak egy fagyipálcika cukorkapapírral
+func _kesz_var() -> void:
+	for kor in 3:
+		await _kezhez(Vector2(214 + kor * 9, FOLD - 12 - kor * 8), 0.5)
+		_szor(Vector2(222, FOLD - 18 - kor * 8), 12, 9.0)
+		Beall.hang("as", -14.0, 1.2 + kor * 0.08)
+		for i in SZEL:
+			var x := i + BAL
+			if x > 211 and x < 233:
+				_szilard[i] = 1
+				_nedves[i] = 1.0
+				_arny[i] = 1.0
+				_cx[i] = 222.0
+				_h[i] = 12.0 + kor * 9.0 + (4.0 if kor == 2 and posmod(x, 8) < 4 else 0.0)
+	await _vissza()
+	create_tween().tween_property(self, "_disz", 1.0, 1.4)
+	Beall.hang("vodor", -16.0, 1.5)
+	await jel.var_(2.6)
+
+func _diszek() -> void:
+	if _disz <= 0.0:
+		return
+	var s := Color("5e503c")
+	for q in [[218, FOLD - 11, 9, 13], [189, FOLD - 38, 4, 7], [249, FOLD - 38, 4, 7]]:
+		var m := roundf(q[3] * minf(1.0, _disz * 2.0))
+		draw_rect(Rect2(q[0], q[1] + q[3] - m, q[2], m), s)
+		draw_rect(Rect2(q[0] + 1, q[1] - 1 + q[3] - m, q[2] - 2, 1), s)
+		draw_rect(Rect2(q[0] + q[2] - 1, q[1] + q[3] - m, 1, m), Color("86775a"))
+	if _disz > 0.5:
+		var y := FOLD - 77.0 - roundf(12.0 * (1.0 - minf(1.0, (_disz - 0.5) * 2.0)))
+		draw_rect(Rect2(252, y, 2, 22), Color("d8b088"))
+		draw_rect(Rect2(253, y, 1, 22), Color("a8784e"))
+		for i in 13:      # a papír lobog
+			var h := roundf(sin(_t * 4.0 - i * 0.6) * i * 0.12)
+			draw_rect(Rect2(254 + i, y + 1 + h, 1, 8 - i / 4), Color("c85690") if i % 5 < 3 else Color("fff0b8"))
 
 # Virág, 2026-12-25: ezt papa és nagyi mondja a hátuk mögül, az asztaltól. Bluem sosem akart testvért, anyu sem akart neki;
 # egyikük sem felel rá, Bluem csak igazít egyet a homokon.
@@ -262,7 +331,7 @@ func _process(dt: float) -> void:
 	# a meredek oldal lepereg; csak ott, ameddig az omlás már elért
 	for kor in 7:
 		for i in range(1, SZEL):
-			if _all > 0.0 or absf(i + BAL - _omlas_x) > _omlik:
+			if _szilard[i] or _szilard[i - 1] or _all > 0.0 or absf(i + BAL - _omlas_x) > _omlik:
 				continue
 			var d := _h[i] - _h[i - 1]
 			var eng := 1.1 if _nedves[i] > 0.5 else 0.26 + 0.34 * fposmod(sin(floorf(i / 5.0) * 12.9) * 43.7, 1.0)      # rögösen, nem egyenes lejtőn áll meg
@@ -271,9 +340,13 @@ func _process(dt: float) -> void:
 				_h[i] -= q
 				_h[i - 1] += q
 	for i in SZEL:
-		if _all <= 0.0 and absf(i + BAL - _omlas_x) < _omlik:
+		if not _szilard[i] and _all <= 0.0 and absf(i + BAL - _omlas_x) < _omlik:
 			_arny[i] = maxf(0.0, _arny[i] - dt * 1.3)
-			_nedves[i] = maxf(0.0, _nedves[i] - dt * 0.35)
+			var ta := 0.0
+			for k in 2:
+				if _alap[k] and absf(i + BAL - TORONY[k]) < 27.0:
+					ta = 0.6
+			_nedves[i] = maxf(ta, _nedves[i] - dt * 0.35)
 	for s in _szemek:
 		s.v.y += 190.0 * dt
 		s.p += s.v * dt
@@ -303,7 +376,7 @@ func _homok() -> void:
 		var f := Color("ecdeb8") if lejt > 2.2 else Color("d8c596") if lejt > -2.2 else Color("b8a172")
 		var s := Color("d8c596") if lejt > 2.2 else Color("b8a172") if lejt > -2.2 else Color("9c8962")
 		if _arny[i] > 0.05:      # a torony sima fala: három függőleges sáv
-			var e := (x - (_omlas_x - (24.0 if _omlas_x > 224.0 else -24.0))) / 27.0
+			var e := (x - _cx[i]) / 27.0
 			f = Color("ecdeb8") if e < -0.4 else Color("d8c596") if e < 0.35 else Color("b8a172")
 			s = f
 		if _nedves[i] > 0.0:
@@ -331,7 +404,9 @@ func _katica_rajz() -> void:
 		cel = Vector2(_omlas_x + (24.0 if _omlas_x < 224.0 else -24.0), FOLD - _magas(_omlas_x + (24.0 if _omlas_x < 224.0 else -24.0)) + 4.0)
 	elif not otthon:
 		cel = Vector2(330.0 + sin(_kat_u * 1.3) * 40.0, 60.0 + cos(_kat_u * 1.9) * 14.0)
-	if _letette:
+	if _disz >= 1.0:      # a zászló tetejére ül
+		cel = Vector2(252, FOLD - 79)
+	elif _letette:
 		cel = Vector2(500, 20)
 	var szall := _katica.distance_to(cel) > 2.0
 	_katica = _katica.move_toward(cel, dt * (90.0 if szall else 12.0))
@@ -368,6 +443,7 @@ func _draw() -> void:
 	for q in 7:      # a tárgyak árnyéka jobbra, felénk esik
 		draw_rect(Rect2(_vodor.x + 24 + q * 3, 199 + q, 44 - q * 2, 1), Color(0.36, 0.26, 0.24, 0.4 if _vodor.y > 100.0 else 0.0))
 	_homok()
+	_diszek()
 	var r := Rect2((270 if _vizes else 70) if _tele >= 2 else 0, 0, 70, 90)
 	if _fejjel:
 		r = Rect2(0, 32, 70, 58)

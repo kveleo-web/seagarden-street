@@ -117,12 +117,18 @@ var _elhuzva := 0.0
 var _iszik := false
 # Amíg nem a korsót nézi, szájharmonikázik (Virág: nagypapa a szájharmonikát szerette): a gróf keringőjét, ami később otthon a tévéből szól (Virág, 2026-12-28). Ha visszanéz, elhallgat.
 var _harm: AudioStreamPlayer
+var _parton := false
+var _t_radio := 0.0
 var _jatszik := false         # a végén, alkonyatkor magától játszik
+var _radio: AudioStreamPlayer      # a bódé rádiója: tools/halas_zene.py; ha papa rákezd a szájharmonikára, lehalkul
 func _harmonikazik(dt: float) -> void:
 	if _harm == null:
 		_harm = Beall.hurok(self, "harmonika")
 	var szol := _jatszik or ((_valaszt or _iszik) and _papa_a < 0.5 and _elhuzva <= 0.0)
 	_harm.volume_db = move_toward(_harm.volume_db, -9.0 if szol else -60.0, dt * (110.0 if szol else 190.0))
+	if _radio and _t_radio > 1.3:
+		_radio.volume_db = move_toward(_radio.volume_db, -60.0 if _jatszik else -31.0 if szol else -25.0 if _parton else -16.0, dt * 16.0)
+	_t_radio += dt
 	_harm.stream_paused = not szol and _harm.volume_db <= -59.0      # onnan folytatja, ahol abbahagyta
 
 func _papa_figyel(dt: float) -> void:
@@ -409,6 +415,7 @@ func _fut() -> void:
 		await var_(0.5)
 		await Homokvar.nyit(self)
 	Beall.hatterhang("plaza", -26.0)
+	_radio = Beall.zene(self, "halas", -16.0, true)
 	_arny = falarnyek({"szin": Color(0.12, 0.04, 0.12), "ero": 0.62, "suru": 1.02, "demon": 0.0, "fogy": Vector2(260, 420)}, 0)
 	_arny.reparent(_kozel)
 	_arany = ColorRect.new()
@@ -496,7 +503,9 @@ func _fut() -> void:
 	await var_(0.5)
 	bluem.flip_h = false      # a vödör és a két lapát mellett utánanéz
 	await setal(apu, 402, 26)
+	_parton = true
 	await Homokvar.nyit(self)      # a két lapát ott maradt
+	_parton = false
 	nagyi.play("nyul")
 	await var_(1.0)
 	bluem.flip_h = true       # visszafordul a halhoz
@@ -512,6 +521,7 @@ func _fut() -> void:
 	await get_tree().create_timer(5.9, false).timeout      # két sor a dalból; a harmadikat a lift csengése vágja el
 	Beall.hatterhang("", 0)
 	_harm.stop()
+	_radio.stop()
 	Beall.hang("ding", -4.0)
 	await var_(0.8)
 	vege.emit(null)

@@ -1,13 +1,19 @@
 class_name Koszono
 extends Node2D
-# A demó záró képeslapja (Virág, 2026-12-28): köszönet kézírással, alatta a Huntázia Parkplacc utolsó refrénje, ahogy szól.
-# A zene a szám csendes részén úszik be; a refrén 12 mp-nél robban be, a toll akkor kezdi írni.
+# A demó záró képeslapja (Virág, 2026-12-28): köszönet kézírással, alatta a Huntázia Parkplacc első refrénje, ahogy szól.
+# A zene a refrén előtt úszik be, és megy tovább a számmal; a toll az énekkel együtt ír (IDO, a szavak idejéből).
+# Utána lefut Virág saját mondata arról, hogy a játék AI-jal készült, végül fölötte a kilépő: vissza a főcímhez, vagy újra a képeslap.
 # Ferdén fekszik az asztalon, a játékos forgatja oda-vissza. Képek: tools/koszono.py
 signal vege
 const ELOL = preload("res://art/cim/koszono_elol.png")
 const HATUL = preload("res://art/cim/koszono_hatul.png")
 const TOLL = preload("res://art/cim/koszono_toll.png")
-const IDO := {1: [5.8, 11.2], 2: [12.0, 27.5], 3: [28.2, 30.5]}      # melyik részt mikor írja
+const INNEN := 61.0      # itt lép be a számba; a refrén 72,1-nél kezdődik
+const IDO := [      # [a sor első tollvonása (tools/koszono.py írja ki), mettől, meddig, hossza]
+	[0, 4.0, 5.0, 168.0], [168, 5.2, 7.9, 521.0], [689, 8.1, 10.4, 482.0],
+	[1171, 11.1, 12.7, 470.0], [1641, 12.7, 14.6, 322.0], [1963, 14.8, 16.1, 521.0], [2484, 16.4, 18.0, 456.0], [2940, 18.1, 19.3, 485.0], [3425, 19.4, 24.0, 454.0], [3879, 26.4, 27.7, 311.0],
+	[4190, 35.4, 36.4, 250.0], [4440, 39.5, 40.4, 265.0]]
+const LAPSEB := 21.0
 var _t := 0.0
 var _zene := AudioStreamPlayer.new()
 var _px: Array = []      # [mikor, hely], idő szerint
@@ -19,12 +25,16 @@ var _f := 0.0      # 0: a képes oldala, 1: a kézírásos
 var _cel := 0.0
 var _latta := false
 var _zar := false
+var _kell := 0.0      # eddigre van kint a refrén; onnantól lehet továbbmenni
+var _mod := 0      # 0 képeslap, 1 fut a nyilatkozat, 2 kilépő
+var _fedo := 0.0
+var _gorget := 0.0
+var _gomb := 0
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_kep = Image.create(HATUL.get_width(), HATUL.get_height(), false, Image.FORMAT_RGBA8)
 	var k := TOLL.get_image()
-	var h := {1: [99999, 0], 2: [99999, 0], 3: [99999, 0]}
 	var mind := []
 	for y in k.get_height():
 		for x in k.get_width():
@@ -32,15 +42,21 @@ func _ready() -> void:
 			if c.a > 0.5:
 				var s := c.r8 * 256 + c.g8
 				mind.append([s, c.b8, Vector2i(x, y)])
-				h[c.b8] = [mini(h[c.b8][0], s), maxi(h[c.b8][1], s)]
 	for q in mind:
-		var i: Array = IDO[q[1]]
-		_px.append([lerpf(i[0], i[1], float(q[0] - h[q[1]][0]) / maxi(1, h[q[1]][1] - h[q[1]][0])), q[2]])
+		var i := 0
+		while i < IDO.size() - 1 and IDO[i + 1][0] <= q[0]:
+			i += 1
+		var z: Array = IDO[i]      # [toll sorszáma, kezdet, vég, a sor hossza]
+		_px.append([lerpf(z[1], z[2], float(q[0] - z[0]) / z[3]), q[2]])
+		if q[1] == 2:
+			_kell = maxf(_kell, _px[-1][0])
 	_px.sort_custom(func(a, b): return a[0] < b[0])
 	_tinta = ImageTexture.create_from_image(_kep)
-	_zene.stream = load("res://hang/koszono_dal.ogg")
+	_zene.stream = load("res://hang/parkplacc.ogg")
+	_zene.volume_db = -36.0
 	add_child(_zene)
-	_zene.play()
+	_zene.play(INNEN)
+	create_tween().tween_property(_zene, "volume_db", -3.0, 6.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func _process(dt: float) -> void:
 	_t += dt
@@ -51,8 +67,14 @@ func _process(dt: float) -> void:
 		_n += 1
 	if _n != volt:
 		_tinta.update(_kep)
-	if _n == _px.size() and _latta:
+	if _t >= _kell and _latta:
 		_kesz_t += dt
+	_fedo = move_toward(_fedo, 0.0 if _mod == 0 else 1.0, dt / 0.8)
+	if _mod == 1 and _fedo >= 1.0:
+		_gorget += dt * LAPSEB * (6.0 if Input.is_action_pressed("ok") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) else 1.0)
+		if _gorget > 290.0 + _sorok().size() * 17.0:
+			_mod = 2
+			_gomb = 0
 	queue_redraw()
 
 func _fordit() -> void:
@@ -63,9 +85,23 @@ func _fordit() -> void:
 	Beall.hang("nesz_papir", -18.0, 0.9 + 0.12 * _cel)
 
 func _unhandled_input(e: InputEvent) -> void:
-	if _zar or _t < 1.2:
+	var kat := e as InputEventMouseButton
+	var egerrel: bool = kat != null and kat.pressed and kat.button_index == MOUSE_BUTTON_LEFT
+	if _zar or _t < 1.2 or _mod == 1:
 		return
-	var egerrel: bool = e is InputEventMouseButton and e.is_pressed() and e.button_index == MOUSE_BUTTON_LEFT
+	if _mod == 2:
+		if e is InputEventMouse:
+			for i in 2:
+				if _gombhely(i).grow(4).has_point(e.position):
+					_gomb = i
+					if egerrel:
+						_valaszt()
+		elif e.is_action_pressed("balra") or e.is_action_pressed("jobbra") or e.is_action_pressed("fel") or e.is_action_pressed("le"):
+			_gomb = 1 - _gomb
+			Beall.hang("kattan", -20.0)
+		elif e.is_action_pressed("ok"):
+			_valaszt()
+		return
 	if egerrel and _kesz_t > 0.4 and Iras.sugo_talal(Beall.sugo("sug_kplapv"), 474.0, 255.0, e.position) == KEY_SPACE:
 		_tovabb()
 	elif egerrel or e.is_action_pressed("balra") or e.is_action_pressed("jobbra"):
@@ -75,13 +111,57 @@ func _unhandled_input(e: InputEvent) -> void:
 			_fordit()
 		elif _kesz_t > 0.4:
 			_tovabb()
-		elif _kesz_t == 0.0:      # aki siet, annak rögtön ott van az egész
-			_t = maxf(_t, 40.0)
+		else:      # aki siet, annak rögtön ott van az egész
+			_t = maxf(_t, 60.0)
 
 func _tovabb() -> void:
+	_gomb = 0
+	_mod = 2 if _gorget > 0.0 else 1      # a nyilatkozat egyszer fut le
+	create_tween().tween_property(_zene, "volume_db", -10.0, 1.5)
+
+func _valaszt() -> void:
+	Beall.hang("kattan", -14.0)
+	if _gomb == 1:
+		_mod = 0
+		create_tween().tween_property(_zene, "volume_db", -3.0, 1.5)
+		return
 	_zar = true
-	create_tween().tween_property(_zene, "volume_db", -50.0, 1.4).set_ease(Tween.EASE_IN)
+	create_tween().tween_property(_zene, "volume_db", -50.0, 1.1).set_ease(Tween.EASE_IN)
 	vege.emit()
+
+func _sorok() -> PackedStringArray:
+	return Beall.t("ko_ai").split("|")
+
+func _gombhely(i: int) -> Rect2:
+	var w := [Iras.szeles(Beall.t("ko_fo")) + 24, Iras.szeles(Beall.t("ko_lap")) + 24]
+	var x: int = 240 - (w[0] + w[1] + 14) / 2
+	return Rect2(x + (w[0] + 14 if i == 1 else 0), 206, w[i], 22)
+
+func _fedolap() -> void:
+	draw_rect(Rect2(0, 0, 480, 270), Color(0.05, 0.035, 0.06, 0.95 * _fedo))
+	if _mod == 1:
+		var s := _sorok()
+		for i in s.size():
+			var y := roundf(282.0 + i * 17.0 - _gorget)
+			if s[i] != "" and y > -14.0 and y < 280.0:
+				var a := clampf(minf(y - 6.0, 256.0 - y) / 34.0, 0.0, 1.0)
+				Iras.rajzol(self, s[i], Vector2(240 - Iras.szeles(s[i]) / 2, y), Color(0.925, 0.87, 0.74, a))
+	elif _mod == 2:
+		if Beall.rajz.size() == RajzProg.W * RajzProg.H:      # amit a játékos az otthoni gépen rajzolt
+			draw_rect(Rect2(182, 16, 116, 68), Color("38333f"))
+			for y in RajzProg.H:
+				for x in RajzProg.W:
+					draw_rect(Rect2(184 + x * 2, 18 + y * 2, 2, 2), RajzProg.SZINEK[Beall.rajz[y * RajzProg.W + x]])
+		draw_texture_rect_region(Ceger.KEP, Rect2(240 - Ceger.KEP.get_width() / 2, 74, Ceger.KEP.get_width(), Ceger.H), Rect2(0, Ceger.H, Ceger.KEP.get_width(), Ceger.H))
+		var v := Beall.t("vege1")
+		Iras.rajzol(self, v, Vector2(240 - Iras.szeles(v) / 2, 158), Color("a8a090"))
+		for i in 2:
+			var r := _gombhely(i)
+			var be := i == _gomb
+			draw_rect(r.grow(1), Color("0d0a10"))
+			draw_rect(r, Color("5a4a5e") if be else Color("332b3c"))
+			draw_rect(Rect2(r.position, Vector2(r.size.x, 1)), Color("8a7a90") if be else Color("4c4256"))
+			Iras.rajzol(self, Beall.t("ko_fo" if i == 0 else "ko_lap"), r.position + Vector2(12, 7), Color("fff0d0") if be else Color("a8a090"))
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 480, 270), Color("2a1c1a"))
@@ -99,5 +179,7 @@ func _draw() -> void:
 	if _f >= 0.5:
 		draw_texture(_tinta, fel)
 	draw_set_transform(Vector2.ZERO)
-	if _t > 2.5:
+	if _fedo > 0.0:
+		_fedolap()
+	elif _t > 2.5:
 		Iras.sugosor(self, Beall.sugo("sug_kplapv" if _kesz_t > 0.4 else "sug_kplap"), 474.0, 255.0, clampf(_t - 2.5, 0.0, 1.0))

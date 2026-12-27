@@ -95,16 +95,16 @@ def hatar():
             if a < 480 and p[a, y] in map(C, ('1e2234', '131624', '30354c')) and (abs(a - x) < w - 4 or a % 2): p[a, y] = C('8a5632' if x > 440 else '5e4038')
     # útra festett nyíl
     for x0 in (92, 330):
-        for k in range(5): d.line([(x0 + k // 2, 222 + k), (x0 + 24 + k // 2, 222 + k)], C('7c8094')) if 1 <= k <= 3 else None
-        for k in range(9): d.line([(x0 + 24, 220 + k), (x0 + 24 + (4 - abs(4 - k)) * 3, 220 + k)], C('7c8094'))
+        for k in range(5): d.line([(x0 + k // 2, 222 + k), (x0 + 24 + k // 2, 222 + k)], C('d8a83e')) if 1 <= k <= 3 else None
+        for k in range(9): d.line([(x0 + 24, 220 + k), (x0 + 24 + (4 - abs(4 - k)) * 3, 220 + k)], C('d8a83e'))
     # --- a nagy tábla: a tetőről lóg, belülről világít ---
     X, Y, W, H = 169, 100, 104, 38
     for x in (X + 12, X + W - 13): d.rectangle([x, 88, x + 1, Y - 1], C('4a4e62')); d.line([(x, 88), (x, Y - 1)], C('7c8094'))
-    d.rectangle([X, Y, X + W - 1, Y + H - 1], C('131624')); d.rectangle([X + 1, Y + 1, X + W - 2, Y + H - 2], C('fffbe6')); d.rectangle([X + 3, Y + 3, X + W - 4, Y + H - 4], C('24589a'))
-    d.rectangle([X + 3, Y + 3, X + W - 4, Y + 13], C('2f6cb4'))
+    d.rectangle([X, Y, X + W - 1, Y + H - 1], C('131624')); d.rectangle([X + 1, Y + 1, X + W - 2, Y + H - 2], C('fffbe6')); d.rectangle([X + 3, Y + 3, X + W - 4, Y + H - 4], C('2a7a8a'))
+    d.rectangle([X + 3, Y + 3, X + W - 4, Y + 13], C('3a98a4'))
     for a in range(X + 3, X + W - 3):
         for b in (Y + 14, Y + 15):
-            if (a + b) % 2: p[a, b] = C('2f6cb4')
+            if (a + b) % 2: p[a, b] = C('3a98a4')
     BET = {'W': ['X...X', 'X...X', 'X...X', 'X.X.X', 'X.X.X', 'XX.XX', 'X...X'], 'I': ['XXX', '.X.', '.X.', '.X.', '.X.', '.X.', 'XXX'], 'E': ['XXXX', 'X...', 'X...', 'XXX.', 'X...', 'X...', 'XXXX'], 'N': ['X...X', 'XX..X', 'XX..X', 'X.X.X', 'X..XX', 'X..XX', 'X...X']}
     x = X + 9
     for c in 'WIEN':
@@ -113,11 +113,34 @@ def hatar():
                 if k == 'X': d.rectangle([x + i * 2, Y + 12 + j * 2, x + i * 2 + 1, Y + 13 + j * 2], C('fffbe6'))
         x += len(BET[c][0]) * 2 + 3
     ny = X + 64      # nyíl
-    d.rectangle([ny, Y + 16, ny + 18, Y + 21], C('fffbe6'))
-    for i in range(10): d.line([(ny + 19 + i, Y + 9 + i), (ny + 19 + i, Y + 28 - i)], C('fffbe6'))
+    d.rectangle([ny, Y + 16, ny + 18, Y + 21], C('f6c64e'))
+    for i in range(10): d.line([(ny + 19 + i, Y + 9 + i), (ny + 19 + i, Y + 28 - i)], C('f6c64e'))
     for a in range(X - 10, X + W + 10):      # a tábla fénye a falon
         for b in range(Y + H, Y + H + 12):
             if q[a, b] in map(C, ('263248', '30354c', '34425a')) and p[a, b] == q[a, b] and (a + b) % 2 and (b - Y - H < 5 or a % 2): p[a, b] = C('2f5677')
+    # vidám, virágos út Wien felé (Virág, 2026-12-28): virágok a táblán, alatta virágláda, az úton festett margaréták visznek a nyilakig
+    VIR = [('fffbe6', 'd2d7cc', 'f0a030'), ('f29ab8', 'c85a86', 'fff0b8'), ('f6c64e', 'd8902e', '8a4a24'), ('e8564e', 'a83240', 'fff0b8'), ('b48ad8', '8058a8', 'fff0b8')]
+    def virag(x, y, k, n=1):
+        a, b, c = VIR[k]
+        if n == 0: d.point([(x, y - 1), (x - 1, y), (x + 1, y), (x, y + 1)], C(a)); d.point([(x, y)], C(c)); return
+        d.rectangle([x - 1, y - 3, x + 1, y + 3], C(a)); d.rectangle([x - 3, y - 1, x + 3, y + 1], C(a)); d.point([(x - 2, y - 2), (x + 2, y - 2), (x - 2, y + 2), (x + 2, y + 2)], C(a))
+        d.point([(x + 1, y + 3), (x, y + 3), (x + 3, y + 1), (x + 2, y + 2), (x - 1, y + 3), (x - 3, y + 1)], C(b)); d.rectangle([x - 1, y - 1, x + 1, y + 1], C(c))
+    def levél(x, y, s): d.line([(x, y), (x + 3 * s, y - 2)], C('5a9a4e')); d.line([(x, y + 1), (x + 3 * s, y - 1)], C('3e7440'))
+    for a, b, s in ((X + 12, Y, 1), (X - 1, Y + 11, 1), (X + 19, Y + 1, 1), (X + W - 12, Y + H - 1, -1), (X + W - 1, Y + H - 12, -1), (X + W - 21, Y + H - 2, -1)): levél(a, b, s)
+    for a, b, k, n in ((X + 3, Y + 3, 0, 1), (X + 11, Y + 1, 1, 1), (X, Y + 11, 2, 1), (X + 18, Y + 1, 3, 0), (X + 1, Y + 18, 4, 0), (X + W - 4, Y + H - 4, 0, 1), (X + W - 12, Y + H - 2, 3, 1), (X + W - 1, Y + H - 12, 1, 1), (X + W - 20, Y + H - 1, 2, 0), (X + W, Y + H - 19, 4, 0)): virag(a, b, k, n)
+    for x0, sz in ((206, 26), (243, 26), (288, 36)):      # virágládák a fal tövében
+        d.rectangle([x0, 196, x0 + sz, 203], C('6e4632')); d.line([(x0, 196), (x0 + sz, 196)], C('a8703e')); d.line([(x0, 203), (x0 + sz, 203)], C('3a2630'))
+        for a in range(x0, x0 + sz + 1): d.line([(a, 195 - (a * 7 % 5) // 2 - 1), (a, 195)], C('3e7440' if a % 3 else '5a9a4e'))
+        for j, a in enumerate(range(x0 + 3, x0 + sz, 6)): virag(a, 191 - j % 2 * 2, (j + x0) % 5, 0 if j % 3 == 1 else 1)
+    vr = random.Random(5)      # festett virágok az úton: csokrokban, nyugat felé sűrűbben, két nyíl között kopottabban
+    for kx, db in ((30, 2), (70, 3), (140, 5), (186, 3), (222, 6), (268, 4), (308, 6), (384, 7), (428, 6), (462, 6)):
+        for j in range(db):
+            a, b2 = kx + round(vr.gauss(0, 9)), 224 + vr.choice((-4, -2, 0, 1, 3, 4))
+            if any(x0 - 5 <= a <= x0 + 42 for x0 in (92, 330)): continue
+            if j == 0: d.line([(a - 6, b2 + 2), (a - 3, b2 + 1)], C('3e7440')); d.line([(a + 3, b2 + 3), (a + 7, b2 + 2)], C('3e7440'))
+            virag(a, b2, vr.choice((0, 0, 1, 2, 4)), 1 if j % 2 == 0 else 0)
+    for j in range(20):      # a szegély mentén, nyugat felé egyre több
+        a = 478 - int((j / 20) ** 1.6 * 300); virag(a, 201 - j % 3 * 2, (j * 3) % 5, 0) if not (326 <= a <= 412 or 154 <= a <= 172 or 272 <= a <= 292 or 455 <= a <= 470) else None
     im.save('art/auto/hatar.png')
 def taj():
     im = Image.open(F + 'taj_regi.png').convert('RGB'); p = im.load(); q = im.copy().load(); r = random.Random(5)

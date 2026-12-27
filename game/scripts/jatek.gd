@@ -369,29 +369,6 @@ func _vege() -> void:
 	var kp := Koszono.new()      # képeslap: köszönet, alatta a refrén
 	_szin.add_child(kp)
 	await _vilagosit(1.6)
-	await kp.vege
-	await _sotetit(1.2)
-	kp.queue_free()
-	var v := Node2D.new()
-	v.draw.connect(func():
-		v.draw_rect(Rect2(0, 0, 480, 270), Color(0.03, 0.03, 0.05))
-		# amit a játékos az otthoni gépen rajzolt
-		if Beall.rajz.size() == RajzProg.W * RajzProg.H:
-			v.draw_rect(Rect2(182, 20, 116, 68), Color("38333f"))
-			for y in RajzProg.H:
-				for x in RajzProg.W:
-					v.draw_rect(Rect2(184 + x * 2, 22 + y * 2, 2, 2), RajzProg.SZINEK[Beall.rajz[y * RajzProg.W + x]])
-		v.draw_texture_rect_region(Ceger.KEP, Rect2(240 - Ceger.KEP.get_width() / 2, 74, Ceger.KEP.get_width(), Ceger.H), Rect2(0, Ceger.H, Ceger.KEP.get_width(), Ceger.H))
-		var s2 := Beall.t("vege1")
-		Iras.rajzol(v, s2, Vector2(240 - Iras.szeles(s2) / 2, 148), Color("a8a090"))
-		var s3 := Beall.sugo("sug_tovabb")
-		Iras.rajzol(v, s3, Vector2(240 - Iras.szeles(s3) / 2, 230), Color("6e6874")))
-	_szin.add_child(v)
-	await _vilagosit(1.2)
-	await get_tree().create_timer(1.0, false).timeout
-	while true:
-		await get_tree().process_frame
-		if Input.is_action_just_pressed("ok") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-			break
-	await _sotetit(0.8)
+	await kp.vege      # onnan a főcímre lép vissza
+	await _sotetit(0.9)
 	get_tree().reload_current_scene()

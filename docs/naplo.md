@@ -2,6 +2,22 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – Fagyás a szendvicsnél, képeslap az első refrénnel, kilépő a főcímre, virágos Wien-út, zene a halasnál, homokvár apa nélkül
+
+**Mit**
+- **Hiba (Virág találta):** aki nem fogadta el nagyi szendvicsét, annál a játék megállt annál a résznél, ahol a szörny-őr jön. Az ablakhoz fordulás előtti fél másodpercben még meg lehetett szólítani valakit; erre nagyi újra kínált, de az ablaknál már nem lehetett neki felelni. Most abban a szünetben nem indul új beszéd. Az őr után, ha a játékos nem rajzol és nem nyom semmit, Bluem 14 mp múlva magától elalszik.
+- **Másik fagyás:** a homokvárnál a vízmerítés örökké várhatott, ha a gép akadozott (a mozgás előbb ért véget, mint a várakozás kezdete). Ugyanez a minta a nyaraló végén is megelőzve; a többi jelenetben nincs ilyen.
+- **Képeslap:** a szám első refrénje szól (61,0 mp-től, hat mp alatt úszik be), a toll az énekkel együtt ír. Utána lefut a nyilatkozat az AI-segítségről, Virág szavaival, majd a képeslap fölött a kilépő: vissza a főcímhez, vagy újra a képeslap. A zene végig megy.
+- **Wien felé:** a kék tábla türkiz lett sárga nyíllal, virágokkal a két sarkán; virágládák a fal tövében, festett virágok az úton, nyugat felé egyre több. Az „útság” szót útként és útjelző táblaként értettük.
+- **Halas:** a bódé rádiójából kitalált, kilencvenes évek eleji rapes-poénos szám szól; beszéd alatt halkul, papa szájharmonikájánál elhallgat.
+- **Homokvár:** apa nélkül is fölépül. Vizes, teli vödör kell; az első jó torony még leomlik, de átáztatja a helyét, a második megáll. Két torony után fal, kapu, ablakok és cukorkapapír zászló. Víz nélkül továbbra sem sikerül.
+
+**Miért:** Virág kérése és hibajelentése, 2026-12-28.
+
+**Nyom:** `scripts/hatul.gd`, `homokvar.gd`, `nyaralo.gd`, `koszono.gd`, `jatek.gd` (`_vege`), `halasbode.gd`; `tools/koszono.py`, `nyugat.py`, `halas_zene.py` (forrás: `tools/forras/zene/halas.mp3`).
+
+**Ellenőrzés:** a szendvics visszautasítása 12 véletlen időzítéssel végigér (előtte 8-ból 3 beragadt). Homokvár: 12 lépésben fölépül, víz nélkül nyolcszor omlik. Képeslap és kilépő képpel és bemenettel próbálva. A zene és az ének-toll időzítés füllel nincs ellenőrizve.
+
 ## 2026-12-28 · Képeslap a demó végén, ékezetek az utcán, „FOGVA TART A LÉ”
 
 - **Mit:**
