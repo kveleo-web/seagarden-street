@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 · Otthoni hangok, 2. kör, javított vágással
+
+- **Mit:** új felvétel: `haz_rud`, `haz_egy`, `haz_film` magyarul és angolul, `haz_hiv` (behívás a tévéhez) magyarul. A vágást át kellett írni (`tools/csalad_hang.py` `hatarok`), és minden korábbi konyhai és házi mondat újra lett vágva.
+- **Miért:** Virág: „mehetnek a hangok, ami még belefér”. A kapott időbélyegek fokozatosan lemaradnak a hangtól, ezért több mondat eleje vagy vége a szomszédjába csúszott.
+- **Ellenőrzés:** minden vágás valódi csendbe esik, a beszédtempó és a hangmagasság mondatonként egyezik a beszélővel. Füllel senki nem ellenőrizte.
+- **Nincs kész:** a kulcs kerete (21 000) megint betelt, 19 kredit maradt. Hátravan: `konyha3` angolul (550), `haz_sor` angolul (461), `haz_baba` angolul (308), `haz_hiv` angolul és a többi `haz_hetv` mindkét nyelven (kb. 250).
+
 ## 2026-12-28 · Nyugat, antenna, papa képe, anyu tartása, Huntázia a falakon
 
 - **Mit:**

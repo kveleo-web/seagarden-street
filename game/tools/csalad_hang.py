@@ -21,7 +21,8 @@ J = {
  'haz_egy': ('haz', [('y', 'haz_egy1'), ('p', 'haz_egy2'), ('n', 'haz_egy3', KI), ('y', 'haz_fogmosas', KI)]),
  'haz_sor': ('haz', [('y', 'haz_s1'), ('a', 'haz_s2'), ('y', 'haz_s3'), ('y', 'haz_k1'), ('a', 'haz_k2'), ('y', 'haz_k3'), ('a', 'haz_k4'), ('y', 'haz_k5'), ('y', 'haz_k6'), ('y', 'haz_k6_d')]),
  'haz_film': ('haz', [('n', 'haz_g1'), ('p', 'haz_g2'), ('n', 'haz_g3'), ('p', 'haz_g4'), ('p', 'haz_h3'), ('n', 'haz_h4'), ('a', 'haz_h1'), ('y', 'haz_h2')]),
- 'haz_hetv': ('haz', [('n', 'haz_hiv1', KI), ('a', 'haz_hiv2', KI), ('n', 'haz_hiv3', KI), ('a', 'haz_hiv4', KI), ('a', 'haz_f1'), ('y', 'haz_f2'), ('a', 'haz_f3'), ('p', 'haz_v1'), ('n', 'haz_v2', HA), ('p', 'haz_v3')]),
+ 'haz_hiv': ('haz', [('n', 'haz_hiv1', KI), ('a', 'haz_hiv2', KI), ('n', 'haz_hiv3', KI), ('a', 'haz_hiv4', KI)]),
+ 'haz_hetv': ('haz', [('a', 'haz_f1'), ('y', 'haz_f2'), ('a', 'haz_f3'), ('p', 'haz_v1'), ('n', 'haz_v2', HA), ('p', 'haz_v3')]),
  'haz_baba': ('haz', [('y', 'haz_b1', KI), ('y', 'szob_haz'), ('y', 'haz_b2'), ('y', 'haz_b2_d', HA), ('y', 'haz_b4', '[softly, tired] '), ('a', 'haz_b5'), ('y', 'haz_b6', HA), ('n', 'haz_b3')]),
 }
 TEREM = {'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
@@ -37,10 +38,33 @@ def felvesz(q):
     kr = v.headers.get('character-cost'); d = json.load(v); open(ki, 'wb').write(base64.b64decode(d['audio_base64']))
     json.dump([[s['dialogue_input_index'], s['start_time_seconds'], s['end_time_seconds']] for s in d['voice_segments']], open(ki + '.json', 'w'))
     return n, ny, 'kredit', kr
+def hatarok(ki, sz, betuk):
+    """Hol ér véget egy mondat. A kapott időbélyegek fokozatosan lemaradnak a hangtól, ezért a vágás mindig valódi csendbe kerül:
+    azt a csendsort választja, ahol a lemaradás egyenletes, a csend hosszú, és a mondatok hossza arányos a szövegükkel."""
+    n = len(betuk); o = subprocess.run(['ffmpeg', '-i', ki, '-af', 'silencedetect=-38dB:0.1', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    m = re.search(r'Duration: 00:(\d+):([\d.]+)', o); L = int(m[1]) * 60 + float(m[2])
+    K = [float(x) for x in re.findall(r'silence_start: (-?[\d.]+)', o)]; V = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', o)] + [L]
+    cs = [(max(a, 0), b) for a, b in zip(K, V)]
+    e = cs[0][1] if cs[0][0] < .05 else 0; v = cs[-1][0] if cs[-1][1] > L - .06 else L; cs = [c for c in cs if c[0] > e and c[1] < v]
+    seb = sum(betuk) / (v - e - sum(b - a for a, b in cs)); t = [(max(q[2] for q in sz if q[0] == i) + min(q[1] for q in sz if q[0] == i + 1)) / 2 for i in range(n - 1)]
+    def ido(a, b): return max(.05, b - a - sum(max(0, min(b, y) - max(a, x)) for x, y in cs))
+    def hossz(i, a, b): return 1.2 * abs(np.log(ido(a, b) * seb / betuk[i]))
+    J_ = {(-1, 0.0): (0, [])}
+    for i in range(n - 1):
+        uj = {}
+        for k, (a, b) in enumerate(cs):
+            cs_d = max(0, a - t[i]) if t[i] < a else min(0, b - t[i])
+            for (k0, d0), (ar, ut) in J_.items():
+                if k <= k0: continue
+                w = ar + hossz(i, cs[k0][1] if k0 >= 0 else e, a) + 1.5 * abs(cs_d - d0) - min(.8, b - a) * 1.2
+                if (k, cs_d) not in uj or w < uj[k, cs_d][0]: uj[k, cs_d] = (w, ut + [k])
+        J_ = uj
+    ut = min(((ar + hossz(n - 1, cs[k][1], v), u) for (k, d), (ar, u) in J_.items()))[1]
+    H = [e] + [x for k in ut for x in cs[k]] + [v]; return [(H[2 * i], H[2 * i + 1]) for i in range(n)]
 def vag(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'; terem, sor = J[n]
     if not os.path.exists(ki): return n, ny, 'nincs felvétel'
-    sz = json.load(open(ki + '.json'))
+    sz = json.load(open(ki + '.json')); h = hatarok(ki, sz, [len(re.sub(r'\W', '', T[x[1]][ny == 'en'])) for x in sor]); sz = [[i, a, b] for i, (a, b) in enumerate(h)]
     def be(m): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', ki] + ([] if m == 1 else ['-af', f'rubberband=pitch={m}:formant=preserved:pitchq=quality']) + ['-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768
     hang = {m: be(m) for m in {MAG[s[0]] if ny == 'hu' else 1 for s in sor}}; e0 = []
     ref = {}      # beszélőnként egy hangerő
