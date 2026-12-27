@@ -1036,7 +1036,7 @@ func _baba_rajz(r: Rajz) -> void:
 		r.p(b0.x - 3, b0.y - 14, 1, 2, Color("3a2420"))
 		r.p(b0.x + 2, b0.y - 14, 1, 2, Color("3a2420"))
 
-# minél több a baba, anyu annál jobban összeesik; a második évben egy már az ölében ül. Ezt sem mondja ki senki (Virág, 2026-12-28)
+# minél több a baba, anyu annál ziláltabb (Virág, 2026-12-28: „dishevelled”), és körülötte is minden; a második évben egy baba már az ölében ül. Ezt sem mondja ki senki (Virág, 2026-12-28)
 func _anyu_tart(kor: int) -> void:
 	if kor > 0:
 		_csalad.anyu.texture = load("res://art/haz/anyu_lev%d_ul.png" % kor)
@@ -1051,12 +1051,27 @@ func _anyu_elott(r: Rajz) -> void:
 		if _kor == 1:
 			for q in [[226, 128], [238, 129], [234, 126]]:
 				r.p(q[0], q[1], 3, 2, Color("7a3a34"))
+	if _kor > 0:      # bögrék a kanapé előtt, ledobott ruha a karfán, minden a helyén kívül
+		for q in [[262, 189], [253, 190], [330, 189]].slice(0, _kor + 1 if _kor < 3 else 3):
+			r.p(q[0], q[1] - 4, 4, 4, Color("d2d7cc"))
+			r.p(q[0] + 4, q[1] - 3, 1, 2, Color("b2bcb3"))
+			r.p(q[0], q[1] - 4, 4, 1, Color("5a3a26"))
+		r.p(325, 168, 9, 3, Color("8a4a56"))
+		r.p(328, 171, 7, 6, Color("8a4a56"))
+		r.p(328, 177, 3, 4, Color("6e3844"))
+		r.p(326, 168, 5, 1, Color("b0707a"))
+	if _kor >= 2:      # szétszórt zoknik, összegyűrt pléd a földön
+		r.p(338, 185, 15, 4, Color("5a6a4e"))
+		r.p(341, 183, 8, 3, Color("768662"))
+		r.p(345, 186, 6, 1, Color("42503a"))
+		r.p(243, 187, 5, 2, Color("c8b45a"))
+		r.p(247, 185, 2, 3, Color("c8b45a"))
 	if _kor >= 2 and _csalad.anyu.visible:
 		var y := 169.0 if fposmod(_t, 7.0) > 0.5 else 168.0
 		r.draw_texture_rect_region(_babatex, Rect2(268, y - 15, 14, 20), Rect2((5 * 2 + (1 if _bpislog > 0.0 or fposmod(_t, 6.3) < 0.14 else 0)) * 14, 0, 14, 20))
 		var k := roundf(sin(minf(fposmod(_t, 7.0), 1.6) / 1.6 * PI) * 3.0)      # néha megigazítja a haját
 		r.p(277, y - 11 + k, 4, 2, Color("daa07c"))
-		r.p(279, y - 10 + k, 7, 3, Color("527484"))
+		r.p(279, y - 10 + k, 7, 3, Color("a47c86"))
 
 func _babakat(kor: int) -> void:
 	_babak = []
