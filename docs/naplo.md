@@ -2,6 +2,23 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27: Fülhallgató, magasfeszültség, anyu körüli zaj, lélegző figurák
+
+**Mit:**
+- A kék fülhallgatót (F, RB, kis ikon) a folyosón, az irodában, a boltban és a lépcsőházban is fel lehet venni. Szól a Huntázia Parkplacc, a világ letompul, a nyomás alig éri el Bluemet. Amit közben beszélnek, azt nem hallja; ha hozzá szólnak, leveszi.
+- Magasfeszültségű feszülés a sűrű levegőjű helyeken, a sötét módban és a levélírás alatt. A levél elküldésekor azonnal megszűnik.
+- Anyu hangja a helyiségben szól (csempe, autó, bolt), és konyhai vagy szobai zaj van körülötte, ami beszéd közben közelebb jön.
+- A felnőtt figurák olykor a másik lábukra állnak.
+- A BOMIDO-ban a másik vevő előbb kipróbál egy krémet, aztán odébb áll. A bolt széle sötétebb.
+- A szóló alatt Virág dala szól (Ombre del Cuore).
+- Javaslat a demóról és a családi titokról: `docs/demo-es-titok-javaslat.md`.
+
+**Miért:** Virág észrevételei: „bűvös tárgy és biztonságos zóna”, „tompán feszíti a fejemet”, „nincs fölötte atmoszférikus zaj”, „jobb animációk”, „bomidóban még nem vili”.
+
+**Nyom:** `fules.gd`, `beall.gd` (Vilag és Fej hangsáv), `eroter.gd`, `levego.gd`, `level.gd`, `jelenet.gd` (`anyuzaj`), `bolt.gd`, `szolo.gd`, `tools/otthonzaj_hang.py`, `tools/feszultseg_hang.py`, `tools/figurak.js`.
+
+**Ellenőrzés:** külön próbajátékosok, és az új `tools/lanc_robot.gd`, amely a valódi játékban az összes jelenetváltást végigjárja (étkezőtől a lakásig hiba nélkül). A fülhallgató képen megnézve. A hangokat füllel senki nem ellenőrizte.
+
 ## 2026-12-27: Az asztalnál mindenki a maga helyéről szól (előkészítve)
 
 **Mit:** aki nem látszik, annak a hangja onnan jön, ahol a buboréka van. Apu, papa és anyu asztali mondatai fel vannak véve a felvételi listára; nagyi hangja még nincs kiválasztva. A felvétel az API-kulcs keretére vár.

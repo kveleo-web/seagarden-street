@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=26 format=3]
+[gd_resource type="SpriteFrames" load_steps=29 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fejezet1/ingrid_nagy.png" id="1_sheet"]
 
@@ -98,6 +98,18 @@ region = Rect2(2112, 0, 96, 96)
 atlas = ExtResource("1_sheet")
 region = Rect2(2208, 0, 96, 96)
 
+[sub_resource type="AtlasTexture" id="A_24"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2304, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="A_25"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2400, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="A_26"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2496, 0, 96, 96)
+
 [resource]
 animations = [{
 "frames": [{
@@ -106,6 +118,36 @@ animations = [{
 }, {
 "duration": 130.0,
 "texture": SubResource("A_17")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_16")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_17")
+}, {
+"duration": 90.0,
+"texture": SubResource("A_16")
+}, {
+"duration": 14.0,
+"texture": SubResource("A_24")
+}, {
+"duration": 110.0,
+"texture": SubResource("A_25")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_26")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_25")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_26")
+}, {
+"duration": 80.0,
+"texture": SubResource("A_25")
+}, {
+"duration": 14.0,
+"texture": SubResource("A_24")
 }],
 "loop": true,
 "name": &"idle",

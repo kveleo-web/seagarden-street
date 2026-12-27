@@ -84,6 +84,7 @@ signal _gombnyomas
 
 func _ready() -> void:
 	super._ready()
+	anyuzaj("anyu_szoba", -22.0)
 	hatter(load("res://art/fejezet3/pc_szoba.png"))
 	Rajz.uj(self, -8, _eloszoba_rajz)
 	Rajz.uj(self, -5, _kep_rajz)

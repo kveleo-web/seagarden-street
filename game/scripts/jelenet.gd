@@ -521,12 +521,32 @@ func _oldalrol(nev: String, x: float, db: float) -> void:
 	p.finished.connect(p.queue_free)
 	p.play()
 
+# Ami anyu körül szól (tools/otthonzaj_hang.py). Amíg beszél, közelebb jön: ott áll mellette.
+var _anyuzaj: AudioStreamPlayer
+var _anyudb := -20.0
+func anyuzaj(nev: String, db: float) -> void:
+	_anyudb = db
+	_anyuzaj = Beall.hurok(self, nev, randf() * 20.0)
+	create_tween().tween_property(_anyuzaj, "volume_db", db, 1.5)
+
+func _anyu_szol(ido: float) -> void:
+	if _anyuzaj == null:
+		return
+	var tw := create_tween()
+	tw.tween_property(_anyuzaj, "volume_db", _anyudb + 6.0, 0.3)
+	tw.tween_interval(ido)
+	tw.tween_property(_anyuzaj, "volume_db", _anyudb, 1.6)
+
 func mond(f: Node2D, kulcs: String, opt := {}) -> void:
+	if fules and f != null and f != jatekos and Beall.fulesben:      # hozzá szólnak: leveszi
+		fules.vesz(false)
 	var b := Buborek.new()
 	ui.add_child(b)
 	if f and f.has_meta("buborek_x"):
 		opt = opt.merged({"tolt": f.get_meta("buborek_x")})
 	if Beall.felolvasva(kulcs):      # a buborék megvárja a végét
+		if f == null or f == get("anyu") or f == get("_anyu"):
+			_anyu_szol(Beall.hossz(Beall.sorhang(kulcs)))
 		if f == null and opt.has("hol"):      # aki nem látszik, onnan hallatszik, ahol a buboréka van
 			_oldalrol(Beall.sorhang(kulcs), opt.hol.x, opt.get("db", -5.0))
 		else:
@@ -612,6 +632,9 @@ func iranyit(f: AnimatedSprite2D, xmin: float, xmax: float, seb := 40.0) -> void
 	_lendul = 0.0
 	_cel = -1.0
 	_terhang(f)
+	if fules == null and f.sprite_frames.resource_path.ends_with("/bluem_felnott.tres") and not get_script().resource_path.get_file() in ["lakas.gd", "utca.gd", "hivas.gd"]:
+		fules = Fules.ad(self)
+var fules: Fules
 
 func elenged() -> void:
 	if jatekos:
@@ -780,6 +803,8 @@ func _hely(h: Dictionary) -> void:
 	_celhely = {}
 	_nyomva = -1.0
 	h.volt = true
+	if h.has("mit"):
+		Beall.cimkek += 1
 	allj(jatekos)
 	_puffer = null
 	await h.fn.call()
@@ -822,7 +847,7 @@ func hely_kozel() -> Dictionary:
 			jo = h
 	if jo.is_empty():      # egy lépésnyi ráhagyás: nem kell képpontra odaállni
 		for h in helyek:
-			if h.erint or h.ter.has_area() or (h.egyszer and h.volt):
+			if h.erint or h.has("rejtett") or h.ter.has_area() or (h.egyszer and h.volt):
 				continue
 			var q := maxf(h.x0 - x, x - h.x1)
 			if q < 9.0 and q < d:

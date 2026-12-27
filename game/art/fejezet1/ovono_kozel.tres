@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=26 format=3]
+[gd_resource type="SpriteFrames" load_steps=29 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fejezet1/ovono_kozel.png" id="1_sheet"]
 
@@ -98,6 +98,18 @@ region = Rect2(3520, 0, 160, 160)
 atlas = ExtResource("1_sheet")
 region = Rect2(3680, 0, 160, 160)
 
+[sub_resource type="AtlasTexture" id="A_24"]
+atlas = ExtResource("1_sheet")
+region = Rect2(3840, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="A_25"]
+atlas = ExtResource("1_sheet")
+region = Rect2(4000, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="A_26"]
+atlas = ExtResource("1_sheet")
+region = Rect2(4160, 0, 160, 160)
+
 [resource]
 animations = [{
 "frames": [{
@@ -106,6 +118,36 @@ animations = [{
 }, {
 "duration": 130.0,
 "texture": SubResource("A_17")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_16")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_17")
+}, {
+"duration": 90.0,
+"texture": SubResource("A_16")
+}, {
+"duration": 14.0,
+"texture": SubResource("A_24")
+}, {
+"duration": 110.0,
+"texture": SubResource("A_25")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_26")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_25")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_26")
+}, {
+"duration": 80.0,
+"texture": SubResource("A_25")
+}, {
+"duration": 14.0,
+"texture": SubResource("A_24")
 }],
 "loop": true,
 "name": &"idle",

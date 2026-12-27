@@ -31,6 +31,9 @@ var otthon := ""       # mit felelt a konyhában a Pusztafahrtra: "csend" vagy "
 var itelet := false    # hallotta-e a tévé előtt, hogy őróla is mondanak valamit; felnőttként is kihúzza magát (haz.gd, jelenet.gd)
 var jart := {}         # hányszor járt egy helyen: minden visszatéréskor egy hajszálnyit szűkebb (levego.gd)
 var fules := 1         # melyik fejhallgatója van rajta (utca.gd): a színe
+var fulesben := false      # mindenhová viszi magával (fules.gd)
+var burok := 0.0       # 0–1: mennyire védi most
+var dalhol := 0.0      # hol tart a dal
 var kati := 0          # mit mondott a liftben az apukának: 1 a számot, 2 Kati felől kérdezett, 3 mellélőtt
 var illat := 0          # hányszor fújta magára a tesztereket a BOMIDO-ban; négy fölött később is érzik (Virág, 2026-12-27)
 var allat := true       # megsimogatta-e a kutyát a FLIDA előtt; ha nem, otthon sosem lesznek állatok (Virág, 2026-12-27)
@@ -45,9 +48,20 @@ var _hatter2: AudioStreamPlayer
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_akciok()
+	for b in ["Vilag", "Fej"]:      # a fülhallgató a világot tompítja, a saját dalt nem
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(AudioServer.bus_count - 1, b)
+		AudioServer.set_bus_send(AudioServer.bus_count - 1, &"Master")
+	_tompa = AudioEffectLowPassFilter.new()
+	_tompa.cutoff_hz = 20000.0
+	AudioServer.add_bus_effect(1, _tompa)
+	AudioServer.set_bus_effect_enabled(1, 0, false)
+	get_tree().node_added.connect(func(n: Node):
+		if (n is AudioStreamPlayer or n is AudioStreamPlayer2D) and n.bus == &"Master":
+			n.bus = &"Vilag")
 	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
-	for n in ["hullam", "tucsok", "siraly", "arboc", "suttog", "only4you", "varos", "varos_t", "villamos", "villcseng", "szirena", "nesz_dzseki1", "nesz_dzseki2", "nesz_papir", "nesz_dobol", "nesz_sohaj", "nesz_taska", "betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "agyrugo", "babak", "eroter", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj"] + BESZED + ANYU:
+	for n in ["hullam", "tucsok", "siraly", "arboc", "suttog", "only4you", "varos", "varos_t", "villamos", "villcseng", "szirena", "nesz_dzseki1", "nesz_dzseki2", "nesz_papir", "nesz_dobol", "nesz_sohaj", "nesz_taska", "betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "agyrugo", "babak", "eroter", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj", "anyu_konyha", "anyu_szoba", "feszultseg"] + BESZED + ANYU:
 		if not ResourceLoader.exists("res://hang/%s.wav" % n):      # még nincs felvéve
 			continue
 		_hangok[n] = load("res://hang/%s.wav" % n)
@@ -90,8 +104,16 @@ const KAR_BE := 0.5
 const KAR_KI := 0.3
 var _kar := {"balra": 0.0, "jobbra": 0.0, "fel": 0.0, "le": 0.0}
 
+var _tompa: AudioEffectLowPassFilter
+func _tompit() -> void:
+	AudioServer.set_bus_volume_db(1, -17.0 * burok)
+	AudioServer.set_bus_effect_enabled(1, 0, burok > 0.01)
+	_tompa.cutoff_hz = lerpf(9000.0, 520.0, sqrt(burok))
+
 func _process(_dt: float) -> void:
 	tetlen += _dt
+	if AudioServer.bus_count > 2:
+		_tompit()
 	var v := Vector2.ZERO
 	for d in Input.get_connected_joypads():
 		for t in [[JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y], [JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y]]:
@@ -139,7 +161,8 @@ func _akciok() -> void:
 		"vissza": [KEY_ESCAPE, KEY_BACKSPACE, [JOY_BUTTON_B], [JOY_BUTTON_START]],
 		"nagyit": [KEY_Z, [JOY_BUTTON_LEFT_SHOULDER]],
 		"szunet": [KEY_ESCAPE, [JOY_BUTTON_START]],
-		"telefon": [KEY_T, KEY_F, [JOY_BUTTON_Y]],
+		"fules": [KEY_F, [JOY_BUTTON_RIGHT_SHOULDER]],
+		"telefon": [KEY_T, [JOY_BUTTON_Y]],
 		"megse": [KEY_BACKSPACE, KEY_X, [JOY_BUTTON_B]],
 	}
 	for a in def:

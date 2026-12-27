@@ -35,7 +35,7 @@ func _ready() -> void:
 	_cso = Villodzas.uj([Rect2(211, 54, 10, 2), Rect2(265, 54, 10, 2)], Rect2(180, 62, 110, 208), 0.2)
 	add_child(_cso)
 	fenyforras([[Vector2(235, 120), 260.0, Color(1.0, 0.72, 0.66, 0.85)], [Vector2(425, 60), 170.0, Color(1.0, 0.9, 0.82, 0.7)]])      # a világító plakát, a pénztár lámpái
-	legkor({"feny": Vector2(240, 150), "sugar": Vector2(260, 160), "sotet": 0.45, "por": 0.4, "szin": Color(0.16, 0.03, 0.08)})
+	legkor({"feny": Vector2(240, 150), "sugar": Vector2(260, 160), "sotet": 0.58, "por": 0.4, "szin": Color(0.16, 0.03, 0.08)})
 	kamerat(1.0, 135.0, bluem)
 	Telefon.setalva(self, 41)
 	Beall.hatterhang("plaza", -12.0)
@@ -110,7 +110,21 @@ func _ragyog() -> void:
 			cs.pop_front())
 	get_tree().create_timer(41.0, false).timeout.connect(func(): if is_instance_valid(r): r.queue_free())
 
+# A másik vevő kipróbál egy krémet, aztán odébb áll: az asztal szabad. Ebből látszik, mire való (Virág, 2026-12-27: „nem világos, mit lehet csinálni”).
 func _nezelodo(v: AnimatedSprite2D) -> void:
+	v.position.x = 268.0
+	v.flip_h = true
+	await var_(2.6)
+	for i in 2:
+		if _pultnal:
+			break
+		v.play("nyul")
+		await get_tree().create_timer(0.7, false).timeout
+		Beall.hang("krem", -13.0, 1.05 + 0.1 * i)
+		await get_tree().create_timer(0.9, false).timeout
+		allj(v)
+		await get_tree().create_timer(1.1, false).timeout
+	await setal(v, 352, 30.0, false)
 	while not _kesz:
 		await var_(randf_range(2.5, 5.0))
 		await setal(v, randf_range(306, 374), 22.0, false)

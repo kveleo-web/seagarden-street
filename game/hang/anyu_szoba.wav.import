@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://457pasif0e63"
-path="res://.godot/imported/szolo.wav-163c2d9b311bb2a07ad4f6905b689307.sample"
+uid="uid://d4d3nort12x8q"
+path="res://.godot/imported/anyu_szoba.wav-a6f5d5323c0b7698d596af47f20d97cf.sample"
 
 [deps]
 
-source_file="res://hang/szolo.wav"
-dest_files=["res://.godot/imported/szolo.wav-163c2d9b311bb2a07ad4f6905b689307.sample"]
+source_file="res://hang/anyu_szoba.wav"
+dest_files=["res://.godot/imported/anyu_szoba.wav-a6f5d5323c0b7698d596af47f20d97cf.sample"]
 
 [params]
 

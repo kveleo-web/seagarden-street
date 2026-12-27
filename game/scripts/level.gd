@@ -408,9 +408,23 @@ func _visszahiv(mit: int) -> void:
 	await var_(0.5)
 	vege.emit(null)
 
+# Félmondatról félmondatra feszül: magasfeszültség a csend alatt. Amikor a levél elmegy, egyik pillanatról a másikra megszűnik (Virág, 2026-12-27).
+var _fesz: AudioStreamPlayer
+var _feszul := 0.0
+func _feszit(dt: float) -> void:
+	if _fesz == null:
+		_fesz = Beall.hurok(self, "feszultseg")
+	var cel := 0.0
+	if _allapot in ["ir", "lista", "elm", "proba", "okt"]:
+		cel = 0.12 + 0.2 * (_hatar.size() - 1) + (0.25 if _allapot in ["elm", "proba"] else 0.0) - (0.12 if _allapot == "okt" else 0.0)
+	_feszul = move_toward(_feszul, cel, dt * (0.05 if cel > _feszul else 3.0))
+	_fesz.volume_db = linear_to_db(maxf(0.0001, _feszul * _feszul * minf(Beall.nyomas(), 1.6))) - 9.0
+	_fesz.pitch_scale = 0.9 + 0.12 * _feszul
+
 func _process(dt: float) -> void:
 	super._process(dt)
 	_t += dt
+	_feszit(dt)
 	_villan += dt
 	if _repul >= 0.0:
 		_repul += dt

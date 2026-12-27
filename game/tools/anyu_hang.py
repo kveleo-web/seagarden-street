@@ -18,6 +18,13 @@ CS = {      # egy felvétel egy hangulat; a szám a hangmagasság (idősebb anyu
 CS |= {'asztal_anyu': (.9, 'i_v9 i_v6 i_h2 i_h3'), 'asztal_apu': (1, 'i_v1 i_v3 i_v4 i_v8 i_v5 i_v7'), 'asztal_papa': (1, 'i_p1 i_p2 i_s1 i_s3 i_h5'), 'asztal_nagyi': (1, 'i_n1 i_n2 i_n3 i_s2 i_h4')}
 KIE = {'asztal_apu': 'dhkvh0NEl1MzSwcemtpw', 'asztal_papa': 'zqSgQYLgidMI4Wt9Eiri', 'asztal_nagyi': ''}      # nagyié még nincs kiválasztva
 ELO = {'i_v4': '[sighs] ', 'i_v5': '[clears throat] '}
+# Hol áll, miközben mondja: [a szoba első visszaverődései (ms, erő), tompítás Hz]. Lecsengő visszhang nincs, a terek tele vannak holmival.
+CSEMPE, SZOBA, AUTO, BOLT = [((7, .34), (11, .3), (17, .24), (23, .18), (31, .12)), 8500], [((9, .26), (15, .2), (26, .12)), 5200], [((3, .42), (5, .36), (8, .28)), 3600], [((13, .24), (21, .2), (34, .16), (43, .1)), 6500]
+HOL = {'flida': BOLT, 'nyar': SZOBA, 'otthon': CSEMPE, 'haz': CSEMPE, 'szoba': SZOBA, 'oreg': CSEMPE, 'konyha': CSEMPE, 'dallas': SZOBA, 'sotet': CSEMPE, 'nemet': AUTO}
+def terben(a, hol):
+    ki = a.copy()
+    for ms, v in hol[0]: d = int(ms * R / 1000); ki[d:] += sosfilt(butter(1, 2600 + 14000 / ms, fs=R, output='sos'), a)[:-d] * v
+    return sosfilt(butter(1, hol[1], fs=R, output='sos'), ki) / (1 + .5 * sum(v for _, v in hol[0]))
 def lista():
     for nev, (m, k) in CS.items():
         for ny in (['de'] if nev == 'nemet' else ['hu'] if nev in KIE or nev == 'asztal_anyu' else ['hu', 'en']): yield nev, m, k.split(), ny
@@ -38,6 +45,7 @@ else:
         if not os.path.exists(p): print('nincs még felvéve:', nev, ny); continue
         a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-af', f'rubberband=pitch={mag if ny != "en" else mag + .08}', '-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768
         a = sosfilt(butter(2, [90, 9500], 'band', fs=R, output='sos'), a); a = np.tanh(a / np.sqrt(np.mean(a[abs(a) > .02] ** 2)) * .19 * 1.1) / 1.1
+        a = terben(a, HOL[nev]) if nev in HOL else a
         j = json.load(open(p + '.json')); c = j['characters']; kt, vt = j['character_start_times_seconds'], j['character_end_times_seconds']
         e = np.sqrt(np.convolve(a ** 2, np.ones(660) / 660, 'same')); hatar = [0]
         for i, ch in enumerate(c):

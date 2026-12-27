@@ -383,6 +383,7 @@ func _csinal(d: Dictionary) -> void:
 	_celpontja = -1.0
 	_seb_ = 0.0
 	allj(_bl)
+	Beall.cimkek += 1
 	d.fn.call()
 
 # a ferde tető alatt lehúzza a fejét, a szélénél guggolva jár (Virág, 2026-12-27)

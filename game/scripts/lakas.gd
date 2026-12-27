@@ -490,6 +490,7 @@ func _lefekszik() -> void:
 	await get_tree().create_timer(4.0, false).timeout
 	_macska = 0.0
 	await get_tree().create_timer(4.5, false).timeout
+	Beall.fulesben = false
 	vege.emit(true)
 
 # Terrence is fölmegy; ő oltja le a lámpát, aztán Bluem mellé fekszik (Virág, 2026-12-26)

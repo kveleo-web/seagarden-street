@@ -39,6 +39,7 @@ signal _elbujt
 
 func _ready() -> void:
 	super._ready()
+	anyuzaj("anyu_szoba", -22.0)
 	for d in [[0, -10], [1, -4]]:
 		var s := hatter(_tex, 1, d[1])
 		s.region_enabled = true

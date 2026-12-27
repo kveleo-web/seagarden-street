@@ -37,6 +37,7 @@ var _hazak: Array = []
 
 func _ready() -> void:
 	super._ready()
+	anyuzaj("anyu_szoba", -24.0)
 	hatter(load("res://art/fejezet3/fius_szoba.png"))
 	Ablak.uj(self, [Rect2(356, 37, 9, 31), Rect2(367, 37, 20, 31), Rect2(356, 70, 9, 33), Rect2(367, 70, 20, 33)], [{"mi": "macska", "ido": 12.0, "y": 103.0, "c": "0a0c15"}, {"mi": "szem", "ido": 7.0, "x": 372.0, "y": 97.0}], -9, 8.0)
 	_j = KisJatek.new()

@@ -67,7 +67,7 @@ func _ready() -> void:
 	add_child(_bl)
 	kamerat(1.0, 135.0, _bl)
 	_zene = AudioStreamPlayer.new()
-	_zene.stream = load("res://hang/szolo.wav")
+	_zene.stream = load("res://hang/szolo_1.ogg")      # Virág dala, az Ombre del Cuore: a lányé a halk eleje, Bluemé a kinyíló vége (2026-12-27)
 	_zene.volume_db = -7.0
 	add_child(_zene)
 	bemenet = func(_e): pass
@@ -117,6 +117,7 @@ func _fut() -> void:
 	for g in _gyerek:
 		g.visible = false
 	_szolo = -1.0
+	_zene.stream = load("res://hang/szolo_2.ogg")
 	await var_(0.6)
 	Beall.hang("kattan", -2.0, 1.0)
 	_lampa = 1.0
@@ -133,12 +134,14 @@ func _fut() -> void:
 	while _u < VEG:
 		await get_tree().process_frame
 	_allapot = "vege"
+	_zene.stream_paused = false
+	_zene.pitch_scale = 1.0
 	sugo("")
 	await var_(2.4)
 	Beall.hang("kattan", -2.0, 0.7)
 	_lampa = 0.0
-	await var_(1.5)                # az árnyék még egy pillanatig ott marad a sötétben
-	await _t("_arny_ero", 0.0, 2.2)
+	await get_tree().create_timer(2.6, false).timeout      # a zene elhallgat, aztán a sötétben még egyszer megszólal; az árnyék addig ott marad
+	await _t("_arny_ero", 0.0, 3.4)
 	await var_(0.8)
 	vege.emit(null)
 

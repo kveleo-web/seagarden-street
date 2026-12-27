@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=26 format=3]
+[gd_resource type="SpriteFrames" load_steps=29 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fejezet1/bluem_f4.png" id="1_sheet"]
 
@@ -98,6 +98,18 @@ region = Rect2(1408, 0, 64, 64)
 atlas = ExtResource("1_sheet")
 region = Rect2(1472, 0, 64, 64)
 
+[sub_resource type="AtlasTexture" id="A_24"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1536, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_25"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1600, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="A_26"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1664, 0, 64, 64)
+
 [resource]
 animations = [{
 "frames": [{
@@ -106,6 +118,36 @@ animations = [{
 }, {
 "duration": 130.0,
 "texture": SubResource("A_17")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_16")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_17")
+}, {
+"duration": 90.0,
+"texture": SubResource("A_16")
+}, {
+"duration": 14.0,
+"texture": SubResource("A_24")
+}, {
+"duration": 110.0,
+"texture": SubResource("A_25")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_26")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_25")
+}, {
+"duration": 130.0,
+"texture": SubResource("A_26")
+}, {
+"duration": 80.0,
+"texture": SubResource("A_25")
+}, {
+"duration": 14.0,
+"texture": SubResource("A_24")
 }],
 "loop": true,
 "name": &"idle",

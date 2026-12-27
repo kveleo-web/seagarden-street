@@ -141,6 +141,7 @@ func _hangsor() -> void:
 func _indit() -> void:
 	_menu.visible = false
 	_fut = true
+	Beall.fulesben = false
 	Beall.csend()
 	await _sotetit(0.6)
 	_cim.queue_free()

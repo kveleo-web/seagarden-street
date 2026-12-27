@@ -28,6 +28,7 @@ var _lampa := 0.0            # az induló autó fényszórója a falon (0–1)
 
 func _ready() -> void:
 	super._ready()
+	anyuzaj("anyu_konyha", -26.0)
 	alak_feny = FENY
 	hatter(NYARALO)
 	Rajz.uj(self, -7, _agy_rajz)

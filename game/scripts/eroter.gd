@@ -11,6 +11,7 @@ var _kov := 1.5
 var _csusz := 0.0
 var _lap: ColorRect
 var _hang: AudioStreamPlayer
+var _fesz: AudioStreamPlayer      # nagyfeszültség: ami tompán feszíti a fejét (tools/feszultseg_hang.py)
 
 func _ready() -> void:
 	layer = 5      # a jelenet fölött, a feliratok (10) alatt
@@ -38,18 +39,24 @@ func _process(dt: float) -> void:
 	var cel := 0.0
 	for f in forras:
 		cel = maxf(cel, _mennyi(f))
+	cel *= 1.0 - 0.8 * Beall.burok      # a fülhallgató alatt alig éri el
 	ero = move_toward(ero, cel, dt * (0.7 if cel > ero else 0.9))
 	_lap.visible = ero > 0.01
 	if not _lap.visible:
 		if _hang and _hang.playing:
 			_hang.stop()
+			_fesz.stop()
 		return
 	if _hang == null:
 		_hang = Beall.hurok(self, "eroter")
+		_fesz = Beall.hurok(self, "feszultseg")
 	elif not _hang.playing:
 		_hang.play()
+		_fesz.play()
 	var ny := Beall.nyomas()      # a hangulat beállítása
 	_hang.volume_db = linear_to_db(maxf(0.0001, ero * minf(ny, 1.8))) + HANG
+	_fesz.volume_db = linear_to_db(maxf(0.0001, pow(minf(ero, 2.4) / 1.6, 1.4) * minf(ny, 1.8))) - 13.0      # későn jön, és akkor nagyon
+	_fesz.pitch_scale = 0.94 + 0.05 * minf(ero, 2.4)
 	_t += dt
 	_kov -= dt
 	_csusz -= dt

@@ -17,6 +17,7 @@ var _reshol := Vector2(240, 120)
 var _lap: ColorRect
 var _sutt: AudioStreamPlayer
 var _serc: AudioStreamPlayer
+var _fesz: AudioStreamPlayer
 
 func _ready() -> void:
 	layer = 4
@@ -53,13 +54,14 @@ func _process(dt: float) -> void:
 	_lap.visible = absf(e) > 0.01 or sotet or _szuk > 0.0
 	if _lap.visible:
 		_lap.material.set_shader_parameter("feny", e * (0.55 if sotet else 1.0))
-		_lap.material.set_shader_parameter("melyseg", 1.0 if sotet else 0.0)
+		_lap.material.set_shader_parameter("melyseg", 1.0 - 0.7 * Beall.burok if sotet else 0.0)
 		_lap.material.set_shader_parameter("ido", _t)
-		_lap.material.set_shader_parameter("szuk", _szuk * (1.0 - maxf(e, 0.0)))
+		_lap.material.set_shader_parameter("szuk", _szuk * (1.0 - Beall.burok) * (1.0 - maxf(e, 0.0)))
 	if not sotet:
 		if _serc:
 			_serc.stop()
 			_sutt.stop()
+			_fesz.queue_free()
 			_serc.queue_free()
 			_sutt.queue_free()
 			_serc = null
@@ -68,6 +70,7 @@ func _process(dt: float) -> void:
 	if _serc == null:
 		_serc = Beall.hurok(self, "havas")
 		_sutt = Beall.hurok(self, "suttog", randf() * 8.0)
+		_fesz = Beall.hurok(self, "feszultseg")
 	_reskov -= dt
 	if _reskov < 0.0:
 		_reskov = randf_range(14.0, 26.0)
@@ -77,5 +80,6 @@ func _process(dt: float) -> void:
 	_res = maxf(0.0, _res - dt / 3.4)
 	var m := sin((1.0 - _res) * PI) if _res > 0.0 else 0.0
 	_lap.material.set_shader_parameter("res", Vector3(_reshol.x, _reshol.y, m * 78.0))
+	_fesz.volume_db = -24.0 + 9.0 * m + 3.0 * sin(_t * 0.17)
 	_serc.volume_db = -42.0 + 13.0 * m + 3.0 * sin(_t * 0.5)
 	_sutt.volume_db = -30.0 + 11.0 * m + 4.0 * sin(_t * 0.31)

@@ -19,6 +19,7 @@ const JO := ["v_melyik", "v_nyitva", "v_egyforma", "v_sokbetu", "v_nemtudod"]
 
 func _ready() -> void:
 	super._ready()
+	anyuzaj("anyu_konyha", -19.0)
 	hatter(load("res://art/fejezet1/konyha_lampa.png"))
 	Ablak.uj(self, [Rect2(105, 66, 7, 62)], [{"mi": "szem", "ido": 9.0, "x": 107.0, "y": 113.0, "szunet": 11.0}, {"mi": "zseblampa", "ido": 8.0, "y": 104.0, "szunet": 12.0}], -9, 8.0)      # a függöny résében
 	var kony: Texture2D = load("res://art/fejezet1/szocreal_konyha.png")

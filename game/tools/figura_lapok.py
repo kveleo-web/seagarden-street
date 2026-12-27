@@ -40,6 +40,7 @@ for nev, kk in adat.items():
         open(f'art/fejezet1/{nev}.tres', 'w').write(s + '[resource]\nanimations = [' + ', '.join([anim('emberre', range(16, 28), [9] * 12, 'false'), anim('idle', [16, 16], [130] * 2, 'true'), anim('walk', range(16), [8.3] * 16, 'true')]) + ']\n')
         continue
     L = [anim('idle', [16, 17], [130] * 2, 'true')]
+    if n == 27: L = [anim('idle', [16, 17, 16, 17, 16, 24, 25, 26, 25, 26, 25, 24], [130, 130, 130, 130, 90, 14, 110, 130, 130, 130, 80, 14], 'true')]      # olykor a másik lábára áll
     if nev == 'bluem_ovis': L = [L[0], anim('kinez', [32, 33], [160, 120], 'true'), anim('maszo', range(24, 32), [10] * 8, 'true')]
     elif nev == 'anyu_nagy': L.append(anim('mos', range(24, 28), [22] * 4, 'true'))
     L += [anim('nyul', range(18, 24), [20, 20, 30, 40, 40, 40], 'false'), anim('walk', range(16), [8.3] * 16, 'true')]

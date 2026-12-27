@@ -6,8 +6,8 @@ extends Jelenet
 const KEP := preload("res://art/utca/korut.png")
 const TALP := 205.0
 const MEG := 1752.0
-const SZIN := ["ece6d6", "4aa4aa", "a8386e", "d09a34", "6a4ea8"]
-const SOT := ["8a8478", "24707a", "5a1a3a", "8a5a18", "3a2a66"]
+const SZIN := ["ece6d6", "4a7cd8", "a8386e", "d09a34", "6a4ea8"]
+const SOT := ["8a8478", "264692", "5a1a3a", "8a5a18", "3a2a66"]
 var bluem: AnimatedSprite2D
 var _rajta := true
 var _keveres := 1.0          # 1: fülesben, 0: leveszi
@@ -136,6 +136,7 @@ func _fut() -> void:
 	_vill.all = 0.0
 	await var_(4.6)
 	create_tween().tween_property(_z, "volume_db", -40.0, 1.0)
+	Beall.fulesben = _rajta      # úgy lép be a házba, ahogy az utcán jött
 	vege.emit()
 
 func _fejh(r: Rajz, x: float, y: float, i: int) -> void:      # fejhallgató kicsit oldalról: párnázott pánt, ovális kagylók
