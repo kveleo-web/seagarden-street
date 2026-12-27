@@ -2,6 +2,21 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27: Gyors jelenetek, saját mozdulatok, körúti séta, térbeli hangok, anyu új hangja
+**Mit:**
+- `rohanas.gd`: a vonatos jelenetben a harmadik vágányra kell átérni az aluljárón át. Fel-le kikerül, jobbra siet; aki nekimegy valakinek, megtorpan. Ha lekési, a következőre ugyanígy fut, sötétebben. Harmadszorra mindenképp eléri.
+- Tánc a kamaszszobában (`szobam.gd`, `_tancol`): a plakáton megmozdulnak, ő utánozza. Ha lépés hallatszik, mozdulatlanul kell állni, különben anyu benyit. Saját zene (`only4you.wav`).
+- `nyel.gd`: lenyelt mondat. Ebédlőben három („Nekem is pont ilyen van.”, „Kérdezd meg őt.”, „Katinak is.”); ha kimondja, a szomszéd asztal elhallgat. Minden lenyelt mondattól nehezebb a következő, kiírva nincs.
+- Lift: helyet kell találni, aztán az apuka megmutatja a kicsit. Aki az ebédlőben odafigyelt, tudja, hogy tízes lett. A folyosón annak biccent, aki Kati felől kérdezett.
+- Folyosó: a játékos megy, és a telefonjába nézhet, hogy ne kelljen köszönni. A túl korai is feltűnik.
+- Ebédlő: a három étlap helyén palatábla, a szomszéd beszélgetés krétával, céges szlogenként.
+- `utca.gd`: hazafelé a körúton, a villamosig. Bluemnek nincs autója. Saját, nagy fejhallgatóit hordja (öt szín, ő választ), a céges mikrofonosat nem; a hívásban is ez van rajta. Benne Virág száma, a Huntázia Parkplacc szól, mögötte a város. Ha leveszi, rászakad a zaj.
+- Térbeli hang (`jelenet.gd`: `tergi`, `fuleles`, `TERHANG`): a tárgyak a helyükről szólnak, a távolság és az oldal Bluem helyétől függ.
+- Anyu minden felolvasott mondata új hangon (Vera), magyarul, angolul, németül.
+**Miért:** Virág kérése: tempó, saját mozdulatok, térbeli zaj, budapesti utcazaj, saját fejhallgató.
+**Nyom:** Virág válaszai és üzenetei. A szám forrása `PaprikaCombat-Repo`, `design-canvas/game/music/huntazia-parkplacc.mp3` (csak olvasva). „Renewed” nevű változat ott nincs.
+**Ellenőrzés:** robotok: minden érintett jelenet végigmegy, a lift, a nyaraló angolul is. A képek átnézve. A hangokat fül nem hallgatta. A 0,5-ös beállítással felvett anyu-mondatok (flida, nyár, otthon angolul; ház, szoba; öreg magyarul) visszafogottabbak, mint a többi.
+
 ## 2026-12-27: A szoba nem ejt foglyul, bécsi álom, kamaszreggel, rádió, liftneszek
 **Mit:** Virág listája a kipróbálás után.
 - `szobam.gd`: egy végiggondolt gondolat, három látogató vagy 75 másodperc után este lesz. Eddig mindhárom gondolat kellett, és a látogató általában előbb ért oda. Az ágy is továbbvisz magától 40 másodperc után.

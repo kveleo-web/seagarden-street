@@ -210,6 +210,27 @@ func tergi(nev: String, hely: Vector2, db := -8.0, tav := 300.0, magas := 1.0, h
 	p.play(randf() * minf(4.0, p.stream.get_length()))
 	return p
 
+# Ami egy-egy helyen magától szól, a tárgy helyéről: [hang, x, y, hangerő, hallótáv, magasság]. Az első lépéskor indul (iranyit).
+const TERHANG := {
+	"lepcsohaz": [["varos_t", 14, 214, -4.0, 210.0, 1.0], ["radio", 312, 26, -15.0, 170.0, 0.94], ["kantin_moraj", 282, 118, -13.0, 120.0, 0.8], ["csepp", 262, 250, -9.0, 200.0, 0.9]],
+	"lakas": [["varos_t", 190, 110, -6.0, 330.0, 1.0], ["eso", 190, 120, -13.0, 260.0, 1.0], ["zsongas", 394, 200, -12.0, 170.0, 0.8], ["zsongas", 30, 188, -16.0, 130.0, 1.5], ["csepp", 428, 200, -12.0, 130.0, 1.1]],
+	"haz": [["eso", 362, 240, -15.0, 150.0, 2.1], ["ora", 292, 206, -16.0, 150.0, 1.0]],
+	"otthon": [["eso", 88, 90, -13.0, 330.0, 1.0], ["zsongas", 384, 165, -14.0, 170.0, 0.8], ["eso", 180, 168, -12.0, 190.0, 2.3], ["ora", 306, 62, -12.0, 240.0, 1.0]],
+	"ovi": [["ora", 304, 134, -4.0, 330.0, 1.0], ["eso", 130, 140, -13.0, 380.0, 1.0]],
+	"ovi_kint": [["morajlas", 108, 70, -10.0, 400.0, 1.0], ["csepp", 214, 200, -6.0, 190.0, 0.8]],
+	"bolt": [["plaza", 14, 150, -8.0, 330.0, 1.0], ["zsongas", 440, 110, -14.0, 170.0, 1.2]],
+	"asztal": [["motor", 44, 130, -14.0, 190.0, 0.5], ["zsongas", 238, 160, -14.0, 120.0, 1.4], ["zsongas", 380, 160, -14.0, 120.0, 1.3], ["varos_t", 620, 60, -10.0, 420.0, 1.0]],
+}
+var _terszol := false
+func _terhang(f: Node2D) -> void:
+	var n: String = get_script().resource_path.get_file().get_basename()
+	if _terszol or not TERHANG.has(n):
+		return
+	_terszol = true
+	fuleles(f)
+	for q in TERHANG[n]:
+		tergi(q[0], Vector2(q[1], q[2]), q[3], q[4], q[5])
+
 # innentől az ő fülével hallani
 func fuleles(f: Node2D) -> void:
 	if not is_instance_valid(_ful_):
@@ -509,6 +530,7 @@ func iranyit(f: AnimatedSprite2D, xmin: float, xmax: float, seb := 40.0) -> void
 	_seb = seb * 1.55
 	_lendul = 0.0
 	_cel = -1.0
+	_terhang(f)
 
 func elenged() -> void:
 	if jatekos:

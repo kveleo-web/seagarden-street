@@ -118,6 +118,8 @@ func _peron() -> void:
 	targy(262, 322, _pad, Rect2(260, 174, 64, 36), Vector2(292, 180))
 	targy(412, 466, _menetrend, Rect2(418, 118, 46, 62), Vector2(441, 126))
 	iranyit(bluem, 16, 466, 50)
+	fuleles(bluem)
+	_allomasi = [tergi("zsongas", Vector2(18, 175), -9.0, 150.0, 0.9), tergi("zsongas", Vector2(151, 70), -15.0, 190.0, 1.6), tergi("varos_t", Vector2(470, 120), -8.0, 420.0)]
 	sugo("sug_szobam")
 	await get_tree().create_timer(13.0, false).timeout
 	_tabla.keses = 25
@@ -263,7 +265,11 @@ func _peron_elol(r: Rajz) -> void:
 		Iras.rajzol(r, s, Vector2(118, 74), Color("ff6a62"))
 
 # --- a kocsik ---
+var _allomasi: Array = []
 func _kocsi() -> void:
+	for p in _allomasi:
+		p.queue_free()
+	_allomasi.clear()
 	for f in _varok:
 		_figurak.erase(f)
 		f.queue_free()

@@ -370,6 +370,7 @@ func _helykereses(mp: float) -> void:
 var _apuka_ := false
 func _kicsi() -> void:
 	_apuka_ = true
+	Beall.kati = 0
 	for p in get_children():
 		if p is AudioStreamPlayer and p.is_in_group("foszlany"):
 			create_tween().tween_property(p, "volume_db", -22.0, 0.8)

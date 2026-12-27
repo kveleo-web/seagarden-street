@@ -44,7 +44,7 @@ func _ready() -> void:
 	_arny = falarnyek({"szin": Color(0.05, 0.06, 0.12), "ero": 0.7, "suru": 0.8, "demon": 0.0, "fogy": Vector2(130, 206)})
 	for g in [b, c]:
 		_gyerek_arny.append([falarnyek({"szin": Color(0.05, 0.06, 0.12), "ero": 0.7, "suru": 0.0, "fogy": Vector2(110, 206), "demon": 0.0}), g])
-	Beall.hatterhang("ora", -6.0)
+	Beall.hatterhang("eso", -28.0)
 	kamerat(1.0, 135.0, bluem)
 	_fut()
 
