@@ -42,13 +42,15 @@ def utca():
             if j > 17 and (k * 7 + j) % 5 == 0: continue
             c = ('8e3a44', 'a8a4a2', '4a6a4e')[min(2, k // 6)]; c = c if (k + j // 9) % 5 else {'8e3a44': '6a2a34', 'a8a4a2': '86828a', '4a6a4e': '38523e'}[c]
             im.putpixel((X + k, 95 + u), C(c))
-    # „FOGVA TART A LÉ” (Virág kedvenc sora): lekopott, falra festett üdítőreklám, a megálló fölött
+    # „FOGVA TART A LÉ” (Virág kedvenc sora; a lé pénz, nem üdítő): lekopott, falra festett gyorskölcsön-reklám, a megálló fölött
     X, Y = 1660, 13; f = Image.new('RGBA', im.size); g = ImageDraw.Draw(f); s = 'FOGVA TART A LÉ';
     e = Image.new('RGB', (szel(s) + 2, 14)); ir(e, s, 0, 4, 'ffffff'); e = e.resize((e.width * 2, 28), 0).convert('L'); g.rectangle([X, Y, X + 222, Y + 31], C('b8863a') + (255,)); g.rectangle([X + 2, Y + 2, X + 220, Y + 29], outline=C('d8b468') + (255,))
     f.paste(Image.new('RGBA', e.size, C('5e2430') + (255,)), (X + 9, Y + 1), e); [f.paste(Image.new('RGBA', e.size, C('f0dca6') + (255,)), (X + q, Y), e) for q in (7, 8)]
-    bx = X + 194      # a dobozos lé, szívószállal, alul kicsordul
-    g.polygon([(bx, Y + 9), (bx + 14, Y + 9), (bx + 14, Y + 27), (bx, Y + 27)], C('c4502e') + (255,)); g.rectangle([bx + 11, Y + 9, bx + 14, Y + 27], C('8e3424') + (255,)); g.rectangle([bx, Y + 14, bx + 10, Y + 20], C('f0dca6') + (255,)); g.ellipse([bx + 2, Y + 14, bx + 8, Y + 20], C('d8782e') + (255,))
-    g.line([(bx + 4, Y + 9), (bx + 6, Y + 4), (bx + 11, Y + 4)], C('f0dca6') + (255,)); g.line([(bx + 6, Y + 28), (bx + 6, Y + 38)], C('d8782e') + (255,)); g.line([(bx + 9, Y + 28), (bx + 9, Y + 33)], C('d8782e') + (255,))
+    bx = X + 184; K = lambda h: C(h) + (255,)      # a lé: pénz. Két bankjegy és egy oszlop érme
+    for dx, dy, c, v, so in ((6, 5, '4e7a5a', '86a878', '2e4e3c'), (0, 9, '6a9468', 'b0c690', '3a5e46')):
+        g.rectangle([bx + dx, Y + dy, bx + dx + 23, Y + dy + 11], K(so)); g.rectangle([bx + dx + 1, Y + dy + 1, bx + dx + 22, Y + dy + 10], K(c)); g.rectangle([bx + dx + 3, Y + dy + 3, bx + dx + 20, Y + dy + 8], outline=K(v)); g.ellipse([bx + dx + 9, Y + dy + 3, bx + dx + 14, Y + dy + 8], K(v)); g.rectangle([bx + dx + 11, Y + dy + 5, bx + dx + 12, Y + dy + 6], K(so))
+    for q, n in ((22, 4), (12, 2)):
+        for k in range(n): g.rectangle([bx + q, Y + 25 - k * 3, bx + q + 9, Y + 27 - k * 3], K('8a4e1e')); g.rectangle([bx + q, Y + 25 - k * 3, bx + q + 9, Y + 26 - k * 3], K('e8b040')); g.rectangle([bx + q + 1, Y + 25 - k * 3, bx + q + 4, Y + 25 - k * 3], K('fae08a'))
     for x in range(X, X + 223):      # kopás: ahol lepergett, kilátszik a fal, és az éjszaka rajta ül
         for y in range(Y, Y + 40):
             r, gg, b, a = f.getpixel((x, y)); kop = math.sin(x * .13 + y * .31) + math.sin(x * .047 - y * .22) + math.sin(x * .29) * .5

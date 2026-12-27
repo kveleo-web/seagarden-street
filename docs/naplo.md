@@ -7,7 +7,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 - **Mit:**
   - A demó végén képeslap fekszik ferdén az asztalon (`scripts/koszono.gd`, kép: `tools/koszono.py`). Elöl a körút, „Üdvözlet Huntáziából”; hátul kézírással köszönet anyunak, apunak, F-nek és a nagyszülőknek, alatta a Huntázia Parkplacc balsorsos refrénje. Oda-vissza forgatható. Pecsét: 2027 JAN 01, bélyeg: orgona. A szöveg angol játékban is magyar marad.
   - Alatta a szám vége szól (`hang/koszono_dal.ogg`, 195,6 mp-től): a csendes részen úszik be, 12 mp-nél robban be a refrén, a toll akkor kezdi írni.
-  - „FOGVA TART A LÉ”: nagy, kopott falra festett reklám a megálló fölött (`tools/huntazia.py`).
+  - „FOGVA TART A LÉ”: nagy, kopott falra festett gyorskölcsön-reklám a megálló fölött, bankjegyekkel és érmékkel (`tools/huntazia.py`). A lé pénz; először üdítőnek olvastam, Virág javította.
   - Ékezetek a körút cégérein (`tools/korut.py`): ZÁLOG, KÖNYV, KIADÓ, SÜRGŐS, CIPÉSZ, MASSZÁZS, HASZNÁLT, LÁNGOS, IMPRÚVSZOL, RÓZSA, PRESSZÓ. A script a `forras/keptar/korut_regi.png`-t is írja, utána `huntazia.py` kell.
 - **Miért:** Virág: „az én kis béna szépségkirálynővilágbékebeszédem a demó végén”; a kedvenc sora a lé.
 - **Nyom:** a refrén helyét a szám ismétlődéséből és hangképéből határoztam meg, a szövege a hangfájl adataiból való.
