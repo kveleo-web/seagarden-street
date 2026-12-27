@@ -14,6 +14,7 @@ func _ready() -> void:
 	_tukrok()
 	Rajz.uj(self, 0, _nyomok)
 	bluem = figura("felnott", 57, 209)
+	illatos(bluem)
 	lepett.connect(func(f):
 		if f == bluem and not _itt:
 			_labnyom.append(roundf(bluem.position.x)))

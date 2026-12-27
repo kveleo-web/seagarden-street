@@ -41,6 +41,7 @@ func _ready() -> void:
 	Beall.hatterhang("plaza", -12.0)
 	hely(186, 288, _asztal, false, true, Vector2(237, 142))
 	hely(0, 18, _ki, true, true)
+	Beall.illat = 0
 	Mutatvany.bolt(self)
 	_nezelodo(v)
 	_zene = Beall.zene(self, "bomido_lista", ZENE)      # halk háttér (Virág, 2026-12-27), fölötte a bolt zajai
@@ -74,17 +75,21 @@ func _kijelzo() -> void:
 		await mond(null, "b_lista1" if _elso_szam() else "b_lista2", {"tabla": true, "hol": Vector2(430, 118), "auto": 2.6, "vazlat": false}), Rect2(432, 144, 24, 18), Vector2(444, 146), true)
 
 # Az őr és az eladó a boltot átkiabálva beszél, Bluem feje fölött (Virág, 2026-12-27). Csak hallani.
-# Ha Bluem a teszterhez lép, abbahagyják: onnantól őt nézik.
+# Ha Bluem a teszterhez lép, elhallgatnak; utána onnan folytatják, ahol abbahagyták (Virág, 2026-12-27: kíváncsi lett volna rájuk).
 func _duma() -> void:
 	await var_(2.2)
 	if _kesz:
 		return
-	var p := Beall.szol(self, "tinder_" + Beall.nyelv, -4.0)
+	var p := Beall.szol(self, "tinder_" + Beall.nyelv, -1.0)
 	create_tween().tween_property(_zene, "volume_db", ZENE - 3.0, 0.8)
 	var ido := 0.0
-	while ido < Beall.hossz("tinder_" + Beall.nyelv) and not _kesz:
+	while ido < Beall.hossz("tinder_" + Beall.nyelv) and is_instance_valid(p):
 		await get_tree().process_frame
-		ido += get_process_delta_time()
+		var csend := _pultnal
+		if csend != p.stream_paused:
+			p.stream_paused = csend
+		if not csend:
+			ido += get_process_delta_time()
 	if is_instance_valid(p):
 		create_tween().tween_property(p, "volume_db", -50.0, 0.5)
 	create_tween().tween_property(_zene, "volume_db", ZENE, 1.5)
@@ -130,7 +135,13 @@ func _process(delta: float) -> void:
 			_kiirt = k
 			sugo(k)
 
+var _pultnal := false
 func _asztal() -> void:
+	_pultnal = true
+	await _teszter()
+	_pultnal = false
+
+func _teszter() -> void:
 	sugo("")
 	_kiirt = ""
 	_kesz = true

@@ -162,6 +162,7 @@ func _lampafeny() -> void:
 # --- a szomszéd asztalok ---
 # Csak hallani őket (Virág, 2026-12-27). A mondatok: docs/irodai-foszlanyok.md. Falatról falatra közelebbről és sűrűbben jönnek.
 var _falat := 0
+var _hallva := 0.0      # mennyi hangzott el a szomszéd asztal beszélgetéséből
 var _csend := false
 var _beszel: Array = []
 func _hangos() -> float:      # falatról falatra közelebb
@@ -190,6 +191,8 @@ func _asztal() -> void:      # a szomszéd asztal, egyben felvéve; újra beülv
 			if _csend:
 				continue
 			ido += dt
+			if b == t[0]:
+				_hallva = minf(1.0, ido / Beall.hossz(n))
 			lok += dt
 			if lok > 4.5:
 				lok = 0.0
@@ -305,9 +308,19 @@ func _run() -> void:
 	_figyel = true
 	sugo("sug_falat")
 	for i in FALATOK.size():
-		while not _kert:
-			await get_tree().process_frame
-		_kert = false
+		while true:
+			while not _kert:
+				await get_tree().process_frame
+			_kert = false
+			# A beszélgetés nem veszhet el (Virág, 2026-12-27): aki előreszalad a kattintással, annál Bluem csak piszkálja az ételt.
+			if i < 2 or _hallva >= [0.0, 0.0, 0.25, 0.5, 0.75, 0.97][mini(i, 5)]:
+				break
+			for k in [1, 0, 1, 0]:
+				_bluem.texture = KEP[k]
+				if k == 1:
+					Beall.hang("koppan", -20.0, randf_range(1.5, 1.9))
+				await var_(0.16)
+			_kert = false
 		if i == 0:
 			sugo("")
 		create_tween().tween_property(_zaj, "volume_db", lerpf(-25.0, -13.0, i / 5.0), 0.6)

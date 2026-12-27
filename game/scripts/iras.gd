@@ -27,7 +27,7 @@ static func szeles(s: String, meret := 1) -> int:
 
 # Súgósor: a gombok kupakként, a tennivaló mellettük (Virág, 2026-12-27: érthetőbb játékmenet). Jobbra zárva.
 const NYILAK := {"Balra": 0, "jobbra": 1, "Jobbra": 1, "Fel": 2, "Föl": 2, "le": 3, "Left": 0, "right": 1, "Right": 1, "Up": 2, "down": 3, "Below": 3, "Lent": 3}
-const KUPAK := ["Space", "Backspace", "A", "B", "Kar", "Stick"]
+const KUPAK := ["Space", "Backspace", "A", "B", "Z", "LB", "Kar", "Stick", "Görgő", "Wheel", "Kattints", "Kattintás", "Click"]
 static func _gombok(s: String) -> Array:      # [gombok, felirat]; ha nem gomb, üres és az egész sor
 	var i := s.find(": ")
 	if i < 0:
@@ -46,6 +46,17 @@ static func _gombok(s: String) -> Array:      # [gombok, felirat]; ha nem gomb, 
 			return [[], s]
 	return [o, s.substr(i + 2)]
 
+# melyik gombra kattintott: a billentyű, amit helyettesít (0, ha egyikre sem)
+static func sugo_talal(s: String, jobb: float, y: float, p: Vector2) -> int:
+	var x := jobb - sugo_szeles(s)
+	for r in s.split("    ", false):
+		var h := sugo_szeles(r)
+		var g: Array = _gombok(r)[0]
+		if not g.is_empty() and Rect2(x - 5, y - 6, h + 10, 20).has_point(p):
+			return {"Space": KEY_SPACE, "A": KEY_SPACE, "Backspace": KEY_BACKSPACE, "B": KEY_BACKSPACE, "Z": KEY_Z, "LB": KEY_Z, "Görgő": KEY_Z, "Wheel": KEY_Z}.get(g[0], 0)
+		x += h + 12
+	return 0
+
 static func sugo_szeles(s: String) -> int:
 	var w := 0
 	for r in s.split("    ", false):
@@ -61,6 +72,12 @@ static func sugosor(ci: CanvasItem, s: String, jobb: float, y: float, a: float) 
 	var ar := Color(0.05, 0.04, 0.06, 0.8 * a)
 	for r in s.split("    ", false):
 		var g := _gombok(r)
+		if not g[0].is_empty():      # az egész egy gomb: sötét lap, világos felső él (Virág, 2026-12-27)
+			var h := sugo_szeles(r)
+			ci.draw_rect(Rect2(x - 5, y - 6, h + 10, 20), Color(0.05, 0.04, 0.06, 0.85 * a))
+			ci.draw_rect(Rect2(x - 4, y - 5, h + 8, 17), Color(0.2, 0.17, 0.24, 0.95 * a))
+			ci.draw_rect(Rect2(x - 4, y - 5, h + 8, 1), Color(0.42, 0.37, 0.46, 0.95 * a))
+			ci.draw_rect(Rect2(x - 4, y + 12, h + 8, 1), Color(0.11, 0.09, 0.14, 0.95 * a))
 		for k in g[0]:
 			var w: int = 9 if k is int else szeles(k) + 6
 			ci.draw_rect(Rect2(x - 1, y - 3, w + 2, 14), ar)

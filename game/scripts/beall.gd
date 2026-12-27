@@ -25,6 +25,7 @@ var hangulat := 1
 const NYOMAS := [0.35, 1.0, 2.0]
 var rajz := PackedByteArray()   # amit a játékos az otthoni gépen rajzolt (56×32 szín), a vége-képen visszajön
 var patko := false      # a pusztán szerezte; otthon ott van a falán
+var illat := 0          # hányszor fújta magára a tesztereket a BOMIDO-ban; négy fölött később is érzik (Virág, 2026-12-27)
 var allat := true       # megsimogatta-e a kutyát a FLIDA előtt; ha nem, otthon sosem lesznek állatok (Virág, 2026-12-27)
 var vett: Array = []      # amit Bluem a telefonján megrendelt (telefon.gd)
 var pad := false        # az utolsó bemenet kontrollerről jött-e (a súgók ehhez igazodnak)
@@ -39,7 +40,7 @@ func _ready() -> void:
 	_akciok()
 	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
-	for n in ["betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "agyrugo", "babak", "eroter", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj"] + BESZED:
+	for n in ["nesz_dzseki1", "nesz_dzseki2", "nesz_papir", "nesz_dobol", "nesz_sohaj", "nesz_taska", "betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "agyrugo", "babak", "eroter", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj"] + BESZED:
 		_hangok[n] = load("res://hang/%s.wav" % n)
 	for n in FOSZLANY:
 		_hangok[n] = load("res://hang/%s.ogg" % n)
@@ -119,6 +120,7 @@ func _akciok() -> void:
 		"le": [KEY_DOWN, KEY_S, [JOY_BUTTON_DPAD_DOWN]],
 		"ok": [KEY_SPACE, KEY_ENTER, KEY_E, KEY_KP_ENTER, [JOY_BUTTON_A], [JOY_BUTTON_X]],
 		"vissza": [KEY_ESCAPE, KEY_BACKSPACE, [JOY_BUTTON_B], [JOY_BUTTON_START]],
+		"nagyit": [KEY_Z, [JOY_BUTTON_LEFT_SHOULDER]],
 		"szunet": [KEY_ESCAPE, [JOY_BUTTON_START]],
 		"telefon": [KEY_T, KEY_F, [JOY_BUTTON_Y]],
 		"megse": [KEY_BACKSPACE, KEY_X, [JOY_BUTTON_B]],

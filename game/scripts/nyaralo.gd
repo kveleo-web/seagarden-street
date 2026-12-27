@@ -486,7 +486,13 @@ func _indulas() -> void:
 	await var_(1.6)
 	ute.flip_h = false
 	await mond(ute, "n_u4", {"idegen": true, "auto": 1.3})
-	var hova: String = await Kozeli.nyit(self, "valaszt")
+	# amit mondott, azt kapja: ha örült, választhat; ha a pénzt féltette, a fogat jut; ha mindegy volt neki, nélküle döntenek;
+	# ha lemondott róla vagy nem szólt, indulnak, és utánuk kell futnia, különben marad
+	var hova := "fogat"
+	match int(valasz[1]):
+		0: hova = await Kozeli.nyit(self, "valaszt")
+		1, 2: pass
+		_: hova = await _utanuk()
 	if hova == "marad":
 		await _marad()
 	else:
@@ -500,6 +506,29 @@ func _indulas() -> void:
 		_m.create_tween().tween_property(_m, "color", Color(1.25, 1.05, 0.8), 0.8)
 		await var_(0.6)
 	vege.emit(hova)
+
+func _utanuk() -> String:
+	for f in [heidi, ingrid, ute, uwe]:
+		setal(f, 246, 38)
+	await var_(0.5)
+	var el := {"k": false}
+	var x0 := bluem.position.x
+	hely(232, 246, func(): el.k = true, true, true, Vector2(240, 140))
+	helyek[-1].fo = true
+	iranyit(bluem, minf(x0, 150), 414, 58)
+	sugo("sug_jar")
+	var t := 0.0
+	while t < 9.0 and not el.k:
+		t += get_process_delta_time()
+		for f in [heidi, ingrid, ute, uwe]:      # egyenként kimennek
+			f.modulate.a = move_toward(f.modulate.a, 0.35, get_process_delta_time() * 0.07)
+		await get_tree().process_frame
+	elenged()
+	sugo("")
+	if el.k:
+		for f in [heidi, ingrid, ute, uwe]:
+			f.modulate.a = 1.0
+	return "fogat" if el.k else "marad"
 
 func kovetkezo_arny(mekkora: float, t: float) -> void:
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(self, "_arny_nagy", mekkora, t)

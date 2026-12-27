@@ -150,6 +150,33 @@ func _konyv() -> void:
 # A gyertyák égnek, a cukor csillan. A konyha addig elhallgat.
 const LANGOK := [Vector2(134, 116), Vector2(152, 105), Vector2(170, 116)]
 const CUKOR := [Vector2(282, 101), Vector2(297, 96), Vector2(312, 101), Vector2(289, 110), Vector2(304, 110), Vector2(269, 81), Vector2(277, 87), Vector2(325, 83), Vector2(319, 93), Vector2(195, 75), Vector2(205, 83), Vector2(189, 97), Vector2(201, 103), Vector2(211, 115), Vector2(187, 121), Vector2(197, 131), Vector2(201, 62)]
+# amíg a receptet olvassák, meleg fény veszi körbe, és fahéjas csillagok keringenek benne; becsukás után még egy darabig Bluemmel marad
+func _aura(s: Sprite2D) -> void:
+	var n := Node2D.new()
+	ui.add_child(n)
+	Rajz.uj(n, 0, func(r: Rajz):
+		var nyitva := is_instance_valid(s) and s.modulate.a > 0.5
+		r.d.e = move_toward(r.d.e, 1.0 if nyitva else 0.55, r.dt * 0.3)
+		if not nyitva:
+			r.d.v += r.dt
+		var e: float = r.d.e * clampf((30.0 - r.d.v) / 6.0, 0.0, 1.0)
+		if r.d.v > 30.0:
+			n.queue_free()
+			return
+		var u := smoothstep(0.0, 2.2, r.d.v)      # a kép közepéről Bluemre húzódik
+		var k: Vector2 = Vector2(240, 135).lerp(kepernyo(bluem.position - Vector2(0, 30)), u)
+		var sug := Vector2(208, 112).lerp(Vector2(34, 40), u) * (1.0 + 0.03 * sin(r.t * 1.3))
+		for i in 14:
+			var f := r.t * 0.16 + i * TAU / 14.0
+			Ragyogas.fenyfolt(r, k + Vector2(cos(f), sin(f)) * sug, int(lerpf(190, 60, u)), int(lerpf(150, 60, u)), Color(1.0, 0.7, 0.32, (0.2 + 0.05 * sin(r.t * 1.6 + i)) * e))
+		for i in 11:
+			var f := -r.t * 0.22 + i * TAU / 11.0
+			var p := (k + Vector2(cos(f), sin(f)) * sug * (0.92 + 0.08 * sin(r.t + i * 2.0))).round()
+			var m := 2.0 if i % 3 == 0 and u < 0.5 else 1.0
+			for q in [[0, -4, 1, 9], [-1, -2, 3, 5], [-4, -1, 9, 2], [-3, 2, 2, 2], [2, 2, 2, 2]]:
+				r.p(p.x + q[0] * m, p.y + q[1] * m, q[2] * m, q[3] * m, Color(Color("d8924a"), 0.9 * e))
+			r.p(p.x - m, p.y - m, 2 * m, 2 * m, Color(Color("fff6e0"), e)), {"e": 0.0, "v": 0.0})
+
 func _karacsony(s: Sprite2D) -> void:
 	var z := Beall.zene(s, "stille", -11.0, true)
 	if ResourceLoader.exists("res://hang/zimtsterne.ogg"):
@@ -161,6 +188,7 @@ func _karacsony(s: Sprite2D) -> void:
 				p.volume_db = -4.0
 				s.add_child(p)
 				p.play())
+	_aura(s)
 	var cs: Array = []
 	Rajz.uj(s, 0, func(r: Rajz):
 		for i in 3:
@@ -195,9 +223,11 @@ func _kozelrol(kep: String, eleven := Callable()) -> void:
 		eleven.call(s)
 	var tw := create_tween()
 	tw.tween_property(s, "modulate:a", 1.0, 0.6)
+	_jz.visible = false
 	await tw.finished
 	sugo("sug_tovabb")
 	await var_nyomas()
+	_jz.visible = true
 	sugo("")
 	var tw2 := create_tween()
 	tw2.tween_property(s, "modulate:a", 0.0, 0.5)

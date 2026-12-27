@@ -202,6 +202,7 @@ func _process(dt: float) -> void:
 	_babahang(dt)
 	_antenna(dt)
 	_mozog(dt)
+	_nagyitas(dt)
 	_nevet = maxf(0.0, _nevet - dt)
 	for k in _csalad:
 		var s: Sprite2D = _csalad[k]
@@ -310,7 +311,30 @@ func _mozog(dt: float) -> void:
 		_kabat = 2.4
 		Beall.hang("lepes", -22.0, 0.5)
 
+# közelebb: Z, vagy az egér görgője; a kép Bluemet követi (Virág, 2026-12-27)
+var _nagy := 1.0
+var _nagyc := 1.0
+func _nagyitas(dt: float) -> void:
+	if _ul or _fog or _bl == null or _kam == null or not _kam.is_current():
+		return
+	if not _szabad:      # jelenet közben a teljes ház látszik
+		_nagyc = 1.0
+	if _nagy == 1.0 and _nagyc == 1.0:
+		return
+	_nagy = move_toward(_nagy, _nagyc, dt * (0.6 + absf(_nagyc - _nagy) * 3.0))
+	_kam.zoom = Vector2(_nagy, _nagy)
+	var fel := Vector2(240, 135) / _nagy
+	_kam.position = (_kam.position.lerp(_bl.position - Vector2(0, 26), minf(1.0, dt * 5.0)) if _nagy < 3.0 else _bl.position).clamp(fel, Vector2(480, 270) - fel)
+
 func _unhandled_input(e: InputEvent) -> void:
+	if _szabad and not _ul and not _fog and _bl != null:
+		var g: int = e.button_index if e is InputEventMouseButton and e.pressed else 0
+		if e.is_action_pressed("nagyit"):
+			_nagyc = 2.0 if _nagyc < 1.5 else 3.0 if _nagyc < 2.5 else 1.0
+		elif g == MOUSE_BUTTON_WHEEL_UP:
+			_nagyc = minf(3.0, _nagyc + 1.0)
+		elif g == MOUSE_BUTTON_WHEEL_DOWN:
+			_nagyc = maxf(1.0, _nagyc - 1.0)
 	var katt: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
 	var ok := e.is_action_pressed("ok")
 	var elenged: bool = e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT      # nyomva tartva forgat; a rövid kattintás lejjebb a házban elengedi
@@ -759,7 +783,7 @@ func _pont_rajz(r: Rajz) -> void:
 		var t: float = absf(d.s - _s)
 		var rajta: bool = t < 16.0 or (Beall.eger and d.r.has_point(eg)) or is_same(d, _celdolog)
 		var c: Vector2 = d.r.get_center()
-		var z: float = kamera.zoom.x if kamera else 1.0
+		var z: float = _kam.zoom.x
 		Jelzo.aura(r, Rect2(kepernyo(c) - d.r.size * z / 2.0, d.r.size * z), rajta, 1.0 if rajta or t < 90.0 else 0.6, _t)
 		Jelzo.pont(r, kepernyo(Vector2(c.x, d.r.position.y + 2)), rajta, 1.0 if rajta or t < 90.0 else 0.45, _t)
 

@@ -274,6 +274,46 @@ func _kozel_goz(n: Node2D) -> void:
 				if (Para.BAYER[(ay % 4) * 4 + posmod(ax, 4)] + 0.5) / 16.0 < (0.34 + 0.3 * _gozol) * sin(f * PI):
 					n.draw_rect(Rect2(ax, ay, 1, 1), Color(1, 0.97, 0.88, 0.55))
 
+# A lift csendje (Virág, 2026-12-27): dzseki, táska, papírzacskó, sóhaj, belépőkártyán doboló ujjak. Mindig látszik is, kitől jön.
+var _dob := 0.0
+func _neszek() -> void:
+	var kartya := Rajz.uj(self, 1, func(r: Rajz):
+		if _emberek.size() < 3 or not is_instance_valid(_emberek[2]):
+			return
+		var p: Vector2 = _emberek[2].position + Vector2(-3, -76)
+		r.p(p.x + 4, p.y - 14, 1, 14, Color("3a5a8a"))
+		r.p(p.x, p.y, 10, 14, Color("ece6da"))
+		r.p(p.x, p.y, 10, 3, Color("f6b85a"))
+		r.p(p.x + 2, p.y + 5, 4, 5, Color("8a92a8"))
+		for i in 4:      # négy ujj, kisujjtól a mutatóujjig
+			var le := _dob > 0.0 and fposmod(_dob * 2.1 + i * 0.16, 1.0) < 0.3
+			r.p(p.x + 1 + i * 2, p.y + (9 if le else 11), 2, 7, Color("daa07c") if i % 2 else Color("e8b896"))
+		r.p(p.x, p.y + 16, 10, 4, Color("daa07c")))
+	kartya.z_index = 2
+	var i := 0
+	while is_inside_tree() and _lift_bent:
+		await var_(randf_range(0.7, 2.1))
+		var n: String = ["nesz_dzseki1", "nesz_dobol", "nesz_papir", "nesz_sohaj", "nesz_taska", "nesz_dzseki2", "nesz_dobol"][i % 7]
+		i += 1
+		Beall.hang(n, -7.0 if n != "nesz_sohaj" else -4.0, randf_range(0.94, 1.06))
+		if n == "nesz_dobol":
+			_dob = 1.6
+			while _dob > 0.0:
+				await get_tree().process_frame
+				_dob -= get_process_delta_time()
+			continue
+		var f: AnimatedSprite2D = _emberek[{"nesz_dzseki1": 0, "nesz_papir": 3, "nesz_sohaj": 1, "nesz_taska": 1, "nesz_dzseki2": 2}[n]]
+		var y := f.position.y
+		var tw := f.create_tween().set_trans(Tween.TRANS_SINE)
+		if n == "nesz_sohaj":      # a válla megemelkedik, aztán lejjebb ereszkedik
+			tw.tween_property(f, "position:y", y - 2.0, 0.5)
+			tw.tween_property(f, "position:y", y + 1.0, 1.0)
+			tw.tween_property(f, "position:y", y, 0.6)
+		else:
+			for q in 4:
+				tw.tween_property(f, "position:y", y - (q + 1) % 2, 0.18)
+			tw.tween_property(f, "position:y", y, 0.1)
+
 var _hallani := true
 func _beszelnek() -> void:
 	await Beall.foszlany(self, "lift", -5.0)
@@ -296,6 +336,12 @@ func _fut() -> void:
 	await var_(2.2)
 	await _bent()
 	_beszelnek()
+	_neszek()
+	if Beall.illat >= 4:      # a teszterek: aki teheti, elhúzódik
+		illatos(bluem, 1.9)
+		for f in _emberek:
+			if f != _emberek[4]:
+				setal(f, f.position.x + (15.0 if f.position.x > bluem.position.x else -13.0), 12.0, false)
 	await setal(_emberek[1], 164, 18)
 	await var_(0.4)
 	_emberek[2].flip_h = true

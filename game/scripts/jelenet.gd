@@ -18,6 +18,7 @@ const ALAK := {
 	"ovono": ["res://art/fejezet1/ovono.tres", FELNOTT],
 	"or": ["res://art/fejezet1/or.tres", FELNOTT],
 	"felnott": ["res://art/fejezet1/bluem_felnott.tres", FELNOTT],
+	"bluem_tini": ["res://art/fejezet1/bluem_tini.tres", FELNOTT],
 	"bluem_kamasz": ["res://art/fejezet1/bluem_kamasz.tres", FELNOTT],
 	"bluem_30": ["res://art/fejezet1/bluem_30.tres", FELNOTT],
 	"bluem_37": ["res://art/fejezet1/bluem_37.tres", FELNOTT],
@@ -101,6 +102,7 @@ func _ready() -> void:
 	_sugo.z_index = 20       # semmi nem takarhatja el
 	ui.add_child(_sugo)
 	var jz := Jelzo.new()
+	_jz = jz
 	jz.j = self
 	ui.add_child(jz)
 	Beall.eszkoz.connect(_ujra_sugo)
@@ -188,6 +190,26 @@ func hallja(nev: String, db: float, ero := 1.0) -> void:
 	await Beall.foszlany(self, nev, db)
 	f.queue_free()
 
+# Túlfújta magát: pasztell illatfelhő megy vele, és akihez közel ér, az elhajol (Virág, 2026-12-27)
+func illatos(f: Node2D, m := 1.0) -> void:
+	if Beall.illat < 4 or f.has_meta("illat"):
+		return
+	f.set_meta("illat", true)
+	var szem := []
+	for i in 64:
+		szem.append([randf(), randf_range(-1, 1), randf_range(0.5, 1.2), randi() % 3])
+	var hol := [f.position]
+	Rajz.uj(self, 4, func(r: Rajz):
+		if not is_instance_valid(f):
+			return
+		hol[0] = hol[0].lerp(f.position, minf(1.0, r.dt * 1.8))      # lemarad kicsit
+		for q in szem:
+			var u: float = fposmod(q[0] + r.t * 0.11 * q[2], 1.0)
+			var p: Vector2 = f.position.lerp(hol[0], u) + Vector2(q[1] * (12.0 + u * 22.0) + sin(r.t * q[2] + q[0] * 9.0) * 4.0, -10.0 - u * 58.0) * m
+			var c: Color = [Color("ffb4a0"), Color("f6b85a"), Color("c8a0dc")][q[3]]
+			r.p(p.x, p.y, (2 if q[3] else 3) * m, m, Color(c, 0.85 * sin(u * PI))))
+
+var _jz: Node2D      # a csillanások rétege; közelkép alatt nem látszik
 func falarnyek(opt := {}, z := -5) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.z_index = z
@@ -689,6 +711,15 @@ func _input(e: InputEvent) -> void:
 			sz.action = "szunet"
 			sz.pressed = true
 			Input.parse_input_event(sz)
+			return
+		elif e.button_index == MOUSE_BUTTON_LEFT and _sugo_a > 0.5 and _sugo_szoveg != "" and Iras.sugo_talal(_sugo_szoveg, 472, 255, e.position) > 0:
+			get_viewport().set_input_as_handled()
+			for le in [true, false]:
+				var b := InputEventKey.new()
+				b.physical_keycode = Iras.sugo_talal(_sugo_szoveg, 472, 255, e.position) as Key
+				b.keycode = b.physical_keycode
+				b.pressed = le
+				Input.parse_input_event(b)
 			return
 		elif e.button_index == MOUSE_BUTTON_LEFT and _sugo_kulcs in ITT and e.position.y > 250.0 and e.position.x > 474.0 - Iras.szeles(_sugo_szoveg):
 			get_viewport().set_input_as_handled()

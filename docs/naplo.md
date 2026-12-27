@@ -2,6 +2,24 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27: A szoba nem ejt foglyul, bécsi álom, kamaszreggel, rádió, liftneszek
+**Mit:** Virág listája a kipróbálás után.
+- `szobam.gd`: egy végiggondolt gondolat, három látogató vagy 75 másodperc után este lesz. Eddig mindhárom gondolat kellett, és a látogató általában előbb ért oda. Az ágy is továbbvisz magától 40 másodperc után.
+- Álom: bécsi karácsonyi vásár. Az egyik bódén fahéjas csillag van, felviszi a fa tetejére, a fa kigyúl. Utána tizennégy éves: tupír, apu inge, pattanások, kitalált együttesek (ONLY 4 YOU, MEADOWS) a falon.
+- `tini_tukor.gd`: a tükörben ki lehet nyomni a pattanásokat, attól pirosabbak. `hangolo.gd`: a magnó rádiója; a skála szélén az évtizedekkel későbbi ebédlői beszélgetés szól, közben a felnőtt Bluem árnyéka megy el a falon.
+- Ház és hazatérés: Z, görgő vagy LB: kétszeres, háromszoros közelítés, Bluemet követi.
+- Súgó: gombszerű és kattintható (`Iras.sugo_talal`).
+- Óvoda: hosszabb idő a mondatokra, és a végén addig marad, ameddig akar.
+- Pusztafahrt: a válasznak következménye van. Ha örül, választhat; ha a pénzt félti vagy mindegy neki, fogat jut; ha lemond róla vagy nem szól, indulnak, és kilenc másodperce van utánuk menni, különben otthon marad.
+- Zimtsterne: meleg aura és keringő csillagok, a könyv becsukása után még Bluemmel marad.
+- BOMIDO: a pletyka végighallgatható (a teszternél szünet, utána folytatják). Négy fújás után túlfújta magát (`Beall.illat`): az őr hátralép, a liftben elhúzódnak, a folyosón is vele megy a felhő.
+- Lift: dzseki, táska, papírzacskó, sóhaj, belépőkártyán doboló ujjak (`tools/lift_nesz.py`, saját szintézis).
+- Ebédlő: a szomszéd asztal beszélgetését nem lehet átkattintani; aki előreszalad, annál Bluem csak piszkálja az ételt.
+**Miért:** Virág kipróbálta, és a gyerekszobából nem jutott ki.
+**Nyom:** `scripts/szobam.gd`, `tini_tukor.gd`, `hangolo.gd`, `lift.gd`, `kantin.gd`, `nyaralo.gd`, `tools/kamaszszoba.py`, `tools/tini_tukor.py`.
+**Ellenőrzés:** robot csak az ajtót nyitogatta, az álomban semmit nem csinált: így is kijutott. Képek a főbb jelenetekről. Hangot füllel senki nem ellenőrzött.
+**Nyitva:** anyu újrafelvétele, rádiós hangjátékok, az ebédlőben hallott adat mint feladvány, magyaros internetes kínosság.
+
 ## 2026-12-27 – Neoncégér a címképen, időfeliratok, gombkupakos súgó
 - **Mit:**
   - **Címkép:** a SEA GARDEN neoncégér a határállomás tetején, saját, egy vonalból hajlított betűkkel. Betűnként gyullad ki, a GARDEN E betűjének rossz a csöve. Eső, vizes úton elnyúló fény. A menü bal oldalt, az úton. A végén ugyanez a cégér.

@@ -100,7 +100,7 @@ func _fut() -> void:
 	# 1. mondat: mi volt a hétvégén
 	var latvany: Array = ["w_kosar", "w_eper", "w_virag", "w_csillog"].filter(func(k): return k in szavak).slice(0, 2).map(func(k): return VEG[k])
 	var v1: Array = ["v_or"] + latvany + ["v_eso"]
-	var m1 := await Mondat.fut(self, bluem, [["s_ausztria", v1], ["s_bolt", v1]], 24.0, [[15.0, ovono, "o_na", -1]])
+	var m1 := await Mondat.fut(self, bluem, [["s_ausztria", v1], ["s_bolt", v1]], 38.0, [[15.0, ovono, "o_na", -1]])
 	await _mondja(m1)
 	if not "v_or" in m1:
 		await mond(ovono, "o_meg")
@@ -112,7 +112,7 @@ func _fut() -> void:
 		["s_mert_m", ["v_lopni", "v_kremet_ak"]],
 		["s_mert_a", ["v_kremet", "v_tetejet"]],
 		["s_nemtudom", ["v_nemetul", "v_merges"]],
-	], 18.0, [[11.0, b, "o_na2", -1]])
+	], 30.0, [[14.0, b, "o_na2", -1]])
 	await _mondja(m2)
 	c.flip_h = true
 	if "v_lopni" in m2:
@@ -130,7 +130,7 @@ func _fut() -> void:
 		["s_nem", (["v_semmit"] if sajat.size() < 3 else []) + sajat, ["x_elvittuk", "x_nemszabad", "x_tolvaj"]],
 		["s_anya", ["v_probal"] + (["v_kiprobalo"] if sajat.size() > 0 else []), ["x_elvitte", "x_nemtudta", "x_rosszat"]],
 		["s_or", ["v_kiabalt", "v_elment"], ["x_elvitt", "x_mondta", "x_keresett"]],
-	], 17.0, [
+	], 25.0, [
 		[1.0, b, "o_z1", -1],
 		[4.6, a, "o_z2", 0],
 		[8.0, c, "o_z3", 1],
@@ -154,5 +154,17 @@ func _fut() -> void:
 	else:
 		demon(_arny)
 		await mond(ovono, "o_rossz")
-	await var_(1.0)
+	await var_(0.6)
+	# szétszélednek: Bluem addig marad és piszkál bármit, ameddig akar; az ajtónál ér véget
+	setal(a, 150, 30)
+	setal(b, 176, 28)
+	setal(c, 214, 26)
+	setal(ovono, 84, 22)
+	hely(436, 452, func(): _bent.emit(), true, true, Vector2(446, 150))
+	helyek[-1].fo = true
+	iranyit(bluem, 280, 452, 42)
+	sugo("sug_jar")
+	await _bent
+	elenged()
+	sugo("")
 	vege.emit("jo" if siker else "rossz")

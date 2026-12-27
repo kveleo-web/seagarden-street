@@ -34,7 +34,7 @@ var _paplan := false
 var _lampa := 0.0
 var _fedo: ColorRect
 var _ej: ColorRect
-signal _mind
+var _eleg := false
 signal _elbujt
 
 func _ready() -> void:
@@ -72,6 +72,7 @@ func _ready() -> void:
 	k.position = Vector2(120, 67.5)
 	add_child(k)
 	k.make_current()
+	_k = k
 	_fedo = ColorRect.new()
 	_fedo.color = Color(0.03, 0.03, 0.05)
 	_fedo.size = Vector2(480, 270)
@@ -89,14 +90,19 @@ func _sotet(be: bool, t := 1.0) -> void:
 func _menet() -> void:
 	if not ejjel:
 		targy(196, 226, _ajtonal, Rect2(194, 32, 36, 78), Vector2(200, 72))
+		helyek[-1].fo = true
 		targy(28, 64, _ir.bind(0), Rect2(8, 74, 76, 44), Vector2(46, 94))
 		targy(92, 124, _ir.bind(2), Rect2(86, 20, 44, 52), Vector2(108, 34))
 		targy(138, 170, _ir.bind(1), Rect2(140, 64, 44, 24), Vector2(154, 68))
+		for h in helyek:
+			h.fo = true
 		await _sotet(false, 1.0)
 		await setal(_bl, 176, 34)
 		iranyit(_bl, 20, 222, 44)
 		sugo("sug_szobam")
-		await _mind
+		get_tree().create_timer(75.0, false).timeout.connect(func(): _eleg = true)      # akkor is este lesz, ha csak az ajtót csukogatja (Virág, 2026-12-27: „ne ejtsen foglyul”)
+		while not _eleg or _latogat or _gond >= 0:
+			await get_tree().process_frame
 		while _latogat or _gond >= 0:
 			await get_tree().process_frame
 		elenged()
@@ -110,6 +116,8 @@ func _menet() -> void:
 	_lampa = 1.0
 	_bl.position = Vector2(150, TALP)
 	targy(28, 70, func(): _elbujt.emit(), Rect2(8, 74, 76, 44), Vector2(46, 94))
+	helyek[-1].fo = true
+	get_tree().create_timer(40.0, false).timeout.connect(func(): if not _paplan: _elbujt.emit())
 	await _sotet(false, 1.2)
 	await _szol("anyu", "szob_ej", 1.6)
 	iranyit(_bl, 20, 222, 40)
@@ -121,8 +129,8 @@ func _menet() -> void:
 	_paplan = true
 	Beall.hang("lepes", -18.0, 0.7)
 	await var_(1.2)
-	for i in 3:
-		await _kis_alom(i, 3.0)
+	for i in 2:
+		await _kis_alom(i, 2.4)
 		if i == 1:      # valaki elmegy az ajtó előtt, megáll, továbbmegy
 			var a := figura("anyu", 236, 107, true)
 			a.z_index = -9
@@ -134,6 +142,8 @@ func _menet() -> void:
 			await var_(1.0)
 	await _sotet(true, 1.6)
 	Beall.hatterhang("", 0, true)
+	await _becs()
+	await _tini()
 	vege.emit(true)
 
 func _kis_alom(i: int, t: float) -> void:
@@ -182,8 +192,8 @@ func _benyit() -> void:
 	_vendeg.queue_free()
 	_vendeg = null
 	_latogat = false
-	if _kesz_.min():
-		_mind.emit()
+	if _kesz_.max() or _hanyadik >= 3:      # egy végiggondolt gondolat elég, és nélküle is este lesz
+		_eleg = true
 
 func _mondja(f: Node2D, kulcs: String) -> void:
 	await mond(f, kulcs, {"auto": 1.2})
@@ -238,17 +248,24 @@ func _unhandled_input(e: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			_abba()
 		return
+	if _tukor_ and _tukor_.nyom(e):
+		get_viewport().set_input_as_handled()
+		return
 	super._unhandled_input(e)
 
 func _process(dt: float) -> void:
 	super._process(dt)
 	_t += dt
 	_ajto = move_toward(_ajto, _ajtocel, dt * 3.2)
+	if _becsben:
+		_k.position.x = lerpf(_k.position.x, clampf(_bl.position.x, 120.0, 360.0), minf(1.0, dt * 3.0))
+	if _resz_tini:
+		return
 	if _paplan or ejjel or _ej.color.a > 0.0:
 		return
 	var zart := _ajto > 0.95
 	if zart and not _latogat:
-		_csukva += dt
+		_csukva += dt * (0.45 if _gond >= 0 and not _kesz_[_gond] else 1.0)      # amíg gondolkodik, tovább hagyják
 		var hatra: float = JON[mini(_hanyadik, JON.size() - 1)] - _csukva
 		if hatra < 2.6:
 			_lepes -= dt
@@ -261,7 +278,7 @@ func _process(dt: float) -> void:
 	# a gondolat
 	for i in 3:
 		if i == _gond:
-			_tov[i] = move_toward(_tov[i], 1.0 if zart else 0.13, dt / (5.0 if _tov[i] < 1.0 and zart else 1.2))
+			_tov[i] = move_toward(_tov[i], 1.0 if zart else 0.13, dt / (3.6 if _tov[i] < 1.0 and zart else 1.2))
 			if _tov[i] >= 1.0:
 				_tart_ += dt
 				if _tart_ > 1.6 and not _kesz_[i]:
@@ -325,6 +342,8 @@ func _ajto_rajz(r: Rajz) -> void:
 					r.p(lx + q, 106, 5, 2, Color("3a2420"))
 
 func _elol_rajz(r: Rajz) -> void:
+	if _becsben:
+		return
 	if _alma:
 		r.p(166, 80, 5, 4, Color("c23446"))
 		r.p(167, 79, 3, 1, Color("c23446"))
@@ -343,7 +362,7 @@ func _elol_rajz(r: Rajz) -> void:
 			r.p(x, 95, 5, 5, Color("f6eeb0"))
 
 func _feny_rajz(r: Rajz) -> void:
-	if _lampa <= 0.0:
+	if _becsben or _lampa <= 0.0:
 		return
 	r.draw_colored_polygon(PackedVector2Array([Vector2(196, 107), Vector2(226, 107), Vector2(206, 135), Vector2(128, 135)]), Color(1.0, 0.86, 0.5, 0.2))
 	r.draw_texture_rect_region(_tex, Rect2(196, 34, 26, 73), Rect2(196, 34, 26, 73), Color(1, 1, 1, 0.0 if _paplan and _van_valaki() else 0.75))
@@ -354,3 +373,208 @@ func _feny_rajz(r: Rajz) -> void:
 
 func _van_valaki() -> bool:
 	return _figurak.size() > 1
+
+# --- az álom: karácsony Bécsben (Virág, 2026-12-27). Az egyik bódén fahéjas csillag van; ha elviszi a fáig, felszáll a tetejére, és végigfut a fény. ---
+var _k: Camera2D
+var _becsben := false
+var _csillag := 0            # 0 a pulton, 1 nála van, 2 felért
+var _csh := Vector2(110, 84)
+var _fut_ := 0.0
+const CSUCS := Vector2(270, 19)
+signal _reggel
+func _becs() -> void:
+	var g := Node2D.new()
+	g.z_index = 20
+	add_child(g)
+	for d in [["becs_alom", 0, 0], ["becs_fenyo", 238, 12]]:
+		var s := Sprite2D.new()
+		s.texture = load("res://art/haz/%s.png" % d[0])
+		s.centered = false
+		s.position = Vector2(d[1], d[2])
+		g.add_child(s)
+	var jarok := []
+	for i in 6:
+		jarok.append([30.0 + i * 84, (6.0 + i % 3 * 2) * (1.0 if i % 2 else -1.0), ["3a2f52", "4a2f46", "2f3a56"][i % 3]])
+	Rajz.uj(g, 1, func(r: Rajz):
+		for q in jarok:      # járókelők, párban és egyedül: csak a foltjuk
+			q[0] = fposmod(q[0] + q[1] * r.dt + 20.0, 520.0) - 20.0
+			var c := Color(q[2])
+			var l := 1.0 if fposmod(r.t * 2.2 + q[0], 1.0) < 0.5 else 0.0
+			var x := roundf(q[0])
+			r.p(x - 2, 88, 5, 5, c)
+			r.p(x - 3, 93, 7, 11, c)
+			r.p(x - 4, 97, 9, 7, c)
+			r.p(x - 3 + l, 104, 2, 5, c)
+			r.p(x + 2 - l, 104, 2, 5, c)
+			r.p(x - 2 + (4 if q[1] > 0 else 0), 88, 1, 15, Color("f6b85a", 0.7))
+		for i in 34:      # égők a fán: lent halványan, a csillag után alulról fölfelé kigyúlnak
+			var y := 88.0 - i * 2.1
+			var k := 3.0 + fposmod(y - 22.0, 17.0) * 0.5 + (y - 22.0) * 0.23
+			var x := 270.0 + sin(i * 2.4) * k
+			var be: bool = _csillag == 2 and _fut_ > i / 34.0
+			var c: Color = [Color("ffdc8a"), Color("f0a8c4"), Color("94d2c8"), Color("ff9a5a")][i % 4]
+			if be:
+				Ragyogas.fenyfolt(r, Vector2(x, y), 14, 14, Color(c, 0.28 + 0.1 * sin(r.t * 2.0 + i)))
+			r.p(x, y, 2, 2, c if be else Color(c, 0.35))
+		if _csillag == 2:
+			Ragyogas.fenyfolt(r, Vector2(270, 60), 190, 170, Color(1.0, 0.8, 0.45, 0.3 * _fut_)))
+	Rajz.uj(g, 6, func(r: Rajz):
+		var a := 0.42 + 0.08 * sin(r.t * 1.6)
+		Ragyogas.fenyfolt(r, _csh, 46, 46, Color(1.0, 0.78, 0.4, a))
+		if _csillag == 1:      # körbeveszi, amerre megy
+			Ragyogas.fenyfolt(r, _bl.position - Vector2(0, 22), 84, 92, Color(1.0, 0.76, 0.42, a * 0.7))
+			for i in 4:
+				Ragyogas.csillan(r, _bl.position + Vector2(cos(r.t * 1.1 + i * 1.57) * 20.0, -24 + sin(r.t * 1.1 + i * 1.57) * 17.0), fposmod(r.t * 0.6 + i * 0.25, 1.0), Color("fff0c0"), 2)
+		for q in [[0, -4, 1, 9], [-1, -2, 3, 5], [-4, -1, 9, 2], [-3, 1, 7, 1], [-3, 2, 2, 2], [2, 2, 2, 2]]:
+			r.p(_csh.x + q[0], _csh.y + q[1], q[2], q[3], Color("e0a05a"))
+		r.p(_csh.x - 1, _csh.y - 1, 2, 2, Color("fffbef"))
+		for i in 60:      # hó
+			var m := 1.0 + i % 3 * 0.5
+			r.p(fposmod(i * 47.3 + sin(r.t * 0.7 + i) * 8.0, 480.0), fposmod(i * 31.7 + r.t * 9.0 * m, 138.0) - 3.0, 2 if i % 9 == 0 else 1, 2 if i % 9 == 0 else 1, Color(1, 1, 1, 0.5 + 0.15 * (i % 3))))
+	_becsben = true
+	helyek.clear()
+	_bl.visible = true
+	_bl.z_index = 25
+	_bl.position = Vector2(24, 126)
+	_bl.flip_h = false
+	_k.position.x = 120.0
+	var z := Beall.zene(self, "stille", -12.0, true)
+	await _sotet(false, 1.8)
+	await setal(_bl, 54, 30)
+	iranyit(_bl, 16, 440, 42)
+	sugo("sug_szobam")
+	targy(92, 130, func():
+		if _csillag == 0:
+			_bl.play("nyul")
+			await var_(0.5)
+			_csillag = 1
+			Beall.hang("ding", -14.0, 1.6)
+			var h := _csh
+			for i in 40:
+				_csh = h.lerp(_bl.position - Vector2(0, 58), smoothstep(0.0, 1.0, i / 39.0))
+				await get_tree().process_frame
+			allj(_bl), Rect2(88, 70, 46, 42), Vector2(110, 80), true)
+	helyek[-1].fo = true
+	get_tree().create_timer(45.0, false).timeout.connect(func(): _reggel.emit())
+	_fara()
+	await _reggel
+	_fut_ = maxf(_fut_, 0.01)
+	elenged()
+	sugo("")
+	await _sotet(true, 1.6)
+	z.queue_free()
+	_becsben = false
+	g.queue_free()
+
+func _fara() -> void:
+	while _becsben and _csillag < 2:
+		await get_tree().process_frame
+		if _csillag == 1:
+			var cel := _bl.position + Vector2(0, -58.0 + sin(_t * 2.0) * 2.0)
+			_csh = _csh.lerp(cel, 0.08)
+			if _bl.position.x > 226.0 and _bl.position.x < 320.0:
+				var h := _csh
+				for i in 90:
+					_csh = h.lerp(CSUCS, smoothstep(0.0, 1.0, i / 89.0)) + Vector2(sin(i * 0.07) * 14.0 * (1.0 - i / 89.0), 0)
+					await get_tree().process_frame
+				_csillag = 2
+				Beall.hang("ding", -12.0, 1.3)
+				await create_tween().tween_property(self, "_fut_", 1.0, 3.2).finished
+				await var_(3.2)
+				_reggel.emit()
+
+# --- reggel: tizennégy éves. Minden más lett, és semmi sem menő (Virág, 2026-12-27). ---
+var _resz_tini := false
+var _tukor_: TiniTukor
+var _hang_: Hangolo
+func _tini() -> void:
+	helyek.clear()
+	_ej.color = Color(0.4, 0.3, 0.2, 0.0)
+	_paplan = false
+	_lampa = 0.0
+	_ajto = 1.0
+	_ajtocel = 1.0
+	_resz_tini = true
+	_k.position.x = 120.0
+	hatter(load("res://art/haz/kamasz_poszter.png"), 1, -5)
+	_figurak.erase(_bl)
+	_bl.queue_free()
+	_bl = figura("bluem_tini", 58, TALP)
+	_bl.z_index = 2
+	await _sotet(false, 1.4)
+	await setal(_bl, 84, 30)
+	iranyit(_bl, 20, 222, 42)
+	sugo("sug_szobam")
+	targy(196, 226, func(): _reggel.emit(), Rect2(194, 32, 36, 78), Vector2(200, 72))
+	helyek[-1].fo = true
+	targy(52, 84, _puszi, Rect2(50, 61, 29, 33), Vector2(64, 66))
+	targy(138, 172, _hangol, Rect2(140, 64, 44, 24), Vector2(154, 68))
+	helyek[-1].fo = true
+	targy(94, 122, _tukorhoz, Rect2(86, 20, 44, 52), Vector2(108, 34))
+	helyek[-1].fo = true
+	targy(174, 194, func():      # a fiúegyüttes koreográfiája, ahogy ő tudja
+		for i in 3:
+			_bl.flip_h = i % 2 == 0
+			_bl.play("nyul")
+			Beall.hang("lepes", -14.0, 1.2)
+			await var_(0.42)
+			allj(_bl)
+			await var_(0.12)
+		Beall.hang("dobban", -12.0, 0.8), Rect2(139, 14, 48, 47), Vector2(164, 18))
+	await _reggel
+	elenged()
+	sugo("")
+	_ajtocel = 0.0
+	Beall.hang("kattan", -10.0, 0.7)
+	await var_(0.5)
+	await setal(_bl, 214, 40)
+	await _sotet(true, 1.0)
+
+# a szőke az ágy fölött: körülnéz, odahajol, és persze benyitnak
+var _volt_puszi := false
+func _puszi() -> void:
+	_bl.flip_h = false
+	await var_(0.4)
+	_bl.flip_h = true
+	await var_(0.5)
+	_bl.play("nyul")
+	await var_(0.8)
+	if _volt_puszi:
+		allj(_bl)
+		return
+	_volt_puszi = true
+	_ajtocel = 0.0
+	Beall.hang("kattan", -8.0, 0.8)
+	_vendeg = figura("anyu", 211, 107, true)
+	_vendeg.z_index = -9
+	_bl.flip_h = false
+	allj(_bl)
+	await var_(0.5)
+	await _mondja(_vendeg, "szob_mit")
+	await _mondja(_bl, "szob_semmit")
+	await var_(0.6)
+	await setal(_vendeg, 184, 26)
+	_vendeg.queue_free()
+	_vendeg = null
+	_ajtocel = 1.0
+
+func _tukorhoz() -> void:
+	sugo("")
+	_tukor_ = TiniTukor.new()
+	ui.add_child(_tukor_)
+	_jz.visible = false
+	await _tukor_.vege
+	_tukor_.queue_free()
+	_jz.visible = true
+	_tukor_ = null
+	sugo("sug_szobam")
+
+func _hangol() -> void:
+	sugo("")
+	_hang_ = Hangolo.new()
+	_hang_.j = self
+	ui.add_child(_hang_)
+	await _hang_.vege
+	_hang_.queue_free()
+	_hang_ = null
+	sugo("sug_szobam")

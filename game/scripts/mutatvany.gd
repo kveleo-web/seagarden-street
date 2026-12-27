@@ -573,6 +573,13 @@ static func bolt(j: Jelenet) -> void:
 		var kep: Array = ALAKOK[sz.db % 3]
 		var c: Color = [Color("ffb4a0"), Color("f6b85a"), Color("94d2c8")][sz.db % 3]
 		sz.db += 1
+		Beall.illat += 1
+		if sz.db == 4:
+			j.illatos(j.bluem)
+			if j.orseg:      # az őr hátralép tőle
+				j.orseg.flip_h = false
+				j.setal(j.orseg, 58.0 if j.bluem.position.x > 110.0 else 210.0, 34)
+			Beall.hang("nesz_sohaj", -6.0, 1.3)
 		Beall.hang("eso", -4.0, 2.8)
 		var kezdet: Vector2 = j.bluem.position + Vector2(-12.0 if j.bluem.flip_h else 12.0, -38.0)
 		var pontok: Array = []
