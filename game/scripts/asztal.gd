@@ -31,6 +31,7 @@ var _este := 0.0
 var _pislog := 0.0
 var _kocsi := false
 signal _arc
+var _moraj: AudioStreamPlayer      # a többiek munkadumája
 
 func _ready() -> void:
 	super._ready()
@@ -61,6 +62,8 @@ func _ready() -> void:
 	tukor(960.0, 214.0, 0.0, 0.22)
 	legkor({"feny": Vector2(500, 130), "sugar": Vector2(620, 190), "sotet": 0.42, "por": 0.25}, 960.0)
 	Beall.hatterhang("zsongas", -20.0)
+	_moraj = Beall.hurok(self, "iroda_moraj")
+	create_tween().tween_property(_moraj, "volume_db", -19.0, 2.0)
 	Telefon.setalva(self, 41)
 	_menet()
 
@@ -76,6 +79,7 @@ func _menet() -> void:
 		_szatyor = Vector2(716, TALP)
 		_baba = Vector2(633, 201)
 		await _leul()
+		await _boritek()
 		await _felmeres()
 		await _estig()
 		vege.emit(true)
@@ -168,6 +172,7 @@ func _kiultet() -> void:
 	await _gondnok()
 	await _vezeto()
 	await _leul()
+	await _boritek()
 	await _felmeres()
 	await _estig()
 	vege.emit(true)
@@ -240,6 +245,43 @@ func _leul() -> void:
 	Beall.hang("lepes", -14.0, 0.7)
 	await var_(1.8)
 
+# Körbejár a gratulációs boríték. Mindenkinek gyűjtöttek már; Bluem aláírja, és nem felel.
+var _bor := Vector2(-99, -99)
+func _boritek() -> void:
+	var v := figura("vevo_b", 452, TALP + 2)
+	v.z_index = 2
+	v.modulate.a = 0.0
+	create_tween().tween_property(v, "modulate:a", 1.0, 0.4)
+	await setal(v, 600, 46)
+	await mond(v, "as_b1", {"auto": 1.5})
+	v.play("nyul")
+	await var_(0.5)
+	_bor = Vector2(676, 176)
+	Beall.hang("lepes", -20.0, 1.6)
+	await var_(0.7)
+	allj(v)
+	for i in 3:
+		_ul.frame = 1 if i % 2 == 0 else 0
+		Beall.hang("betu", -10.0, 0.8 + i * 0.1)
+		await var_(0.35)
+	_ul.frame = 0
+	await mond(v, "as_b2", {"auto": 1.7})
+	v.play("nyul")
+	await var_(0.5)
+	_bor = Vector2(-99, -99)
+	await var_(0.4)
+	allj(v)
+	await setal(v, 560, 40)
+	await var_(0.5)
+	v.flip_h = false
+	create_tween().tween_property(_moraj, "volume_db", -50.0, 0.5)      # az egész iroda erre figyel
+	await mond(v, "as_b3", {"auto": 1.4})
+	await get_tree().create_timer(2.4, false).timeout      # senki nem segít ki a csendből
+	await mond(v, "as_b4", {"auto": 1.0})
+	create_tween().tween_property(_moraj, "volume_db", -17.0, 1.2)
+	await _el(v, 430.0)
+	await var_(1.2)
+
 func _felmeres() -> void:
 	Beall.hang("ding", -12.0, 1.4)
 	_kerdes = 1
@@ -260,6 +302,7 @@ func _estig() -> void:
 	_kollega.visible = false
 	_szatyor = Vector2(-99, -99)
 	Beall.hatterhang("", 0, true)
+	create_tween().tween_property(_moraj, "volume_db", -60.0, 1.6)
 	Beall.hang("kattan", -14.0, 0.7)
 	await get_tree().create_timer(2.6, false).timeout
 	_pislog = 0.18
@@ -321,6 +364,10 @@ func _kozep_rajz(r: Rajz) -> void:
 		_dolog(r, 0, 632, 220)
 	if _bogre:
 		_dolog(r, 3, 644, 179)
+	if _bor.x > 0.0:
+		r.p(_bor.x, _bor.y, 15, 4, Color("ece6da"))
+		r.p(_bor.x, _bor.y + 3, 15, 1, Color("b2bcb3"))
+		r.p(_bor.x + 6, _bor.y, 2, 3, Color("dc5660"))
 	if _baba.x > 0.0:
 		r.draw_texture_rect_region(_babatex, Rect2(_baba.x - 7, _baba.y - 19, 14, 20), Rect2(56 + (14 if _pislog > 0.0 or fposmod(_t, 6.0) < 0.12 and _este < 0.1 else 0), 0, 14, 20))
 

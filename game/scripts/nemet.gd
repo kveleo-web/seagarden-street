@@ -63,7 +63,9 @@ func _eleje() -> void:
 			break
 		if _foglalt or kol.position.x > bluem.position.x + 330.0:
 			continue
-		await mond_szoveg(kol, Akado.foszlany(Beall.t(sorok[i % 6]), 0.45), {"idegen": true, "auto": 0.8})
+		var kul: String = sorok[i % 6]      # messziről csak a dallama, közelről a szavak is
+		Beall.szol(self, "sz_" + kul, lerpf(-7.0, -24.0, clampf(absf(bluem.position.x - kol.position.x) / 330.0, 0.0, 1.0)))
+		await mond_szoveg(kol, Akado.foszlany(Beall.t(sorok[i % 6]), 0.45), {"idegen": true, "neman": true, "auto": 1.3})
 		i += 1
 	elenged()
 	sugo("")

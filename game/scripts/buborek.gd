@@ -27,6 +27,7 @@ var _h := 0
 var _farok_x := 0.0
 var _idegen := false
 var _tabla := false
+var _neman := false      # felolvasott mondat: a betűk hangja kimarad
 var _vazlat := true
 var _auto := -1.0
 var _var_ido := 0.0
@@ -41,6 +42,7 @@ var _megall := 0.0
 func mond(szoveg: String, anchor: Vector2, opt := {}) -> void:
 	_idegen = opt.get("idegen", false)
 	_tabla = opt.get("tabla", false)
+	_neman = opt.get("neman", false)
 	_vazlat = opt.get("vazlat", true)
 	_auto = opt.get("auto", -1.0)
 	_sorok = Betuk.tord(szoveg, MAXW)
@@ -85,7 +87,8 @@ func _process(delta: float) -> void:
 				_megall = 0.26
 		if n - _utolso_hang >= 2:
 			_utolso_hang = n
-			Beall.hang("betu", -16.0, (0.82 if _idegen else 1.0) * randf_range(0.96, 1.04))
+			if not _neman:
+				Beall.hang("betu", -16.0, (0.82 if _idegen else 1.0) * randf_range(0.96, 1.04))
 		if _lathato >= _osszes:
 			_kiirva = true
 		queue_redraw()

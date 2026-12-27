@@ -71,6 +71,7 @@ ALAK.apu_oreg = { ...ALAK.apu_nyar, h: SZURKE, k: R('ut', 0, 0, 1, 2), rov: 0, g
 ALAK.apu_oreg_ul = { ...ALAK.apu_oreg, ul: 1 };
 // a nyitott iroda (scripts/asztal.gd)
 ALAK.bluem_int_ul = { ...ALAK.bluem_felnott_ul, int: 1 };      // ülve integet a lámpának
+ALAK.kollega_nagy = { ...ALAK.kollega, nagy: 1, mag: .99 };      // a kantinban, akkora, mint Bluem
 ALAK.kollega_ul = { ...ALAK.kollega, ul: 1 };
 ALAK.gondnok = { haj: 'fiu', h: SZURKE, k: R('lsky', 0, 1, 2, 3), n: R('lsky', 0, 0, 1, 2), c: R('csizma', 0, 1, 2), v: 13.6, d: 12.8, c_: 12.4, has: 2.4, alja: 38, bajusz: 1, gorny: 2 };
 ALAK.vezeto = { haj: 'bob', h: BARNA, k: R('kod', 0, 1, 2, 4), n: R('belso', 0, 0, 1, 2), c: R('kruha', 0, 1, 2), v: 11.4, d: 9, c_: 11.6, alja: 37, t: .94, mag: 1.01 };

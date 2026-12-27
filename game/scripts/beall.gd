@@ -3,6 +3,9 @@ extends Node
 # Nyelv, hangerő, szövegtempó, teljes képernyő; mentés a user:// mappába.
 # Itt jönnek létre az irányítás akciói is (billentyű, egér, kontroller), és itt szólnak a hangok.
 
+const BESZED := ["kn_1", "kn_2", "kn_3", "kn_4", "kn_5", "kn_6", "kn_7", "kn_8", "kn_9", "kn_10", "kn_11", "kn_12",
+	"sz_d_1", "sz_d_2", "sz_d_3", "sz_d_4", "sz_d_5", "sz_d_6", "sz_d_7", "sz_d_8", "sz_d_9", "sz_d_10", "sz_d_11",
+	"sz_d_h1", "sz_d_h1b", "sz_d_h2", "sz_d_h2b", "sz_d_h3", "sz_d_h3b", "sz_d_h4"]      # tools/iroda_hang.py
 signal valtozott
 signal eszkoz            # billentyűről kontrollerre váltott, vagy vissza
 
@@ -14,6 +17,9 @@ var hangero := 7        # 0..10
 var tempo := 1          # 0..2
 var valasz := 0         # 0: ráérős, 1: szoros idő a válaszokra
 var teljes := false
+# Hangulat (Virág, 2026-12-27): 0 világosabb (gyengébb szörnyek, alig csúszik a kép), 1 normál, 2 sötét (fakó, tompa, teljes erővel nyom)
+var hangulat := 1
+const NYOMAS := [0.35, 1.0, 2.0]
 var rajz := PackedByteArray()   # amit a játékos az otthoni gépen rajzolt (56×32 szín), a vége-képen visszajön
 var patko := false      # a pusztán szerezte; otthon ott van a falán
 var allat := true       # megsimogatta-e a kutyát a FLIDA előtt; ha nem, otthon sosem lesznek állatok (Virág, 2026-12-27)
@@ -30,7 +36,7 @@ func _ready() -> void:
 	_akciok()
 	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
-	for n in ["betu", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "eroter", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5"]:
+	for n in ["betu", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "eroter", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj"] + BESZED:
 		_hangok[n] = load("res://hang/%s.wav" % n)
 	for i in 6:
 		var p := AudioStreamPlayer.new()
@@ -38,6 +44,7 @@ func _ready() -> void:
 		_egyszeri.append(p)
 	_hatter = AudioStreamPlayer.new(); add_child(_hatter)
 	_hatter2 = AudioStreamPlayer.new(); add_child(_hatter2)
+	_hangulat_be()
 	alkalmaz()
 
 func _input(e: InputEvent) -> void:
@@ -133,6 +140,7 @@ func _betolt() -> void:
 	tempo = c.get_value("b", "tempo", tempo)
 	valasz = c.get_value("b", "valasz", valasz)
 	teljes = c.get_value("b", "teljes", teljes)
+	hangulat = clampi(c.get_value("b", "hangulat", hangulat), 0, 2)
 	patko = c.get_value("b", "patko", patko)
 	vett = c.get_value("b", "vett", vett)
 	allat = c.get_value("b", "allat", allat)
@@ -144,12 +152,34 @@ func ment() -> void:
 	c.set_value("b", "tempo", tempo)
 	c.set_value("b", "valasz", valasz)
 	c.set_value("b", "teljes", teljes)
+	c.set_value("b", "hangulat", hangulat)
 	c.set_value("b", "patko", patko)
 	c.set_value("b", "vett", vett)
 	c.set_value("b", "allat", allat)
 	c.save(FAJL)
 
+var _fakit: ColorRect
+var _mely: AudioStreamPlayer      # sötétben végig ott morog valami a háttérben
+func _hangulat_be() -> void:
+	var l := CanvasLayer.new()
+	l.layer = 6      # a jelenet és az erőtér fölött, a feliratok (10) alatt
+	add_child(l)
+	_fakit = ColorRect.new()
+	_fakit.size = Vector2(480, 270)
+	_fakit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fakit.material = ShaderMaterial.new()
+	_fakit.material.shader = load("res://shaders/hangulat.gdshader")
+	l.add_child(_fakit)
+	_mely = hurok(self, "eroter")
+	_mely.pitch_scale = 0.7
+
+func nyomas() -> float:
+	return NYOMAS[hangulat]
+
 func alkalmaz() -> void:
+	RenderingServer.global_shader_parameter_set("demon_ero", [0.45, 1.0, 1.3][hangulat])
+	_fakit.visible = hangulat == 2
+	_mely.volume_db = -29.0 if hangulat == 2 else -80.0
 	AudioServer.set_bus_mute(0, hangero == 0)
 	AudioServer.set_bus_volume_db(0, linear_to_db(max(hangero, 1) / 10.0))
 	var mod := DisplayServer.WINDOW_MODE_FULLSCREEN if teljes else DisplayServer.WINDOW_MODE_WINDOWED
@@ -184,6 +214,20 @@ func hurok(hova: Node, nev: String, honnan := 0.0) -> AudioStreamPlayer:
 	hova.add_child(p)
 	p.play(honnan)
 	return p
+
+# egy mondat a jelenet saját lejátszójában; a végén magától eltűnik
+func szol(hova: Node, nev: String, db := -6.0) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.stream = _hangok[nev]
+	p.volume_db = db
+	hova.add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+	return p
+
+# van-e felolvasva a felirat (a magyarul mondott sorok angol felirattal némák)
+func felolvasva(kulcs: String) -> bool:
+	return _hangok.has("sz_" + kulcs) and (nyelv == "hu" or not kulcs in ["d_9", "d_10"])
 
 func hossz(nev: String) -> float:
 	return _hangok[nev].get_length()

@@ -1,6 +1,6 @@
 # Irodai és ebédlői foszlányok (hangszövegek)
 
-Virág kérése (2026-12-27). Felvétel előtt átírható. Felirat nincs hozzájuk, kivéve a német telefonálót, akinek már van.
+Virág kérése (2026-12-27). Felvéve 2026-12-27-én (`game/tools/iroda_hang.py`). Felirat nincs hozzájuk, kivéve a német telefonálót, akinek már van.
 
 ## Ebédlő: a szomszéd asztalok
 A többi asztal felől jön, tompán, evőeszközcsörgés közt. Egyszerre egy mondatfoszlány érthető, a többi alámosódik. Ahogy Bluem egyre gyorsabban eszik, úgy jönnek egyre sűrűbben.

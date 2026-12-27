@@ -45,6 +45,6 @@ func _process(dt: float) -> void:
 func _draw() -> void:
 	if _ki <= 0.0:
 		return
-	draw_rect(kiterjedes, Color(0.02, 0.03, 0.07, mennyit * _ki))
+	draw_rect(kiterjedes, Color(0.02, 0.03, 0.07, minf(0.5, mennyit * [0.4, 1.0, 1.5][Beall.hangulat]) * _ki))
 	for r in csovek:
 		draw_rect(r, Color(0.1, 0.12, 0.16, 0.72 * _ki))

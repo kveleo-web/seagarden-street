@@ -106,12 +106,32 @@ func _vilagosit(t := 0.8) -> void:
 	tw.tween_property(_sotet, "color:a", 0.0, t)
 	await tw.finished
 
+# az elején, sötétben: hanggal érdemes. Bármelyik gombbal továbbléphető.
+func _hangsor() -> void:
+	var n := Node2D.new()
+	_menu.get_parent().add_child(n)
+	n.draw.connect(func():
+		for i in 2:
+			var s := Beall.t(["hang_sor", "hang_sor2"][i])
+			Iras.rajzol(n, s, Vector2(240 - Iras.szeles(s) / 2, 122 + i * 20), Color("efe6d0") if i == 0 else Color("8e887c")))
+	n.modulate.a = 0.0
+	create_tween().tween_property(n, "modulate:a", 1.0, 0.5)
+	var ido := 0.0
+	while ido < 3.6 and not (ido > 0.6 and Input.is_action_just_pressed("ok")):
+		await get_tree().process_frame
+		ido += get_process_delta_time()
+	var tw := create_tween()
+	tw.tween_property(n, "modulate:a", 0.0, 0.4)
+	await tw.finished
+	n.queue_free()
+
 func _indit() -> void:
 	_menu.visible = false
 	_fut = true
 	Beall.csend()
 	await _sotetit(1.0)
 	_cim.queue_free()
+	await _hangsor()
 	match _menu.honnan:      # fejezetválasztó a címképen
 		2:
 			await _nyaralo()

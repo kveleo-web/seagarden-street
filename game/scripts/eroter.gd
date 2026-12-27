@@ -48,16 +48,17 @@ func _process(dt: float) -> void:
 		_hang = Beall.hurok(self, "eroter")
 	elif not _hang.playing:
 		_hang.play()
-	_hang.volume_db = linear_to_db(maxf(0.0001, ero)) + HANG
+	var ny := Beall.nyomas()      # a hangulat beállítása
+	_hang.volume_db = linear_to_db(maxf(0.0001, ero * minf(ny, 1.8))) + HANG
 	_t += dt
 	_kov -= dt
 	_csusz -= dt
 	if _kov < 0.0:
-		_kov = randf_range(1.3, 3.4)
-		_csusz = randf_range(0.05, 0.1)
-		_lap.material.set_shader_parameter("sav", Vector2(randi_range(20, 220), randi_range(2, 7)))
-		_lap.material.set_shader_parameter("csuszas", (1.0 if randf() < 0.7 else 2.0) * (1.0 if randf() < 0.5 else -1.0))
+		_kov = randf_range(1.3, 3.4) / ny
+		_csusz = randf_range(0.05, 0.1) * maxf(1.0, ny * 0.8) if Beall.hangulat > 0 else 0.0
+		_lap.material.set_shader_parameter("sav", Vector2(randi_range(20, 220), randi_range(2, 7) * (2 if ny > 1.0 else 1)))
+		_lap.material.set_shader_parameter("csuszas", (1.0 if randf() < 0.7 else 2.0) * maxf(1.0, ny) * (1.0 if randf() < 0.5 else -1.0))
 	elif _csusz < 0.0:
 		_lap.material.set_shader_parameter("csuszas", 0.0)
-	_lap.material.set_shader_parameter("ero", ero)
+	_lap.material.set_shader_parameter("ero", ero * ny)
 	_lap.material.set_shader_parameter("ido", _t)

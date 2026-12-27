@@ -24,6 +24,7 @@ const DOBOZ := [
 	[Vector2(3, 3), Vector2(2, 1), Vector2(1, 1)], [Vector2(1, 3), Vector2(3, 3), Vector2(3, 2)], [Vector2(-1, -1), Vector2(-1, -1), Vector2(3, 1)]]
 const OV := 13
 
+var _mo: AudioStreamPlayer      # munkaduma a többi asztaltól
 var bent := false          # próbához: a hívástól
 var targyalo := false      # próbához: a tárgyalótól
 var bluem: AnimatedSprite2D
@@ -77,6 +78,8 @@ func _ready() -> void:
 	Rajz.uj(self, 3, _elol)
 	kamerat(1.0, 135.0, self)
 	Beall.hatterhang("zsongas", -22.0)
+	_mo = Beall.hurok(self, "iroda_moraj", 9.0)
+	create_tween().tween_property(_mo, "volume_db", -26.0, 2.0)
 	if targyalo:
 		_targyal()
 	elif bent:
@@ -177,6 +180,7 @@ func _hivas() -> void:
 			n.queue_free()
 	_kepre(1, "hivas")
 	Beall.hatterhang("zsongas", -32.0)
+	create_tween().tween_property(_mo, "volume_db", -40.0, 0.8)      # az ajtó mögül
 	_ul = Sprite2D.new()
 	_ul.texture = _ulo
 	_ul.hframes = 3
@@ -523,6 +527,8 @@ func _targyal() -> void:
 	fenyforras([[Vector2(146, 40), 240.0, Color(1.0, 0.9, 0.7, 0.6)], [Vector2(85, 90), 200.0, Color(0.7, 0.8, 0.95, 0.5)]])
 	legkor({"feny": Vector2(240, 130), "sugar": Vector2(300, 180), "sotet": 0.45, "por": 0.2}, 480.0)
 	Beall.hatterhang("eso", -24.0)
+	if _mo:
+		_mo.stop()
 	await get_tree().create_timer(3.4, false).timeout
 	_pislog = 0.18
 	await get_tree().create_timer(1.8, false).timeout

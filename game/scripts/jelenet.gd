@@ -49,6 +49,7 @@ const ALAK := {
 	"ingrid": ["res://art/fejezet1/ingrid_nagy.tres", NAGY, 73, 48.0],
 	"heidi": ["res://art/fejezet1/heidi_nagy.tres", NAGY, 67, 48.0],
 	"ute": ["res://art/fejezet1/ute_nagy.tres", NAGY, 83, 48.0],
+	"kollega_nagy": ["res://art/fejezet1/kollega_nagy.tres", NAGY, 75, 48.0],
 	"uwe": ["res://art/fejezet1/uwe_nagy.tres", NAGY, 88, 48.0],
 	"bluem_nyar": ["res://art/fejezet1/bluem_nyar_nagy.tres", NAGY, 57, 32.0],
 	"bluem_polo": ["res://art/fejezet1/bluem_polo_nagy.tres", NAGY, 57, 32.0],
@@ -370,6 +371,9 @@ func mond(f: Node2D, kulcs: String, opt := {}) -> void:
 	ui.add_child(b)
 	if f and f.has_meta("buborek_x"):
 		opt = opt.merged({"tolt": f.get_meta("buborek_x")})
+	if Beall.felolvasva(kulcs):      # a buborék megvárja a végét
+		Beall.szol(self, "sz_" + kulcs, opt.get("db", -5.0))
+		opt = opt.merged({"neman": true, "auto": maxf(opt.get("auto", 1.0), Beall.hossz("sz_" + kulcs) - Beall.t(kulcs).length() / Beall.betutempo())}, true)
 	await b.mond(Beall.t(kulcs), fej(f) if f else opt.get("hol", Vector2(240, 60)), opt)
 
 # Odasétál: nekilendül, lassít, és összezárt lábbal áll meg (a lépéshossz az útra igazodik).

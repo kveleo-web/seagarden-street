@@ -2,7 +2,8 @@ extends Jelenet
 # Az 1. fejezet nyitánya: a multis étkező, egy esős őszi hétfő. Bluem egyedül eszik, sietve.
 # Minden falatot a játékos ad (Virág, 2026-12-25). A mozdulat falatról falatra gyorsabb, és a terem
 # falatonként sötétedik Bluem körül. Aki előre nyom, annak a következő falata rögtön jön.
-# Szöveg nincs. Az utolsó falatnál (harsanás) az ablak.gd veszi át a képet.
+# A szomszéd asztalok közben élik az életüket: ház, gyerek, hitel. A hangjuk falatról falatra közelebb jön, buborék nincs (Virág, 2026-12-27),
+# és valaki elviszi az üres széket Bluem asztalától, mielőtt ő tele szájjal felelhetne. Az utolsó falatnál (harsanás) az ablak.gd veszi át a képet.
 
 # minden kép egy egész figura: tányérnál, félúton, szájnál
 const KEP := [preload("res://art/kantin/bluem_ul_0.png"), preload("res://art/kantin/bluem_ul_1.png"), preload("res://art/kantin/bluem_ul_2.png")]
@@ -32,10 +33,13 @@ func _ready() -> void:
 	s.material = sotet
 	add_child(s)
 	_lampafeny()
+	_retegek = Node2D.new()      # aki az asztala mögött jár
+	add_child(_retegek)
 	_bluem = _kep(KEP[0], Vector2(180, 150))
 	fenyforras([[Vector2(246, 90), 190.0, Color(1.0, 0.78, 0.46, 1.0)], [Vector2(175, 110), 220.0, Color(0.7, 0.82, 1.0, 0.4)]])      # Bluem lámpája, az esős ablak
 	_bluem.material = elfeny_anyag
-	_kep(preload("res://art/kantin/kantin_asztal.png"), Vector2.ZERO)
+	var asz := _kep(preload("res://art/kantin/kantin_asztal.png"), Vector2.ZERO)
+	_szekek(asz)
 	_tukor = ColorRect.new()
 	_tukor.position = Vector2(0, VONAL)
 	_tukor.size = Vector2(480, 270.0 - VONAL)
@@ -54,6 +58,8 @@ func _process(dt: float) -> void:
 	# közelítéskor a tükörvonal együtt mozog a képpel
 	_tm.set_shader_parameter("vonal", roundf(position.y + VONAL * scale.y))
 	_tm.set_shader_parameter("mely", 57.0 * scale.y)
+	if _huzza:      # maga után húzza
+		_szek.position.x = roundf(minf(_szek.position.x, _ember.position.x + 6.0))
 
 func _kep(t: Texture2D, p: Vector2) -> Sprite2D:
 	var s := Sprite2D.new()
@@ -152,9 +158,89 @@ func _lampafeny() -> void:
 				y += 1.0)
 	add_child(o)
 
+# --- a szomszéd asztalok ---
+# Csak hallani őket (Virág, 2026-12-27). A mondatok: docs/irodai-foszlanyok.md. Falatról falatra közelebbről és sűrűbben jönnek.
+var _falat := 0
+var _csend := false
+var _beszel: Array = []
+func _duma() -> void:
+	for i in [1, 2, 5, 10, 3, 4, 8, 9, 7, 11, 6, 12]:      # aki kapkod, az is hallja a feleségeket
+		while _csend:
+			await get_tree().process_frame
+		if not _figyel and _falat > 0:
+			return
+		_beszel.append(Beall.szol(self, "kn_%d" % i, lerpf(-19.0, -6.0, _falat / 5.0) + (1.5 if Beall.hangulat == 2 else 0.0)))
+		var ido := 0.0
+		while ido < lerpf(4.2, 1.5, minf(1.0, _falat / 4.0)):
+			await get_tree().process_frame
+			ido += get_process_delta_time()
+
+# mindenki elhallgat, és ide figyel
+func _elhallgat() -> void:
+	_csend = true
+	for b in _beszel:
+		if is_instance_valid(b):
+			create_tween().tween_property(b, "volume_db", -50.0, 0.35)
+
+# --- az üres szék ---
+const SZEK := Rect2(276, 174, 13, 40)
+var _retegek: Node2D
+var _szek: Node2D
+var _ember: AnimatedSprite2D
+var _huzza := false
+var _elment := false
+
+func _szekek(asz: Sprite2D) -> void:
+	var t := asz.texture
+	var kep := t.get_image()
+	kep.convert(Image.FORMAT_RGBA8)
+	var sz := Image.create(13, 40, false, Image.FORMAT_RGBA8)
+	for y in 40:
+		for x in 13:
+			if x == 0 and y < 19:      # ez még az asztallap széle
+				continue
+			sz.set_pixel(x, y, kep.get_pixel(276 + x, 174 + y))
+			kep.set_pixel(276 + x, 174 + y, Color(0, 0, 0, 0))
+	asz.texture = ImageTexture.create_from_image(kep)
+	_szek = _kep(ImageTexture.create_from_image(sz), SZEK.position)
+
+func _jon() -> void:
+	_ember = figura("kollega_nagy", -24.0, 209.0)
+	_ember.reparent(_retegek)
+	await setal(_ember, 300.0, 74.0)
+	_ember.flip_h = true
+	_elment = true
+
+# Bluem szájában ott a villa, amikor megkérdezik.
+func _elviszi() -> void:
+	while not _elment:
+		await get_tree().process_frame
+	_elhallgat()
+	var zaj := _zaj.volume_db
+	create_tween().tween_property(_zaj, "volume_db", -46.0, 0.35)
+	await var_(0.25)
+	await var_(0.3)
+	await mond(_ember, "kn_szek", {"auto": 0.9})
+	_ember.play("nyul")
+	await var_(0.35)
+	Beall.hang("dobban", -10.0, 1.5)
+	_szek.reparent(_retegek)
+	_huzza = true
+	_csend = false
+	create_tween().tween_property(_zaj, "volume_db", zaj, 1.0)
+	_viszi()
+	await var_(0.8)
+
+func _viszi() -> void:
+	await setal(_ember, -30.0, 62.0)
+	_huzza = false
+	_ember.visible = false
+	_szek.visible = false
+
 # egy nyomás előre is eltárolódik, így lehet kapkodni
 var _kert := false
 var _figyel := false
+var _zaj: AudioStreamPlayer
 
 func _input(e: InputEvent) -> void:
 	if _figyel and not e.is_echo() and (e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)):
@@ -162,6 +248,10 @@ func _input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _run() -> void:
+	_zaj = Beall.hurok(self, "kantin_moraj")
+	create_tween().tween_property(_zaj, "volume_db", -22.0, 1.5)
+	_duma()
+	_jon()
 	await var_(1.4)
 	_figyel = true
 	sugo("sug_falat")
@@ -171,6 +261,8 @@ func _run() -> void:
 		_kert = false
 		if i == 0:
 			sugo("")
+		create_tween().tween_property(_zaj, "volume_db", lerpf(-21.0, -5.0, i / 5.0), 0.6)
+		_falat = i
 		var f: Array = FALATOK[i]
 		var lep := 0.52 / FALATOK.size()
 		create_tween().tween_method(func(v: float): sotet.set_shader_parameter("mennyi", v), i * lep, (i + 1) * lep, 0.7)
@@ -180,10 +272,17 @@ func _run() -> void:
 		_bluem.texture = KEP[1]
 		await var_(f[0])
 		_bluem.texture = KEP[2]
+		if i == 3:
+			await _elviszi()
 		if i == FALATOK.size() - 1:
+			_zaj.stop()
 			_figyel = false
 			_piszka.el = false
 			await var_(0.25)
+			_zaj.stop()      # a harsanásra minden elnémul
+			for b in _beszel:
+				if is_instance_valid(b):
+					b.stop()
 			vege.emit(null)
 			return
 		await var_(f[1])

@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – A többiek élete rányomul Bluemre; hangulat-fokozatok; ebédlői, irodai és német hangok
+- **Mit:**
+  - Kantin: a szomszéd asztalok beszélgetései hallatszanak (ház, hitel, gyerek), falatról falatra közelebbről és sűrűbben; buborék nincs. Egy férfi elviszi Bluem asztalától az üres széket, miközben tele a szája. Ilyenkor mindenki elhallgat.
+  - Iroda: összemosódó munkaduma. Körbejár a gratulációs boríték; a „Neked mikor gyűjtünk?” után csend.
+  - A folyosói német kolléga és a hívás másik vége fel van olvasva, a felirata megmaradt.
+  - Beállítás: Hangulat (világosabb, normál, sötét). A világosabban gyengébb az erőtér, kisebb a démonárnyék, nem csúszik a kép. A sötét fakóbb, a szélein sötétedik, végig morog alatta valami, és az erőtér kétszeres.
+  - Indításkor: „Hanggal érdemes játszani.”, alatta hol lehet enyhíteni.
+- **Miért:** Virág kérte: „mindenből ömöljön a nyomasztás”, a foszlányok csak hallatsszanak, és legyen világosabb és sötétebb fokozat.
+- **Nyom:** `kantin.gd`, `asztal.gd` (`_boritek`), `nemet.gd`, `hivas.gd`, `beall.gd` (`hangulat`, `nyomas()`, `szol()`, `felolvasva()`), `shaders/hangulat.gdshader`, `demon_ero` (project.godot), `eroter.gd`, `villodzas.gd`, `menu.gd`, `jatek.gd` (`_hangsor`), `tools/iroda_hang.py`, `tools/forras/iroda/`, `docs/irodai-foszlanyok.md`. ElevenLabs: 737 kredit és négy rövid visszaellenőrzés.
+- **Ellenőrzés:** beszédfelismerő visszaírta a magyar sorok többségét, böngészős képsorok, végigjátszó próbák. A hangerőarányokat füllel nem ellenőriztem.
+
 ## 2026-12-27 – Az autóablaknál közelről jön a szarvas alak, és az őrnek arca van
 - **Mit:** Előbb csak egy karom nyúl be az ablak széle mögül, aztán belép a nagy, szarvas, karmos alak, és mire a lámpa fölkattan, őr lett belőle. Ahol Bluem letörölte a párát, ott az őr színes arca látszik, a párán át csak az árnya. Közben is lehet rajzolni, az ujj nyoma vastagabb lett. Távozáskor oldalról is ugyanaz az arc.
 - **Miért:** Virág kérte: a mérete legyen a korábbi közeli, és ne csak ellenfényes árny legyen.
