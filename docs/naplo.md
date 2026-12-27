@@ -2,6 +2,19 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Lépcsőház, vita Terrence miatt, Krampusz, érthetőbb babás iroda
+- **Mit:**
+  - Új jelenet a hazaérés előtt: a régi pesti ház udvara. Két szomszéd a harmadikos fiúról beszél, a fiú fönt meghallja. Be lehet köszönni, el lehet menni szó nélkül, föl lehet nézni a fiúra. Ha Bluem bemegy, a lakásban az ajtón át tompán tovább hallani őket.
+  - Hazalátogatás 30 évesen: a „Terrence-szel élek.” után csend, aztán összevesznek; nagyi vet véget neki. 37 évesen a „Nem alszol itt?” kérdésre kitérően lehet felelni.
+  - A házban egyszerre csak egy műsor szól. A ferde tető alatt Bluem és Terrence lehúzza a fejét, a szélén guggol. A babáknál halk, elhangolt zenedoboz szól, több babánál erősebben.
+  - Ki lehet menni Krampuszhoz és meg lehet simogatni. 37 évesen sovány, fekszik, a bokáján és az ínyénél egy-egy koromfekete pötty van. Szöveg nem mondja ki.
+  - Babás iroda: az asztaloknak betűjük van. Amikor a baba az asztalra kerül, a rendszer őt veszi föl új kollégának, a képernyő neki köszön, és neki jár a szék, nem Bluemnek. A felmérésen is a baba arca látszik.
+  - A lakásban, a kanapén három estére egy-egy beszélgetés a munkáról: egyikük sem figyel a másikéra.
+- **Miért:** Virág kérései. Krampusz: „ne őszüljön, inkább vékonyabb legyen”, pötty a bokájánál és az ínyénél. „Tedd érthetőbbé a babás irodás jelenetet.” „Egyiküket sem érdekli a másik melója.”
+- **Nyom:** `lepcsohaz.gd`, `art/lepcsohaz/`, `hazateres.gd`, `haz.gd` (`_fejet_le`, `_babahang`, `_szolo`), `tools/krampusz.py`, `tools/baba_hang.py`, `asztal.gd`, `lakas.gd` (`_melo`, `_ajton_at`), `figurak.js` (`gugg`, `lenyul`). ElevenLabs: lépcsőház 831 kredit (magyar 382, angol 449; a becslés 700 volt). A vita, a kanapés párbeszéd és Terrence plakátja kitalált.
+- **Függőben (felvétel, Virág jóváhagyására vár):** a fehér pulcsis nő a babánál a sárkány hangján; az Ági lapjáról szóló beszélgetés női része másik hangon; a tapsolós részben „Nekem ilyenkor szekunder szégyenem van.” A `taps.txt` és a `taps_en.txt` már az új szöveg, a felvétel még a régi. A lépcsőházi köszönések (`lepcso2.txt`) csak buborékban vannak.
+- **Ellenőrzés:** végigjátszó próbák (lépcsőház kétféleképp, hazalátogatás, ház fent és lent, iroda, lakás), 83 jelenet betöltése, képek a kutyáról, a guggolásról és az irodáról. A hangokat füllel nem ellenőriztem.
+
 ## 2026-12-27 – Vonat, állomás, nyaraló: Virág javításai
 - **Mit:** a két néni durvábban és alattomosabban mar, a zöld kabátos új, hétköznapibb hangot kapott. A vagon jóval alacsonyabb, a teteje el van metszve, fölötte felhős, itt-ott csillagos ég. A kisállomásra apu jön ki egy modernebb kocsival; ha Bluem késve ér oda, lehullott levelek borítják a kocsit, és apu azt mondja, most jött. A „Halkan gyere, alszunk” és a „délután apád alszik” kikerült. A nyaralóban mindenki megszólal, Bluem kivételével. Az ágynál Bluem nem ugrik fel a semmiből: leül a szélére, és azon rugózik, amíg anyu oda nem fordul.
 - **Miért:** Virág: túl színészes hang, durvább és alattomosabb marás; alacsonyabb mennyezet, metszet, ég; a szülei sosem aludtak, ha hazaért; nem tud biciklizni; anyu nyelvtana jó, a kiejtése pattogós; Ingrid és Heidi kicsit tomboy; „miért ugrik fel?”

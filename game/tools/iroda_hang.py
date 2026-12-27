@@ -94,6 +94,10 @@ if __name__ == '__main__':
     # a vonaton két néni: a mondataik kezdete a vonat.gd-be megy, mert aki beszél, az mozdul
     sk = {ny: beszelgetes('vonat_' + ny, [(w, melyebb(x, .86) if w == 'B' else x, c) for w, x, c in sorai('vonat' + v)], (-.3, .1), (.1, .1)) for ny, v in (('hu', ''), ('en', '_en'))}
     s = open('scripts/vonat.gd').read(); i = s.index('const SOROK'); open('scripts/vonat.gd', 'w').write(s[:i] + 'const SOROK := ' + json.dumps(sk) + s[s.index('\n', i):])
+    # a pesti ház gangján két szomszéd (lepcsohaz.gd): ugyanígy, a sorok kezdetével, mert onnan folytatják, ahol abbahagyták
+    sk = {ny: beszelgetes('lepcso_' + ny, sorai('lepcso' + v), (.12, -.15), (.14, .14)) for ny, v in (('hu', ''), ('en', '_en'))}
+    for ny in sk: subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'hang/lepcso_{ny}.ogg', '-af', 'lowpass=f=620:p=2,lowpass=f=1100,volume=1.7', '-ac', '1', '-c:a', 'libvorbis', '-q:a', '2', f'hang/lepcso_fal_{ny}.ogg'], check=True)      # ugyanaz az ajtón át, a lakásból
+    s = open('scripts/lepcsohaz.gd').read(); i = s.index('const SOROK'); open('scripts/lepcsohaz.gd', 'w').write(s[:i] + 'const SOROK := ' + json.dumps(sk) + s[s.index('\n', i):])
     # egyetlen taps, kis helyiségben
     t = np.arange(int(.35 * R)) / R; x = sav(r.normal(size=len(t)), 700, 3200, 2) * np.exp(-t * 55) + .5 * sav(r.normal(size=len(t)), 400, 1500, 2) * np.exp(-((t - .006) / .004) ** 2); ki('taps', x, .2)
 # ebédlői moraj: sok mondat egyszerre, távolról, rajta evőeszköz

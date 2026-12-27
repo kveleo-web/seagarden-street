@@ -144,28 +144,28 @@ func _indit() -> void:
 			_vege()
 		8:
 			await _jelenet(_uj("hivas"))
-			await _jelenet(_uj("lakas"))
+			await _este()
 			_vege()
 		9:
-			await _jelenet(_uj("lakas"))
+			await _este()
 			_vege()
 		7:
 			await _jelenet(_uj("vonat"))
 			await _jelenet(_uj("hazateres"))
 			await _jelenet(_uj("asztal"))
 			await _jelenet(_uj("hivas"))
-			await _jelenet(_uj("lakas"))
+			await _este()
 			_vege()
 		6:
 			await _jelenet(_uj("asztal"))
 			await _jelenet(_uj("hivas"))
-			await _jelenet(_uj("lakas"))
+			await _este()
 			_vege()
 		5:
 			await _jelenet(_uj("hazateres"))
 			await _jelenet(_uj("asztal"))
 			await _jelenet(_uj("hivas"))
-			await _jelenet(_uj("lakas"))
+			await _este()
 			_vege()
 		3:
 			await _tanc(_menu.jelenet)
@@ -298,6 +298,11 @@ func _tanc(innen := 0) -> void:
 	await _jelenet(_uj("hazateres"))
 	await _jelenet(_uj("asztal"))
 	await _jelenet(_uj("hivas"))
+	await _este()
+
+# hétfő este: a gangos ház udvarán át haza
+func _este() -> void:
+	await _jelenet(_uj("lepcsohaz"))
 	await _jelenet(_uj("lakas"))
 
 func _uj(nev: String) -> Node:

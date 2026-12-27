@@ -1,5 +1,5 @@
 extends "res://scripts/haz.gd"
-# Ugyanaz a ház, évtizedekkel később (Virág, 2026-12-26). Bluem 30: kimondja, hogy Terrence-szel él. Senki nem felel rá.
+# Ugyanaz a ház, évtizedekkel később (Virág, 2026-12-26). Bluem 30: kimondja, hogy Terrence-szel él. Előbb senki nem felel rá, aztán összezördülnek (Virág, 2026-12-27).
 # Onnantól telik a ház: gyűlnek a babák és a piaci holmik, a házban, az udvaron és a nyitott fészerben; a két szülő öregszik.
 # Látogatások: 30 (nagyi járókerettel; Krampusz; egész hétvége), 37 (nagyi már nincs; egy nap), 41 (Dorka; egy-két óra). Az okot szöveg nem mondja ki.
 
@@ -121,6 +121,7 @@ func _latogatas() -> void:
 	_s = _itt(0, 84)
 	if _terr:
 		_terr_be()
+	_dolga("kutya", 0, 84, Rect2(8, 200, 82, 68), _udvarra)
 	_dolga("ul", 1, SAMLI, Rect2(SAMLI - 9, 174, 20, 16), _leulok)
 	_dolga("kep", 1, 112, Rect2(96, 134, 26, 20), _igazit)
 	_nyit = 0.0
@@ -141,6 +142,8 @@ func _latogatas() -> void:
 		_szolal("anyu", "ht_c1", 1.6)
 	while not _volt.get("kesz", false):
 		await get_tree().process_frame
+	_dolgok[0].s = _itt(0, 108)      # a kapunál már indulás van; a kutyához még ki lehet menni
+	_dolgok[0].r = Rect2(8, 240, 34, 28)
 	var ki := {"b": false}
 	_dolog(0, 84, Rect2(64, 200, 26, 58), func(): ki.b = true)
 	while not ki.b:
@@ -150,7 +153,7 @@ func _latogatas() -> void:
 	sugo("")
 	if _ev == 0 and _nagyi:
 		await mond(_nagyi, "ht_a9", {"auto": 1.6})
-	await _at(Vector2(46, 262))
+	await _at(Vector2(46, 266 if _ev == 1 else 262))
 	if _terr:
 		_terr.position = Vector2(66, 262)
 		_terr.flip_h = true
@@ -254,7 +257,7 @@ func _leulok() -> void:
 	if _ev == 0:
 		await _ejszaka()
 	elif _ev == 1:
-		_estere()
+		await _estere()
 	_kozelit(1.0, Vector2(240, 135))
 	_ulo.queue_free()
 	_ulo = null
@@ -298,14 +301,21 @@ func _estere() -> void:
 	tw.tween_property(_eg2, "modulate:a", 1.0, 5.0)
 	tw.tween_property(self, "_szint", _szint * 0.8, 5.0)
 	await get_tree().create_timer(3.0, false).timeout
-	_szolal("anyu", "ht_b4", 1.5)
+	await _szolal("anyu", "ht_b4", 1.2)
+	# kitérni lehet, nemet mondani nem
+	var m: Array = await Mondat.fut(self, _ulo, [["ht_f1", ["ht_f1a", "ht_f1b"]], ["ht_f2", ["ht_f2a", "ht_f2b"]], ["ht_f3", ["ht_f3a"]]], 20.0)
+	if m.size() == 2:
+		await _mondta(m)
+	else:
+		await var_(0.6)
+	await _szolal("anyu", {"ht_f1a": "ht_g1", "ht_f1b": "ht_g1", "ht_f2a": "ht_g2", "ht_f2b": "ht_g3", "ht_f3a": "ht_g4"}.get(m[1] if m.size() == 2 else "", "ht_g5"), 1.6)
 
 func _kozelit(z: float, p: Vector2) -> void:
 	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
 	tw.tween_property(_kam, "zoom", Vector2(z, z), 1.2)
 	tw.tween_property(_kam, "position", p, 1.2)
 
-# Amíg mást mond, mindig van rá válasz. Erre az egyre nincs.
+# Amíg mást mond, mindig van rá válasz. Erre az egyre előbb csak csend jön.
 func _kimondja() -> void:
 	await _szolal("anyu", "ht_a2", 1.2)
 	var n := 0
@@ -324,6 +334,7 @@ func _kimondja() -> void:
 	_volt["mondta"] = true
 	_hangs[1].volume_db = -30.0
 	await get_tree().create_timer(3.4, false).timeout
+	await _veszekszenek()
 	Beall.hang("kattan", -14.0, 0.8)      # apu felhangosítja
 	_fal = 9.0
 	await get_tree().create_timer(2.2, false).timeout
@@ -333,6 +344,109 @@ func _kimondja() -> void:
 	Beall.hang("koppan", -8.0, 0.8)
 	await get_tree().create_timer(1.6, false).timeout
 	_volt["kesz"] = true
+
+# Apu lehalkítja a tévét. Senki nem kiabál, mégis összevesznek; nagyi vet véget neki, lentről.
+func _veszekszenek() -> void:
+	Beall.hang("kattan", -12.0, 0.7)
+	_fal = -40.0
+	await var_(1.6)
+	await _szolal("anyu", "ht_k1", 1.3)
+	var m: Array = await Mondat.fut(self, _ulo, [["ht_h1", ["ht_h1a", "ht_h1b"]], ["ht_h2", ["ht_h2a", "ht_h2b"]]], 20.0)
+	if m.size() == 2:
+		await _mondta(m)
+	await _szolal("anyu" if m.size() == 2 and m[0] == "ht_h2" else "apu_", "ht_k2" if m.size() == 2 and m[0] == "ht_h2" else "ht_k3", 1.5)
+	await _szolal("anyu", "ht_k4", 1.6)
+	m = await Mondat.fut(self, _ulo, [["ht_j1", ["ht_j1a", "ht_j1b"]], ["ht_j2", ["ht_j2a", "ht_j2b"]]], 20.0)
+	if m.size() == 2:
+		await _mondta(m)
+		await _szolal("apu_", "ht_k5", 1.3)
+	else:
+		await _szolal("apu_", "ht_k6", 1.3)
+	for i in 2:      # lent a járókeret koppan a padlón
+		Beall.hang("koppan", -8.0, 0.55)
+		await var_(0.35)
+	if is_instance_valid(_nagyi):
+		await mond(_nagyi, "ht_k7", {"auto": 1.6})
+	await var_(1.2)
+
+# --- ki az udvarra, a kutyához ---
+var _kramp := 0.0            # simogatják
+var _kinn := false
+func _udvarra() -> void:
+	_szabad = false
+	sugo("")
+	await setal_haz(84.0)
+	await _at(Vector2(46, 266 if _ev == 1 else 262))
+	_kinn = true
+	var x := 43.0
+	if _ev < 2 and Beall.allat:
+		x = 45.0
+	await setal(_bl, x, 30)
+	_bl.flip_h = true
+	if _ev < 2 and Beall.allat:
+		await _simit()
+		sugo("sug_kutya")
+	_bem = ""
+	while _bem != "be":
+		_bem = ""
+		await get_tree().process_frame
+		if Input.get_axis("balra", "jobbra") > 0.4 or Input.is_action_just_pressed("fel") or Input.is_action_just_pressed("vissza"):
+			break
+		if _bem == "simit" and _ev < 2 and Beall.allat:
+			await _simit()
+	_kinn = false
+	sugo("")
+	_bl.flip_h = false
+	await _at(Vector2(84, 256))
+	_s = _itt(0, 84)
+	_szabad = true
+	sugo("sug_haz")
+
+func setal_haz(x: float) -> void:
+	if absf(_bl.position.x - x) > 2.0 and _emelet() == 0:
+		await setal(_bl, x, 50)
+
+func _simit() -> void:
+	_guggol = true
+	_fejet_le(_bl, 2)
+	_bl.play("nyul")
+	await var_(0.5)
+	_kramp = 2.2
+	Beall.hang("kutya_nyusz", -20.0 if _ev == 0 else -26.0, 1.0 if _ev == 0 else 0.72)
+	await var_(2.0 if _ev == 0 else 3.0)
+	allj(_bl)
+	_guggol = false
+
+var _bem := ""
+func _unhandled_input(e: InputEvent) -> void:
+	if _kinn:
+		if e.is_action_pressed("ok"):
+			_bem = "simit"
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			_bem = "simit" if vilag(e.position).x < 52.0 else "be"
+		return
+	super._unhandled_input(e)
+
+# 37 éves látogatás: fekszik, őszül, lassan szuszog; az oldalán kinyírt folt. Már csak a szemét és a farkát mozdítja.
+var _krampkep: Texture2D = load("res://art/haz/haz_krampusz.png")
+func _krampusz(r: Rajz) -> void:
+	var jon := _bl != null and _bl.position.x < 60.0 and _bl.position.y > 250.0
+	var x := 24.0
+	var y := 268.0
+	var k := 0
+	if _ev == 0:
+		k = 1 if _kramp > 0.4 or fposmod(_t, 3.7) < 0.12 else 0
+		y -= 1.0 if fposmod(_t, 0.4 if _kramp > 0.0 else 2.6) < 0.2 else 0.0
+	else:
+		k = 2 if (jon and _kramp <= 0.0 and fposmod(_t, 5.0) > 0.5) else 3
+	var bal: bool = _bl != null and _bl.position.x < x
+	var cs := (sin(_t * 17.0) if _ev == 0 else sin(_t * 5.0)) if _kramp > 0.0 or (jon and _ev == 0) else 0.0
+	r.p(x - 13, y - (6 if _ev == 0 else 3) + roundf(cs * (2.0 if _ev == 0 else 1.0)), 3, 2, Color("26222e"))
+	r.draw_set_transform(Vector2(x, y).round(), 0.0, Vector2(-1 if bal else 1, 1))
+	r.draw_texture_rect_region(_krampkep, Rect2(-12, -24, 24, 24), Rect2(k * 24, 0, 24, 24))
+	if _ev == 1 and fposmod(_t, 4.4) < 1.6:      # nehezen vesz levegőt
+		r.p(-6, -9, 6, 1, Color("38333f"))
+	r.draw_set_transform(Vector2.ZERO)
 
 func _mondta(m: Array) -> void:
 	await mond_szoveg(_ulo, Mondat.szoveg(m), {"auto": 1.2})
@@ -418,8 +532,10 @@ func _hozza() -> void:
 func _process(dt: float) -> void:
 	super._process(dt)
 	_terr_jar(dt)
+	_kramp = maxf(0.0, _kramp - dt)
 	if _terr:
 		_teve_ele(_terr)
+		_fejet_le(_terr)
 	if _ev > 0:
 		_izzo = maxf(0.0, _izzo - dt)
 		var jo := _izzo > 0.8 or (_izzo > 0.0 and fposmod(_izzo * 9.0, 1.0) < 0.5)
@@ -452,7 +568,7 @@ func _kacat_rajz(r: Rajz) -> void:
 		_halmok(r, 4 if _ev == 2 else 3)      # a cirmos, Gömbi, Argosz, a végén Krampusz
 	# Krampusz, aztán Dorka
 	if _ev < 2 and Beall.allat:
-		_holmi(r, 16, 24, 268.0 - (1.0 if fposmod(_t, 2.6) < 0.25 else 0.0), _bl != null and _bl.position.x < 24.0)
+		_krampusz(r)
 	_ajto_rajz(r)
 	if _kep > 0.0:      # félrecsúszott kép
 		r.draw_texture_rect_region(_haz.texture, Rect2(98, 136, 22, 15), Rect2(578, 152, 22, 15))

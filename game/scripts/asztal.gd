@@ -22,6 +22,7 @@ var _nezte := 0              # hányszor próbálta a saját asztalát
 var _szatyor := Vector2(-99, -99)      # ha letette
 var _baba := Vector2(-99, -99)
 var _szek := false
+var _udv := false             # a D asztal képernyője már a babát köszönti
 var _bogre := false
 var _banan := true
 var _fulkes := 0
@@ -74,6 +75,7 @@ func _menet() -> void:
 		bluem.position = Vector2(728, TALP)
 		kamera.reset_smoothing()
 		_szek = true
+		_udv = true
 		_bogre = true
 		_szabad_db = 0
 		_szatyor = Vector2(716, TALP)
@@ -165,10 +167,15 @@ func _kiultet() -> void:
 	await var_(1.0)
 	allj(bluem)
 	elenged()
-	await var_(1.2)
+	await var_(1.0)
+	# a rendszer a babát veszi föl: a képernyő fölébred és köszönti, a kijelző átvált, és szék is jár hozzá
+	_udv = true
+	Beall.hang("kattan", -14.0, 1.2)
+	await var_(0.9)
 	_szabad_db = 0
-	Beall.hang("ding", -12.0, 1.7)
-	await var_(1.6)
+	bluem.flip_h = true
+	await _app("as_e1")
+	await _app("as_e2")
 	await _gondnok()
 	await _vezeto()
 	await _leul()
@@ -182,14 +189,22 @@ func _gondnok() -> void:
 	_gond.z_index = 2
 	_kocsi = true
 	setal(bluem, 728, 30)      # félreáll
-	await setal(_gond, 668, 52)
+	await setal(_gond, 672, 52)
 	bluem.flip_h = true
-	await mond(_gond, "as_g1", {"auto": 1.4})
+	await mond(_gond, "as_g1", {"auto": 1.6})
 	_szek = true
 	Beall.hang("dobban", -14.0, 1.1)
 	await var_(0.9)
-	await mond(_gond, "as_g2", {"auto": 1.4})
-	await var_(1.0)
+	await setal(bluem, 702, 26)      # ő ülne le
+	bluem.play("nyul")
+	await var_(0.8)
+	_gond.flip_h = false
+	await mond(_gond, "as_g2", {"auto": 1.6})
+	allj(bluem)
+	await setal(bluem, 728, 22)
+	bluem.flip_h = true
+	_gond.flip_h = true
+	await var_(0.5)
 	_gond.play("nyul")
 	await var_(0.7)
 	_baba = Vector2(633, 201)
@@ -226,7 +241,10 @@ func _vezeto() -> void:
 	Beall.hang("koppan", -14.0, 1.3)
 	await var_(0.5)
 	allj(v)
+	await setal(v, 612, 30)      # most néz először Bluemre
+	await var_(0.5)
 	await mond(v, "as_v3", {"auto": 1.8})
+	await var_(0.7)
 	_el(v, 440.0)
 
 # Bluemnek a szatyor marad
@@ -364,6 +382,17 @@ func _hatul_rajz(r: Rajz) -> void:
 	for i in 3:
 		r.p(748 + i * 5, 84 + i * 16, 2, 26, Color(0.8, 0.95, 0.95, 0.14))
 	r.p(764, 72, 1, 140, Color("26222e"))
+	# az asztalok betűje a képernyők tetején
+	for i in 4:
+		var x := 240.0 + i * 140.0
+		r.p(x - 6, 135, 13, 13, Color("26222e"))
+		r.p(x - 5, 136, 11, 11, Color("e08a2a") if i == 3 else Color("ece6da"))
+		Iras.rajzol(r, "ABCD"[i], Vector2(roundf(x + 0.5 - Iras.szeles("ABCD"[i]) / 2.0), 136), Color("22283e"))
+	if _udv:
+		r.p(646, 150, 28, 18, Color("ece6da"))
+		r.p(646, 150, 28, 3, Color("e08a2a"))
+		var u := Beall.t("as_udv")
+		Iras.rajzol(r, u, Vector2(roundf(660 - Iras.szeles(u) / 2.0), 154), Color("22283e"))
 
 func _kozep_rajz(r: Rajz) -> void:
 	_dolog(r, 0, 218, 218)
@@ -422,6 +451,7 @@ func _ui_rajz(r: Rajz) -> void:
 	r.p(150, 26, 180, 12, Color("e08a2a"))
 	Iras.rajzol(r, "Bleibe", Vector2(156, 26), Color("22283e"))
 	var s := Beall.t("as_kosz" if _felelt else "as_k")
+	r.draw_texture_rect_region(_babatex, Rect2(308, 24, 14, 12), Rect2(56, 0, 14, 12))      # akit kérdeznek
 	if _felelt:
 		var sor := s.split("! ")
 		for i in sor.size():

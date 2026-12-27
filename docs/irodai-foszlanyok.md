@@ -386,7 +386,7 @@ Angolul:
 - Férfi: Meg az a kérdés, a végén. Amikor már mindenki menne.
 - Nő: Csak egy gyors kérdés.
 - Férfi: És fölteszi a kezét. Kamerába. Integet, hogy lássák.
-- Nő: Én ilyenkor annyira... szégyellem magam helyette.
+- Nő: Nekem ilyenkor szekunder szégyenem van. (új szöveg, a felvétel még a régi)
 - Férfi: Én lehalkítom. De mosolygok.
 - Nő: Mondtam is neki, hogy nagyon jó kérdés volt, Zsolti.
 - Férfi: És mi volt a kérdés?
@@ -403,7 +403,7 @@ Angolul:
 - Férfi: And then the question, at the end. When everybody's trying to leave.
 - Nő: Just one quick question.
 - Férfi: And he puts his hand up. On camera. Waves it, so they'll see him.
-- Nő: I get so... embarrassed for him.
+- Nő: I get second-hand embarrassment every time. (új szöveg, a felvétel még a régi)
 - Férfi: I turn the sound down. But I smile.
 - Nő: I did tell him, that was a very good question, Zsolti.
 - Férfi: What was the question?
@@ -413,7 +413,7 @@ Angolul:
 
 ## Hova jöhetnek még ilyen emberek Magyarországon (ötletek, Virág dönt)
 - Pláza: egy házaspár ajándékot választ a sógornőnek, lehetőleg olyat, amiből ért.
-- A pesti ház lépcsőháza: a közös költségről és arról, ki hogy köszön.
+- A pesti ház lépcsőháza: KÉSZ, lásd lent.
 - Óvoda előtt, 1988: két anyuka a kapunál, a másik gyerek uzsonnájáról.
 - Táncóra: anyukák a padon, valaki más lányának a lábáról.
 
@@ -472,3 +472,65 @@ Angolul:
 - Zöld kabátos: The match is on.
 - Idős néni: There was a match on yesterday, too.
 - Zöld kabátos: Well, at least there's somebody to call.
+
+## Lépcsőház: a két szomszéd (`lepcso.txt`), KÉSZ
+- Néni: Köszönt neked ma a harmadikos fiú?
+- Bácsi: Köszönt. Csak nem hallottam.
+- Néni: Na, hát ez az. Mondtam is neki, hogy kisfiam, ebben a házban hangosan köszönünk.
+- Bácsi: És?
+- Néni: Bocsánatot kért.
+- Bácsi: Halkan?
+- Néni: Halkan.
+- Bácsi: Pedig a közös költséget fizeti.
+- Néni: Elsején. Minden hónapban elsején. Hát ki csinál ilyet?
+- Bácsi: Van miből.
+- Néni: Persze, hogy van. Egyedül van, mire költene.
+- Bácsi: A villanyt is ő cserélte ki a kapualjban.
+- Néni: De ki kérte rá?
+- Bácsi: Senki.
+- Néni: Na látod. Így akarja, hogy szeressék.
+- Bácsi: Szegény.
+- Néni: Én nem mondom, hogy rossz ember. Csak olyan... csöndes.
+- Bácsi: A vizedet is fölhozta a múltkor, nem?
+- Néni: Föl. Letette az ajtó elé, és elment. Be se csöngetett!
+- Bácsi: Biztos nem akart zavarni.
+- Néni: Hát de engem az zavar.
+- Bácsi: És ezért írtad ki azt a papírt?
+- Néni: Név nélkül. Nem akarom én megbántani. Rajzoltam rá egy mosolygósat is.
+- Bácsi: Az kedves.
+- Néni: Hadd gondolkozzon el rajta egy kicsit.
+- Bácsi: Te, a tartozóknál meg a te neved van kint.
+- Néni: Az nem tartozás. Azt megbeszéltem.
+- Bácsi: Kivel?
+- Néni: Hát én vezetem a listát.
+
+Angolul (`lepcso_en.txt`):
+- Néni: Did the boy from the third floor say hello to you today?
+- Bácsi: He did. I just didn't hear it.
+- Néni: There you go. I told him, sweetheart, in this building we say it out loud.
+- Bácsi: And?
+- Néni: He said sorry.
+- Bácsi: Quietly?
+- Néni: Quietly.
+- Bácsi: He does pay his fees, though.
+- Néni: On the first. Every month, on the first. I mean, who does that?
+- Bácsi: He's got the money.
+- Néni: Well, of course he does. He's on his own, what would he spend it on?
+- Bácsi: He changed the light bulb in the entryway, too.
+- Néni: But who asked him to?
+- Bácsi: Nobody.
+- Néni: See? That's how he gets people to like him.
+- Bácsi: Poor kid.
+- Néni: I'm not saying he's a bad person. He's just so... quiet.
+- Bácsi: Didn't he carry your water up the other day?
+- Néni: He did. Left it at my door and walked off. Didn't even ring!
+- Bácsi: He probably didn't want to bother you.
+- Néni: Well, that's what bothers me.
+- Bácsi: Is that why you put that note up?
+- Néni: No name on it. I don't want to hurt his feelings. I even drew a little smiley face.
+- Bácsi: That's nice.
+- Néni: Let him think about it for a while.
+- Bácsi: You know it's your name on the list of who owes, right?
+- Néni: I don't owe anything. That's been discussed.
+- Bácsi: With who?
+- Néni: Well, I keep the list.

@@ -6,8 +6,9 @@ extends Node
 const BESZED := ["sz_n_i1", "sz_n_i0", "sz_n_i2", "sz_n_i3", "sz_n_i4", "sz_n_i5", "sz_n_i6", "sz_n_h1", "sz_n_h2", "sz_n_h3", "sz_n_h4", "sz_n_h5", "sz_n_h6", "sz_n_h7", "sz_n_h8", "sz_n_h9", "sz_n_g1b", "sz_n_u1", "sz_n_u2", "sz_n_u3", "sz_n_u4", "sz_n_u5", "sz_n_w1", "sz_n_w2", "sz_n_g1", "sz_n_g2", "sz_n_g3", "sz_n_a0", "sz_n_a5", "sz_n_a1", "sz_n_a2", "sz_n_a3", "sz_n_r0", "sz_n_r1", "sz_n_r2", "sz_n_r3", "sz_n_r4", "sz_n_a0_en", "sz_n_a5_en", "sz_n_a1_en", "sz_n_a2_en", "sz_n_a3_en", "sz_n_r0_en", "sz_n_r1_en", "sz_n_r2_en", "sz_n_r3_en", "sz_n_r4_en", "sz_f_a1", "sz_f_a1b", "sz_f_hivas", "sz_f_a2", "sz_f_a3", "sz_f_a3b", "sz_f_a3c", "sz_f_a4", "sz_f_a5", "sz_f_o1", "sz_f_o2", "sz_f_o3", "flida_penz1", "flida_penz2", "flida_nok", "kn_17", "kn_18", "kn_19", "kn_20", "kn_21", "kn_22",
 	"sz_d_1", "sz_d_2", "sz_d_3", "sz_d_4", "sz_d_5", "sz_d_6", "sz_d_7", "sz_d_8", "sz_d_9", "sz_d_10", "sz_d_11",
 	"sz_d_h1", "sz_d_h1b", "sz_d_h2", "sz_d_h2b", "sz_d_h3", "sz_d_h3b", "sz_d_h4"]      # tools/iroda_hang.py
-const FOSZLANY := ["duo_hu", "duo_en", "alfredo_hu", "alfredo_en", "lift_hu", "lift_en", "koltozes_hu", "koltozes_en", "folyoso_hu", "folyoso_en", "tinder_hu", "tinder_en", "csillam", "lap_hu", "lap_en", "taps_hu", "taps_en", "vonat_hu", "vonat_en"]      # hallott beszélgetések, egy-egy fájlban
+const FOSZLANY := ["duo_hu", "duo_en", "alfredo_hu", "alfredo_en", "lift_hu", "lift_en", "koltozes_hu", "koltozes_en", "folyoso_hu", "folyoso_en", "tinder_hu", "tinder_en", "csillam", "lap_hu", "lap_en", "taps_hu", "taps_en", "vonat_hu", "vonat_en", "lepcso_hu", "lepcso_en", "lepcso_fal_hu", "lepcso_fal_en"]      # hallott beszélgetések, egy-egy fájlban
 signal valtozott
+var lepcso_hol := -1.0      # hol tartanak a szomszédok, amikor Bluem becsukja az ajtót (lepcsohaz.gd → lakas.gd)
 signal eszkoz            # billentyűről kontrollerre váltott, vagy vissza
 
 const FAJL := "user://beallitasok.cfg"
@@ -38,7 +39,7 @@ func _ready() -> void:
 	_akciok()
 	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
-	for n in ["betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "agyrugo", "eroter", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj"] + BESZED:
+	for n in ["betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "agyrugo", "babak", "eroter", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj"] + BESZED:
 		_hangok[n] = load("res://hang/%s.wav" % n)
 	for n in FOSZLANY:
 		_hangok[n] = load("res://hang/%s.ogg" % n)

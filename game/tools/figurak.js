@@ -81,6 +81,10 @@ ALAK.kollega_nagy = { ...ALAK.kollega, nagy: 1, mag: .99 };      // a kantinban,
 ALAK.kollega_ul = { ...ALAK.kollega, ul: 1 };
 ALAK.gondnok = { haj: 'fiu', h: SZURKE, k: R('lsky', 0, 1, 2, 3), n: R('lsky', 0, 0, 1, 2), c: R('csizma', 0, 1, 2), v: 13.6, d: 12.8, c_: 12.4, has: 2.4, alja: 38, bajusz: 1, gorny: 2 };
 ALAK.vezeto = { haj: 'bob', h: BARNA, k: R('kod', 0, 1, 2, 4), n: R('belso', 0, 0, 1, 2), c: R('kruha', 0, 1, 2), v: 11.4, d: 9, c_: 11.6, alja: 37, t: .94, mag: 1.01 };
+// a pesti ház szomszédai (scripts/lepcsohaz.gd): otthonkás néni, mellényes bácsi, és a csöndes fiú a harmadikról
+ALAK.szomszed_a = { haj: 'konty', h: SZURKE, k: R('rozsa', 0, 1, 2, 3), n: [SOT, ...R('kbor', 0, 1, 2)], c: R('kruha', 0, 1, 2), v: 13, d: 13.6, c_: 14.6, alja: 20, bo: 1.4, gomb: 1, gorny: 3, has: 1.6, mag: .93, rogy: 1 };
+ALAK.szomszed_b = { haj: 'fiu', h: SZURKE, k: R('sovany', 1, 2, 3, 4), n: R('osz', 0, 0, 1, 2), c: R('ules', 0, 1, 2), v: 13.6, d: 13, c_: 12.8, has: 3, alja: 37, gomb: 1, bajusz: 1, gorny: 3.4, mag: .98 };
+ALAK.szomszed_fiu = { haj: 'bozont', h: BARNA, k: R('adzs', 0, 1, 2, 3), n: FN, c: R('kod', 0, 2, 4), v: 12.4, d: 10.2, c_: 11.2, alja: 36, cipzar: 1, gorny: 3.2, mag: 1.01 };
 // a vonatút (scripts/vonat.gd) és Terrence, aki Bluem 31 éves korától vele jön
 ALAK.bluem_26 = { ...ALAK.bluem_felnott, h: ['3a1c1c', '5a2622', '783326', '92442e'], k: R('bkabat', 0, 1, 2, 3) };
 ALAK.bluem_26_ul = { ...ALAK.bluem_26, ul: 1 };
@@ -106,7 +110,7 @@ function kep(A, F) {
                 : { all: 71.4, sh: 66.5, der: 53, hip: 43.4, th: 19.6, sha: 19.4, st: 14.4, up: 13.6, fo: 11.6, kez: 4.6, boka: 4.4 };
   if (A.keret) m.st *= .45;       // tipegő lépések: egy kör 14,4 képpont
   if (D) { m.up *= 1 + .22 * D; m.fo *= 1 + .3 * D; }
-  const by = A.ul ? 0 : walk ? -.7 + 1.1 * Math.cos(4 * PI * (p - .3)) * (kid ? .7 : 1) : (F == 17 ? -.8 : 0) - (A.rogy || 0) - (kid || A.dem || A.rogy ? 0 : .7);      // állva a térd nincs kifeszítve
+  const by = -(A.gugg || 0) + (A.ul ? 0 : walk ? -.7 + 1.1 * Math.cos(4 * PI * (p - .3)) * (kid ? .7 : 1) : (F == 17 ? -.8 : 0) - (A.rogy || 0) - (kid || A.dem || A.rogy ? 0 : .7));      // állva a térd nincs kifeszítve
   // a hajlott hát a csípőtől fölfelé előre viszi a testet
   const g = (A.gorny || 0) * (kid ? .6 : 1) + (walk ? .8 : 0), dol = h => { const q = Math.max(0, h - m.hip) / (m.all - m.hip); return g * Math.pow(q, 1.5); };
   const hipY = A.ul ? 27 : 0, SX = A.ul ? -4 : 0;                       // ülve a csípő lejjebb és hátrébb van
@@ -201,7 +205,7 @@ function kep(A, F) {
   const lend = (A.lepes || 1) * .4, sw = walk ? -Math.cos(2 * PI * (p - .02)) * lend : 0;
   let po = null, pf = null;
   if (!walk && !A.ul) { po = [-.05, .08]; pf = [0, .1]; }
-  if (F >= 18 && F < 24 && !A.ul && !A.dem) { const r = [.12, .4, .72, .95, 1, 1][F - 18]; po = [mix(-.05, 1.05, r), mix(.08, 1.45, r)]; }
+  if (F >= 18 && F < 24 && !A.ul && !A.dem) { const r = [.12, .4, .72, .95, 1, 1][F - 18]; po = A.lenyul ? [mix(-.05, .36, r), mix(.08, .5, r)] : [mix(-.05, 1.05, r), mix(.08, 1.45, r)]; }      // lenyúl: a kutyához
   if (F >= 24 && !A.dem) { const t = (F - 24) / 4 * 2 * PI; po = [.42 + .07 * Math.sin(t), 1.28 + .16 * Math.cos(t)]; pf = [.3 - .06 * Math.sin(t), 1.2 - .12 * Math.cos(t)]; }
   if (A.ul) { pf = [.4, 1.5]; po = (A.int ? [[2.3, 2.75], [2.35, 3.05], [2.3, 3.35]] : [[.35, 1.45], [.5, 2.05], [.75, 2.75]])[F]; }
   if (A.telefon && F < 18) po = [.5, 2.75];      // a fülén a telefon
@@ -303,5 +307,11 @@ function kep(A, F) {
 }
 // a nyaraló ágyának szélén ülve (scripts/nyaralo.gd)
 for (const n of ['bluem_nyar', 'bluem_polo']) ALAK[n + '_ul'] = { ...ALAK[n + '_nagy'], ul: 1, gatya: ALAK[n + '_nagy'].k.slice(-3) };      // ülve a ruha a combon térdig fekszik
+// a padláson, a ferde tető alatt lehúzza a fejét, a szélénél már guggolva jár (scripts/haz.gd)
+for (const n of ['bluem_ovis', 'bluem_kamasz', 'bluem_30', 'bluem_37', 'bluem_felnott', 'terrence']) {
+  const kid = ALAK[n].kid, g = ALAK[n].gorny || 0;
+  if (!kid) ALAK[n + '_g1'] = { ...ALAK[n], gugg: 8, gorny: g + 9 };
+  ALAK[n + '_g2'] = { ...ALAK[n], maszik: 0, lenyul: !kid, gugg: kid ? 5 : n == 'bluem_kamasz' ? 17 : 18, gorny: g + (kid ? 6 : n == 'bluem_kamasz' ? 14 : 17) };
+}
 const ki = {}; for (const n in ALAK) ki[n] = Array.from({ length: ALAK[n].orias ? 72 : ALAK[n].ul ? 3 : n === 'bluem_ovis' ? 34 : n === 'anyu_nagy' || ALAK[n].dem ? 28 : 24 }, (_, F) => kep(ALAK[n], F));
 require('fs').writeFileSync(process.argv[2], JSON.stringify(ki));

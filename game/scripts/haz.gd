@@ -167,6 +167,9 @@ func _itt(szint: int, x: float) -> float:
 func _vegig() -> float:
 	return _itt(2, UT[-1].x)
 
+func _meddig() -> float:      # a tető legszéle alá felnőtt már guggolva sem fér be
+	return _vegig() - (12.0 if _bl and _bl.get_meta("mag") > 50 else 0.0)
+
 func _emelet() -> int:
 	var y: float = _hol(_s)[0].y
 	return 0 if y > 222.0 else 1 if y > 153.0 else 2
@@ -175,7 +178,7 @@ func _kozel(v: Vector2) -> float:      # az út kattintáshoz legközelebbi pont
 	var jo := 0.0
 	var d := 1e9
 	var s := 0.0
-	while s <= _vegig():
+	while s <= _meddig():
 		var p: Vector2 = _hol(s)[0] - Vector2(0, 20)
 		var q := Vector2(p.x - v.x, (p.y - v.y) * 1.6).length()
 		if q < d:
@@ -196,6 +199,7 @@ func _process(dt: float) -> void:
 	super._process(dt)
 	_t += dt
 	_teve(dt)
+	_babahang(dt)
 	_antenna(dt)
 	_mozog(dt)
 	_nevet = maxf(0.0, _nevet - dt)
@@ -221,6 +225,7 @@ func _process(dt: float) -> void:
 		_gurul(d, dt)
 	if _bl:
 		_teve_ele(_bl)
+		_fejet_le(_bl, 2 if _guggol else -1)
 	_feny.set_shader_parameter("szint", _szint)
 	_feny.set_shader_parameter("alak", Vector2(385, 96) if _resz == 3 else _bl.position - Vector2(0, 22) if _bl and _bl.visible else _ulo.position - Vector2(0, 22) if _ulo else Vector2(-99, -99))
 	_feny.set_shader_parameter("hold", 1.0 if _resz == 1 else 0.0)
@@ -287,7 +292,7 @@ func _mozog(dt: float) -> void:
 		if _bl.animation == "walk":
 			allj(_bl)
 		return
-	var uj := clampf(_s + _seb_ * dt, 0.0, _vegig())
+	var uj := clampf(_s + _seb_ * dt, 0.0, maxf(_s, _meddig()))
 	if _celpontja >= 0.0 and signf(_celpontja - uj) != ir:
 		uj = _celpontja
 	if uj == _s:
@@ -350,7 +355,50 @@ func _csinal(d: Dictionary) -> void:
 	allj(_bl)
 	d.fn.call()
 
+# a ferde tető alatt lehúzza a fejét, a szélénél guggolva jár (Virág, 2026-12-27)
+func _fejet_le(f: AnimatedSprite2D, kell := -1) -> void:
+	if not f.has_meta("gugg"):
+		var a := f.sprite_frames.resource_path.trim_suffix(".tres")
+		var g := [f.sprite_frames]
+		for v in ["_g1", "_g2"]:
+			if ResourceLoader.exists(a + v + ".tres"):
+				g.append(load(a + v + ".tres"))
+		f.set_meta("gugg", g)
+	var l: Array = f.get_meta("gugg")
+	var n := maxi(kell, 0)
+	if kell < 0 and f.position.y < 186.0:
+		var x := f.position.x
+		var hely_ := f.position.y - maxf(77.0 - 0.44 * (x - 118.0), 69.0 + 0.43 * (x - 336.0)) - float(f.get_meta("mag"))
+		n = 0 if hely_ >= 1.0 else 1 if hely_ >= -7.0 else 2
+	n = mini(n, l.size() - 1)
+	if f.sprite_frames == l[n]:
+		return
+	var an := f.animation
+	var kep := f.frame
+	var allt := not f.is_playing()
+	f.sprite_frames = l[n]
+	f.play(an)
+	f.frame = kep
+	if allt:
+		f.pause()
+
+# a babák közelében: minél többen vannak, annál jobban hallani
+var _bhang: AudioStreamPlayer
+func _babahang(dt: float) -> void:
+	var ero := 0.0
+	var hol := _bl.position if _bl and _bl.visible else _ulo.position if _ulo else Vector2(-999, 0)
+	for b in _babak:
+		ero += exp(-Vector2(b.p.x - hol.x, (b.p.y - hol.y) * 1.5).length() / 42.0)
+	ero = clampf(ero / 8.0, 0.0, 1.0)
+	if _bhang == null:
+		if ero < 0.02:
+			return
+		_bhang = Beall.hurok(self, "babak")
+	_bhang.volume_db = lerpf(_bhang.volume_db, -11.0 + linear_to_db(maxf(ero, 0.002)), minf(1.0, dt * 2.0))
+
 # --- tévé, hang, fény ---
+var _guggol := false         # épp a kutyához hajol
+var _szolo := -1             # egyszerre csak az egyik készülék szól: a másik előbb elhallgat (Virág, 2026-12-27)
 func _tiszta(szint: int) -> float:
 	if _resz > 1:
 		return 1.0
@@ -361,6 +409,11 @@ func _kozep() -> float:
 
 func _teve(dt: float) -> void:
 	var em := _emelet() if _bl else 1
+	var kell := em if em < 2 else 0 if _tvzaj[0] < _tvzaj[1] - 0.2 else 1
+	if _tvbe[kell] < 0.05:
+		kell = 1 - kell
+	if _szolo < 0 or (_szolo != kell and maxf(_hangs[_szolo].volume_db, _hos[_szolo].volume_db) < -46.0):
+		_szolo = kell
 	for i in 2:
 		_tvzaj[i] = move_toward(_tvzaj[i], 1.0 - _tiszta(i), dt * 3.0)
 		var sor: Array = LENT if i == 0 else FENT[int(_t / 9.0) % 2]
@@ -378,6 +431,8 @@ func _teve(dt: float) -> void:
 		var szin: Color = Color(0.5, 0.55, 0.62) if _tvzaj[i] > 0.6 or (i == 0 and _resz != 2 and _kozep() < 0.3) else Color(0.42, 0.46, 0.7)
 		_feny.set_shader_parameter("teve%d" % i, szin * v * _tvbe[i])
 		var alap := (-13.0 if em == i else -24.0 if absi(em - i) == 1 else -31.0) + _fal
+		if i != _szolo or _szolo != kell:
+			alap = -70.0
 		_hangs[i].volume_db = lerpf(_hangs[i].volume_db, alap + linear_to_db(maxf(0.001, (1.0 - _tvzaj[i]) * _tvbe[i])), minf(1.0, dt * 6.0))
 		_hos[i].volume_db = lerpf(_hos[i].volume_db, alap - 6.0 + linear_to_db(maxf(0.001, _tvzaj[i] * _tvbe[i])), minf(1.0, dt * 6.0))
 

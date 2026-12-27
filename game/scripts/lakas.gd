@@ -62,6 +62,7 @@ func _ready() -> void:
 	fenyforras([[Vector2(248, 90), 230.0, Color(1.0, 0.85, 0.6, 0.6)], [Vector2(345, 160), 120.0, Color(1.0, 0.8, 0.5, 0.5)], [Vector2(50, 185), 110.0, Color(1.0, 0.8, 0.5, 0.5)]])
 	legkor({"feny": Vector2(248, 110), "sugar": Vector2(330, 190), "sotet": 0.35, "por": 0.15}, 480.0)
 	Beall.hatterhang("eso", -26.0)
+	_ajton_at()
 	_teri = _ulo("terrence", 178, 235, false)
 	if este:
 		_dob[0].x = 380.0
@@ -97,6 +98,20 @@ func _keszlet() -> void:
 func _letesz(i: int) -> void:
 	var h: Array = HELY[mini(_dob.size(), HELY.size() - 1)]
 	_dob.append({"i": i, "x": h[0], "y": h[1], "sz": h[2], "nyit": este and _dob.is_empty(), "k": [1, 0, 3, 2, 3, 1, 1, 0][mini(_dob.size(), 7)]})
+
+# a két szomszéd az ajtón át: tovább beszélnek, tompán, az ajtónál hallani a legjobban
+func _ajton_at() -> void:
+	if Beall.lepcso_hol < 0.0:
+		return
+	var p := Beall.szol(self, "lepcso_fal_" + Beall.nyelv, -30.0)
+	p.seek(Beall.lepcso_hol)
+	Beall.lepcso_hol = -1.0
+	while is_instance_valid(p) and p.playing:
+		await get_tree().process_frame
+		if not is_instance_valid(p):
+			return
+		var x := bluem.position.x if bluem else 311.0
+		p.volume_db = lerpf(-7.0, -17.0, clampf(absf(x - 311.0) / 220.0, 0.0, 1.0)) - (6.0 if _szint > 0 else 0.0) - (14.0 if _zuhany else 0.0)
 
 func _ulo(nev: String, x: float, talp: float, bal: bool) -> Sprite2D:
 	var s := Sprite2D.new()
@@ -427,6 +442,8 @@ func _kanape() -> void:
 		Beall.hang("koppan", -20.0, 1.1)
 		await mond(_teri, "lk_t1", {"auto": 1.2})
 		_teri.frame = 0
+	var beszel := not _melo_volt
+	_melo_volt = true
 	var z: Vector2 = kamera.zoom
 	var h: Vector2 = kamera.position
 	var k := kovet
@@ -436,6 +453,8 @@ func _kanape() -> void:
 	tw.tween_property(kamera, "position", Vector2(190, 184), 5.0)
 	Beall.hatterhang("eso", -20.0)
 	await get_tree().create_timer(3.0, false).timeout
+	if beszel:
+		await _melo()
 	await var_nyomas()
 	tw.kill()
 	tw = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
@@ -446,6 +465,26 @@ func _kanape() -> void:
 	Beall.hatterhang("eso", -26.0)
 	_bl_ul.queue_free()
 	bluem.visible = true
+
+# Mindketten a saját munkájukról beszélnek. Bármit mond az egyik, a másik a sajátját folytatja (Virág, 2026-12-27).
+var _melo_volt := false
+static var _melo_este := 0
+func _melo() -> void:
+	var e := str(_melo_este % 3)
+	_melo_este += 1
+	await mond(_teri, "lm%s_t1" % e, {"auto": 1.4})
+	var m: Array = await Mondat.fut(self, _bl_ul, [["lm%s_a" % e, ["lm%s_a1" % e, "lm%s_a2" % e]], ["lm%s_b" % e, ["lm%s_b1" % e, "lm%s_b2" % e]]], 20.0)
+	if m.size() == 2:
+		await mond_szoveg(_bl_ul, Mondat.szoveg(m), {"auto": 1.3})
+	await get_tree().create_timer(0.7, false).timeout
+	_teri.frame = 1
+	await mond(_teri, "lm%s_t2" % e, {"auto": 1.4})
+	_teri.frame = 0
+	await mond(_bl_ul, "lm%s_v1" % e, {"auto": 1.3})
+	await get_tree().create_timer(1.8, false).timeout
+	await mond(_teri if e != "1" else _bl_ul, "lm%s_k1" % e, {"auto": 1.3})
+	await mond(_bl_ul if e != "1" else _teri, "lm%s_k2" % e, {"auto": 1.3})
+	await get_tree().create_timer(0.8, false).timeout
 
 func _lefekszik() -> void:
 	jatekos = null

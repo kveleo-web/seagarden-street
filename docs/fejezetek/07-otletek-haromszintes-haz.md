@@ -30,3 +30,5 @@ A játékban: a kész szobából Bluem egyenként lerakja a babákat az ágyról
 **Kérdés Virágnak:** kivel nézte lent, és mit csináltak közben; melyik szinten volt jobb lenni; nagyjából mikor készült el a padlásszint.
 
 **Hazajárás (Virág, 2026-12-26):** 30 éves koráig teljes hétvégék, utána egy nap, aztán egy-két óra; 31 éves korától Terrence-szel mennek. 26 évesen vonattal, telefonos térképpel. KÉSZ: `vonat.gd`, `telefon.gd`, `hazateres.gd`. Kitalált: a hívások, az utasok mondatai, a kettéváló vonat, a rendelhető dolgok és az áruk.
+
+**Virág, 2026-12-27, KÉSZ:** vita a „Terrence-szel élek.” után (a mondatok kitaláltak); kitérő válasz a „Nem alszol itt?” kérdésre; egyszerre egy műsor szól; guggolás a ferde tető alatt; Krampusz az udvaron, később betegen.
