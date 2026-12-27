@@ -5,6 +5,7 @@ import json, sys
 from PIL import Image
 adat = json.load(open(sys.argv[1])); hiba, csusz = [], {}
 for nev, kk in adat.items():
+    if nev.endswith('_oriasi'): continue      # tools/szorny_kozel.py
     nagy = nev.endswith('_nagy'); kid = 'ovis' in nev or nev == 'bluem_strand'
     m, sor, kor = (160, 150, 48 * 1.36) if nev.endswith('_arny') else (160, 150, 48 * 1.6) if nev.endswith('_kozel') else (96, 90, 32 if nev.startswith('bluem') else 48) if nagy else (48, 45, 64 / 3) if kid else (64, 60, 32)
     n = len(kk); ki = Image.new('RGBA', (m * n, m)); px = ki.load(); lab = []

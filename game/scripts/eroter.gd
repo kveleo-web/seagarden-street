@@ -25,6 +25,8 @@ func _ready() -> void:
 func _mennyi(f) -> float:
 	if not is_instance_valid(f) or not f.is_inside_tree() or not f.is_visible_in_tree():
 		return 0.0
+	if f.has_meta("szorny"):      # a jelenet mondja meg, mennyire szörny még
+		return f.get_meta("szorny")
 	if f is AnimatedSprite2D:
 		if not f.sprite_frames.resource_path.ends_with("_arny.tres"):
 			return 0.0      # már ember

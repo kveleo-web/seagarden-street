@@ -47,7 +47,7 @@
 - `docs/csaladi-dinamika-javaslat.md`: javaslat a családi dinamikához. `docs/kepi-irany.md`: a képi irány az egész játékhoz, Virág referenciái alapján. `game/shaders/ellenfeny.gdshader`: ellenfény a halasbódénál.
 - `game/art/fejezet1/konyha_lampa.png`: a konyha háttere, `konyha_elol.png`: a sötét előtér. `game/shaders/falarnyek.gdshader`: a falra vetülő árnyék.
 - `game/scripts/uborka.gd`: a tányér a konyhaasztalon. `game/scripts/tocsa.gd`: tócsák.
-- Az autó közelképei: `game/art/auto/papa_kozel.png`, `nagyi_kozel.png`, `nagyi_kez.png`, `hatar_arny.png` (Pixelwright, azonos vagy hasonló nevű sprite-ok).
+- Az autó közelképei: `game/art/auto/papa_kozel.png`, `nagyi_kozel.png`, `nagyi_kez.png`, `hatar_or_kozel.png` (Pixelwright, azonos vagy hasonló nevű sprite-ok), `hatar_arny.png` (régi, már nem használt). A közeli szarvas alak: `szorny_kozel.png` (`tools/figurak.js` + `tools/szorny_kozel.py`).
 - `game/scripts/szocetli.gd`: a boltban szerzett szavak papírcetlijei a kép tetején.
 - `game/scripts/fenykeve.gd`: ablakon beeső fénysávok és szálló por.
 - `game/scripts/neon.gd`: egy neoncégér derengése és tükröződése (jelenetenként legfeljebb egy).

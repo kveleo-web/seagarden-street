@@ -46,7 +46,7 @@ func _torol(p: Vector2, r: float) -> void:
 func _huz(a: Vector2, b: Vector2) -> void:
 	var n := maxi(1, int(a.distance_to(b)))
 	for i in n + 1:
-		_torol(a.lerp(b, float(i) / n).round(), 2.0)
+		_torol(a.lerp(b, float(i) / n).round(), 3.0)
 	rajzolt += a.distance_to(b)
 	_nyom = minf(1.0, _nyom + a.distance_to(b) * 0.09)
 	if randf() < a.distance_to(b) * 0.012:

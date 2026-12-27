@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Az autóablaknál közelről jön a szarvas alak, és az őrnek arca van
+- **Mit:** Előbb csak egy karom nyúl be az ablak széle mögül, aztán belép a nagy, szarvas, karmos alak, és mire a lámpa fölkattan, őr lett belőle. Ahol Bluem letörölte a párát, ott az őr színes arca látszik, a párán át csak az árnya. Közben is lehet rajzolni, az ujj nyoma vastagabb lett. Távozáskor oldalról is ugyanaz az arc.
+- **Miért:** Virág kérte: a mérete legyen a korábbi közeli, és ne csak ellenfényes árny legyen.
+- **Nyom:** `hatul.gd` (`_megallnak`, `_or_jar`), `shaders/para_mogott.gdshader`, `tools/figurak.js` (`or_arny_oriasi`), `tools/szorny_kozel.py` → `art/auto/szorny_kozel.png`, `art/auto/hatar_or_kozel.png` (Pixelwright, azonos néven), `eroter.gd` (`szorny` meta).
+- **Ellenőrzés:** böngészős képsor letörölt és párás ablakkal, végigjátszó próbák.
+
 ## 2026-12-27 – Erőtér a szörnyalakok körül; az ablaknál lépkedő szörny
 - **Mit:** Ha szörnyalak vagy démonná nőtt árnyék van a képen, alig hallható dübörgés és fülledt nyomás szól, a környezetben nagyon enyhe neonköd rezeg, és ritkán néhány képsor egy-két képponttal megcsúszik. Az alakkal együtt jön és múlik el, a feliratokhoz nem ér. A párás ablaknál rajzolás közben szarvas alak jön végig az út szélén, rendesen lépkedve, és az ablaknál megy össze őrré. Az ujj nyiszeg a vizes üvegen, amíg húzza.
 - **Miért:** Virág kérte; az őr eddig derékig látszó képként úszott be.
