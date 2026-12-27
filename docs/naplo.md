@@ -2,6 +2,26 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28: levelező, incidens-rejtvény, üresjáratok
+
+**Mit:** az otthoni gépen külön „Levelek” program van két fiókkal (Bluem, Apa). Apuéhoz be kell ütni a jelszót: 19840607, Bluem kitalált születésnapja. Az emlékeztető annyi: „kislányom”. A Grétának írt piszkozat (`greti.msg`) ide került. A számpárok a folyosói automatánál jönnek elő, összekeverve: 07 84 a gépen, 19 06 a hirdetőtáblán. Egy kolléga mosolyogva kimondja a többit (nyolcvannyolc, négyéves, Ikrek, nyári gyerek). Nem kötelező, a továbbjutást nem állítja meg. Rövidebb a várakozás a peronon, és az irodában az első üzenet alatt már lehet járni.
+
+**Miért:** Virág ötlete; a valódi dátuma nem kerül be sehova.
+
+**Nyom:** `szamok.gd`, `automata.gd`, `folyoso.gd`, `pc.gd` (`_posta`, `_fiok`), `vonat.gd`, `asztal.gd`, `szobam.gd`.
+
+**Ellenőrzés:** jó és rossz számmal is végigpróbálva, képen megnézve; a jelenetpróbák végigfutottak. A betöltés mindenhol 0,1 mp alatt van.
+
+## 2026-12-28: lendület, lift
+
+**Mit:** gyorsabb szövegkiírás, rövidebb jelenetváltás (kb. 2,2 mp helyett 1,2), gyorsabb séta (a szándékosan lassú marad), rövidebb szünetek; a nem felolvasott önjáró mondat továbbnyomható. Apu ablakai az X-re is bezárulnak. A liftben a sóhaj néma lett, és emeletenként csengés szól.
+
+**Miért:** Virág: „tedd lendületessé”, a sóhaj lihegésnek hallatszott, „mintha tényleg emeletről emeletre érnénk”.
+
+**Nyom:** `beall.gd` (`TEMPOK`), `jelenet.gd` (`var_`, `iranyit`, `setal`), `buborek.gd`, `jatek.gd`, `lift.gd` (`_szam`).
+
+**Ellenőrzés:** minden jelenet próbája végigfutott. Füllel nem hallgatta senki.
+
 ## 2026-12-28: apu postafiókja, egérke
 
 **Mit:** apu tortája helyett egérkét süt, az „ide ne írj” kimaradt. Új: `leveleim.exe`, jelszóval, benne három levél.
@@ -10,11 +30,11 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 
 **Nyom:** `pc.gd`, `_posta`; `docs/fejezetek/09-kathe-greta.md`.
 
-**Ellenőrzés:** a próba beírta a jelszót, megnyitotta mind a három levelet, képen megnézve magyarul; a `greti.doc` angolul is.
+**Ellenőrzés:** a próba beírta a jelszót, megnyitotta mind a három levelet, képen megnézve magyarul; a `greti.msg` angolul is.
 
 ## 2026-12-27: Käthe, Gréta, Terrence
 
-**Mit:** Käthe levele nagyi kekszesdobozában (`level_olvas.gd`, `tools/kathe_rajz.py`), apu `greti.doc`-ja, Terrence régi blogja (`tools/blog_rajz.py`) és felvillanó telefonja.
+**Mit:** Käthe levele nagyi kekszesdobozában (`level_olvas.gd`, `tools/kathe_rajz.py`), apu `greti.msg`-ja, Terrence régi blogja (`tools/blog_rajz.py`) és felvillanó telefonja.
 
 **Miért:** kellett egy végighúzódó kérdés; Virág adta a történetet, a betűtípust, a „Karl” megszólítást és az orgonát.
 

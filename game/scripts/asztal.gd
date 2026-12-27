@@ -92,7 +92,7 @@ func _menet() -> void:
 	bluem.play("walk")
 	await tw.finished
 	await setal(bluem, 96, 36)
-	await _app("as_on")
+	_app("as_on")      # közben már indulhat
 	targy(206, 262, _elso, Rect2(188, 158, 62, 60), Vector2(222, 158))
 	diszlet(318, 382, _kabat, Rect2(326, 166, 44, 52), Vector2(350, 172))
 	diszlet(462, 520, _noveny, Rect2(466, 146, 44, 72), Vector2(490, 146))

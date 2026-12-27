@@ -112,12 +112,12 @@ func _folytat() -> void:
 
 func _sotetit(t := 0.8) -> void:
 	var tw := create_tween()
-	tw.tween_property(_sotet, "color:a", 1.0, t)
+	tw.tween_property(_sotet, "color:a", 1.0, t * 0.55)
 	await tw.finished
 
 func _vilagosit(t := 0.8) -> void:
 	var tw := create_tween()
-	tw.tween_property(_sotet, "color:a", 0.0, t)
+	tw.tween_property(_sotet, "color:a", 0.0, t * 0.6)
 	await tw.finished
 
 # az elején, sötétben: hanggal érdemes. Bármelyik gombbal továbbléphető.
@@ -254,7 +254,7 @@ func _jelenet(n: Node) -> Variant:
 	await _sotetit(0.9)
 	Beall.csend()
 	n.queue_free()
-	await get_tree().create_timer(0.4, false).timeout
+	await get_tree().create_timer(0.12, false).timeout
 	return e
 
 func _fejezet() -> void:

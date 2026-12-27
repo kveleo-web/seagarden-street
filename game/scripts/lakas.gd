@@ -130,7 +130,7 @@ func _futas() -> void:
 	bluem = figura("felnott", 311, 238)
 	bluem.z_index = 2
 	bluem.modulate.a = 0.0
-	await get_tree().create_timer(0.6, false).timeout
+	await var_(0.6)
 	Beall.hang("kattan", -12.0, 0.8)
 	var tw := create_tween().set_parallel()
 	tw.tween_property(bluem, "modulate:a", 1.0, 0.5)
@@ -140,7 +140,7 @@ func _futas() -> void:
 	_ajto = 0.0
 	Beall.hang("kattan", -12.0, 1.2)
 	create_tween().tween_property(self, "_sotet", 0.0, 0.4)
-	await get_tree().create_timer(0.5, false).timeout
+	await var_(0.5)
 	_szintre(0)
 	sugo("sug_letra")
 
@@ -282,14 +282,14 @@ func _unhandled_input(e: InputEvent) -> void:
 func _kibont(d: Dictionary) -> void:
 	bluem.flip_h = d.x < bluem.position.x
 	bluem.play("nyul")
-	await get_tree().create_timer(0.45, false).timeout
+	await var_(0.45)
 	Beall.hang("lepes", -8.0, 1.8)
 	Beall.hang("kattan", -16.0, 0.6)
 	d.nyit = true
 	allj(bluem)
 	var cel: Vector2 = HOLMI[d.i][1]
 	_repul = {"i": d.i, "a": Vector2(d.x, d.y - 14.0), "b": cel, "t": 0.0}
-	await get_tree().create_timer(0.8, false).timeout
+	await var_(0.8)
 	_kapcs(d.i)
 	_hanyszor[d.i] = 1
 	while _repul.t < 1.0:
@@ -313,22 +313,22 @@ func _hasznal(i: int) -> void:
 	var h: Vector2 = HOLMI[i][1]
 	bluem.flip_h = h.x < bluem.position.x
 	bluem.play("nyul")
-	await get_tree().create_timer(0.4, false).timeout
+	await var_(0.4)
 	Beall.hang("koppan", -18.0, 1.5)
 	if i in [9, 12]:
 		for k in 3:
 			Beall.hang("ding", -18.0, [0.8, 1.0, 1.2][k])
-			await get_tree().create_timer(0.22, false).timeout
+			await var_(0.22)
 	_kapcs(i)
 	_hanyszor[i] = _hanyszor.get(i, 0) + 1
-	await get_tree().create_timer(0.6, false).timeout
+	await var_(0.6)
 	allj(bluem)
 
 func _bejarat() -> void:
 	if _csenget != 0.0:      # kinéz: a folyosón csak a lépcsőházi lámpa
 		Beall.hang("kattan", -14.0, 0.9)
 		_ajto = 1.0
-		await get_tree().create_timer(1.6, false).timeout
+		await var_(1.6)
 		_ajto = 0.0
 		Beall.hang("dobban", -18.0, 1.1)
 		return
@@ -346,7 +346,7 @@ func _bejarat() -> void:
 	allj(bluem)
 	_letesz(_var_csomag.pop_front())
 	Beall.hang("dobban", -14.0, 0.8)
-	await get_tree().create_timer(0.5, false).timeout
+	await var_(0.5)
 	_ajto = 0.0
 	_figurak.erase(f)
 	f.queue_free()
@@ -367,7 +367,7 @@ func _gep() -> void:
 	await _nyul(0.9)
 	await LevelOlvas.fut(self, [{"kep": load("res://art/fejezet3/blog_lap.png"), "p": Vector2(80, 24), "rajz": _blog}], true)
 	bluem.flip_h = false      # a szoba túlsó végében ott ül, akiről szól
-	await get_tree().create_timer(1.2, false).timeout
+	await var_(1.2)
 	_teltel = 0.0
 
 # Terrence régi blogja, a mentett lapok közt. Akkor még csak olvasta (Virág, 2026-12-27: bloggerként ismerkedtek meg).
@@ -389,7 +389,7 @@ func _blog(n: Node2D, p: Vector2) -> void:
 		y += 5
 
 # Terrence telefonja néha felvillan, ő mosolyogva odanéz, aztán lefelé fordítja. Hogy ki ír, nem derül ki.
-# Aki látta Käthe levelét vagy a greti.doc-ot, az a szoba másik végéből is odafordul.
+# Aki látta Käthe levelét vagy a greti.msg-ot, az a szoba másik végéből is odafordul.
 var _teltel := 99.0
 var _telkov := 16.0
 var _ki_irt := false
@@ -417,16 +417,16 @@ func _telre() -> void:
 	var kozel := absf(bluem.position.x - _teri.position.x) < 90.0
 	if not (kozel or Beall.kathe or Beall.greti) or _v != 0.0:
 		return
-	await get_tree().create_timer(0.35, false).timeout
+	await var_(0.35)
 	if jatekos == null or _foglalt or _v != 0.0:
 		return
 	bluem.flip_h = _teri.position.x < bluem.position.x
 	if kozel and not _ki_irt:
 		_ki_irt = true
 		_foglalt = true
-		await get_tree().create_timer(2.6, false).timeout
+		await var_(2.6)
 		await mond(bluem, "tn_1", {"auto": 1.2})
-		await get_tree().create_timer(0.7, false).timeout
+		await var_(0.7)
 		await mond(_teri, "tn_2", {"auto": 1.4})
 		await mond(bluem, "tn_3", {"auto": 1.0})
 		_foglalt = false
@@ -434,7 +434,7 @@ func _telre() -> void:
 func _szekreny() -> void:      # nem nyílik rendesen, tele van
 	await _nyul(0.3)
 	Beall.hang("dobban", -14.0, 1.3)
-	await get_tree().create_timer(0.5, false).timeout
+	await var_(0.5)
 
 func _kopog() -> void:         # a fal túloldaláról visszakopognak, eggyel többet
 	bluem.flip_h = true
@@ -442,19 +442,19 @@ func _kopog() -> void:         # a fal túloldaláról visszakopognak, eggyel t�
 	for i in _fal:
 		Beall.hang("koppan", -12.0)
 		await _nyul(0.22)
-	await get_tree().create_timer(1.1, false).timeout
+	await var_(1.1)
 	for i in _fal + 1:
 		Beall.hang("koppan", -22.0, 0.75)
-		await get_tree().create_timer(0.24, false).timeout
+		await var_(0.24)
 
 func _ablak() -> void:
 	bluem.flip_h = false
 	if _macska < 0.0:
 		_macska = 0.0
-	await get_tree().create_timer(1.6, false).timeout
+	await var_(1.6)
 	_szomszed = not _szomszed
 	Beall.hang("kattan", -30.0, 0.8)
-	await get_tree().create_timer(0.8, false).timeout
+	await var_(0.8)
 
 func _tea() -> void:
 	await _nyul(0.4)
@@ -467,7 +467,7 @@ func _huto_nyit() -> void:
 	bluem.flip_h = false
 	Beall.hang("kattan", -14.0, 0.7)
 	_huto = true
-	await get_tree().create_timer(2.4, false).timeout
+	await var_(2.4)
 	_huto = false
 	Beall.hang("dobban", -18.0, 1.3)
 
@@ -497,7 +497,7 @@ func _konyv() -> void:
 	bluem.flip_h = false
 	await _nyul(0.4)
 	_polc = 0.01
-	await get_tree().create_timer(0.9, false).timeout
+	await var_(0.9)
 
 # leül Terrence mellé. Itt nem jön se tenger, se csillag: esik az eső, ég a lámpa.
 func _kanape() -> void:

@@ -112,7 +112,7 @@ func _menet() -> void:
 		await var_(0.5)
 		iranyit(_bl, 20, 222, 44)
 		sugo("sug_szobam")
-		get_tree().create_timer(75.0, false).timeout.connect(func(): _eleg = true)      # akkor is este lesz, ha csak az ajtót csukogatja (Virág, 2026-12-27: „ne ejtsen foglyul”)
+		get_tree().create_timer(50.0, false).timeout.connect(func(): _eleg = true)      # akkor is este lesz, ha csak az ajtót csukogatja (Virág, 2026-12-27: „ne ejtsen foglyul”)
 		while not _eleg or _latogat or _gond >= 0:
 			helyek[0].fo = _ajtocel < 0.5      # nyitott ajtónál az ajtó a dolga, csukottnál a gondolatai
 			for i in 3:

@@ -45,6 +45,8 @@ func mond(szoveg: String, anchor: Vector2, opt := {}) -> void:
 	_neman = opt.get("neman", false)
 	_vazlat = opt.get("vazlat", true)
 	_auto = opt.get("auto", -1.0)
+	if _auto > 0.8 and not _neman:      # olvasni kell, nem várni; a hosszú mondat többet kap
+		_auto = maxf(0.8, minf(_auto, 0.55 + szoveg.length() * 0.018))
 	_sorok = Betuk.tord(szoveg, MAXW)
 	_osszes = 0
 	_sima = "".join(_sorok)
@@ -82,9 +84,9 @@ func _process(delta: float) -> void:
 		if n > elozo and n < _osszes and n - 1 < _sima.length():
 			var ch := _sima[n - 1]
 			if ch in ",;–":
-				_megall = 0.12
+				_megall = 0.07
 			elif ch in ".!?…":
-				_megall = 0.26
+				_megall = 0.17
 		if n - _utolso_hang >= 2:
 			_utolso_hang = n
 			if not _neman:
@@ -100,8 +102,12 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _unhandled_input(e: InputEvent) -> void:
-	if _zar or _auto >= 0.0:
+	if _zar:
 		return
+	if _auto >= 0.0:      # önjáró mondat: tovább lehet nyomni, ha közben mást úgysem lehet csinálni; a kimondottat nem
+		var j := get_parent().get_parent() as Jelenet if get_parent() else null
+		if j == null or _neman or j.jatekos == null or not j._foglalt or j.bemenet.is_valid():
+			return
 	var nyom: bool = e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)
 	if not nyom:
 		return

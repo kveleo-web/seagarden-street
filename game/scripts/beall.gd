@@ -13,7 +13,7 @@ var lepcso_hol := -1.0      # hol tartanak a szomszédok, amikor Bluem becsukja 
 signal eszkoz            # billentyűről kontrollerre váltott, vagy vissza
 
 const FAJL := "user://beallitasok.cfg"
-const TEMPOK := [14.0, 24.0, 40.0]   # betű / mp: lassú, közepes, gyors
+const TEMPOK := [18.0, 33.0, 55.0]   # betű / mp: lassú, közepes, gyors
 
 var nyelv := "hu"
 var kantin_kor := 0      # hányadszor ül be az ebédlőbe: felváltva más beszélgetésbe csöppen
@@ -27,7 +27,7 @@ const NYOMAS := [0.35, 1.0, 2.0, 2.7]
 var rajz := PackedByteArray()   # amit a játékos az otthoni gépen rajzolt (56×32 szín), a vége-képen visszajön
 var rajza := 0         # a gyerekkori rajza: 1 megmutatta a vendégeknek (a szülei falán lóg), 2 megtartotta (a sajátján) (gep.gd)
 var kathe := false     # megtalálta nagyi dobozában Käthe levelét (hazateres.gd)
-var greti := false     # megnyitotta apu gépén a greti.doc-ot (pc.gd); aki bármelyiket látta, Terrence telefonjára is odanéz (lakas.gd)
+var greti := false     # megnyitotta apu gépén a greti.msg-ot (pc.gd); aki bármelyiket látta, Terrence telefonjára is odanéz (lakas.gd)
 var kiallt := false    # megmondta, hogy nem Zsolti rontotta el (asztal.gd); este derül ki, mi lett belőle (lakas.gd)
 var patko := false      # a pusztán szerezte; otthon ott van a falán
 var nyelt := 0         # hány mondatot nyelt le (nyel.gd): minden következő nehezebb

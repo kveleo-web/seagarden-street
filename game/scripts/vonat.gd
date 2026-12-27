@@ -121,10 +121,10 @@ func _peron() -> void:
 	fuleles(bluem)
 	_allomasi = [tergi("zsongas", Vector2(18, 175), -9.0, 150.0, 0.9), tergi("zsongas", Vector2(151, 70), -15.0, 190.0, 1.6), tergi("varos_t", Vector2(470, 120), -8.0, 420.0)]
 	sugo("sug_szobam")
-	await get_tree().create_timer(13.0, false).timeout
+	await get_tree().create_timer(8.0, false).timeout
 	_tabla.keses = 25
 	await _bemondo("vo_p1")
-	await get_tree().create_timer(9.0, false).timeout
+	await get_tree().create_timer(5.5, false).timeout
 	_tabla.vagany = "3"
 	await _bemondo("vo_p2")
 	for f in _varok:      # futás a harmadik vágányra
@@ -135,7 +135,7 @@ func _peron() -> void:
 	# itt áll be
 	Beall.hatterhang("motor", -20.0, true)
 	var tw := create_tween()
-	tw.tween_property(self, "_vonat_x", 0.0, 4.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, "_vonat_x", 0.0, 3.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await tw.finished
 	Beall.hang("dobban", -10.0, 0.7)
 	hely(204, 272, _felszall, false, false, Vector2(238, 96))

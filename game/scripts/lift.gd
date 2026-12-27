@@ -55,6 +55,7 @@ func _ready() -> void:
 
 # Bent, a tömegben: saját, nagy méretű figurák és liftbelső (nem a kicsik nagyítva). A lábak nincsenek a képen.
 var _lift_bent := false
+var _szam := 0              # a kijelzőn
 var _doboz_hol := Vector2(248, 205)
 func _bent() -> void:
 	var r := ColorRect.new()
@@ -110,7 +111,7 @@ func _fal_rajz(r: Rajz) -> void:
 		var sy := 62.0 + y + q
 		if sy > 62.0 and sy < 108.0:
 			r.p(239, sy, 5, 1, Color(0.96, 0.83, 0.55, 0.5 * sin((q + 0.5) / 14.0 * PI)))
-	Iras.rajzol(r, str(clampi(1 + int(_ut / 176.0), 1, 6)), Vector2(409, 81), Color("f8b85a"))
+	Iras.rajzol(r, str(clampi(1 + int(_ut / 1300.0), 1, 6)), Vector2(409, 81), Color("f8b85a"))
 	var x := 326.0
 	r.p(x, 60, 13, 12, Color("f8b85a"))
 	r.p(x + 2, 72, 4, 2, Color("f8b85a"))
@@ -142,6 +143,11 @@ func _process(dt: float) -> void:
 	super._process(dt)
 	_t += dt
 	_ut += _emel * dt
+	var emelet := clampi(1 + int(_ut / 1300.0), 1, 6)
+	if emelet != _szam:      # emeletről emeletre: lágy csengés, hol közelebbről, hol tompábban (Virág, 2026-12-28)
+		if _szam > 0:
+			Beall.hang("ding", [-19.0, -23.0, -17.0, -25.0, -20.0, -18.0][emelet - 1], [1.0, 1.0, 0.99, 1.0, 1.01, 1.0][emelet - 1])
+		_szam = emelet
 	if is_instance_valid(_akna):
 		_akna.queue_redraw()
 	if is_instance_valid(_goz):
@@ -156,8 +162,7 @@ func _akna_rajz() -> void:
 			_akna.draw_rect(Rect2(x[0] + 16, roundf(y), x[1] - 40, 4), Color("171927"))
 			_akna.draw_rect(Rect2(x[0] + 16, roundf(y), x[1] - 40, 1), Color("22283e"))
 		_akna.draw_rect(Rect2(x[0] + 44, 0, 3, 270), Color("22283e"))
-	var emelet := clampi(1 + int(_ut / 176.0), 1, 6)
-	Iras.rajzol(_akna, str(emelet), Vector2(347, 111), Color("f8b85a"))
+	Iras.rajzol(_akna, str(maxi(_szam, 1)), Vector2(347, 111), Color("f8b85a"))
 
 func _goz_rajz() -> void:
 	if _lift_bent:
@@ -282,7 +287,8 @@ func _neszek() -> void:
 		await var_(randf_range(0.7, 2.1))
 		var n: String = ["nesz_dzseki1", "nesz_dobol", "nesz_papir", "nesz_sohaj", "nesz_taska", "nesz_dzseki2", "nesz_dobol"][i % 7]
 		i += 1
-		Beall.hang(n, -7.0 if n != "nesz_sohaj" else -4.0, randf_range(0.94, 1.06))
+		if n != "nesz_sohaj":      # a sóhaj néma, csak a válla ereszkedik le: hanggal lihegésnek hallatszott (Virág, 2026-12-28)
+			Beall.hang(n, -7.0, randf_range(0.94, 1.06))
 		if n == "nesz_dobol":
 			_dob = 1.6
 			while _dob > 0.0:
@@ -323,7 +329,6 @@ func _helykereses(mp: float) -> void:
 		if kov < 0.0:      # emeletenként átrendeződnek
 			kov = randf_range(2.6, 3.6)
 			cel = clampf(cel + (36.0 if cel < 345.0 else -36.0) * (1.0 if randf() < 0.75 else -0.6), 312.0, 384.0)
-			Beall.hang("ding", -22.0, 0.7)
 		c = move_toward(c, cel, dt * 15.0)
 		var res := lerpf(29.0, 22.0, t / mp)
 		for q in [[bal, c - res], [kozt, c + res], [szel, c + res + 44.0]]:

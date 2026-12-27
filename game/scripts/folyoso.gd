@@ -95,13 +95,19 @@ func _vegig() -> void:
 			Ragyogas.fenyfolt(r, p + Vector2(1, 2), 22, 22, Color(0.7, 0.85, 1.0, 0.45))
 			r.p(p.x, p.y, 3, 5, Color("d8ecf8")))
 	iranyit(bluem, 40, 536, 40)
+	Rajz.uj(self, -1, func(r: Rajz):      # a kettétépett hibajegy két fele
+		r.p(364, 134, 13, 8, Color("f2e4bc")); r.p(364, 134, 1, 8, Color("fffaf0")); r.p(367, 138, 8, 1, Color("5a4a48")); r.p(370, 133, 2, 2, Color("c23446"))
+		if not _csoki:
+			r.p(414, 172, 12, 8, Color("f2e4bc")); r.p(414, 172, 2, 8, Color("c23446")); r.p(418, 176, 6, 1, Color("5a4a48")))
+	targy(330, 392, _tablat, Rect2(300, 97, 84, 56), Vector2(370, 130))
+	targy(406, 458, _automatat, Rect2(408, 110, 50, 96), Vector2(432, 116))
 	sugo("sug_foly")
 	for i in 2:
 		_szembe(["vevo_a", "kollega"][i], 640.0 + i * 260.0, i)
 	while bluem.position.x < 528.0:
 		var dt := get_process_delta_time()
 		var nyom := Input.is_action_pressed("ok") or (Beall.eger and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and absf(vilag(get_viewport().get_mouse_position()).x - bluem.position.x) < 16.0)
-		if nyom and not _tel and not _foglalt:
+		if nyom and not _tel and not _foglalt and hely_kozel().is_empty() and _celhely.is_empty():
 			_tel = true
 			_telt = 0.0
 			_foglalt = true
@@ -120,6 +126,40 @@ func _vegig() -> void:
 	elenged()
 	sugo("")
 
+var _csoki := false
+func _tablat() -> void:
+	Beall.hang("nesz_papir", -14.0)
+	var g := GradientTexture2D.new()      # parafatábla egy darabja, rajta a jegy másik fele
+	g.gradient = Gradient.new()
+	g.gradient.colors = PackedColorArray([Color("a8703c"), Color("a8703c")])
+	g.width = 200
+	g.height = 120
+	await LevelOlvas.fut(self, [{"kep": g, "p": Vector2(140, 60), "rajz": func(n: Node2D, p: Vector2):
+		for i in 150:
+			n.draw_rect(Rect2(p + Vector2((i * 67) % 198, (i * 41) % 118), Vector2(2, 1)), Color("8a5630") if i % 3 else Color("c48a50"))
+		n.draw_rect(Rect2(p + Vector2(14, 12), Vector2(54, 70)), Color("ece6da"))
+		n.draw_rect(Rect2(p + Vector2(20, 20), Vector2(40, 22)), Color("4c7490"))
+		for i in 4:
+			n.draw_rect(Rect2(p + Vector2(20, 50 + i * 7), Vector2([40, 34, 38, 20][i], 2)), Color("a89c90"))
+		Automata.jegy(n, p + Vector2(96, 44), false)
+		n.draw_rect(Rect2(p + Vector2(126, 40), Vector2(5, 5)), Color("c23446"))
+		n.draw_rect(Rect2(p + Vector2(127, 40), Vector2(2, 2)), Color("f0909a"))}])
+
+func _automatat() -> void:
+	if _csoki:
+		Beall.hang("koppan", -18.0, 1.2)
+		await var_(0.4)
+		return
+	if await Automata.fut(self):
+		_csoki = true
+		Beall.hang("nesz_papir", -12.0, 1.2)
+		var f := figura("vevo_b", 700.0, 212, true)
+		f.set_meta("hang", -16.0)
+		await setal(f, bluem.position.x + 38.0, 46.0)
+		for i in 5:      # az évet és a hónapot ő mondja ki helyette, mosolyogva
+			await mond(bluem if i in [1, 3] else f, "am_k%d" % i, {"auto": 1.2, "vazlat": false})
+		setal(f, -30.0, 44.0)
+
 func _szembe(ki: String, x: float, i: int) -> void:
 	var f := figura(ki, x, 212, true)
 	f.set_meta("hang", -16.0)
@@ -129,7 +169,7 @@ func _szembe(ki: String, x: float, i: int) -> void:
 		var dt := get_process_delta_time()
 		f.position.x -= 34.0 * dt
 		var tav := f.position.x - bluem.position.x
-		if not kesz_ and tav < 34.0 and tav > -10.0:
+		if not kesz_ and tav < 34.0 and tav > -10.0 and (_tel or not _foglalt):      # aki közben mással van, azt nem szólítja meg
 			kesz_ = true
 			var bicc: bool = i == 0 and Beall.kati == 2
 			if bicc:      # ő az: biccent, és megy tovább

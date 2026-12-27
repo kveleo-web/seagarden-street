@@ -114,8 +114,8 @@ func _ready() -> void:
 
 # a hosszabb szüneteket egységesen rövidebbre fogja: a csend megmarad, de nem ül le (a háttérben futó időzítők 5 mp fölött vannak)
 func var_(t: float) -> void:
-	if t > 0.6 and t < 5.0:      # feszesebb (Virág, 2026-12-27)
-		t = 0.6 + (t - 0.6) * 0.52
+	if t > 0.45 and t < 5.0:      # feszesebb (Virág, 2026-12-27 és 28)
+		t = 0.45 + (t - 0.45) * 0.42
 	await get_tree().create_timer(t, false).timeout
 
 func hatter(tex: Texture2D, meret := 1, z := -10) -> Sprite2D:
@@ -559,6 +559,8 @@ func setal(f: AnimatedSprite2D, x: float, seb := 32.0, hangos := true) -> void:
 	var tav: float = abs(x - f.position.x)
 	if tav < 1.0:
 		return
+	if seb >= 30.0 and seb <= 60.0:
+		seb *= 1.25
 	var alap: float = f.get_meta("kor_alap")
 	f.set_meta("kor", tav / maxf(0.5, roundf(tav / alap * 2.0) / 2.0))
 	f.set_meta("faz", ALLO)
@@ -628,7 +630,7 @@ func iranyit(f: AnimatedSprite2D, xmin: float, xmax: float, seb := 40.0) -> void
 	jatekos = f
 	_xmin = xmin
 	_xmax = xmax
-	_seb = seb * 1.55
+	_seb = seb * (1.8 if seb >= 40.0 else 1.55)      # a szándékosan lassú séta marad lassú
 	_lendul = 0.0
 	_cel = -1.0
 	_terhang(f)
@@ -722,7 +724,7 @@ func _process(delta: float) -> void:
 			_lendul = 0.0
 		# hosszabb úton, vagy ha nyomva tartják, belelendül (a szándékosan lassú séta marad lassú)
 		_lendul = minf(_lendul + delta, 1.0)
-		var gyors := 1.0 + (0.35 * smoothstep(0.35, 0.9, _lendul) if _seb > 48.0 and (_cel < 0.0 or absf(_cel - jatekos.position.x) > 30.0) else 0.0)
+		var gyors := 1.0 + (0.45 * smoothstep(0.25, 0.7, _lendul) if _seb > 60.0 and (_cel < 0.0 or absf(_cel - jatekos.position.x) > 30.0) else 0.0)
 		_v = move_toward(_v, irany * _seb * gyors, 700.0 * delta)
 		_megy(delta)
 	elif _v != 0.0:
