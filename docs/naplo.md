@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – A kutyának következménye van; lazább szöveg, feszesebb tempó
+- **Mit:** Aki a FLIDA előtt megsimogatja a kutyát, annál lesznek állatok az életben: a pinty, a két cica, Argosz, később Krampusz és Dorka, a kertben az ól mellett egyre több kis halom virággal, az irodai táblán Argosz fényképe. Aki elmegy mellette, annál üres az ól és a perzsa helye, nincs kalitka, a végén dobozok állják el a szobaajtót, és három mondat is másképp szól. A kutya hozzábújik, megrázza magát, vakkant, és elinduláskor utánaugrik, ameddig a póráz engedi. A „homokvár” kikerült a kimondott szövegből („És ki épít velem várat?”), vagy harminc mondat rövidebb lett, a hosszú szünetek rövidebbek.
+- **Miért:** Virág: „az akcióknak legyen vmi következménye néha”; „lazuljon a szöveg… nem kell túlmagyarázni. legyen dinamikusabb az egész”.
+- **Kitalált, Virág még nem erősítette meg:** a halmok a kertben, a fénykép az irodában.
+- **Nyom:** `beall.gd` (`allat`, mentve; a FLIDA indulása törli, a simogatás beállítja), `mutatvany.gd`, `haz.gd` (`_halmok`), `hazateres.gd`, `level.gd`, `telefon.gd`, `szovegek.gd`, `jelenet.gd` (`var_`), `hang/vakk.wav` (`tools/kutya_hang.py`). Próba: `haz=nappal=allatnelkul`, `hazateres=harmadik=allattal`.
+- **Ellenőrzés:** betöltési próba; végigjátszó próbák a házra, a hazatérésekre (állattal és anélkül is), az autóra, az irodai jelenetekre, a hűtős párbeszédre; böngészős képek. A hangot füllel nem ellenőriztem.
+
 ## 2026-12-27 – Apu mondata a halasbódénál
 - **Mit:** „Lassan menjünk, kezdődik a Forma-1.” a régi, kétmondatos változat helyett.
 - **Miért:** Virág mondata.

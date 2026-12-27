@@ -5,7 +5,7 @@ import numpy as np, wave, shutil, sys, os, tempfile, re
 CEL = sys.argv[1]; os.makedirs(CEL, exist_ok=True)
 HANG = {
     'havas': 'háttér - havas tévé (körbeér)', 'valcer': 'zene - a gróf keringője (körbeér)', 'sorozat': 'zene - esti sorozat (körbeér)', 'vidra': 'zene - vidramese (körbeér)',
-    'pinty': 'effekt - pinty', 'dorom': 'effekt - dorombolás', 'koppan': 'effekt - seprűnyél a mennyezeten',
+    'pinty': 'effekt - pinty', 'vakk': 'effekt - kutya vakkant', 'dorom': 'effekt - dorombolás', 'koppan': 'effekt - seprűnyél a mennyezeten',
     'betu': 'effekt - betű, gépelés', 'csepp': 'háttér - csöpögés', 'csippan': 'effekt - csippanás', 'ding': 'effekt - csengő',
     'dobban': 'effekt - öt lány dobbant', 'eso': 'háttér - eső (körbeér)', 'harsanas': 'effekt - uborkaharsanás', 'kattan': 'effekt - kattanás',
     'lepes': 'effekt - lépés', 'meghajto': 'gép - lemezmeghajtó', 'modem': 'gép - betárcsázás', 'morajlas': 'gép - a varázsló elmerül',

@@ -237,6 +237,8 @@ func _felel(i: int) -> void:
 		return
 	_hiv.ki = "anyu"
 	_hiv.sz = "th_" + v[1]
+	if _hiv.sz == "th_g1f1" and not Beall.allat:
+		_hiv.sz = "th_g1f1b"
 	Beall.hang("betu", -14.0, 0.9)
 	if not await _var(2.0 + Beall.t(_hiv.sz).length() / Beall.betutempo(), h):
 		return

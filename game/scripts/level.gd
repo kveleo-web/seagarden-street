@@ -555,6 +555,7 @@ func _noveny() -> void:
 		_level.append([Vector2([14, 45, 22, 38, 33, 19, 30][_level.size()], [124, 126, 114, 116, 122, 132, 110][_level.size()]), 0.0])
 	Beall.hang("betu", -20.0, 0.5)
 
+var _argosz: Texture2D = load("res://art/haz/haz_allatok.png")
 var _patko_t := 9.0
 var _mit := 0
 var patkos := false      # próbához
@@ -604,6 +605,13 @@ func _aprosag(r: Rajz) -> void:
 		var b := roundf(sin(_patko_t * 14.0) * 2.5 * maxf(0.0, 1.0 - _patko_t))
 		r.p(374, 256, 18, 2, Color(0.1, 0.05, 0.05, 0.45))
 		r.draw_texture_rect_region(Etel.LAP, Rect2(374 + b, 237, 18, 20), Rect2(0, 52, 18, 20))
+	if Beall.allat:      # Argosz fényképe a táblán
+		r.p(442, 190, 22, 19, Color(0.03, 0.04, 0.1, 0.45))
+		r.p(441, 189, 22, 19, Color("ece6da"))
+		r.p(443, 191, 18, 13, Color("7fa06a"))
+		r.p(443, 191, 18, 5, Color("a9c4cc"))
+		r.draw_texture_rect_region(_argosz, Rect2(444, 191, 17, 13), Rect2(13 * 32 + 14, 5, 17, 13))
+		r.p(451, 187, 3, 3, Color("c23446"))
 	for l in _level:
 		l[1] += r.dt
 		var t: float = minf(l[1], 2.0)

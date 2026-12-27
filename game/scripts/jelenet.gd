@@ -98,8 +98,8 @@ func _ready() -> void:
 
 # a hosszabb szüneteket egységesen rövidebbre fogja: a csend megmarad, de nem ül le (a háttérben futó időzítők 5 mp fölött vannak)
 func var_(t: float) -> void:
-	if t > 0.7 and t < 5.0:
-		t = 0.7 + (t - 0.7) * 0.65
+	if t > 0.6 and t < 5.0:      # feszesebb (Virág, 2026-12-27)
+		t = 0.6 + (t - 0.6) * 0.52
 	await get_tree().create_timer(t, false).timeout
 
 func hatter(tex: Texture2D, meret := 1, z := -10) -> Sprite2D:

@@ -189,6 +189,8 @@ func _kozel(v: Vector2) -> float:      # az út kattintáshoz legközelebbi pont
 	return jo
 
 func _dolog(szint: int, x: float, r: Rect2, fn: Callable, kell := Callable()) -> void:
+	if not Beall.allat and (fn == _simogat or fn == _simogat2 or fn == _csiripel):
+		return
 	_dolgok.append({"s": _itt(szint, x), "r": r, "fn": fn, "kell": kell})
 
 func _el(d: Dictionary) -> bool:
@@ -603,6 +605,21 @@ func _hatul_rajz(r: Rajz) -> void:
 		r.p(228, 181, 18, 7, Color("6e4a30"))
 		r.p(242, 143, 5, 46, Color("8a5a38"))
 		r.p(242, 143, 1, 46, Color("a8744a"))
+	if Beall.allat:
+		_hatul_allatok(r)
+		if _resz == 3:
+			_halmok(r, 1)
+	if _parazs > 0.0:
+		r.p(360, 242, 8, 5, Color("f6b85a"))
+		r.p(361 + int(_t * 9.0) % 4, 243, 3, 3, Color("fff0b8"))
+	if _resz < 3:
+		for y in [189, 256]:      # samlik
+			r.p(SAMLI - 6, y - 11, 14, 2, Color("9a6a42"))
+			r.p(SAMLI - 6, y - 9, 14, 1, Color("5a3a26"))
+			r.p(SAMLI - 5, y - 8, 2, 9, Color("6e4a30"))
+			r.p(SAMLI + 5, y - 8, 2, 9, Color("6e4a30"))
+
+func _hatul_allatok(r: Rajz) -> void:
 	# kalitka állványon
 	r.p(129, 176, 2, 12, Color("5a3a26"))
 	r.p(124, 187, 12, 2, Color("4a2e1e"))
@@ -614,15 +631,29 @@ func _hatul_rajz(r: Rajz) -> void:
 		r.p(121, 173, 17, 1, Color("d8dce8"))
 	# a perzsa az ágyon
 	_allat(r, 5 if _resz != 2 or _perzsa > 0.0 or fposmod(_t, 5.0) < 0.2 else 4, Vector2(398, 235), true)
-	if _parazs > 0.0:
-		r.p(360, 242, 8, 5, Color("f6b85a"))
-		r.p(361 + int(_t * 9.0) % 4, 243, 3, 3, Color("fff0b8"))
-	if _resz < 3:
-		for y in [189, 256]:      # samlik
-			r.p(SAMLI - 6, y - 11, 14, 2, Color("9a6a42"))
-			r.p(SAMLI - 6, y - 9, 14, 1, Color("5a3a26"))
-			r.p(SAMLI - 5, y - 8, 2, 9, Color("6e4a30"))
-			r.p(SAMLI + 5, y - 8, 2, 9, Color("6e4a30"))
+
+# a kert végében: ki van már ott. Szöveg nem beszél róla.
+func _halmok(r: Rajz, db: int) -> void:
+	for i in db:
+		var x: float = [38.0, 47.0, 40.0, 48.0][i]
+		var y: float = [246.0, 248.0, 255.0, 257.0][i]
+		var sz: float = [6.0, 6.0, 8.0, 9.0][i]
+		r.p(x - sz / 2, y - 1, sz, 2, Color("4c382c"))
+		r.p(x - sz / 2 + 1, y - 2, sz - 2, 1, Color("6a4e38"))
+		r.p(x - sz / 2 + 2, y - 3, sz - 4, 1, Color("5a7a44"))
+		r.p(x + sz / 2 - 1, y - 3, 3, 3, Color("8e8a8c"))
+		r.p(x + sz / 2 - 1, y - 3, 2, 1, Color("b4b0ac"))
+		if i % 2 == 0:      # egy szál virág
+			r.p(x - 1, y - 6, 1, 4, Color("5f8a4a"))
+			r.p(x - 2, y - 7, 3, 2, Color("e6cf7a"))
+
+func _argosz(r: Rajz) -> void:
+	var k := 13
+	if absf(_kutya.cel - _kutya.x) > 1.0:
+		k = 9 + int(_t * 10.0) % 4
+	elif _resz == 2:
+		k = 7 + int(_t * 5.0) % 2
+	_allat(r, k, Vector2(_kutya.x, 268), _kutya.bal)
 
 func _elol_rajz(r: Rajz) -> void:
 	if _kalap:      # papa kalapja a fotel karfáján
@@ -637,19 +668,14 @@ func _elol_rajz(r: Rajz) -> void:
 		m = 2
 	if _ures:
 		return
-	if _resz < 3:      # a cirmos Bluem kamaszkorára már nincs meg
+	if _resz < 3 and Beall.allat:      # a cirmos Bluem kamaszkorára már nincs meg
 		_allat(r, m, _macska.hol)
 	for d in _dio:
 		var p: Vector2 = _hol(d.s)[0] - Vector2(1, 1 + d.ug)
 		r.p(p.x, p.y, 3, 2, Color("9a6a42"))
 		r.p(p.x + int(d.s * 0.3) % 3, p.y, 1, 1, Color("5a3a26"))
-	# Argosz a kertben
-	var k := 13
-	if absf(_kutya.cel - _kutya.x) > 1.0:
-		k = 9 + int(_t * 10.0) % 4
-	elif _resz == 2:
-		k = 7 + int(_t * 5.0) % 2
-	_allat(r, k, Vector2(_kutya.x, 268), _kutya.bal)
+	if Beall.allat:
+		_argosz(r)
 	if _sepru > 0.0:
 		var y := 197.0 if _sepru > 0.06 else 200.0
 		r.p(273, y, 2, 42, Color("b09c70"))
@@ -666,7 +692,7 @@ func _fent_rajz(r: Rajz) -> void:
 		if l > 0:
 			r.p(x, 206, 1, l, Color("ece6da").lerp(Color("4a4a66"), 1.0 - clampf(_szint.x + 0.2, 0.0, 1.0)))
 	# a sötétben csak a macska szeme látszik
-	if _resz == 1 and _macska.simi <= 0.0 and fposmod(_t, 4.2) > 0.16:
+	if Beall.allat and _resz == 1 and _macska.simi <= 0.0 and fposmod(_t, 4.2) > 0.16:
 		for x in [1, 5]:
 			r.p(_macska.hol.x + x, _macska.hol.y - 14, 1, 1, Color("f6e27a"))
 

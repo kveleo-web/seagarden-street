@@ -247,7 +247,7 @@ func _leulok() -> void:
 		_viszi = 2
 		await _szolal("apu_", "ht_t3", 1.6)
 		await var_(1.6)
-		await _szolal("apu_", "ht_c3", 2.2)
+		await _szolal("apu_", "ht_c3" if Beall.allat else "ht_c3b", 2.2)
 		await var_(1.4)
 		_volt["kesz"] = true
 	await var_(0.8)
@@ -448,8 +448,10 @@ func _kacat_rajz(r: Rajz) -> void:
 	for h in _esik:
 		var q: Array = HOLMI[h.i]
 		_holmi(r, q[0], q[1], q[2] - h.le)
+	if Beall.allat:
+		_halmok(r, 4 if _ev == 2 else 3)      # a cirmos, Gömbi, Argosz, a végén Krampusz
 	# Krampusz, aztán Dorka
-	if _ev < 2:
+	if _ev < 2 and Beall.allat:
 		_holmi(r, 16, 24, 268.0 - (1.0 if fposmod(_t, 2.6) < 0.25 else 0.0), _bl != null and _bl.position.x < 24.0)
 	_ajto_rajz(r)
 	if _kep > 0.0:      # félrecsúszott kép
@@ -491,11 +493,18 @@ func _ajto_rajz(r: Rajz) -> void:
 			r.p(250 - w, y, w - 6, 16, Color("c8c0b4"))
 		r.p(249 - w, 166, 1, 3, Color("a46c3e"))
 	if _ev == 2:
-		_holmi(r, 17, 233, 187.0 - (1.0 if fposmod(_t, 2.9) < 0.25 or _dorka > 0.0 else 0.0), _bl != null and _bl.position.x < 233.0)
-		r.p(219, 184, 28, 5, Color("4c7490"))
-		r.p(219, 184, 28, 1, Color("7d8fa6"))
-		r.p(218, 182, 3, 7, Color("4c7490"))
-		r.p(245, 182, 3, 7, Color("2f5677"))
+		if Beall.allat:
+			_holmi(r, 17, 233, 187.0 - (1.0 if fposmod(_t, 2.9) < 0.25 or _dorka > 0.0 else 0.0), _bl != null and _bl.position.x < 233.0)
+			r.p(219, 184, 28, 5, Color("4c7490"))
+			r.p(219, 184, 28, 1, Color("7d8fa6"))
+			r.p(218, 182, 3, 7, Color("4c7490"))
+			r.p(245, 182, 3, 7, Color("2f5677"))
+		else:      # állat nélkül is eltorlaszolják: dobozok az ajtó előtt
+			for q in [[220, 176, 15, 13], [234, 179, 13, 10], [223, 166, 12, 10]]:
+				r.p(q[0], q[1], q[2], q[3], Color("b8a172"))
+				r.p(q[0], q[1], q[2], 1, Color("d8c596"))
+				r.p(q[0] + q[2] - 2, q[1] + 1, 2, q[3] - 1, Color("8c7a52"))
+				r.p(q[0] + 4, q[1] + 1, 2, q[3] - 1, Color("a08a5e"))
 
 func _szobanal() -> void:
 	if _ev == 2:
@@ -506,7 +515,7 @@ func _szobanal() -> void:
 		_nyit = 0.0
 		if not _volt.get("ajto", false):
 			_volt["ajto"] = true
-			await _szolal("anyu", "ht_c4", 1.8)
+			await _szolal("anyu", "ht_c4" if Beall.allat else "ht_c4b", 1.8)
 		return
 	var tw := create_tween()
 	tw.tween_property(self, "_nyit", 0.0 if _nyit > 0.5 else 1.0, 0.4)

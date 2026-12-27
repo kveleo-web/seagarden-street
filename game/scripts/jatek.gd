@@ -48,6 +48,9 @@ func _ready() -> void:
 				await _nyaralo()
 				get_tree().reload_current_scene()
 				return
+			if p[-1] in ["allattal", "allatnelkul"]:      # próbához: megsimogatta-e a kutyát
+				Beall.allat = p[-1] == "allattal"
+				p.resize(p.size() - 1)
 			var n = _uj(p[0])
 			if p.size() > 1:
 				if p[1] == "csendes":

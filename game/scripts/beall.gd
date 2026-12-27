@@ -16,6 +16,7 @@ var valasz := 0         # 0: ráérős, 1: szoros idő a válaszokra
 var teljes := false
 var rajz := PackedByteArray()   # amit a játékos az otthoni gépen rajzolt (56×32 szín), a vége-képen visszajön
 var patko := false      # a pusztán szerezte; az irodában ott van az asztalán
+var allat := true       # megsimogatta-e a kutyát a FLIDA előtt; ha nem, otthon sosem lesznek állatok (Virág, 2026-12-27)
 var vett: Array = []      # amit Bluem a telefonján megrendelt (telefon.gd)
 var pad := false        # az utolsó bemenet kontrollerről jött-e (a súgók ehhez igazodnak)
 
@@ -29,7 +30,7 @@ func _ready() -> void:
 	_akciok()
 	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
-	for n in ["betu", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom"]:
+	for n in ["betu", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "vakk"]:
 		_hangok[n] = load("res://hang/%s.wav" % n)
 	for i in 6:
 		var p := AudioStreamPlayer.new()
@@ -134,6 +135,7 @@ func _betolt() -> void:
 	teljes = c.get_value("b", "teljes", teljes)
 	patko = c.get_value("b", "patko", patko)
 	vett = c.get_value("b", "vett", vett)
+	allat = c.get_value("b", "allat", allat)
 
 func ment() -> void:
 	var c := ConfigFile.new()
@@ -144,6 +146,7 @@ func ment() -> void:
 	c.set_value("b", "teljes", teljes)
 	c.set_value("b", "patko", patko)
 	c.set_value("b", "vett", vett)
+	c.set_value("b", "allat", allat)
 	c.save(FAJL)
 
 func alkalmaz() -> void:

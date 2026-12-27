@@ -47,28 +47,55 @@ static func flida(j: Jelenet) -> void:
 		Beall.hang("lepes", -8.0, 0.6)
 		szor(j, 1, 46, Rect2(8, 84, 74, 60), Vector2(-12, 14), Vector2(6, 26), 16.0, 5.0, [Color("c25e36"), Color("a44228"), Color("e08a2a")], 206.0, 2.0)
 		cica.fut = true), Rect2(8, 78, 76, 74), Vector2(44, 128))
-	# Egy kutya a fához kötve, az esőben. A bolt ajtaját nézi. Ha Bluem megsimogatja, megrázza magát, és egy darabig őt nézi.
-	var ku := {"i": 99.0}
+	# Egy kutya a fához kötve, az esőben. A bolt ajtaját nézi. Ha Bluem megsimogatja, hozzábújik, megrázza magát, vakkant,
+	# és onnantól őt figyeli; amikor Bluem elindul, utánaugrik, ameddig a póráz engedi.
+	Beall.allat = false
+	Beall.ment()
+	var ku := {"i": 99.0, "simi": false, "utana": 99.0, "ment": false}
 	Rajz.uj(j, -7, func(n: Rajz):
 		n.d.i += n.dt
+		n.d.utana += n.dt
 		var i: float = n.d.i
+		var bx: float = j.bluem.position.x if j.bluem else 999.0
+		if n.d.simi and i > 3.0 and bx > 98.0 and not n.d.ment:
+			n.d.ment = true
+			n.d.utana = 0.0
+			Beall.hang("vakk", -13.0, 1.06)
+		if bx < 80.0 and i > 3.0:
+			n.d.ment = false
+		var bujik: bool = i < 1.1
 		var raz: bool = i > 1.1 and i < 1.9
-		var orul: bool = i < 9.0
-		var balra: bool = orul and j.bluem != null and j.bluem.position.x < 58.0
+		var orul: bool = i < 9.0 or (n.d.simi and bx < 150.0)
+		var balra: bool = (orul or n.d.simi) and bx < 58.0
 		var sz := {"a": Color("8a5a3a"), "b": Color("64402c"), "c": Color("b88a5c"), "d": Color("1d1520"), "e": Color("c23446")}
-		for k in 22:      # a póráz lazán lóg a fa és a nyaka között
-			n.p(43 + k * 0.6, 196.0 + sin(k / 21.0 * PI) * 7.0 - k * 0.1, 1, 1, Color("5a3038"))
+		if bujik:      # lehunyja a szemét
+			sz.d = sz.b
 		var x := 52.0 + (1.0 if raz and int(i * 22.0) % 2 else 0.0)
+		var y := 194.0 + (1.0 if fposmod(n.t, 2.6) < 0.5 and not raz else 0.0)
+		if bujik:
+			x += (-1.0 if balra else 1.0) * roundf(minf(1.0, i * 4.0) * 2.0)
+		if i > 2.1 and i < 2.4:
+			y = 192.0
+		if n.d.utana < 1.2:      # utána, ameddig a póráz engedi
+			x += roundf(sin(minf(n.d.utana / 1.2, 1.0) * PI) * 5.0)
+			y -= 2.0 * absf(sin(n.d.utana * 8.0))
+		for k in 22:      # a póráz a fa és a nyaka között; ha húzza, megfeszül
+			n.p(43 + k * (x - 38.8) / 22.0, 196.0 + sin(k / 21.0 * PI) * (2.0 if n.d.utana < 1.2 else 7.0) - k * 0.1, 1, 1, Color("5a3038"))
 		n.p(x, 210, 15, 1, Color(0.03, 0.02, 0.07, 0.5))
-		n.minta(KUTYA, Vector2(x, 194 + (1 if fposmod(n.t, 2.6) < 0.5 and not raz else 0)), sz, balra)
+		n.minta(KUTYA, Vector2(x, roundf(y)), sz, balra)
 		var fk := int(n.t * (9.0 if orul else 0.8)) % 2 if orul or fposmod(n.t, 7.0) < 1.5 else 0
-		n.p((x + 13 if balra else x - 2), 207 - fk * 2, 3, 1, sz.b), ku)
+		n.p((x + 13 if balra else x - 2), roundf(y) + 13 - fk * 2, 3, 1, sz.b), ku)
 	j.targy(58, 84, func(): await _nyul(j, func():
 		j.bluem.flip_h = true
 		ku.i = 0.0
+		ku.simi = true
+		Beall.allat = true
+		Beall.ment()
 		await j.var_(1.1)
 		Beall.hang("eso", -14.0, 1.9)
-		szor(j, 1, 34, Rect2(52, 194, 14, 10), Vector2(-46, 46), Vector2(-44, -6), 130.0, 0.9, [Color("9aa2d0"), Color("c8ccec")], 210.0)), Rect2(46, 190, 24, 21), Vector2(60, 190))
+		szor(j, 1, 34, Rect2(52, 194, 14, 10), Vector2(-46, 46), Vector2(-44, -6), 130.0, 0.9, [Color("9aa2d0"), Color("c8ccec")], 210.0)
+		await j.get_tree().create_timer(1.1, false).timeout
+		Beall.hang("vakk", -9.0)), Rect2(46, 190, 24, 21), Vector2(60, 190))
 	# bicikli: csenget, és a lámpája felvillan
 	var bici := {"i": 9.0}
 	Rajz.uj(j, -8, func(n: Rajz):
