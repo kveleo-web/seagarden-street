@@ -115,18 +115,18 @@ var _papa_t := 0.0
 var _papa_ido := 2.4
 var _elhuzva := 0.0
 var _iszik := false
-# Amíg nem a korsót nézi, dúdol: a gróf keringőjét, ami később otthon a tévéből szól (Virág, 2026-12-28). Ha visszanéz, elhallgat.
-var _dudol: AudioStreamPlayer
-var _duda := false         # a végén, alkonyatkor magától dúdol
-func _dudolas(dt: float) -> void:
-	if _dudol == null:
-		_dudol = Beall.hurok(self, "dudol")
-	var szol := _duda or ((_valaszt or _iszik) and _papa_a < 0.5 and _elhuzva <= 0.0)
-	_dudol.volume_db = move_toward(_dudol.volume_db, -4.5 if szol else -60.0, dt * (110.0 if szol else 190.0))
-	_dudol.stream_paused = not szol and _dudol.volume_db <= -59.0      # onnan folytatja, ahol abbahagyta
+# Amíg nem a korsót nézi, szájharmonikázik (Virág: nagypapa a szájharmonikát szerette): a gróf keringőjét, ami később otthon a tévéből szól (Virág, 2026-12-28). Ha visszanéz, elhallgat.
+var _harm: AudioStreamPlayer
+var _jatszik := false         # a végén, alkonyatkor magától játszik
+func _harmonikazik(dt: float) -> void:
+	if _harm == null:
+		_harm = Beall.hurok(self, "harmonika")
+	var szol := _jatszik or ((_valaszt or _iszik) and _papa_a < 0.5 and _elhuzva <= 0.0)
+	_harm.volume_db = move_toward(_harm.volume_db, -9.0 if szol else -60.0, dt * (110.0 if szol else 190.0))
+	_harm.stream_paused = not szol and _harm.volume_db <= -59.0      # onnan folytatja, ahol abbahagyta
 
 func _papa_figyel(dt: float) -> void:
-	_dudolas(dt)
+	_harmonikazik(dt)
 	if _elhuzva > 0.0:
 		_elhuzva -= dt
 		if _elhuzva <= 0.0:
@@ -140,13 +140,47 @@ func _papa_figyel(dt: float) -> void:
 		_papa_t = 0.0
 		_papa_ido = randf_range(1.7, 3.2)
 
+func _szajhoz() -> void:
+	var kk: SpriteFrames = papa.sprite_frames.duplicate()
+	kk.add_animation("jatszik")
+	kk.set_animation_speed("jatszik", 2.17)      # ütemre csúszik a szája előtt
+	for i in 2:
+		var at := AtlasTexture.new()
+		at.atlas = load("res://art/fejezet1/papa_harmonika.png")
+		at.region = Rect2(i * 64, 0, 64, 64)
+		kk.add_frame("jatszik", at)
+	papa.sprite_frames = kk
+	papa.play("jatszik")
+
+# a szájharmonika a korsó mellett az asztalon; ha játszani kezd, elveszi
+func _harmonika_rajz() -> void:
+	var o := Vector2(roundf(420.0 + 74.0 * (1.0 - _papa_a)), 158)
+	if o.x > 480.0:
+		return
+	for i in 46:      # enyhén ferdén fekszik
+		var x := o.x + i
+		var y := o.y - floorf(i / 9.0)
+		_kozel.draw_rect(Rect2(x + 1, y + 13, 1, 4), Color("3a2018", 0.55))
+		var sz := i < 2 or i > 43
+		_kozel.draw_rect(Rect2(x, y, 1, 14), Color("2a2430"))
+		if i == 0 or i == 45:
+			continue
+		_kozel.draw_rect(Rect2(x, y + 1, 1, 4), Color("8a94a8") if sz else Color("ccd4da"))
+		_kozel.draw_rect(Rect2(x, y + 1, 1, 1), Color("f8f5ea"))
+		_kozel.draw_rect(Rect2(x, y + 5, 1, 4), Color("7a3a34"))
+		if i % 4 in [1, 2] and i > 3 and i < 42:
+			_kozel.draw_rect(Rect2(x, y + 6, 1, 2), Color("2a1a1c"))
+		_kozel.draw_rect(Rect2(x, y + 9, 1, 4), Color("5a6078") if sz else Color("a8b0bc"))
+		if i > 9 and i < 36 and i % 3:
+			_kozel.draw_rect(Rect2(x, y + 11, 1, 1), Color("8a94a8"))
+
 func _papa_rajz() -> void:
 	if _papa_a <= 0.02:
 		return
 	# kalapos fej és váll árnyéka jobbról, a korsó fölött; elfordulva kicsúszik a képből
 	var o := Vector2(roundf(446.0 + 70.0 * (1.0 - _papa_a)), 62)
 	var c := Color(0.12, 0.04, 0.12, 0.5)
-	for y in range(-58, 90):
+	for y in range(-58, 208):
 		var w := 0.0
 		if y < -30:
 			w = 25.0 - maxf(0.0, -48.0 - y) * 1.2
@@ -178,6 +212,7 @@ func _kozel_rajz() -> void:
 		_darab(_falat, Color("ffffff"), Color("d8c596"))
 	_kozel.draw_texture_rect_region(Etel.LAP, Rect2((_szorp_hol - Vector2(32, 32)).round(), Vector2(64, 64)), Rect2(192 if _ettek.szorp < 2 else 256, 0, 64, 64))
 	_korso_rajz()
+	_harmonika_rajz()
 	_papa_rajz()
 	if not _valaszt:
 		return
@@ -470,12 +505,13 @@ func _fut() -> void:
 	allj(nagyi)
 	allj(bluem)
 	create_tween().tween_property(_este, "color", Color(0.5, 0.38, 0.5), 4.6)
-	_dudol.stream_paused = false
-	_dudol.seek(0.0)
-	_duda = true
+	_harm.stream_paused = false
+	_harm.seek(0.0)
+	_jatszik = true
+	_szajhoz()
 	await get_tree().create_timer(5.9, false).timeout      # két sor a dalból; a harmadikat a lift csengése vágja el
 	Beall.hatterhang("", 0)
-	_dudol.stop()
+	_harm.stop()
 	Beall.hang("ding", -4.0)
 	await var_(0.8)
 	vege.emit(null)

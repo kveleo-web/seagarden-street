@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://dhlkhp45at2m5"
-path="res://.godot/imported/dudol.wav-53af10246ef8c735979d211b1cd8afc5.sample"
+uid="uid://dl88rmsdhcdh0"
+path="res://.godot/imported/harmonika.wav-3935f8666702e14d079176d22965802d.sample"
 
 [deps]
 
-source_file="res://hang/dudol.wav"
-dest_files=["res://.godot/imported/dudol.wav-53af10246ef8c735979d211b1cd8afc5.sample"]
+source_file="res://hang/harmonika.wav"
+dest_files=["res://.godot/imported/harmonika.wav-3935f8666702e14d079176d22965802d.sample"]
 
 [params]
 

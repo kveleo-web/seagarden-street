@@ -219,7 +219,7 @@ func _fut(m: CanvasModulate) -> void:
 	await _dal()
 	vege.emit(null)
 
-# Felveszi a fülest, és a saját dala átcsúszik abba, amit papa dúdolt a halasbódénál. Nem megy tovább: a mozgásérzékelős lámpák
+# Felveszi a fülest, és a saját dala átcsúszik abba, amit papa játszott a halasbódénál. Nem megy tovább: a mozgásérzékelős lámpák
 # rákapcsolnak, az ajtó visszazár. Szöveg nincs (Virág, 2026-12-28).
 var _derul := 0.0
 func _dal() -> void:
@@ -231,13 +231,13 @@ func _dal() -> void:
 		allj(bluem)
 	await get_tree().create_timer(2.6, false).timeout
 	var regi := Beall.hurok(self, "valcer")      # egyszerre indulnak, egy ütemben
-	var papa := Beall.hurok(self, "dudol")
-	for p in [regi, papa]:
+	var harm := Beall.hurok(self, "harmonika")
+	for p in [regi, harm]:
 		p.bus = &"Fej"
 	var tw := create_tween().set_parallel()
 	tw.tween_property(fules, "halkul", 1.0, 2.4)
 	tw.tween_property(regi, "volume_db", -10.0, 1.8).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
-	tw.tween_property(papa, "volume_db", -6.5, 1.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO).set_delay(4.1)
+	tw.tween_property(harm, "volume_db", -11.0, 1.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO).set_delay(4.1)
 	await get_tree().create_timer(3.4, false).timeout
 	_ajtozar()
 	Rajz.uj(self, 60, func(r: Rajz):      # a sötétben csak a füles világít
@@ -248,7 +248,7 @@ func _dal() -> void:
 		_bal = x
 		Beall.hang("kattan", -16.0, 0.6)
 	await get_tree().create_timer(3.4, false).timeout
-	create_tween().tween_property(regi, "volume_db", -60.0, 1.2).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_EXPO)      # a végén csak papa marad
+	create_tween().tween_property(regi, "volume_db", -60.0, 1.2).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_EXPO)      # a végén csak a szájharmonika marad
 	await get_tree().create_timer(2.2, false).timeout
 	Beall.fulesben = volt
 

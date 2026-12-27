@@ -2,15 +2,15 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
-## 2026-12-28: papa dúdol, itt ér véget a demó
+## 2026-12-28: papa szájharmonikázik, itt ér véget a demó
 
-**Mit:** a halasbódénál papa a gróf keringőjét dúdolja, amikor nem a korsót nézi; ha visszanéz, elhallgat. Alkonyatkor még két sort dúdol, a lift csengése vágja el. A folyosón Bluem a háta mögötti csevegés közepén felveszi a fülest, a saját dala átúszik a recsegő keringőbe, valaki dúdolja mellé, a lámpák kialszanak fölötte. Utána a „demó vége” lap jön. A Folytatás a német telefonnál viszi tovább.
+**Mit:** a halasbódénál papa a gróf keringőjét játssza szájharmonikán, amikor nem a korsót nézi; ha visszanéz, elhallgat, és a harmonika az asztalon fekszik. Alkonyatkor még két sort játszik, a lift csengése vágja el. A folyosón Bluem a háta mögötti csevegés közepén felveszi a fülest, a saját dala átúszik a recsegő keringőbe, valaki szájharmonikázik mellé, a lámpák kialszanak fölötte. Utána a „demó vége” lap jön. A Folytatás a német telefonnál viszi tovább.
 
-**Miért:** Virág: „Legyen dúdolás”. Ugyanez a keringő szól később a házban a tévéből és a rádióban (89.0). Szöveg nem magyarázza.
+**Miért:** Virág: „Legyen dúdolás”, aztán: „nagypapa a szájharmonikát szerette”. Ugyanez a keringő szól később a házban a tévéből és a rádióban (89.0). Szöveg nem magyarázza.
 
-**Nyom:** `tools/dudol_hang.py` (papa ElevenLabs-hangján felvett szabad dúdolás, `tools/forras/dudol`, ráhangolva a keringőre; az első, teljesen gépi változat Virágnak nem kellett), `halasbode.gd` (`_dudolas`), `folyoso.gd` (`_dal`), `fules.gd` (`halkul`), `jatek.gd` (`_innentol`).
+**Nyom:** `tools/harmonika_hang.py` (valódi szájharmonika mintáiból, FluidR3, MIT-licenc: `tools/forras/harmonika/LICENC.txt`), `tools/harmonika_rajz.py`, `halasbode.gd` (`_harmonikazik`, `_szajhoz`), `folyoso.gd` (`_dal`), `fules.gd` (`halkul`), `jatek.gd` (`_innentol`).
 
-**Ellenőrzés:** a dúdolás hangonként a dallamon van, a két változat egyforma hosszú; a jelenetek és a folytatás végigfutottak. Füllel nem hallgatta senki.
+**Ellenőrzés:** a harmonika hangonként a dallamon van, a két változat egyforma hosszú; a jelenetek és a folytatás végigfutottak. Füllel nem hallgatta senki.
 
 ## 2026-12-28: levelező, incidens-rejtvény, üresjáratok
 
