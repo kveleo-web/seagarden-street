@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Anyu hangja, a felolvasott recept, énekelt BOMIDO-dalok
+- **Mit:** anyu mondatai a FLIDA-ban hanggal szólnak (Annika, Virág választása), a német két mondat magyaros akcentussal. A magyar mondatok az angol játékban némák, mint a többi magyar beszéd. A karácsonyi könyvben egy női hang németül olvassa fel a Zimtsterne-receptet a Stille Nacht fölött. A BOMIDO mindkét száma énekelt.
+- **Miért:** Virág kérte: anyu magyar, akcentusos németet kell beszélnie.
+- **Nyom:** `tools/flida_hang.py` (a kiejtés szerint átírt német szöveg is ott van), `tools/forras/flida_anyu_*.mp3`, `tools/forras/zimtsterne.mp3`, `tools/forras/bolt/dal_*.mp3`, `beall.gd` (`felolvasva`).
+- **Ellenőrzés:** a német mondatokat a gépi leiratozó hibátlanul értette. A két dal szövegét csak részben, a nyári számét alig. Végigjátszó próbák lefutottak; a hangerőket és az akcentust füllel nem ellenőriztem.
+
 ## 2026-12-27 – BOMIDO: a két polc azt árulja, ami ki van írva
 - **Mit:** a PARFÜM alatt parfümös üvegek állnak (hasáb, gömb, csepp, karcsú, gumilabdás), a KRÉM alatt pumpás flakon, csavaros tégely és tubus.
 - **Miért:** Virág kérte. Addig mindkét polcon ugyanazok a dobozok voltak.

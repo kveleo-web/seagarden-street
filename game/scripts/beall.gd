@@ -3,7 +3,7 @@ extends Node
 # Nyelv, hangerő, szövegtempó, teljes képernyő; mentés a user:// mappába.
 # Itt jönnek létre az irányítás akciói is (billentyű, egér, kontroller), és itt szólnak a hangok.
 
-const BESZED := ["sz_f_o1", "sz_f_o2", "sz_f_o3", "flida_penz1", "flida_penz2", "flida_nok", "kn_17", "kn_18", "kn_19", "kn_20", "kn_21", "kn_22",
+const BESZED := ["sz_f_a1", "sz_f_a1b", "sz_f_hivas", "sz_f_a2", "sz_f_a3", "sz_f_a3b", "sz_f_a3c", "sz_f_a4", "sz_f_a5", "sz_f_o1", "sz_f_o2", "sz_f_o3", "flida_penz1", "flida_penz2", "flida_nok", "kn_17", "kn_18", "kn_19", "kn_20", "kn_21", "kn_22",
 	"sz_d_1", "sz_d_2", "sz_d_3", "sz_d_4", "sz_d_5", "sz_d_6", "sz_d_7", "sz_d_8", "sz_d_9", "sz_d_10", "sz_d_11",
 	"sz_d_h1", "sz_d_h1b", "sz_d_h2", "sz_d_h2b", "sz_d_h3", "sz_d_h3b", "sz_d_h4"]      # tools/iroda_hang.py
 const FOSZLANY := ["duo_hu", "duo_en", "alfredo_hu", "alfredo_en", "lift_hu", "lift_en", "koltozes_hu", "koltozes_en", "folyoso_hu", "folyoso_en", "tinder_hu", "tinder_en", "csillam"]      # hallott beszélgetések, egy-egy fájlban
@@ -241,7 +241,7 @@ func szol(hova: Node, nev: String, db := -6.0) -> AudioStreamPlayer:
 
 # van-e felolvasva a felirat (a magyarul mondott sorok angol felirattal némák)
 func felolvasva(kulcs: String) -> bool:
-	return _hangok.has("sz_" + kulcs) and (nyelv == "hu" or not kulcs in ["d_9", "d_10"])
+	return _hangok.has("sz_" + kulcs) and (nyelv == "hu" or not kulcs in ["d_9", "d_10", "f_a1", "f_a1b", "f_hivas", "f_a2", "f_a3", "f_a3b", "f_a3c"])
 
 # hosszabb, körbeérő zene (ogg) egy jelenet saját lejátszójában; ahol az óra tart, ott lép be, mintha addig is szólt volna
 func zene(hova: Node, nev: String, db: float, elorol := false) -> AudioStreamPlayer:

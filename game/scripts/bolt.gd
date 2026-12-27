@@ -49,7 +49,7 @@ func _ready() -> void:
 	_indul()
 
 # A bolt listája a pult képernyőjén: két lejátszási sor, az egyik épp megy. (Kitalált előadók, saját zene.)
-const MASODIK := 28.33      # itt kezdődik a listán a második szám (tools/bolt_hang.py írja ki)
+const MASODIK := 32.98      # itt kezdődik a listán a második szám (tools/bolt_hang.py írja ki)
 var _zene: AudioStreamPlayer
 func _elso_szam() -> bool:
 	return _zene.get_playback_position() < MASODIK
@@ -66,7 +66,7 @@ func _kijelzo() -> void:
 			r.p(443 + i * 2, 156 - h, 1, h, b)
 		r.p(437, 156, 14, 1, Color("4a4e62"))
 		var hol := _zene.get_playback_position()
-		r.p(437, 156, clampf((hol if _elso_szam() else hol - MASODIK) / 28.0, 0.0, 1.0) * 14.0, 1, b))
+		r.p(437, 156, clampf((hol if _elso_szam() else hol - MASODIK) / 32.0, 0.0, 1.0) * 14.0, 1, b))
 	targy(370, 390, func():
 		bluem.flip_h = false
 		await mond(null, "b_lista1" if _elso_szam() else "b_lista2", {"tabla": true, "hol": Vector2(430, 118), "auto": 2.6, "vazlat": false}), Rect2(432, 144, 24, 18), Vector2(444, 146), true)

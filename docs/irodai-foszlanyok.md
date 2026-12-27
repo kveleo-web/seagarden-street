@@ -285,7 +285,7 @@ Angolul:
 - Eladó: That's not even yours.
 - Őr: No, but I was standing next to it.
 
-## A karácsonyi könyv receptje (`game/tools/forras/zimtsterne.txt`), felvételre vár
+## A karácsonyi könyv receptje (`game/tools/forras/zimtsterne.txt`)
 - Zimtsterne.
 - Drei Eiklar zu Schnee schlagen. Fünfundzwanzig Deka Staubzucker langsam dazu. Eine Tasse davon zur Seite stellen, das wird der Guss.
 - Fünfunddreißig Deka geriebene Mandeln, zwei Teelöffel Zimt, ein wenig Zitrone.

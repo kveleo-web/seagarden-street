@@ -39,3 +39,11 @@ w = np.where(abs(a) > .015)[0]; a = a[max(0, w[0] - 400):w[-1] + 1500]; ki('flid
 # a biztonsági őr három mondata (tools/forras/flida_or.mp3): szláv akcentusú, folyékony osztrák német, kurtán (Virág, 2026-12-27)
 a = be('tools/forras/flida_or.mp3'); a = sav(a, 90, 9000, 1); a = a / np.sqrt(np.mean(a[abs(a) > .02] ** 2)) * .19; a = np.tanh(a * 1.1) / 1.1
 for i, (k, v) in enumerate(((.02, 2.28), (2.46, 5.28), (5.46, 7.7))): ki(f'sz_f_o{i + 1}', a[int(k * R):int(v * R)], min(.85, abs(a).max()))
+# anyu (Annika, eleven_v3, nyelv: hu). A német két mondat szándékosan magyaros helyesírással készült, ettől magyar az akcentusa:
+#   "Entsúldigung, ich szúhe nur den Teszter!" / "Ó! Das vuszte ich nicht. Entsúldigung!"      (Virág, 2026-12-27)
+def anyu(f, reszek):
+    a = sav(be(f), 90, 9000, 1); a = np.tanh(a / np.sqrt(np.mean(a[abs(a) > .02] ** 2)) * .19 * 1.1) / 1.1
+    for nev, tol, ig in reszek:
+        x = a[max(0, int((tol - .07) * R)):int((ig + .16) * R)].copy(); n = int(.05 * R); x[:200] *= np.linspace(0, 1, 200); x[-n:] *= np.linspace(1, 0, n); ki('sz_' + nev, x, min(.85, abs(x).max()))
+anyu('tools/forras/flida_anyu_de.mp3', (('f_a4', .08, 2.86), ('f_a5', 3.54, 6.42)))
+anyu('tools/forras/flida_anyu_hu.mp3', (('f_a1', .1, 1.94), ('f_a1b', 2.42, 4.18), ('f_hivas', 4.88, 5.86), ('f_a2', 6.4, 7.88), ('f_a3', 8.28, 10.76), ('f_a3b', 11.24, 12.68), ('f_a3c', 12.86, 14.88)))
