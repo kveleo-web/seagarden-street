@@ -139,7 +139,7 @@ func _lapatol() -> void:
 		await _mozdit("_kez", Vector2(420, 300), 0.6)
 		return
 	await _kezhez(Vector2(196 + _tele * 26, FOLD - 4), 0.6)
-	Beall.hang("eso", -12.0, 1.7)
+	Beall.hang("as", -8.0, randf_range(0.94, 1.06))
 	for i in SZEL:
 		_h[i] = maxf(1.0, _h[i] - 5.0 * exp(-pow((i + BAL - 196 - _tele * 26) / 12.0, 2.0)))
 	_marok = true
@@ -170,7 +170,7 @@ func _vodorrel() -> void:
 	var cx: float = 224.0 + [0.0, -26.0, 22.0][_tornyok % 3]
 	await _mozdit("_vodor", Vector2(cx - 35, 96), 0.7)
 	_fejjel = true
-	Beall.hang("lepes", -4.0, 0.5)
+	Beall.hang("vodor", -6.0)
 	await _mozdit("_vodor", Vector2(cx - 35, FOLD - minf(_magas(cx), 16.0) - 82), 0.25)
 	await jel.var_(0.5)
 	# a torony: alul szélesebb, mert a vödör fejjel lefelé van
@@ -192,7 +192,7 @@ func _vodorrel() -> void:
 	create_tween().tween_property(self, "_vodor", Vector2(60, 118), 0.8).set_trans(Tween.TRANS_SINE)
 	while _all > 0.0:
 		await get_tree().process_frame
-	Beall.hang("eso", -5.0, 1.1)
+	Beall.hang("omlik", -7.0)
 	await jel.var_(2.1)
 	_tornyok += 1
 
@@ -206,6 +206,7 @@ func _apue() -> void:
 	tw.tween_property(self, "_nagy", Vector2(214, 128), 0.38)
 	await tw.finished
 	Beall.hang("lepes", 0.0, 0.35)
+	Beall.hang("omlik", -8.0, 1.25)
 	for i in range(80, 150):
 		_h[i] = minf(_h[i], 5.0 + sin(i * 0.5))
 		_arny[i] = 0.0

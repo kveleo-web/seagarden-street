@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://bipi0cd6tcmqo"
-path="res://.godot/imported/vakk.wav-fdf26a47605b678f034723446b25189b.sample"
+uid="uid://dq1fhq7cjgupn"
+path="res://.godot/imported/as.wav-3f391692bbe7ede30d9cabc395d2c303.sample"
 
 [deps]
 
-source_file="res://hang/vakk.wav"
-dest_files=["res://.godot/imported/vakk.wav-fdf26a47605b678f034723446b25189b.sample"]
+source_file="res://hang/as.wav"
+dest_files=["res://.godot/imported/as.wav-3f391692bbe7ede30d9cabc395d2c303.sample"]
 
 [params]
 

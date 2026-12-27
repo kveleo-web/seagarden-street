@@ -297,9 +297,8 @@ func _eszik(mit: String) -> bool:
 			tw.tween_property(self, "_falat", HELY, 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 			await tw.finished
 			_van = false
-			for i in 3:      # rág
-				Beall.hang("harsanas", -13.0 - i * 3.0, 0.75 - i * 0.05)
-				await var_(0.22)
+			Beall.hang("hal", -5.0, randf_range(0.95, 1.05))      # ropog a bunda, rág
+			await var_(0.6)
 		"szorp":
 			var tw := create_tween().set_trans(Tween.TRANS_SINE)
 			tw.tween_property(self, "_szorp_hol", Vector2(210, 244), 0.35)
@@ -314,7 +313,7 @@ func _eszik(mit: String) -> bool:
 			await tw2.finished
 		"uborka":
 			_ettek.uborka += 1
-			Beall.hang("harsanas", -4.0, 1.0 + _ettek.uborka * 0.05)
+			Beall.hang("uborka", -3.0, 0.96 + _ettek.uborka * 0.04)
 			await var_(0.6)
 		"sor":
 			var tw := create_tween().set_trans(Tween.TRANS_SINE)
@@ -332,7 +331,7 @@ func _eszik(mit: String) -> bool:
 			for i in 3:      # legfeljebb három korty, amíg nyomva tartja; mindegyiknél látszik, hogy fogy
 				if i > 0 and (_papa_a > 0.5 or not (Input.is_action_pressed("ok") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))):
 					break
-				Beall.hang("csepp", -3.0, 0.55 + i * 0.06)
+				Beall.hang("sor", -5.0, 1.0 - i * 0.05)
 				var k := create_tween().set_trans(Tween.TRANS_SINE)
 				k.tween_property(self, "_loty", 1.0, 0.14)
 				k.parallel().tween_property(self, "_korso_hol", Vector2(236, 224), 0.14)

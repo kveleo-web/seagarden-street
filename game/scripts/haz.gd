@@ -542,6 +542,8 @@ func _csiripel() -> void:
 	Beall.hang("pinty", -12.0 if _resz == 2 else -24.0, randf_range(0.95, 1.08))
 
 func _kutyafut() -> void:
+	if Beall.allat:
+		Beall.hang("kutya_orul", -14.0, 0.9)
 	_kutya.cel = 34.0 if _kutya.x > 120.0 else 212.0
 
 func _telefon() -> void:

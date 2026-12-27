@@ -22,6 +22,7 @@ var _volt := {}
 var _beszel := false
 var _nezelodik := false
 var _tav := 0.0
+var _kerek: AudioStreamPlayer
 var _all := false          # a határon áll a sor, a táj sem mozdul
 var _kinalt := 0           # hányszor kínálta nagyi
 var evett := false
@@ -55,6 +56,14 @@ func _ready() -> void:
 			_szem.draw_rect(Rect2(0, 270 - h, 480, h), Color(0.03, 0.03, 0.05)))
 	ui.add_child(_szem)
 	Beall.hatterhang("motor", -20.0)
+	_kerek = AudioStreamPlayer.new()      # a gumi a vizes úton: olyan hangos, amilyen gyorsan megy a kocsi
+	var ks: AudioStreamWAV = load("res://hang/kerek.wav")
+	ks.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	ks.loop_end = int(ks.get_length() * ks.mix_rate)
+	_kerek.stream = ks
+	_kerek.volume_db = -60.0
+	add_child(_kerek)
+	_kerek.play()
 	Beall.hatterhang("eso", -16.0, true)
 	_indul()
 
@@ -121,6 +130,7 @@ func _process(dt: float) -> void:
 	# a kocsisor araszol: elindul, megáll
 	_tav += dt
 	var v := 0.0 if _all else clampf(sin(_tav * 0.55) * 26.0, 0.0, 14.0)
+	_kerek.volume_db = lerpf(_kerek.volume_db, linear_to_db(0.0001 + v / 14.0 * 0.16), minf(1.0, dt * 4.0))
 	_tajx = fmod(_tajx + v * dt, 480.0)
 	_taj.region_rect.position.x = -floorf(_tajx)
 	_szem.queue_redraw()
@@ -330,7 +340,7 @@ func _kinal() -> void:
 	sugo("")
 	if elveszi:
 		evett = true
-		Beall.hang("harsanas", -14.0, 1.25)
+		Beall.hang("szendvics", -8.0)
 		_kez.kez.texture = _kez_tex[egy + 1]
 		await var_(0.7)
 		await mond(null, "a_nagyi_na", {"hol": Vector2(392, 92) if arc else FEJ["nagyi"], "auto": 1.3})

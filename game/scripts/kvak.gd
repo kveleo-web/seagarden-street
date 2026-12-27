@@ -98,7 +98,7 @@ func lep(dt: float, latszik: bool) -> void:
 			_t = 1.6
 			ir = -1.0
 			uj = not latszik
-			Beall.hang("uzenet", -16.0 if not latszik else -10.0, 0.9)
+			Beall.hang("kvak", -15.0 if not latszik else -10.0, randf_range(0.96, 1.04))
 	elif cs.has("v"):
 		for v in cs.v:
 			if v.size() > 2 and v[2] != "" and v[2] != jell:

@@ -46,8 +46,9 @@ static func flida(j: Jelenet) -> void:
 	j.targy(28, 62, func(): await _nyul(j, func():
 		Beall.hang("lepes", -8.0, 0.6)
 		szor(j, 1, 46, Rect2(8, 84, 74, 60), Vector2(-12, 14), Vector2(6, 26), 16.0, 5.0, [Color("c25e36"), Color("a44228"), Color("e08a2a")], 206.0, 2.0)
-		cica.fut = true), Rect2(8, 78, 76, 74), Vector2(44, 128))
-	# Egy kutya a fához kötve, az esőben. A bolt ajtaját nézi. Ha Bluem megsimogatja, hozzábújik, megrázza magát, vakkant,
+		cica.fut = true
+		Beall.hang("cica", -8.0)), Rect2(8, 78, 76, 74), Vector2(44, 128))
+	# Egy kutya a fához kötve, az esőben. A bolt ajtaját nézi. Ha Bluem megsimogatja, hozzábújik, megrázza magát, örül neki,
 	# és onnantól őt figyeli; amikor Bluem elindul, utánaugrik, ameddig a póráz engedi.
 	Beall.allat = false
 	Beall.ment()
@@ -60,7 +61,7 @@ static func flida(j: Jelenet) -> void:
 		if n.d.simi and i > 3.0 and bx > 98.0 and not n.d.ment:
 			n.d.ment = true
 			n.d.utana = 0.0
-			Beall.hang("vakk", -13.0, 1.06)
+			Beall.hang("kutya_nyusz", -13.0, 1.04)
 		if bx < 80.0 and i > 3.0:
 			n.d.ment = false
 		var bujik: bool = i < 1.1
@@ -89,13 +90,14 @@ static func flida(j: Jelenet) -> void:
 		j.bluem.flip_h = true
 		ku.i = 0.0
 		ku.simi = true
+		Beall.hang("kutya_nyusz", -9.0)
 		Beall.allat = true
 		Beall.ment()
 		await j.var_(1.1)
 		Beall.hang("eso", -14.0, 1.9)
 		szor(j, 1, 34, Rect2(52, 194, 14, 10), Vector2(-46, 46), Vector2(-44, -6), 130.0, 0.9, [Color("9aa2d0"), Color("c8ccec")], 210.0)
-		await j.get_tree().create_timer(1.1, false).timeout
-		Beall.hang("vakk", -9.0)), Rect2(46, 190, 24, 21), Vector2(60, 190))
+		await j.get_tree().create_timer(0.8, false).timeout
+		Beall.hang("kutya_orul", -7.0)), Rect2(46, 190, 24, 21), Vector2(60, 190))
 	# bicikli: csenget, és a lámpája felvillan
 	var bici := {"i": 9.0}
 	Rajz.uj(j, -8, func(n: Rajz):

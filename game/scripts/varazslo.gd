@@ -81,6 +81,7 @@ func _utkozik(a: float, b: float) -> bool:
 				return true
 	return false
 
+var _morog := -9.0
 func _process(dt: float) -> void:
 	dt = minf(dt, 0.05)
 	_t += dt
@@ -137,6 +138,9 @@ func _process(dt: float) -> void:
 						fogy = 0.4
 				"M":
 					var m := _hol(o, r)
+					if absf(x + 3.0 - m.x) < 16.0 and absf(y + 5.0 - m.y) < 14.0 and _t - _morog > 1.6:
+						_morog = _t
+						Beall.hang("var_szorny", -19.0, randf_range(0.9, 1.1))
 					if absf(x + 3.0 - m.x) < 7.0 and absf(y + 5.0 - m.y) < 8.0:
 						fogy = 0.9
 				"f", "~":
@@ -146,11 +150,11 @@ func _process(dt: float) -> void:
 				"K":
 					if not kulcs and absf(x + 3.0 - o * T - 3.0) < 7.0 and absf(y + 5.0 - r * T - 3.0) < 8.0:
 						kulcs = true
-						Beall.hang("ding", -12.0, 1.5)
+						Beall.hang("var_kulcs", -14.0)
 				"D":
 					if kulcs and absf(x + 3.0 - o * T - 3.0) < 4.0 and y + 10.0 > r * T:
 						_var = 0.01
-						Beall.hang("csippan", -14.0, 0.8)
+						Beall.hang("var_kapu", -14.0)
 						return
 					elif not kulcs and absf(x + 3.0 - o * T - 3.0) < 7.0 and y + 10.0 > r * T:
 						if _t - _zar > 1.4:      # rázza, nem nyílik
@@ -170,7 +174,7 @@ func _at(d: int, ujx: float) -> void:
 
 func _elvesz() -> void:
 	_halal = 0.0
-	Beall.hang("morajlas", -4.0)
+	Beall.hang("var_elmerul", -16.0)
 
 func _hol(o: int, r: int) -> Vector2:
 	return Vector2(o * T + 4.0 + (0.5 - 0.5 * cos(_t * 0.55)) * 84.0, r * T + 3.0 + sin(_t * 2.6) * 5.0)

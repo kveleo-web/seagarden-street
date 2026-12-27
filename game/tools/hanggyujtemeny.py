@@ -5,7 +5,7 @@ import numpy as np, wave, shutil, sys, os, tempfile, re
 CEL = sys.argv[1]; os.makedirs(CEL, exist_ok=True)
 HANG = {
     'havas': 'háttér - havas tévé (körbeér)', 'valcer': 'zene - a gróf keringője (körbeér)', 'sorozat': 'zene - esti sorozat (körbeér)', 'vidra': 'zene - vidramese (körbeér)',
-    'pinty': 'effekt - pinty', 'vakk': 'effekt - kutya vakkant', 'dorom': 'effekt - dorombolás', 'koppan': 'effekt - seprűnyél a mennyezeten',
+    'pinty': 'effekt - pinty', 'kerek': 'háttér - kocsikerék vizes úton (körbeér)', 'ertesites': 'effekt - megrendelve', 'cica': 'effekt - cica földet ér', 'kutya_nyusz': 'effekt - kutya nyüszít örömében', 'kutya_orul': 'effekt - kutya örül', 'szendvics': 'effekt - szendvicsevés', 'hal': 'effekt - sült hal', 'sor': 'effekt - korty sör', 'salata': 'effekt - uborkasaláta', 'uborka': 'effekt - uborka', 'as': 'effekt - lapát a homokban', 'omlik': 'effekt - omlik a vár', 'vodor': 'effekt - vödör', 'var_kulcs': 'varázsló - kulcs', 'var_szorny': 'varázsló - szörny', 'var_elmerul': 'varázsló - elmerül', 'var_kapu': 'varázsló - kapu', 'kvak': 'gép - KVAK üzenet', 'dorom': 'effekt - dorombolás', 'koppan': 'effekt - seprűnyél a mennyezeten',
     'betu': 'effekt - betű, gépelés', 'csepp': 'háttér - csöpögés', 'csippan': 'effekt - csippanás', 'ding': 'effekt - csengő',
     'dobban': 'effekt - öt lány dobbant', 'eso': 'háttér - eső (körbeér)', 'harsanas': 'effekt - uborkaharsanás', 'kattan': 'effekt - kattanás',
     'lepes': 'effekt - lépés', 'meghajto': 'gép - lemezmeghajtó', 'modem': 'gép - betárcsázás', 'morajlas': 'gép - a varázsló elmerül',

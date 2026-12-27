@@ -179,7 +179,7 @@ func _rendel() -> void:
 		Beall.ment()
 	_repul = {"i": i, "t": 0.0, "p": _cella(_val).get_center()}
 	_kosz = 2.2
-	Beall.hang("csippan", -14.0, 1.3)
+	Beall.hang("ertesites", -14.0)
 	var mp: float = {26: 10.0, 30: 9.0, 37: 7.5, 41: 6.0}[KINALAT[i][0]]
 	Menekules.indul(j, KINALAT[i][2], mp)
 	await get_tree().create_timer(0.7, false).timeout

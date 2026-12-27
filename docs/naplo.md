@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Zörejek: kutya, cica, evés, vár, varázsló, KVAK
+- **Mit:** Virág felvételei: a FLIDA előtti kutya nyüszít, majd örül (a vakkantás helyett), a kertben Argosz is; a cica hallhatóan földet ér; nagyi szendvicsét rágja Bluem; a telefonos rendelés visszajelez; a gumi a vizes úton annyira hangos, amilyen gyorsan araszol a kocsi. Újak: sült hal, sör, uborka, uborkasaláta, lapát, vödör, omló vár, KVAK, a varázslónál kulcs, szörny, kapu, elmerülés.
+- **Miért:** Virág küldte, illetve kérte.
+- **Nyom:** `tools/zorejek.py` (vágás, zajszűrés, hangerő), `tools/zorej.py` (új zörej készítése), `tools/forras/zorej/`.
+- **Ellenőrzés:** hangerő méréssel, végigjátszó próbák. Füllel nem ellenőriztem. A szendvics felvételén sok az alapzaj, erősen szűrtem.
+
 ## 2026-12-27 – Andris a rádióban, Alice a vonaton
 - **Mit:** A vízállásjelentést Andris mondja, a felirat hozzá igazodik. A pályaudvari és a kocsibeli bemondásokat Alice (hét felvétel); a peronon visszhangos tölcsér szól, a kocsiban rossz kis hangszóró, és ahol a felirat kihagy, ott a hang is recsegésbe vész. A felirat addig marad, amíg a bemondó beszél.
 - **Miért:** Virág választása: „Andris és Alice”.

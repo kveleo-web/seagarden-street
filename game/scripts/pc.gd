@@ -425,7 +425,7 @@ func _o(s: String, var_mp := 0.9) -> void:
 	_ir = -1.0
 	_chat.append({"ki": 1, "s": s})
 	_uj = _ablak != "uzenet" or _kivel != 0
-	Beall.hang("uzenet", -10.0)
+	Beall.hang("kvak", -10.0)
 
 func _valaszol(l: Array) -> int:
 	await var_(0.4)

@@ -106,7 +106,7 @@ func _unhandled_input(e: InputEvent) -> void:
 				legj = i
 		if legj >= 0:
 			_szeletek.remove_at(legj)
-			Beall.hang("harsanas", -16.0, randf_range(1.1, 1.3))
+			Beall.hang("salata", -9.0, randf_range(0.93, 1.08))
 			if _szeletek.is_empty():
 				_zar()
 	elif e.is_action_pressed("megse"):
