@@ -53,7 +53,8 @@
 - `game/scripts/villodzas.gd`: hibás fénycső baljós pillanatokra. `game/scripts/ovi_kint.gd`: út az oviba.
 - `game/shaders/tukor.gdshader`: tükröződés a nedves aszfalton és a bolt padlóján.
 
-- `game/scripts/jelzo.gd`: halk útmutató (padlópont, gomb Bluem feje fölött).
+- `game/scripts/jelzo.gd`: útmutató fénypontok, és segítség annak, aki elakad.
+- `game/scripts/ceger.gd`: a címkép neoncégére; a cégér és az időfeliratok képei: `game/art/cim/` (`tools/felirat.py`).
 - `game/shaders/legkor.gdshader`: közös sötét szél, köd, por. `game/shaders/falarnyek.gdshader`: falra vetülő árnyék, démonná nőhet.
 - `game/scripts/kar.gd`: nagyi karja. `game/scripts/radio.gd` + `game/hang/radio.wav`: rádió az autóban és a konyhában.
 - `game/art/auto/nagyi_kez*.png`: nagyi keze a szendviccsel (Pixelwright: `nagyi_kinal`, négy sáv egymás alatt: két kéz, megharapva, egy kéz, megharapva). A ruhaujjat a `scripts/kar.gd` rajzolja.

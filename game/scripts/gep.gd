@@ -398,4 +398,4 @@ func _sugo_rajz() -> void:
 		return
 	var s := _sugo_szoveg.split("    ", false)
 	for i in s.size():
-		Iras.rajzol(_sugo, s[i], Vector2(472 - Iras.szeles(s[i]), 256 - (s.size() - 1 - i) * 11), Color(0.91, 0.886, 0.83, 0.95 * _sugo_a), 1, Color(0.05, 0.04, 0.06, 0.8 * _sugo_a))
+		Iras.sugosor(_sugo, s[i], 472, 255 - (s.size() - 1 - i) * 15, _sugo_a)

@@ -40,10 +40,10 @@ func _epit() -> void:
 			_tetelek = ["inditas", "fejezetek", "beall"]
 			if not OS.has_feature("web"):
 				_tetelek.append("kilepes")
-			_y0 = 206
+			_y0 = 204
 		"fejezetek":
 			_tetelek = ["fejezet1", "fejezet2", "haz", "fejezet3", "vonat", "hazateres", "asztal", "hivas", "lakas", "vissza"]
-			_y0 = 108
+			_y0 = 100
 		"jelenetek":
 			_tetelek = JELENETEK + ["vissza"]
 			_y0 = 136
@@ -110,7 +110,7 @@ func _unhandled_input(e: InputEvent) -> void:
 func _sor_alatt(p: Vector2) -> int:
 	for i in _tetelek.size():
 		var y := _y0 + i * SOR
-		if p.y >= y - 4 and p.y < y + SOR - 4 and abs(p.x - 240) < 110:
+		if p.y >= y - 4 and p.y < y + SOR - 4 and (p.x < 170 if _bal() else abs(p.x - 240) < 110):
 			return i
 	return -1
 
@@ -189,17 +189,20 @@ func _vissza_beall() -> void:
 		_val = 1
 	_epit()
 
+# a címképen bal oldalt, az úton állnak a sorok; a szünetben és a beállításoknál középen
+func _bal() -> bool:
+	return mod in ["cim", "fejezetek", "jelenetek"]
+
 func _draw() -> void:
 	if mod == "szunet" or (mod == "beall" and _elozo == "szunet"):
 		draw_rect(Rect2(0, 0, 480, 270), Color(0.04, 0.04, 0.07, 0.72))
 	if mod == "fejezetek":      # tíz sor az autó fölött: sötétebb háttér kell mögé
 		draw_rect(Rect2(0, 0, 480, 270), Color(0.03, 0.04, 0.08, 0.6))
-	if mod in ["cim", "fejezetek", "jelenetek"]:
-		var cim := "Sea Garden"
-		var w := Iras.szeles(cim, 3)
-		Iras.rajzol(self, cim, Vector2(240 - w / 2, 54), AKTIV, 3, ARNYEK)
+	if mod == "jelenetek" or (mod == "beall" and _elozo == "cim"):
+		draw_rect(Rect2(0, 0, 480, 270), Color(0.03, 0.04, 0.08, 0.6))
+	if mod == "cim":
 		var al := Beall.t("alcim")
-		Iras.rajzol(self, al, Vector2(240 - Iras.szeles(al) / 2, 88), Color("c9bfa8"), 1, ARNYEK)
+		Iras.rajzol(self, al, Vector2(462 - Iras.szeles(al), 252), Color("8e887c"), 1, ARNYEK)
 	for i in _tetelek.size():
 		var t: String = _tetelek[i]
 		var y := _y0 + i * SOR
@@ -216,6 +219,11 @@ func _draw() -> void:
 				Iras.rajzol(self, v, Vector2(266, y), c, 1, ARNYEK)
 		else:
 			var w := Iras.szeles(cimke)
+			if _bal():
+				if i == _val:
+					draw_rect(Rect2(20, y - 1, 2, 9), Color("ff5a6e"))
+				Iras.rajzol(self, cimke, Vector2(30 if i == _val else 24, y), c, 1, ARNYEK)
+				continue
 			Iras.rajzol(self, cimke, Vector2(240 - w / 2, y), c, 1, ARNYEK)
 		if i == _val:
 			var x := 140 if mod == "beall" and t != "vissza" else 240 - Iras.szeles(cimke) / 2 - 10

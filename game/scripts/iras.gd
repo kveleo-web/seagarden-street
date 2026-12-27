@@ -24,3 +24,61 @@ static func rajzol(ci: CanvasItem, s: String, pos: Vector2, szin: Color, meret :
 
 static func szeles(s: String, meret := 1) -> int:
 	return Betuk.szelesseg(s) * meret
+
+# Súgósor: a gombok kupakként, a tennivaló mellettük (Virág, 2026-12-27: érthetőbb játékmenet). Jobbra zárva.
+const NYILAK := {"Balra": 0, "jobbra": 1, "Jobbra": 1, "Fel": 2, "Föl": 2, "le": 3, "Left": 0, "right": 1, "Right": 1, "Up": 2, "down": 3, "Below": 3, "Lent": 3}
+const KUPAK := ["Space", "Backspace", "A", "B", "Kar", "Stick"]
+static func _gombok(s: String) -> Array:      # [gombok, felirat]; ha nem gomb, üres és az egész sor
+	var i := s.find(": ")
+	if i < 0:
+		return [[], s]
+	var o := []
+	for g in s.left(i).split(", "):
+		if g in ["nyilak", "Nyilak", "arrows", "Arrows"]:
+			o.append_array([0, 1, 2, 3])
+		elif g == "WASD":
+			continue
+		elif NYILAK.has(g):
+			o.append(NYILAK[g])
+		elif g in KUPAK:
+			o.append(g)
+		else:
+			return [[], s]
+	return [o, s.substr(i + 2)]
+
+static func sugo_szeles(s: String) -> int:
+	var w := 0
+	for r in s.split("    ", false):
+		var g := _gombok(r)
+		for k in g[0]:
+			w += 11 if k is int else szeles(k) + 8
+		w += (3 if not g[0].is_empty() else 0) + szeles(g[1]) + 12
+	return w - 12
+
+static func sugosor(ci: CanvasItem, s: String, jobb: float, y: float, a: float) -> void:
+	var x := jobb - sugo_szeles(s)
+	var c := Color(0.91, 0.886, 0.83, 0.95 * a)
+	var ar := Color(0.05, 0.04, 0.06, 0.8 * a)
+	for r in s.split("    ", false):
+		var g := _gombok(r)
+		for k in g[0]:
+			var w: int = 9 if k is int else szeles(k) + 6
+			ci.draw_rect(Rect2(x - 1, y - 3, w + 2, 14), ar)
+			ci.draw_rect(Rect2(x + 1, y + 9, w - 2, 1), Color(0.55, 0.52, 0.5, 0.95 * a))      # a kupak alja
+			ci.draw_rect(Rect2(x, y - 1, w, 9), c)
+			ci.draw_rect(Rect2(x + 1, y - 2, w - 2, 11), c)
+			var t := Color(0.09, 0.08, 0.13, a)
+			if k is int:
+				for i in 3:
+					var v: Vector2 = [Vector2(3 + i, 3), Vector2(5 - i, 3), Vector2(4, 2 + i), Vector2(4, 4 - i)][k]
+					var m: Vector2 = [Vector2(0, i), Vector2(0, i), Vector2(i, 0), Vector2(i, 0)][k]
+					ci.draw_rect(Rect2(Vector2(x, y) + v - m, Vector2.ONE + m * 2.0), t)
+			else:
+				rajzol(ci, k, Vector2(x + 3, y), t)
+			x += w + 2
+		if not g[0].is_empty():
+			x += 3
+		for d in [Vector2(-1, 0), Vector2(1, 0), Vector2(0, -1), Vector2(0, 1)]:      # vékony sötét perem: homokon, füvön is olvasható
+			rajzol(ci, g[1], Vector2(x, y) + d, ar)
+		rajzol(ci, g[1], Vector2(x, y), c, 1, ar)
+		x += szeles(g[1]) + 12

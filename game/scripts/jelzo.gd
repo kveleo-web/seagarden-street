@@ -7,10 +7,12 @@ extends Node2D
 var j: Jelenet
 var _t := 0.0
 var _a := 0.0
+var _all := 0.0      # mióta nem történt semmi: aki elakad, annak a továbbvivő pont hívogatóbb, és a kép széle jelzi, merre van
 
 func _process(dt: float) -> void:
 	_t += dt
 	_a = move_toward(_a, 1.0 if j.jatekos != null and not j._foglalt else 0.0, dt * 4.0)
+	_all = _all + dt if j.jatekos != null and not j._foglalt else 0.0
 	queue_redraw()
 	var folott: bool = _a > 0.0 and j.jatekos != null and not j._foglalt and Beall.eger and not j.hely_itt(j.vilag(get_viewport().get_mouse_position())).is_empty()
 	for p in j.jelek:
@@ -29,6 +31,7 @@ func _draw() -> void:
 		return
 	var alatta := j.hely_itt(j.vilag(eg)) if Beall.eger else {}
 	var itt := j.hely_kozel()
+	var szele := [false, false]
 	for h in j.helyek:
 		if h.ter.has_area() or ((h.egyszer or h.erint) and h.volt):
 			continue
@@ -43,7 +46,24 @@ func _draw() -> void:
 			var ter: Rect2 = h.klikk
 			var kp := j.kepernyo(ter.get_center() if ter.has_area() else h.jel)
 			aura(self, Rect2(kp - ter.size * z / 2.0, ter.size * z), rajta, a, _t)
-			pont(self, j.kepernyo(h.jel).round(), rajta, a, _t, h.fo)
+			var hol := j.kepernyo(h.jel).round()
+			if h.fo and _all > 5.0 and (hol.x < 4.0 or hol.x > 476.0):
+				szele[0 if hol.x < 4.0 else 1] = true
+			if h.fo and _all > 12.0 and not rajta:      # lassan táguló, halvány gyűrű
+				var q := fposmod(_t * 0.45 + hol.x * 0.01, 1.0)
+				for i in 20:
+					var v := Vector2.from_angle(i * TAU / 20.0) * (4.0 + 9.0 * q)
+					draw_rect(Rect2((hol + v).round(), Vector2.ONE), Color("ffd27a", a * 0.85 * (1.0 - q)))
+			pont(self, hol, rajta, a, _t, h.fo)
+	for i in 2:
+		if szele[i]:
+			var x := (6.0 if i == 0 else 473.0) + roundf(sin(_t * 2.6) * 1.4) * (-1.0 if i == 0 else 1.0)
+			var c := Color("ffd27a", minf(1.0, (_all - 5.0) * 0.8) * 0.9 * _a)
+			for k in 4:
+				for e in [-1, 1]:
+					var p := Vector2(x + (k if i == 0 else -k), 150 + e * k)
+					draw_rect(Rect2(p + Vector2(0, 1), Vector2(2, 1)), Color(0.04, 0.05, 0.12, c.a * 0.7))
+					draw_rect(Rect2(p, Vector2(2, 1)), c)
 
 # A tárgy maga kap enyhe meleg fényt (derites.gd); ha rajta az egér, vagy Bluem ott áll, erősebbet, és az lélegzik.
 static func aura(n: CanvasItem, ter: Rect2, rajta: bool, a: float, t: float) -> void:

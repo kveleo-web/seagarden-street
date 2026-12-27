@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Neoncégér a címképen, időfeliratok, gombkupakos súgó
+- **Mit:**
+  - **Címkép:** a SEA GARDEN neoncégér a határállomás tetején, saját, egy vonalból hajlított betűkkel. Betűnként gyullad ki, a GARDEN E betűjének rossz a csöve. Eső, vizes úton elnyúló fény. A menü bal oldalt, az úton. A végén ugyanez a cégér.
+  - **Időfelirat** a jelenetek elején, ugyanilyen betűkkel: a jelenben mindig HÉTFŐ; a múltban 1988, MÁSNAP, NYÁR, PÉNTEK. A tábornál szándékosan nincs. Ahol a jegyzetek nem mondanak időt, ott sincs.
+  - **Súgó:** a gombok kupakként látszanak, a tennivaló mellettük.
+  - **Aki elakad:** öt másodperc után kis sárga nyíl a kép szélén, ha a továbbvivő dolog a képen kívül van; tizenkettő után halvány gyűrű a továbbvivő ponton.
+  - **Mozgás:** a kamera menet közben kicsit előrenéz; forduláskor, megálláskor por; a buborék a farkától nyílik; a jelenetváltás pöttyönként, középről nyílik.
+- **Miért:** Virág: „nézd át, hol nem elég érthető a játékmenet”, „legyen dinamikusabb”, „a főcím lehet moodybb, a tipográfia catchybb”.
+- **Nyom:** `ceger.gd`, `tools/felirat.py`, `art/cim/`, `jatek.gd` (`MIKOR`, `_idofelirat`), `iras.gd` (`sugosor`), `jelzo.gd` (`_all`), `jelenet.gd` (`_labpor`, `_kam_elore`), `buborek.gd`.
+- **Ellenőrzés:** 24 jelenet képe, végigjátszó próbák, 82 script betöltése, címkép és egy jelenet böngészőben.
+
 ## 2026-12-27 – Új hangok: német család, a baba vezetője, Ági lapja
 - **Mit:** Heidi gyerekesebb, Ingrid emelt hangon szól (a „Papa! Wann geht's los?” a régi). Uwe új hangja és mondatai: „Na, die Damen? Die Pferde warten schon, und ich auch.” Anyu németje folyékony, enyhe akcentussal. A pusztai mondatok is hallhatók; a „Kommst du, Heidi?”-t már Ingrid mondja. A babát a fehér pulcsis nő a sárkány hangján köszönti. Az Ági lapjáról szóló beszélgetés nője más hangon szól. „Nekem ilyenkor szekunder szégyenem van.”
 - **Miért:** Virág kérte és jóváhagyta.

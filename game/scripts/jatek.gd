@@ -24,6 +24,18 @@ func _ready() -> void:
 	_sotet.color = Color(0.03, 0.03, 0.05)
 	_sotet.size = Vector2(480, 270)
 	_sotet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Átmenet: a sötét nem egyszerre halványul, hanem pöttyönként nyílik ki középről, mint a szem (dither).
+	var arny := Shader.new()
+	arny.code = """shader_type canvas_item;
+float bayer(ivec2 p) { int x = p.x ^ p.y; return float(((x & 1) << 5) | ((p.y & 1) << 4) | ((x & 2) << 2) | ((p.y & 2) << 1) | ((x & 4) >> 1) | ((p.y & 4) >> 2)) / 64.0; }
+void fragment() {
+	vec2 p = floor(UV * vec2(480.0, 270.0));
+	float t = length((p - vec2(240.0, 150.0)) / vec2(290.0, 205.0));
+	float k = COLOR.a * 1.75 - 0.75 + 0.75 * clamp(t, 0.0, 1.0);
+	COLOR.a = COLOR.a >= 0.999 ? 1.0 : step(bayer(ivec2(p)) + 0.008, k);
+}"""
+	var anyag := ShaderMaterial.new(); anyag.shader = arny
+	_sotet.material = anyag
 	l.add_child(_sotet)
 	var ml := CanvasLayer.new(); ml.layer = 30; add_child(ml)
 	_menu = Menu.new()
@@ -82,6 +94,7 @@ func _cimkep() -> void:
 	Ablak.hataror(_cim, 0)
 	var k := Sprite2D.new(); k.texture = load("res://art/auto/franchia.png"); k.centered = false; k.position = Vector2(168, 156); k.modulate = Color(0.86, 0.84, 0.94); _cim.add_child(k)
 	var r := ColorRect.new(); r.color = Color(0.03, 0.03, 0.06, 0.35); r.size = Vector2(480, 270); r.mouse_filter = Control.MOUSE_FILTER_IGNORE; _cim.add_child(r)
+	_cim.add_child(Ceger.new())
 	_menu.nyit("cim")
 	Beall.hatterhang("motor", -18.0)
 	await _vilagosit(1.2)
@@ -173,8 +186,34 @@ func _indit() -> void:
 		_:
 			await _fejezet()
 
+# Időfelirat a jelenet elején: a jelenben mindig ugyanaz a hétfő. Ahol nem tudni, mikor vagyunk, ott nincs (a tábornál szándékosan).
+const MIKOR := {"kantin": "hetfo", "auto": "1988", "ovi_kint": "masnap", "jelen": "hetfo", "nemet": "hetfo", "nyaralo": "nyar", "haz": "pentek", "level": "hetfo", "asztal": "hetfo", "hivas": "hetfo", "lepcsohaz": "hetfo"}
+var _mikor: Sprite2D
+func _idofelirat(n: Node) -> void:
+	var nev: String = n.get_script().resource_path.get_file().get_basename()
+	if not MIKOR.has(nev):
+		return
+	var f: String = "res://art/cim/%s.png" % MIKOR[nev]
+	if not ResourceLoader.exists(f):
+		f = "res://art/cim/%s_%s.png" % [MIKOR[nev], Beall.nyelv]
+	if is_instance_valid(_mikor):
+		_mikor.queue_free()
+	var s := Sprite2D.new()
+	_mikor = s
+	s.texture = load(f)
+	s.centered = false
+	s.position = Vector2(20, 20)
+	_menu.get_parent().add_child(s)
+	s.modulate.a = 0.0
+	var tw := s.create_tween()
+	tw.tween_property(s, "modulate:a", 1.0, 0.5)
+	tw.tween_interval(2.4)
+	tw.tween_property(s, "modulate:a", 0.0, 0.9)
+	tw.tween_callback(s.queue_free)
+
 func _jelenet(n: Node) -> Variant:
 	_szin.add_child(n)
+	_idofelirat(n)
 	await _vilagosit(0.9)
 	var e = await n.vege
 	await _sotetit(0.9)
@@ -188,6 +227,7 @@ func _fejezet() -> void:
 	Beall.hatterhang("zsongas", -10.0)
 	var k := KANTIN.instantiate()
 	_szin.add_child(k)
+	_idofelirat(k)
 	await _vilagosit(1.2)
 	await k.vege
 	Beall.hang("harsanas", -2.0)
@@ -270,6 +310,7 @@ func _tanc(innen := 0) -> void:
 	if innen == 0:
 		var l = _uj("level")
 		_szin.add_child(l)
+		_idofelirat(l)
 		await _vilagosit(0.9)
 		await l.vege
 		# a kollégák feje átér a következő jelenetbe, elsötétülés nélkül
@@ -321,10 +362,9 @@ func _vege() -> void:
 			for y in RajzProg.H:
 				for x in RajzProg.W:
 					v.draw_rect(Rect2(184 + x * 2, 22 + y * 2, 2, 2), RajzProg.SZINEK[Beall.rajz[y * RajzProg.W + x]])
-		var s := "Sea Garden"
-		Iras.rajzol(v, s, Vector2(240 - Iras.szeles(s, 2) / 2, 100), Color("efe6d0"), 2)
+		v.draw_texture_rect_region(Ceger.KEP, Rect2(240 - Ceger.KEP.get_width() / 2, 74, Ceger.KEP.get_width(), Ceger.H), Rect2(0, Ceger.H, Ceger.KEP.get_width(), Ceger.H))
 		var s2 := Beall.t("vege1")
-		Iras.rajzol(v, s2, Vector2(240 - Iras.szeles(s2) / 2, 130), Color("a8a090"))
+		Iras.rajzol(v, s2, Vector2(240 - Iras.szeles(s2) / 2, 148), Color("a8a090"))
 		var s3 := Beall.sugo("sug_tovabb")
 		Iras.rajzol(v, s3, Vector2(240 - Iras.szeles(s3) / 2, 230), Color("6e6874")))
 	_szin.add_child(v)

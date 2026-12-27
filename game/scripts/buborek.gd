@@ -63,7 +63,7 @@ func mond(szoveg: String, anchor: Vector2, opt := {}) -> void:
 	_kiirva = false
 	z_index = 50
 	var tw := create_tween()
-	tw.tween_property(self, "_alpha", 1.0, 0.12)
+	tw.tween_property(self, "_alpha", 1.0, 0.16)
 	tw.parallel().tween_property(self, "position:y", position.y, 0.12).from(position.y + 2)
 	queue_redraw()
 	await kesz
@@ -135,7 +135,8 @@ func _draw() -> void:
 	var sz := _set_a(TABLA_SZOVEG if _tabla else (IDEGEN_SZOVEG if _idegen else SZOVEG))
 	var w := _w
 	var h := _h
-	draw_rect(Rect2(0, 0, w, h), ki)
+	var ny := 1.0 if _zar or _alpha >= 1.0 else smoothstep(0.0, 1.0, _alpha)      # a farkától nyílik ki
+	draw_rect(Rect2(roundf(_farok_x * (1.0 - ny)), 0, roundf(w * ny), h), ki)
 	if not _tabla:
 		var fx := int(_farok_x)
 		for i in 3:

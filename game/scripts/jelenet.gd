@@ -445,14 +445,10 @@ func sugo(kulcs: String) -> void:
 func _sugo_rajz() -> void:
 	if _sugo_szoveg == "" or _sugo_a <= 0.0:
 		return
-	var w := Betuk.szelesseg(_sugo_szoveg)
-	var c := Color("e8e2d4"); c.a = 0.95 * _sugo_a
-	var a := Color(0.05, 0.04, 0.06, 0.8 * _sugo_a)
 	if _sugo_kulcs == "sug_kinal":      # a világos fólia fölött is olvasható
-		_sugo.draw_rect(Rect2(480 - w - 13, 252, w + 13, 15), Color(0.05, 0.04, 0.08, 0.75 * _sugo_a))
-	for d in [Vector2(-1, 0), Vector2(1, 0), Vector2(0, -1), Vector2(0, 1)]:      # vékony sötét perem: homokon, füvön is olvasható
-		Iras.rajzol(_sugo, _sugo_szoveg, Vector2(480 - w - 8, 256) + d, a)
-	Iras.rajzol(_sugo, _sugo_szoveg, Vector2(480 - w - 8, 256), c, 1, a)
+		var w := Iras.sugo_szeles(_sugo_szoveg)
+		_sugo.draw_rect(Rect2(480 - w - 13, 250, w + 13, 17), Color(0.05, 0.04, 0.08, 0.75 * _sugo_a))
+	Iras.sugosor(_sugo, _sugo_szoveg, 472, 255, _sugo_a)
 
 # --- játékos-irányítás ---
 func iranyit(f: AnimatedSprite2D, xmin: float, xmax: float, seb := 40.0) -> void:
@@ -469,11 +465,35 @@ func elenged() -> void:
 	jatekos = null
 	_v = 0.0
 
+var _kam_elore := 0.0
+# Forduláskor és lendületből megálláskor egy kis por száll fel a lába alól.
+var _labporok := []
+var _labpor_rajz: Node2D
+func _labpor(ir: float) -> void:
+	if _labpor_rajz == null:
+		_labpor_rajz = Node2D.new()
+		_labpor_rajz.z_index = 6
+		_labpor_rajz.draw.connect(func():
+			for p in _labporok:
+				_labpor_rajz.draw_rect(Rect2((p[0] as Vector2).round(), Vector2(p[3], 1)), Color(0.86, 0.84, 0.88, 0.42 * (1.0 - p[2]))))
+		add_child(_labpor_rajz)
+	for i in 5:
+		_labporok.append([jatekos.position + Vector2(randf_range(-3, 3), -1), Vector2(ir * randf_range(6, 26), randf_range(-13, -3)), 0.0, 1 + i % 2])
+
 func _process(delta: float) -> void:
 	_leptet()
+	if not _labporok.is_empty():
+		for p in _labporok:
+			p[0] += p[1] * delta
+			p[1] *= 1.0 - 2.5 * delta
+			p[2] += delta * 2.2
+		_labporok = _labporok.filter(func(p): return p[2] < 1.0)
+		_labpor_rajz.queue_redraw()
 	_melyseg()
 	if kamera and kovet:
-		kamera.position = Vector2(round(kovet.position.x), _kam_y)
+		# menet közben kicsit előrenéz, arra, amerre Bluem tart
+		_kam_elore = move_toward(_kam_elore, 34.0 * signf(_v) if absf(_v) > 20.0 else 0.0, delta * (46.0 if _v != 0.0 else 18.0))
+		kamera.position = Vector2(round(kovet.position.x + _kam_elore), _kam_y)
 	if jatekos == null or _foglalt:
 		_v = 0.0
 		return
@@ -506,6 +526,7 @@ func _process(delta: float) -> void:
 				return
 	if irany != 0.0:
 		if _v * irany < 0.0:
+			_labpor(signf(_v))
 			_v = 0.0
 			_lendul = 0.0
 		# hosszabb úton, vagy ha nyomva tartják, belelendül (a szándékosan lassú séta marad lassú)
@@ -514,6 +535,8 @@ func _process(delta: float) -> void:
 		_v = move_toward(_v, irany * _seb * gyors, 700.0 * delta)
 		_megy(delta)
 	elif _v != 0.0:
+		if _lendul > 0.75:
+			_labpor(signf(_v))
 		# befejezi a lépést: összezárt lábbal áll meg, nem félúton
 		var hatra: float = fposmod(ALLO - float(jatekos.get_meta("faz")), 0.5) * float(jatekos.get_meta("kor"))
 		_lendul = 0.0
