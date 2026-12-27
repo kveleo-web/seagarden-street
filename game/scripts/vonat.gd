@@ -84,7 +84,10 @@ func _uj_hely(nev: String, szel: int) -> void:
 
 func _bemondo(kulcs: String, auto := 2.2) -> void:
 	Beall.hang("ding", -14.0, 0.8)
-	Beall.hang("radio", -22.0, 0.9)
+	await get_tree().create_timer(0.45, false).timeout
+	Beall.hang(kulcs, -10.0 if kulcs.begins_with("vo_p") else -9.0)
+	# a felirat addig marad, amíg a bemondó beszél (a visszhang végét már nem várja meg)
+	auto = maxf(auto, Beall.hossz(kulcs) - (2.0 if kulcs.begins_with("vo_p") else 0.4) - Beall.t(kulcs).length() / Beall.betutempo())
 	await mond(null, kulcs, {"hol": Vector2(240, 58), "auto": auto})
 
 # --- a peron ---

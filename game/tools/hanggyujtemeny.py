@@ -10,7 +10,7 @@ HANG = {
     'dobban': 'effekt - öt lány dobbant', 'eso': 'háttér - eső (körbeér)', 'harsanas': 'effekt - uborkaharsanás', 'kattan': 'effekt - kattanás',
     'lepes': 'effekt - lépés', 'meghajto': 'gép - lemezmeghajtó', 'modem': 'gép - betárcsázás', 'morajlas': 'gép - a varázsló elmerül',
     'motor': 'háttér - régi kocsi motorja (körbeér)', 'ora': 'háttér - falióra (körbeér)', 'plaza': 'háttér - pláza (körbeér)',
-    'radio': 'háttér - távoli rádiómormolás (körbeér)', 'vizallas': 'háttér - vízállásjelentés az autórádióban (körbeér)', 'uzenet': 'gép - üzenet érkezik', 'zsongas': 'háttér - irodai zsongás (körbeér)',
+    'radio': 'háttér - távoli rádiómormolás (körbeér)', 'vo_p1': 'bemondó - pályaudvar, késik', 'vo_p2': 'bemondó - pályaudvar, másik vágány', 'vo_h1': 'bemondó - kocsi, átszállás', 'vo_h2': 'bemondó - kocsi, a késés oka', 'vo_h3': 'bemondó - kocsi, szétkapcsolás', 'vo_h4': 'bemondó - kocsi, Seagarden', 'vo_h5': 'bemondó - kocsi, gyógyfürdő', 'vizallas': 'háttér - vízállásjelentés az autórádióban (körbeér)', 'uzenet': 'gép - üzenet érkezik', 'zsongas': 'háttér - irodai zsongás (körbeér)',
     'torna': 'zene - tornaóra 112bpm', 'szolo': 'zene - a szóló', 'cd_alter': 'zene - postán jött CD, első szám 104bpm', 'cd_metal': 'zene - postán jött CD, metál 168bpm'}
 be = {f[:-4] for f in os.listdir('hang') if f.endswith('.wav')}
 assert be == set(HANG), f'nincs neve: {be ^ set(HANG)}'

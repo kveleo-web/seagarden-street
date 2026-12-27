@@ -3,8 +3,8 @@ extends Node2D
 # Régi rádió: be- és kikapcsolható. A vízállásjelentés szól (tools/vizallas_hang.py), a felirat a hanggal együtt vált.
 
 const SOROK := ["r_1", "r_2", "r_3", "r_4", "r_5", "r_6", "r_7", "r_8"]
-const KEZD := [1.4, 3.5, 5.64, 10.12, 13.78, 17.02, 21.34, 25.34]      # mikor kezdődik a sor a felvételen (mp)
-const VEGE := 28.6
+const KEZD := [1.4, 2.92, 4.96, 9.27, 12.52, 15.8, 19.64, 24.07]      # mikor kezdődik a sor a felvételen (mp)
+const VEGE := 27.0
 
 var be := false
 var skala := Rect2()        # a világító skála

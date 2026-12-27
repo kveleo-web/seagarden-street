@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – Andris a rádióban, Alice a vonaton
+- **Mit:** A vízállásjelentést Andris mondja, a felirat hozzá igazodik. A pályaudvari és a kocsibeli bemondásokat Alice (hét felvétel); a peronon visszhangos tölcsér szól, a kocsiban rossz kis hangszóró, és ahol a felirat kihagy, ott a hang is recsegésbe vész. A felirat addig marad, amíg a bemondó beszél.
+- **Miért:** Virág választása: „Andris és Alice”.
+- **Nyom:** `tools/bemondo_hang.py` (az `allomas_hang.py` helyett), `tools/forras/`, `hang/vo_*.wav`, `vonat.gd` (`_bemondo`), `radio.gd` (`KEZD`). Roger felvétele: `tools/forras/vizallas_roger.mp3`.
+- **Ellenőrzés:** visszaíratás beszédfelismerővel, végigjátszó próbák, böngésző. Füllel nem ellenőriztem.
+
 ## 2026-12-27 – ElevenLabs bekötve, hangpróbák
 - **Mit:** `tools/beszed.py` beszédet készít az ElevenLabsszel, `tools/allomas_hang.py` pályaudvari hangszórót és visszhangot tesz rá, a `tools/vizallas_hang.py` más felvétellel is fut. Próbák: a vízállásjelentés Andris hangján, az első vonatos bemondás Matilda, Alice és Andris hangján. A játékba még egyik sem került be, Virág választ.
 - **Miért:** Virág összekötötte a fiókját; „Mehet a próba”.

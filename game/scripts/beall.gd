@@ -30,7 +30,7 @@ func _ready() -> void:
 	_akciok()
 	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
-	for n in ["betu", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "vakk"]:
+	for n in ["betu", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "vakk", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5"]:
 		_hangok[n] = load("res://hang/%s.wav" % n)
 	for i in 6:
 		var p := AudioStreamPlayer.new()
@@ -172,6 +172,9 @@ func hang(nev: String, db := 0.0, pitch := 1.0) -> void:
 			p.pitch_scale = pitch
 			p.play()
 			return
+
+func hossz(nev: String) -> float:
+	return _hangok[nev].get_length()
 
 var _hatter_tw := {}
 func hatterhang(nev: String, db := -6.0, masodik := false) -> void:

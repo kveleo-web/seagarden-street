@@ -1,10 +1,10 @@
-# A vízállásjelentés az autórádióban: Virág felvétele (tools/forras/vizallas.mp3, ElevenLabs-hang) régi kazettán és gyenge adáson át.
+# A vízállásjelentés az autórádióban: Andris hangja (tools/forras/vizallas_andris.mp3, ElevenLabs; Virág választása) régi kazettán és gyenge adáson át.
 # Más felvétellel: python3 tools/vizallas_hang.py <forrás.mp3> <kimenet.wav>. Kell hozzá ffmpeg. Kimenet: hang/vizallas.wav, körbeér.  A sorok kezdete a scripts/radio.gd KEZD listájában van.
 import subprocess, sys, wave, os, numpy as np
 from scipy.signal import butter, sosfilt, sosfiltfilt
 R = 22050; r = np.random.default_rng(12)
 ELO, UTO = 1.4, 4.2      # ennyi puszta sistergés előtte és utána
-m = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'forras', 'vizallas.mp3')
+m = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'forras', 'vizallas_andris.mp3')
 ki = 'hang/vizallas.wav'
 if len(sys.argv) > 2: m, ki = sys.argv[1:3]
 a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', m, '-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768
