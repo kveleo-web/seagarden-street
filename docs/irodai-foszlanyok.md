@@ -10,7 +10,7 @@ A többi asztal felől jön, tompán, evőeszközcsörgés közt. Egyszerre egy 
 - Megmondtam neki: kertes ház, vagy keressen mást.
 - Mindennap kimegyek az építkezésre, mert ha nem állok ott, nem csinálnak semmit.
 - A konyhaszigetet már kétszer elbontattam velük.
-- Aki negyven fölött albérletben él, az magára vessen.
+- A húgomnak is van lakása. A szüleink haszonélvezetével. Hát, az nem saját lakás, az gyerekszoba. (Bluem nem reagál rá.)
 - A terasz még nincs kész, de a kovácsoltvas kapu már áll.
 
 **Ugyanott: a vagánykodó apuka**

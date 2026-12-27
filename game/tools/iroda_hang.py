@@ -32,8 +32,9 @@ def ki2(nev, x, old, tav):
     with wave.open(f'hang/{nev}.wav', 'w') as w: w.setparams((2, 2, R, len(m), 'NONE', '')); w.writeframes((np.clip(m, -.98, .98) * 32767).astype('<i2').tobytes())
     print(nev, round(len(m) / R, 2), 'mp, csúcs', round(abs(m).max(), 2))
 haz, no, sa, ap = sorok('haz'), sorok('no'), sorok('sarkany'), sorok('apuka')
+sa[4] = sorok('sarkany2')[0]      # az albérletes mondat helyett (Virág, 2026-12-27)
 ap[0] = sorok('apuka2')[0]      # az első felvételen elharapta az Apgart
-KN = [(sa[0], -.35, 0), (ap[0], -.6, .06), (sa[1], -.3, .02), (ap[1], -.55, 0), (haz[1], -.95, .75), (sa[4], -.3, 0), (ap[5], -.55, .05), (no[0], .7, .3), (ap[2], -.6, .05), (sa[2], -.4, .12),
+KN = [(sa[0], -.35, 0), (ap[0], -.6, .06), (sa[4], -.3, 0), (ap[1], -.55, 0), (haz[1], -.95, .75), (sa[1], -.3, .02), (ap[5], -.55, .05), (no[0], .7, .3), (ap[2], -.6, .05), (sa[2], -.4, .12),
       (haz[2], -.95, .8), (ap[3], -.55, .1), (sa[3], -.35, .05), (no[1], .75, .35), (ap[4], -.6, .02), (sa[5], -.35, .1), (haz[4], -.95, .7), (no[2], .8, .4)]
 for i, (x, o, t) in enumerate(KN): ki2(f'kn_{i + 1}', x, o, t)
 kn = [x[0] for x in KN]

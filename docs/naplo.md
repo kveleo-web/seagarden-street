@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-27 – A sárkány mondata: a húga lakása
+- **Mit:** az „Aki negyven fölött albérletben él…” helyett: „A húgomnak is van lakása. A szüleink haszonélvezetével. Hát, az nem saját lakás, az gyerekszoba.”
+- **Miért:** Bluem a saját lakásában él, a szülei haszonélvezeti jogával (`docs/sztori-a-kartyakbol.md`). A mondat másról szól, Bluem füle hallatára; senki nem magyarázza. Virág jóváhagyta.
+- **Nyom:** `tools/iroda_hang.py` (`sarkany2`), `hang/kn_3.wav` (harmadiknak hangzik el, hogy gyors evésnél is hallatsszon).
+- **Ellenőrzés:** visszaírás beszédfelismerővel, kantin végigjátszó próba, böngészős kép.
+
 ## 2026-12-27 – Tisztább, száraz hangok; finomabb átváltozás az ablaknál; a csiszorgás csak rajzoláskor
 - **Mit:**
   - Kantin: nincs visszhang, a távolságot hangerő, tompaság és oldal adja (sztereó). A szomszéd asztalnál, Bluem mellett két új hang ül: főnökösködő harmincas nő (hitel, építkezés) és vagánykodó, már megtört apuka (Apgar, motor, Kati). A többiek távolabb.
