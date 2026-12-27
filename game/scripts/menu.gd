@@ -209,6 +209,9 @@ func _draw() -> void:
 	if mod == "cim":
 		var al := Beall.t("alcim")
 		Iras.rajzol(self, al, Vector2(462 - Iras.szeles(al), 252), Color("8e887c"), 1, ARNYEK)
+	if mod == "szunet":
+		var me := Beall.t("mentve")
+		Iras.rajzol(self, me, Vector2(240 - Iras.szeles(me) / 2, 168), Color("6e6874"), 1, ARNYEK)
 	for i in _tetelek.size():
 		var t: String = _tetelek[i]
 		var y := _y0 + i * SOR

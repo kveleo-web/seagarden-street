@@ -16,6 +16,7 @@ var nappal := false          # próbához: a hétvégétől
 var ejjel := false          # próbához: a szobája estéje
 var osszeall := false        # próbához: Bluem már a rúdnál áll
 var indul := false          # próbához: az utolsó évtől
+var innen := 0               # mentésből: 1 hétvége, 2 a szobája, 3–5 a későbbi évek
 var evek := false            # próbához: a kész padlástól
 var _resz := 1
 var _bl: AnimatedSprite2D
@@ -126,7 +127,7 @@ func _ready() -> void:
 	_fedo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(_fedo)
 	Rajz.uj(ui, 5, _pont_rajz)
-	_resz = 3 if evek or indul or ejjel else 2 if nappal else 1
+	_resz = 3 if evek or indul or ejjel or innen > 1 else 2 if nappal or innen == 1 else 1
 	_forog()
 
 func _leul(nev: String, x: float, talp: float) -> Sprite2D:
@@ -858,10 +859,12 @@ func _forog() -> void:
 		await _pentek()
 		await _sotet(true)
 		_resz = 2
+		Beall.pont(1)
 	if _resz == 2:
 		await _hetvege()
 		await _sotet(true, 1.6)
 		_resz = 3
+		Beall.pont(2)
 	await _kesobb()
 	for p in _hangs + _hos:
 		p.stop()
@@ -1032,7 +1035,7 @@ func _kesobb() -> void:
 	_szol(_hangs[0], "valcer")
 	_macska.hol = Vector2(304, 106)
 	_kutya = {"x": 34.0, "cel": 34.0, "bal": false}
-	if not indul:      # előbb a saját szobája az emeleten
+	if not indul and innen < 3:      # előbb a saját szobája az emeleten
 		_fal = -9.0
 		var sz := Szobam.new()
 		sz.z_index = 40
@@ -1046,12 +1049,12 @@ func _kesobb() -> void:
 		sz.queue_free()
 		_kam.make_current()
 		_fal = 0.0
-	for kor in range(2 if indul else 0, 3):
+	for kor in range(2 if indul else clampi(innen - 3, 0, 2), 3):
 		_kor = kor
+		Beall.pont(3 + kor)
 		_lerakott = 0
-		if kor > 0:      # papa, amikor Bluem tizenhét (Virág, 2026-12-26); a kalapja ott marad
-			_csalad.papa.visible = false
-			_kalap = true
+		_csalad.papa.visible = false      # papa, amikor Bluem tizenhét: az álom és a tükör után már csak a kalapja van ott (Virág, 2026-12-28)
+		_kalap = true
 		_babakat(kor)
 		_uj_bluem("bluem_kamasz", 1, 380 if kor else 256)
 		_dolgok = []

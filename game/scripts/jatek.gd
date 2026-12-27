@@ -168,6 +168,7 @@ func _indit() -> void:
 # A játék sorrendje. Minden állomásnál ment, onnan folytatható (Beall.allas_ki).
 const SORREND := ["auto", "flida", "ovi_kint", "ovi", "otthon", "jelen", "bolt", "lift", "nemet", "nyaralo", "haz", "level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "evek", "vonat", "hazateres", "asztal", "hivas", "utca", "lepcsohaz", "lakas"]
 var _ment := false
+var _resz := 0
 var _ut := {}      # amit az első fejezet jelenetei egymásnak továbbadnak
 func _allomas(nev: String) -> void:
 	if _ment:
@@ -175,9 +176,13 @@ func _allomas(nev: String) -> void:
 
 func _innentol(nev: String) -> bool:      # igaz, ha a demó végénél megállt
 	var i := maxi(0, SORREND.find(nev))
+	_resz = _ut.get("resz", 0)      # ha egy jelenet közepén hagyta abba
 	while i < SORREND.size():
+		_ut["resz"] = _resz
 		_allomas(SORREND[i])
 		await _lepes(SORREND[i])
+		_resz = 0
+		_ut["resz"] = 0
 		if SORREND[i] == "haz":      # itt zárul a demó, amikor Bluem elköltözik (a folyosó fejezetzárás); a címlapon a Folytatás innen visz tovább
 			_allomas(SORREND[i + 1])
 			return true
@@ -218,6 +223,10 @@ func _lepes(nev: String) -> void:
 			await _jelenet(_uj("nemet"))
 		"nyaralo":
 			await _nyaralo()
+		"haz":
+			var ha = _uj("haz")
+			ha.innen = _resz
+			await _jelenet(ha)
 		"level":
 			await _level()
 		"evek":
@@ -292,16 +301,26 @@ func _fejezet() -> bool:
 
 # 1987: lift, halasbódé, folyosó
 func _kozjatek() -> void:
-	var li = _uj("lift")
-	_szin.add_child(li)
-	await _vilagosit(0.9)
-	await li.vege
+	if _resz >= 2:
+		await _jelenet(_uj("folyoso"))
+		return
+	var li: Node = null
+	if _resz == 0:
+		li = _uj("lift")
+		_szin.add_child(li)
+		await _vilagosit(0.9)
+		await li.vege
+		Beall.pont(1)
 	# a hal képe átér a következő jelenetbe, elsötétülés nélkül
 	var hb = _uj("halasbode")
 	hb.halrol = true
 	_szin.add_child(hb)
-	li.queue_free()
+	if li:
+		li.queue_free()
+	else:
+		_vilagosit(0.9)
 	await hb.vege
+	Beall.pont(2)
 	await _sotetit(0.9)
 	Beall.csend()
 	hb.queue_free()
@@ -310,11 +329,16 @@ func _kozjatek() -> void:
 
 # 2. fejezet: német telefon a folyosón -> nyaraló, anyu kérdése -> póni, fogat vagy marad -> a hívás a jelenben
 func _nyaralo() -> void:
-	var hova: String = await _jelenet(_uj("nyaralo"))
-	if hova != "marad":
+	var hova: String = _ut.get("hova", "marad")
+	if _resz == 0:
+		hova = await _jelenet(_uj("nyaralo"))
+		_ut["hova"] = hova
+		Beall.pont(1)
+	if hova != "marad" and _resz < 2:
 		var p = _uj("puszta")
 		p.fogat = hova == "fogat"
 		await _jelenet(p)
+	Beall.pont(2)
 	var n = _uj("nemet")
 	n.vissza = true
 	await _jelenet(n)

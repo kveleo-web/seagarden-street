@@ -82,7 +82,7 @@ static func nyil(n: CanvasItem, p: Vector2, t: float, a := 1.0) -> void:
 static func cimke(n: CanvasItem, p: Vector2, mit: String) -> void:
 	if Beall.cimkek >= 2 and Beall.tetlen < 6.0:
 		return
-	var s := "%s: %s" % [Beall.sugo("do_gomb"), Beall.t("do_" + mit)]
+	var s := "%s: %s" % [Beall.sugo("do_gomb"), Sz.T["do_" + mit][0]]
 	var w := Iras.sugo_szeles(s)
 	Iras.sugosor(n, s, clampf(p.x + w / 2.0, w + 8.0, 472.0), maxf(8.0, p.y - 10.0), 1.0)
 

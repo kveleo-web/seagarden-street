@@ -155,7 +155,7 @@ func turelem() -> float:
 
 # súgó a megfelelő eszközhöz: kulcs_k / kulcs_p
 func sugo(kulcs: String) -> String:
-	return t(kulcs + ("_p" if pad else "_e" if eger else "_k"))
+	return Sz.T[kulcs + ("_p" if pad else "_e" if eger else "_k")][0]      # ikon lesz belőle, ezért nyelvtől független (ikonok.gd)
 
 # --- irányítás ---
 func _akciok() -> void:
@@ -186,6 +186,8 @@ func _akciok() -> void:
 
 # --- beállítások ---
 func _betolt() -> void:
+	_masolatbol(FAJL)
+	_masolatbol(ALLAS)
 	var c := ConfigFile.new()
 	if c.load(FAJL) != OK:
 		return
@@ -208,7 +210,11 @@ func uj_jatek() -> void:
 		var v = DONTES[k]
 		set(k, v.duplicate() if v is Array or v is Dictionary or v is PackedByteArray else v)
 
+var _hol := ""
+var _hol_ut := {}
 func allas_ki(hol: String, ut: Dictionary) -> void:
+	_hol = hol
+	_hol_ut = ut
 	var c := ConfigFile.new()
 	c.set_value("a", "hol", hol)
 	c.set_value("a", "ut", ut)
@@ -216,6 +222,27 @@ func allas_ki(hol: String, ut: Dictionary) -> void:
 	for k in DONTES:
 		c.set_value("d", k, get(k))
 	c.save(ALLAS)
+	_masolat(ALLAS)
+
+# Mentési pont egy hosszú jeleneten belül (haz, nyaralo, lift): a jelenet hányadik részénél jár.
+func pont(k: int) -> void:
+	if _hol != "":
+		_hol_ut["resz"] = k
+		allas_ki(_hol, _hol_ut)
+
+# Böngészőben a localStorage-ban is ott van: az azonnal ír, a user:// csak a háttérben.
+func _masolat(f: String) -> void:
+	if OS.has_feature("web"):
+		var b := Marshalls.raw_to_base64(FileAccess.get_file_as_bytes(f))
+		JavaScriptBridge.eval("try{localStorage.setItem('seagarden:%s','%s')}catch(e){}" % [f.get_file(), b], true)
+
+func _masolatbol(f: String) -> void:
+	if OS.has_feature("web") and not FileAccess.file_exists(f):
+		var b = JavaScriptBridge.eval("(()=>{try{return localStorage.getItem('seagarden:%s')||''}catch(e){return ''}})()" % f.get_file(), true)
+		if b is String and b != "":
+			var ki := FileAccess.open(f, FileAccess.WRITE)
+			if ki:
+				ki.store_buffer(Marshalls.base64_to_raw(b))
 
 func van_allas() -> bool:
 	return FileAccess.file_exists(ALLAS)
@@ -232,6 +259,9 @@ func allas_be() -> Dictionary:
 func allas_torol() -> void:
 	if van_allas():
 		DirAccess.remove_absolute(ALLAS)
+	_hol = ""
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("try{localStorage.removeItem('seagarden:allas.cfg')}catch(e){}", true)
 
 func ment() -> void:
 	var c := ConfigFile.new()
@@ -246,6 +276,7 @@ func ment() -> void:
 	c.set_value("b", "allat", allat)
 	c.set_value("b", "kantin_kor", kantin_kor)
 	c.save(FAJL)
+	_masolat(FAJL)
 
 var _fakit: ColorRect
 var _mely: AudioStreamPlayer      # sötétben végig ott morog valami a háttérben

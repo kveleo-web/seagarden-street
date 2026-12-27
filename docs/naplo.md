@@ -2,6 +2,28 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28: mentés a hosszú jeleneteken belül, ikonok a súgófeliratok helyett
+
+**Mit:**
+- A ház, a nyaraló és az 1987-es rész közben is van mentési pont, nem csak a jelenetek elején. Böngészőben a mentés a localStorage-ba is bekerül, mert az azonnal ír. A szünetmenüben egy halk sor mondja, hogy a játék magától ment.
+- A súgósorokban és a tárgyak címkéin nincs szó, csak gomb és ikon (`ikonok.gd`). A lenyelésé egy pirossal áthúzott száj. Az egér, a kar és a „tartsd nyomva” is rajz.
+
+**Miért:** Virág: „a mentést valahogyan még meg kellene oldani”, „feliratok nuku, inkább ikonok”.
+
+**Nyom:** `beall.gd` (`pont`, `_masolat`), `jatek.gd`, `haz.gd` (`innen`), `ikonok.gd`, `iras.gd`, `szovegek.gd`, `tools/ikon_proba.gd`.
+
+**Ellenőrzés:** tíz mentési pontról indítva mindegyik jó helyen folytatódik; minden súgóhoz van ikon (`ikon rossz=0`).
+
+## 2026-12-28: papa halála előrébb, a robogós fiú feljegyezve
+
+**Mit:** papa a házban rögtön a gyerekszobai álom és a tükör után hiányzik, nem egy évvel később. A robogós fiú jelenete csak jegyzet (`docs/fejezetek/07-otletek-haromszintes-haz.md`), a demó után épül meg, a kettő közé.
+
+**Miért:** Virág kérése.
+
+**Nyom:** `haz.gd` (`_kesobb`).
+
+**Ellenőrzés:** a ház későbbi évei végigfutottak, a visszatérés képen megnézve.
+
 ## 2026-12-28: hosszabb demó, a ház a vége
 
 **Mit:** a demó nem a folyosónál, hanem a ház végén áll meg. Bekerült: német telefon, nyaraló, puszta, ház (a gyerekszobával). A folyosó fejezetzárás, szünet nélkül megy tovább. A házban papa halála után a kalapja mellett ott a szájharmonika; Bluem az első két hangot tudja rajta. Amikor kiköltözött és a tévék kialudtak, a harmonika az üres házban még két sort játszik.

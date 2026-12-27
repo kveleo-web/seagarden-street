@@ -32,3 +32,9 @@ A játékban: a kész szobából Bluem egyenként lerakja a babákat az ágyról
 **Hazajárás (Virág, 2026-12-26):** 30 éves koráig teljes hétvégék, utána egy nap, aztán egy-két óra; 31 éves korától Terrence-szel mennek. 26 évesen vonattal, telefonos térképpel. KÉSZ: `vonat.gd`, `telefon.gd`, `hazateres.gd`. Kitalált: a hívások, az utasok mondatai, a kettéváló vonat, a rendelhető dolgok és az áruk.
 
 **Virág, 2026-12-27, KÉSZ:** vita a „Terrence-szel élek.” után (a mondatok kitaláltak); kitérő válasz a „Nem alszol itt?” kérdésre; egyszerre egy műsor szól; guggolás a ferde tető alatt; Krampusz az udvaron, később betegen.
+
+## Később, a demó után: a robogós fiú (Virág, 2026-12-28; még nem épül)
+
+- **Helye:** a gyerekszobai álom és a tükör (pattanások) után, papa halála elé. Most a kettő közvetlenül egymás után jön, ide kerül majd közéjük.
+- **Megélt anyag:** anyu rögeszméje, hogy a robogós fiú odavan Bluemért. A fiú csak szívatta, komolyan nem érdeklődött. Ingyen németórákat akart volna anyutól, hogy Ausztriában dolgozhasson. Lásd még: `docs/sztori-a-kartyakbol.md`, „Anya meséje”.
+- **Mire figyelj:** senki nem mondja ki, mit akart a fiú; egy apró részlet buktassa le.
