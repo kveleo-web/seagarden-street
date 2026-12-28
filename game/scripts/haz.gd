@@ -330,7 +330,7 @@ func _exit_tree() -> void:
 var _nagyc := 1.0
 var _kovp := Vector2.ZERO
 func _nagyitas(dt: float) -> void:
-	if _ul or _fog or _bl == null or _kam == null or not _kam.is_current():
+	if _ul or _fog or _beszel or _bl == null or _kam == null or not _kam.is_current():
 		return
 	if not _szabad:      # jelenet közben a teljes ház látszik
 		_nagyc = 1.0
@@ -662,6 +662,8 @@ func _beszelget(szint: int) -> void:
 		if m[1] == "haz_k5":      # innen már nem a képernyőről beszélnek; felállni bármikor fel lehet
 			levego.kezi = -0.9
 		await _szolal(m[0], m[1], 1.5)
+		if m[1] == "haz_v1" and _ul and _ulo:      # papa mondta; a szó Bluemnél marad
+			_szot("tanacs", _csalad["papa"].position - Vector2(0, 40))
 		if m[1] == "haz_k6":      # amit egyszer mondtak rá, az úgy marad (Virág, 2026-12-27)
 			Beall.itelet = true
 			if _ulo:
@@ -734,7 +736,10 @@ func _antenna_kozel(r: Rajz, a: float, h: Color, s: Color) -> void:
 		r.f(150, y - 1, 4, 3, s)
 		r.f(150, y - 1, 4, 0.5, h)
 
+var _ablak: Texture2D = load("res://art/haz/haz_ablak_nappal.png")
 func _hatul_rajz(r: Rajz) -> void:
+	if _resz == 2:      # nappal a földszinti ablakban is nappal van
+		Dupla.rajz(r, _ablak, Rect2(224, 206, 34, 28), Rect2(0, 0, 34, 28))
 	# az antenna a tetőn: a szöge szerint rövidül
 	var h := Color("8e9098")
 	var s := Color("4a4c56")
@@ -772,6 +777,7 @@ func _hatul_rajz(r: Rajz) -> void:
 		_hatul_allatok(r)
 		if _resz == 3:
 			_halmok(r, 1)
+	_kepeslap(r)
 	if _parazs > 0.0:
 		r.p(360, 242, 8, 5, Color("f6b85a"))
 		r.p(361 + int(_t * 9.0) % 4, 243, 3, 3, Color("fff0b8"))
@@ -910,6 +916,8 @@ func _legkozelebb() -> Dictionary:
 # kiírja, mit fog csinálni, mielőtt megnyomja (Virág, 2026-12-27: a házban nem volt egyértelmű)
 func _mit(d: Dictionary) -> String:
 	if d.has("mit"):
+		if d.mit == "tel" and _szok and not Beall.szavak.has("hollo") and not _szok.van("hollo"):
+			return "kepes"      # előbb a képeslap
 		return d.mit
 	var n: String = {"_rud": "rud", "_samli": "samli", "_simogat": "macska", "_simogat2": "macska", "_diot": "dio", "_csiripel": "madar", "_telefon": "tel", "_kalyha": "kalyha", "_szobaajto": "ajto", "_fujja": "harm"}.get(d.fn.get_method(), "egyeb")
 	if d.fn.get_method() == "_agynal":
@@ -959,16 +967,182 @@ func _forog() -> void:
 		p.stop()
 	vege.emit(true)
 
+# --- hallott szavak: szombaton Bluem gyűjti és kimondja vagy lenyeli őket (szo.gd) ---
+var _szok: Szo
+var _beszel := false
+func _szot(k: String, hol: Vector2) -> void:
+	if _szok and not _szok.van(k) and not Beall.szavak.has(k):
+		_szok.ad(k, kepernyo(hol))
+
+func _kabatot() -> void:
+	_kabat = 2.4
+	Beall.hang("lepes", -22.0, 0.5)
+	if _szok:
+		await get_tree().create_timer(0.7, false).timeout
+		_szot("karl", Vector2(222, 66))
+
+func _telefonnal() -> void:
+	if _szok and not Beall.szavak.has("hollo") and not _szok.van("hollo"):
+		_szot("hollo", Vector2(400, 152))
+	else:
+		_telefon()
+
+func _szolit(ki: String) -> void:
+	_beszel = true
+	_szabad = false
+	allj(_bl)
+	_bl.flip_h = _csalad[ki].position.x < _bl.position.x
+	sugo("sug_szo")
+	ugrik(_kam, 2.0, Vector2(clampf(_bl.position.x + 20.0, 130.0, 350.0), _bl.position.y - 40.0), 0.6)
+	_nagy = 2.0
+	_nagyc = 2.0
+	await get_tree().create_timer(0.62, false).timeout
+	var k := await _szok.valaszt(kepernyo(_bl.position - Vector2(0, 44)))
+	sugo("")
+	if k == "":
+		Beall.hang("csepp", -12.0, 0.55)
+		_bl.play("nyul")
+		await get_tree().create_timer(0.45, false).timeout
+	else:
+		await mond(_bl, "szk_" + k, {"auto": 1.1})
+		await _felel(ki.trim_suffix("_"), k)
+	levego.kezi = 0.0
+	if _bl:
+		allj(_bl)
+	ugrik(_kam, 1.0, Vector2(240, 135), 0.6)
+	await get_tree().create_timer(0.62, false).timeout
+	_nagy = 1.0
+	_nagyc = 1.0
+	_szabad = true
+	_beszel = false
+	sugo("sug_haz")
+
+func _letette(k: String, ki: String) -> void:      # kimondta, és ott maradt: többé nincs a zsebében
+	Beall.szavak[k] = ki
+	_szok.el(k)
+
+func _csond(t: float) -> void:      # egy pillanatra mindenki elhallgat
+	levego.kezi = -0.8
+	create_tween().tween_property(self, "_fal", -16.0, 0.3)
+	await get_tree().create_timer(t, false).timeout
+
+func _felel(ki: String, k: String) -> void:
+	var fent := ki in ["anyu", "apu"]
+	match k:
+		"karl":
+			if ki == "papa":      # nem felel, hanem játszik
+				_letette(k, ki)
+				await _csond(1.5)
+				levego.kezi = 0.5
+				var h := Beall.hurok(self, "harmonika")
+				h.volume_db = -11.0
+				await get_tree().create_timer(4.6, false).timeout
+				await _szolal("nagy", "szv_karl_papa", 1.6)
+				var tw := create_tween()
+				tw.tween_property(h, "volume_db", -50.0, 1.6)
+				await tw.finished
+				h.queue_free()
+			elif ki == "nagy":
+				_letette(k, ki)
+				await _csond(1.1)
+				await _szolal("nagy", "szv_karl_nagy1", 1.1)
+				await _szolal("papa", "szv_karl_nagy2", 0.8)
+				await get_tree().create_timer(0.7, false).timeout
+				await _szolal("nagy", "szv_karl_nagy3", 1.3)
+			elif ki == "apu":
+				await _szolal("apu_", "szv_karl_apu1", 1.1)
+				await _szolal("anyu", "szv_karl_apu2", 1.3)
+			else:
+				await _szolal("anyu", "szv_karl_anyu1", 1.2)
+				await _szolal("apu_", "szv_karl_anyu2", 1.2)
+		"hollo":
+			if ki == "apu":
+				_letette(k, ki)
+				await _csond(0.9)
+				await _szolal("apu_", "szv_hollo_apu1", 1.6)
+			elif ki == "anyu":
+				_letette(k, ki)
+				await _szolal("anyu", "szv_hollo_anyu1", 1.2)
+				await _csond(0.8)
+				await _szolal("apu_", "szv_hollo_anyu2", 1.0)
+				await _szolal("anyu", "szv_hollo_anyu3", 1.3)
+			elif ki == "papa":
+				await _szolal("papa", "szv_hollo_papa1", 1.0)
+				await _szolal("nagy", "szv_hollo_papa2", 1.4)
+			else:
+				await _szolal("nagy", "szv_hollo_nagy1", 1.2)
+				_szot("greti", _csalad["nagy"].position - Vector2(-8, 34))
+				await _szolal("papa", "szv_hollo_nagy2", 1.0)
+				await _szolal("nagy", "szv_hollo_nagy3", 1.2)
+		"greti":
+			if ki == "apu":
+				_letette(k, ki)
+				await _csond(1.4)
+				await _szolal("apu_", "szv_greti_apu1", 1.0)
+				await _szolal("anyu", "szv_greti_apu2", 1.4)
+			elif ki == "anyu":
+				_letette(k, ki)
+				await _szolal("anyu", "szv_greti_anyu1", 1.1)
+				await _szolal("apu_", "szv_greti_anyu2", 0.9)
+				await _csond(0.9)
+				await _szolal("anyu", "szv_greti_anyu2", 1.2)
+			else:
+				await _szolal("nagy", "szv_greti_nagy1", 1.4)
+		"tanacs":
+			_letette(k, ki)
+			if fent:
+				await _szolal("anyu", "szv_tanacs_szul1", 1.0)
+				_nevet = 3.5
+				await _szolal("apu_", "szv_tanacs_szul2", 1.2)
+				await _szolal("anyu", "szv_tanacs_szul3", 1.3)
+			else:
+				await _szolal("papa", "szv_tanacs_nagyi1", 1.2)
+				_nevet = 2.0
+				await _szolal("nagy", "szv_tanacs_nagyi2", 1.3)
+	create_tween().tween_property(self, "_fal", 0.0, 0.8)
+
+func _szavas(be: bool) -> void:
+	if be:
+		Beall.szavak = {}
+		_szok = Szo.new()
+		_szok.z_index = 8
+		ui.add_child(_szok)
+		for q in [["anyu", 1, 268.0, Rect2(276, 152, 20, 36)], ["apu_", 1, 336.0, Rect2(302, 152, 20, 36)], ["papa", 0, 262.0, Rect2(268, 219, 22, 36)], ["nagy", 0, 340.0, Rect2(308, 219, 22, 36)]]:
+			_dolog(q[1], q[2], q[3], _szolit.bind(q[0]), func(): return _szok != null and not _szok.zseb.is_empty())
+			_dolgok[-1]["mit"] = "szol"
+		return
+	for z in _szok.zseb:      # ami a zsebében maradt, azt lenyelte; este a párnája alá teszi (szobam.gd)
+		Beall.szavak[z.k] = "nyelt"
+	_szok.queue_free()
+	_szok = null
+
+# a képeslap: a telefonnál áll; ha anyu mesélt róla, a kék váza mellett; ha apu, akkor sehol
+func _kepeslap(r: Rajz) -> void:
+	if _resz == 1 or Beall.szavak.get("hollo", "") == "apu" or (_szok and _szok.van("hollo")):
+		return
+	var p := Vector2(241, 128) if Beall.szavak.get("hollo", "") == "anyu" else Vector2(396, 154)
+	r.f(p.x, p.y, 9, 7, Color("e9dcc0"))
+	r.f(p.x + 0.5, p.y + 0.5, 8, 3.5, Color("9fc0d0"))
+	r.f(p.x + 0.5, p.y + 3, 8, 3.5, Color("6e8a56"))
+	r.f(p.x + 1.5, p.y + 2, 3, 2, Color("8a9a68"))
+	r.f(p.x + 5.5, p.y + 1.5, 1, 3, Color("ece6da"))      # templomtorony, piros tető
+	r.f(p.x + 5.5, p.y + 1, 1, 0.5, Color("a83a3a"))
+	r.f(p.x + 6.5, p.y + 3, 1.5, 1.5, Color("ece6da"))
+	r.f(p.x + 6.5, p.y + 2.5, 1.5, 0.5, Color("a83a3a"))
+	r.f(p.x, p.y + 6.5, 9, 0.5, Color("b8a888"))
+
 func _berendez() -> void:
 	_dolgok = []
 	_dolog(2, 162, Rect2(140, 54, 24, 64), _rud)
 	_dolog(1, SAMLI, Rect2(SAMLI - 9, 174, 20, 16), _samli.bind(1))
 	_dolog(0, SAMLI, Rect2(SAMLI - 9, 240, 20, 17), _samli.bind(0))
 	_dolog(2, 196, Rect2(180, 96, 32, 22), _simogat)
-	_dolog(2, 226, Rect2(208, 52, 28, 50), func(): _kabat = 2.4; Beall.hang("lepes", -22.0, 0.5))
+	_dolog(2, 226, Rect2(208, 52, 28, 50), _kabatot)
+	_dolgok[-1]["mit"] = "kabat"
 	_dolog(2, 264, Rect2(246, 108, 36, 10), _diot)
 	_dolog(1, 150, Rect2(118, 150, 24, 28), _csiripel)
-	_dolog(1, 394, Rect2(394, 160, 18, 16), _telefon)
+	_dolog(1, 394, Rect2(394, 152, 18, 24), _telefonnal)
+	_dolgok[-1]["mit"] = "tel"
 	_dolog(0, 364, Rect2(350, 202, 28, 54), _kalyha)
 	_dolog(0, 392, Rect2(382, 214, 32, 22), _simogat2)
 
@@ -1019,6 +1193,7 @@ func _hetvege() -> void:
 	_berendez()
 	_dolgok = _dolgok.filter(func(d): return d.fn != _rud and d.fn != _simogat)
 	_dolog(1, 226, Rect2(212, 168, 26, 22), _simogat)
+	_szavas(true)
 	await _sotet(false, 1.2)
 	_szabad = true
 	sugo("sug_haz")
@@ -1031,7 +1206,7 @@ func _hetvege() -> void:
 	var szolt := false
 	while true:
 		await get_tree().process_frame
-		if _ult == 0 or _ul:
+		if _ult == 0 or _ul or _beszel:
 			continue
 		ott += get_process_delta_time()
 		if not szolt and ott > 0.8:
@@ -1040,8 +1215,9 @@ func _hetvege() -> void:
 				_szolal("nagy", "haz_hiv3", 1.5)
 			else:
 				_szolal("apu_", "haz_hiv4", 1.5)
-		if (_ult >= 2 and ott > 6.0) or ott > 26.0:
+		if ott > 75.0 or (_szok.zseb.is_empty() and ((_ult >= 2 and ott > 14.0) or ott > 34.0)):      # amíg van mit mondania, van rá ideje
 			break
+	_szavas(false)
 	_szabad = false
 	allj(_bl)
 	sugo("")

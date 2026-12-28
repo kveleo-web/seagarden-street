@@ -401,6 +401,14 @@ func _ajto_rajz(r: Rajz) -> void:
 func _elol_rajz(r: Rajz) -> void:
 	if _becsben:
 		return
+	var n := 0      # amit gyerekkorában nem mondott ki, az a párnája alatt van
+	for k in Beall.szavak:
+		if Beall.szavak[k] == "nyelt" and k in Szo.PAPIR:
+			var c := Color(Szo.PAPIR[k])
+			r.f(11.0 + n * 4.2, 101.0 - (n % 2) * 0.5, 4, 2 + n % 2, c)
+			r.f(11.0 + n * 4.2, 102.5 + (n % 2) * 0.5, 4, 0.5, c.darkened(0.25))
+			r.f(11.5 + n * 4.2, 102, 2.5, 0.5, Color("d8cdb8") if k == "karl" else Color("4a4250"))
+			n += 1
 	if _alma:
 		r.p(166, 80, 5, 4, Color("c23446"))
 		r.p(167, 79, 3, 1, Color("c23446"))

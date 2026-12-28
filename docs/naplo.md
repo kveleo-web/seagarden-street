@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – Hallott szavak a házban (szópróba)
+
+**Mit:** A gyerekkori szombaton Bluem szavakat gyűjt: „Hollómagas” (képeslap a telefonnál), „Karl” (névcímke a nagykabát bélésében), „tanácselnök” (papa a vidra előtt), „Gréti” (nagyi ejti el, ha Hollómagasról kérdezik). Papírfecniként a kép bal alsó sarkában vannak. Anyunál, apunál, papánál, nagyinál kimondhatja vagy lenyelheti őket; van, ami ott marad, és van, amit tovább lehet vinni. Utóélet: a képeslap eltűnik (apu) vagy a kék váza mellé kerül (anyu); papa Karl nevére csak játszani kezd; ha nagyitól kérdezte, a névcímke évekkel később ott van a gombos dobozban Käthe levele mellett; ami a zsebében maradt, az a párnája alatt van. Mellé: a földszinti ablakban nappal már nappal van, és az új súgósor azonnal felváltja a régit.
+**Miért:** Virág: „nézzük, mitől lenne játékszerűbb?”, majd „Jöhet a szópróba”. A hallott szó a tárgy; hogy mi a jó válasz, azt semmi nem jelzi.
+**Nyom:** `scripts/szo.gd`, `haz.gd` (`_szolit`, `_felel`, `_szavas`, `_kepeslap`), `szobam.gd`, `hazateres.gd` (`_nevcimke`), `beall.gd` (`szavak`), `tools/haz_ablak_nappal.py`.
+**Ellenőrzés:** robot végigjátszotta az ágakat magyarul és angolul, képek közelről. Hangja még nincs ezeknek a mondatoknak (elfogyott a keret), füllel nem ellenőrzött.
+
 ## 2026-12-28 – A ház és a padlásszoba nagyban is megépítve, egyenes profilok, a poszter fiúja
 
 - **Mit:**

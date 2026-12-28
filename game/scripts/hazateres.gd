@@ -494,11 +494,25 @@ func _doboz_nyit() -> void:
 	for i in 7:
 		sorok.append("kl_%d" % i)
 	await LevelOlvas.fut(self, [
-		{"kep": load("res://art/haz/kathe_doboz.png"), "p": Vector2(135, 32)},
+		{"kep": load("res://art/haz/kathe_doboz.png"), "p": Vector2(135, 32), "rajz": _nevcimke},
 		{"kep": load("res://art/haz/kathe_level.png"), "p": Vector2(90, 12), "sorok": sorok, "sav": [[2, 22], [22, 22], [42, 42], [82, 22], [102, 42], [142, 42], [184, 26]]},
 		{"kep": load("res://art/haz/kathe_boritek.png"), "p": Vector2(142, 72)}])
 	Beall.hang("koppan", -16.0, 1.5)
 	await get_tree().create_timer(0.8, false).timeout
+
+# ha Bluem annak idején nagyitól kérdezte meg, ki az a Karl: a kabátból kifejtett névcímke is itt van, a gombok közt
+func _nevcimke(n: CanvasItem, p: Vector2) -> void:
+	if Beall.szavak.get("karl", "") != "nagy":
+		return
+	var w := Iras.szeles("Karl") + 12
+	var q := p + Vector2(84, 146)
+	n.draw_rect(Rect2(q + Vector2(2, 2), Vector2(w, 13)), Color(0.08, 0.06, 0.12, 0.6))
+	n.draw_rect(Rect2(q, Vector2(w, 13)), Color("2f2d3c"))
+	n.draw_rect(Rect2(q, Vector2(w, 1)), Color("4c4a5e"))
+	n.draw_rect(Rect2(q + Vector2(0, 12), Vector2(w, 1)), Color("1c1a26"))
+	Iras.rajzol(n, "Karl", q + Vector2(6, 1), Color("d8cdb8"))
+	for f in [[-2, 2, 3], [-3, 6, 4], [-1, 10, 2], [w, 3, 2], [w, 7, 4], [w, 11, 3]]:      # elszakadt cérnavégek
+		n.draw_rect(Rect2(q + Vector2(f[0], f[1]), Vector2(f[2], 1)), Color("b8ae9c"))
 
 func _izzot() -> void:
 	if _izzo > 0.0:

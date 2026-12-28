@@ -22,6 +22,7 @@
   - `game/art/auto/`: a FranChia belülről és kívülről (szélvédő tisztán és esőben, a család hátulról, oldalablak, esti táj, határ, kocsi). Forrás: Pixelwright; az esős szélvédő: `game/tools/szelvedo_eso.py`. A család: Pixelwright `auto_csalad`. A hűtőn lévő prospektus: `game/art/fejezet1/prospektus.png`.
   - `game/hang/`: halk, szintetizált hangok; a forrásuk a `game/tools/hangok.py`.
   - `game/scripts/mondat.gd`: a félmondat-választás (kezdés, aztán befejezés; mások szavai kiszorítják a sajátot); `game/scripts/vitrin.gd`: a FLIDA krémes vitrinje közelről.
+  - `game/scripts/szo.gd`: a hallott szavak papírfecnijei: gyűjtés, kimondás vagy lenyelés (a hatásuk a `haz.gd`-ben).
   - `game/tools/festo.py`: közös festőkészlet (anyag, tónus, fény, dither). `game/tools/konyha_fest.py`: az otthoni konyha.
   - `game/tools/fenyek.py`: fény és hangulat a háttereken, a `*_rajz.png` fájlokból.
   - Az 1. fejezet tíz figurája (`game/art/fejezet1/*.png`) kézi rajz a Pixelwrightban, a „Sea Garden” projekt „… (kézi)” karakterei. Exportálás png-frames-ként, a képkockák sorrendje: séta 11, állás 2, nyúlás 6 (őr és gyerekek: séta 11, állás 2).

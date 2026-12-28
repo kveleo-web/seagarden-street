@@ -36,3 +36,14 @@ Aki a levelet vagy a `greti.msg`-ot megtalálta (`Beall.kathe`, `Beall.greti`), 
 - A demó vége a folyosón: a régi, recsegő rádióváltozat (`docs/demo-es-titok-javaslat.md`).
 
 **M., a kék pulóver és a blog szövege Claude kitalációja**, Virág átírhatja a sajátjára.
+
+## Hallott szavak a gyerekkori szombaton (2026-12-28, próba)
+
+| Szó | Anyu | Apu | Papa | Nagyi |
+|---|---|---|---|---|
+| Hollómagas | onnan való a kék váza (apu: nem onnan); a képeslap a váza mellé kerül | ott járt iskolába; a képeslap eltűnik | „Messze.” | elejti Gréti nevét |
+| Karl | nincs ilyen; „Nem a postás az?” | „Azt a papától kérdezd.” – „Ne kérdezd a papától.” | nem felel, szájharmonikázik; nagyi ismeri a dalt | Karcsinak szólítja papát; a névcímke a gombos dobozba kerül |
+| Gréti | „Apád osztálytársa.” – „Volt.” – „Volt.” | „Kicsoda?”, anyu tereli el | „Senki, kislányom.” (nagyi) | „Senki, kislányom.” |
+| tanácselnök | nevetnek, becsukják az ablakot | ugyanaz | „Na, ezt odakint ne mondd.” | ugyanaz |
+
+Amit nem mond ki, az a kamaszszobában a párnája alatt van. A nyomok továbbra sem döntenek el semmit.

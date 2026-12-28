@@ -611,6 +611,8 @@ func sugo(kulcs: String) -> void:
 	_sugo_kulcs = kulcs
 	_sugo_szoveg = Beall.sugo(kulcs) if kulcs != "" else ""
 	_sugo_t = 0.0
+	if _sugo:      # ha az előző sor még látszik, helyben cserélődik
+		_sugo.queue_redraw()
 
 # Ami az egér gombja is egyben, az mindig ott van. A többi egyszer látszik néhány másodpercig, utána csak akkor jön vissza, ha a játékos elakadt.
 var _sugo_t := 0.0
@@ -884,7 +886,7 @@ var bemenet := Callable()   # az időzített pillanat figyelője
 
 # Egérrel a jobb alsó súgósor gomb is: ami ott „Itt: …”, az jobb kattintásnak számít.
 # A jobb felső két vonal a szünet.
-const SUGO_MARAD := ["sug_kiad", "sug_parna", "sug_kinal"]      # aki ezt nem tudja, nem jut ki belőle
+const SUGO_MARAD := ["sug_kiad", "sug_parna", "sug_kinal", "sug_szo"]      # aki ezt nem tudja, nem jut ki belőle
 const ITT := ["sug_uborka", "sug_krem", "sug_para", "sug_vitrin"]
 const SZUNET_HELY := Rect2(458, 0, 22, 20)
 var jobb := false      # jobb kattintás volt
