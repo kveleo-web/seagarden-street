@@ -55,3 +55,7 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 - **Nagyi:** még nincs kiválasztva. Kedves hangú nő, mélyítés nélkül, enyhén vidékies.
 - **Apu:** „Fake Apu”, Virág saját hangja hozzá (ElevenLabs `dhkvh0NEl1MzSwcemtpw`). Férfias, de nem magabiztos: ráhagyós („igeeen, jól van, mucikám, peersze”), közben bizonytalan, cinikus, panaszkodós, néha vidám.
 - **Anyu:** Vera. Mindannyian: `game/tools/anyu_hang.py` (az asztali mondatok `asztal_*`, felvételre várnak).
+
+## Terrence anyukája (Virág, 2026-12-28)
+
+Rövid, hullámos, féloldalt elválasztott szőke haj, kicsit irodai „karen”. Fix elképzelései vannak arról, ki hány évesen milyen: 35 fölött mindenki hízik, a negyvenet el kell fogadni. Bluem ezért szereti: nem lehet elvárni tőle, hogy megválogassa a szavait, vagy kivárja a jobb fényt. Nem tartozik a mosolyogva marók közé. A családjukban mindenkinek szabályos a feje. Eddig csak a fotókon szerepel (`csaladi.gd`).

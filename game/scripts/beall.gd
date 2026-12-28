@@ -31,6 +31,7 @@ var kathe := false     # megtalálta nagyi dobozában Käthe levelét (hazateres
 var robogo := false    # találkozott a robogós fiúval: onnantól jön a rossz érzés (jelek.gd)
 var elrakta := 0       # Terrence hány dolgot rakott már el a lakásban (lakas.gd)
 var felallt := false   # egyszer már fölállította Bluemet a gép mellől
+var levele := 0        # Käthe levele: 1 Bluem hazavitte, 2 visszatette, 3 megmutatta anyunak (hazateres.gd, lakas.gd)
 var greti := false     # megnyitotta apu gépén a greti.msg-ot (pc.gd); aki bármelyiket látta, Terrence telefonjára is odanéz (lakas.gd)
 var kiallt := false    # megmondta, hogy nem Zsolti rontotta el (asztal.gd); este derül ki, mi lett belőle (lakas.gd)
 var patko := false      # a pusztán szerezte; otthon ott van a falán
@@ -213,7 +214,7 @@ func _betolt() -> void:
 
 # Hol tart a játék, és mit döntött eddig: minden jelenet elején elmenti, a címképről folytatható.
 const ALLAS := "user://allas.cfg"
-var DONTES := {"rajz": PackedByteArray(), "rajza": 0, "krampi": false, "kiallt": false, "kathe": false, "greti": false, "robogo": false, "elrakta": 0, "felallt": false, "patko": false, "nyelt": 0, "otthon": "", "itelet": false, "jart": {}, "kati": 0, "illat": 0, "allat": true, "vett": [], "szavak": {}, "koszont": false, "homok": 0, "zsolti": false, "kor": {}}
+var DONTES := {"rajz": PackedByteArray(), "rajza": 0, "krampi": false, "kiallt": false, "kathe": false, "levele": 0, "greti": false, "robogo": false, "elrakta": 0, "felallt": false, "patko": false, "nyelt": 0, "otthon": "", "itelet": false, "jart": {}, "kati": 0, "illat": 0, "allat": true, "vett": [], "szavak": {}, "koszont": false, "homok": 0, "zsolti": false, "kor": {}}
 func uj_jatek() -> void:
 	for k in DONTES:
 		var v = DONTES[k]

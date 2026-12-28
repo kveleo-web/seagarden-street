@@ -2,6 +2,18 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — Käthe levele: hová megy vele Bluem; a családi fotók átrajzolva
+
+- **Mit (a ház, 37 és 41 évesen):** miután elolvasta, a levél Bluem kezében marad. Nincs kérdés és nincs választólap: ha így megy ki a kapun, hazaviszi; ha visszamegy a dobozhoz, visszateszi; ha fölmegy anyuhoz, megmutatja.
+- **Hazavitte:** 41 évesen üres a hely a gombok közt („Gombot keresel?”). A lakásban a párnája alatt van; ha előveszi, Terrence megkérdezi, mit olvas. „Semmit.”
+- **Visszatette:** 41 évesen valaki masnira kötötte a szalagot. A végén a doboz a szatyorral együtt Bluemé lesz, otthon a polcon áll. Terrence gombot kér belőle, Bluem ledobja neki.
+- **Megmutatta:** anyu már tudja, hol volt, és mi van még benne. Hogy ki volt Käthe, arra nem felel. Az orgonaágat Bluemnek adja (otthon bekeretezve lóg), a levél 41 évesen a mindig félrecsúszó kép mögül lóg ki. Bluem ezután a szoba túlsó végéből már nem fordul oda, ha Terrence telefonja felvillan.
+- **Családi fotók (Virág, 2026-12-28):** Terrence anyukája rövid, hullámos, féloldalt elválasztott szőke. A kép mindig a valódi, átlagos arccal indul; Bluem figyelme nagyítja föl a kisebb hibáit, és közben a többiek elhalványulnak. Ha elnéz róla, visszahúzódik. A tortán számgyertya: 40, és épp rosszul esik rá a fény. Az anyuka mondatai csak akkor jelennek meg, ha Bluem nézi.
+- **Miért:** Virág kérése. A levélnél Bluem eldöntheti, hogy nagyi lesz-e belőle; egyik út sem jobb.
+- **Kitalált:** anyu, apu és Terrence mondatai a levélről, az orgona és a tüsszögés; az anyuka hosszú hajas mondata.
+- **Nyom:** `game/scripts/hazateres.gd` (`_doboz_nyit`, `_mutatja`), `lakas.gd` (`_parnaalatt`, `_gombos`, `_orgona`), `csaladi.gd`, `tools/kathe_rajz.py`, `tools/csaladi.py`; mentett: `Beall.levele`.
+- **Ellenőrzés:** mindhárom út végigjátszva robottal, a háztól a lakásig. Hang még nincs hozzá.
+
 ## 2026-12-28 — Terrence rakodik, és fölállítja Bluemet a gép mellől
 
 - **Mit (lakás, este):** amíg Bluem másfelé jár, Terrence konyharuhába tekerve eltesz pár dolgot; estéről estére kevesebb van a helyén. Ha Bluem közel megy, becsuk egy fiókot, és teát kínál. A gépnél először teát visz, másodszor a vállára teszi a kezét, harmadszor lekapcsolja a monitort: „Gyere, kihűl a vacsora.” Aznap este nincs több nyomozás. Ettől kezdve a következő estéken hamarabb jön.

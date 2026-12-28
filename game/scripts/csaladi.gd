@@ -1,6 +1,7 @@
 class_name Csaladi
 extends Node2D
-# Terrence anyukájának családi fotói közelről (Virág, 2026-12-28). Ha Bluem nézi, a saját arca elrajzolódik; ha Terrence, akkor nem.
+# Terrence anyukájának családi fotói közelről (Virág, 2026-12-28). A kép mindig úgy indul, ahogy készült: átlagos arc.
+# Ha Bluem nézi, a figyelme lépésről lépésre fölnagyítja a saját vonásait; ha elnéz róla, visszahúzódnak. Ha Terrence nézi, a kép marad, ami.
 # Hogy ki nézi, az üvegen tükröződő alakból látszik. Senki nem mondja ki. A képek: tools/csaladi.py.
 
 const KEP := preload("res://art/fejezet3/csaladi.png")
@@ -12,6 +13,7 @@ var kepek: Array = []
 var _i := 0
 var _t := 0.0
 var _be := 0.0
+var _n := 0.0      # mennyire nagyította föl, 0–4
 var _zar := false
 signal kesz
 
@@ -38,6 +40,7 @@ func _kov() -> void:
 	if _i + 1 < kepek.size():
 		_i += 1
 		_t = 0.0
+		_n = 0.0
 		Beall.hang("nesz_papir", -18.0, 1.1)
 	else:
 		_zarul()
@@ -45,6 +48,7 @@ func _kov() -> void:
 func _zarul() -> void:
 	_zar = true
 	var t := create_tween()
+	t.tween_interval(0.0 if terrence else 0.7)
 	t.tween_property(self, "modulate:a", 0.0, 0.35)
 	t.tween_callback(kesz.emit)
 
@@ -53,6 +57,11 @@ func _process(dt: float) -> void:
 	_t += dt
 	if _t > (3.4 if terrence else 9.0) and not _zar:      # ha senki nem nyúl hozzá, magától lapoz
 		_kov()
+	if not terrence:      # képről képre hamarabb
+		if _zar:
+			_n = maxf(0.0, _n - dt * 10.0)
+		elif _t > 1.2 / (1 + _i):
+			_n = minf(4.0, _n + dt * (1.0 + _i * 0.35 + (0.8 if kepek.size() == 1 else 0.0)))
 	queue_redraw()
 
 func _draw() -> void:
@@ -61,10 +70,14 @@ func _draw() -> void:
 		draw_rect(Rect2(P - Vector2(q[0], q[0]), M + Vector2(q[0], q[0]) * 2.0), Color(Color(q[1]), _be))
 	draw_rect(Rect2(P - Vector2(12, 12), Vector2(M.x + 24, 1)), Color(Color("b98a5c"), _be))
 	var y: float = kepek[_i] * M.y
-	var a := 0.0 if terrence else 1.0 if _i > 0 or kepek.size() == 1 else smoothstep(0.5, 1.6, _t)
-	draw_texture_rect_region(KEP, Rect2(P, M), Rect2(0 if terrence else M.x, y, M.x, M.y), Color(1, 1, 1, _be))
-	if a > 0.0:      # minél tovább nézi, annál rosszabb
-		draw_texture_rect_region(KEP, Rect2(P, M), Rect2(M.x * 2, y, M.x, M.y), Color(1, 1, 1, _be * a))
+	var k := int(_n)
+	var a := smoothstep(0.55, 1.0, _n - k)
+	draw_texture_rect_region(KEP, Rect2(P, M), Rect2(M.x * k, y, M.x, M.y), Color(1, 1, 1, _be))
+	if a > 0.0:
+		draw_texture_rect_region(KEP, Rect2(P, M), Rect2(M.x * (k + 1), y, M.x, M.y), Color(1, 1, 1, _be * a))
 	draw_texture_rect_region(TUKOR, Rect2(P, M), Rect2(M.x if terrence else 0.0, 0, M.x, M.y), Color(0.84, 0.92, 1.0, 0.2 * _be))
 	for i in 3:      # az üveg csillogása
 		draw_colored_polygon(PackedVector2Array([P + Vector2(200 + i * 14, 0), P + Vector2(206 + i * 14, 0), P + Vector2(150 + i * 14, 56), P + Vector2(144 + i * 14, 56)]), Color(1, 1, 1, 0.05 * _be))
+	if not terrence and kepek.size() > 1:      # amit akkor az anyukája mondott; ha Terrence nézi, ez nincs ott
+		var sz := Beall.t("cs_m%d" % kepek[_i])
+		Iras.rajzol(self, sz, Vector2(240 - Iras.szeles(sz) / 2, 234), Color(0.94, 0.9, 0.82, clampf((_t - 0.9) * 3.0, 0.0, 1.0)), 1, Color(0.05, 0.04, 0.06, clampf((_t - 0.9) * 3.0, 0.0, 1.0)))

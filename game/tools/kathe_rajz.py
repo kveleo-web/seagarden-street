@@ -137,6 +137,41 @@ for k in range(900):
 L = papir(74, 44, [21]); ir(L, 'Karl', 14, 4, 18, c('2c3560')); q = L.load()      # összehajtva, szalaggal átkötve
 for y in range(44):
     for x in range(52, 57): q[x, y] = c('7a1f33' if x == 56 else 'e8707a' if x == 52 else 'c23446')
+D.save('art/haz/kathe_doboz_ures.png')      # ahonnan már elvitték
 ar = Image.new('RGBA', (74, 44), c('221e30')); ar.putalpha(L.split()[3]); L = L.rotate(9, Image.NEAREST, expand=True); ar = ar.rotate(9, Image.NEAREST, expand=True)
 D.paste(ar, (74, 80), ar); D.paste(L, (71, 76), L)
 D.save('art/haz/kathe_doboz.png')
+
+# ugyanaz a doboz négy évvel később: valaki masnira kötötte a szalagot
+m = Image.new('RGBA', D.size); d = ImageDraw.Draw(m)
+for pts, q in [([(127, 98), (118, 90), (112, 91), (111, 97), (116, 101)], 'c23446'), ([(127, 98), (135, 88), (142, 87), (144, 93), (138, 99)], 'c23446'), ([(126, 99), (120, 108), (115, 113), (119, 114), (124, 107)], 'a82a3c'), ([(129, 99), (137, 105), (143, 112), (139, 113), (132, 107)], 'a82a3c'),
+               ([(124, 97), (119, 93), (115, 94), (115, 96), (118, 98)], '7a1f33'), ([(130, 96), (136, 91), (140, 91), (140, 93), (136, 96)], '7a1f33')]: d.polygon(pts, c(q))
+d.line([(126, 96), (118, 90), (113, 91)], c('e8707a')); d.line([(129, 95), (135, 88), (141, 87)], c('e8707a')); d.rectangle((125, 95, 129, 100), c('c23446')); d.line([(125, 95), (129, 95)], c('e8707a'))
+D.alpha_composite(m); D.save('art/haz/kathe_doboz_masni.png')
+
+# az orgonaág bekeretezve (lakas.gd): ezt adta oda anyu
+W, H = 150, 104
+o = Image.new('RGBA', (W, H), c('6e4a30')); d = ImageDraw.Draw(o)
+d.line([(0, 0), (W, 0)], c('9a6a42')); d.line([(0, 0), (0, H)], c('8a5f3e')); d.rectangle((0, H - 2, W, H), c('4a3020')); d.rectangle((6, 6, W - 7, H - 7), c('3a261a'))
+o.paste(papir(W - 14, H - 14, []), (7, 7)); q = o.load()
+ut = lambda k: (118 - k, 60 - round(5 * math.sin(k / 44)))
+for k in range(90):
+    x, y = ut(k)
+    for j, s in enumerate(('9a8458', '6e5a3a', '4c3c28') if k < 40 else ('6e5a3a', '4c3c28')): q[x, y + j] = c(s)
+for x0, y0, f in [(104, 47, -1), (90, 71, 1)]:
+    for y in range(-11, 12):
+        for x in range(-15, 16):
+            if (abs(x) / 14.5) ** 1.5 + (abs(y + .12 * x) / (10.4 - .3 * x if x > -10 else 7.4)) ** 2 < .8:
+                er = abs(y - .12 * x) < .6 or (x + abs(y) * 1.2) % 7 < .9
+                q[x0 + x, y0 + y] = c('4c5236' if er else '5c6240' if y * f > 2 else '7c7e52')
+R = random.Random(9); vir = []
+while len(vir) < 58:
+    u = R.random(); w = 15.5 * math.sin(math.pi * min(1, (1 - u) * .8 + .16)) + 1.5; a, b_ = ut(26 + u * 62)
+    v = (round(a), round(b_ + R.uniform(-w, w) * .8))
+    if all(math.hypot(v[0] - e, v[1] - f) > 3.2 for e, f in vir): vir.append(v)
+    elif R.random() < .02: vir.append(v)
+for x, y in sorted(vir, key=lambda v: v[1]):
+    a = R.choice([('5e4a72', '8a72a0', 'b49cc0'), ('4c3c60', '7a6292', 'a88cb8'), ('6e5a78', '9a84a4', 'c4b0c8')])
+    for dx, dy, n in [(-1, 2, 0), (0, 2, 0), (1, 2, 0), (2, 1, 0), (2, 0, 0), (-2, 0, 1), (-1, 0, 1), (1, 0, 1), (0, 1, 1), (1, 1, 1), (-1, 1, 1), (0, -1, 1), (0, -2, 2), (-1, -1, 2), (1, -1, 2)]: q[x + dx, y + dy] = c(a[n])
+    q[x, y] = c('f0d890')
+o.save('art/haz/kathe_orgona.png')

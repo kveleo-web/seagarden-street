@@ -24,6 +24,8 @@ Minden nyom mellé jut egy ellenkező is. Aki azt hiszi, tudja a választ, a kö
 
 A levél egy része elázott és kikopott, Bluem is csak töredékesen olvassa. Az orgona (nagypapa kedvenc virága) sora tiszta, és egy préselt ág van a lap aljára téve.
 
+**A levél sorsa (`Beall.levele`, 2026-12-28):** hazaviszi (a párnája alá kerül, és Terrence-nek azt mondja, semmi), visszateszi (a doboz végül mégis nála köt ki), vagy megmutatja anyunak (az orgonaágat kapja meg, választ nem). „A papa minden évben vágott orgonát. Nagyinak.” – „Nagyi tüsszögött tőle.” – „Attól még kitette az asztalra.”
+
 Aki a levelet vagy a `greti.msg`-ot megtalálta (`Beall.kathe`, `Beall.greti`), annál Bluem a szoba túlsó végéből is odafordul, ha Terrence telefonja felvillan.
 
 **A dallam:** nagypapa a szájharmonikát szerette (Virág, 2026-12-28); a halasbódénál a gróf keringőjét játssza; ez szól Bluem fülesében a demó végén, és otthon a tévéből. Hogy kire gondol közben, nem derül ki.
@@ -33,7 +35,7 @@ Aki a levelet vagy a `greti.msg`-ot megtalálta (`Beall.kathe`, `Beall.greti`), 
 ## Ötletek, még nincs kész
 
 
-- Orgonabokor a ház kertjében; papa minden tavasszal levág egy ágat, és nem mondja, kinek.
+- Orgonabokor a ház kertjében, amiről papa vágott.
 - Nagyi egyszer Karcsinak szólítja papát, hogy a „Karl” feltűnjön.
 - Gréta és a rádió: ugyanaz a dal apu kocsijában és Bluem fülhallgatójában.
 - A demó vége a folyosón: a régi, recsegő rádióváltozat (`docs/demo-es-titok-javaslat.md`).

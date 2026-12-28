@@ -201,7 +201,13 @@ func _helyek() -> void:
 			if _dob.is_empty() or _dob[0].nyit:
 				targy(308, 344, _lefekszik, Rect2(294, 104, 58, 24), Vector2(326, 98))
 				helyek[-1].fo = true
-			targy(364, 398, _konyv, Rect2(362, 60, 40, 66), Vector2(382, 66))
+			if Beall.levele == 1:
+				targy(290, 306, _parnaalatt, Rect2(294, 106, 14, 20), Vector2(303, 104))
+			elif Beall.levele == 3:
+				targy(288, 304, _orgona, Rect2(288, 80, 14, 16), Vector2(295, 78))
+			if Beall.levele == 2:
+				targy(386, 398, _gombos, Rect2(385, 80, 16, 13), Vector2(393, 82))
+			targy(364, 384 if Beall.levele == 2 else 398, _konyv, Rect2(362, 60, 22 if Beall.levele == 2 else 40, 66), Vector2(374 if Beall.levele == 2 else 382, 66))
 			diszlet(350, 362, _allolampa, Rect2(348, 78, 16, 50), Vector2(356, 76))
 
 # A lépcsőn is ő irányítja: fel, le vagy oldalt; megállhat és visszafordulhat.
@@ -616,6 +622,7 @@ func _filmes() -> void:
 var _vetit := false
 
 func _viszi_rajz(r: Rajz) -> void:
+	_gomb_rajz(r)
 	var f := _jar if _jar else _kisero
 	if f and _kezben != "":
 		var h := f.position + Vector2(-9 if f.flip_h else 9, -25)
@@ -680,14 +687,105 @@ func _holmik(r: Rajz) -> void:
 		r.p(x, 148, 8, 13, Color(["8a6248", "8ab4b8", "b49a78"][i]))
 		r.p(x, 157, 8, 4, Color(["e8dcc8", "e8dcc8", "7a4a52"][i]))
 		for q in [[[1, 150, 0], [3, 152, 1], [5, 151, 2]], [[1, 152, 2], [3, 153, 1], [5, 150, 0]], [[1, 152, 1], [3, 152, 2], [5, 150, 0]]][i]:
-			r.p(x + q[0], q[1], 2, 2, Color(["33251c", "b4a69a", "a8431f"][q[2]]))
+			r.p(x + q[0], q[1], 2, 2, Color(["33251c", "d8ac5c", "a8431f"][q[2]]))
 			r.p(x + q[0], q[1] + 2, 2, 1, Color("e4ac86"))
 			r.p(x + q[0], q[1] + 3, 2, 157 - q[1] - 2, Color(["2a2934", "923848", "65704e"][q[2]]))
+	_leveles(r)
 	if _gep_ki:
 		r.p(21, 179, 20, 12, Color("0e0e16"))
 		r.p(21, 179, 20, 1, Color("1e2030"))
 	if _bogre:
 		_bogret(r, Vector2(44, 191))
+
+# Käthe leveléből ami hozzá került (Beall.levele): a párnája alatt a levél; a polcon nagyi doboza; vagy bekeretezve az orgonaág.
+func _leveles(r: Rajz) -> void:
+	match Beall.levele:
+		1:
+			r.p(303, 108, 6, 4, Color("b09a72"))
+			r.p(303, 107, 5, 4, Color("ecdfc0"))
+			r.p(306, 107, 1, 4, Color("c23446"))
+		2:
+			r.p(386, 81, 14, 12, Color("33201a"))
+			r.p(387, 87, 12, 6, Color("26406a"))
+			r.p(387, 87, 12, 1, Color("3e6cae"))
+			r.p(388, 86, 10, 1, Color("94bcd8"))
+			r.p(389, 89, 3, 2, Color("d8c596"))
+			r.p(387, 92, 12, 1, Color("16244a"))
+		3:
+			r.p(290, 83, 12, 14, Color(0.16, 0.13, 0.08, 0.4))
+			r.p(289, 82, 12, 14, Color("6e4a30"))
+			r.p(289, 82, 12, 1, Color("9a6a42"))
+			r.p(291, 84, 8, 10, Color("ecdfc0"))
+			r.p(294, 89, 1, 4, Color("6e5a3a"))
+			r.p(293, 85, 3, 4, Color("8a72a0"))
+			r.p(294, 84, 1, 1, Color("b49cc0"))
+			r.p(296, 90, 2, 2, Color("5c6240"))
+
+var _lvszolt := false
+func _lentrol(kulcs: String, mp := 1.3) -> void:
+	await mond(_jar if _jar else _teri, kulcs, {"auto": mp})
+
+func _parnaalatt() -> void:
+	bluem.flip_h = false
+	await _nyul(0.5)
+	var sorok := []
+	for i in 7:
+		sorok.append("kl_%d" % i)
+	await LevelOlvas.fut(self, [{"kep": load("res://art/haz/kathe_level.png"), "p": Vector2(90, 12), "sorok": sorok, "sav": [[2, 22], [22, 22], [42, 42], [82, 22], [102, 42], [142, 42], [184, 26]]}])
+	if _lvszolt or not _este():
+		return
+	_lvszolt = true
+	await _lentrol("kt_p1", 1.0)
+	Beall.hang("nesz_papir", -12.0, 1.2)
+	await _nyul(0.4)      # vissza a párna alá
+	await mond(bluem, "kt_p2", {"auto": 0.9})
+	await var_(0.8)
+	await _lentrol("kt_p3")
+
+func _orgona() -> void:
+	bluem.flip_h = false
+	await _nyul(0.4)
+	await LevelOlvas.fut(self, [{"kep": load("res://art/haz/kathe_orgona.png"), "p": Vector2(165, 83)}])
+	if _lvszolt or not _este():
+		return
+	_lvszolt = true
+	await _lentrol("kt_o1")
+	await mond(bluem, "kt_o2", {"auto": 1.4})
+
+var _gomb := -1.0      # a ledobott gomb útja, 0–1
+var _gombcel := Vector2.ZERO
+func _gombos() -> void:
+	bluem.flip_h = false
+	await _nyul(0.4)
+	Beall.hang("koppan", -14.0, 1.7)
+	await LevelOlvas.fut(self, [{"kep": load("res://art/haz/kathe_doboz_masni.png"), "p": Vector2(135, 32)}])
+	if _lvszolt or not _este():
+		return
+	_lvszolt = true
+	await _lentrol("kt_d1", 1.5)
+	await setal(bluem, 300, 50)
+	bluem.flip_h = true
+	await mond(bluem, "kt_d2", {"auto": 0.4})
+	bluem.play("nyul")
+	var ki: Node2D = _jar if _jar else _teri
+	_gombcel = ki.position + Vector2(8, -22)
+	_gomb = 0.0
+	var tw := create_tween()
+	tw.tween_property(self, "_gomb", 1.0, 0.6)
+	await tw.finished
+	_gomb = -1.0
+	allj(bluem)
+	Beall.hang("koppan", -18.0, 2.2)
+	await var_(0.5)
+	await _lentrol("kt_d3")
+	await mond(bluem, "kt_d4", {"auto": 1.0})
+
+func _gomb_rajz(r: Rajz) -> void:
+	if _gomb < 0.0:
+		return
+	var p := Vector2(292, 102).lerp(_gombcel, _gomb) + Vector2(0, -34.0 * _gomb * (1.0 - _gomb))
+	r.p(p.x, p.y, 3, 3, Color("16121a"))
+	r.p(p.x, p.y, 1, 1, Color("6c6878"))
 
 # ha megáll egy üres hely előtt, Terrence felé néz
 func _uresre_nez(dt: float) -> void:
@@ -747,7 +845,7 @@ func _telre() -> void:
 	if jatekos == null or _foglalt or _szint != 0:
 		return
 	var kozel := absf(bluem.position.x - _teri.position.x) < 90.0
-	if not (kozel or Beall.kathe or Beall.greti) or _v != 0.0:
+	if not (kozel or (Beall.kathe and Beall.levele != 3) or Beall.greti) or _v != 0.0:
 		return
 	await var_(0.35)
 	if jatekos == null or _foglalt or _v != 0.0:

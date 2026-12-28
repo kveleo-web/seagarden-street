@@ -92,6 +92,9 @@ func _dolga(kulcs: String, szint: int, x: float, r: Rect2, fn: Callable) -> void
 	_dolog(szint, x, r, func(): _volt[kulcs] = true; fn.call())
 	_dolgok[-1]["mit"] = kulcs
 
+func _mit(d: Dictionary) -> String:
+	return "vissza" if _kezben and d.get("mit", "") == "doboz" else super._mit(d)
+
 func _fodolog(d: Dictionary) -> bool:
 	return d.get("mit", "") in ["ul", "kapu"]
 
@@ -102,6 +105,7 @@ func _samlix() -> float:
 # --- egy látogatás ---
 func _latogatas() -> void:
 	_volt = {}
+	_kezben = false
 	_viszi = -1
 	_dolgok = []
 	if _bl:
@@ -139,6 +143,9 @@ func _latogatas() -> void:
 		_dolga("nagyi", 0, 290, Rect2(286, 206, 74, 50), _nagyinal)
 	else:
 		_dolga("doboz", 0, 312, Rect2(306, 226, 18, 14), _doboz_nyit)
+		_dolgok[-1]["kell"] = func(): return not _elvitt()
+		_dolga("mutat", 1, 272, Rect2(278, 156, 20, 32), _mutatja)
+		_dolgok[-1]["kell"] = func(): return _kezben
 		_dolga("izzo", 1, 300, Rect2(288, 124, 26, 14), _izzot)
 		_dolga("baba", 2, 262, Rect2(244, 84, 70, 32), func(): _bpislog = 0.2)
 	_szabad = true
@@ -506,19 +513,80 @@ func _igazit() -> void:
 		await _szolal("apu_", "ht_jo", 1.4)
 
 # Nagyi gombjai közt egy levél, amit nem ő kapott, alatta egy boríték papa írásával. Bélyeg van rajta, pecsét nincs.
+# Utána a kezében marad: elviheti a zsebében, visszateheti, vagy fölviheti anyunak (Virág, 2026-12-28). Kiírva nincs; az számít, hová megy vele.
+var _kezben := false
+var _anyunal := false      # anyu olvassa
+func _elvitt() -> bool:      # amit visszatett, azt anyu a legvégén a szatyorral együtt odaadja, dobozostul
+	return Beall.levele == 2 and _viszi == 2
+
 func _doboz_nyit() -> void:
 	Beall.hang("koppan", -14.0, 1.7)
+	if _kezben:
+		_szabad = false
+		_bl.flip_h = false
+		_bl.play("nyul")
+		await var_(0.4)
+		_kezben = false
+		Beall.levele = 2
+		Beall.hang("nesz_papir", -14.0, 0.9)
+		await var_(0.7)
+		Beall.hang("koppan", -12.0, 1.3)
+		allj(_bl)
+		_szabad = true
+		return
+	if Beall.levele == 1 or Beall.levele == 3:
+		await LevelOlvas.fut(self, [{"kep": load("res://art/haz/kathe_doboz_ures.png"), "p": Vector2(135, 32), "rajz": _nevcimke}])
+		if not _volt.get("gomb", false):
+			_volt["gomb"] = true
+			await _szolal("anyu", "kt_u", 1.4)
+		return
 	Beall.kathe = true
 	Jelek.most(self)
 	var sorok := []
 	for i in 7:
 		sorok.append("kl_%d" % i)
 	await LevelOlvas.fut(self, [
-		{"kep": load("res://art/haz/kathe_doboz.png"), "p": Vector2(135, 32), "rajz": _nevcimke},
+		{"kep": load("res://art/haz/kathe_doboz%s.png" % ("_masni" if Beall.levele == 2 and _ev == 2 else "")), "p": Vector2(135, 32), "rajz": _nevcimke},
 		{"kep": load("res://art/haz/kathe_level.png"), "p": Vector2(90, 12), "sorok": sorok, "sav": [[2, 22], [22, 22], [42, 42], [82, 22], [102, 42], [142, 42], [184, 26]]},
 		{"kep": load("res://art/haz/kathe_boritek.png"), "p": Vector2(142, 72)}])
-	Beall.hang("koppan", -16.0, 1.5)
+	Beall.levele = 1
+	_kezben = true
 	await get_tree().create_timer(0.8, false).timeout
+
+func _mutatja() -> void:
+	_szabad = false
+	sugo("")
+	_bl.flip_h = false
+	_kozelit(2.0, Vector2(284, 156))
+	_bl.play("nyul")
+	await var_(0.8)
+	Beall.hang("nesz_papir", -12.0, 1.0)
+	_kezben = false
+	_anyunal = true
+	Beall.levele = 3
+	allj(_bl)
+	_fal = -40.0
+	await _szolal("anyu", "kt_1", 1.5)
+	await var_(2.2)
+	await _szolal("anyu", "kt_2", 1.6)
+	await var_(1.0)
+	await mond(_bl, "kt_3", {"auto": 1.0})
+	await var_(1.8)
+	Beall.hang("nesz_papir", -14.0, 0.8)      # összehajtja
+	_anyunal = false
+	await _szolal("anyu", "kt_4", 1.8)
+	await _szolal("apu_", "kt_5", 1.3)
+	await _szolal("anyu", "kt_6", 1.5)
+	await var_(0.8)
+	await _szolal("anyu", "kt_7", 1.4)
+	_bl.play("nyul")
+	await var_(0.7)
+	allj(_bl)
+	Beall.hang("kattan", -14.0, 0.8)
+	_fal = 0.0
+	_kozelit(1.0, Vector2(240, 135))
+	_szabad = true
+	sugo("sug_haz")
 
 # ha Bluem annak idején nagyitól kérdezte meg, ki az a Karl: a kabátból kifejtett névcímke is itt van, a gombok közt
 func _nevcimke(n: CanvasItem, p: Vector2) -> void:
@@ -641,6 +709,10 @@ func _kacat_rajz(r: Rajz) -> void:
 		_krampusz(r)
 	_ajto_rajz(r)
 	if _kep > 0.0:      # félrecsúszott kép
+		if _ev == 2 and Beall.levele == 3:      # anyu a kép mögé dugta
+			r.p(103, 149, 8, 6, Color("b09a72"))
+			r.p(103, 149, 7, 5, Color("ecdfc0"))
+			r.p(107, 149, 1, 5, Color("c23446"))
 		Dupla.rajz(r, _haz.texture, Rect2(98, 136, 22, 15), Rect2(578, 152, 22, 15))
 		for x in 22:
 			Dupla.rajz(r, _haz.texture, Rect2(98 + x, 134 + int(x * 0.24), 1, 15), Rect2(578 + x, 136, 1, 15))
@@ -650,7 +722,7 @@ func _kacat_rajz(r: Rajz) -> void:
 	r.p(_samlix() - 6, 180, 14, 1, Color("5a3a26"))
 	r.p(_samlix() - 5, 181, 2, 9, Color("6e4a30"))
 	r.p(_samlix() + 5, 181, 2, 9, Color("6e4a30"))
-	if _ev > 0:      # nagyi kekszesdoboza a fotelján; gombok vannak benne
+	if _ev > 0 and not _elvitt():      # nagyi kekszesdoboza a fotelján; gombok vannak benne
 		r.p(307, 232, 16, 6, Color("26406a"))
 		r.p(308, 231, 14, 1, Color("94bcd8"))
 		r.p(307, 232, 16, 1, Color("3e6cae"))
@@ -746,6 +818,14 @@ func _szobanal() -> void:
 
 func _elol_rajz(r: Rajz) -> void:
 	super._elol_rajz(r)
+	if _kezben and _bl and _bl.visible:      # a levél Bluem kezében
+		_papirlap(r, _bl.position + Vector2(-7 if _bl.flip_h else 3, -19))
+	if _anyunal:
+		_papirlap(r, _csalad.anyu.position + LAPJA)
+	if _elvitt() and _bl and _bl.visible:      # a gombos doboz kilóg a szatyorból
+		var q: AnimatedSprite2D = _terr if _terr else _bl
+		r.p(q.position.x + (3 if not q.flip_h else -13), q.position.y - 21, 10, 5, Color("26406a"))
+		r.p(q.position.x + (3 if not q.flip_h else -13), q.position.y - 21, 10, 1, Color("94bcd8"))
 	if _viszi >= 0:
 		if _apu:
 			_holmi(r, _viszi, _apu.position.x - 12, _apu.position.y - 11)
@@ -753,3 +833,10 @@ func _elol_rajz(r: Rajz) -> void:
 			_holmi(r, _viszi, _terr.position.x + (8 if not _terr.flip_h else -8), _terr.position.y - 4)
 		elif _bl and _bl.visible:
 			_holmi(r, _viszi, _bl.position.x + (8 if not _bl.flip_h else -8), _bl.position.y - 4)
+
+const LAPJA := Vector2(-14, -28)
+func _papirlap(r: Rajz, p: Vector2) -> void:
+	r.p(p.x, p.y, 5, 6, Color("8a7450"))
+	r.p(p.x, p.y, 5, 5, Color("ecdfc0"))
+	for i in 2:
+		r.p(p.x + 1, p.y + 1 + i * 2, 3, 1, Color("8c8494"))
