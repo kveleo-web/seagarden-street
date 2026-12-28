@@ -158,7 +158,7 @@ func _indit() -> void:
 		_ut = {}
 		allt = await _fejezet()
 	elif _menu.honnan == 3:
-		allt = await _innentol(["level", "ora", "vendeg", "gep", "tabor", "szolo", "pc"][_menu.jelenet])
+		allt = await _innentol(["level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "berlin"][_menu.jelenet])
 	else:
 		allt = await _innentol({2: "nemet", 4: "haz", 5: "hazateres", 6: "asztal", 7: "vonat", 8: "hivas", 9: "utca"}[_menu.honnan])
 	if not allt:

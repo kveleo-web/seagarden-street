@@ -1084,6 +1084,7 @@ const T := {
 	"haz_b5": ["Nézed még?", "Are you still watching this?"],
 	"haz_b6": ["Nézem.", "I'm watching."],
 	"haz_b3": ["Tettem bele diót.", "I put some walnuts in."],
+	"j_berlin": ["Berlin", "Berlin"],
 	"j_pc": ["Betárcsázva", "Dial-up"],
 	"sug_pc_k": ["Nyilak, Space: választ    Backspace: vissza", "Arrows, Space: choose    Backspace: back"],
 	"sug_pc_p": ["Kar, A: választ    B: vissza", "Stick, A: choose    B: back"],
