@@ -886,7 +886,7 @@ var bemenet := Callable()   # az időzített pillanat figyelője
 
 # Egérrel a jobb alsó súgósor gomb is: ami ott „Itt: …”, az jobb kattintásnak számít.
 # A jobb felső két vonal a szünet.
-const SUGO_MARAD := ["sug_kiad", "sug_parna", "sug_kinal", "sug_szo", "sug_ruha", "sug_kosar"]      # aki ezt nem tudja, nem jut ki belőle
+const SUGO_MARAD := ["sug_kiad", "sug_parna", "sug_kinal", "sug_szo", "sug_ruha", "sug_kosar", "sug_krampi"]      # aki ezt nem tudja, nem jut ki belőle
 const ITT := ["sug_uborka", "sug_krem", "sug_para", "sug_vitrin"]
 const SZUNET_HELY := Rect2(458, 0, 22, 20)
 var jobb := false      # jobb kattintás volt

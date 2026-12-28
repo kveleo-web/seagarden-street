@@ -31,4 +31,8 @@ Lehetnek kompromisszumos befejezések (Virág, 2026-12-28): egyik sem jó vagy r
 
 Mindig a háziállataikat, a családtagokat és hasonlókat kellett rajzolgatnia, Krampuszt a halála után is. Az absztrakció vagy bármi művészibb senkit nem érdekelt.
 
-**Hogyan látsszon (javaslat):** a szülői ház falán évről évre több keretezett állat és családtag lóg. A kérés mindig kedves, és mindig ugyanaz. Bluem saját, elvont rajza sosem kerül keretbe: alátét lesz belőle, vagy a hátoldalára írják a bevásárlólistát. Krampusz halála után megint őt kérik tőle, és hogy ez milyen, azt senki nem mondja ki. Kapcsolódik a gyerekkori rajzhoz (`Beall.rajza`), a festő nagypapához és a 32 éves grafikai szálhoz.
+**Így volt (Virág, 2026-12-28):** Krampusz halála után anyu kedvesen megkérte, hogy rajzolja le, és ez ick volt. A rajzok egész állatok voltak, kiszínezett kerttel.
+
+**KÉSZ (`hazateres.gd`, `krampirajz.gd`, `tools/haz_rajzok.py`):** a falon látogatásról látogatásra több a keretezett állat és családtag. 41 évesen anyu megkéri. Akárhogy húzza a játékos a krétát, Krampusz lesz belőle; a gyerekkori, saját rajza a papír hátoldaláról átüt, és eltűnik alatta, a falon pedig a keretét is Krampusz kapja. Le is teheti a krétát. Kitalált: anyu mondatai, a hátoldal, a keret, az urna formája és helye.
+
+**Hogyan látsszon (első javaslat, a bögrealátét és a bevásárlólista nincs megépítve):** a szülői ház falán évről évre több keretezett állat és családtag lóg. A kérés mindig kedves, és mindig ugyanaz. Bluem saját, elvont rajza sosem kerül keretbe: alátét lesz belőle, vagy a hátoldalára írják a bevásárlólistát. Krampusz halála után megint őt kérik tőle, és hogy ez milyen, azt senki nem mondja ki. Kapcsolódik a gyerekkori rajzhoz (`Beall.rajza`), a festő nagypapához és a 32 éves grafikai szálhoz.

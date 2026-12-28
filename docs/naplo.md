@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – Krampi rajza, rajzok a falon, urna
+
+**Mit:** Keretezett állatok és családtagok a szülői ház falán, látogatásról látogatásra több. Az utolsó látogatáson anyu megkéri Bluemet, hogy rajzolja le Krampuszt. A kertből kikerült Krampusz halma, az urnája a szekrény tetején áll.
+**Miért:** Virág: így volt, „és ick”; „nem sírja, urnája van”; a rajzok egész állatok, színes háttérrel.
+**Nyom:** `hazateres.gd` (`_lerajzolja`, `_rajzok_fal`), `krampirajz.gd`, `beall.gd` (`krampi`, mentve), `tools/haz_rajzok.py`, `szovegek.gd` (`ht_r*`, `sug_krampi_*`).
+**Ellenőrzés:** robot rajzzal, rajz nélkül és állatok nélkül is végigjut; 103 szkript betölt; képeken megnézve magyarul. Egérrel, angolul és hanggal nincs kipróbálva.
+
 ## 2026-12-28 – Terv: amit rajzolnia kellett
 
 **Mit:** Háziállatok és családtagok, Krampusz a halála után is; a saját, elvont rajza senkit nem érdekel.

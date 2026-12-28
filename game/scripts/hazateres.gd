@@ -258,6 +258,8 @@ func _leulok() -> void:
 		await _szolal("anyu", "ht_c0", 1.6)
 		await _szolal("anyu", "ht_c2", 1.8)
 		_viszi = 2
+		if Beall.allat:
+			await _lerajzolja()
 		if Beall.itelet:      # ugyanaz a két mondat, mint gyerekkorában; most is a tévéhez beszélnek
 			await var_(1.4)
 			levego.kezi = -0.9
@@ -285,6 +287,23 @@ func _leulok() -> void:
 	allj(_bl)
 	_ul = false
 	sugo("sug_haz")
+
+# Virág, 2026-12-28: anyu kedvesen megkéri, hogy rajzolja le Krampuszt. Megrajzolja, vagy leteszi a krétát; hogy ez milyen, azt senki nem mondja ki.
+func _lerajzolja() -> void:
+	await var_(1.0)
+	await _szolal("anyu", "ht_r1", 1.8)
+	Beall.krampi = false
+	await KrampiRajz.fut(self)
+	_kozelit(2.0, Vector2(242, 156))      # a fal is látszik, ahová kerül
+	await var_(1.0)
+	if not Beall.krampi:
+		await _szolal("anyu", "ht_r3", 1.8)
+	else:
+		Beall.hang("koppan", -12.0, 1.1)      # már a falon van
+		await var_(0.8)
+		await _szolal("anyu", "ht_r2", 1.8)
+	await var_(1.2)
+	_kozelit(2.0, Vector2(252, 156))
 
 # harmincévesen még ott alszik: este lesz, sötét, aztán reggel, és az ajtajából lép ki
 func _ejszaka() -> void:
@@ -615,7 +634,7 @@ func _kacat_rajz(r: Rajz) -> void:
 		var q: Array = HOLMI[h.i]
 		_holmi(r, q[0], q[1], q[2] - h.le)
 	if Beall.allat:
-		_halmok(r, 4 if _ev == 2 else 3)      # a cirmos, Gömbi, Argosz, a végén Krampusz
+		_halmok(r, 3)      # a cirmos, Gömbi, Argosz; Krampusznak urnája van, bent (Virág, 2026-12-28)
 	# Krampusz, aztán Dorka
 	if _ev < 2 and Beall.allat:
 		_krampusz(r)
@@ -624,8 +643,7 @@ func _kacat_rajz(r: Rajz) -> void:
 		Dupla.rajz(r, _haz.texture, Rect2(98, 136, 22, 15), Rect2(578, 152, 22, 15))
 		for x in 22:
 			Dupla.rajz(r, _haz.texture, Rect2(98 + x, 134 + int(x * 0.24), 1, 15), Rect2(578 + x, 136, 1, 15))
-	if Beall.rajza == 1:      # amit a vendégeknek megmutatott, azóta itt lóg
-		RajzProg.falra(r, Vector2(125, 131), true)
+	_rajzok_fal(r)
 	# a samli a tévé előtt
 	r.p(_samlix() - 6, 178, 14, 2, Color("9a6a42"))
 	r.p(_samlix() - 6, 180, 14, 1, Color("5a3a26"))
@@ -643,6 +661,36 @@ func _kacat_rajz(r: Rajz) -> void:
 				r.p(q[0] + (j / 9) * (1 if q[1] else -1), 232 + j, 1, 1, Color("b2b2bc") if q[1] else Color("7c8094"))
 		r.p(348, 231, 11, 1, Color("3e3c40"))
 		r.p(348, 243, 10, 1, Color("7c8094"))
+
+# Bluem rajzai: évről évre több, mind keretben, és mind állat vagy családtag (Virág, 2026-12-28).
+# A sajátja helyére a végén Krampusz kerül; ha a sajátját sosem adta oda, ott üres keret vár.
+var _rajzok: Texture2D = load("res://art/haz/haz_rajzok.png")
+var _krampifal: Texture2D = load("res://art/haz/haz_krampi_fal.png")
+const RAJZHELY := [[125, 153], [143, 153], [101, 158], [143, 167], [382, 128], [125, 167]]
+func _rajzok_fal(r: Rajz) -> void:
+	var mind: Array = [0, 4, 1, 3, 2, 5] if Beall.allat else [6, 4, 7, 5]
+	for i in mini([3, 5, 6][_ev], mind.size()):
+		r.p(RAJZHELY[i][0] + 1, RAJZHELY[i][1] + 1, 16, 13, Color(0.1, 0.06, 0.08, 0.35))
+		Dupla.rajz(r, _rajzok, Rect2(RAJZHELY[i][0], RAJZHELY[i][1], 16, 13), Rect2(mind[i] * 16, 0, 16, 13))
+	var hol := Vector2(125, 131)
+	if _ev == 2 and Beall.allat and Beall.krampi:
+		r.p(hol.x + 1, hol.y + 1, 32, 20, Color(0.03, 0.03, 0.06, 0.4))
+		Dupla.rajz(r, _krampifal, Rect2(hol, Vector2(32, 20)), Rect2(0, 0, 32, 20))
+	elif Beall.rajza == 1:      # amit a vendégeknek megmutatott, azóta itt lóg
+		RajzProg.falra(r, hol, true)
+	elif _ev == 2 and Beall.allat:
+		r.p(hol.x + 1, hol.y + 1, 32, 20, Color(0.03, 0.03, 0.06, 0.4))
+		r.p(hol.x, hol.y, 32, 20, Color("6e4a30"))
+		r.p(hol.x, hol.y, 32, 1, Color("9a6a42"))
+		r.p(hol.x + 2, hol.y + 2, 28, 16, Color("b8ae9c"))
+	if _ev == 2 and Beall.allat:      # Krampusz urnája a szekrény tetején
+		r.p(245, 130, 8, 9, Color("3c4a5c"))
+		r.p(244, 132, 10, 5, Color("3c4a5c"))
+		r.p(246, 139, 6, 2, Color("2a3444"))
+		r.p(245, 132, 2, 5, Color("6c8094"))
+		r.p(246, 128, 6, 2, Color("b08a4c"))
+		r.p(248, 127, 2, 1, Color("d8b46c"))
+		r.p(244, 134, 10, 1, Color("b08a4c"))
 
 # Bluem szobája a középső szinten; a végén Dorka ágya állja el az ajtaját
 func _ajto_rajz(r: Rajz) -> void:
