@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — Fókuszjavaslat: ami öröklődik
+
+- **Mit:** az összes fejezetlap és a kártyák átnézése; javaslat, hogyan álljon középre a Käthe–Gréti–Terrence-szál. A játékban semmi nem változott. A berlini átrium rajza erre vár.
+- **Miért:** Virág kérése (féltékenység, továbbvitt minták, belső szorongás; kint a mosolygós marás, Berlinben is).
+- **Nyom:** `docs/fejezetek/11-fokusz.md`, a detektívtábla felső sávja.
+- **Ellenőrzés:** a kész nyomok összevetve a kóddal (`lakas.gd`, `hazateres.gd`, `pc.gd`, `haz.gd`).
+
 ## 2026-12-28 – Hely a webes csomagban; miért hétfő
 
 **Mit:** 13 hosszú háttérhang wav helyett ogg, a csomag 1,7 MB-tal kisebb. Beírva, hogy a hétfő Bluem heti egy irodai napja.
