@@ -207,8 +207,8 @@ func _draw() -> void:
 	for h in _hull:
 		Iras.rajzol(self, h.c, (h.p as Vector2).round(), Color("e8e2d4"))
 	if _ido < 5.0:
-		draw_rect(Rect2(j.valasz_x - 4, y - 1, Iras.szeles(Beall.sugo("sug_mondat")) + 8, 12), Color(0.06, 0.04, 0.09, 0.7))
-		Iras.rajzol(self, Beall.sugo("sug_mondat"), Vector2(j.valasz_x, y + 1), Color(0.95, 0.92, 0.86, 0.8), 1, Color(0.05, 0.04, 0.06, 0.6))
+		var su := Beall.sugo("sug_mondat")
+		Iras.sugosor(self, su, minf(j.valasz_x + Iras.sugo_szeles(su) + 2.0, 472.0), y + 5, 0.9)
 	# amit Bluem ebből ki tudna mondani
 	var s := _mondat()
 	if _fok == 0:

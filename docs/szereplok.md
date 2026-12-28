@@ -23,6 +23,11 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 - **Bence:** a régi kódolós tudását apró, kicsit krindzs biztonsági trükkökben próbálja megtartani. Például a nevével ellátott footert tesz a HTML-appokba, és ha valaki módosítja a footert, lekapcsol az app („tampered with”).
 - **Edit** (a Plum Street Dórája is ő, Virág, 2026-12-23): a lényeg, hogy hízelgő motivátorként használja az AI-toolokat (Virág). Minden nap magabiztosan generál magának egy új profilképet, amin nem lehet ráismerni, és végül ebből merít motivációt a fogyásra. (Krindzs-szűrő: a kép és Edit közötti távolság a lényeg, nem Edit teste, vizuálisan sincs testpoén. Lehetséges tükör: Bluem két mérettel kisebb nadrágja „nyárra”, a sztori-dokumentumból.)
 
+## Berlin (kitalált alakok, Virág történetéből)
+
+- **Idősebb német kollégák:** néni lila, bácsi türkiz mackóban, a padon. Kedvesek.
+- **A nagydarab fiú:** zöld felső, púpozott tányér. A délutánosoknak viszi. Nincs neve.
+
 ## Család
 
 - **Papa** (Karcsi, Käthénél Karl) és nagyi: anyu szülei.

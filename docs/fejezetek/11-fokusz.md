@@ -83,4 +83,4 @@ A 8. sáv két befejezése ide tartozik: visszateszi Käthe levelét a dobozba, 
 
 ## Sorrend, ha Virág rábólint
 
-Étkező és autó (hogy az első percben elinduljon a szál), utána az esti telefon, utána Berlin.
+Étkező és autó (hogy az első percben elinduljon a szál), utána az esti telefon, utána Berlin. (Az átrium 2026-12-28-án elkészült, Virág kérésére előbb.)

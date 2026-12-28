@@ -166,7 +166,7 @@ func _indit() -> void:
 	_vege()
 
 # A játék sorrendje. Minden állomásnál ment, onnan folytatható (Beall.allas_ki).
-const SORREND := ["auto", "flida", "ovi_kint", "ovi", "otthon", "jelen", "bolt", "lift", "nemet", "nyaralo", "haz", "level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "evek", "vonat", "hazateres", "asztal", "hivas", "utca", "lepcsohaz", "lakas", "kor"]
+const SORREND := ["auto", "flida", "ovi_kint", "ovi", "otthon", "jelen", "bolt", "lift", "nemet", "nyaralo", "haz", "level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "evek", "berlin", "vonat", "hazateres", "asztal", "hivas", "utca", "lepcsohaz", "lakas", "kor"]
 var _ment := false
 var _resz := 0
 var _ut := {}      # amit az első fejezet jelenetei egymásnak továbbadnak
@@ -231,6 +231,9 @@ func _lepes(nev: String) -> void:
 			await _level()
 		"kor":
 			await _kor()
+		"berlin":
+			await _jelenet(_uj("berlin"))
+			await _jelenet(_uj("berlin_utca"))
 		"evek":
 			var ev = _uj("ora")
 			ev.evek = true
@@ -280,7 +283,7 @@ func _kor() -> void:
 				return
 
 # Időfelirat a jelenet elején: a jelenben mindig ugyanaz a hétfő. Ahol nem tudni, mikor vagyunk, ott nincs (a tábornál szándékosan).
-const MIKOR := {"kantin": "hetfo", "auto": "1988", "ovi_kint": "masnap", "jelen": "hetfo", "nemet": "hetfo", "nyaralo": "nyar", "haz": "pentek", "level": "hetfo", "asztal": "hetfo", "hivas": "hetfo", "lepcsohaz": "hetfo", "kor_lakas": "hetfo"}
+const MIKOR := {"berlin": "berlin", "kantin": "hetfo", "auto": "1988", "ovi_kint": "masnap", "jelen": "hetfo", "nemet": "hetfo", "nyaralo": "nyar", "haz": "pentek", "level": "hetfo", "asztal": "hetfo", "hivas": "hetfo", "lepcsohaz": "hetfo", "kor_lakas": "hetfo"}
 var _mikor: Sprite2D
 func _idofelirat(n: Node) -> void:
 	var nev: String = n.get_script().resource_path.get_file().get_basename()

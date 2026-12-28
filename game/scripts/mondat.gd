@@ -186,9 +186,7 @@ func _draw() -> void:
 			draw_rect(Rect2(r.position - Vector2(5, 0), Vector2(3, 13)), Color(Color("e08a2a"), _be))
 		y += SOR
 	var su := Beall.sugo("sug_mondat2" if _eleje >= 0 else "sug_mondat")
-	var sp := Vector2(minf(bal, 474.0 - Iras.szeles(su)), y + 1)
-	draw_rect(Rect2(sp - Vector2(4, 2), Vector2(Iras.szeles(su) + 8, 13)), Color(0.05, 0.04, 0.08, 0.72))      # képkeret, óra előtt is olvasható
-	Iras.rajzol(self, su, sp, Color(0.95, 0.92, 0.86, 0.9), 1, Color(0.05, 0.04, 0.06, 0.6))
+	Iras.sugosor(self, su, minf(bal + Iras.sugo_szeles(su) + 2.0, 472.0), y + 5, 0.9 * _be)
 	# a mondat Bluem alatt: ami megvan, sötét; ahogy folytatódna, halvány
 	var biztos := Beall.t(_elejek[_eleje].k) if _eleje >= 0 else ""
 	var lehet := Beall.t(l[sel].k)

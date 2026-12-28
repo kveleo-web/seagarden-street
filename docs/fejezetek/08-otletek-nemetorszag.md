@@ -27,3 +27,13 @@ Virág kérése (2026-12-27), későbbi részekhez. Még nem épül.
 - **Kint:** nincs messze az Alexanderplatztól. Ha kimegy a hotel mellől a metróhoz, egyenesen rálát a toronyra.
 
 **Rajzhoz:** a hotel, az étterem és a boltok neve kitalált. A giccs a tárgyakban van (híd, lampion, műnövény, próbababa), nem az ott dolgozókon. A fény felülről, az üvegtetőn át jön: ez a jelenet egyetlen erős fényforrása. A lampionok adják a meleg akcentust. Az átriumban Bluem egyedül is sétálhat, és onnan hallgatózhat.
+
+### Kész: az átrium és az utca (2026-12-28)
+
+`game/scripts/berlin.gd`, `game/scripts/berlin_utca.gd`, háttér: `game/tools/berlin.py`. A táncóra évei után, a vonat előtt jön. Bluem huszonnégy, a haja sötétbarna, majdnem fekete, frissen vágott frufruval (Virág, 2026-12-28).
+
+**Menet:** Bluem tányérral jön le a svédasztaltól. Két idősebb német kolléga mackóban, a padon, kedvesen kínálja. A vendéggépen elolvassa a kiírást, aztán a kvízt; nem tölti ki. Fölveszi a kabátját. A nagydarab fiú a délutánosoknak viszi a tányért, és neki is félretett belőle. Szólhat neki a kiírásról, vagy lenyelheti; amit lenyel, a későbbi hívásban beleegyezésnek számít. Kint hó, torony, metró.
+
+**Virágé:** a svédasztal, a kiírás, a kvíz, a mackós kollégák, a fiú, a helyszín. **Claude kitalálta:** a teát (a kvíz előtt folyékonyan kéri, utána csak mutat), az érmés vendéggépet, a délutánosokat, minden mondatot és minden nevet (Kosmopol, Lotusbrücke, Mode Gisela, Nordwolke). Hang még nincs a mondatokhoz.
+
+**Nincs még kész:** a hajmosásos eligazítás és az iroda.

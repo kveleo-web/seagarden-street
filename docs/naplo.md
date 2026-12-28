@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — Berlin: az átrium és az utca
+
+- **Mit:** új jelenet a táncóra évei és a vonat között: hotel üvegtetős átriuma kínai étteremmel, híddal, szusizóval, divatbolttal; vendéggép a kiírással és a nyilvános kvízzel; utána havas utca a toronnyal. Bluem sötétbarna, frufruval. Ezen kívül: a hívás legfeljebb hat másodpercet vár a kinti beszélgetésre, és a mondatválasztó súgója is ikonos lett.
+- **Miért:** Virág: „Mehet az átrium”, „berlinben barna/fekete haja volt, és akkor vágott magának frufrut”, „nézd át, hogy kívülálló szemmel hol érthetetlen a sztori és hol túl lassú és akadós”.
+- **Nyom:** `scripts/berlin.gd`, `scripts/berlin_utca.gd`, `tools/berlin.py`, `tools/figurak.js`, `tools/felirat.py`, `scripts/hivas.gd`, `scripts/mondat.gd`, `scripts/akado.gd`, `docs/fejezetek/08`, `12-kivulallo-szem.md`.
+- **Ellenőrzés:** két végigjátszó próba (magyarul szólva, angolul lenyelve), majompróba elakadás nélkül, képernyőképek, 105 script betölt, ikonpróba 0 hiba, böngészős betöltés. A német mondatoknak nincs hangja; élő ember még nem játszotta.
+
 ## 2026-12-28 — A robogós fiú előrébb, és „látszani valakinek”
 
 - **Mit:** Virág döntése a fókuszlapon és a CLAUDE.md-ben: a robogós fiú a minta kezdete, ebből nő ki, hogy Bluem csak ott marad meg valaminél, ahol figyelik; van olyan vég, ahol magáért csinálja. Második üzenete: szivárványos aura és szupererő, amíg figyelik; kiszürkülés és átérő démonok, amikor kiderül, hogy a mentor azt sem tudja, kicsoda; nem didaktikus. A játékban még nincs megépítve.
