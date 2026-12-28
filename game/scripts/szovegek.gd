@@ -707,6 +707,8 @@ const T := {
 	"as_v1": ["Szia! Te vagy az új kolléga, ugye?", "Hi! You must be the new colleague!"],
 	"as_v2": ["Nem kell mindjárt beszélned.", "No need to talk right away."],
 	"as_v3": ["Te meg segítesz neki beilleszkedni, ugye?", "And you'll help her settle in, won't you?"],
+	"kn_hiv": ["Bluem?", "Bluem?"],
+	"kn_terr": ["Ma én főzök. Hányra érsz haza?", "I'm cooking tonight. When are you home?"],
 	"kn_szek": ["Erre nem vársz senkit, ugye?", "You're not waiting for anyone, right?"],
 	"as_b1": ["Az Áginak gyűjtünk. Ikrei lettek.", "We're taking up a collection for Ági. She had twins."],
 	"as_b1b": ["Ó. Hát, ez is valami. Köszi.", "Oh. Well, it's something. Thanks."],

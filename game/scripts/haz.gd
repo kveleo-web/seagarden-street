@@ -393,7 +393,20 @@ func _unhandled_input(e: InputEvent) -> void:
 				return
 		_celpontja = _kozel(v)
 
+# Mióta nem csinált semmit. Aki elakad, annál is továbbmegy az idő; kiírás nincs róla (Virág, 2026-12-28).
+var _tetlen := 0.0
+func _elakadt(mp := 28.0) -> bool:
+	if _ul or _fog or _beszel or not _szabad or _papakep:
+		_tetlen = 0.0
+	else:
+		_tetlen += get_process_delta_time()
+	if _tetlen > mp:
+		_tetlen = 0.0
+		return true
+	return false
+
 func _csinal(d: Dictionary) -> void:
+	_tetlen = 0.0
 	_celpontja = -1.0
 	_seb_ = 0.0
 	allj(_bl)
@@ -1214,6 +1227,8 @@ func _pentek() -> void:
 	var ott := 0.0
 	while true:      # aki egyszer leült és felállt, annak lassan vége az estének
 		await get_tree().process_frame
+		if _elakadt():
+			break
 		if _ult > 0 and not _ul and not _fog:
 			ott += get_process_delta_time()
 			if ott > 11.0:
@@ -1252,6 +1267,8 @@ func _hetvege() -> void:
 	var szolt := false
 	while true:
 		await get_tree().process_frame
+		if _elakadt():
+			break
 		if _ult == 0 or _ul or _beszel:
 			continue
 		ott += get_process_delta_time()
@@ -1425,11 +1442,11 @@ func _kesobb() -> void:
 		sugo("sug_haz")
 		if kor == 0:
 			await _szolal("anyu", "haz_b1", 1.5)
-			while not _ul:
+			while not _ul and not _elakadt():
 				await get_tree().process_frame
 			await get_tree().create_timer(3.2, false).timeout
 		elif kor == 1:
-			while _lerakott < 2:
+			while _lerakott < 2 and not _elakadt():
 				await get_tree().process_frame
 			await _szolal("anyu", "haz_b2", 1.7)
 			_nezed()
@@ -1443,6 +1460,11 @@ func _kesobb() -> void:
 			_marad()
 			while not kesz.b:
 				await get_tree().process_frame
+				if _elakadt() and _celpontja < 0.0:      # apu kint beindítja a kocsit; ha ez sem mozdítja, Bluem magától megy a bőröndhöz
+					Beall.hang("motor", -15.0, 1.25)
+					_celdolog = _dolgok[-1]
+					_celpontja = _celdolog.s
+					_tetlen = 20.0
 		if kor < 2:
 			_szabad = false
 			sugo("")

@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — Három javítás kívülálló szemmel
+
+- **Mit:** 1. Az étkezőben Terrence üzen, a kolléga pedig a nevén szólítja Bluemet. 2. A ház magától továbbmegy, ha a játékos elakad (kb. fél perc tétlenség), a gyerekszoba reggele és a bécsi vásár is. 3. Két kor között Bluem hátulról látszik, és a hajszínei végigfutnak a haján: előre a tövétől lefelé, vissza a végétől fölfelé; a válla és a ruhája vele nő.
+- **Miért:** Virág: „az időrendre kellene valami smart solution”. A hajszínek sorát ő adta meg, így évszám és felirat nem kell. A jelenetek sorrendje nem változott.
+- **Nyom:** `scripts/hajido.gd`, `shaders/hajido.gdshader`, `tools/hatulrol.py`, `art/kozben/`, `scripts/jatek.gd` (KORA: hány éves a jelenet elején és végén), `scripts/kantin.gd`, `scripts/haz.gd`, `scripts/szobam.gd`.
+- **Ellenőrzés:** a ház érintés nélkül végigér, az étkező végigjátszva, a lánc átmenetei kilistázva, képernyőképek. A nyitány uborkás átmenete megmaradt, ott nincs hajkép. Terrence mondata és a pontos életkorok Claude-tól vannak.
+
 ## 2026-12-28 — Berlin: az átrium és az utca
 
 - **Mit:** új jelenet a táncóra évei és a vonat között: hotel üvegtetős átriuma kínai étteremmel, híddal, szusizóval, divatbolttal; vendéggép a kiírással és a nyilvános kvízzel; utána havas utca a toronnyal. Bluem sötétbarna, frufruval. Ezen kívül: a hívás legfeljebb hat másodpercet vár a kinti beszélgetésre, és a mondatválasztó súgója is ikonos lett.

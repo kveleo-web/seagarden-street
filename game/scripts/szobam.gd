@@ -697,13 +697,26 @@ func _bodek(r: Rajz) -> void:
 			_fenyek += 1
 			Beall.hang("ding", -16.0, 1.2)
 
+# Mióta nem csinált semmit. Aki elakad, annál is továbbmegy az idő (Virág, 2026-12-28).
+var _tetlen := 0.0
+func _elakadt(mp: float) -> bool:
+	_tetlen = 0.0 if jatekos == null or _foglalt or _tanc_megy or _tukor_ or _hang_ else _tetlen + get_process_delta_time()
+	return _tetlen > mp
+
 func _fara() -> void:
+	_tetlen = 0.0
+	var magatol := false
 	while _becsben and _csillag < 2:
 		await get_tree().process_frame
+		if not magatol and _elakadt(40.0):
+			magatol = true
+			if _csillag == 0:
+				_csh = _bl.position + Vector2(0, -58)
+				_csillag = 1
 		if _csillag == 1:
 			var cel := _bl.position + Vector2(0, -58.0 + sin(_t * 2.0) * 2.0)
 			_csh = _csh.lerp(cel, 0.08)
-			if _bl.position.x > 226.0 and _bl.position.x < 320.0:
+			if magatol or (_bl.position.x > 226.0 and _bl.position.x < 320.0):
 				var h := _csh
 				for i in 90:
 					_csh = h.lerp(CSUCS, smoothstep(0.0, 1.0, i / 89.0)) + Vector2(sin(i * 0.07) * 14.0 * (1.0 - i / 89.0), 0)
@@ -719,6 +732,7 @@ func _fara() -> void:
 
 # --- reggel: tizennégy éves. Minden más lett, és semmi sem menő (Virág, 2026-12-27). ---
 var _resz_tini := false
+var _indul := false
 var _tukor_: TiniTukor
 var _hang_: Hangolo
 func _tini() -> void:
@@ -740,7 +754,7 @@ func _tini() -> void:
 	await setal(_bl, 84, 30)
 	iranyit(_bl, 20, 222, 42)
 	sugo("sug_szobam")
-	targy(196, 226, func(): _reggel.emit(), Rect2(194, 32, 36, 78), Vector2(200, 72))
+	targy(196, 226, func(): _indul = true, Rect2(194, 32, 36, 78), Vector2(200, 72))
 	helyek[-1].fo = true
 	targy(52, 84, _puszi, Rect2(50, 61, 29, 33), Vector2(64, 66))
 	targy(138, 172, _hangol, Rect2(140, 64, 44, 24), Vector2(154, 68))
@@ -751,7 +765,9 @@ func _tini() -> void:
 	helyek[-1].fo = true
 	for i in 5:
 		helyek[i]["mit"] = ["ki", "puszi", "radio", "tukor", "tanc"][i]
-	await _reggel
+	_tetlen = 0.0
+	while not _indul and not _elakadt(45.0):
+		await get_tree().process_frame
 	elenged()
 	sugo("")
 	_ajtocel = 0.0

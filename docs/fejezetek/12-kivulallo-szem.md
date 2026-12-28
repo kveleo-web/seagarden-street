@@ -35,3 +35,5 @@ Virág kérése: hol érthetetlen a sztori, és hol túl lassú vagy akadós. A 
 1. A felnőtt Bluemet szólítsák a nevén az első percben, és írjon neki Terrence.
 2. A ház menjen tovább magától, ha a játékos elakad.
 3. Legyen rend az években a levél után.
+
+**Kész (2026-12-28):** mindhárom. Az időrendet nem átrendezés oldja meg, hanem a hajátmenet (`hajido.gd`).

@@ -167,6 +167,10 @@ func _indit() -> void:
 
 # A játék sorrendje. Minden állomásnál ment, onnan folytatható (Beall.allas_ki).
 const SORREND := ["auto", "flida", "ovi_kint", "ovi", "otthon", "jelen", "bolt", "lift", "nemet", "nyaralo", "haz", "level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "evek", "berlin", "vonat", "hazateres", "asztal", "hivas", "utca", "lepcsohaz", "lakas", "kor"]
+# Bluem hány éves a jelenet elején és a végén. Ami nincs itt, az a jelen (42). Ahol nagyot ugrik az idő, a haja mutatja (hajido.gd).
+const KORA := {"auto": [4, 4], "flida": [4, 4], "ovi_kint": [4, 4], "ovi": [4, 4], "otthon": [4, 4], "nyaralo": [5, 42], "haz": [5, 18], "level": [42, 17], "vendeg": [9, 9], "gep": [10, 10], "tabor": [11, 11],
+	"szolo": [15, 17], "pc": [18, 18], "evek": [18, 26], "berlin": [24, 24], "vonat": [26, 26], "hazateres": [30, 41]}
+var _kora := -1
 var _ment := false
 var _resz := 0
 var _ut := {}      # amit az első fejezet jelenetei egymásnak továbbadnak
@@ -180,7 +184,11 @@ func _innentol(nev: String) -> bool:      # igaz, ha a demó végénél megállt
 	while i < SORREND.size():
 		_ut["resz"] = _resz
 		_allomas(SORREND[i])
+		var most: Array = KORA.get(SORREND[i], [42, 42])
+		if _resz == 0 and _kora >= 0 and absi(_kora - most[0]) >= 2 and HajIdo.szin(_kora) != HajIdo.szin(most[0]):
+			await HajIdo.fut(_menu.get_parent(), _kora, most[0])
 		await _lepes(SORREND[i])
+		_kora = most[1]
 		_resz = 0
 		_ut["resz"] = 0
 		if SORREND[i] == "haz":      # itt zárul a demó, amikor Bluem elköltözik (a folyosó fejezetzárás); a címlapon a Folytatás innen visz tovább

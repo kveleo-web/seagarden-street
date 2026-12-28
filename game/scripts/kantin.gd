@@ -299,13 +299,49 @@ var _rag := false
 func _bk(i: int) -> void:
 	_bluem.texture = (KEP_F if _fuleben else KEP)[i]
 
+# Terrence ír (Virág, 2026-12-28: már az első percben legyen ott). A telefon az asztalon fekszik; kattintásra Bluem lefordítja.
+const TEL := Vector2(259, 185)
+var _irt := 0.0
+var _lefordit := false
+func _uzenet() -> void:
+	_piszka.be(Rect2(TEL - Vector2(5, 8), Vector2(20, 14)), func():
+		_lefordit = not _lefordit
+		Beall.hang("koppan", -18.0, 1.7), 0.5)
+	Rajz.uj(self, 1, func(r: Rajz):
+		var el: bool = _irt > 0.0 and _irt < 6.4 and not _lefordit
+		var rez := float(int(_irt * 24.0) % 2) if _irt > 0.0 and _irt < 0.5 else 0.0      # rezegve arrébb csúszik
+		r.p(TEL.x + rez, TEL.y, 11, 2, Color("12141f"))
+		r.p(TEL.x + rez, TEL.y, 11, 1, Color("b8dce0") if el else Color("2c3246")))
+	await var_(0.7)
+	Beall.hang("ertesites", -13.0)
+	Beall.hang("ero_brrt", -20.0, 1.3)
+	var lap := Node2D.new()
+	ui.add_child(lap)
+	lap.draw.connect(func():
+		var a := smoothstep(0.1, 0.35, _irt) * (1.0 - smoothstep(6.0, 6.4, _irt)) * (0.0 if _lefordit else 1.0)
+		var sz := Beall.t("kn_terr")
+		var w := Iras.szeles(sz) + 16
+		var h := Vector2(roundf(minf(TEL.x - 14.0, 474.0 - w)), 130)
+		lap.draw_rect(Rect2(h + Vector2(1, 0), Vector2(w - 2, 30)), Color(0.07, 0.08, 0.13, 0.94 * a))
+		lap.draw_rect(Rect2(h + Vector2(0, 1), Vector2(w, 28)), Color(0.07, 0.08, 0.13, 0.94 * a))
+		for i in 4:      # a hegye a telefonra mutat
+			lap.draw_rect(Rect2(TEL.x + 2 + i, h.y + 30 + i, 7 - i * 2, 1), Color(0.07, 0.08, 0.13, 0.94 * a))
+		Iras.rajzol(lap, "Terrence", h + Vector2(8, 5), Color(0.55, 0.8, 0.84, a))
+		Iras.rajzol(lap, sz, h + Vector2(8, 17), Color(0.93, 0.91, 0.86, a)))
+	while _irt < 6.6:
+		_irt += get_process_delta_time()
+		lap.queue_redraw()
+		await get_tree().process_frame
+	lap.queue_free()
+
 func _elviszi() -> void:
-	while not _elment or _rag:
+	while not _elment or _rag or _irt < 5.0:
 		await get_tree().process_frame
 	_foglal = true
 	sugo("")
 	_bk(1)
 	await mond_szoveg(_ember, "…", {"auto": 0.5, "neman": true})
+	await mond(_ember, "kn_hiv", {"auto": 0.7})      # az első percben kiderül, hogy ő Bluem (Virág, 2026-12-28)
 	_fuleben = false
 	_bk(1)
 	Beall.hang("nesz_dzseki1", -10.0, 1.3)
@@ -360,9 +396,10 @@ func _run() -> void:
 	add_child(_dal)
 	_dal.play()
 	create_tween().tween_property(_dal, "volume_db", -9.0, 0.8)
-	_jon()
+	get_tree().create_timer(4.4, false).timeout.connect(_jon)      # előbb Terrence üzenete
 	await var_(0.3)
 	_figyel = true
+	_uzenet()
 	_elviszi()
 	sugo("sug_falat")
 	for i in FALATOK.size():
