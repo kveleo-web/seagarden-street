@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – Terv: a berlini iroda helyszíne
+
+**Mit:** Tömeghotel épületében lévő iroda, fedett átrium kínai étteremmel, sushizóval és bolttal, a metró felé menet a torony.
+**Miért:** Virág leírása a kiküldetésről.
+**Nyom:** `docs/fejezetek/08-otletek-nemetorszag.md`, detektívtábla (Berlin-sáv).
+**Ellenőrzés:** nincs mit futtatni, ez terv.
+
 ## 2026-12-28 – Terv: a baba, akit nem kell betanítani
 
 **Mit:** Későbbi szál: Bluem előbb látja meg az intraneten, hogy készül egy baba az ő munkájára; mosolyogva legyintenek, aztán jön a bejelentés.
