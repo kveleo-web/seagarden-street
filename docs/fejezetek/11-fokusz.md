@@ -37,10 +37,16 @@ Nem az öröklődik, hogy a férfiaknak titkuk van, hanem az, hogy a nők megtal
 ## Ami háttérbe megy (nem törlődik)
 
 - Céges oktatások, régi számítógépes játékok, online szerepjáték: maradnak, de nem kötelezőek a továbbjutáshoz.
-- A baba, akit nem kell betanítani: marad későbbre. Itt is ő veszi észre előbb a jelet, de más a félelme.
 - A robogós fiú előrébb kerülhet: ott tanulja meg anyutól, hogy apró jelekből nagy történetet lehet építeni egy férfiról.
 
+## A baba, akit nem kell betanítani
+
+Virág új alcíme a táblán: mennyire veszik Bluemet mások komolyan? Ez a fő szál tükre: itt az egyszer szól, amit látott, és mosolyogva legyintenek. Otthon ezért sem szól.
+
 ## Vége
+
+**Macskás minta (Virág döntése, 2026-12-28):** jó vég, valahol a gigapozitív és a kompromisszumos között. Idegenek imádják, amit rajzolt; ettől nem oldódik meg minden, Terrence telefonja ugyanúgy felvillan.
+
 
 A 8. sáv két befejezése ide tartozik: visszateszi Käthe levelét a dobozba, illetve látja a villanó telefont, és nem kérdez, de nem is néz el. Harmadiknak: egyszer hangosan kérdez, és nem tudjuk meg a választ. Ezt a családban előtte senki nem tette meg.
 

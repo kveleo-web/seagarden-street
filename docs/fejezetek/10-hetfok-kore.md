@@ -25,7 +25,7 @@ A csúszó karrier és a betanítástól való félelem után jön. Párja a ber
 
 ## Befejezések (terv)
 
-Lehetnek kompromisszumos befejezések (Virág, 2026-12-28): egyik sem jó vagy rossz, és a játék nem minősíti őket. Az első ötletek a detektívtábla 8. sávjában vannak.
+Lehetnek kompromisszumos befejezések (Virág, 2026-12-28): egyik sem jó vagy rossz, és a játék nem minősíti őket. Az első ötletek a detektívtábla 8. sávjában vannak. A legderűsebb a macskás minta: jó vég, a gigapozitív és a kompromisszumos között (Virág, 2026-12-28).
 
 ## Amit rajzolnia kellett (Virág, 2026-12-28)
 

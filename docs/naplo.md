@@ -7,6 +7,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 - **Mit:** az összes fejezetlap és a kártyák átnézése; javaslat, hogyan álljon középre a Käthe–Gréti–Terrence-szál. A játékban semmi nem változott. A berlini átrium rajza erre vár.
 - **Miért:** Virág kérése (féltékenység, továbbvitt minták, belső szorongás; kint a mosolygós marás, Berlinben is).
 - **Nyom:** `docs/fejezetek/11-fokusz.md`, a detektívtábla felső sávja.
+- **Virág döntése:** a macskás minta befejezés, a gigapozitív és a kompromisszumos között. A baba-szál a „mennyire veszik komolyan” kérdésé.
 - **Ellenőrzés:** a kész nyomok összevetve a kóddal (`lakas.gd`, `hazateres.gd`, `pc.gd`, `haz.gd`).
 
 ## 2026-12-28 – Hely a webes csomagban; miért hétfő
