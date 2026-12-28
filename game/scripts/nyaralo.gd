@@ -19,7 +19,6 @@ var _indul := false
 var _m: CanvasModulate
 var _sielo := -1.0
 var _ful := 0.0
-var _papucs := false
 var _illat: Array = []       # ami már kiszabadult: [{h, c, ero}]; a szobában marad (Virág: „színes-szagos”)
 var _szippant := {}          # éppen Bluem orra felé húz: {p, c, t}
 var _levego: ShaderMaterial
@@ -31,7 +30,6 @@ func _ready() -> void:
 	anyuzaj("anyu_konyha", -26.0)
 	alak_feny = FENY
 	hatter(NYARALO)
-	Rajz.uj(self, -7, _agy_rajz)
 	Ablak.uj(self, [Rect2(203, 58, 40, 114), Rect2(251, 58, 40, 114)], [{"mi": "hal", "ido": 6.0, "x": 254.0, "y": 142.0, "szunet": 8.0}, {"mi": "golya", "ido": 10.0, "y": 92.0}], -9, 6.0)
 	Rajz.uj(self, -9, _to_rajz)
 	Rajz.uj(self, -8, _elo_rajz)
@@ -57,14 +55,15 @@ func _ready() -> void:
 	hely(8, 60, _tus, false, false, Vector2(22, 90))
 	hely(128, 176, _tok, false, false, Vector2(152, 160))
 	hely(338, 372, _polo, false, true, Vector2(362, 80))
-	targy(374, 394, _polo2, Rect2(388, 66, 36, 74), Vector2(406, 82))
-	targy(438, 462, _polo3, Rect2(425, 66, 44, 78), Vector2(444, 82))
-	hely(396, 422, _kirako, false, false, Vector2(414, 176))
-	targy(423, 437, _kifesto, Rect2(420, 150, 60, 40), Vector2(456, 150))
+	targy(373, 380, _polo2, Rect2(388, 66, 36, 74), Vector2(406, 82))
+	targy(447, 462, _polo3, Rect2(425, 66, 44, 78), Vector2(444, 82))
+	# az asztal: a kirakó és a kifestő két széles, jól látható hely (Virág, 2026-12-28: „legyen elérhetőbb”)
+	hely(381, 412, _kirako, false, false, Vector2(414, 172))
+	helyek[-1].klikk = Rect2(384, 152, 42, 46)
+	hely(413, 446, _kifesto, false, false, Vector2(438, 146))
+	helyek[-1].klikk = Rect2(426, 142, 54, 56)
 	diszlet(84, 146, _torolkozo, Rect2(80, 58, 66, 84), Vector2(126, 76))
 	diszlet(196, 296, _siel, Rect2(176, 110, 138, 60), Vector2(272, 136))
-	diszlet(322, 337, _papucsok, Rect2(332, 203, 44, 36), Vector2(354, 202), true)
-	diszlet(74, 134, _agy, Rect2(58, 146, 82, 50), Vector2(98, 166))
 	# a levegő: a lányok sarka felé minden színesebb
 	var l := ColorRect.new()
 	l.size = Vector2(480, 270)
@@ -97,7 +96,6 @@ const SZAG := {
 	"polo2": [Vector2(406, 100), ["dc5660", "ffb49e", "fffbe6"]],
 	"polo3": [Vector2(444, 104), ["6cbcb8", "4aa4aa", "fffbe6"]],
 	"torolkozo": [Vector2(112, 96), ["fff0c0", "e08a2a", "f6d6a8"]],
-	"szandal": [Vector2(347, 208), ["a46c3e", "d8c596", "e08a2a"]],
 	"kirako": [Vector2(406, 168), ["8a6aa8", "b49ac8", "ffb49e"]],
 	"kifesto": [Vector2(456, 150), ["c23446", "4aa4aa", "ecdeb8"]],
 	"tok": [Vector2(152, 154), ["dc5660", "ffb49e", "fffbe6"]],
@@ -220,8 +218,11 @@ func _fut() -> void:
 	_anyu_nemet()
 	sugo("sug_seta")
 	_fecsegnek()
-	while not (_indul and jatekos != null and not _foglalt):
+	var vart := 0.0
+	while not (_indul and jatekos != null and not _foglalt and (vart > 14.0 or _megvolt.has("kirako") or _megvolt.has("kifesto"))):
 		await get_tree().process_frame
+		if _indul and not _foglalt:      # az asztalhoz még oda lehet érni
+			vart += get_process_delta_time()
 	_foglalt = true      # innentől nem kezdhet új dologba
 	elenged()
 	sugo("")
@@ -309,16 +310,18 @@ func _polo() -> void:
 func _kirako() -> void:
 	bluem.flip_h = false
 	if not _megvolt.has("kirako"):
-		await _szagol("kirako")      # a doboz: karton és festék
 		await _rea(heidi, "n_h6")
-	if await Kozeli.nyit(self, "kirako", 1 if not _megvolt.has("kirako") else 3) == "kesz":
+	_szagol("kirako")      # a doboz: karton és festék
+	if await Kozeli.nyit(self, "kirako", 4) == "kesz":
 		await mond(heidi, "n_h7", {"idegen": true, "auto": 0.9})
+	if get_meta("kirako_volt", false):
 		_volt("kirako")
 
 func _kifesto() -> void:
 	bluem.flip_h = false
-	await _szagol("kifesto")
-	if await Kozeli.nyit(self, "kifesto") == "kesz":
+	_szagol("kifesto")
+	await Kozeli.nyit(self, "kifesto")
+	if get_meta("kifesto_volt", false):
 		_volt("kifesto")
 
 # --- apróságok ---
@@ -335,66 +338,7 @@ func _siel() -> void:
 		Beall.hang("motor", -20.0, 1.8)
 	await var_(0.3)
 
-func _papucsok() -> void:      # belebújik a nagy szandálba: csattog
-	await _szagol("szandal")
-	_papucs = true
-	bluem.set_meta("hang", -60.0)
-	lepett.connect(func(f):
-		if f == bluem and _papucs:
-			Beall.hang("kattan", -11.0, randf_range(0.55, 0.68)))
-	Beall.hang("kattan", -8.0, 0.6)
-	await var_(0.3)
-
 const NYARALO := preload("res://art/fejezet2/nyaralo.png")
-var _supped := 0.0      # mennyire süpped be az ágy Bluem alatt
-var _parna := 0.0
-func _agy_rajz(r: Rajz) -> void:
-	for i in range(-13, 12):
-		var d := roundf(_supped * (1.0 - absf(i) / 14.0))
-		if d > 0.0:
-			r.p(79 + i, 162, 1, d, Color("4a2e1e"))
-			r.draw_texture_rect_region(NYARALO, Rect2(79 + i, 162 + d, 1, 12), Rect2(79 + i, 162, 1, 12))
-	var p := roundf(_parna)
-	if p > 0.0:
-		r.draw_texture_rect_region(NYARALO, Rect2(62, 150, 28, 12), Rect2(92, 150, 28, 12))
-		r.draw_texture_rect_region(NYARALO, Rect2(62, 162, 28, 2), Rect2(94, 162, 28, 2))
-		r.draw_texture_rect_region(NYARALO, Rect2(62, 150 - p, 26, 13), Rect2(62, 150, 26, 13))
-
-func _agy() -> void:      # leül az ágy szélére, és rugózik rajta, amíg anyu oda nem néz
-	await setal(bluem, 86, 60)
-	var ul := Sprite2D.new()
-	ul.texture = load("res://art/haz/bluem_%s_ul.png" % ("polo" if "polo" in bluem.sprite_frames.resource_path else "nyar"))
-	ul.hframes = 3
-	ul.offset = Vector2(0, -43)
-	ul.position = Vector2(84, 196)
-	ul.modulate = bluem.modulate
-	ul.material = bluem.material
-	ul.z_index = -6
-	add_child(ul)
-	bluem.visible = false
-	var tw: Tween
-	for m in [0.0, 4.0, 8.0, 11.0, 13.0, 9.0]:
-		ul.frame = 1 if m > 7.0 else 0
-		tw = create_tween()      # berogy, és a rugó feldobja
-		tw.tween_property(self, "_supped", 4.0, 0.09)
-		tw.parallel().tween_property(ul, "position:y", 198.0, 0.09)
-		tw.tween_callback(func(): Beall.hang("agyrugo", -9.0, randf_range(0.92, 1.1)))
-		tw.tween_property(self, "_supped", 2.0 if m < 1.0 else 0.0, 0.1)
-		tw.parallel().tween_property(ul, "position:y", 196.0 - m, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tw.parallel().tween_property(self, "_parna", m * 0.5, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tw.tween_property(ul, "position:y", 196.0, 0.17 if m > 1.0 else 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		tw.parallel().tween_property(self, "_parna", 0.0, 0.16)
-		await tw.finished
-	var elozo := anyu.flip_h
-	anyu.flip_h = not elozo
-	ul.frame = 0
-	_supped = 2.0
-	await var_(1.0)      # megáll, mint aki csak ott üldögél
-	_supped = 0.0
-	ul.queue_free()
-	bluem.visible = true
-	await var_(0.3)
-	anyu.flip_h = elozo
 
 # --- a tó az ablakban: vízisíző húz el a motorcsónak mögött ---
 func _ki(r: Rajz, x: float, y: float, w: float, c: Color) -> void:      # csak az üvegre rajzol, a függönyre és a keretre nem
@@ -445,11 +389,6 @@ func _elo_rajz(r: Rajz) -> void:
 			r.p(x, 92, 3, 3, Color("8a5632"))
 			if _ful < 0.8 and _ful > 0.15:
 				r.p(x + (1 if bluem.position.x > 112 else 0), 92, 2, 2, Color("1e1520"))
-	if _papucs:
-		var l := -1.0 if bluem.flip_h else 1.0
-		r.z_index = 1
-		r.p(bluem.position.x - 7 + l * 2, bluem.position.y, 15, 2, Color("d8c596"))
-		r.p(bluem.position.x - 7 + l * 2, bluem.position.y + 1, 15, 1, Color("4a2e1e"))
 	for p in _pezsma:
 		if p.el > 0.0:
 			r.p(p.p.x, p.p.y, 1, 1, Color(p.c, minf(1.0, 3.2 - p.el)))
@@ -459,9 +398,8 @@ func _elo_rajz(r: Rajz) -> void:
 			var w := 150.0 + sin(y * 0.02) * 20.0
 			r.p(x - w / 2.0 + (y - 110) * 0.3, y, w, 2, Color(1.0, 0.93, 0.7, 0.34))
 		for i in 3:
-			var k := int(r.t * 13.0 + i * 3) % 8
 			var m: float = [1.5, 1.25, 0.85][i]
-			r.draw_texture_rect_region(Puszta.PONI, Rect2(roundf(x - 60 - i * 62), roundf(196 - 84 * m), 110 * m, 90 * m), Rect2(k * 110 + 0, 90, 110, 90), Color(0.05, 0.03, 0.08, 0.72))
+			r.draw_texture_rect_region(Puszta.PONI, Rect2(x - 60 - i * 62, 196 - 94 * m, 110 * m, 100 * m), Puszta.lo_kep(r.t * 1.6 + i * 0.37, true), Color(0.05, 0.03, 0.08, 0.72))
 
 # --- indulás, és anyu kérdése ---
 func _indulas() -> void:

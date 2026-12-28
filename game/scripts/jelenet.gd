@@ -471,7 +471,7 @@ func _leptet() -> void:
 
 func allj(f: AnimatedSprite2D) -> void:
 	f.speed_scale = float(f.get_meta("tempo", 1.0))
-	if f.animation == "nyul" and f.frame > 1 and f.is_inside_tree():
+	if f.animation == "nyul" and f.frame > 2 and f.is_inside_tree():
 		f.speed_scale = 1.8
 		f.play_backwards("nyul")
 		if not f.animation_finished.is_connected(_visszahuzta):
@@ -592,7 +592,7 @@ func setal(f: AnimatedSprite2D, x: float, seb := 32.0, hangos := true) -> void:
 	if tav < 1.0:
 		return
 	if seb >= 30.0 and seb <= 60.0:
-		seb *= 1.25
+		seb *= 1.33
 	var alap: float = f.get_meta("kor_alap")
 	f.set_meta("kor", tav / maxf(0.5, roundf(tav / alap * 2.0) / 2.0))
 	f.set_meta("faz", ALLO)
@@ -802,7 +802,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		# kattintás egy helyre: odasétál, és ott magától megnézi; lenyomva tartva követi az egeret
 		var x: float = vilag(e.position).x
 		_celhely = hely_itt(vilag(e.position))
-		if not _celhely.is_empty() and (_celhely.apro or _celhely.ter.has_area()):
+		if not _celhely.is_empty() and (_celhely.klikk.has_area() or _celhely.ter.has_area()):
 			x = clampf(x, _celhely.x0 + 3.0, _celhely.x1 - 3.0)
 		_nyomva = 0.0
 		_nyomas_hely = e.position
@@ -826,7 +826,7 @@ func hely_itt(v: Vector2) -> Dictionary:
 		if h.ter.has_area() and not h.erint and not (h.egyszer and h.volt) and h.ter.has_point(v):
 			return h
 	for h in helyek:
-		if h.apro and not (h.egyszer and h.volt) and h.klikk.has_point(v):
+		if h.klikk.has_area() and not h.erint and not (h.egyszer and h.volt) and h.klikk.has_point(v):
 			return h
 	for h in helyek:
 		if not h.apro and not h.ter.has_area() and not h.erint and not (h.egyszer and h.volt) and v.x >= h.x0 and v.x <= h.x1:

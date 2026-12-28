@@ -51,9 +51,9 @@ func _fut() -> void:
 	await var_(0.3)
 	# kettőt koppint a kocsira: mehetnek
 	for k in 2:
-		_or.frame = 3
+		_or.frame = 8
 		await var_(0.1)
-		_or.frame = 5
+		_or.frame = 11
 		Beall.hang("lepes", -4.0, 1.5)
 		_kocsi.position.y = 157
 		await var_(0.07)

@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — Simább karmozdulat és vágta, könnyebb kirakó és kifestő
+
+- **Mit (animáció):** a nyúló mozdulat 6 helyett 12 kocka minden generált figurán (a nagyban rajzoltakon is), és fürgébb. A séta egy árnyalattal gyorsabb, a közelképek hamarabb nyílnak. A lift kézzel rajzolt népe változatlan.
+- **Mit (Balaton):** nincs rugós ágy és nincs szandál; a fal és a padló a helyükön végigfut. Az `agyrugo` hang törölve.
+- **Mit (lovaglás):** a póni 32 lépésképből vágtat (eddig 8), a gyorsulás lendületes, az ugrás íve hosszabb, a táj és a kocsi nem ugrik képpontonként. A bokornál nem torpan meg: ha Bluem nem ugrat, a póni magától átviszi. Balra tartva megáll. A hibátlan végigugratás titka megmaradt.
+- **Mit (kirakó, kifestő):** az asztalon két széles hely, a képükre kattintva is nyílnak. A család nem indul el rögtön a harmadik holmi után, 14 másodpercig vár az asztalra. A kirakó mindig négy darabbal indul, húzni is lehet, a darab a saját helyéhez húz, a nyilak csak üres helyekre lépnek. A kifestőben egy mozdulat minden azonos számú foltot befest (12 szín, nem 25 folt), a kijelölt szám foltjai halványan előre látszanak, lenyomva végighúzva is fest. Mindkettő ott folytatódik, ahol abbamaradt, és nem kell befejezni.
+- **Mit (hang):** minden kimondott mondat ogg, emiatt a webes csomag 32 987 376 bájt (kb. 567 kB tartalék).
+- **Miért:** Virág: „simítsd az animációkon”, „ahol lehet kicsit gyorsítani, de finomat”, „a Balatonról vegyük ki a rugós ágyat” és a szandált, „legyen kevésbé döcögős az a lovas jelenet, a puzzle-özés és a színekkel festés legyen elérhetőbb”. Pista marad.
+- **Nyom:** `figurak.js` (`KOZTES`), `figura_lapok.py`, `art/fejezet2/poni.png` (Pixelwright: `poni_32`), `nyaralo.png`, `puszta.gd`, `kozeli.gd`, `nyaralo.gd`, `jelenet.gd`, `hang_tomorit.py`.
+- **Ellenőrzés:** a kirakó és a kifestő billentyűvel és egérrel is végigjátszva; véletlen gombnyomásos próba 10 jeleneten script-hiba nélkül (négy nem ért véget a próbaidő alatt: lépcsőház, lakás, körút, ház); 762 mondat és 112 script betölt; böngészőben a nyaraló és a lépcsőház elindul. A mozgást élőben ember még nem látta.
+
 ## 2026-12-28 — A terasz megszólal
 
 - **Mit:** Terrence anyukája (Mária, angolul Eryn) és Pista az alattuk lévő teraszról (V.Balu, angolul W.L. Oxley) magyarul és angolul beszél. Bluem néma, csak felirata van.

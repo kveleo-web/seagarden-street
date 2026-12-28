@@ -116,7 +116,7 @@ func _vegig() -> void:
 			_telt = 0.0
 			_foglalt = true
 			bluem.play("nyul")
-			bluem.frame = 1
+			bluem.frame = 3
 			bluem.pause()
 			Beall.hang("ertesites", -26.0, 1.4)
 		elif _tel and not nyom:

@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=29 format=3]
+[gd_resource type="SpriteFrames" load_steps=35 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fejezet1/ovis_b.png" id="1_sheet"]
 
@@ -110,6 +110,30 @@ region = Rect2(1200, 0, 48, 48)
 atlas = ExtResource("1_sheet")
 region = Rect2(1248, 0, 48, 48)
 
+[sub_resource type="AtlasTexture" id="A_27"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1296, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="A_28"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1344, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="A_29"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1392, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="A_30"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1440, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="A_31"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1488, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="A_32"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1536, 0, 48, 48)
+
 [resource]
 animations = [{
 "frames": [{
@@ -154,20 +178,38 @@ animations = [{
 "speed": 100.0
 }, {
 "frames": [{
-"duration": 20.0,
+"duration": 4.0,
+"texture": SubResource("A_27")
+}, {
+"duration": 4.0,
 "texture": SubResource("A_18")
 }, {
-"duration": 20.0,
+"duration": 4.0,
+"texture": SubResource("A_28")
+}, {
+"duration": 4.0,
 "texture": SubResource("A_19")
 }, {
-"duration": 30.0,
+"duration": 4.0,
+"texture": SubResource("A_29")
+}, {
+"duration": 4.0,
 "texture": SubResource("A_20")
 }, {
-"duration": 40.0,
+"duration": 4.0,
+"texture": SubResource("A_30")
+}, {
+"duration": 5.0,
 "texture": SubResource("A_21")
 }, {
-"duration": 40.0,
+"duration": 6.0,
+"texture": SubResource("A_31")
+}, {
+"duration": 8.0,
 "texture": SubResource("A_22")
+}, {
+"duration": 12.0,
+"texture": SubResource("A_32")
 }, {
 "duration": 40.0,
 "texture": SubResource("A_23")

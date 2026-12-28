@@ -4,6 +4,7 @@ extends Node2D
 # Mindegyik játszható egérrel, billentyűvel és karral. „megse” (Backspace, B) és a kép melletti kattintás: leteszi.
 
 signal kesz(eredmeny)
+var _nyomva := Vector2.ZERO  # hol nyomta le az egeret
 const KEP := preload("res://art/fejezet2/nyaralo_targyak.png")
 const LOVAS := preload("res://art/fejezet2/lovas_kepek.png")
 var mod := "tok"
@@ -24,14 +25,14 @@ static func nyit(jel: Jelenet, m: String, db := 4) -> Variant:
 	jel.ui.add_child(n)
 	var e = await n.kesz
 	var tw := n.create_tween()
-	tw.tween_property(n, "_a", 0.0, 0.4)
+	tw.tween_property(n, "_a", 0.0, 0.28)
 	await tw.finished
 	n.queue_free()
 	return e
 
 func _ready() -> void:
 	z_index = 5
-	create_tween().tween_property(self, "_a", 1.0, 0.4)
+	create_tween().tween_property(self, "_a", 1.0, 0.3)
 	match mod:
 		"tok":
 			for i in 70:
@@ -51,10 +52,18 @@ func _unhandled_input(e: InputEvent) -> void:
 	if _a < 0.9 or _rag:
 		return
 	if e is InputEventMouseMotion:
-		_eger(e.position)
+		var rajta := _eger(e.position)
+		if rajta and mod == "kifesto" and Beall.eger and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):      # lenyomva végighúzva is fest
+			_kifesto_ok()
+		return
+	if e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT and mod == "kirako":
+		if _fogott >= 0 and e.position.distance_to(_nyomva) > 14.0:      # húzva is lerakható
+			_eger(e.position)
+			_kirako_ok(true)
 		return
 	var ok := e.is_action_pressed("ok")
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		_nyomva = e.position
 		if not _eger(e.position):
 			if mod != "valaszt":
 				_vege()
@@ -93,9 +102,17 @@ func _eger(p: Vector2) -> bool:
 				if _talca(i).has_point(p) and _fogott < 0:
 					_sel = i
 					return true
-			if TABLA.has_point(p):
-				_cel = Vector2i(((p - TABLA.position) / 44.0).floor())
-				return true
+			if _fogott >= 0:      # a kézben lévő darab az egeret követi; csak üres helyre kínálja magát, a sajátja messzebbről is húzza
+				_egerhol = p
+				var jo := Vector2i(_fogott % 4, _fogott / 4)
+				var d := 999.0
+				for i in _maradt:
+					var c := Vector2i(i % 4, i / 4)
+					var t := p.distance_to(TABLA.position + Vector2(c) * 44.0 + Vector2(22, 22)) - (20.0 if c == jo else 0.0)
+					if t < d:
+						d = t
+						_cel = c
+				return Rect2(60, 10, 410, 250).has_point(p)
 			return Rect2(110, 20, 360, 230).has_point(p)
 		"kifesto":
 			var q := Vector2i(((p - LAP.position) / 1.5).floor())
@@ -114,12 +131,9 @@ func _lep(x: int, y: int) -> void:
 			if _fogott < 0:
 				_sel = posmod(_sel + x + y, maxi(1, _maradt.size()))
 			else:
-				_cel = Vector2i(posmod(_cel.x + x, 4), posmod(_cel.y + y, 3))
+				_cel = _kov_ures(_cel, Vector2(x, y))
 		"kifesto":
-			for i in _terek.size():      # a következő még üres folt
-				_sel = posmod(_sel + (x if x != 0 else y), _terek.size())
-				if not _terek[_sel].kesz:
-					break
+			_kov_folt(Vector2(x, y))
 
 func _ok() -> void:
 	match mod:
@@ -142,6 +156,8 @@ func _process(dt: float) -> void:
 			else:
 				s.p += Vector2(sin(_t + s.f) * 8.0, -22.0) * dt
 		_szem = _szem.filter(func(s): return s.el < 5.0)
+	elif mod == "kirako" and _fogott >= 0 and not _rag:
+		_hol = _hol.lerp(_egerhol - Vector2(34, 38) if Beall.eger else _helye(_cel) + Vector2(4, -8), 1.0 - exp(-dt * 20.0))
 	elif mod == "kifesto":
 		_fest(dt)
 	queue_redraw()
@@ -258,14 +274,14 @@ func _valaszt_rajz() -> void:
 			draw_texture_rect_region(PUSZTA, r, Rect2(260, 60, 144, 116))
 		else:
 			draw_texture_rect_region(LOVAS, r, Rect2(16, 8, 144, 116))
-		var k := int(_t * 11.0) % 8 if i == _sel else 2
+		var faz := _t * 1.35 if i == _sel else 0.25
 		if i == 0:
-			draw_texture_rect_region(PONI, Rect2(r.position + Vector2(17, 26), Vector2(110, 90)), Rect2(k * 110, 0, 110, 90))
+			draw_texture_rect_region(PONI, Rect2(r.position + Vector2(17, 16), Vector2(110, 100)), Puszta.lo_kep(faz))
 		elif i == 1:
 			draw_texture_rect_region(PUSZTA, Rect2(r.position + Vector2(0, 48), Vector2(82, 62)), Rect2(322, 454, 82, 62))
 			for w in [18, 64]:
 				Puszta.kerek(self, r.position + Vector2(w, 104), 9.0, _t * (7.0 if i == _sel else 0.0))
-			draw_texture_rect_region(PONI, Rect2(r.position + Vector2(66, 32), Vector2(78, 84)), Rect2(k * 110 + 30, 90, 78, 84))
+			draw_texture_rect_region(PONI, Rect2(r.position + Vector2(66, 32), Vector2(78, 84)), Rect2(Puszta.lo_kep(faz, true).position + Vector2(30, 10), Vector2(78, 84)))
 		if i != _sel:
 			draw_rect(r.grow(4), Color(0.05, 0.035, 0.07, 0.42))
 		else:
@@ -314,7 +330,9 @@ func _kirako_epit() -> void:
 				elif y == 67 or x == 67 or d.get_pixel(x, y + 1).a < 0.5 or d.get_pixel(x + 1, y).a < 0.5:
 					k.set_pixel(x, y, d.get_pixel(x, y).darkened(0.35))
 		_darab[i] = ImageTexture.create_from_image(k)
-	_maradt = [6, 1, 9, 4, 7, 2].slice(0, mennyi)
+	_maradt = (j.get_meta("kirako_maradt", []) as Array).duplicate()      # ahol abbahagyta, onnan folytatja
+	if _maradt.is_empty():
+		_maradt = [6, 1, 9, 4, 7, 2].slice(0, mennyi)
 
 func _talca(i: int) -> Rect2:
 	return Rect2(240 - _maradt.size() * 36 + i * 72, 180, 68, 68)
@@ -322,19 +340,48 @@ func _talca(i: int) -> Rect2:
 func _helye(c: Vector2i) -> Vector2:
 	return TABLA.position + Vector2(c) * 44.0 - Vector2(12, 12)
 
-func _kirako_ok() -> void:
+# a nyilak csak az üres helyek közt lépnek: arra a legközelebbi, amerre mutatnak
+var _egerhol := Vector2(-1, -1)
+func _kov_ures(c: Vector2i, ir: Vector2) -> Vector2i:
+	var jo := c
+	var d := 999.0
+	for kor in 2:
+		for i in _maradt:
+			var q := Vector2i(i % 4, i / 4)
+			var v := Vector2(q - c)
+			if kor == 1:      # arra már nincs: körbeér
+				v += ir * 4.0
+			if q == c or v.dot(ir) <= 0.0:
+				continue
+			var t := v.dot(ir) + absf(v.cross(ir)) * 1.6
+			if t < d:
+				d = t
+				jo = q
+		if jo != c:
+			break
+	return jo
+
+func _kirako_ok(huzva := false) -> void:
 	if _maradt.is_empty():
 		_vege("kesz")
 		return
 	if _fogott < 0:
 		_fogott = _maradt[_sel]
 		_hol = _talca(_sel).position
+		_egerhol = _hol + Vector2(34, 34)
+		if not Beall.eger:      # a legközelebbi üres hely fölé viszi
+			var d := 999.0
+			for i in _maradt:
+				var t := _hol.distance_to(_helye(Vector2i(i % 4, i / 4)))
+				if t < d:
+					d = t
+					_cel = Vector2i(i % 4, i / 4)
 		Beall.hang("betu", -8.0, 0.7)
 		return
 	_rag = true
 	if _cel.y * 4 + _cel.x != _fogott:
 		_melle += 1
-		if _melle >= 3:      # harmadszorra magától a helyére talál
+		if _melle >= 2:      # másodszorra magától a helyére talál
 			_cel = Vector2i(_fogott % 4, _fogott / 4)
 	var tw := create_tween().set_trans(Tween.TRANS_SINE)
 	tw.tween_property(self, "_hol", _helye(_cel), 0.22)
@@ -342,6 +389,8 @@ func _kirako_ok() -> void:
 	if _cel.y * 4 + _cel.x == _fogott:
 		Beall.hang("kattan", -2.0, 1.2)
 		_maradt.erase(_fogott)
+		j.set_meta("kirako_maradt", _maradt.duplicate())
+		j.set_meta("kirako_volt", true)
 		_melle = 0
 		_fogott = -1
 		_sel = 0
@@ -356,8 +405,13 @@ func _kirako_ok() -> void:
 			_hol.x += x
 			await j.var_(0.05)
 		tw = create_tween()
-		tw.tween_property(self, "_hol", _helye(_cel) + Vector2(0, 14), 0.15)
-		await tw.finished
+		if huzva:      # elengedte: a darab visszamegy a tálcára
+			tw.tween_property(self, "_hol", _talca(_maradt.find(_fogott)).position, 0.2).set_trans(Tween.TRANS_SINE)
+			await tw.finished
+			_fogott = -1
+		else:
+			tw.tween_property(self, "_hol", _helye(_cel) + Vector2(0, 14), 0.15)
+			await tw.finished
 	_rag = false
 
 # kész a kép: átfut rajta a szél, a lila mező hullámzik
@@ -407,12 +461,10 @@ func _kirako_rajz() -> void:
 	if _fogott >= 0:
 		var c := TABLA.position + Vector2(_cel) * 44.0
 		if _cel.y * 4 + _cel.x in _maradt:
-			draw_rect(Rect2(c + Vector2(1, 1), Vector2(42, 42)), Color(1, 1, 1, 0.18))
+			draw_rect(Rect2(c + Vector2(1, 1), Vector2(42, 42)), Color(1, 1, 1, 0.26))
 		var p := _hol
-		if not _rag:
-			_hol = _hol.lerp(_helye(_cel) + Vector2(4, -8), 0.3)
-		draw_texture(_darab[_fogott], (p + Vector2(4, 6)).round(), Color(0.1, 0.08, 0.18, 0.4))
-		draw_texture(_darab[_fogott], p.round())
+		draw_texture(_darab[_fogott], p + Vector2(4, 6), Color(0.1, 0.08, 0.18, 0.4))
+		draw_texture(_darab[_fogott], p)
 
 # --- szám alapján kifestő: gémeskút, ló; a foltokat a képből olvassa ki ---
 const LAP := Rect2(108, 26, 264, 198)
@@ -420,8 +472,9 @@ var _terek: Array = []       # [{c, sz, px: PackedInt32Array, kozep, kesz}]
 var _ter_kep := PackedInt32Array()
 var _lap: Image
 var _lap_tex: ImageTexture
-var _fut_ter := -1
-var _fut_i := 0
+var _futnak: Array = []      # amit éppen fest: [{ter, i}]
+var _jel: ImageTexture       # a kijelölt szám foltjai, halványan a saját színükkel
+var _jel_sz := -1
 func _kifesto_epit() -> void:
 	var k := LOVAS.get_image()
 	if k.is_compressed():
@@ -469,6 +522,13 @@ func _kifesto_epit() -> void:
 	for i in 176 * 132:
 		var sz := _hatar(i)
 		_lap.set_pixel(i % 176, i / 176, Color("8fa3b4") if sz else Color("f2ecdc"))
+	for t in _terek:      # amit már kifestett, az úgy marad
+		if t.sz in j.get_meta("kifesto_szamok", []):
+			t.kesz = true
+			for q in t.px:
+				_lap.set_pixel(q % 176, q / 176, t.c)
+	if _terek[_sel].kesz:
+		_kov_folt(Vector2.ZERO)
 	_lap_tex = ImageTexture.create_from_image(_lap)
 
 func _ez(v: Vector2i, i: int) -> bool:
@@ -477,60 +537,113 @@ func _ez(v: Vector2i, i: int) -> bool:
 func _hatar(i: int) -> bool:
 	return (i % 176 < 175 and _ter_kep[i + 1] != _ter_kep[i]) or (i + 176 < 176 * 132 and _ter_kep[i + 176] != _ter_kep[i])
 
+# Egy szám egy ecsetszín: egy gombnyomásra minden azonos számú folt kifestődik (Virág, 2026-12-28: „legyen elérhetőbb”).
 func _kifesto_ok() -> void:
-	if _terek[_sel].kesz or _fut_ter >= 0:
+	if _terek[_sel].kesz:
 		return
-	_terek[_sel].kesz = true
-	_fut_ter = _sel
-	_fut_i = 0
-	# az ecset a folt közepéről indul, vízszintes vonásokkal
-	var kp: Vector2 = _terek[_sel].kozep
-	var px: Array = Array(_terek[_sel].px)
-	px.sort_custom(func(a: int, b: int): return absf(a / 176 - kp.y) * 3.0 + absf(a % 176 - kp.x) * 0.35 + (a * 37 % 13) < absf(b / 176 - kp.y) * 3.0 + absf(b % 176 - kp.x) * 0.35 + (b * 37 % 13))
-	_terek[_sel].px = PackedInt32Array(px)
+	var n := 0
+	for i in _terek.size():
+		var t: Dictionary = _terek[i]
+		if t.kesz or t.sz != _terek[_sel].sz:
+			continue
+		t.kesz = true
+		# az ecset a folt közepéről indul, vízszintes vonásokkal
+		var kp: Vector2 = t.kozep
+		var px: Array = Array(t.px)
+		px.sort_custom(func(a: int, b: int): return absf(a / 176 - kp.y) * 3.0 + absf(a % 176 - kp.x) * 0.35 + (a * 37 % 13) < absf(b / 176 - kp.y) * 3.0 + absf(b % 176 - kp.x) * 0.35 + (b * 37 % 13))
+		t.px = PackedInt32Array(px)
+		_futnak.append({"ter": i, "i": -n * 200})
+		n += 1
+	var kesz_sz: Array = j.get_meta("kifesto_szamok", [])
+	kesz_sz.append(_terek[_sel].sz)
+	j.set_meta("kifesto_szamok", kesz_sz)
+	if kesz_sz.size() >= 3:      # nem kell az egészet befejezni
+		j.set_meta("kifesto_volt", true)
 	Beall.hang("eso", -20.0, 1.9)
+	if not Beall.eger:
+		_kov_folt(Vector2.ZERO)
+
+# a legközelebbi üres folt arra, amerre a nyíl mutat; iránytalanul a legközelebbi
+func _kov_folt(ir: Vector2) -> void:
+	var itt: Vector2 = _terek[_sel].kozep
+	for kor in 2:
+		var d := 9999.0
+		var jo := -1
+		for i in _terek.size():
+			if _terek[i].kesz or i == _sel:
+				continue
+			var v: Vector2 = _terek[i].kozep - itt
+			if kor == 1:
+				v += ir * 176.0
+			if ir != Vector2.ZERO and v.dot(ir) <= 0.0:
+				continue
+			var t := v.length() if ir == Vector2.ZERO else v.dot(ir) + absf(v.cross(ir)) * 1.8
+			if t < d:
+				d = t
+				jo = i
+		if jo >= 0:
+			_sel = jo
+			return
+
+func _jelol() -> void:
+	var sz: int = 0 if _terek[_sel].kesz else _terek[_sel].sz
+	if sz == _jel_sz:
+		return
+	_jel_sz = sz
+	var k := Image.create(176, 132, false, Image.FORMAT_RGBA8)
+	if sz > 0:
+		for t in _terek:
+			if t.sz == sz:
+				for q in t.px:
+					k.set_pixel(q % 176, q / 176, Color(t.c, 0.38))
+	_jel = ImageTexture.create_from_image(k)
 
 func _fest(dt: float) -> void:
-	if _fut_ter < 0:
+	_jelol()
+	if _futnak.is_empty():
 		return
-	var t: Dictionary = _terek[_fut_ter]
-	var cel := mini(t.px.size(), _fut_i + maxi(12, int(t.px.size() * dt * 1.5)))
-	for n in range(_fut_i, cel):
-		var q: int = t.px[n]
-		var c: Color = t.c
-		_lap.set_pixel(q % 176, q / 176, c.darkened(0.07) if (q / 176) % 5 == 0 and (q * 13 % 17) < 9 else c)
-	_fut_i = cel
+	for f in _futnak:
+		var t: Dictionary = _terek[f.ter]
+		var cel := mini(t.px.size(), int(f.i) + maxi(14, int(t.px.size() * dt * 1.9)))
+		for n in range(maxi(0, f.i), cel):
+			var q: int = t.px[n]
+			var c: Color = t.c
+			_lap.set_pixel(q % 176, q / 176, c.darkened(0.07) if (q / 176) % 5 == 0 and (q * 13 % 17) < 9 else c)
+		f.i = cel
 	_lap_tex.update(_lap)
-	if cel >= t.px.size():
-		_fut_ter = -1
-		_lep(1, 0)
-		if _terek.all(func(x): return x.kesz):
-			_rag = true
-			await j.var_(1.4)
-			_rag = false
-			_vege("kesz")
+	_futnak = _futnak.filter(func(f): return f.i < _terek[f.ter].px.size())
+	if _futnak.is_empty() and _terek.all(func(x): return x.kesz):
+		_rag = true
+		await j.var_(1.4)
+		_rag = false
+		_vege("kesz")
 
 func _kifesto_rajz() -> void:
 	_abrosz()
 	draw_rect(Rect2(LAP.position + Vector2(3, 5), LAP.size).grow(6), Color(0.1, 0.1, 0.2, 0.35))
 	draw_rect(LAP.grow(6), Color("f2ecdc"))
 	draw_texture_rect(_lap_tex, LAP, false)
+	if _jel:
+		draw_texture_rect(_jel, LAP, false)
 	for i in _terek.size():
 		if _terek[i].kesz:
 			continue
 		var s := str(_terek[i].sz)
 		var p: Vector2 = LAP.position + _terek[i].kozep * 1.5 - Vector2(Iras.szeles(s) / 2.0, 4)
-		Iras.rajzol(self, s, p.round(), Color("3f5674") if i == _sel else Color("8fa3b4"))
+		Iras.rajzol(self, s, p.round(), Color("1d1922") if _terek[i].sz == _jel_sz else Color("6c7f92"))
 		if i == _sel and not _rag:
 			Jelzo.pont(self, p + Vector2(Iras.szeles(s) / 2.0, -6), true, 1.0, _t)
 	# az ecset a soron lévő színnel
 	var c: Color = _terek[_sel].c
 	var e: Vector2 = LAP.position + _terek[_sel].kozep * 1.5 + Vector2(8, 6)
-	if _fut_ter >= 0 and _fut_i > 0:
-		var q: int = _terek[_fut_ter].px[mini(_fut_i, _terek[_fut_ter].px.size() - 1)]
+	if Beall.eger:
+		e = get_viewport().get_mouse_position()
+	elif not _futnak.is_empty():
+		var f: Dictionary = _futnak[0]
+		var q: int = _terek[f.ter].px[clampi(f.i, 0, _terek[f.ter].px.size() - 1)]
 		e = LAP.position + Vector2(q % 176, q / 176) * 1.5
-		c = _terek[_fut_ter].c
-	_ecset = _ecset.lerp(e, 0.35)
+		c = _terek[f.ter].c
+	_ecset = _ecset.lerp(e, 1.0 - exp(-get_process_delta_time() * 24.0))
 	var v := _ecset.round()
 	Kocka.sokszog(self, PackedVector2Array([v, v + Vector2(10, 5), v + Vector2(7, 9)]), c)
 	Kocka.sokszog(self, PackedVector2Array([v + Vector2(10, 5), v + Vector2(17, 10), v + Vector2(13, 14), v + Vector2(7, 9)]), Color("b2b2bc"))

@@ -115,6 +115,8 @@ ALAK.nagyi_keret = { ...ALAK.nagyi_nyar, rov: 0, k: R('bkabat', 0, 1, 2, 3), n: 
 // a lift: közelről, saját méretben rajzolva (nem nagyítva)
 for (const n of ['kollega', 'kollega_de', 'elado', 'vevo_a', 'vevo_b', 'ovono', 'neni', 'bluem_felnott']) ALAK[n + '_kozel'] = { ...ALAK[n], kozel: 1 };
 
+// A nyúlás 12 kockája: a 18-23. közé hat köztes kerül, a lap végére rajzolva (Virág, 2026-12-28: „simítsd az animációkon”)
+let NYUL = null; const KOZTES = [.04, .23, .5, .75, .92, .99];
 function kep(A, F) {
   const VALT = A.orias ? 40 : 12;
   const D = A.dem ? (F < 16 ? 1 : 1 - (F - 16) / (VALT - 1)) : 0;
@@ -225,7 +227,7 @@ function kep(A, F) {
   const lend = (A.lepes || 1) * .4, sw = walk ? -Math.cos(2 * PI * (p - .02)) * lend : 0;
   let po = null, pf = null;
   if (!walk && !A.ul) { po = [-.05, .08]; pf = [0, .1]; }
-  if (F >= 18 && F < 24 && !A.ul && !A.dem) { const r = [.12, .4, .72, .95, 1, 1][F - 18]; po = A.lenyul ? [mix(-.05, .36, r), mix(.08, .5, r)] : [mix(-.05, 1.05, r), mix(.08, 1.45, r)]; }      // lenyúl: a kutyához
+  if (F >= 18 && F < 24 && !A.ul && !A.dem) { const r = NYUL ?? [.12, .36, .63, .85, .97, 1][F - 18]; po = A.lenyul ? [mix(-.05, .36, r), mix(.08, .5, r)] : [mix(-.05, 1.05, r), mix(.08, 1.45, r)]; }      // lenyúl: a kutyához
   if (A.all && F >= 24) { po = [-.05 - .1 * SULY, .08 + .02 * SULY]; pf = [.08 * SULY, .1 + .14 * SULY]; }
   else if (F >= 24 && !A.dem) { const t = (F - 24) / 4 * 2 * PI; po = [.42 + .07 * Math.sin(t), 1.28 + .16 * Math.cos(t)]; pf = [.3 - .06 * Math.sin(t), 1.2 - .12 * Math.cos(t)]; }
   if (A.ul) { pf = [.4, 1.5]; po = (A.int ? [[2.3, 2.75], [2.35, 3.05], [2.3, 3.35]] : [[.35, 1.45], [.5, 2.05], [.75, 2.75]])[F]; }
@@ -374,5 +376,9 @@ ALAK.ul_f = { ...ALAK.ul, fules: FULES[1] };      // az étkezőben, amíg a dal
 for (const n in ALAK) { const a = ALAK[n]; a.all = !(a.orias || a.ul || a.dem || a.keret || a.gugg || a.maszik || n === 'anyu_nagy') ? 1 : 0; }
 ALAK.ul_f = { ...ALAK.ul, frufru: 5, fules: FULES[1] };      // a kantinban, fülessel
 for (const n in ALAK) if (!ALAK[n].frufru && /^(ul$|bluem_(felnott|samli|int))/.test(n)) ALAK[n].frufru = 3;      // a mai Bluem
-const ki = {}; for (const n in ALAK) if (!CSAK.length || CSAK.includes(n)) ki[n] = Array.from({ length: ALAK[n].orias ? 150 : ALAK[n].ul ? 3 : n === 'bluem_ovis' ? 34 : n === 'anyu_nagy' || ALAK[n].dem ? 28 : ALAK[n].all ? 27 : 24 }, (_, F) => { BOR = ALAK[n].bor || FEHERBOR; return kep(ALAK[n], ALAK[n].orias ? F / 3 : F); });      // az óriás háromszor annyi képkockából: 0-47 séta, 48-149 összehúzódik
+const ki = {}; for (const n in ALAK) if (!CSAK.length || CSAK.includes(n)) {
+  const a = ALAK[n], db = a.orias ? 150 : a.ul ? 3 : n === 'bluem_ovis' ? 34 : n === 'anyu_nagy' || a.dem ? 28 : a.all ? 27 : 24; BOR = a.bor || FEHERBOR;
+  ki[n] = Array.from({ length: db }, (_, F) => kep(a, a.orias ? F / 3 : F));      // az óriás háromszor annyi képkockából: 0-47 séta, 48-149 összehúzódik
+  if (!a.orias && !a.ul && !a.dem) for (const r of KOZTES) { NYUL = r; ki[n].push(kep(a, 18)); NYUL = null; }
+}
 require('fs').writeFileSync(process.argv[2], JSON.stringify(ki));

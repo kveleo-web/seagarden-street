@@ -119,7 +119,7 @@ func _beszelnek() -> void:
 		var i := 0
 		while i + 1 < sorok.size() and sorok[i + 1] <= _hol:
 			i += 1
-		var kez := 1 + (i / 2) % 2 if _hol - sorok[i] < 1.0 and i % 4 != 3 else 0
+		var kez := 3 + (i / 2) % 2 * 3 if _hol - sorok[i] < 1.0 and i % 4 != 3 else 0
 		_mozdul(_neni, kez if i % 2 == 0 else 0)
 		_mozdul(_bacsi, kez if i % 2 == 1 else 0)
 	_mozdul(_neni, 0)
@@ -130,10 +130,17 @@ func _mozdul(f: AnimatedSprite2D, kez: int) -> void:
 	if kez == 0:
 		if f.animation == "nyul":
 			allj(f)
-	elif f.animation != "nyul" or f.frame != kez:
-		f.play("nyul")
-		f.stop()
-		f.frame = kez
+	else:      # a keze odáig nyúlik, és ott marad
+		if f.animation != "nyul":
+			f.play("nyul")
+		if f.frame < kez:
+			if not f.is_playing():
+				f.play("nyul")
+		elif f.frame > kez:
+			if not f.is_playing():
+				f.play_backwards("nyul")
+		else:
+			f.pause()
 
 func _process(dt: float) -> void:
 	super._process(dt)
@@ -193,7 +200,7 @@ func _koszon() -> void:
 	else:
 		await mond(bluem, "lh_b2", {"auto": 0.7})
 	await var_(0.9)      # csend
-	_mozdul(_neni, 2)
+	_mozdul(_neni, 6)
 	await mond(_neni, "lh_a1" if u > 0.55 else "lh_a2", {"auto": 1.6})
 	_mozdul(_neni, 0)
 	_helyek()

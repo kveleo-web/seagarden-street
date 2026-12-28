@@ -8,7 +8,8 @@ for nev, kk in adat.items():
     if nev.endswith('_oriasi'): continue      # tools/szorny_kozel.py
     nagy = nev.endswith('_nagy') or nev in ('bluem_nyar_ul', 'bluem_polo_ul'); kid = 'ovis' in nev or nev == 'bluem_strand'
     m, sor, kor = (160, 150, 48 * 1.36) if nev.endswith('_arny') else (160, 150, 48 * 1.6) if nev.endswith('_kozel') else (96, 90, 32 if nev.startswith('bluem') else 48) if nagy else (48, 45, 64 / 3) if kid else (64, 60, 32)
-    n = len(kk); ki = Image.new('RGBA', (m * n, m)); px = ki.load(); lab = []
+    n = len(kk); alap = n if nev.endswith(('_ul', '_arny')) or nev in ('ul', 'ul_f') else n - 6      # a végén a nyúlás hat köztes kockája
+    ki = Image.new('RGBA', (m * n, m)); px = ki.load(); lab = []
     for k, q in enumerate(kk):
         van = set()
         for p, c in q.items():
@@ -40,9 +41,9 @@ for nev, kk in adat.items():
         open(f'art/fejezet1/{nev}.tres', 'w').write(s + '[resource]\nanimations = [' + ', '.join([anim('emberre', range(16, 28), [9] * 12, 'false'), anim('idle', [16, 16], [130] * 2, 'true'), anim('walk', range(16), [8.3] * 16, 'true')]) + ']\n')
         continue
     L = [anim('idle', [16, 17], [130] * 2, 'true')]
-    if n == 27: L = [anim('idle', [16, 17, 16, 17, 16, 24, 25, 26, 25, 26, 25, 24], [130, 130, 130, 130, 90, 14, 110, 130, 130, 130, 80, 14], 'true')]      # olykor a másik lábára áll
+    if alap == 27: L = [anim('idle', [16, 17, 16, 17, 16, 24, 25, 26, 25, 26, 25, 24], [130, 130, 130, 130, 90, 14, 110, 130, 130, 130, 80, 14], 'true')]      # olykor a másik lábára áll
     if nev == 'bluem_ovis': L = [L[0], anim('kinez', [32, 33], [160, 120], 'true'), anim('maszo', range(24, 32), [10] * 8, 'true')]
     elif nev == 'anyu_nagy': L.append(anim('mos', range(24, 28), [22] * 4, 'true'))
-    L += [anim('nyul', range(18, 24), [20, 20, 30, 40, 40, 40], 'false'), anim('walk', range(16), [8.3] * 16, 'true')]
+    L += [anim('nyul', [q for k in range(6) for q in (alap + k, 18 + k)], [4, 4, 4, 4, 4, 4, 4, 5, 6, 8, 12, 40], 'false'), anim('walk', range(16), [8.3] * 16, 'true')]
     open(f'art/fejezet1/{nev}.tres', 'w').write(s + '[resource]\nanimations = [' + ', '.join(L) + ']\n')
 print('hiba:', hiba or 'nincs'); print('talpcsúszás:', csusz)

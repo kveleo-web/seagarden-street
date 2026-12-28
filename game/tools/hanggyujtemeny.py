@@ -4,7 +4,6 @@ Futtatás a game/ mappából: python3 tools/hanggyujtemeny.py <célmappa>"""
 import numpy as np, wave, shutil, sys, os, tempfile, re
 CEL = sys.argv[1]; os.makedirs(CEL, exist_ok=True)
 HANG = {
-    'agyrugo': 'Nyaraló - az ágy rugója',
     'sz_n_i1': 'Nyaraló - Komm, wir gehen ans Wasser!',
     'sz_n_i0': 'Nyaraló - Komm, wir gehen ans Wasser!',
     'sz_n_i2': 'Nyaraló - Weißt du noch, letztes Jahr?',

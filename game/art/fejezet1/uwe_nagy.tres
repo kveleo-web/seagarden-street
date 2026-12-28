@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=26 format=3]
+[gd_resource type="SpriteFrames" load_steps=32 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fejezet1/uwe_nagy.png" id="1_sheet"]
 
@@ -98,6 +98,30 @@ region = Rect2(2112, 0, 96, 96)
 atlas = ExtResource("1_sheet")
 region = Rect2(2208, 0, 96, 96)
 
+[sub_resource type="AtlasTexture" id="A_24"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2304, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="A_25"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2400, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="A_26"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2496, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="A_27"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2592, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="A_28"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2688, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="A_29"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2784, 0, 96, 96)
+
 [resource]
 animations = [{
 "frames": [{
@@ -112,20 +136,38 @@ animations = [{
 "speed": 100.0
 }, {
 "frames": [{
-"duration": 20.0,
+"duration": 4.0,
+"texture": SubResource("A_24")
+}, {
+"duration": 4.0,
 "texture": SubResource("A_18")
 }, {
-"duration": 20.0,
+"duration": 4.0,
+"texture": SubResource("A_25")
+}, {
+"duration": 4.0,
 "texture": SubResource("A_19")
 }, {
-"duration": 30.0,
+"duration": 4.0,
+"texture": SubResource("A_26")
+}, {
+"duration": 4.0,
 "texture": SubResource("A_20")
 }, {
-"duration": 40.0,
+"duration": 4.0,
+"texture": SubResource("A_27")
+}, {
+"duration": 5.0,
 "texture": SubResource("A_21")
 }, {
-"duration": 40.0,
+"duration": 6.0,
+"texture": SubResource("A_28")
+}, {
+"duration": 8.0,
 "texture": SubResource("A_22")
+}, {
+"duration": 12.0,
+"texture": SubResource("A_29")
 }, {
 "duration": 40.0,
 "texture": SubResource("A_23")

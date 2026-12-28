@@ -142,7 +142,7 @@ func _nyilt() -> bool:      # van-e bárki vagy bármi, amibe kapaszkodhat
 
 func _telefonos() -> void:
 	bluem.play("nyul")
-	bluem.frame = 2
+	bluem.frame = 6
 	bluem.pause()
 	Beall.hang("ertesites", -12.0)
 	var i := await _kerdez("tel", 1, 0, "sug_kosar")
@@ -154,7 +154,7 @@ func _telefonos() -> void:
 		_felvillan = 1.0
 		await var_(0.8)
 		bluem.play("nyul")
-		bluem.frame = 2
+		bluem.frame = 6
 		bluem.pause()
 		i = await _kerdez("tel", 1, 0, "sug_kosar")
 	allj(bluem)

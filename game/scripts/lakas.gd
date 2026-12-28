@@ -531,7 +531,7 @@ func _vallara() -> void:
 	while LevelOlvas.most:
 		await get_tree().process_frame
 	_jar.play("nyul")      # a keze a vállán marad egy kicsit
-	_jar.frame = 2
+	_jar.frame = 6
 	_jar.pause()
 	await get_tree().create_timer(2.2, false).timeout
 	allj(_jar)
