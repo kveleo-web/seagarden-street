@@ -16,3 +16,9 @@ Az első kör a lakás hétfő estéje után jön (`jatek.gd`, `_kor`). A címla
 **Beszólások (Virág, 2026-12-28):** mindenbe beleszólnak: hogyan fogalmaz, mi van rajta, túl fiatal, túl öreg, túl nőies, nem elég nőies. Mindig bújtatva, bóknak vagy aggódásnak. Egymásnak ellentmondanak, nem lehet jól csinálni.
 
 **Tervben:** a beszólók a nyomozást is feltartják; Terrence-szál 32 évesen, elhanyagolja a munkáját, ezért késik a karrierje, és egyre jobban fél, amikor babákat kell betanítania; a történetgyűjteményből a robogós srác, a sarki néni, a Márk-szál, az esti ügyelet, a festő nagyapa, a zongora (a táblán).
+
+## Később: a baba, akit már nem kell betanítani (Virág, 2026-12-28)
+
+A mostani cégénél kiderül, hogy ugyanannak a cégnek a világ másik végén lévő csoportja olyan babát fejleszt, aki betanítás nélkül is elvégzi Bluem munkáját. Bluem előbb látja meg a levelet és a linket az intraneten, mint a többiek. Szól, de senki nem veszi komolyan. A hivatalos bejelentéskor a csapat így már kvázi tudja.
+
+A csúszó karrier és a betanítástól való félelem után jön. Párja a berlini kvíz: ott is ő látja meg, ami nem neki szól. Az ország, a cég és a csapat nem lehet felismerhető.

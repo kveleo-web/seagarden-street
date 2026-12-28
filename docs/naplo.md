@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – Terv: a baba, akit nem kell betanítani
+
+**Mit:** Későbbi szál: Bluem előbb látja meg az intraneten, hogy készül egy baba az ő munkájára; mosolyogva legyintenek, aztán jön a bejelentés.
+**Miért:** Virág: „legyen ilyen vonal később is”.
+**Nyom:** detektívtábla, `docs/fejezetek/10-hetfok-kore.md`. A játékban még nincs kész.
+**Ellenőrzés:** nincs mit futtatni, ez terv.
+
 ## 2026-12-28 – A hétfők első köre, és a rejtély a tábla közepén
 
 **Mit:** Négy új jelenet egy körben: reggel ruhát választ, lift, ovi kertje, este telefon. Két kiút, visszaeséssel. A liftben ruhánként két bújtatott beszólás, magyarul és angolul. Öt gyerekkori döntés hat rá. A detektívtábla közepén a Käthe–Gréti-nyomozás áll, nyom és ellennyom párokkal; felkerült Berlin, a csúszó karrier és a történetgyűjtemény.
