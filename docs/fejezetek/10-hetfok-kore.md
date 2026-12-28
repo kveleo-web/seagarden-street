@@ -26,3 +26,9 @@ A csúszó karrier és a betanítástól való félelem után jön. Párja a ber
 ## Befejezések (terv)
 
 Lehetnek kompromisszumos befejezések (Virág, 2026-12-28): egyik sem jó vagy rossz, és a játék nem minősíti őket. Az első ötletek a detektívtábla 8. sávjában vannak.
+
+## Amit rajzolnia kellett (Virág, 2026-12-28)
+
+Mindig a háziállataikat, a családtagokat és hasonlókat kellett rajzolgatnia, Krampuszt a halála után is. Az absztrakció vagy bármi művészibb senkit nem érdekelt.
+
+**Hogyan látsszon (javaslat):** a szülői ház falán évről évre több keretezett állat és családtag lóg. A kérés mindig kedves, és mindig ugyanaz. Bluem saját, elvont rajza sosem kerül keretbe: alátét lesz belőle, vagy a hátoldalára írják a bevásárlólistát. Krampusz halála után megint őt kérik tőle, és hogy ez milyen, azt senki nem mondja ki. Kapcsolódik a gyerekkori rajzhoz (`Beall.rajza`), a festő nagypapához és a 32 éves grafikai szálhoz.

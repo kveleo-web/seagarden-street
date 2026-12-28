@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – Terv: amit rajzolnia kellett
+
+**Mit:** Háziállatok és családtagok, Krampusz a halála után is; a saját, elvont rajza senkit nem érdekel.
+**Miért:** Virág saját története.
+**Nyom:** `docs/fejezetek/10-hetfok-kore.md`, detektívtábla.
+**Ellenőrzés:** nincs mit futtatni, ez terv.
+
 ## 2026-12-28 – Két külön nagypapa
 
 **Mit:** A festő nagypapa apu apukája; Karcsi, vagyis Käthe Karlja anyu apukája.
