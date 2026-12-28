@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – Terv: a felnőtt hétfők köre
+
+**Mit:** A detektívtáblán: lift (elhúzódnak) → ovi (nem veszik be a játékba) → este rendel → megjön, másnap azt használja → lift. Zsolti, Kati vagy Käthe levele kinyitja a kiutat, de a megbékélés a játékos döntése: este megrendeli vagy leteszi. Külön szál: 32 évesen Terrence-t másolja, grafikát tanul.
+**Miért:** Virág rajzolta a táblára, és: „a megbékélés döntés kérdése legyen”.
+**Nyom:** detektívtábla; a játékban még nincs kész.
+**Ellenőrzés:** nincs mit futtatni, ez terv.
+
 ## 2026-12-28 – Detektívtábla a játék építéséhez
 
 **Mit:** Külön tábla: mi történik a játékban, és hol tér vissza; alatta hely az ötleteknek. https://claude.ai/artifact/967CUuRyNNoaJRRMAySyH3
