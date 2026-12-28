@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — A robogós fiú előrébb, és „látszani valakinek”
+
+- **Mit:** Virág döntése a fókuszlapon és a CLAUDE.md-ben: a robogós fiú a minta kezdete, ebből nő ki, hogy Bluem csak ott marad meg valaminél, ahol figyelik; van olyan vég, ahol magáért csinálja. A játékban még nincs megépítve.
+- **Miért:** Virág üzenete.
+- **Nyom:** `docs/fejezetek/11-fokusz.md`, `CLAUDE.md`, detektívtábla.
+- **Ellenőrzés:** jegyzet, nincs mit futtatni.
+
 ## 2026-12-28 — Berlin: a kvíz nyilvános volt
 
 - **Mit:** a jegyzetekben és a táblán javítva: a kvíz a támogatott cég nyilvános honlapján volt, senki nem szólt rá Bluemre; az érzés belülről jött. Terrence blogja kikerült a berlini részből.

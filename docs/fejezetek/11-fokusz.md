@@ -37,7 +37,23 @@ Nem az öröklődik, hogy a férfiaknak titkuk van, hanem az, hogy a nők megtal
 ## Ami háttérbe megy (nem törlődik)
 
 - Céges oktatások, régi számítógépes játékok, online szerepjáték: maradnak, de nem kötelezőek a továbbjutáshoz.
-- A robogós fiú előrébb kerülhet: ott tanulja meg anyutól, hogy apró jelekből nagy történetet lehet építeni egy férfiról.
+
+## Látszani valakinek (Virág döntése, 2026-12-28)
+
+- **A robogós fiú előrébb kerül.** Ott tanulja meg anyutól, hogy apró jelekből nagy történetet lehet építeni egy férfiról. A fiú olyasmi, mint Terrence, csak világosabb verzióban.
+- **Ez a mentalitás később mindenre hat:** Bluem mindenhol látszani akar. Azt akarja, hogy valami „+nyakiglábapó” vagy mentor figyelje, és tartsa jónak, tehetségesnek. Ahol ilyen nincs, ott szép lassan feladja, és kihátrál.
+- **Pozitív vég:** bármit, karriert vagy hobbit, csak magáért is képes továbbcsinálni.
+
+A kifejezés Virágé, a játékban nem hangzik el. Ahogy látszhat (Claude javaslata):
+
+| Hol | Van, aki figyel | Nincs |
+|---|---|---|
+| Tánc | anyu az ajtóban, a tanár: nagyot mozdul | kisebb, későbbi mozdulat, aztán leül |
+| Grafika | Terrence odahajol a képernyőhöz | a fájl megnyitva marad, napokig ugyanott |
+| Munka | egy vezető megdicséri, bent marad estig | egyre korábban pakol össze |
+| A vég | – | senki nem nézi, a lámpa sem fordul felé, és mégis befejezi |
+
+A szóló jelenet (`szolo.gd`) már erről szól: a fény, amiben a másik lány látszik. A végén ugyanez a fény nem kell hozzá.
 
 ## A baba, akit nem kell betanítani
 
