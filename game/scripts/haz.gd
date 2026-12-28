@@ -663,7 +663,7 @@ func _beszelget(szint: int) -> void:
 			levego.kezi = -0.9
 		await _szolal(m[0], m[1], 1.5)
 		if m[1] == "haz_v1" and _ul and _ulo:      # papa mondta; a szó Bluemnél marad
-			_szot("tanacs", _csalad["papa"].position - Vector2(0, 40))
+			_szot("teesz", _csalad["papa"].position - Vector2(0, 40))
 		if m[1] == "haz_k6":      # amit egyszer mondtak rá, az úgy marad (Virág, 2026-12-27)
 			Beall.itelet = true
 			if _ulo:
@@ -778,6 +778,7 @@ func _hatul_rajz(r: Rajz) -> void:
 		if _resz == 3:
 			_halmok(r, 1)
 	_kepeslap(r)
+	_taska(r)
 	if _parazs > 0.0:
 		r.p(360, 242, 8, 5, Color("f6b85a"))
 		r.p(361 + int(_t * 9.0) % 4, 243, 3, 3, Color("fff0b8"))
@@ -1088,17 +1089,17 @@ func _felel(ki: String, k: String) -> void:
 				await _szolal("anyu", "szv_greti_anyu2", 1.2)
 			else:
 				await _szolal("nagy", "szv_greti_nagy1", 1.4)
-		"tanacs":
+		"teesz":
 			_letette(k, ki)
 			if fent:
-				await _szolal("anyu", "szv_tanacs_szul1", 1.0)
+				await _szolal("anyu", "szv_teesz_szul1", 1.0)
 				_nevet = 3.5
-				await _szolal("apu_", "szv_tanacs_szul2", 1.2)
-				await _szolal("anyu", "szv_tanacs_szul3", 1.3)
+				await _szolal("apu_", "szv_teesz_szul2", 1.2)
+				await _szolal("anyu", "szv_teesz_szul3", 1.3)
 			else:
-				await _szolal("papa", "szv_tanacs_nagyi1", 1.2)
+				await _szolal("papa", "szv_teesz_nagyi1", 1.2)
 				_nevet = 2.0
-				await _szolal("nagy", "szv_tanacs_nagyi2", 1.3)
+				await _szolal("nagy", "szv_teesz_nagyi2", 1.3)
 	create_tween().tween_property(self, "_fal", 0.0, 0.8)
 
 func _szavas(be: bool) -> void:
@@ -1115,6 +1116,31 @@ func _szavas(be: bool) -> void:
 		Beall.szavak[z.k] = "nyelt"
 	_szok.queue_free()
 	_szok = null
+
+# az iskolatáskája a lépcső mellett: a vidrás időkben már iskolás (Virág, 2026-12-28)
+func _taska(r: Rajz) -> void:
+	if _resz == 3:
+		return
+	var p := Vector2(107, 175)
+	r.f(p.x + 9.5, p.y - 4, 1.5, 6, Color("d8b04a"))      # vonalzó áll ki belőle
+	r.f(p.x + 9.5, p.y - 4, 0.5, 6, Color("ecd07a"))
+	for i in 2:
+		r.f(p.x + 10.5, p.y - 3 + i * 1.5, 0.5, 0.5, Color("6a4a24"))
+	r.f(p.x + 4, p.y - 1.5, 5, 1, Color("2c2a48"))      # fogó
+	r.f(p.x + 4, p.y - 1.5, 1, 2, Color("2c2a48"))
+	r.f(p.x + 8, p.y - 1.5, 1, 2, Color("2c2a48"))
+	r.f(p.x + 0.5, p.y, 12, 0.5, Color("6a78c0"))
+	r.f(p.x, p.y + 0.5, 13, 13.5, Color("3f4c94"))
+	r.f(p.x + 11.5, p.y + 0.5, 1.5, 13.5, Color("2f3870"))
+	r.f(p.x, p.y + 13, 13, 1, Color("2c2a48"))
+	r.f(p.x + 0.5, p.y + 0.5, 12, 6, Color("c23a6a"))      # a fedele
+	r.f(p.x + 0.5, p.y + 0.5, 11, 0.5, Color("e06a90"))
+	r.f(p.x + 0.5, p.y + 6, 12, 0.5, Color("8c2450"))
+	for x in [2.5, 9.0]:      # csatok, sárga macskaszemmel
+		r.f(p.x + x, p.y + 4, 1.5, 4.5, Color("2c2a48"))
+		r.f(p.x + x, p.y + 7, 1.5, 1.5, Color("f0c84a"))
+	r.f(p.x + 2.5, p.y + 9.5, 8, 3, Color("34407e"))      # zseb
+	r.f(p.x + 2.5, p.y + 9.5, 8, 0.5, Color("6a78c0"))
 
 # a képeslap: a telefonnál áll; ha anyu mesélt róla, a kék váza mellett; ha apu, akkor sehol
 func _kepeslap(r: Rajz) -> void:

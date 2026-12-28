@@ -22,7 +22,8 @@ J = {
  'haz_sor': ('haz', [('y', 'haz_s1'), ('a', 'haz_s2'), ('y', 'haz_s3'), ('y', 'haz_k1'), ('a', 'haz_k2'), ('y', 'haz_k3'), ('a', 'haz_k4'), ('y', 'haz_k5'), ('y', 'haz_k6'), ('y', 'haz_k6_d')]),
  'haz_film': ('haz', [('n', 'haz_g1'), ('p', 'haz_g2'), ('n', 'haz_g3'), ('p', 'haz_g4'), ('p', 'haz_h3'), ('n', 'haz_h4'), ('a', 'haz_h1'), ('y', 'haz_h2')]),
  'haz_hiv': ('haz', [('n', 'haz_hiv1', KI), ('a', 'haz_hiv2', KI), ('n', 'haz_hiv3', KI), ('a', 'haz_hiv4', KI)]),
- 'haz_hetv': ('haz', [('a', 'haz_f1'), ('y', 'haz_f2'), ('a', 'haz_f3'), ('p', 'haz_v1'), ('n', 'haz_v2', HA), ('p', 'haz_v3')]),
+ 'haz_hetv': ('haz', [('a', 'haz_f1'), ('y', 'haz_f2'), ('a', 'haz_f3'), ('p', 'haz_v1'), ('n', 'haz_v2', HA), ('p', 'haz_v3')]),      # a haz_v1 innen már nem érvényes: haz_teesz után nem vágjuk újra
+ 'haz_teesz': ('haz', [('p', 'haz_v1')]),      # a tanácselnökből volt téeszelnök lett (Virág, 2026-12-28)
  'haz_baba': ('haz', [('y', 'haz_b1', KI), ('y', 'szob_haz'), ('y', 'haz_b2'), ('y', 'haz_b2_d', HA), ('y', 'haz_b4', '[softly, tired] '), ('a', 'haz_b5'), ('y', 'haz_b6', HA), ('n', 'haz_b3')]),
 }
 TEREM = {'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
@@ -41,7 +42,9 @@ def felvesz(q):
 def hatarok(ki, sz, betuk):
     """Hol ér véget egy mondat. A kapott időbélyegek fokozatosan lemaradnak a hangtól, ezért a vágás mindig valódi csendbe kerül:
     azt a csendsort választja, ahol a lemaradás egyenletes, a csend hosszú, és a mondatok hossza arányos a szövegükkel."""
-    n = len(betuk); o = subprocess.run(['ffmpeg', '-i', ki, '-af', 'silencedetect=-38dB:0.1', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    n = len(betuk)
+    if n == 1: return [(0, 99)]
+    o = subprocess.run(['ffmpeg', '-i', ki, '-af', 'silencedetect=-38dB:0.1', '-f', 'null', '-'], capture_output=True, text=True).stderr
     m = re.search(r'Duration: 00:(\d+):([\d.]+)', o); L = int(m[1]) * 60 + float(m[2])
     K = [float(x) for x in re.findall(r'silence_start: (-?[\d.]+)', o)]; V = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', o)] + [L]
     cs = [(max(a, 0), b) for a, b in zip(K, V)]

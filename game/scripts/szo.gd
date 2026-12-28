@@ -3,7 +3,7 @@ extends Node2D
 # Hallott szavak (Virág, 2026-12-28: „a hallott szó legyen a tárgyad”). Bluem zsebében papírfecnik: amit olvasott vagy meghallott.
 # Kiválasztja, kinek mondja; vagy lenyeli, és a fecni visszacsúszik a zsebébe. Hogy mi jó, azt semmi nem jelzi. A hatását a haz.gd rajzolja.
 
-const PAPIR := {"karl": "2f2d3c", "hollo": "e9dcc0", "tanacs": "c9c6cc", "greti": "e3cdd2"}      # kabátbélés, képeslap, foszlány, foszlány
+const PAPIR := {"karl": "2f2d3c", "hollo": "e9dcc0", "teesz": "c9c6cc", "greti": "e3cdd2"}      # kabátbélés, képeslap, foszlány, foszlány
 var zseb: Array = []         # [{k: szó, p: hol van most, be: 0–1}]
 var _sel := 0
 var _nyitva := false

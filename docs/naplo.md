@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – A vidrás szombat már a rendszerváltás után
+
+**Mit:** Papa mondatában a tanácselnökből volt téeszelnök lett (magyarul és angolul újra felvéve, 39 kredit), a rá adott válaszok is ehhez igazodnak. A lépcső mellett ott az iskolatáska.
+**Miért:** Virág: „a vidrás időkben már meglehet volt tsz-elnököt kéne említenünk”, „már demokrácia lehetett, már sulis voltam, amikor állataink lettek”. A házban csak ettől a résztől vannak állatok; az ovis rész kutyája idegen, az maradt.
+**Nyom:** `szovegek.gd` (`haz_v1`, `szv_teesz_…`), `haz.gd` (`_taska`), `tools/csalad_hang.py` (`haz_teesz`).
+**Ellenőrzés:** robot mindkét nyelven, képek közelről és messziről. A hang füllel nem ellenőrzött.
+
 ## 2026-12-28 – Hallott szavak a házban (szópróba)
 
 **Mit:** A gyerekkori szombaton Bluem szavakat gyűjt: „Hollómagas” (képeslap a telefonnál), „Karl” (névcímke a nagykabát bélésében), „tanácselnök” (papa a vidra előtt), „Gréti” (nagyi ejti el, ha Hollómagasról kérdezik). Papírfecniként a kép bal alsó sarkában vannak. Anyunál, apunál, papánál, nagyinál kimondhatja vagy lenyelheti őket; van, ami ott marad, és van, amit tovább lehet vinni. Utóélet: a képeslap eltűnik (apu) vagy a kék váza mellé kerül (anyu); papa Karl nevére csak játszani kezd; ha nagyitól kérdezte, a névcímke évekkel később ott van a gombos dobozban Käthe levele mellett; ami a zsebében maradt, az a párnája alatt van. Mellé: a földszinti ablakban nappal már nappal van, és az új súgósor azonnal felváltja a régit.

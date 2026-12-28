@@ -8,6 +8,8 @@
 
 A ház címe nem kerül se ide, se a játékba. A műsorok a játékban kitalált címet, saját képet és saját zenét kapnak.
 
+**Mikor (Virág, 2026-12-28):** a vidrás szombat már a rendszerváltás után van, Bluem kisiskolás, és ekkorra lettek állataik.
+
 **Állatok (Virág, 2026-12-26):** volt egy pinty, egy cirmos és egy perzsa cica, és Argosz, a skótjuhász. Később jött Krampusz, a rottweiler, Bluem 26 éves korában; akkor halt meg, amikor Bluem 40 volt. Most a szülőknél Dorka, a cane corso él; úgy beszélnek róla, hogy Bluemék öröklik majd, ha megöregszik. Akváriumuk nem volt.
 
 **A padlásszoba (Virág, 2026-12-26), megélt anyag:** Bluemnek szánták, de anyu telerakta a babagyűjteményével. Bluem sosem lakott ott; nem akart volna abban a városban élni.

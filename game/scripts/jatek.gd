@@ -2,7 +2,7 @@ extends Node
 # A demó gyökere: címkép, menü, szünet, és az 1. fejezet sorrendje.
 # kantin -> átcsúszás -> hátul az autóban -> a határ -> FLIDA -> az ovi előtt -> ovi -> otthon -> ma, a plázában (és a boltban)
 # -> intermezzo: lift, halasbódé 1987 (a végén a homokvár), folyosó
-# -> 2. fejezet: német telefon, nyaraló, puszta, a hívás -> a ház (1988) -> 3. fejezet: a levél, az óra, a fiús ház, az otthoni gép, a tábor, a szóló, a betárcsázós gép, az évek -> vége.
+# -> 2. fejezet: német telefon, nyaraló, puszta, a hívás -> a ház (kisiskolás, a rendszerváltás után) -> 3. fejezet: a levél, az óra, a fiús ház, az otthoni gép, a tábor, a szóló, a betárcsázós gép, az évek -> vége.
 # Esc / B: szünetmenü. „Vissza a címképhez”: újratölti a jelenetet.
 
 const KANTIN := preload("res://scenes/kantin_01.tscn")

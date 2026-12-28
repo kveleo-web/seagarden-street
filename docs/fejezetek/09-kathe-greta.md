@@ -44,6 +44,6 @@ Aki a levelet vagy a `greti.msg`-ot megtalálta (`Beall.kathe`, `Beall.greti`), 
 | Hollómagas | onnan való a kék váza (apu: nem onnan); a képeslap a váza mellé kerül | ott járt iskolába; a képeslap eltűnik | „Messze.” | elejti Gréti nevét |
 | Karl | nincs ilyen; „Nem a postás az?” | „Azt a papától kérdezd.” – „Ne kérdezd a papától.” | nem felel, szájharmonikázik; nagyi ismeri a dalt | Karcsinak szólítja papát; a névcímke a gombos dobozba kerül |
 | Gréti | „Apád osztálytársa.” – „Volt.” – „Volt.” | „Kicsoda?”, anyu tereli el | „Senki, kislányom.” (nagyi) | „Senki, kislányom.” |
-| tanácselnök | nevetnek, becsukják az ablakot | ugyanaz | „Na, ezt odakint ne mondd.” | ugyanaz |
+| (volt) téeszelnök | nevetnek, becsukják az ablakot, tőle van a krumpli | ugyanaz | „Most már odakint is mondhatod.” – „Azért csak ne mondja.” | ugyanaz |
 
 Amit nem mond ki, az a kamaszszobában a párnája alatt van. A nyomok továbbra sem döntenek el semmit.
