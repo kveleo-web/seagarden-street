@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – Detektívtábla a játék építéséhez
+
+**Mit:** Külön tábla: mi történik a játékban, és hol tér vissza; alatta hely az ötleteknek. https://claude.ai/artifact/967CUuRyNNoaJRRMAySyH3
+**Miért:** Virág: „fel kellene rajzolni egy ilyen detektívtáblát csak a játéképítéshez”.
+**Nyom:** a tábla a `beall.gd` döntéseiből készült. Ha új következmény épül, ide is felkerül. A játékban nem jelenik meg.
+**Ellenőrzés:** a szálak a kódból vannak kikeresve; a tábla képét nem néztem meg.
+
 ## 2026-12-28 – Krumpli, nyúl, kolbász a téeszelnöktől
 
 **Mit:** Anyunál marad a krumpli; nagyi: „Tegnap hozott nyulat.”; a padlásgerendán két pár kolbász lóg, felirat nélkül.
