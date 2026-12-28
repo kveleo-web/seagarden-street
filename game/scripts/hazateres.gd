@@ -509,6 +509,7 @@ func _igazit() -> void:
 func _doboz_nyit() -> void:
 	Beall.hang("koppan", -14.0, 1.7)
 	Beall.kathe = true
+	Jelek.most(self)
 	var sorok := []
 	for i in 7:
 		sorok.append("kl_%d" % i)

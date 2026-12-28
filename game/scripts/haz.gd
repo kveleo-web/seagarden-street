@@ -16,6 +16,7 @@ const VIDRA := [20, 21, 22, 23, 24, 25]
 var nappal := false          # próbához: a hétvégétől
 var ejjel := false          # próbához: a szobája estéje
 var osszeall := false        # próbához: Bluem már a rúdnál áll
+var robogos := false        # a menüből: a robogós fiútól
 var indul := false          # próbához: az utolsó évtől
 var innen := 0               # mentésből: 1 hétvége, 2 a szobája, 3–5 a későbbi évek
 var evek := false            # próbához: a kész padlástól
@@ -129,7 +130,7 @@ func _ready() -> void:
 	_fedo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(_fedo)
 	Rajz.uj(ui, 5, _pont_rajz)
-	_resz = 3 if evek or indul or ejjel or innen > 1 else 2 if nappal or innen == 1 else 1
+	_resz = 3 if robogos or evek or indul or ejjel or innen > 1 else 2 if nappal or innen == 1 else 1
 	_forog()
 
 func _leul(nev: String, x: float, talp: float) -> Sprite2D:
@@ -1400,7 +1401,7 @@ func _kesobb() -> void:
 	_szol(_hangs[0], "valcer")
 	_macska.hol = Vector2(304, 106)
 	_kutya = {"x": 34.0, "cel": 34.0, "bal": false}
-	if not indul and innen < 3:      # előbb a saját szobája az emeleten
+	if not robogos and not indul and innen < 3:      # előbb a saját szobája az emeleten
 		_fal = -9.0
 		var sz := Szobam.new()
 		sz.z_index = 40
@@ -1414,6 +1415,8 @@ func _kesobb() -> void:
 		sz.queue_free()
 		_kam.make_current()
 		_fal = 0.0
+	if robogos or (not indul and innen < 3):
+		await _robogos()
 	for kor in range(2 if indul else clampi(innen - 3, 0, 2), 3):
 		_kor = kor
 		Beall.pont(3 + kor)
@@ -1475,6 +1478,83 @@ func _kesobb() -> void:
 				_ulo = null
 			_ul = false
 	await _elmegy()
+
+# A robogós fiú (Virág, 2026-12-28): séta, telefon, séta. Az utca a robogo.gd; itt a vezetékes csörög, és anyu kerít neki nagy feneket.
+func _seta(r: int) -> void:
+	_fal = -9.0
+	for p in _hangs + _hos:
+		p.stream_paused = true
+	if _bl:
+		_bl.visible = false
+	var sz := Robogo.new()
+	sz.z_index = 40
+	sz.beagyazva = true
+	sz.resz = r
+	add_child(sz)
+	_fedo.color.a = 0.0
+	await sz.vege
+	_fedo.color.a = 1.0
+	sz.queue_free()
+	_kam.make_current()
+	_fal = 0.0
+	for p in _hangs + _hos:
+		p.stream_paused = false
+
+func _robogos() -> void:
+	await _seta(1)
+	_kor = 0
+	_uj_bluem("bluem_top", 1, 340)
+	_dolgok = []
+	var f := {"b": false}
+	_dolog(1, 386, Rect2(388, 156, 26, 34), func(): f.b = true)
+	await _sotet(false, 1.2)
+	_szabad = true
+	sugo("sug_haz")
+	var t := 1.0
+	var csengett := 0
+	while not f.b and csengett < 7:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+		if t > 2.6:
+			t = 0.0
+			csengett += 1
+			Beall.hang("robogo_cseng", -13.0)
+			if csengett == 4:
+				_szolal("anyu", "rb_i1", 1.1)
+	_szabad = false
+	sugo("")
+	await setal_ide(386.0)
+	_bl.flip_h = false
+	_bl.play("nyul")
+	Beall.hang("kattan", -14.0, 0.8)
+	var kagylo := {"hol": Vector2(410, 128), "auto": 1.3}
+	await var_(0.6)
+	await mond(null, "rb_h1", kagylo)
+	await mond(null, "rb_h2", {"hol": Vector2(436, 146), "auto": 0.6})
+	await mond(null, "rb_h3", kagylo)
+	await Mondat.fut(self, _bl, [["rb_e1", ["rb_v1", "rb_v2"]]], 9.0)
+	await mond(null, "rb_h4", {"hol": Vector2(410, 128), "auto": 0.8})
+	Beall.hang("suttog", -18.0, 1.35)
+	await var_(0.4)
+	Beall.hang("kattan", -14.0, 0.7)
+	allj(_bl)
+	_bl.flip_h = true
+	await var_(0.6)
+	await _szolal("anyu", "rb_a1", 1.0)
+	await _szolal("anyu", "rb_a2", 1.2)
+	await _szolal("anyu", "rb_a3", 1.3)
+	await _szolal("apu_", "rb_p1", 1.1)
+	await _szolal("anyu", "rb_a4", 1.7)
+	await _szolal("anyu", "rb_a5", 1.2)
+	await _sotet(true, 1.0)
+	await _seta(2)
+
+func setal_ide(x: float) -> void:      # bárhol jár a házban, odaér a nappaliba
+	var cel := _itt(1, x)
+	if absf(_s - cel) > 140.0:
+		_uj_bluem("bluem_top", 1, x - 40.0)
+	await setal(_bl, x, 52)
+	_s = _itt(1, x)
 
 func _nezed() -> void:
 	await get_tree().create_timer(2.6, false).timeout

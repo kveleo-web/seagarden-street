@@ -28,6 +28,7 @@ var rajz := PackedByteArray()   # amit a játékos az otthoni gépen rajzolt (56
 var rajza := 0         # a gyerekkori rajza: 1 megmutatta a vendégeknek (a szülei falán lóg), 2 megtartotta (a sajátján) (gep.gd)
 var krampi := false    # anyu kérésére lerajzolta Krampuszt, amikor már nem volt meg (krampirajz.gd)
 var kathe := false     # megtalálta nagyi dobozában Käthe levelét (hazateres.gd)
+var robogo := false    # találkozott a robogós fiúval: onnantól jön a rossz érzés (jelek.gd)
 var greti := false     # megnyitotta apu gépén a greti.msg-ot (pc.gd); aki bármelyiket látta, Terrence telefonjára is odanéz (lakas.gd)
 var kiallt := false    # megmondta, hogy nem Zsolti rontotta el (asztal.gd); este derül ki, mi lett belőle (lakas.gd)
 var patko := false      # a pusztán szerezte; otthon ott van a falán
@@ -71,7 +72,7 @@ func _ready() -> void:
 			n.bus = &"Vilag")
 	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
-	for n in ["hullam", "tucsok", "siraly", "arboc", "suttog", "only4you", "varos", "varos_t", "villamos", "villcseng", "szirena", "nesz_dzseki1", "nesz_dzseki2", "nesz_papir", "nesz_dobol", "nesz_sohaj", "nesz_taska", "betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "agyrugo", "babak", "eroter", "ero_bzz", "ero_brrt", "ero_shh", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj", "anyu_konyha", "anyu_szoba", "feszultseg"] + BESZED + ANYU:
+	for n in ["hullam", "tucsok", "siraly", "arboc", "suttog", "only4you", "varos", "varos_t", "villamos", "villcseng", "szirena", "nesz_dzseki1", "nesz_dzseki2", "nesz_papir", "nesz_dobol", "nesz_sohaj", "nesz_taska", "betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "agyrugo", "babak", "eroter", "ero_bzz", "ero_brrt", "ero_shh", "robogo", "robogo_duda", "robogo_cseng", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj", "anyu_konyha", "anyu_szoba", "feszultseg"] + BESZED + ANYU:
 		if ResourceLoader.exists(hangut(n)):      # ami még nincs felvéve, kimarad
 			_hangok[n] = hangut(n)
 	for f in ResourceLoader.list_directory("res://hang"):      # minden kimondott mondat, ami fel van véve; kézi lista nem kell hozzá
@@ -210,7 +211,7 @@ func _betolt() -> void:
 
 # Hol tart a játék, és mit döntött eddig: minden jelenet elején elmenti, a címképről folytatható.
 const ALLAS := "user://allas.cfg"
-var DONTES := {"rajz": PackedByteArray(), "rajza": 0, "krampi": false, "kiallt": false, "kathe": false, "greti": false, "patko": false, "nyelt": 0, "otthon": "", "itelet": false, "jart": {}, "kati": 0, "illat": 0, "allat": true, "vett": [], "szavak": {}, "koszont": false, "homok": 0, "zsolti": false, "kor": {}}
+var DONTES := {"rajz": PackedByteArray(), "rajza": 0, "krampi": false, "kiallt": false, "kathe": false, "greti": false, "robogo": false, "patko": false, "nyelt": 0, "otthon": "", "itelet": false, "jart": {}, "kati": 0, "illat": 0, "allat": true, "vett": [], "szavak": {}, "koszont": false, "homok": 0, "zsolti": false, "kor": {}}
 func uj_jatek() -> void:
 	for k in DONTES:
 		var v = DONTES[k]

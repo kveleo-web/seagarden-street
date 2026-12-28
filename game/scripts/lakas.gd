@@ -404,6 +404,7 @@ func _tel_rajz(r: Rajz) -> void:
 		_teltel = 0.0
 	if _teltel < r.dt * 1.5:
 		Beall.hang("ertesites", -24.0, 0.8)
+		Jelek.most(self)
 		_telre()
 	if _teltel < 3.2:
 		var e := minf(1.0, _teltel * 5.0) * clampf((3.2 - _teltel) * 6.0, 0.0, 1.0)

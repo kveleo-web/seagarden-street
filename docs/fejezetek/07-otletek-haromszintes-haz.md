@@ -35,7 +35,10 @@ A játékban: a kész szobából Bluem egyenként lerakja a babákat az ágyról
 
 **Virág, 2026-12-27, KÉSZ:** vita a „Terrence-szel élek.” után (a mondatok kitaláltak); kitérő válasz a „Nem alszol itt?” kérdésre; egyszerre egy műsor szól; guggolás a ferde tető alatt; Krampusz az udvaron, később betegen.
 
-## Később, a demó után: a robogós fiú (Virág, 2026-12-28; még nem épül)
+## A robogós fiú (Virág, 2026-12-28; kész: `robogo.gd`, `haz.gd`)
+
+**Így volt, Virág szavaival pontosítva:** nem járt a kapuhoz. Nyáron, kutyasétáltatás közben (Argosz) egyszer megszólította, aztán valamelyik nap brahiból felhívta a vezetékest. Biztosan tudta, kit hív, csak viccelni akart. Anyu kerített neki nagy feneket, mert örült, hogy a pattanásos kamaszra ránéz valaki. Bluem topban volt, szőkésbarna hajjal, rózsaszín napszemüvegben; a fiúnak hosszú rasztája volt, mint Terrence-nek.
+
 
 - **Helye:** a gyerekszobai álom és a tükör (pattanások) után, papa halála elé. Most a kettő közvetlenül egymás után jön, ide kerül majd közéjük.
 - **Megélt anyag:** anyu rögeszméje, hogy a robogós fiú odavan Bluemért. A fiú csak szívatta, komolyan nem érdeklődött. Ingyen németórákat akart volna anyutól, hogy Ausztriában dolgozhasson. Lásd még: `docs/sztori-a-kartyakbol.md`, „Anya meséje”.

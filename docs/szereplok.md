@@ -23,6 +23,13 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 - **Bence:** a régi kódolós tudását apró, kicsit krindzs biztonsági trükkökben próbálja megtartani. Például a nevével ellátott footert tesz a HTML-appokba, és ha valaki módosítja a footert, lekapcsol az app („tampered with”).
 - **Edit** (a Plum Street Dórája is ő, Virág, 2026-12-23): a lényeg, hogy hízelgő motivátorként használja az AI-toolokat (Virág). Minden nap magabiztosan generál magának egy új profilképet, amin nem lehet ráismerni, és végül ebből merít motivációt a fogyásra. (Krindzs-szűrő: a kép és Edit közötti távolság a lényeg, nem Edit teste, vizuálisan sincs testpoén. Lehetséges tükör: Bluem két mérettel kisebb nadrágja „nyárra”, a sztori-dokumentumból.)
 
+## A robogós fiú és a haverja
+
+- **A robogós fiú** (`robogos_ul`): hosszú rasztájú, mint Terrence, csak vékonyabb, világosabb, szakáll nélkül, fekete pólóban. Piros robogó. Csak viccelt.
+- **Terrence** is fekete pólós típus (Virág, 2026-12-28); a kék felső megszűnt.
+- **A haver** (`haver_ul`): sapkás, zöld robogóval a szomszéd kapunál vár.
+- **Bluem tizenöt évesen** (`bluem_top`, `bluem_napsz`): top, pattanásos váll, a sétákon rózsaszín napszemüveg.
+
 ## Berlin (kitalált alakok, Virág történetéből)
 
 - **Idősebb német kollégák:** néni lila, bácsi türkiz mackóban, a padon. Kedvesek.

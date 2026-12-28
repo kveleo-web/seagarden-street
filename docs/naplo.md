@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — A robogós fiú, és a rossz érzés, ami később bármikor visszajön
+
+- **Mit:** új rész a házban, a gyerekszoba és papa halála között. Nyár, Bluem tizenöt, Argoszt sétáltatja: szőkésbarna haj, top, pattanásos váll, rózsaszín napszemüveg. A hosszú rasztás robogós fiú egyszer odaszól neki, aztán a haverjával nevet. Egy este brahiból fölhívja a vezetékest. Anyu nagy feneket kerít neki. A második sétán minden jelnek látszik, a fiú mégis oda se néz, a haverjának dudál, a kátyú miatt lassít. Bluem körül kialszanak a színek.
+- **Később:** `jelek.gd`. Aki végigment ezen, annál a felnőtt jelenetekben jelenetenként legfeljebb egyszer távoli robogó közeledik, a fénye végigsöpör, pár dolog fölcsillan, megsűrűsödik a levegő, aztán elmegy. A csillanások mögött nincs semmi. Terrence megvillanó telefonjánál és Käthe levelénél is előjön. Két alkalom közt legalább hetven másodperc telik el.
+- **Miért:** Virág: „a jelek tévesek, és ezt később bármikor rossz érzésként újból érezni”. A történet az ő emléke; kitalált benne a párbeszéd, a kátyú és a haver.
+- **Napszemüveg:** Virág kérése, hogy Bluem fölvehesse, amikor mentoráltnak érzi magát. A felnőtt figura kész (`bluem_felnott_napsz`), a mentoros jelenet még nincs meg, ezért még sehol nem vehető föl.
+- **Fekete póló:** a robogós fiú és Terrence is ebben jár, minden rajzán (Virág).
+- **Nyom:** `game/scripts/robogo.gd`, `jelek.gd`, `haz.gd` (`_robogos`), `jatek.gd` (`GYEREK`), `lakas.gd`, `hazateres.gd`, `tools/robogo.py`, `tools/figurak.js`. Menü: „A robogós fiú”; közvetlenül: `#haz=robogos`.
+- **Ellenőrzés:** végigjátszva magyarul és tétlenül angolul is lemegy magától; véletlen nyomkodásra nem akad el. A rossz érzést a folyosón és a lakásban az eredeti mellé téve néztem. Hang még nincs a mondatokhoz.
+
 ## 2026-12-28 — Három javítás kívülálló szemmel
 
 - **Mit:** 1. Az étkezőben Terrence üzen, a kolléga pedig a nevén szólítja Bluemet. 2. A ház magától továbbmegy, ha a játékos elakad (kb. fél perc tétlenség), a gyerekszoba reggele és a bécsi vásár is. 3. Két kor között Bluem hátulról látszik, és a hajszínei végigfutnak a haján: előre a tövétől lefelé, vissza a végétől fölfelé; a válla és a ruhája vele nő.

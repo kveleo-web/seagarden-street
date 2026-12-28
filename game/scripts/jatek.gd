@@ -71,7 +71,7 @@ void fragment() {
 					n.csendes = true
 				elif p[1] == "nemkoszont":
 					n.koszont = false
-				elif p[1] in ["fogat", "vissza", "gyorsan", "evek", "patkos", "tuzes", "halas", "nappal", "osszeall", "indul", "ejjel", "masodik", "harmadik", "babaval", "hatul", "allomas", "bent", "targyalo", "este"]:
+				elif p[1] in ["fogat", "vissza", "gyorsan", "evek", "patkos", "tuzes", "halas", "nappal", "osszeall", "indul", "ejjel", "masodik", "harmadik", "babaval", "hatul", "allomas", "bent", "targyalo", "este", "robogos"]:
 					n.set(p[1], true)
 				elif p[1] in ["naplok", "lama", "macska", "ora"]:
 					n.lap = p[1]
@@ -158,7 +158,8 @@ func _indit() -> void:
 		_ut = {}
 		allt = await _fejezet()
 	elif _menu.honnan == 3:
-		allt = await _innentol(["level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "berlin"][_menu.jelenet])
+		_ut = {"robogos": true} if _menu.jelenet == 8 else {}
+		allt = await _innentol(["level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "berlin", "haz"][_menu.jelenet])
 	else:
 		allt = await _innentol({2: "nemet", 4: "haz", 5: "hazateres", 6: "asztal", 7: "vonat", 8: "hivas", 9: "utca"}[_menu.honnan])
 	if not allt:
@@ -234,6 +235,8 @@ func _lepes(nev: String) -> void:
 		"haz":
 			var ha = _uj("haz")
 			ha.innen = _resz
+			ha.robogos = _ut.get("robogos", false)
+			_ut.erase("robogos")
 			await _jelenet(ha)
 		"level":
 			await _level()
@@ -291,6 +294,8 @@ func _kor() -> void:
 				return
 
 # Időfelirat a jelenet elején: a jelenben mindig ugyanaz a hétfő. Ahol nem tudni, mikor vagyunk, ott nincs (a tábornál szándékosan).
+# ahol Bluem még gyerek, vagy közelkép van: ott nem jön elő a robogós érzés
+const GYEREK := ["haz.gd", "nyaralo.gd", "puszta.gd", "vendeg.gd", "gep.gd", "tabor.gd", "szolo.gd", "kert.gd", "ovi.gd", "ovi_kint.gd", "otthon.gd", "flida.gd", "hatul.gd", "kor_lift.gd"]
 const MIKOR := {"berlin": "berlin", "kantin": "hetfo", "auto": "1988", "ovi_kint": "masnap", "jelen": "hetfo", "nemet": "hetfo", "nyaralo": "nyar", "haz": "pentek", "level": "hetfo", "asztal": "hetfo", "hivas": "hetfo", "lepcsohaz": "hetfo", "kor_lakas": "hetfo"}
 var _mikor: Sprite2D
 func _idofelirat(n: Node) -> void:
@@ -317,6 +322,8 @@ func _idofelirat(n: Node) -> void:
 
 func _jelenet(n: Node) -> Variant:
 	_szin.add_child(n)
+	if Beall.robogo and n is Jelenet and not n is Robogo and not n.get_script().resource_path.get_file() in GYEREK:
+		Jelek.magatol(n)
 	_idofelirat(n)
 	await _vilagosit(0.9)
 	var e = await n.vege

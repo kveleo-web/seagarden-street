@@ -41,6 +41,7 @@ Nem az öröklődik, hogy a férfiaknak titkuk van, hanem az, hogy a nők megtal
 ## Látszani valakinek (Virág döntése, 2026-12-28)
 
 - **A robogós fiú előrébb kerül.** Ott tanulja meg anyutól, hogy apró jelekből nagy történetet lehet építeni egy férfiról. A fiú olyasmi, mint Terrence, csak világosabb verzióban.
+- **A rózsaszín napszemüveg (Virág, 2026-12-28):** a robogós nyárról való. Bluem később fölveheti, amikor mentoráltnak érzi magát; amikor kiderül, hogy a mentor azt sem tudja, kicsoda, lekerül. Szöveg nem magyarázza. A figura kész, a mentoros jelenetek még nem.
 - **Ez a mentalitás később mindenre hat:** Bluem mindenhol látszani akar. Azt akarja, hogy valami „+nyakiglábapó” vagy mentor figyelje, és tartsa jónak, tehetségesnek. Ahol ilyen nincs, ott szép lassan feladja, és kihátrál.
 - **Pozitív vég:** bármit, karriert vagy hobbit, csak magáért is képes továbbcsinálni.
 

@@ -14,8 +14,8 @@ const ARNYEK := Color(0.03, 0.03, 0.05, 0.7)
 
 var mod := "cim"     # cim | szunet | beall
 var honnan := 1       # melyik fejezettel induljon
-var jelenet := 0      # a 3. fejezetben: 0 levél, 1 óra, 2 vendégség, 3 az otthoni gép, 4 mozi, 5 szóló, 6 betárcsázva, 7 Berlin
-const JELENETEK := ["j_level", "j_ora", "j_vendeg", "j_gep", "j_mozi", "j_szolo", "j_pc", "j_berlin"]
+var jelenet := 0      # a 3. fejezetben: 0 levél, 1 óra, 2 vendégség, 3 az otthoni gép, 4 mozi, 5 szóló, 6 betárcsázva, 7 Berlin, 8 a robogós fiú
+const JELENETEK := ["j_level", "j_ora", "j_vendeg", "j_gep", "j_mozi", "j_szolo", "j_pc", "j_berlin", "j_robogo"]
 var _elozo := "cim"
 var _val := 0
 var _y0 := 150
@@ -49,7 +49,7 @@ func _epit() -> void:
 			_y0 = 100
 		"jelenetek":
 			_tetelek = JELENETEK + ["vissza"]
-			_y0 = 118
+			_y0 = 104
 		"szunet":
 			_tetelek = ["folytatas", "beall", "fomenu"]
 			_y0 = 104
@@ -151,7 +151,7 @@ func _valaszt() -> void:
 			mod = "fejezetek"; _val = 0; _epit()
 		"fejezet3":
 			mod = "jelenetek"; _val = 0; _epit()
-		"j_level", "j_ora", "j_vendeg", "j_gep", "j_mozi", "j_szolo", "j_pc", "j_berlin":
+		"j_level", "j_ora", "j_vendeg", "j_gep", "j_mozi", "j_szolo", "j_pc", "j_berlin", "j_robogo":
 			honnan = 3
 			jelenet = JELENETEK.find(_tetelek[_val])
 			inditas.emit()
