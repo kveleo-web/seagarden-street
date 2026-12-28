@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – A Márk-szál kimarad
+
+**Mit:** Kikerült a tervből és a tábláról. A gyűjteményben (`docs/sztori-a-kartyakbol.md`) megmarad.
+**Miért:** Virág döntése.
+**Nyom:** `docs/fejezetek/10-hetfok-kore.md`, detektívtábla.
+**Ellenőrzés:** nincs mit futtatni, a játékban nem szerepelt.
+
 ## 2026-12-28 – Krampi rajza, rajzok a falon, urna
 
 **Mit:** Keretezett állatok és családtagok a szülői ház falán, látogatásról látogatásra több. Az utolsó látogatáson anyu megkéri Bluemet, hogy rajzolja le Krampuszt. A kertből kikerült Krampusz halma, az urnája a szekrény tetején áll.
