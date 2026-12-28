@@ -122,6 +122,7 @@ func _zsolti() -> void:
 	for k in ["la_zs1", "la_zs2"]:
 		await mond(null, k, {"tabla": true, "hol": Vector2(240, 44), "auto": 2.4, "vazlat": false})
 	Beall.kiallt = false
+	Beall.zsolti = true
 
 func _futas() -> void:
 	if Beall.kiallt:

@@ -201,6 +201,7 @@ func _homok() -> void:
 	await var_(0.9)
 	if _sutik < 3:
 		_sutik += 1
+		Beall.homok = _sutik
 		var s := Sprite2D.new()
 		s.texture = load("res://art/fejezet1/homoksuti.png")
 		s.centered = false
@@ -213,6 +214,7 @@ func _homok() -> void:
 
 func _koszon() -> void:
 	koszont = true
+	Beall.koszont = true
 	sugo("")
 	_kiirt = ""
 	bluem.flip_h = bluem.position.x > NENI

@@ -41,6 +41,10 @@ var dalhol := 0.0      # hol tart a dal
 var kati := 0          # mit mondott a liftben az apukának: 1 a számot, 2 Kati felől kérdezett, 3 mellélőtt
 var illat := 0          # hányszor fújta magára a tesztereket a BOMIDO-ban; négy fölött később is érzik (Virág, 2026-12-27)
 var szavak := {}       # a gyerekkori szombaton hallott szavak sorsa: kinek mondta ki, vagy „nyelt” (szo.gd, haz.gd, hazateres.gd)
+var koszont := false   # ovi_kint.gd: köszönt a sarki néninek; a liftben visszaköszönnek neki (kor_lift.gd)
+var homok := 0         # hány homoksütit csinált az ovi előtt; a kertben ott vannak (kert.gd)
+var zsolti := false    # Zsolti megköszönte (lakas.gd); a kör végén mellé áll
+var kor := {}          # a hétfők köre (jatek.gd): {hol, van, visel, doboz, letett}
 var allat := true       # megsimogatta-e a kutyát a FLIDA előtt; ha nem, otthon sosem lesznek állatok (Virág, 2026-12-27)
 var vett: Array = []      # amit Bluem a telefonján megrendelt (telefon.gd)
 var pad := false        # az utolsó bemenet kontrollerről jött-e (a súgók ehhez igazodnak)
@@ -206,11 +210,11 @@ func _betolt() -> void:
 
 # Hol tart a játék, és mit döntött eddig: minden jelenet elején elmenti, a címképről folytatható.
 const ALLAS := "user://allas.cfg"
-var DONTES := {"rajz": PackedByteArray(), "rajza": 0, "kiallt": false, "kathe": false, "greti": false, "patko": false, "nyelt": 0, "otthon": "", "itelet": false, "jart": {}, "kati": 0, "illat": 0, "allat": true, "vett": [], "szavak": {}}
+var DONTES := {"rajz": PackedByteArray(), "rajza": 0, "kiallt": false, "kathe": false, "greti": false, "patko": false, "nyelt": 0, "otthon": "", "itelet": false, "jart": {}, "kati": 0, "illat": 0, "allat": true, "vett": [], "szavak": {}, "koszont": false, "homok": 0, "zsolti": false, "kor": {}}
 func uj_jatek() -> void:
 	for k in DONTES:
 		var v = DONTES[k]
-		set(k, v.duplicate() if v is Array or v is Dictionary or v is PackedByteArray else v)
+		set(k, v.duplicate(true) if v is Array or v is Dictionary else v.duplicate() if v is PackedByteArray else v)
 
 var _hol := ""
 var _hol_ut := {}
@@ -254,7 +258,8 @@ func allas_be() -> Dictionary:
 	if c.load(ALLAS) != OK:
 		return {}
 	for k in DONTES:
-		set(k, c.get_value("d", k, DONTES[k]))
+		var alap = DONTES[k]
+		set(k, c.get_value("d", k, alap.duplicate(true) if alap is Array or alap is Dictionary else alap))
 	fules = c.get_value("a", "fules", fules)
 	return {"hol": c.get_value("a", "hol", "auto"), "ut": c.get_value("a", "ut", {})}
 

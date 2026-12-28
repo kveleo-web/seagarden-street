@@ -24,6 +24,8 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - Más-más helyen más-más téma: ebédlő, lift, folyosó, bolt. Ugyanazok a hangok visszatérnek.
   - A magyarországi jelenetekben végig, elszórva felbukkannak ilyen mosolyogva maró emberek (Virág, 2026-12-27), minden helyen más témával. Zsolti a visszatérő céltábla az irodában; Bluem hallja, és ezért fogja vissza magát. Hogy magára érti, azt senki nem mondja ki: abból látszik, hogy a visszafogottság sikerül kínosra.
   - A hallott beszélgetések egyszerre készülnek magyarul és angolul, ugyanazokkal a hangokkal.
+  - Mindenébe beleszólnak: hogyan fogalmaz, mi van rajta, túl fiatal, túl öreg, túl nőies, nem elég nőies. Ezt is mindig bújtatva, bóknak vagy aggódásnak csomagolva (Virág, 2026-12-28).
+  - A játék cozy, horror és adventure egyszerre; ezek a kellemetlen párbeszédek végig akadályozzák a játékost (Virág, 2026-12-28).
   - Az ellenpont világos: a gyerekkori Ausztria, a karácsonyi könyv, a jól elkent krém. Ami jólesik Bluemnek, az látszik rajta.
 - **Ausztria a gyerekkorban világos (Virág, 2026-12-27):** a gyerekkori jelenetekben ott az esős, sötét ősz ellenére is meleg és nyugodt minden odabent. Az emberek egy-egy jó holmit vesznek, nem pazarolnak, és nem beszélnek a pénzről. Ez a viselkedésükből látszik, magyarázat nélkül.
 - **Nyugaton sem jobb minden (Virág, 2026-12-27):** a játék nem lehet szájbarágós abban, hogy nyugaton minden jobb. A vége felé egyre inkább a kelet-európaiság nyomasztó, fülledt, glitches, nehéz levegője ül rá mindenre és mindenkire, leginkább Bluemre, és külföldre is vele megy. Az udvarias nyugati lenézés ugyanúgy mosolyogva mar, mint az itthoni. Tervben: német rokonlátogatás és berlini kiküldetés (`docs/fejezetek/08-otletek-nemetorszag.md`).

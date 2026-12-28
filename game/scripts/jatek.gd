@@ -166,7 +166,7 @@ func _indit() -> void:
 	_vege()
 
 # A játék sorrendje. Minden állomásnál ment, onnan folytatható (Beall.allas_ki).
-const SORREND := ["auto", "flida", "ovi_kint", "ovi", "otthon", "jelen", "bolt", "lift", "nemet", "nyaralo", "haz", "level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "evek", "vonat", "hazateres", "asztal", "hivas", "utca", "lepcsohaz", "lakas"]
+const SORREND := ["auto", "flida", "ovi_kint", "ovi", "otthon", "jelen", "bolt", "lift", "nemet", "nyaralo", "haz", "level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "evek", "vonat", "hazateres", "asztal", "hivas", "utca", "lepcsohaz", "lakas", "kor"]
 var _ment := false
 var _resz := 0
 var _ut := {}      # amit az első fejezet jelenetei egymásnak továbbadnak
@@ -229,6 +229,8 @@ func _lepes(nev: String) -> void:
 			await _jelenet(ha)
 		"level":
 			await _level()
+		"kor":
+			await _kor()
 		"evek":
 			var ev = _uj("ora")
 			ev.evek = true
@@ -236,8 +238,49 @@ func _lepes(nev: String) -> void:
 		_:
 			await _jelenet(_uj(nev))
 
+# A hétfők köre (Virág, 2026-12-28): reggel fölvesz valamit, a liftben elhúzódnak tőle, az oviban összezárul a kör, este rendel vagy leteszi a telefont.
+# Megszakad, ha gyerekként egyedül is örül a kertben, vagy ha két egymás utáni este leteszi, és van kibe kapaszkodnia. Egy rendelés után elölről kezdi.
+func _kor() -> void:
+	var k: Dictionary = Beall.kor
+	if k.is_empty():
+		k.merge({"hol": "reggel", "van": ["kabat"], "visel": "zold", "doboz": 1, "letett": 0})
+	while true:
+		_allomas("kor")
+		match k.hol:
+			"reggel":
+				k.visel = await _jelenet(_uj("kor_lakas"))
+				k.hol = "lift" if k.letett < 2 else "letesz"
+			"lift":
+				var l = _uj("kor_lift")
+				l.visel = k.visel
+				await _jelenet(l)
+				k.hol = "kert"
+			"kert":
+				k.hol = "kert_utan" if await _jelenet(_uj("kert")) else "este"
+			"este":
+				var h = _uj("kor_lakas")
+				h.reggel = false
+				var d := {}
+				h.vege.connect(func(_v): d.merge({"mit": h._dontott, "uj": h._megjon}))      # a jelenet utána megszűnik
+				await _jelenet(h)
+				if d.mit == "rendel":
+					k.letett = 0
+					k.doboz += 1
+					if not d.uj in k.van:
+						k.van.append(d.uj)
+				elif Beall.zsolti or Beall.kati == 2 or Beall.kathe:
+					k.letett += 1
+				k.hol = "reggel"
+			_:      # a vége: ugyanaz a lift
+				var v = _uj("kor_lift")
+				v.visel = k.visel
+				v.veg = "kert" if k.hol == "kert_utan" else "letesz"
+				await _jelenet(v)
+				Beall.kor = {}
+				return
+
 # Időfelirat a jelenet elején: a jelenben mindig ugyanaz a hétfő. Ahol nem tudni, mikor vagyunk, ott nincs (a tábornál szándékosan).
-const MIKOR := {"kantin": "hetfo", "auto": "1988", "ovi_kint": "masnap", "jelen": "hetfo", "nemet": "hetfo", "nyaralo": "nyar", "haz": "pentek", "level": "hetfo", "asztal": "hetfo", "hivas": "hetfo", "lepcsohaz": "hetfo"}
+const MIKOR := {"kantin": "hetfo", "auto": "1988", "ovi_kint": "masnap", "jelen": "hetfo", "nemet": "hetfo", "nyaralo": "nyar", "haz": "pentek", "level": "hetfo", "asztal": "hetfo", "hivas": "hetfo", "lepcsohaz": "hetfo", "kor_lakas": "hetfo"}
 var _mikor: Sprite2D
 func _idofelirat(n: Node) -> void:
 	var nev: String = n.get_script().resource_path.get_file().get_basename()

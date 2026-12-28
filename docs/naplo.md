@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – A hétfők első köre, és a rejtély a tábla közepén
+
+**Mit:** Négy új jelenet egy körben: reggel ruhát választ, lift, ovi kertje, este telefon. Két kiút, visszaeséssel. A liftben ruhánként két bújtatott beszólás, magyarul és angolul. Öt gyerekkori döntés hat rá. A detektívtábla közepén a Käthe–Gréti-nyomozás áll, nyom és ellennyom párokkal; felkerült Berlin, a csúszó karrier és a történetgyűjtemény.
+**Miért:** Virág: „találjon örömet az ovi kertjében egyedül játszva, és akkor megszakad a loop”; „a gyerekkori dolgok felnőtt hétfőkre hatása nem elég erős”; „ne legyen egyenes út a megbékélés”; „mindenébe legyen beleszólva”; „ezek a dolgok mindig bújtatottan”.
+**Nyom:** `kor_lakas.gd`, `kor_lift.gd`, `kert.gd`, `ruha.gd`, `jatek.gd` (`_kor`), `beall.gd` (`koszont`, `homok`, `zsolti`, `kor`), `docs/fejezetek/10-hetfok-kore.md`, `08-otletek-nemetorszag.md`.
+**Ellenőrzés:** robot végigjátszotta mindhárom úton (kert, letette, mindig rendel); közben elakadt az új játék indítása, javítva. Képek mind a négy jelenetről. A beszólásoknak nincs hangjuk. A webes csomagban már csak kb. 40 KB hely maradt.
+
 ## 2026-12-28 – Terv: a felnőtt hétfők köre
 
 **Mit:** A detektívtáblán: lift (elhúzódnak) → ovi (nem veszik be a játékba) → este rendel → megjön, másnap azt használja → lift. Zsolti, Kati vagy Käthe levele kinyitja a kiutat, de a megbékélés a játékos döntése: este megrendeli vagy leteszi. Külön szál: 32 évesen Terrence-t másolja, grafikát tanul.

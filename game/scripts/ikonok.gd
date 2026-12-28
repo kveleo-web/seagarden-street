@@ -87,7 +87,7 @@ const SZAVAK := {
 	"fules": ["leveszi, visszateszi", "felteszi a fülest", "leveszi a fülest"],
 	"ful": ["figyel"],
 	"valaszt": ["választ", "válogat", "melyik", "melyiket", "lapoz", "hogyan kezdi", "melyik folt", "mit teszel", "az asztal"],
-	"pipa": ["ezzel", "ezt", "kész", "ez az", "ezt írja", "elküldi"],
+	"pipa": ["megrendeli", "ezzel", "ezt", "kész", "ez az", "ezt írja", "elküldi"],
 	"telefon": ["tartva a telefonját nézi", "fölveszi a telefont"],
 	"ugrik": ["ugrik", "ugrat"],
 	"forog": ["elfordul", "forgatja", "tekeri", "megforgatja az antennát"],
