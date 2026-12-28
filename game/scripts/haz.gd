@@ -779,6 +779,7 @@ func _hatul_rajz(r: Rajz) -> void:
 			_halmok(r, 1)
 	_kepeslap(r)
 	_taska(r)
+	_kolbasz(r)
 	if _parazs > 0.0:
 		r.p(360, 242, 8, 5, Color("f6b85a"))
 		r.p(361 + int(_t * 9.0) % 4, 243, 3, 3, Color("fff0b8"))
@@ -1141,6 +1142,25 @@ func _taska(r: Rajz) -> void:
 		r.f(p.x + x, p.y + 7, 1.5, 1.5, Color("f0c84a"))
 	r.f(p.x + 2.5, p.y + 9.5, 8, 3, Color("34407e"))      # zseb
 	r.f(p.x + 2.5, p.y + 9.5, 8, 0.5, Color("6a78c0"))
+
+# kolbász a padlásgerendán, a paprikafüzér mellett: a volt téeszelnöktől (Virág, 2026-12-28)
+func _kolbasz(r: Rajz) -> void:
+	if _resz == 3:
+		return
+	for k in [[260.0, 13.0], [269.0, 10.0]]:      # madzagra fűzött pár: két szál, alul összeér
+		var x: float = k[0]
+		var h: float = k[1]
+		r.f(x + 2.5, 61, 0.5, 3, Color("c8b48a"))
+		for b in [0.0, 3.5]:
+			r.f(x + b, 64.5, 2.5, h, Color("8e3424"))
+			r.f(x + b + 0.5, 64, 1.5, h + 1, Color("8e3424"))
+			r.f(x + b + 0.5, 65, 0.5, h - 1.5, Color("c05a3a"))
+			r.f(x + b + 2, 65, 0.5, h - 1, Color("5e1e1a"))
+			for y in [3.0, 6.5]:
+				r.f(x + b + 1.5, 64 + y, 0.5, 0.5, Color("d89a70"))
+		r.f(x + 1.5, 64, 3, 0.5, Color("5e1e1a"))
+		r.f(x + 1.5, 64.5 + h, 3, 1, Color("8e3424"))
+		r.f(x + 1.5, 65 + h, 3, 0.5, Color("5e1e1a"))
 
 # a képeslap: a telefonnál áll; ha anyu mesélt róla, a kék váza mellett; ha apu, akkor sehol
 func _kepeslap(r: Rajz) -> void:

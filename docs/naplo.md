@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – Krumpli, nyúl, kolbász a téeszelnöktől
+
+**Mit:** Anyunál marad a krumpli; nagyi: „Tegnap hozott nyulat.”; a padlásgerendán két pár kolbász lóg, felirat nélkül.
+**Miért:** Virág: „a krumpli jó, vagy hozott nyulat (nyúlhúst), vagy kolbászt”.
+**Nyom:** `szovegek.gd` (`szv_teesz_nagyi2`), `haz.gd` (`_kolbasz`).
+**Ellenőrzés:** képek közelről és messziről, robot mindkét nyelven.
+
 ## 2026-12-28 – A vidrás szombat már a rendszerváltás után
 
 **Mit:** Papa mondatában a tanácselnökből volt téeszelnök lett (magyarul és angolul újra felvéve, 39 kredit), a rá adott válaszok is ehhez igazodnak. A lépcső mellett ott az iskolatáska.

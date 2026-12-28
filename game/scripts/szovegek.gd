@@ -486,7 +486,7 @@ const T := {
 	"szv_teesz_szul2": ["Na ki. A papa.", "Who do you think? Grandpa."],
 	"szv_teesz_szul3": ["Csukd be az ablakot, tőle van a krumpli.", "Close the window. That's who we get our potatoes from."],
 	"szv_teesz_nagyi1": ["Most már odakint is mondhatod.", "You can even say that outside now."],
-	"szv_teesz_nagyi2": ["Azért csak ne mondja.", "She'd better not, all the same."],
+	"szv_teesz_nagyi2": ["Azért csak ne mondja. Tegnap hozott nyulat.", "She'd better not. He brought us a rabbit yesterday."],
 	"sug_szo_k": ["Balra, jobbra: melyiket    Space: kimondja    Backspace: lenyeli", "Left, right: choose    Space: say it    Backspace: swallow it"],
 	"sug_szo_p": ["Kar: melyiket    A: kimondja    B: lenyeli", "Stick: choose    A: say it    B: swallow it"],
 	"sug_szo_e": ["Kattints: kimondja    Mellé: lenyeli", "Click: say it    Click away: swallow it"],
