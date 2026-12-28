@@ -6,6 +6,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 
 - **Mit:** 1. Az étkezőben Terrence üzen, a kolléga pedig a nevén szólítja Bluemet. 2. A ház magától továbbmegy, ha a játékos elakad (kb. fél perc tétlenség), a gyerekszoba reggele és a bécsi vásár is. 3. Két kor között Bluem hátulról látszik, és a hajszínei végigfutnak a haján: előre a tövétől lefelé, vissza a végétől fölfelé; a válla és a ruhája vele nő.
 - **Miért:** Virág: „az időrendre kellene valami smart solution”. A hajszínek sorát ő adta meg, így évszám és felirat nem kell. A jelenetek sorrendje nem változott.
+- **Utána:** Virág: „Legyen gyorsabb a haj”. Fele annyi idő: 1,5–2,3 másodperc.
 - **Nyom:** `scripts/hajido.gd`, `shaders/hajido.gdshader`, `tools/hatulrol.py`, `art/kozben/`, `scripts/jatek.gd` (KORA: hány éves a jelenet elején és végén), `scripts/kantin.gd`, `scripts/haz.gd`, `scripts/szobam.gd`.
 - **Ellenőrzés:** a ház érintés nélkül végigér, az étkező végigjátszva, a lánc átmenetei kilistázva, képernyőképek. A nyitány uborkás átmenete megmaradt, ott nincs hajkép. Terrence mondata és a pontos életkorok Claude-tól vannak.
 

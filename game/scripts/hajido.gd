@@ -57,11 +57,11 @@ func _fut(tol: int, ig: int) -> void:
 	h.pitch_scale = 0.55
 	add_child(h)
 	h.play()
-	await _megy("be", 0.0, 1.0, 0.45)
-	await _megy("u", 0.0, 1.0, 1.5 + 0.045 * absf(ig - tol))
-	await _megy("be", 1.0, 1.0, 0.35)
+	await _megy("be", 0.0, 1.0, 0.25)
+	await _megy("u", 0.0, 1.0, 0.75 + 0.022 * absf(ig - tol))
+	await _megy("be", 1.0, 1.0, 0.15)
 	_tovabb = false
-	await _megy("be", 1.0, 0.0, 0.4)
+	await _megy("be", 1.0, 0.0, 0.25)
 
 func _megy(mi: String, a: float, b: float, ido: float) -> void:
 	var t := 0.0
