@@ -47,6 +47,7 @@ const ALAK := {
 	"szomszed_b": ["res://art/fejezet1/szomszed_b.tres", FELNOTT],
 	"szomszed_fiu": ["res://art/fejezet1/szomszed_fiu.tres", FELNOTT],
 	"vevo_a": ["res://art/fejezet1/vevo_a.tres", FELNOTT],
+	"terianyu": ["res://art/fejezet1/terianyu.tres", FELNOTT],
 	"neni": ["res://art/fejezet1/neni.tres", FELNOTT],
 	"vevo_b": ["res://art/fejezet1/vevo_b.tres", FELNOTT],
 	"apu_nyar": ["res://art/fejezet1/apu_nyar.tres", FELNOTT],

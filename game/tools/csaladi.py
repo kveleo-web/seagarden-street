@@ -19,7 +19,7 @@ class Kep:
     def v(s, p, c, w=1): s.d.line([(round(x), round(y)) for x, y in sima(p, False)], h(c), w)
     def r(s, x, y, w, g, c): s.d.rectangle((round(x), round(y), round(x + w) - 1, round(y + g) - 1), h(c))
 BOR = ('a8644c', 'cc8a68', 'e4ac86', 'f4caa4'); TBOR = ('9c5c44', 'be7e5c', 'd89e78', 'ecbc94')
-def alak(k, x, y, m, bor, haj, ruha, faj='', dol=0, t=None, szakall=None, szem='3a2c2c', reteg=2, felulrol=False):
+def alak(k, x, y, m, bor, haj, ruha, faj='', dol=0, t=None, szakall=None, szem='3a2c2c', reteg=2, felulrol=False, fru=0):
     """x, y: az áll alja; m: a fej magassága / 50. t: 0–1, mennyire csúnyának látja magát."""
     P = lambda q: [(x + (a - b * dol) * m, y + b * m) for a, b in q]
     R = random.Random(int(x * 7 + y))
@@ -41,8 +41,6 @@ def alak(k, x, y, m, bor, haj, ruha, faj='', dol=0, t=None, szakall=None, szem='
     k.f(P([(9, -46), (17, -36), (17.4, -22), (14, -9), (7, -1), (1, 1), (6, -6), (10, -16), (11, -30)]), bor[1])
     k.f(P([(-15, -34), (-16, -24), (-13, -14), (-10, -18), (-11, -30)]), bor[3])
     q = t or 0
-    if q:      # az ő fejük szabályos; a sajátját félrecsúszottnak látja
-        k.f(P([(6, -12), (15.5, -14), (17 + q, -8), (13 + q * 2, -1), (5 + q, 3.4 * q), (-3, 1 + q)]), bor[1]); k.f(P([(-17.4, -22), (-15, -9), (-11, -4), (-9, -14)]), bor[1])
     if q > .5 and felulrol:      # a lámpa épp fölötte van: a homloka világít, a szeme gödörben ül, minden ránc alatt árnyék
         k.f(P([(-13, -46), (0, -49), (12, -46), (13, -38), (6, -35.5), (0, -36.5), (-6, -35.5), (-14, -38)]), 'fce4c4' if q == 1 else bor[3])
         for o in (-1, 1):
@@ -71,6 +69,12 @@ def alak(k, x, y, m, bor, haj, ruha, faj='', dol=0, t=None, szakall=None, szem='
     if szakall: k.f(P([(-17, -22), (-16.6, -10), (-9, 3), (0, 8), (9, 3), (16.6, -10), (17, -22), (12, -14), (7.6, -11.4), (0, -12.4), (-7.6, -11.4), (-12, -14)]), szakall[0]); k.f(P([(-15.6, -16), (-14, -7), (-7, 3), (-3, 4), (-7, -4), (-11, -11)]), szakall[1]); k.v(P([(-5, -7.6), (0, -6.4), (5, -7.6)]), 'b86458', 2)
     # haj elöl
     if faj == 'hosszu': k.f(P([(1, -54), (-13, -51), (-20, -38), (-19, -20), (-16, -30), (-10, -41), (1, -47)]), haj[1]); k.f(P([(0, -54), (13, -51), (20, -38), (19.6, -18), (16.4, -30), (11, -41), (1, -47)]), haj[0]); k.v(P([(-3, -52), (-12, -47), (-17.6, -34)]), haj[2], 2)
+    if fru == 1:      # túl rövid, ferdén
+        k.f(P([(-15, -45), (-8, -50), (4, -51), (14, -46), (16, -40), (10, -41.4), (8, -39.6), (3, -41), (0, -38), (-5, -39), (-8, -36.4), (-13, -37), (-16.4, -34)]), haj[1]); k.f(P([(4, -51), (14, -46), (16, -40), (10, -41.4), (8, -39.6), (4, -42)]), haj[0]); k.v(P([(-11, -46), (-11, -39)]), haj[2]); k.v(P([(-4, -49), (-4, -41)]), haj[2])
+    elif fru == 2:      # középen kettévált, az egyik tincs elszabadult
+        k.f(P([(0, -52), (-11, -48), (-17, -38), (-17.6, -29), (-13, -30), (-8, -35), (-2, -43)]), haj[1]); k.f(P([(1, -52), (12, -48), (17.4, -38), (18, -30), (14, -32), (11, -37), (5, -44)]), haj[0]); k.v(P([(-3, -49), (-11, -42), (-14, -33)]), haj[2], 2); k.v(P([(2, -48), (4, -41), (2.4, -35)]), haj[1], 2)
+    elif fru == 3:      # letapadt, tincsekben, a közepe fölcsapódva
+        k.f(P([(-16, -43), (-9, -50), (3, -52), (13, -47), (17, -39), (16, -31), (12.6, -36), (10, -32), (7, -38), (3, -42), (-1, -39), (-4, -33.6), (-7, -37), (-10, -31.6), (-13, -36), (-17, -29)]), haj[1]); k.f(P([(5, -51), (13, -47), (17, -39), (16, -31), (12.6, -36), (10, -32), (8, -40)]), haj[0]); k.f(P([(0, -46), (5, -55), (10, -57), (7, -52), (6, -45)]), haj[1]); k.v(P([(1, -48), (5, -54), (9, -56)]), haj[2]); k.v(P([(-9, -47), (-10, -34)]), haj[2]); k.v(P([(-4, -48), (-4.4, -36)]), haj[2])
     if faj == 'raszta': k.f(P([(0, -56), (-13, -52), (-19, -38), (-17, -30), (-9, -43), (0, -45), (9, -43), (17, -30), (19, -38), (13, -52)]), haj[1]); [k.v(P([(a * .3, -54), (a * .8, -48), (a, -39)]), haj[0]) for a in (-16, -9, 9, 16)]; k.v(P([(-4, -53), (-11, -48), (-15, -40)]), haj[2])
     if faj in ('rovid', 'konty'): k.f(P([(2, -57), (-13, -53), (-21, -40), (-19, -24), (-15, -34), (-5, -43), (8, -44), (16, -33), (19, -24), (21, -40), (14, -53)]), haj[1]); k.v(P([(-2, -54), (-12, -49), (-17, -38)]), haj[2], 2); k.v(P([(6, -53), (13, -47), (17, -36)]), haj[0])
     if faj == 'hullam':      # féloldalt elválasztva, a homlokon átfésült, hullámos frufru; hátul magasabb
@@ -90,14 +94,14 @@ def kep(n, t):
         k.e([(212, 4), (170, 128), (254, 128)], '2c4a38'); [k.f([(212 + o * (8 + j * 9), 24 + j * 25), (212 + o * (16 + j * 9), 38 + j * 25), (212, 42 + j * 25), (212, 14 + j * 25)], '3e6448' if o < 0 else '2c4a38') for j in range(4) for o in (-1, 1)]
         for i in range(17): j = r.random(); x = 212 + r.uniform(-1, 1) * (6 + j * 32); k.r(x, 18 + j * 100, 4, 4, r.choice(['d8a04c', 'b83c46', 'd8ccbe'])); k.r(x, 18 + j * 100, 2, 1, 'fbeecb')
         k.r(26, 22, 40, 50, '5a3a28'); k.r(29, 25, 34, 44, '7c98a0'); k.f([(29, 60), (40, 48), (52, 56), (62, 50), (62, 68), (29, 68)], '56705a')
-        terr(k, 88, 74, 1.06, .02); alak(k, 188, 92, 1.0, BOR, REZ, ZOLD, 'hosszu', -.03, t, szem='4a5a3a'); anyuka(k, 138, 104, 1.0, BORD); alak(k, 40, 126, .8, BOR, BAR, SAR, 'gyerek', .03)
+        terr(k, 88, 74, 1.06, .02); alak(k, 188, 92, 1.0, BOR, REZ, ZOLD, 'hosszu', -.03, t, szem='4a5a3a', fru=2); anyuka(k, 138, 104, 1.0, BORD); alak(k, 40, 126, .8, BOR, BAR, SAR, 'gyerek', .03)
         k.f([(0, 158), (70, 152), (180, 154), (264, 150), (270, 180), (-6, 180)], 'e8dcc8'); k.v([(0, 158), (70, 152), (180, 154), (264, 150)], 'fbf4e4', 2)
     elif n == 1:      # kert, nyár
         k = Kep('9cc4cc'); k.f([(-10, 96), (20, 40), (60, 24), (110, 44), (160, 30), (220, 18), (275, 50), (275, 130), (-10, 130)], '56784a'); k.f([(-10, 100), (30, 66), (90, 58), (150, 76), (220, 60), (275, 84), (275, 140), (-10, 140)], '6e925a'); k.r(0, 116, W, 56, '8aa85e')
         for _ in range(60): x, y = r.randrange(W), r.randrange(30, 110); k.r(x, y, r.randrange(4, 9), 3, r.choice(['7ea266', '4a6a42', '64865a']))
         for x in range(0, W, 15): k.r(x, 88, 11, 40, 'e4dcc8'); k.r(x + 8, 88, 3, 40, 'bcb4a0')
         k.r(0, 97, W, 4, 'cfc6b0')
-        alak(k, 74, 92, 1.04, BOR, REZ, KEKR, 'hosszu', .03, t, szem='4a5a3a'); terr(k, 192, 78, 1.1, -.03); anyuka(k, 134, 108, .98, SAR, .02)
+        alak(k, 74, 92, 1.04, BOR, REZ, KEKR, 'hosszu', .03, t, szem='4a5a3a', fru=1); terr(k, 192, 78, 1.1, -.03); anyuka(k, 134, 108, .98, SAR, .02)
         k.f([(-8, 156), (60, 151), (150, 153), (272, 150), (272, 182), (-8, 182)], 'e8dcc8'); k.v([(-8, 156), (60, 151), (150, 153), (272, 150)], 'fbf4e4', 2)
         for x in range(4, W, 22): k.r(x, 154, 7, 18, 'c8606a')
         k.f([(106, 162), (112, 154), (134, 151), (158, 154), (164, 162), (134, 168)], 'fbf4e4'); k.f([(114, 158), (118, 148), (134, 144), (152, 148), (156, 158), (134, 162)], 'b8743c'); k.v([(118, 150), (134, 146), (151, 150)], 'e0a45c', 2)
@@ -105,7 +109,7 @@ def kep(n, t):
         k = Kep('b49a78'); [k.r(x, y, 3, 3, 'a88c6a') for x in range(6, W, 20) for y in range(8 + x // 20 % 2 * 9, 96, 18)]
         k.f([(-10, 98), (30, 88), (132, 86), (234, 88), (275, 98), (275, 180), (-10, 180)], '7a4a52'); k.v([(-8, 99), (30, 89), (132, 87), (234, 89), (272, 99)], '9c666a', 2)
         k.r(96, 14, 72, 38, '5a3e2c'); k.r(99, 17, 66, 32, 'c8b48c'); k.f([(99, 48), (118, 30), (136, 40), (152, 26), (164, 48)], '8a9a78')
-        anyuka(k, 54, 96, 1.04, KEKR, -.02); alak(k, 134, 98, 1.06, BOR, REZ, BORD, 'hosszu', 0, t, szem='4a5a3a', felulrol=True); terr(k, 212, 84, 1.12, .03)
+        anyuka(k, 54, 96, 1.04, KEKR, -.02); alak(k, 134, 98, 1.06, BOR, REZ, BORD, 'hosszu', 0, t, szem='4a5a3a', felulrol=True, fru=3); terr(k, 212, 84, 1.12, .03)
         k.f([(86, 160), (90, 146), (134, 141), (178, 146), (182, 160), (134, 168)], 'ece2d0'); k.f([(94, 158), (96, 140), (134, 135), (172, 140), (174, 158), (134, 163)], '8a5238'); k.f([(96, 140), (134, 134), (172, 140), (134, 146)], 'f0e0c8')
         # viaszszámok a tortán: 4 és 0
         for sz, e in (('7c1c2c', 1), ('d83c4c', 0)):
@@ -132,7 +136,7 @@ ki = ki.quantize(220, dither=0).convert('RGB'); ki.save('art/fejezet3/csaladi.pn
 # aki nézi, annak a tükörképe az üvegen: Bluem, Terrence
 W, H = 264, 172; tu = Image.new('RGBA', (W * 2, H))
 for i in (0, 1):
-    k = Kep('ff00ff'); alak(k, 150, 150, 2.6, BOR, REZ, ZOLD, 'hosszu') if i == 0 else alak(k, 118, 146, 2.7, TBOR, RASZ, FEK, 'raszta', szakall=RASZ)
+    k = Kep('ff00ff'); alak(k, 150, 150, 2.6, BOR, REZ, ZOLD, 'hosszu', fru=3) if i == 0 else alak(k, 118, 146, 2.7, TBOR, RASZ, FEK, 'raszta', szakall=RASZ)
     px = k.im.load(); fej = lambda x, y: px[x, y] in [h(c) for c in (BOR[1:] if i == 0 else TBOR[1:])]
     for x in range(W):
         for y in range(H):

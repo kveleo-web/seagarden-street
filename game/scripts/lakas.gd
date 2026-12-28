@@ -699,6 +699,12 @@ func _holmik(r: Rajz) -> void:
 
 # Käthe leveléből ami hozzá került (Beall.levele): a párnája alatt a levél; a polcon nagyi doboza; vagy bekeretezve az orgonaág.
 func _leveles(r: Rajz) -> void:
+	if Beall.noveny:      # amit Terrence anyukájától kapott
+		r.p(440, 171, 5, 5, Color("4c7490"))
+		r.p(439, 170, 7, 1, Color("94b8cc"))
+		r.p(443, 171, 2, 5, Color("34566e"))
+		for q in [[442, 166, 1, 4], [440, 167, 2, 1], [438, 168, 2, 1], [437, 169, 1, 3], [443, 166, 3, 1], [446, 167, 1, 3], [447, 169, 1, 2]]:
+			r.p(q[0], q[1], q[2], q[3], Color("8a6a34"))
 	match Beall.levele:
 		1:
 			r.p(303, 108, 6, 4, Color("b09a72"))

@@ -74,11 +74,11 @@ Object.assign(ALAK.bluem_ovis_ul, { ules: 18, comb: 12.5 });      // a samlin: g
 const NAPSZ = ['8a2a58', 'e0609a', 'ffb4d0'];
 ALAK.bluem_top = { ...ALAK.bluem_kamasz, csupa: 1, top: 1, cipzar: 0, vallpatt: 1, pattanas: 1, alja: 32, v: 10.2, c_: 10.6 };      // nyári top, csupasz, pattanásos váll
 ALAK.bluem_napsz = { ...ALAK.bluem_top, napszemuveg: NAPSZ };
-ALAK.bluem_felnott_napsz = { ...ALAK.bluem_felnott, napszemuveg: NAPSZ };
+ALAK.bluem_felnott_napsz = { ...ALAK.bluem_felnott, frufru: 3, napszemuveg: NAPSZ };
 ALAK.bluem_kamasz_ul = { ...ALAK.bluem_kamasz, ul: 1 };
 // évtizedekkel később, otthon (scripts/hazateres.gd): Bluem 30, 37 és 41 évesen, az idősödő szülők, nagyi járókerettel
-ALAK.bluem_30 = { ...ALAK.bluem_felnott, h: ['16121a', '1e1a22', '2a2630', '3e3a4a'], k: R('kruha', 0, 0, 1, 2) };
-ALAK.bluem_37 = { ...ALAK.bluem_felnott, h: ['2e1610', '4a2218', '6a3220', '8a4a2c'], k: R('lsky', 0, 1, 2, 3) };
+ALAK.bluem_30 = { ...ALAK.bluem_felnott, frufru: 4, h: ['16121a', '1e1a22', '2a2630', '3e3a4a'], k: R('kruha', 0, 0, 1, 2) };
+ALAK.bluem_37 = { ...ALAK.bluem_felnott, frufru: 2, h: ['2e1610', '4a2218', '6a3220', '8a4a2c'], k: R('lsky', 0, 1, 2, 3) };
 ALAK.bluem_felnott_ul = { ...ALAK.bluem_felnott, ul: 1 };
 for (const [n, m] of [['bluem_30', 'bluem_30'], ['bluem_37', 'bluem_37'], ['bluem_samli', 'bluem_felnott']]) ALAK[n + '_ul'] = { ...ALAK[m], ul: 1, ules: 19.5, terd: 5, comb: 16 };      // alacsony samli: a térd magasabban, mint a csípő
 ALAK.anyu_oreg_ul = { ...ALAK.anyu_ul, h: SZURKE, k: R('am', 0, 1, 2, 3), gorny: 4.5, mag: .95, has: 1.6, v: 12.4, d: 12 };
@@ -299,7 +299,13 @@ function kep(A, F) {
   // Bluem haja: a derekáig ér, a hátán fekszik, a vége lépésenként egy kicsit leng
   if (A.pattanas) for (const [x, y] of [[2.8, 3], [.4, 1.8], [1.4, 5.4]]) { const [X, Y] = fj([[x, y]])[0]; put(Math.round(X), Math.round(Y), 'bc5a48'); }
   if (fh === 'derekig') { const l = lib * 1.3; haj([[4.4, 9.4], [3.4, 12.4], [0, 13.6], [-4, 12.4], [-6.4, 8], [-7.4, 1], [-8.6, -8], [-9 + lib, -16], [-8 + l, -22.5], [-6.4 + l, -20.5], [-4.8 + l, -22], [-3.6 + lib, -14], [-2.8, -5], [-2.2, 2], [-1.2, 8], [2, 10]], Z[2]); haj([[-3.4, 12], [-6.6, 7], [-7.6, -1], [-9 + lib * .5, -11], [-8.4 + l, -21], [-7 + l, -20], [-6.4, -8], [-5, 5]], Z[1], Z); haj([[-3.6, 3], [-3, 0], [-3.6, -8], [-4.6 + lib, -17], [-5 + lib, -10], [-4.4, -2]], Z[3], Z); feny(); }
-  if (A.frufru) { haj([[1.2, 12.6], [4.6, 11.6], [5.5, 9.2], [5.3, 6.4], [4, 6.6], [2.8, 6.2], [1.6, 6.8], [.2, 8.6]], Z[2]); haj([[2.4, 11.4], [4.6, 10.4], [5, 8.8], [3.2, 9.2]], Z[3], Z); }      // egyenesre vágott frufru
+  if (A.frufru > 1) {      // 2013 óta mindig van frufruja, és mindig másképp áll rosszul (Virág, 2026-12-28)
+    const F = { 2: [[[.6, 12.8], [4, 11.8], [6.6, 11.4], [7.6, 9.8], [6.8, 8.6], [5.6, 9.4], [4.2, 9.6], [2.2, 8], [.6, 8.8]], [[1.2, 9.6], [2.6, 8.8], [3, 5.4], [1.8, 4.6], [.6, 6.4]]],      // szétvált: az egyik fele előreáll, a másik a fülére csúszott
+      3: [[[-.4, 13], [1.6, 13.4], [3.8, 14.2], [6.2, 13.4], [7.2, 11.6], [5.8, 12], [5.6, 10.4], [4.6, 8.6], [3.2, 9.4], [1, 9]], [[2, 12.6], [4, 13.4], [5.8, 12.8], [4, 11.8]]],      // forgója van, fölcsapódik
+      4: [[[.4, 12.8], [4.4, 11.8], [5.5, 10.6], [5.2, 9.2], [4.2, 9.9], [3.2, 8.9], [2.2, 9.8], [.8, 8.8]], [[2.2, 11.6], [4.4, 11], [4.8, 10.2], [3, 10.2]]],      // túl rövid, ferdén vágva
+      5: [[[.8, 12.6], [4.4, 11.6], [5.4, 9], [5.4, 5], [4.6, 3.8], [4, 6.6], [3.2, 4.6], [2.4, 7], [1.4, 5.2], [.4, 8.6]], [[2.4, 11.2], [4.2, 10.4], [4.5, 8.4], [3.2, 9]]] }[A.frufru];      // letapadt, tincsekben
+    haj(F[0], Z[2]); haj(F[1], A.frufru === 2 ? Z[1] : Z[3], Z);
+  } else if (A.frufru) { haj([[1.2, 12.6], [4.6, 11.6], [5.5, 9.2], [5.3, 6.4], [4, 6.6], [2.8, 6.2], [1.6, 6.8], [.2, 8.6]], Z[2]); haj([[2.4, 11.4], [4.6, 10.4], [5, 8.8], [3.2, 9.2]], Z[3], Z); }      // egyenesre vágott frufru
   // raszta: vastag, külön fonatok a fejtetőről a hátra, a végük lépésenként leng
   if (fh === 'raszta') { haj([[4.5, 9.2], [3.8, 12.4], [.4, 13.9], [-3.8, 12.8], [-6.2, 9], [-6.8, 4], [-2.6, 3], [-1.8, 8], [2, 10]], Z[1]);
     for (const [x0, x1, h0, c] of [[-6.6, -10.4, -11, 2], [-4.6, -7, -15, 3], [-2.6, -3.6, -12, 2]]) for (const h of [h0 * (A.fon || 1)]) haj([[x0 - .9, 9], [x0 + .9, 9], [x1 + 1.1 + lib, h + 3], [x1 + .5 + lib * 1.3, h], [x1 - .8 + lib * 1.3, h], [x1 - 1.1 + lib, h + 3]], Z[c]);
@@ -353,6 +359,7 @@ function kep(A, F) {
 for (const n of ['bluem_nyar', 'bluem_polo']) ALAK[n + '_ul'] = { ...ALAK[n + '_nagy'], ul: 1, gatya: ALAK[n + '_nagy'].k.slice(-3) };      // ülve a ruha a combon térdig fekszik
 // a padláson, a ferde tető alatt lehúzza a fejét, a szélénél már guggolva jár (scripts/haz.gd)
 // a robogós fiú: olyasmi, mint Terrence, csak világosabb (Virág, 2026-12-28); és a haverja. Mindketten nyeregben ülnek.
+ALAK.terianyu = { ...ALAK.neni, haj: 'goendor', h: ['8a5e2c', 'a8783c', 'd8ac5c', 'f4d68c'], k: ['6a2434', '923848', 'b85a62', 'd88880'], n: FARMER, c: R('osz', 0, 1, 2), v: 12.2, d: 11.6, c_: 13.4, alja: 28, gorny: 1.6, rogy: 0, lepes: .9, mag: .95, bo: .8, gomb: 0 };
 ALAK.robogos_ul = { haj: 'raszta', hosszu: 1, fon: .48, h: ['3a2a20', '5a4028', '80603a', 'a88450'], k: ['16151c', '24222c', '34323e', '4c4a58'], rov: 1, n: FARMER, c: ['8e9c98', 'd2d7cc', 'fffbe6'], v: 12.2, d: 10, c_: 10.6, alja: 33, ul: 1, mag: 1.02 };
 ALAK.haver_ul = { rov: 1, haj: 'sapka', h: BARNA, sap: R('osz', 0, 1, 2, 3), k: ['3a4a2c', '54663a', '76803e', '9a9c58'], n: ['2a2430', '3c3644', '504a58', '686070'], c: ['1c1a26', '34323e', '5a5060'], v: 12, d: 10.6, c_: 11.4, alja: 33, ul: 1 };
 for (const n of ['bluem_ovis', 'bluem_kamasz', 'bluem_30', 'bluem_37', 'bluem_felnott', 'terrence']) {
@@ -361,8 +368,10 @@ for (const n of ['bluem_ovis', 'bluem_kamasz', 'bluem_30', 'bluem_37', 'bluem_fe
   ALAK[n + '_g2'] = { ...ALAK[n], maszik: 0, lenyul: !kid, gugg: kid ? 5 : n == 'bluem_kamasz' ? 17 : 18, gorny: g + (kid ? 6 : n == 'bluem_kamasz' ? 14 : 17) };
 }
 const FULES = [['6e6a62', 'b8b2a4', 'ece6d6'], ['162658', '264692', '4a7cd8'], ['5a1a3a', 'a8386e', 'e07aa8'], ['8a5a18', 'd09a34', 'f6d06a'], ['3a2a66', '6a4ea8', 'a88ad8']];      // Bluem fejhallgatói
-FULES.forEach((f, i) => { ALAK['bluem_f' + i] = { ...ALAK.bluem_felnott, fules: f }; ALAK['bluem_f' + i + '_ul'] = { ...ALAK.bluem_felnott, ul: 1, fules: f }; });
+FULES.forEach((f, i) => { ALAK['bluem_f' + i] = { ...ALAK.bluem_felnott, frufru: 5, fules: f }; ALAK['bluem_f' + i + '_ul'] = { ...ALAK.bluem_felnott, frufru: 5, ul: 1, fules: f }; });
 ALAK.ul_f = { ...ALAK.ul, fules: FULES[1] };      // az étkezőben, amíg a dal szól
 for (const n in ALAK) { const a = ALAK[n]; a.all = !(a.orias || a.ul || a.dem || a.keret || a.gugg || a.maszik || n === 'anyu_nagy') ? 1 : 0; }
+ALAK.ul_f = { ...ALAK.ul, frufru: 5, fules: FULES[1] };      // a kantinban, fülessel
+for (const n in ALAK) if (!ALAK[n].frufru && /^(ul$|bluem_(felnott|samli|int))/.test(n)) ALAK[n].frufru = 3;      // a mai Bluem
 const ki = {}; for (const n in ALAK) if (!CSAK.length || CSAK.includes(n)) ki[n] = Array.from({ length: ALAK[n].orias ? 72 : ALAK[n].ul ? 3 : n === 'bluem_ovis' ? 34 : n === 'anyu_nagy' || ALAK[n].dem ? 28 : ALAK[n].all ? 27 : 24 }, (_, F) => { BOR = ALAK[n].bor || FEHERBOR; return kep(ALAK[n], F); });
 require('fs').writeFileSync(process.argv[2], JSON.stringify(ki));

@@ -58,4 +58,6 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 
 ## Terrence anyukája (Virág, 2026-12-28)
 
+Egy lakótelepi panel ötödikén laknak, a terasz tele az ő növényeivel; ajándékba is mindig növényt kér. Bluemet csak a parfümök és a kozmetikumok érdeklik, élőlényről nem tud gondoskodni: a kapott növény két hét múlva elpusztul.
+
 Rövid, hullámos, féloldalt elválasztott szőke haj, kicsit irodai „karen”. Fix elképzelései vannak arról, ki hány évesen milyen: 35 fölött mindenki hízik, a negyvenet el kell fogadni. Bluem ezért szereti: nem lehet elvárni tőle, hogy megválogassa a szavait, vagy kivárja a jobb fényt. Nem tartozik a mosolyogva marók közé. A családjukban mindenkinek szabályos a feje. Eddig csak a fotókon szerepel (`csaladi.gd`).

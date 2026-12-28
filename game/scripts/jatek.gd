@@ -159,7 +159,7 @@ func _indit() -> void:
 		allt = await _fejezet()
 	elif _menu.honnan == 3:
 		_ut = {"robogos": true} if _menu.jelenet == 8 else {}
-		allt = await _innentol(["level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "berlin", "haz"][_menu.jelenet])
+		allt = await _innentol(["level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "berlin", "haz", "panel"][_menu.jelenet])
 	else:
 		allt = await _innentol({2: "nemet", 4: "haz", 5: "hazateres", 6: "asztal", 7: "vonat", 8: "hivas", 9: "utca"}[_menu.honnan])
 	if not allt:
@@ -167,7 +167,7 @@ func _indit() -> void:
 	_vege()
 
 # A játék sorrendje. Minden állomásnál ment, onnan folytatható (Beall.allas_ki).
-const SORREND := ["auto", "flida", "ovi_kint", "ovi", "otthon", "jelen", "bolt", "lift", "nemet", "nyaralo", "haz", "level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "evek", "berlin", "vonat", "hazateres", "asztal", "hivas", "utca", "lepcsohaz", "lakas", "kor"]
+const SORREND := ["auto", "flida", "ovi_kint", "ovi", "otthon", "jelen", "bolt", "lift", "nemet", "nyaralo", "haz", "level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "evek", "berlin", "vonat", "hazateres", "asztal", "hivas", "utca", "lepcsohaz", "lakas", "panel", "kor"]
 # Bluem hány éves a jelenet elején és a végén. Ami nincs itt, az a jelen (42). Ahol nagyot ugrik az idő, a haja mutatja (hajido.gd).
 const KORA := {"auto": [4, 4], "flida": [4, 4], "ovi_kint": [4, 4], "ovi": [4, 4], "otthon": [4, 4], "nyaralo": [5, 42], "haz": [5, 18], "level": [42, 17], "vendeg": [9, 9], "gep": [10, 10], "tabor": [11, 11],
 	"szolo": [15, 17], "pc": [18, 18], "evek": [18, 26], "berlin": [24, 24], "vonat": [26, 26], "hazateres": [30, 41]}

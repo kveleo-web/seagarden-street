@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — A terasz a lakótelepen, két hét a polcon, és Bluem frufruja
+
+- **Mit (terasz):** új jelenet Bluem lakása után. Terrence szülei egy panel ötödik emeletén laknak, a teraszuk tele növénnyel. Felülről látni a játszós dombot gyerekekkel és kutyákkal, mögötte az óvodát, az iskolát, a rendelőt, a kisboltot és a mászókákat. A panelek oldala látszik, középen lépcsőházi ablaksorral, egyetlen nagy, rézsútos, szögletes színmezővel, nagy antennákkal. Bluem parfümöt visz, növényt kap.
+- **Mit (polc):** a növény tizennégy nap alatt elszárad Bluem krémjei és parfümjei között, amelyek naponta szaporodnak. A végén az anyuka telefonál. Az elszáradt növény ezután a lakásban, a krémes polcon marad.
+- **Mit (frufru):** 2013-tól, vagyis 29 éves korától minden felnőtt Bluemnek frufruja van, és mindig másképp áll rosszul: túl rövid és ferde, kettévált, fölcsapódott, a füles alatt letapadt. A családi fotókon is.
+- **Mit (családi fotók):** az állkapocsról lekerült a dudor. A fejforma rendes, csak az orr, a száj melletti árok és a szigorúránc erősödik föl.
+- **Miért:** Virág kérései. A település neve nem szerepel a játékban.
+- **Kitalált:** a terasz összes mondata, Pista a negyediken, a kis barna kutya, a telefonbeszélgetés, a kérdés, hogy „ennek olyan szaga van, mint az arckrémemnek”.
+- **Nyom:** `game/scripts/panel.gd`, `noveny.gd`, `lakas.gd` (`_leveles`), `tools/panel.py`, `tools/figurak.js` (`frufru` 1–5, `terianyu`), `tools/csaladi.py`; mentett: `Beall.noveny`; közvetlen link: `#panel`.
+- **Ellenőrzés:** 111 script betölt, a terasz magyarul és angolul végigjátszva, véletlen gombnyomásos próba a teraszon, a lakásban és a házban. A mondatoknak még nincs hangjuk; ember még nem játszotta végig.
+
 ## 2026-12-28 — Käthe levele: hová megy vele Bluem; a családi fotók átrajzolva
 
 - **Mit (a ház, 37 és 41 évesen):** miután elolvasta, a levél Bluem kezében marad. Nincs kérdés és nincs választólap: ha így megy ki a kapun, hazaviszi; ha visszamegy a dobozhoz, visszateszi; ha fölmegy anyuhoz, megmutatja.
