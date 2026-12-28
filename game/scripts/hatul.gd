@@ -33,7 +33,7 @@ var _radio: Radio
 var _kez_tex: Array = []   # [egész, megharapott]
 var _arny: Array = []      # a határőr: a pára mögött és rajta átderengve
 const ORFENT := 12.0       # a lap teteje az oldalablakban
-const ORKOZEP := 289.0     # a (tükrözött) lapon itt van a test közepe
+const ORKOZEP := 259.0     # a (tükrözött) lapon itt van a test közepe
 var _feny: Sprite2D
 
 func _ready() -> void:
@@ -79,8 +79,8 @@ func _oldalt() -> void:
 	for i in 2:
 		var ar := Sprite2D.new()
 		ar.texture = load("res://art/auto/szorny_kozel.png")
-		ar.hframes = 8
-		ar.vframes = 9
+		ar.hframes = 10
+		ar.vframes = 15
 		ar.centered = false
 		ar.flip_h = true
 		ar.position = Vector2(480, ORFENT)
@@ -118,15 +118,15 @@ func _oldalt() -> void:
 	_radio.hol = Vector2(240, 192)
 	_tarto.add_child(_radio)
 
-# a zseblámpa a párán: kerek, pöttyösen felbomló folt
+# a zseblámpa a párán: kerek, puha szélű folt
 func _fenyfolt() -> ImageTexture:
 	var im := Image.create(190, 190, false, Image.FORMAT_RGBA8)
 	for y in 190:
 		for x in 190:
 			var d := Vector2(x - 95, y - 95).length() / 95.0
 			var e := (1.0 - d) * 1.5
-			if e * 16.0 > Para.BAYER[(y % 4) * 4 + x % 4] + 0.5:
-				im.set_pixel(x, y, Color(1.0, 0.95, 0.76, 0.85 if d < 0.3 else 0.5))
+			if e > 0.0:
+				im.set_pixel(x, y, Color(1.0, 0.95, 0.76, minf(1.0, e) * lerpf(0.85, 0.5, smoothstep(0.15, 0.45, d))))
 	return ImageTexture.create_from_image(im)
 
 func _process(dt: float) -> void:
@@ -453,10 +453,10 @@ func _megallnak() -> void:
 	for a in _arny:
 		a.position.x = 706.0 - ORKOZEP
 		a.visible = true
-	await _or_jar(628.0, 90.0, 0, 173.0, -20.0, -14.0)      # csak a karma látszik
+	await _or_jar(628.0, 90.0, 173.0, -20.0, -14.0)      # csak a karma látszik
 	await var_(1.0)
 	_arny[0].set_meta("szorny", 1.0)
-	await _or_jar(240.0, 118.0, 0, 173.0, -12.0, -3.0)
+	await _or_jar(240.0, 118.0, 173.0, -12.0, -3.0)
 	await var_(0.8)
 	Beall.hang("ding", -26.0, 0.4)
 	# lassan indul, lassan ér véget; semmi sem ugrik
@@ -466,16 +466,28 @@ func _megallnak() -> void:
 		t = minf(1.0, t + minf(get_process_delta_time(), 0.05) / 3.4)
 		var e := smoothstep(0.0, 1.0, t)
 		for a in _arny:
-			a.frame = 16 + int(e * 39.0)
-		_arny[0].set_meta("szorny", 1.0 - e)
-	await var_(0.4)
-	Beall.hang("kattan", -12.0, 1.1)
-	# A sötét alak ugyanott, ugyanabban a tartásban világosodik ki, ahogy a lámpa rákerül; csak azután fordul szembe (Virág, 2026-12-27: „túl durva”).
+			a.frame = 48 + int(e * 101.0)
+		_arny[0].set_meta("szorny", 1.0 - 0.8 * e)
+	# Szemből álló őr lesz belőle: a körvonala folyamatosan alakul, vágás és fordulás nincs. Még sötét; a lámpa csak utána gyullad.
 	_anyagos()
 	var m0: ShaderMaterial = _arny[0].material
 	m0.set_shader_parameter("fedes", 1.0)
 	for a in _arny:
-		a.frame = 56
+		a.material.set_shader_parameter("alakok", load("res://art/auto/or_alak.png"))
+		a.material.set_shader_parameter("alak", 0.0)
+		a.frame = 0
+		a.texture = load("res://art/auto/or_szembol.png")
+		a.hframes = 1
+		a.vframes = 1
+		a.flip_h = false
+	var alakul := create_tween()
+	alakul.tween_method(func(v: float):
+		_arny[0].set_meta("szorny", 0.2 * (1.0 - v))
+		for a in _arny:
+			a.material.set_shader_parameter("alak", v), 0.0, 1.0, 1.5).set_trans(Tween.TRANS_SINE)
+	await alakul.finished
+	await var_(0.4)
+	Beall.hang("kattan", -12.0, 1.1)
 	create_tween().tween_method(func(v: float): m0.set_shader_parameter("fedes", v), 1.0, 0.0, 1.9).set_trans(Tween.TRANS_SINE)
 	_feny.position = Vector2(206, 172)
 	_feny.scale = Vector2(0.4, 0.4)
@@ -483,15 +495,21 @@ func _megallnak() -> void:
 	create_tween().tween_property(_feny, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_SINE)
 	await var_(2.2)
 	_feny_megy(Vector2(110, 134), 1.2)
-	await _atvalt(load("res://art/auto/hatar_or_kozel.png"), Vector2i.ONE, 0, false, Vector2(135, ORFENT + 29), 0.6)
-	await var_(1.2)
+	await var_(1.8)
 	_feny_megy(Vector2(338, 128), 1.4)
 	await var_(1.9)
 	Beall.hang("kattan", -14.0, 0.7)
 	_feny.visible = false
-	await _atvalt(load("res://art/auto/szorny_kozel.png"), Vector2i(8, 9), 56, true, Vector2(240.0 - ORKOZEP, ORFENT), 0.7)      # leoltja, és oldalt fordulva továbbmegy
-	await var_(0.6)
-	await _or_jar(-40.0, 84.0, 56, 192.0, -5.0, -22.0)
+	# leoltja, és hátralép a sötétbe; végig szemben marad
+	create_tween().tween_method(func(v: float): m0.set_shader_parameter("fedes", v), 0.0, 1.0, 0.5).set_trans(Tween.TRANS_SINE)
+	await var_(0.8)
+	var megy := create_tween().set_parallel()
+	megy.tween_method(func(v: float):
+		m0.set_shader_parameter("ero", v)
+		_arny[1].material.set_shader_parameter("ero", 0.55 * v), 1.0, 0.0, 1.8).set_trans(Tween.TRANS_SINE)
+	for i in 3:
+		Beall.hang("lepes", -8.0 - i * 6.0, 0.7)
+		await var_(0.6)
 	for a in _arny:
 		a.visible = false
 	_kez.visible = false
@@ -500,34 +518,6 @@ func _megallnak() -> void:
 	Beall.hatterhang("motor", -20.0)
 	Beall.hatterhang("eso", -16.0, true)
 	sugo("sug_para")
-
-# más képre vált: az új pöttyönként jön elő, a régi ugyanott, ugyanúgy tűnik el
-func _atvalt(kep: Texture2D, lap: Vector2i, kocka: int, tukor: bool, hely: Vector2, ido: float) -> void:
-	_anyagos()
-	var mind: Array = []
-	for a in _arny:
-		var regi := Sprite2D.new()
-		for n in ["texture", "hframes", "vframes", "frame", "flip_h", "centered", "position"]:
-			regi.set(n, a.get(n))
-		regi.material = a.material.duplicate()
-		regi.material.set_shader_parameter("para", a.material.get_shader_parameter("para"))
-		regi.material.set_shader_parameter("fogy", true)
-		a.add_sibling(regi)
-		a.frame = 0
-		a.texture = kep
-		a.hframes = lap.x
-		a.vframes = lap.y
-		a.frame = kocka
-		a.flip_h = tukor
-		a.position = hely
-		mind.append(regi)
-	var tw := create_tween()
-	tw.tween_method(func(v: float):
-		for n in _arny + mind:
-			n.material.set_shader_parameter("at", v), 0.0, 1.0, ido)
-	await tw.finished
-	for n in mind:
-		n.queue_free()
 
 func _anyagos() -> void:
 	if not _arny[0].material:
@@ -549,7 +539,7 @@ func _feny_megy(p: Vector2, t: float) -> void:
 
 # lépked: a képkockát a megtett út adja (kor: egy teljes lépéspár hossza), így a talpon lévő láb nem csúszna
 var _or_ut := 0.0
-func _or_jar(cel: float, seb: float, elso: int, kor: float, db0: float, db1: float) -> void:
+func _or_jar(cel: float, seb: float, kor: float, db0: float, db1: float) -> void:
 	var x0: float = _arny[0].position.x + ORKOZEP
 	var ut := 0.0
 	var teljes := absf(cel - x0)
@@ -559,13 +549,13 @@ func _or_jar(cel: float, seb: float, elso: int, kor: float, db0: float, db1: flo
 		var l := minf(teljes - ut, seb * minf(get_process_delta_time(), 0.05))
 		ut += l
 		_or_ut += l
-		var f := int(_or_ut / kor * 16.0) % 16
+		var f := int(_or_ut / kor * 48.0) % 48
 		for a in _arny:
-			a.frame = elso + f
-			a.position.x = roundf(x0 + signf(cel - x0) * ut) - ORKOZEP
-		if f / 8 != lab:
-			lab = f / 8
-			Beall.hang("lepes", lerpf(db0, db1, ut / teljes), 0.5 if elso == 0 else 0.7)
+			a.frame = f
+			a.position.x = x0 + signf(cel - x0) * ut - ORKOZEP
+		if f / 24 != lab:
+			lab = f / 24
+			Beall.hang("lepes", lerpf(db0, db1, ut / teljes), 0.5)
 
 # két lassú pislogás, a harmadikra csukva marad
 func _elalszik() -> void:

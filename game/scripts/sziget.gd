@@ -5,7 +5,6 @@ extends RefCounted
 
 var W := 208
 var H := 130
-const BAYER := [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 # napszakok: ég (alulról föl), felhő, víz, a fény iránya, a fény ereje
 const EG := [
 	{"eg": ["f2c09a", "e08a92", "a8668e", "5c4a80", "38386a"], "felho": ["b46a88", "f0a890", "ffe0b4"], "viz": ["2e3a62", "5c4a80", "b46a88"], "nap": Vector3(0.75, 0.28, 0.35), "korong": "fff4c4"},
@@ -106,12 +105,10 @@ func szamol(n: int, ms: float, vege_lepcso := 4) -> int:
 func _szin(l: Array, v: float, x: int, y: int) -> Color:
 	var u := clampf(v, 0.0, 0.999) * (l.size() - 1)
 	var i := int(u)
-	if (u - i) * 16.0 > BAYER[(y % 4) * 4 + x % 4] + 0.5:
-		i += 1
-	var h: String = l[i]
-	if not _sor.has(h):
-		_sor[h] = Color(h)
-	return _sor[h]
+	for h in [l[i], l[i + 1]]:
+		if not _sor.has(h):
+			_sor[h] = Color(h)
+	return (_sor[l[i]] as Color).lerp(_sor[l[i + 1]], roundf((u - i) * 4.0) / 4.0)
 
 func magassag(x: float, z: float) -> float:
 	var dx := x * 0.62 + _f.get_noise_2d(z * 0.6, x * 0.6) * 0.7
@@ -179,7 +176,7 @@ func _lat(o: Vector3, d: Vector3, px: int, py: int, mely: int) -> Color:
 		var viz_c := _szin(EG[eg].viz, 0.35 + a * 0.9, px, py)
 		# közelebb a víz saját színe, távolabb a tükörkép; sorokban, ahogy a hullám töri
 		var f := clampf(1.05 - absf(d.y) * 2.4, 0.15, 1.0) + a * 0.5
-		return tuk.lerp(viz_c, 0.3) if f * 16.0 > BAYER[(py % 4) * 4 + px % 4] else viz_c
+		return viz_c.lerp(tuk, 0.7 * clampf(f, 0.0, 1.0))
 	return _egbolt(d, px, py)
 
 func _fold(p: Vector3, px: int, py: int) -> Color:

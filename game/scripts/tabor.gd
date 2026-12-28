@@ -206,10 +206,10 @@ func _vaszon_rajz(r: Rajz) -> void:
 		r.p(VASZON.position.x, 32, VASZON.size.x, maxf(0.0, minf(h - 24.0, VASZON.size.y)), c)
 	if _szamol > 0:
 		var k := VASZON.get_center()
-		r.draw_circle(k, 46.0, Color("d8c596"))
-		r.draw_colored_polygon(_cikk(k, 46.0, clampf(_szamol_t / 0.62, 0.02, 1.0)), Color("b8a172"))
-		r.draw_arc(k, 46.0, 0, TAU, 40, Color("43362a"), 2.0)
-		r.draw_arc(k, 38.0, 0, TAU, 40, Color("43362a"), 1.0)
+		Kocka.kor(r, k, 46.0, Color("d8c596"))
+		Kocka.sokszog(r, _cikk(k, 46.0, clampf(_szamol_t / 0.62, 0.02, 1.0)), Color("b8a172"))
+		Kocka.iv(r, k, 46.0, Color("43362a"), 2.0)
+		Kocka.iv(r, k, 38.0, Color("43362a"), 1.0)
 		r.p(VASZON.position.x, k.y, VASZON.size.x, 1, Color("43362a"))
 		r.p(k.x, VASZON.position.y, 1, VASZON.size.y, Color("43362a"))
 		var sz := str(_szamol)
@@ -279,17 +279,17 @@ func _fenysugar(r: Rajz) -> void:
 	# két orsó
 	for o in [Vector2(419, 197), Vector2(451, 199)]:
 		var k: Vector2 = o + Vector2(0, le)
-		r.draw_circle(k, 9.0, Color("131624"))
-		r.draw_circle(k, 7.0, Color("30354c"))
+		Kocka.kor(r, k, 9.0, Color("131624"))
+		Kocka.kor(r, k, 7.0, Color("30354c"))
 		for i in 3:
-			r.draw_circle((k + Vector2.from_angle(_ido * 1.8 * _veti + i * TAU / 3.0) * 4.0).round(), 1.6, Color("0a0c15"))
+			Kocka.kor(r, (k + Vector2.from_angle(_ido * 1.8 * _veti + i * TAU / 3.0) * 4.0).round(), 1.6, Color("0a0c15"))
 		r.p(k.x, k.y, 1, 1, Color("7c8094"))
 	if _veti <= 0.0:
 		return
 	var a := 0.075 * _veti * (0.86 if int(_ido * 11.0) % 5 == 0 else 1.0)
 	var c := Color(1.0, 0.92, 0.72, a)
-	r.draw_colored_polygon(PackedVector2Array([LENCSE + Vector2(0, -3), VASZON.position, Vector2(VASZON.position.x, VASZON.end.y), LENCSE + Vector2(0, 3)]), c)
-	r.draw_colored_polygon(PackedVector2Array([LENCSE + Vector2(0, -3), VASZON.position, Vector2(VASZON.end.x, VASZON.position.y)]), Color(c, a * 0.6))
+	Kocka.sokszog(r, PackedVector2Array([LENCSE + Vector2(0, -3), VASZON.position, Vector2(VASZON.position.x, VASZON.end.y), LENCSE + Vector2(0, 3)]), c)
+	Kocka.sokszog(r, PackedVector2Array([LENCSE + Vector2(0, -3), VASZON.position, Vector2(VASZON.end.x, VASZON.position.y)]), Color(c, a * 0.6))
 	for i in 22:      # por a fényben
 		var u := fposmod(i * 0.137 + _ido * (0.008 + i % 4 * 0.003), 1.0)
 		var v := fposmod(i * 0.381 + sin(_ido * 0.3 + i) * 0.05, 1.0)

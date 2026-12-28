@@ -473,7 +473,7 @@ func _ui_rajz(r: Rajz) -> void:
 		if _este >= 1.0 and kamera:      # a kijelző fénye marad a babán
 			var p := kepernyo(_baba)
 			for q in [[34, 0.05], [24, 0.06], [15, 0.08]]:
-				r.draw_circle(p - Vector2(0, 10), q[0], Color(0.98, 0.72, 0.36, q[1]))
+				Kocka.kor(r, p - Vector2(0, 10), q[0], Color(0.98, 0.72, 0.36, q[1]))
 	if _kerdes < 0:
 		return
 	r.p(150, 26, 180, 66, Color("ece6da"))

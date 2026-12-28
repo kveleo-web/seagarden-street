@@ -22,13 +22,6 @@ uniform vec4 dark_color : source_color = vec4(0.051, 0.102, 0.118, 1.0);
 const vec2 SIZE = vec2(480.0, 270.0);
 const float FLAT_SPAN = 0.18;   // meddig marad egy folt lapos, mielőtt megkapja a részleteit
 
-float bayer4(vec2 p) {
-	int x = int(mod(p.x, 4.0));
-	int y = int(mod(p.y, 4.0));
-	int m[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
-	return (float(m[y * 4 + x]) + 0.5) / 16.0;
-}
-
 vec2 ripple(vec2 px, float amp) {
 	vec2 c = SIZE * 0.5;
 	float d = distance(px, c);
@@ -44,13 +37,12 @@ vec4 at(sampler2D t, vec2 px) {
 
 void fragment() {
 	vec2 px = floor(UV * SIZE);
-	float o = at(order_tex, px).r + (bayer4(px) - 0.5) * 0.04;
+	float o = at(order_tex, px).r;
 	float span = mode == 2 ? 0.3 : FLAT_SPAN;
 	float p = progress * (1.0 + span + 0.04);
 	if (mode == 3) {
 		vec4 a3 = at(tex_a, px);
 		vec4 b3 = at(tex_b, px);
-		float d = bayer4(px);
 		vec3 fog = mix(fog_a.rgb, fog_b.rgb, smoothstep(0.35, 0.65, progress));
 		float la = dot(a3.rgb, vec3(0.299, 0.587, 0.114));
 		float lb = dot(b3.rgb, vec3(0.299, 0.587, 0.114));
@@ -58,11 +50,9 @@ void fragment() {
 		float qi = smoothstep(0.58, 1.0, progress);
 		if (progress < 0.5) {
 			float f = clamp(qo * 1.6 - la * 0.6, 0.0, 1.0);
-			f = clamp(floor(f * 4.0 + d) / 4.0, 0.0, 1.0);
 			COLOR = vec4(mix(a3.rgb, fog, f), 1.0);
 		} else {
 			float f = 1.0 - clamp(qi * 1.6 - lb * 0.6, 0.0, 1.0);
-			f = clamp(floor(f * 4.0 + d) / 4.0, 0.0, 1.0);
 			COLOR = vec4(mix(b3.rgb, fog, f), 1.0);
 		}
 	} else {

@@ -87,8 +87,8 @@ func _viz_rajz() -> void:
 				# test, a végén farok
 				var fx := (x - 36.0) / 28.0
 				var bent := absf(y - 4.0) < 4.2 * sqrt(maxf(0.0, 1.0 - fx * fx)) if x > 8 else absf(y - 4.0) < 1.0 + (9 - x) * 0.42 + sin(_t * 1.6) * 0.6
-				if bent and (Para.BAYER[(y % 4) * 4 + x % 4] + 0.5) / 16.0 < ero * 0.95:
-					_viz.draw_rect(Rect2(roundf(hx) + x, 146 + y, 1, 1), Color(0.05, 0.14, 0.24, 0.72))
+				if bent:
+					_viz.draw_rect(Rect2(roundf(hx) + x, 146 + y, 1, 1), Color(0.05, 0.14, 0.24, 0.72 * ero))
 	for i in 26:
 		var fel := fposmod(_t * 0.35 + i * 0.381, 1.0)
 		var y := 142 + (i * 7) % 42

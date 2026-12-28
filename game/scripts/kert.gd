@@ -160,12 +160,10 @@ func _feny(r: Rajz) -> void:
 	if _nap <= 0.0:
 		return
 	Ragyogas.fenyfolt(r, Vector2(98, 178), 240, 150, Color(1.0, 0.84, 0.52, 0.42 * _nap))
-	for i in 5:      # ferde, pöttyös sugarak, a felhők közül
+	for i in 5:      # ferde sugarak, a felhők közül
 		for y in range(20, 204, 2):
 			var x := 6.0 + i * 30.0 + (y - 20) * 0.34
-			for q in range(0, 9 + i % 2 * 5, 2):
-				if (Para.BAYER[(y / 2 % 4) * 4 + (int(x) + q) / 2 % 4] + 0.5) / 16.0 < _nap * (0.2 + 0.1 * sin(_t * 0.7 + i)):
-					r.p(x + q, y, 2, 1, Color(1.0, 0.88, 0.62, 0.3))
+			r.p(x, y, 9 + i % 2 * 5, 2, Color(1.0, 0.88, 0.62, 0.3 * _nap * (0.2 + 0.1 * sin(_t * 0.7 + i))))
 
 func _var(r: Rajz) -> void:
 	for i in mini(Beall.homok, 3):      # amit reggel, befelé menet csinált

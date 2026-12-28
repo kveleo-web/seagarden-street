@@ -27,6 +27,10 @@ def lomb(cx, cy, rx, ry, c, n):
         s = (y - cy) / ry + (x - cx) / rx * .35 + r.uniform(-.35, .35)
         f = c[0] if s > .45 else c[1] if s > -.15 else c[2] if s > -.7 else c[3]
         for j in range(4): t(x - (3, 5, 4, 2)[j] + r.randrange(2), y + j, (5, 8, 7, 4)[j], 1, f)
+# a villanyvezeték a házak mögött fut: ami előtte áll (fa, tető), az takarja
+t(850, 60, 4, 126, '5a4a40'); t(840, 70, 24, 2, '5a4a40'); [t(842 + k * 9, 66, 2, 4, 'c8d0c8') for k in range(3)]      # villanyoszlop
+for k in range(3):
+    for i in range(300, 850): y = 66 + 26 * (1 - ((i - 575) / 275) ** 2) - (850 - i) * .02; i % 1 == 0 and k < 2 and t(i, y + k * 4, 1, 1, '5a4a48')
 # --- a ház: vakolat, két szint, cseréptető ---
 def ablak(x, y, w, h, meleg, virag=False):
     t(x - 3, y - 3, w + 6, h + 6, 'e8d8b8'); t(x - 3, y + h + 2, w + 6, 2, '9a7e66'); t(x, y, w, h, '3c4a5c'); t(x, y, w, h * .4, '7c98a8'); t(x + 2, y + 2, w * .3, h * .5, 'a8bcc0')
@@ -56,22 +60,20 @@ for i in range(262, 377): y = 124 + 5 * math.sin((i - 262) / 114 * math.pi); t(i
 for x, w, h, a, b in ((272, 20, 26, 'f0e8d8', 'd0c4b4'), (296, 13, 17, 'b85a50', '96443f'), (346, 22, 22, '8fb0b8', '6e909c')):
     y = 125 + 5 * math.sin((x + w / 2 - 262) / 114 * math.pi); [t(x + (j % 9 == 8), y + j, w, 1, a) for j in range(h)]; t(x + w - 5, y, 4, h, b); t(x + 2, y - 2, 2, 3, 'c8944c'); t(x + w - 4, y - 2, 2, 3, 'c8944c')
 # --- terméskő fal és diófa: idáig látni a kaputól ---
+# a fa a fal mögött áll: előbb a törzs és a lomb, aztán a fal, különben a törzs rálógna a kövekre (Virág, 2026-12-28)
+t(540, 92, 9, 40, '5a4636'); t(540, 92, 3, 40, '8a6a4a'); lomb(544, 62, 60, 44, ('2e4a30', '46683c', '64864a', '94ac5c'), 900)
 t(474, 126, 110, 74, '8e8478'); 
 for j in range(9):
     x = 474 - (j % 2) * 8
     while x < 584:
         w = r.randrange(11, 22); c = r.choice(['a09484', '94887a', 'b0a08a', '867a70']); t(max(474, x + 1), 127 + j * 8, min(w, 584 - x) - 2, 7, c); t(max(474, x + 1), 127 + j * 8, min(w, 584 - x) - 2, 1, 'c4b498'); x += w
 t(470, 122, 118, 5, 'b0785a'); t(470, 122, 118, 1, 'd09a70')
-t(540, 92, 9, 40, '5a4636'); t(540, 92, 3, 40, '8a6a4a'); lomb(544, 62, 60, 44, ('2e4a30', '46683c', '64864a', '94ac5c'), 900)
 # --- a szomszéd alacsony háza, amit a kaputól nem látni ---
 d(610, 96, 210, 90, 'a8b09c', 'c0c4a8', lambda i, j: .8 - (i - 610) / 300)
 for j in range(34): t(600 + (33 - j) * .5, 64 + j, 230 - (33 - j), 1, '6e4a40' if j % 6 < 4 else '543632')
 t(598, 97, 234, 3, '54402f'); t(610, 170, 210, 16, '7c7a70'); ablak(632, 118, 34, 30, 0); ablak(756, 118, 34, 30, 1, True)
 t(690, 112, 44, 74, '5a4636'); [t(692 + k * 7, 114, 6, 72, '7a5e44' if k % 2 else '866a4c') for k in range(6)]      # nagy fakapu
 t(584, 180, 296, 20, '6a7a44'); [t(r.randrange(584, 878), r.randrange(182, 198), 4, 1, r.choice(['8a9650', '54663c', 'a8a858'])) for _ in range(150)]
-t(850, 60, 4, 140, '5a4a40'); t(840, 70, 24, 2, '5a4a40'); [t(842 + k * 9, 66, 2, 4, 'c8d0c8') for k in range(3)]      # villanyoszlop
-for k in range(3):
-    for i in range(300, 850): y = 66 + 26 * (1 - ((i - 575) / 275) ** 2) - (850 - i) * .02; i % 1 == 0 and k < 2 and t(i, y + k * 4, 1, 1, '5a4a48')
 # --- járda, fű, út ---
 d(0, 198, W, 18, 'a89a8a', 'bcac96', lambda i, j: .6 + .2 * math.sin(i / 37)); t(0, 198, W, 1, '7e7268')
 for x in range(-6, W, 26): t(x + r.randrange(3), 199, 1, 17, '8e8274'); r.random() < .35 and t(x + 8, 206, 12, 1, '968a7a')

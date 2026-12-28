@@ -302,7 +302,7 @@ func _arnyak_rajz(r: Rajz) -> void:
 	for i in 2:
 		var x := (414.0 if i == 0 else 448.0) + roundf(sin(r.t * (0.5 + i * 0.2)) * 2.0)
 		var y := 104.0 + i * 5.0 + roundf(sin(r.t * 1.3 + i * 2.0))
-		r.draw_colored_polygon(PackedVector2Array([Vector2(x - 6, y), Vector2(x - 4, y - 8), Vector2(x + 4, y - 8), Vector2(x + 6, y), Vector2(x + 4, y + 7), Vector2(x + 9, y + 12), Vector2(x + 11, 150), Vector2(maxf(407.0, x - 12), 150), Vector2(maxf(407.0, x - 9), y + 12), Vector2(x - 4, y + 7)]), c)
+		Kocka.sokszog(r, PackedVector2Array([Vector2(x - 6, y), Vector2(x - 4, y - 8), Vector2(x + 4, y - 8), Vector2(x + 6, y), Vector2(x + 4, y + 7), Vector2(x + 9, y + 12), Vector2(x + 11, 150), Vector2(maxf(407.0, x - 12), 150), Vector2(maxf(407.0, x - 9), y + 12), Vector2(x - 4, y + 7)]), c)
 
 # --- hazafelé ---
 func _hazafele() -> void:

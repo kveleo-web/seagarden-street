@@ -115,7 +115,7 @@ func _rajz() -> void:
 		var u := Vector2(cos(_irany), sin(_irany))
 		var n := u.orthogonal()
 		for r in [[112.0, 20.0, 0.2], [92.0, 12.0, 0.24]]:
-			_elol.draw_colored_polygon(PackedVector2Array([k + n, k + u * r[0] + n * r[1], k + u * r[0] - n * r[1], k - n]), Color(1.0, 0.93, 0.7, r[2]))
+			Kocka.sokszog(_elol, PackedVector2Array([k + n, k + u * r[0] + n * r[1], k + u * r[0] - n * r[1], k - n]), Color(1.0, 0.93, 0.7, r[2]))
 		_elol.draw_rect(Rect2(k.round() - Vector2(1, 1), Vector2(3, 2)), Color("fff3cf"))
 	# lámpa: a pirosból zöld
 	if _zold:

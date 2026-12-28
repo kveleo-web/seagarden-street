@@ -532,7 +532,7 @@ func _kifesto_rajz() -> void:
 		c = _terek[_fut_ter].c
 	_ecset = _ecset.lerp(e, 0.35)
 	var v := _ecset.round()
-	draw_colored_polygon(PackedVector2Array([v, v + Vector2(10, 5), v + Vector2(7, 9)]), c)
-	draw_colored_polygon(PackedVector2Array([v + Vector2(10, 5), v + Vector2(17, 10), v + Vector2(13, 14), v + Vector2(7, 9)]), Color("b2b2bc"))
-	draw_colored_polygon(PackedVector2Array([v + Vector2(17, 10), v + Vector2(62, 47), v + Vector2(59, 50), v + Vector2(13, 14)]), Color("c23446"))
+	Kocka.sokszog(self, PackedVector2Array([v, v + Vector2(10, 5), v + Vector2(7, 9)]), c)
+	Kocka.sokszog(self, PackedVector2Array([v + Vector2(10, 5), v + Vector2(17, 10), v + Vector2(13, 14), v + Vector2(7, 9)]), Color("b2b2bc"))
+	Kocka.sokszog(self, PackedVector2Array([v + Vector2(17, 10), v + Vector2(62, 47), v + Vector2(59, 50), v + Vector2(13, 14)]), Color("c23446"))
 var _ecset := Vector2(300, 200)

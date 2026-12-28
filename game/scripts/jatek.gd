@@ -24,15 +24,14 @@ func _ready() -> void:
 	_sotet.color = Color(0.03, 0.03, 0.05)
 	_sotet.size = Vector2(480, 270)
 	_sotet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# Átmenet: a sötét nem egyszerre halványul, hanem pöttyönként nyílik ki középről, mint a szem (dither).
+	# Átmenet: a sötét nem egyszerre halványul, hanem középről nyílik ki, mint a szem.
 	var arny := Shader.new()
 	arny.code = """shader_type canvas_item;
-float bayer(ivec2 p) { int x = p.x ^ p.y; return float(((x & 1) << 5) | ((p.y & 1) << 4) | ((x & 2) << 2) | ((p.y & 2) << 1) | ((x & 4) >> 1) | ((p.y & 4) >> 2)) / 64.0; }
 void fragment() {
 	vec2 p = floor(UV * vec2(480.0, 270.0));
 	float t = length((p - vec2(240.0, 150.0)) / vec2(290.0, 205.0));
 	float k = COLOR.a * 1.75 - 0.75 + 0.75 * clamp(t, 0.0, 1.0);
-	COLOR.a = COLOR.a >= 0.999 ? 1.0 : step(bayer(ivec2(p)) + 0.008, k);
+	COLOR.a = COLOR.a >= 0.999 ? 1.0 : smoothstep(0.0, 1.0, k);
 }"""
 	var anyag := ShaderMaterial.new(); anyag.shader = arny
 	_sotet.material = anyag

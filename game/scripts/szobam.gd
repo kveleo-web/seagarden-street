@@ -429,7 +429,7 @@ func _elol_rajz(r: Rajz) -> void:
 func _feny_rajz(r: Rajz) -> void:
 	if _becsben or _lampa <= 0.0:
 		return
-	r.draw_colored_polygon(PackedVector2Array([Vector2(196, 107), Vector2(226, 107), Vector2(206, 135), Vector2(128, 135)]), Color(1.0, 0.86, 0.5, 0.2))
+	Kocka.sokszog(r, PackedVector2Array([Vector2(196, 107), Vector2(226, 107), Vector2(206, 135), Vector2(128, 135)]), Color(1.0, 0.86, 0.5, 0.2))
 	Dupla.rajz(r, _tex, Rect2(196, 34, 26, 73), Rect2(196, 34, 26, 73), Color(1, 1, 1, 0.0 if _paplan and _van_valaki() else 0.75))
 	if _lampa > 1.5:      # zseblámpa a paplan alatt
 		var f := 0.9 + 0.1 * sin(_t * 5.0)

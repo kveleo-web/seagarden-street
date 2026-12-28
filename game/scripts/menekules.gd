@@ -163,8 +163,8 @@ func _hab() -> void:
 		var r: float = 4.0 + s.v * 9.0
 		var x: float = fposmod(s.x + sin(_t * 0.8 + s.f) * 14.0, 480.0)
 		var y: float = 280.0 - fposmod(270.0 - s.y + _t * 26.0 * s.v, 300.0)
-		draw_circle(Vector2(x, y).round(), r, Color(0.77, 0.91, 0.86, 0.22 * _a))
-		draw_arc(Vector2(x, y).round(), r, 0, TAU, 20, Color(0.77, 0.91, 0.86, 0.8 * _a), 1.0)
+		Kocka.kor(self, Vector2(x, y).round(), r, Color(0.77, 0.91, 0.86, 0.22 * _a))
+		Kocka.iv(self, Vector2(x, y).round(), r, Color(0.77, 0.91, 0.86, 0.8 * _a), 1.0)
 		p(x - r * 0.45, y - r * 0.5, 3, 2, Color(1, 1, 1, 0.9))
 		p(x + r * 0.3, y + r * 0.4, 2, 1, Color(0.94, 0.6, 0.72, 0.8))
 
@@ -241,11 +241,11 @@ func _felho() -> void:      # a felhők fölött
 				fel.append((Vector2(x, y) + Vector2(q[0], q[1]) * m).round())
 			for q in [[28, 17], [58, 13], [90, 14], [136, 13], [118, 17], [86, 16], [58, 20]]:
 				al.append((Vector2(x, y) + Vector2(q[0], q[1]) * m).round())
-			draw_colored_polygon(fel, Color(c, _a))
-			draw_colored_polygon(al, Color(c.darkened(0.1), _a))
+			Kocka.sokszog(self, fel, Color(c, _a))
+			Kocka.sokszog(self, al, Color(c.darkened(0.1), _a))
 	var l := roundf(sin(_t * 0.9) * 2.0)      # a szárny
-	draw_colored_polygon(PackedVector2Array([Vector2(480, 214 + l), Vector2(250, 176 + l), Vector2(238, 160 + l), Vector2(246, 160 + l), Vector2(268, 176 + l), Vector2(480, 190 + l)]), Color(0.71, 0.75, 0.76, _a))
-	draw_colored_polygon(PackedVector2Array([Vector2(480, 214 + l), Vector2(250, 176 + l), Vector2(480, 204 + l)]), Color(0.54, 0.6, 0.62, _a))
+	Kocka.sokszog(self, PackedVector2Array([Vector2(480, 214 + l), Vector2(250, 176 + l), Vector2(238, 160 + l), Vector2(246, 160 + l), Vector2(268, 176 + l), Vector2(480, 190 + l)]), Color(0.71, 0.75, 0.76, _a))
+	Kocka.sokszog(self, PackedVector2Array([Vector2(480, 214 + l), Vector2(250, 176 + l), Vector2(480, 204 + l)]), Color(0.54, 0.6, 0.62, _a))
 	if fposmod(_t, 1.4) < 0.12:
 		p(238, 158 + l, 3, 3, Color("ff6a62"))
 
@@ -253,9 +253,9 @@ func _hold() -> void:
 	p(0, 0, 480, 270, Color(0.05, 0.06, 0.13, 0.66))
 	var k := Vector2(240, 330.0 - 200.0 * smoothstep(0.0, 4.0, _t)).round()
 	for r in [96, 84]:
-		draw_circle(k, r, Color(1.0, 0.96, 0.77, 0.08 * _a))
-	draw_circle(k, 72, Color(0.94, 0.93, 0.72, _a))
-	draw_circle(k + Vector2(-4, -4), 66, Color(1.0, 0.96, 0.8, _a))
+		Kocka.kor(self, k, r, Color(1.0, 0.96, 0.77, 0.08 * _a))
+	Kocka.kor(self, k, 72, Color(0.94, 0.93, 0.72, _a))
+	Kocka.kor(self, k + Vector2(-4, -4), 66, Color(1.0, 0.96, 0.8, _a))
 	for q in [[-28, -18, 13], [18, 10, 17], [-10, 30, 9], [30, -30, 7], [-40, 14, 6]]:
-		draw_circle(k + Vector2(q[0], q[1]), q[2], Color(0.85, 0.77, 0.59, 0.7 * _a))
-		draw_circle(k + Vector2(q[0] + 2, q[1] + 2), q[2] - 2, Color(0.9, 0.84, 0.66, 0.8 * _a))
+		Kocka.kor(self, k + Vector2(q[0], q[1]), q[2], Color(0.85, 0.77, 0.59, 0.7 * _a))
+		Kocka.kor(self, k + Vector2(q[0] + 2, q[1] + 2), q[2] - 2, Color(0.9, 0.84, 0.66, 0.8 * _a))

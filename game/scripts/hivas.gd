@@ -918,7 +918,7 @@ func _csempe_rajz(r: Rajz, i: int) -> void:
 	else:
 		r.p(h.position.x, h.position.y, 60, 36, Color("30354c"))
 		var c := h.position + Vector2(30, 13)
-		r.draw_circle(c, 9.0, [Color("7a2652"), Color("286e82"), Color("a85a1e")][i % 3])
+		Kocka.kor(r, c, 9.0, [Color("7a2652"), Color("286e82"), Color("a85a1e")][i % 3])
 		var b := Beall.t(nev).left(1)
 		Iras.rajzol(r, b, (c - Vector2(Iras.szeles(b) / 2.0, 4)).round(), Color("ece6d8"))
 	var s := Beall.t(nev)

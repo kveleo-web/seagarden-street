@@ -36,11 +36,11 @@ func beallit(k: Array, ny: Vector2, v: Array = []) -> void:
 	hova = ny
 
 func _szar(a: Vector2, b: Vector2, ra: float, rb: float, c: Color) -> void:
-	draw_circle(a.round(), ra, c)
-	draw_circle(b.round(), rb, c)
+	Kocka.kor(self, a.round(), ra, c)
+	Kocka.kor(self, b.round(), rb, c)
 	var n := (b - a).normalized().orthogonal()
 	if a.distance_to(b) > 2.0:
-		draw_colored_polygon(PackedVector2Array([a + n * ra, b + n * rb, b - n * rb, a - n * ra]), c)
+		Kocka.sokszog(self, PackedVector2Array([a + n * ra, b + n * rb, b - n * rb, a - n * ra]), c)
 
 func _draw() -> void:
 	for i in konyok.size():
@@ -52,7 +52,7 @@ func _draw() -> void:
 		var f := Vector2(-7, -4)
 		if i < vall.size():               # felkar: a vállból a könyök felé, egy ruhaujj
 			var v0: Vector2 = vall[i]
-			draw_colored_polygon(Geometry2D.convex_hull(PackedVector2Array([v0, cs, ko])), szin)
+			Kocka.sokszog(self, Geometry2D.convex_hull(PackedVector2Array([v0, cs, ko])), szin)
 			_szar(v0, cs, 19.0, RC, FENY if bal else KOZEP)
 			_szar(v0 + Vector2(4, 5), cs + Vector2(4, 5), 18.0, RC - 3.0, szin)
 		_szar(ko, cs, 26.0, RC, szin)

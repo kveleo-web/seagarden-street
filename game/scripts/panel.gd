@@ -319,7 +319,7 @@ func _domb(r: Rajz) -> void:
 		var k := s if i == 0 else sin(r.t * 1.7 + 1.0) * 0.4
 		var f := Vector2(286 + i * 10, 182)
 		var v := f + Vector2(roundf(k * 5.0), 12 - roundf(absf(k) * 2.0))
-		r.draw_line(f, v, Color("5a4a40"))
+		Kocka.vonal(r, f, v, Color("5a4a40"))
 		r.p(v.x - 1, v.y, 3, 1, Color("c23446"))
 		if i == 0:
 			r.p(v.x, v.y - 4, 2, 4, Color("e0a848"))

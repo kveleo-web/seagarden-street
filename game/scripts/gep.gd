@@ -368,7 +368,7 @@ func _tukorkep(r: Rajz, a: float) -> void:
 		var q := PackedVector2Array()
 		for i in range(0, p.size(), 2):
 			q.append(Vector2(232 + p[i], p[i + 1] + (l if p[i + 1] < 158 else 0.0)))
-		r.draw_colored_polygon(q, Color(c, a))
+		Kocka.sokszog(r, q, Color(c, a))
 	# közel ül: a válla a kép alján széles, a haja a vállára hull
 	v.call([-58, 160, -54, 144, -40, 134, -14, 126, 14, 126, 40, 134, 54, 144, 58, 160], Color("1d2a30"))
 	v.call([-26, 152, -27, 112, -24, 84, -15, 70, -4, 65, 6, 65, 17, 71, 25, 86, 27, 114, 24, 150, 16, 158, 10, 140, -11, 142, -17, 156], Color("3a3428"))

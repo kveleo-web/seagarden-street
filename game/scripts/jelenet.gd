@@ -471,7 +471,18 @@ func _leptet() -> void:
 
 func allj(f: AnimatedSprite2D) -> void:
 	f.speed_scale = float(f.get_meta("tempo", 1.0))
+	if f.animation == "nyul" and f.frame > 1 and f.is_inside_tree():
+		f.speed_scale = 1.8
+		f.play_backwards("nyul")
+		if not f.animation_finished.is_connected(_visszahuzta):
+			f.animation_finished.connect(_visszahuzta.bind(f), CONNECT_ONE_SHOT)
+		return
 	f.play("idle")
+
+func _visszahuzta(f: AnimatedSprite2D) -> void:
+	if is_instance_valid(f) and f.animation == "nyul" and f.frame == 0:
+		f.speed_scale = float(f.get_meta("tempo", 1.0))
+		f.play("idle")
 
 # A feje fölötti pont képernyő-koordinátában (kamerával is).
 var valasz_x := 14.0      # a választék bal széle
@@ -708,7 +719,7 @@ func _process(delta: float) -> void:
 	if kamera and kovet:
 		# menet közben kicsit előrenéz, arra, amerre Bluem tart
 		_kam_elore = move_toward(_kam_elore, 34.0 * signf(_v) if absf(_v) > 20.0 else 0.0, delta * (46.0 if _v != 0.0 else 18.0))
-		kamera.position = Vector2(round(kovet.position.x + _kam_elore), _kam_y)
+		kamera.position = Vector2(kovet.position.x + _kam_elore, _kam_y)
 	if jatekos == null or _foglalt:
 		_v = 0.0
 		return

@@ -3,10 +3,9 @@ extends RefCounted
 # Halk derengés és szirmok. A külföldiek jó szaga: néhány halvány, lassú szirom körülöttük (Virág, 2026-12-25).
 # A felnövő Bluem körül ugyanez fény: meleg, tágas, évről évre nagyobb.
 
-const BAYER := [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 static var _kepek := {}
 
-# pöttyösen elfogyó ovális, egyszer rajzoljuk meg
+# simán elfogyó ovális, egyszer rajzoljuk meg
 static func folt(w: int, h: int) -> Texture2D:
 	var k := Vector2i(w, h)
 	if not _kepek.has(k):
@@ -14,8 +13,7 @@ static func folt(w: int, h: int) -> Texture2D:
 		for y in h:
 			for x in w:
 				var d := Vector2((x + 0.5) / w * 2.0 - 1.0, (y + 0.5) / h * 2.0 - 1.0).length()
-				var e := clampf(1.0 - d, 0.0, 1.0) * 3.0
-				var fok := floorf(e + (BAYER[(y % 4) * 4 + x % 4] + 0.5) / 16.0) / 3.0
+				var fok := clampf(1.0 - d, 0.0, 1.0)
 				if fok > 0.0:
 					im.set_pixel(x, y, Color(1, 1, 1, fok))
 		_kepek[k] = ImageTexture.create_from_image(im)

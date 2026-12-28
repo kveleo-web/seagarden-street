@@ -81,7 +81,7 @@ func _process(delta: float) -> void:
 		_kiirt = k
 		sugo(k)
 
-# a gyárkémények füstje: lassan, pöttyösen szétterülve húz a házak fölött
+# a gyárkémények füstje: lassan szétterülve húz a házak fölött
 func _fust_rajz() -> void:
 	for k in [[84, 48, 0.0], [99, 56, 2.0], [61, 64, 4.0]]:
 		for y in range(k[1], -1, -1):
@@ -90,8 +90,7 @@ func _fust_rajz() -> void:
 			var w := 1.5 + h * 0.13
 			for i in range(int(-w), int(w) + 1):
 				var px := int(roundf(x)) + i
-				if (Para.BAYER[(y % 4) * 4 + posmod(px, 4)] + 0.5) / 16.0 < (1.05 - h / 75.0) * (1.0 - absf(i) / (w + 1.5)):
-					_fust.draw_rect(Rect2(px, y, 1, 1), Color(0.47, 0.4, 0.5) if i < 0 else Color(0.37, 0.31, 0.42))
+				_fust.draw_rect(Rect2(px, y, 1, 1), Color(Color(0.47, 0.4, 0.5) if i < 0 else Color(0.37, 0.31, 0.42), clampf((1.05 - h / 75.0) * (1.0 - absf(i) / (w + 1.5)), 0.0, 1.0)))
 
 # --- a rakétás mászóka ---
 # A képkockát a megtett magasság adja (tools/figurak.js, maszo): a kéz és a láb a fokon marad, amíg a teste emelkedik.

@@ -425,9 +425,9 @@ func _r_terkep(h: Dictionary) -> void:
 	p(cel.x, cel.y - 7, 1, 1, VIL)
 	var itt := o + (_uton(LE, h.get("leu", 0.0)) if h.le else _uton(UT, h.u))
 	if h.jel > 0:
-		draw_circle(itt.round(), 6.0 + 2.0 * sin(_t * 3.0), Color(0.18, 0.34, 0.6, 0.25))
-	draw_circle(itt.round(), 4, VIL)
-	draw_circle(itt.round(), 3, Color("2f5677") if h.jel > 0 else Color("8a989e"))
+		Kocka.kor(self, itt.round(), 6.0 + 2.0 * sin(_t * 3.0), Color(0.18, 0.34, 0.6, 0.25))
+	Kocka.kor(self, itt.round(), 4, VIL)
+	Kocka.kor(self, itt.round(), 3, Color("2f5677") if h.jel > 0 else Color("8a989e"))
 	p(o.x, k.end.y - 32, k.size.x, 32, Color("2b2d41"))
 	ir("Seagarden Street", o.x + 5, k.end.y - 30, VIL)
 	ir(Beall.t("tf_ujra" if h.le else "tf_keres" if h.jel == 0 else h.ido), o.x + 5, k.end.y - 16, Color("f6b85a"))
@@ -438,8 +438,8 @@ func _r_hiv(_h: Dictionary) -> void:
 	# anyu képe: egy virágos bögre, azt tette be
 	var c := k.position + Vector2(60, 74)
 	var ring := 0.0 if _hiv.get("ki", "") != "csorog" else fposmod(_t * 1.2, 1.0)
-	draw_circle(c, 30 + ring * 8.0, Color(0.38, 0.63, 0.32, 0.25))
-	draw_circle(c, 27, Color("aec6c0"))
+	Kocka.kor(self, c, 30 + ring * 8.0, Color(0.38, 0.63, 0.32, 0.25))
+	Kocka.kor(self, c, 27, Color("aec6c0"))
 	p(c.x - 11, c.y - 12, 20, 24, VIL)
 	p(c.x + 6, c.y - 12, 3, 24, Color("bcb3a8"))
 	p(c.x + 9, c.y - 7, 6, 2, VIL); p(c.x + 13, c.y - 7, 2, 12, VIL); p(c.x + 9, c.y + 4, 6, 2, VIL)

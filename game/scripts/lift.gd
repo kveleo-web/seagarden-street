@@ -183,8 +183,8 @@ func _apro() -> void:
 			for y in range(48, 108):
 				for x in range(166, 314, 2):
 					var d := Vector2((x - 206) / 40.0, (y - 78) / 28.0).length()
-					if (Para.BAYER[(y % 4) * 4 + (x / 2) % 4] + 0.5) / 16.0 < _para * (1.15 - d) and not (absf(y - 78 - sin(x * 0.12) * 9.0) < 2.0 and _para < 0.9):
-						r.p(x, y, 2, 1, Color(0.8, 0.88, 0.86, 0.6)))
+					if _para * (1.15 - d) > 0.0 and not (absf(y - 78 - sin(x * 0.12) * 9.0) < 2.0 and _para < 0.9):
+						r.p(x, y, 2, 1, Color(0.8, 0.88, 0.86, 0.6 * minf(1.0, _para * (1.15 - d)))))
 
 var _kozel: Node2D
 var _gozol := 0.0      # a közelképen a gőz: beszippantáskor felerősödik, és Bluem felé jön
@@ -196,11 +196,9 @@ func _kozel_goz(n: Node2D) -> void:
 		var w := (10.0 + f * 34.0) * (1.0 + _gozol)
 		for q in 14:
 			var h := w * sin((q + 0.5) / 14.0 * PI)
-			for px in range(int(-h / 2.0), int(h / 2.0)):
-				var ax := int(x) + px + int(sin(q * 0.6 + _t) * 3.0)
-				var ay := int(y) + q * 2
-				if (Para.BAYER[(ay % 4) * 4 + posmod(ax, 4)] + 0.5) / 16.0 < (0.34 + 0.3 * _gozol) * sin(f * PI):
-					n.draw_rect(Rect2(ax, ay, 1, 1), Color(1, 0.97, 0.88, 0.55))
+			for k in 3:      # egymásba tolt, halvány sávok: puha szélű gőz
+				var hk := roundf(h * (1.0 - k * 0.28))
+				n.draw_rect(Rect2(roundf(x + sin(q * 0.6 + _t) * 3.0 - hk / 2.0), roundf(y) + q * 2, hk, 2), Color(1, 0.97, 0.88, 0.085 * (1.0 + _gozol) * sin(f * PI)))
 
 # A lift csendje (Virág, 2026-12-27): dzseki, táska, papírzacskó, sóhaj, belépőkártyán doboló ujjak. Mindig látszik is, kitől jön.
 var _dob := 0.0

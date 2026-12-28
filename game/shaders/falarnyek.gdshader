@@ -1,5 +1,5 @@
 shader_type canvas_item;
-// A falra vetülő árnyék: a figura sziluettje, nagyítva is egypixeles, sima széllel, lefelé és kifelé pöttyösen fogyva.
+// A falra vetülő árnyék: a figura sziluettje, nagyítva is egypixeles, sima széllel, lefelé és kifelé egyenletesen halványulva.
 // Egy-egy bántó mondatnál szarva nő és megnyúlnak az ujjai (demon 0..1), aztán visszahúzódik. A figura maga nem változik.
 uniform float ero : hint_range(0.0, 1.0) = 0.8;
 uniform float suru = 1.02;                   // fent ennyire tömör
@@ -12,7 +12,6 @@ uniform vec2 fej = vec2(48.0, 6.0);          // a fejtető a textúrán, képpon
 uniform vec2 kez = vec2(-99.0, 0.0);         // a kéz ugyanott
 uniform float meret = 1.0;                   // a figura mérete: 1 = 64 képpontos cella
 varying vec2 hol;
-const float B4[16] = float[](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
 const float FENT = 28.0;                     // ennyi hely kell a szarvnak a cella fölött
 
 void vertex() {
@@ -62,8 +61,6 @@ void fragment() {
 	}
 	bool bent = a > 0.5;
 	if (!bent && DEMON > 0.02) bent = szarv(px) || ujj(px);
-	ivec2 p = ivec2(floor(hol));
-	float k = (B4[(p.y & 3) * 4 + (p.x & 3)] + 0.5) / 16.0;
 	float er = suru * (1.0 - smoothstep(fogy.x, fogy.y, hol.y) * 0.8);
-	COLOR = vec4(szin.rgb, (bent && k < er) ? ero : 0.0);
+	COLOR = vec4(szin.rgb, bent ? ero * clamp(er, 0.0, 1.0) : 0.0);
 }

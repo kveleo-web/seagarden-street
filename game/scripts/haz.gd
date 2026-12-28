@@ -740,12 +740,12 @@ func _antenna_kozel(r: Rajz, a: float, h: Color, s: Color) -> void:
 	r.f(152.5, 19, 0.5, 41, Color("33353e"))
 	for y in [21.0, 30.0]:
 		var w: float = (22.0 if y > 25.0 else 17.0) * cos(a)
-		r.draw_line(Vector2(152 - w, y), Vector2(152 + w, y), h, 0.5)
-		r.draw_line(Vector2(152 - w, y + 0.5), Vector2(152 + w, y + 0.5), s, 0.5)
+		Kocka.vonal(r, Vector2(152 - w, y), Vector2(152 + w, y), h, 0.5)
+		Kocka.vonal(r, Vector2(152 - w, y + 0.5), Vector2(152 + w, y + 0.5), s, 0.5)
 		for k in 7:
 			var x: float = 152.0 + (k - 3) * w / 3.0
 			var e := Vector2((4.0 + absf(k - 3.0)) * sin(a), 2 + absf(sin(a)) * 1.5)
-			r.draw_line(Vector2(x, y) - e, Vector2(x, y) + e, h if k % 2 else s, 0.5)
+			Kocka.vonal(r, Vector2(x, y) - e, Vector2(x, y) + e, h if k % 2 else s, 0.5)
 			r.f(x - 0.5, y - 0.5, 1.5, 1.5, s)
 		r.f(150, y - 1, 4, 3, s)
 		r.f(150, y - 1, 4, 0.5, h)
@@ -764,11 +764,11 @@ func _hatul_rajz(r: Rajz) -> void:
 		_antenna_kozel(r, a, h, s)
 	for y in ([] if Dupla.be else [21.0, 30.0]):
 		var w: float = (22.0 if y > 25.0 else 17.0) * cos(a)
-		r.draw_line(Vector2(152 - w, y), Vector2(152 + w, y), h, 1.0)
+		Kocka.vonal(r, Vector2(152 - w, y), Vector2(152 + w, y), h, 1.0)
 		for k in 7:
 			var x: float = 152.0 + (k - 3) * w / 3.0
 			var e: float = (4.0 + absf(k - 3.0)) * sin(a)
-			r.draw_line(Vector2(x - e, y - 2 - absf(sin(a)) * 1.5), Vector2(x + e, y + 2 + absf(sin(a)) * 1.5), h if k % 2 else s, 1.0)
+			Kocka.vonal(r, Vector2(x - e, y - 2 - absf(sin(a)) * 1.5), Vector2(x + e, y + 2 + absf(sin(a)) * 1.5), h if k % 2 else s, 1.0)
 		r.p(150, y - 1, 4, 3, s)
 	if _ures:
 		return

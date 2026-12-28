@@ -77,7 +77,7 @@ func _draw() -> void:
 		draw_texture_rect_region(KEP, Rect2(P, M), Rect2(M.x * (k + 1), y, M.x, M.y), Color(1, 1, 1, _be * a))
 	draw_texture_rect_region(TUKOR, Rect2(P, M), Rect2(M.x if terrence else 0.0, 0, M.x, M.y), Color(0.84, 0.92, 1.0, 0.2 * _be))
 	for i in 3:      # az üveg csillogása
-		draw_colored_polygon(PackedVector2Array([P + Vector2(200 + i * 14, 0), P + Vector2(206 + i * 14, 0), P + Vector2(150 + i * 14, 56), P + Vector2(144 + i * 14, 56)]), Color(1, 1, 1, 0.05 * _be))
+		Kocka.sokszog(self, PackedVector2Array([P + Vector2(200 + i * 14, 0), P + Vector2(206 + i * 14, 0), P + Vector2(150 + i * 14, 56), P + Vector2(144 + i * 14, 56)]), Color(1, 1, 1, 0.05 * _be))
 	if not terrence and kepek.size() > 1:      # amit akkor az anyukája mondott; ha Terrence nézi, ez nincs ott
 		var sz := Beall.t("cs_m%d" % kepek[_i])
 		Iras.rajzol(self, sz, Vector2(240 - Iras.szeles(sz) / 2, 234), Color(0.94, 0.9, 0.82, clampf((_t - 0.9) * 3.0, 0.0, 1.0)), 1, Color(0.05, 0.04, 0.06, clampf((_t - 0.9) * 3.0, 0.0, 1.0)))

@@ -116,8 +116,8 @@ ALAK.nagyi_keret = { ...ALAK.nagyi_nyar, rov: 0, k: R('bkabat', 0, 1, 2, 3), n: 
 for (const n of ['kollega', 'kollega_de', 'elado', 'vevo_a', 'vevo_b', 'ovono', 'neni', 'bluem_felnott']) ALAK[n + '_kozel'] = { ...ALAK[n], kozel: 1 };
 
 function kep(A, F) {
-  const VALT = A.orias ? 40 : 12, el = A.orias && F >= 16 + VALT; if (el) { F -= 16 + VALT; A = { ...ALAK.or, k: R('orz', 0, 0, 1, 2), orias: 1 }; }      // 56-71: már őrként sétál tovább, színesben
-  const D = A.dem && !el ? (F < 16 ? 1 : 1 - (F - 16) / (VALT - 1)) : 0;
+  const VALT = A.orias ? 40 : 12;
+  const D = A.dem ? (F < 16 ? 1 : 1 - (F - 16) / (VALT - 1)) : 0;
   if (D) A = { ...A, v: A.v + 3 * D, d: A.d - 1.5 * D, has: A.has * (1 - D), gorny: 17 * D, alja: A.alja - 22 * D, bo: 1.6 * D, t: A.t - .34 * D, rogy: 4 * D };
   const O = A.orias, kid = A.kid, s = O ? mix(4, 3.6, D) : A.dem ? mix(2 / 3, 1.36, D) : A.kozel ? 1.6 : A.lep || (A.nagy ? 1 : DUPLA ? 4 / 3 : 2 / 3), W = O ? 400 : DUPLA && !A.nagy ? (kid ? 96 : 128) : A.dem || A.kozel ? 160 : A.nagy ? 96 : kid ? 48 : 64, TALP = O ? 384 : DUPLA && !A.nagy ? (kid ? 91 : 121) : A.dem || A.kozel ? 150 : A.nagy ? 90 : kid ? 45 : 60, CX = O ? 110 : W / 2 - .5, M = A.mag || 1, th = A.t || 1;
   const px = new Map(), walk = F < 16 && !A.ul, p = F / 16, kis = s < 1;
@@ -374,5 +374,5 @@ ALAK.ul_f = { ...ALAK.ul, fules: FULES[1] };      // az étkezőben, amíg a dal
 for (const n in ALAK) { const a = ALAK[n]; a.all = !(a.orias || a.ul || a.dem || a.keret || a.gugg || a.maszik || n === 'anyu_nagy') ? 1 : 0; }
 ALAK.ul_f = { ...ALAK.ul, frufru: 5, fules: FULES[1] };      // a kantinban, fülessel
 for (const n in ALAK) if (!ALAK[n].frufru && /^(ul$|bluem_(felnott|samli|int))/.test(n)) ALAK[n].frufru = 3;      // a mai Bluem
-const ki = {}; for (const n in ALAK) if (!CSAK.length || CSAK.includes(n)) ki[n] = Array.from({ length: ALAK[n].orias ? 72 : ALAK[n].ul ? 3 : n === 'bluem_ovis' ? 34 : n === 'anyu_nagy' || ALAK[n].dem ? 28 : ALAK[n].all ? 27 : 24 }, (_, F) => { BOR = ALAK[n].bor || FEHERBOR; return kep(ALAK[n], F); });
+const ki = {}; for (const n in ALAK) if (!CSAK.length || CSAK.includes(n)) ki[n] = Array.from({ length: ALAK[n].orias ? 150 : ALAK[n].ul ? 3 : n === 'bluem_ovis' ? 34 : n === 'anyu_nagy' || ALAK[n].dem ? 28 : ALAK[n].all ? 27 : 24 }, (_, F) => { BOR = ALAK[n].bor || FEHERBOR; return kep(ALAK[n], ALAK[n].orias ? F / 3 : F); });      // az óriás háromszor annyi képkockából: 0-47 séta, 48-149 összehúzódik
 require('fs').writeFileSync(process.argv[2], JSON.stringify(ki));

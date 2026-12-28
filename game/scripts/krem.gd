@@ -70,8 +70,8 @@ func _folt(p: Vector2, r: float, suru: float) -> void:
 			var v := Vector2i(x, y)
 			if not _bor.has(v) or Vector2(x, y).distance_to(p) > r:
 				continue
-			if suru * 16.0 > Para.BAYER[(y % 4) * 4 + x % 4] + 0.5 and _kep.get_pixel(x, y).a == 0.0:
-				_kep.set_pixel(x, y, KREM if y < p.y + r * 0.35 else KREM_SOT)
+			if suru > 0.03 and _kep.get_pixel(x, y).a == 0.0:
+				_kep.set_pixel(x, y, Color(KREM if y < p.y + r * 0.35 else KREM_SOT, clampf(0.3 + suru * 0.7, 0.0, 1.0)))
 				_van.append(v)
 
 func _huz(a: Vector2, b: Vector2) -> void:
@@ -109,11 +109,15 @@ func _process(dt: float) -> void:
 	_kent = move_toward(_kent, 0.0, dt * 3.0)
 	_hang.volume_db = linear_to_db(0.0001 + _kent * (0.15 + 1.0 * _tart) * _a)
 	# beszívódik
-	for i in int(ceilf(_van.size() * dt * 0.28)):
+	for i in int(ceilf(_van.size() * dt * 1.1)):
 		if _van.is_empty():
 			break
 		var q := randi() % _van.size()
 		if not _telt and Vector2(_van[q]).distance_to(Vector2(152, 127)) < 11.0:      # a pötty megmarad, amíg van mit elkenni
+			continue
+		var el := _kep.get_pixelv(_van[q])      # beszívódik: halványul, nem pöttyönként tűnik el
+		if el.a > 0.26:
+			_kep.set_pixelv(_van[q], Color(el, el.a - 0.25))
 			continue
 		_kep.set_pixelv(_van[q], Color(0, 0, 0, 0))
 		_van[q] = _van[-1]

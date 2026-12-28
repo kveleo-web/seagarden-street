@@ -5,7 +5,6 @@ extends Node2D
 
 const UVEG := [Vector2(34, 193), Vector2(91, 58), Vector2(107, 41), Vector2(140, 32), Vector2(429, 32), Vector2(439, 193)]
 const SZIN := Color(0.36, 0.44, 0.56)
-const BAYER := [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 
 var aktiv := false
 var rajzolt := 0.0        # az eddig húzott vonal hossza
@@ -28,8 +27,7 @@ func _ready() -> void:
 			if Geometry2D.is_point_in_polygon(Vector2(x, y), pol):
 				# a szélek felé sűrűbb a pára
 				var d := Vector2((x - 240) / 230.0, (y - 112) / 100.0).length()
-				var suru: bool = d * 0.9 > (BAYER[(y % 4) * 4 + x % 4] + 0.5) / 16.0
-				_kep.set_pixel(x, y, Color(SZIN, 0.9 if suru else 0.8))
+				_kep.set_pixel(x, y, Color(SZIN, 0.8 + 0.1 * clampf(d * 0.9, 0.0, 1.0)))
 	_tex = ImageTexture.create_from_image(_kep)
 
 func _torol(p: Vector2, r: float) -> void:

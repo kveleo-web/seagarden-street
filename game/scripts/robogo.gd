@@ -106,7 +106,7 @@ func _kutya_rajz(r: Rajz) -> void:
 	var k := 9 + int(_kx / 7.0) % 4 if _kv > 0.0 else (13 if _kall > 9.0 else 7 + int(r.t * 2.2) % 2)
 	var y := bluem.position.y + 2.0
 	r.p(_kx - 12, y - 1, 24, 2, Color(0.2, 0.18, 0.26, 0.4))
-	r.draw_set_transform(Vector2(roundf(_kx), roundf(y)), 0.0, Vector2(-1 if _kbal else 1, 1))
+	r.draw_set_transform(Vector2(_kx, y), 0.0, Vector2(-1 if _kbal else 1, 1))
 	r.draw_texture_rect_region(ALLAT, Rect2(-16, -23, 32, 24), Rect2(k * 32, 0, 32, 24))
 	r.draw_set_transform(Vector2.ZERO)
 	var kez := bluem.position + Vector2(-8 if bluem.flip_h else 8, -23)
@@ -194,7 +194,7 @@ func _elhuznak() -> void:      # vissza egyikük sem néz
 
 # --- az első séta: egyszer szól oda neki ---
 func _elso() -> void:
-	iranyit(bluem, 16, 800, 42)
+	iranyit(bluem, 16, 596, 42)
 	sugo("sug_seta")
 	_hivta = true
 	mond(bluem, "rb_b1", {"auto": 0.9})
@@ -225,25 +225,25 @@ func _masodik() -> void:
 	_aura = 0.45
 	_auracel = 0.6
 	setal(anyu, 316, 24)
-	iranyit(bluem, 16, 800, 42)
+	iranyit(bluem, 16, 596, 42)
 	sugo("sug_seta")
 	for q in [[400.0, Vector2(400, 240)], [330.0, Vector2(330, 230)]]:
 		hely(q[0] - 15, q[0] + 15, _jelet, false, true, q[1])
 		helyek[-1].fo = true
 	await get_tree().create_timer(3.0, false).timeout
 	_dudal(-31.0, 0.96)      # valahol messze: „majd dudálok”
-	await _varj(func(): return _jelek >= 2 or bluem.position.x > 600.0, 16.0)
+	await _varj(func(): return _jelek >= 2 or bluem.position.x > 580.0, 16.0)
 	await var_(0.8)
 	_auracel = 1.0
 	_dudal(-22.0)
 	_jon()
-	while _fiu.position.x < bluem.position.x - 70.0:
+	while _v_fiu > 0.0 and _fiu.position.x < bluem.position.x - 70.0:
 		await get_tree().process_frame
 	if jatekos and not _foglalt:
 		allj(bluem)
 	_foglalt = true
 	bluem.flip_h = true
-	while _fiu.position.x < bluem.position.x + 4.0:
+	while _v_fiu > 0.0 and _fiu.position.x < bluem.position.x + 4.0:
 		await get_tree().process_frame
 	bluem.flip_h = false      # utánafordul
 	while _v_fiu > 0.0:

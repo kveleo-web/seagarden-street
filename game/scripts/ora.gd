@@ -432,7 +432,7 @@ func _teto(i: int) -> float:
 func _hatul(r: Rajz) -> void:
 	# a falióra másodpercmutatója a zenével jár; ha senki nem figyel, megáll
 	var s := floorf(_ora * 2.0) / 2.0 * TAU / 12.0
-	r.draw_line(Vector2(178.5, 46.5), Vector2(178.5, 46.5) + Vector2(sin(s), -cos(s)) * 6.0, Color("c23446"), 1.0)
+	Kocka.vonal(r, Vector2(178.5, 46.5), Vector2(178.5, 46.5) + Vector2(sin(s), -cos(s)) * 6.0, Color("c23446"), 1.0)
 	r.p(178, 41, 1, 6, Color("43362a"))
 	r.p(178, 46, 5, 1, Color("43362a"))
 	if _zene.playing:

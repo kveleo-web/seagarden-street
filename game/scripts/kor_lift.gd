@@ -162,8 +162,9 @@ func _tukor_rajz(r: Rajz) -> void:
 		_var += r.dt
 	for y in range(50, 106):
 		for x in range(168, 312, 2):
-			if (Para.BAYER[(y % 4) * 4 + (x / 2) % 4] + 0.5) / 16.0 < _pa * 1.05 - Vector2((x - 240) / 90.0, (y - 78) / 40.0).length() * 0.5:
-				r.p(x, y, 2, 1, Color(0.8, 0.88, 0.86, 0.6))
+			var su := _pa * 1.05 - Vector2((x - 240) / 90.0, (y - 78) / 40.0).length() * 0.5
+			if su > 0.0:
+				r.p(x, y, 2, 1, Color(0.8, 0.88, 0.86, 0.6 * minf(1.0, su)))
 	if _var < 0.0:
 		return
 	var o := Vector2(226, 66)

@@ -225,7 +225,7 @@ static func kerek(n: CanvasItem, k: Vector2, r: float, f: float) -> void:
 	k = k.round()
 	for i in 6:
 		var a := f + i * PI / 3.0
-		n.draw_line(k, k + Vector2(cos(a), sin(a)) * (r - 1.0), Color("6a4026"), 1.0)
+		Kocka.vonal(n, k, k + Vector2(cos(a), sin(a)) * (r - 1.0), Color("6a4026"), 1.0)
 	for i in 40:
 		var a := i * TAU / 40.0
 		n.draw_rect(Rect2((k + Vector2(cos(a), sin(a)) * r).round(), Vector2(2, 2)), Color("a46c3e") if sin(a) < -0.2 else Color("4a2e1e"))
@@ -357,7 +357,7 @@ func _fogat_rajz(r: Rajz) -> void:
 	for k in [66.0, 134.0]:
 		kerek(r, Vector2(k, 207 + y), 17.0, _ut / 17.0)
 	_lo(r, PONI, 90.0, _faz, Vector2(192, 140 + y))
-	r.draw_line(Vector2(155, 165 + y + b), Vector2(193, 170 + y), Color("2e1f2c"), 1.0)      # gyeplő Bluem kezéből
+	Kocka.vonal(r, Vector2(155, 165 + y + b), Vector2(193, 170 + y), Color("2e1f2c"), 1.0)      # gyeplő Bluem kezéből
 
 func _dolog_rajz(r: Rajz, d: Dictionary) -> void:
 	var x := roundf(float(d.x) - _ut + 120.0)

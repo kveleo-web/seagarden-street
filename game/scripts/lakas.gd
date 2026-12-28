@@ -1261,7 +1261,7 @@ func _fent(r: Rajz) -> void:
 				r.p(296, 107, 60, 2, Color("2a2028"))
 			if 19 in _kint:
 				for k in 3:
-					r.draw_circle(Vector2(226, 232), 34.0 - k * 9.0, Color(1.0, 0.95, 0.7, 0.07 * _sotet))
+					Kocka.kor(r, Vector2(226, 232), 34.0 - k * 9.0, Color(1.0, 0.95, 0.7, 0.07 * _sotet))
 				_db(r, 19, HOLMI[19][1])
 			if 8 in _kint:
 				for i in 34:

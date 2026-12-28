@@ -9,11 +9,6 @@ var kezi := 0.0              # a jelenet maga is kérheti (bécsi álom, puszta)
 var kik: Array = []
 var e := 0.0
 var _volt := false
-# Az emlékekben alig látható képernyőcsíkozás van, és ritkán megrebben a kép (Virág, 2026-12-27). A jelenben soha, a feliratokon soha.
-const EMLEK := ["auto", "flida", "ovi_kint", "ovi", "otthon", "halasbode", "haz", "nyaralo", "puszta", "ora", "vendeg", "gep", "tabor", "szolo", "szobam", "pc"]
-var _emlek := false
-var _rebb := 0.0
-var _rebbkov := 6.0
 var _szuk := 0.0
 var _t := 0.0
 var _res := 0.0
@@ -38,7 +33,6 @@ func _ready() -> void:
 	_lap.visible = false
 	add_child(_lap)
 	var n: String = j.get_script().resource_path.get_file()
-	_emlek = n.get_basename() in EMLEK
 	_szuk = (mini(Beall.nyelt, 3) / 3.0 if Beall.jart.get(n, 0) > 0 else 0.0)      # csak annak szűkül, aki lenyelte a mondatait
 	Beall.jart[n] = Beall.jart.get(n, 0) + 1
 
@@ -61,15 +55,7 @@ func _process(dt: float) -> void:
 		if is_instance_valid(p):
 			p.volume_db = p.get_meta("db") + 5.0 * e
 			p.pitch_scale = p.get_meta("mag") * (1.0 - 0.05 * _szuk)
-	_lap.visible = absf(e) > 0.01 or sotet or _szuk > 0.0 or _emlek
-	if _emlek:
-		_rebbkov -= dt
-		if _rebbkov < 0.0:
-			_rebbkov = randf_range(0.12, 0.2) if randf() < 0.4 else randf_range(9.0, 20.0)
-			_rebb = 1.0
-		_rebb = maxf(0.0, _rebb - dt / 0.11)
-		_lap.material.set_shader_parameter("crt", 1.0)
-		_lap.material.set_shader_parameter("rebb", _rebb)
+	_lap.visible = absf(e) > 0.01 or sotet or _szuk > 0.0
 	if _lap.visible:
 		_lap.material.set_shader_parameter("feny", e * (0.55 if sotet else 1.0))
 		_lap.material.set_shader_parameter("melyseg", 1.0 - 0.7 * Beall.burok if sotet else 0.0)

@@ -1,5 +1,5 @@
 shader_type canvas_item;
-// Közös légkör: a fénytől távol pöttyösen sötétedik a kép, a talaj fölött lassú köd úszik, a fényben por száll.
+// Közös légkör: a fénytől távol simán sötétedik a kép, a talaj fölött lassú köd úszik, a fényben por száll.
 // Egész pixeleken dolgozik; semmi nem villog.
 uniform vec2 feny = vec2(240.0, 140.0);
 uniform vec2 sugar = vec2(260.0, 170.0);
@@ -12,7 +12,6 @@ uniform float por = 0.0;
 uniform vec4 por_szin : source_color = vec4(1.0, 0.92, 0.76, 1.0);
 uniform float bal = -999.0;                // ettől balra kialudtak a lámpák
 varying vec2 hol;
-const float B4[16] = float[](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float zaj(vec2 p) {
 	vec2 i = floor(p), f = fract(p);
@@ -22,17 +21,17 @@ float zaj(vec2 p) {
 void vertex() { hol = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy; }
 void fragment() {
 	vec2 p = floor(hol);
-	ivec2 q = ivec2(p);
-	float k = (B4[(q.y & 3) * 4 + (q.x & 3)] + 0.5) / 16.0;
 	vec4 ki = vec4(0.0);
 	float s = smoothstep(0.55, 1.35, length((p - feny) / sugar)) * sotet;
 	s = max(s, (1.0 - smoothstep(bal - 50.0, bal, p.x)) * 0.8);
-	if (s > k * 0.999) ki = vec4(szin.rgb, mix(0.13, 0.42, smoothstep(0.06, 0.42, s)));      // a ritka pötty halvány, hogy a figurán ne üssön át
+	ki = vec4(szin.rgb, min(1.0, s) * mix(0.3, 0.46, smoothstep(0.06, 0.42, s)));      // sima átmenet, raszter nélkül (Virág, 2026-12-28)
 	if (kod_ero > 0.0) {
 		float m = smoothstep(kod.x, mix(kod.x, kod.y, 0.6), p.y) * (1.0 - smoothstep(kod.y, kod.y + 14.0, p.y));
 		float n = zaj(vec2(p.x / 46.0 - TIME * 0.09, p.y / 9.0 + TIME * 0.03)) * 0.65 + zaj(vec2(p.x / 17.0 + TIME * 0.06, p.y / 5.0)) * 0.35;
 		float e = m * smoothstep(0.32, 0.85, n) * kod_ero;
-		if (e > k) ki = vec4(kod_szin.rgb, 0.3);
+		float ka = min(1.0, e) * 0.3;
+		float ossz = ka + ki.a * (1.0 - ka);
+		if (ossz > 0.0) ki = vec4((kod_szin.rgb * ka + ki.rgb * ki.a * (1.0 - ka)) / ossz, ossz);
 	}
 	if (por > 0.0) {
 		vec2 c = floor(p / 26.0);
