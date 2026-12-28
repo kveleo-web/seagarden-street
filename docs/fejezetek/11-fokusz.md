@@ -53,6 +53,21 @@ A kifejezés Virágé, a játékban nem hangzik el. Ahogy látszhat (Claude java
 | Munka | egy vezető megdicséri, bent marad estig | egyre korábban pakol össze |
 | A vég | – | senki nem nézi, a lámpa sem fordul felé, és mégis befejezi |
 
+### Amíg figyelik, és amikor kiderül (Virág, 2026-12-28)
+
+- **Amíg figyelik** vagy kiemelik (látszólag vagy valóban), Bluem túlértékeli magát. Időnként szivárványos aurája van, és szupererőt kap: múltbeli dolgokat is el tud felejteni, ki tud törölni, meg tud oldani.
+- **Amikor kiderül**, hogy a „mentor” sosem figyelt rá, és azt sem tudja, kicsoda: Bluem teljesen szürke lesz, elront dolgokat, a múlt szellemei és démonai felerősödnek, és átérnek a jelenbe.
+- **A vége:** egyedül veszi az akadályokat, és egyedül jön rá, mi érdekli igazán.
+- **Ne legyen didaktikus.** Senki nem mondja ki, mi történik; nincs tanulság, és a játék nem ünnepli a végét.
+
+Ahogy működhetne (Claude javaslata, még nincs megépítve):
+
+- *Aura:* a játék saját fénye színesedik ki körülötte, a tárgyak színe is erősebb. Nincs erőmérő, nincs felirat.
+- *Erő:* ilyenkor egy korábbi jelenet rossz tárgya egy érintéssel eltűnik (a levél, a képeslap, a doboz). Később kiderül, hogy csak a szeme elől tűnt el: ugyanott van, ahol volt.
+- *A fordulat:* a mentor rossz néven szólítja, vagy átnéz rajta, és a mögötte állóra mosolyog. Ennyi.
+- *Utána:* a színek kimennek, a begyakorolt mozdulatok mellényúlnak, a régi jelenetek alakjai az irodában és a lépcsőházban állnak.
+- *A vége:* ugyanaz az akadály, aura nélkül, lassabban. Sikerül, és megy tovább a nap.
+
 A szóló jelenet (`szolo.gd`) már erről szól: a fény, amiben a másik lány látszik. A végén ugyanez a fény nem kell hozzá.
 
 ## A baba, akit nem kell betanítani
