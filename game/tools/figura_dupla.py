@@ -3,7 +3,7 @@ A kockák sorrendje ugyanaz, mint a kis lapokon, így a jelenet csak a lapot cse
 Futtatás a game/ mappából: python3 tools/figura_dupla.py"""
 import json, os, subprocess
 from PIL import Image
-NEVEK = 'bluem_ovis bluem_kamasz bluem_top bluem_tini bluem_felnott bluem_30 bluem_37 anyu anyu_nyar apu_nyar papa_nyar nagyi_nyar nagyi_keret apu_oreg terrence bluem_ovis_ul bluem_kamasz_ul bluem_30_ul bluem_37_ul bluem_samli_ul anyu_ul apu_nyar_ul papa_nyar_ul nagyi_nyar_ul anyu_oreg_ul apu_oreg_ul'.split()
+NEVEK = 'terianyu bluem_39 bluem_ovis bluem_kamasz bluem_top bluem_tini bluem_felnott bluem_30 bluem_37 anyu anyu_nyar apu_nyar papa_nyar nagyi_nyar nagyi_keret apu_oreg terrence bluem_ovis_ul bluem_kamasz_ul bluem_30_ul bluem_37_ul bluem_samli_ul anyu_ul apu_nyar_ul papa_nyar_ul nagyi_nyar_ul anyu_oreg_ul apu_oreg_ul'.split()
 subprocess.run(['node', 'tools/figurak.js', '/tmp/fd.json'], env={**os.environ, 'DUPLA': '1', 'CSAK': ','.join(NEVEK)}, check=True)
 os.makedirs('art/dupla', exist_ok=True); hiba = []
 adat = json.load(open('/tmp/fd.json')); print('hiányzik:', [n for n in NEVEK if n not in adat])

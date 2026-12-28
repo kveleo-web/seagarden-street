@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — A terasz szűk lett, és három év telik el rajta
+
+- **Mit (hely):** a terasz valódi méretű, a figurák kétszer akkorák, mint máshol. Alacsony födém, közeli falak, befőttes polc, törülköző a kötélen, növények elöl-hátul. Minden látogatásra több a növény és kevesebb a hely. A kilátás arrébb tolódik, ahogy Bluem lép.
+- **Mit (kilátás), Virág fotói szerint:** barna erkélyes ház térben, házszámmal és lila sávval; mentazöld torony, tűzfalán árnyalatnyi, rézsútos lapokkal; pasztell ház piros-sárga kockákkal; tölcséres víztorony; piros sávos bolt, parkoló, csuklós busz. Cégfelirat nincs.
+- **Mit (történet):** három látogatás, Bluem 37, 39 (szőke) és 42 éves. Elsőre az anyukája hosszan magyaráz a növényekről és a lecsóról, Bluemnek közben az jut eszébe, hogy a muskátlinak arckrémszaga van. Másodszorra két mondat és egy kaktusz, aminek nem kell semmi; a cserepe végül ecsettartó. Harmadszorra belekezd, aztán „Na. Kész az ebéd.”, és dobozban ad lecsót. Bluem parfümös üvegei ott gyűlnek a korláton, és mindegyikben virágzik valami.
+- **Miért:** Virág: „sokkal klausztrofóbabb legyen a terasz”, „a növényekről és főzésről magyarázás király, pár év alatt fel is adták”. Hogy föladták, azt senki nem mondja ki.
+- **Kitalált:** az összes mondat, a kaktusz, a dobozos lecsó, az életkorok.
+- **Nyom:** `game/scripts/panel.gd`, `noveny.gd` (`kaktusz`), `tools/panel.py`, `tools/figurak.js` (`bluem_39`).
+- **Ellenőrzés:** magyarul és angolul végigjátszva, három véletlen gombnyomásos próba, 111 script betölt. Hang nincs hozzá; ember még nem játszotta.
+
 ## 2026-12-28 — A terasz a lakótelepen, két hét a polcon, és Bluem frufruja
 
 - **Mit (terasz):** új jelenet Bluem lakása után. Terrence szülei egy panel ötödik emeletén laknak, a teraszuk tele növénnyel. Felülről látni a játszós dombot gyerekekkel és kutyákkal, mögötte az óvodát, az iskolát, a rendelőt, a kisboltot és a mászókákat. A panelek oldala látszik, középen lépcsőházi ablaksorral, egyetlen nagy, rézsútos, szögletes színmezővel, nagy antennákkal. Bluem parfümöt visz, növényt kap.

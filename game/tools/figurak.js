@@ -79,6 +79,7 @@ ALAK.bluem_kamasz_ul = { ...ALAK.bluem_kamasz, ul: 1 };
 // évtizedekkel később, otthon (scripts/hazateres.gd): Bluem 30, 37 és 41 évesen, az idősödő szülők, nagyi járókerettel
 ALAK.bluem_30 = { ...ALAK.bluem_felnott, frufru: 4, h: ['16121a', '1e1a22', '2a2630', '3e3a4a'], k: R('kruha', 0, 0, 1, 2) };
 ALAK.bluem_37 = { ...ALAK.bluem_felnott, frufru: 2, h: ['2e1610', '4a2218', '6a3220', '8a4a2c'], k: R('lsky', 0, 1, 2, 3) };
+ALAK.bluem_39 = { ...ALAK.bluem_felnott, frufru: 5, h: ['6e5c3c', '9a8250', 'c4a866', 'e6cf90'], k: ['4a2a3c', '6e3e56', '925670', 'b87c90'] };      // a szőke év
 ALAK.bluem_felnott_ul = { ...ALAK.bluem_felnott, ul: 1 };
 for (const [n, m] of [['bluem_30', 'bluem_30'], ['bluem_37', 'bluem_37'], ['bluem_samli', 'bluem_felnott']]) ALAK[n + '_ul'] = { ...ALAK[m], ul: 1, ules: 19.5, terd: 5, comb: 16 };      // alacsony samli: a térd magasabban, mint a csípő
 ALAK.anyu_oreg_ul = { ...ALAK.anyu_ul, h: SZURKE, k: R('am', 0, 1, 2, 3), gorny: 4.5, mag: .95, has: 1.6, v: 12.4, d: 12 };

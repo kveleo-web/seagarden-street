@@ -29,6 +29,7 @@ const ALAK := {
 	"bluem_napsz": ["res://art/fejezet1/bluem_napsz.tres", FELNOTT],
 	"bluem_felnott_napsz": ["res://art/fejezet1/bluem_felnott_napsz.tres", FELNOTT],
 	"bluem_30": ["res://art/fejezet1/bluem_30.tres", FELNOTT],
+	"bluem_39": ["res://art/fejezet1/bluem_39.tres", FELNOTT],
 	"bluem_37": ["res://art/fejezet1/bluem_37.tres", FELNOTT],
 	"apu_dzseki": ["res://art/fejezet1/apu_dzseki.tres", FELNOTT],
 	"apu_oreg": ["res://art/fejezet1/apu_oreg.tres", FELNOTT],
@@ -655,7 +656,7 @@ func iranyit(f: AnimatedSprite2D, xmin: float, xmax: float, seb := 40.0) -> void
 	_lendul = 0.0
 	_cel = -1.0
 	_terhang(f)
-	if fules == null and f.sprite_frames.resource_path.ends_with("/bluem_felnott.tres") and not get_script().resource_path.get_file() in ["lakas.gd", "kor_lakas.gd", "utca.gd", "hivas.gd"]:
+	if fules == null and f.sprite_frames.resource_path.ends_with("/bluem_felnott.tres") and not get_script().resource_path.get_file() in ["lakas.gd", "kor_lakas.gd", "utca.gd", "hivas.gd", "panel.gd"]:
 		fules = Fules.ad(self)
 var fules: Fules
 
