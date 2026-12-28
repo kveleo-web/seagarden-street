@@ -15,7 +15,7 @@ Az első kör a lakás hétfő estéje után jön (`jatek.gd`, `_kor`). A címla
 
 **Beszólások (Virág, 2026-12-28):** mindenbe beleszólnak: hogyan fogalmaz, mi van rajta, túl fiatal, túl öreg, túl nőies, nem elég nőies. Mindig bújtatva, bóknak vagy aggódásnak. Egymásnak ellentmondanak, nem lehet jól csinálni.
 
-**Tervben:** a beszólók a nyomozást is feltartják; Terrence-szál 32 évesen, elhanyagolja a munkáját, ezért késik a karrierje, és egyre jobban fél, amikor babákat kell betanítania; a történetgyűjteményből a robogós srác, a sarki néni, a Márk-szál, az esti ügyelet, a festő nagyapa, a zongora (a táblán).
+**Tervben:** a beszólók a nyomozást is feltartják; Terrence-szál 32 évesen, elhanyagolja a munkáját, ezért késik a karrierje, és egyre jobban fél, amikor babákat kell betanítania; a történetgyűjteményből a robogós srác, a sarki néni, a Márk-szál, az esti ügyelet, a festő nagypapa (apu apukája), a zongora (a táblán).
 
 ## Később: a baba, akit már nem kell betanítani (Virág, 2026-12-28)
 

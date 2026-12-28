@@ -25,6 +25,8 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 
 ## Család
 
+- **Papa** (Karcsi, Käthénél Karl) és nagyi: anyu szülei.
+- **A festő nagypapa:** apu apukája. Az ő el nem ért sikerét aggatták rá Bluem rajztudására (Virág, 2026-12-28).
 - Virág: a család elég rasszista volt, aztán szépen lassan leszoktak róla.
 
 ## Hallott mellékszereplők (Virág, 2026-12-27)

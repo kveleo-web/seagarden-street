@@ -4,6 +4,8 @@ Virág döntése, 2026-12-27. A kérdés, ami miatt tudni akarjuk, mi jön: **ki
 
 **Ki kicsoda:** papa (Karl, itthon Karcsi) és nagyi (mama) anyu szülei, papa apunak az apósa (Virág, 2026-12-28). Apu egérkéje a saját receptje, papához és Käthéhez nincs köze. A két férfi története tehát nem vér szerint ismétlődik, hanem ugyanabban a házban.
 
+**A másik nagypapa (Virág, 2026-12-28):** a festő nagypapa apu apukája. Nem azonos papával (Karcsi, Käthe Karlja), aki anyu apukája. Az el nem ért siker és a félbehagyott kép apu családjához tartozik, nem a Käthe-szálhoz.
+
 ## Szabály
 
 Minden nyom mellé jut egy ellenkező is. Aki azt hiszi, tudja a választ, a következő tárgynál elbizonytalanodik.

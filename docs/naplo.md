@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – Két külön nagypapa
+
+**Mit:** A festő nagypapa apu apukája; Karcsi, vagyis Käthe Karlja anyu apukája.
+**Miért:** Virág pontosította.
+**Nyom:** `docs/fejezetek/09-kathe-greta.md`, `docs/szereplok.md`, detektívtábla.
+**Ellenőrzés:** nincs mit futtatni, jegyzet.
+
 ## 2026-12-28 – Terv: a berlini iroda helyszíne
 
 **Mit:** Tömeghotel épületében lévő iroda, fedett átrium kínai étteremmel, sushizóval és bolttal, a metró felé menet a torony.
