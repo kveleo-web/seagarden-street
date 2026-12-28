@@ -22,3 +22,7 @@ Az első kör a lakás hétfő estéje után jön (`jatek.gd`, `_kor`). A címla
 A mostani cégénél kiderül, hogy ugyanannak a cégnek a világ másik végén lévő csoportja olyan babát fejleszt, aki betanítás nélkül is elvégzi Bluem munkáját. Bluem előbb látja meg a levelet és a linket az intraneten, mint a többiek. Szól, de senki nem veszi komolyan. A hivatalos bejelentéskor a csapat így már kvázi tudja.
 
 A csúszó karrier és a betanítástól való félelem után jön. Párja a berlini kvíz: ott is ő látja meg, ami nem neki szól. Az ország, a cég és a csapat nem lehet felismerhető.
+
+## Befejezések (terv)
+
+Lehetnek kompromisszumos befejezések (Virág, 2026-12-28): egyik sem jó vagy rossz, és a játék nem minősíti őket. Az első ötletek a detektívtábla 8. sávjában vannak.
