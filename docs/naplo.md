@@ -2,6 +2,14 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — A terasz hangjai előkészítve, felvételre várnak
+
+- **Mit:** a teraszjelenet felvételi listája kész (`terasz1`–`terasz3`, `terasz_lent`, `terasz_le`), magyarul és angolul. Terrence anyukája: Mária, angolul Eryn; Pista az alattuk lévő teraszról: V.Balu, angolul W.L. Oxley, tompán. Elsőre lelkes, a harmadik látogatásra csak a dolgát mondja.
+- **Bluem néma marad:** felnőttként eddig sehol nincs hangja, a teraszon is csak felirata van.
+- **Miért:** Virág: „Terasz hangjai”.
+- **Nyom:** `game/tools/csalad_hang.py` (`felvesz terasz`, aztán `vag terasz`).
+- **Ellenőrzés:** a próbafelvételt a szolgáltató elutasította, mert a kulcs saját kerete (23 000) elfogyott, 27 kredit van rajta. Hang nem készült, kredit nem ment el. A hangválasztást még senki nem hallotta.
+
 ## 2026-12-28 — Simább mozgás mindenhol, a csíkok ki, a határőr szemből olvad elő
 
 - **Mit (elakadás):** a robogós jelenetben Bluem a haver robogójáig is elsétálhatott, ahová a fiú sosem ért utána. Most nem jut túl a kátyún, és a várakozás akkor is véget ér, ha a fiú már megállt.

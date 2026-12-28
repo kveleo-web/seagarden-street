@@ -8,9 +8,10 @@ from concurrent.futures import ThreadPoolExecutor
 from scipy.signal import butter, sosfilt
 F = 'tools/forras/csalad/'; R = 32000
 T = {k: (h, e) for k, h, e in re.findall(r'"(\w+)": \["((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\]', open('scripts/szovegek.gd').read())}
-HANG = {'hu': {'y': 'xjlfQQ3ynqiEyRpArrT8', 'a': 'dhkvh0NEl1MzSwcemtpw', 'p': 'zqSgQYLgidMI4Wt9Eiri', 'n': 'GR7sEEuYK7zwbszBt9zK'},
-        'en': {'y': 'MnUw1cSnpiLoLhpd3Hqp', 'a': '1SM7GgM6IMuvQlz2BwM3', 'p': 'pqHfZKP75CvOlQylNhV4', 'n': '5u41aNhyCU6hXOcjPPv0'}}
-MAG = {'y': .92, 'a': 1, 'p': 1, 'n': 1}      # y: anyu, a: apu, p: papa, n: nagyi
+HANG = {'hu': {'y': 'xjlfQQ3ynqiEyRpArrT8', 'a': 'dhkvh0NEl1MzSwcemtpw', 'p': 'zqSgQYLgidMI4Wt9Eiri', 'n': 'GR7sEEuYK7zwbszBt9zK', 't': 'WNxHBFUm0NC5fojx98kr', 'l': 'FjP9B4mLkNfFrNuqoeIk'},
+        'en': {'y': 'MnUw1cSnpiLoLhpd3Hqp', 'a': '1SM7GgM6IMuvQlz2BwM3', 'p': 'pqHfZKP75CvOlQylNhV4', 'n': '5u41aNhyCU6hXOcjPPv0', 't': 'kdnRe2koJdOK4Ovxn2DI', 'l': 'gOkFV1JMCt0G0n9xmBwV'}}
+MAG = {'y': .92, 'a': 1, 'p': 1, 'n': 1, 't': 1, 'l': 1}      # y: anyu, a: apu, p: papa, n: nagyi, t: Terrence anyukája, l: Pista az alattuk lévő teraszon
+KIEJT = {'lecsó': 'letcho', 'Lecsó': 'Letcho', 'Pista': 'Pishta'}      # az angol hangnak
 KI, HA, SO = '[calling to the next room] ', '[quietly] ', '[sighs] '
 # (terem, sorok): ki, kulcs, játékmód
 J = {
@@ -25,14 +26,21 @@ J = {
  'haz_hetv': ('haz', [('a', 'haz_f1'), ('y', 'haz_f2'), ('a', 'haz_f3'), ('p', 'haz_v1'), ('n', 'haz_v2', HA), ('p', 'haz_v3')]),      # a haz_v1 innen már nem érvényes: haz_teesz után nem vágjuk újra
  'haz_teesz': ('haz', [('p', 'haz_v1')]),      # a tanácselnökből volt téeszelnök lett (Virág, 2026-12-28)
  'haz_baba': ('haz', [('y', 'haz_b1', KI), ('y', 'szob_haz'), ('y', 'haz_b2'), ('y', 'haz_b2_d', HA), ('y', 'haz_b4', '[softly, tired] '), ('a', 'haz_b5'), ('y', 'haz_b6', HA), ('n', 'haz_b3')]),
+ # a panelterasz: elsőre lelkes, másodszorra már röviden, harmadszorra csak a dolgát mondja. Bluem itt is néma, mint felnőttként mindenhol.
+ 'terasz1': ('terasz', [('t', 'pn_1', '[cheerful] '), ('t', 'pn_a1', '[enthusiastic] '), ('t', 'pn_a2'), ('t', 'pn_a3'), ('t', 'pn_a4'), ('t', 'pn_a5'), ('t', 'pn_a7'), ('t', 'pn_h2', '[delighted] '), ('t', 'pn_h3'), ('t', 'pn_h4'), ('t', 'pn_m2', '[brushing it off] '), ('t', 'pn_d1')]),
+ 'terasz2': ('terasz', [('t', 'pn_b1'), ('t', 'pn_b2'), ('t', 'pn_b3'), ('t', 'pn_b4'), ('t', 'pn_b5', '[kindly] ')]),
+ 'terasz3': ('terasz', [('t', 'pn_c1', '[trailing off] '), ('t', 'pn_c2'), ('t', 'pn_c3'), ('t', 'pn_c4')]),
+ 'terasz_lent': ('lent', [('l', 'pn_l1', '[calling up] ')]),
+ 'terasz_le': ('terasz', [('t', 'pn_l2', '[calling down, cheerful] ')]),
 }
-TEREM = {'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
+TEREM = {'terasz': ([(5, .12), (8, .08)], 10500), 'lent': ([(12, .2), (23, .12)], 2600), 'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
 os.makedirs(F, exist_ok=True)
 munka = [(n, ny) for n in J for ny in ('hu', 'en') if len(sys.argv) < 3 or n.startswith(sys.argv[2])]
+def kiejt(x): return re.sub('|'.join(KIEJT), lambda m: KIEJT[m[0]], x)
 def felvesz(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'
     if os.path.exists(ki): return n, ny, 'megvan'
-    inp = [{'text': (s[2] if len(s) > 2 else '') + T[s[1]][ny == 'en'], 'voice_id': HANG[ny][s[0]]} for s in J[n][1]]
+    inp = [{'text': (s[2] if len(s) > 2 else '') + (kiejt(T[s[1]][1]) if ny == 'en' else T[s[1]][0]), 'voice_id': HANG[ny][s[0]]} for s in J[n][1]]
     r = urllib.request.Request('https://api.elevenlabs.io/v1/text-to-dialogue/with-timestamps?output_format=mp3_44100_128', json.dumps({'model_id': 'eleven_v3', 'language_code': ny, 'settings': {'stability': .5}, 'inputs': inp}).encode(), {'xi-api-key': 'kornyezet', 'content-type': 'application/json'})
     try: v = urllib.request.urlopen(r, timeout=110)
     except urllib.error.HTTPError as e: return n, ny, e.code, e.read()[:300]
