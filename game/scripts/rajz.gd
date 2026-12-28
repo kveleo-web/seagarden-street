@@ -21,6 +21,9 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	if not fn.is_valid():      # aki rajzoltatta, már nincs meg
+		queue_free()
+		return
 	fn.call(self)
 
 func p(x: float, y: float, w: float, h: float, c: Color) -> void:

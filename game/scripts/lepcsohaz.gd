@@ -514,7 +514,7 @@ func _elol(r: Rajz) -> void:
 	if _macska >= 0.0 and _macska < 3.6:      # a kukából kiugrik, és el a kapu felé
 		var x := 188.0 - _macska * 56.0
 		var y := 236.0 - maxf(0.0, sin(minf(_macska * 3.2, PI)) * 24.0) - maxf(0.0, 22.0 - _macska * 40.0)
-		r.draw_set_transform(Vector2(roundf(x) + 16, roundf(y) + 4), 0.0, Vector2(-1, 1))
+		r.draw_set_transform(Vector2(x + 16, y + 4), 0.0, Vector2(-1, 1))
 		r.draw_texture_rect_region(CICA, Rect2(0, 0, 16, 9), Rect2(361 + 16 * (int(_t * 10.0) % 3), 0, 16, 9))
 		r.draw_set_transform(Vector2.ZERO)
 	if _por >= 0.0 and _por < 1.3:

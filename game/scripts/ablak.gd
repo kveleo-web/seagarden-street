@@ -15,7 +15,7 @@ static func uj(j: Node, uveg: Array, mik: Array, z := -9, elso := 4.0) -> Rajz:
 
 # egy pont csak akkor látszik, ha üvegre esik
 static func _pont(r: Rajz, x: float, y: float, w: float, h: float, c: Color) -> void:
-	var q := Rect2(roundf(x), roundf(y), w, h)
+	var q := Rect2(x, y, w, h)
 	for u: Rect2 in r.d.uveg:
 		var m := q.intersection(u)
 		if m.has_area():

@@ -477,6 +477,7 @@ func allj(f: AnimatedSprite2D) -> void:
 		if not f.animation_finished.is_connected(_visszahuzta):
 			f.animation_finished.connect(_visszahuzta.bind(f), CONNECT_ONE_SHOT)
 		return
+	f.position = f.position.round() if not Dupla.be else (f.position * 2.0).round() / 2.0      # menet közben simán csúszik, állva a rajz rácsán áll
 	f.play("idle")
 
 func _visszahuzta(f: AnimatedSprite2D) -> void:
@@ -610,7 +611,7 @@ func setal(f: AnimatedSprite2D, x: float, seb := 32.0, hangos := true) -> void:
 			continue
 		var dt := minf(get_process_delta_time(), 0.05)
 		var maradt: float = abs(x - f.position.x)
-		v = minf(minf(v + 240.0 * dt, seb), maxf(sqrt(2.0 * 240.0 * maradt), 12.0))
+		v = minf(minf(v + 240.0 * dt, seb), maxf(sqrt(2.0 * 240.0 * maradt), minf(seb, 12.0)))
 		if maradt <= v * dt:
 			f.position.x = x
 			break

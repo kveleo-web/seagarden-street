@@ -2,6 +2,18 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — Simább mozgás mindenhol, a csíkok ki, a határőr szemből olvad elő
+
+- **Mit (elakadás):** a robogós jelenetben Bluem a haver robogójáig is elsétálhatott, ahová a fiú sosem ért utána. Most nem jut túl a kátyún, és a várakozás akkor is véget ér, ha a fiú már megállt.
+- **Mit (mozgás):** a játék a képernyő valódi felbontásán rajzol, nem 480×270-ben; a figurák, a kocsi, a vonat, a kamera nem ugrik képpontonként. A nyúló kar visszahúzódik, nem ugrik vissza. A vonalakat, köröket, sokszögeket a `kocka.gd` rakja ki képpontból.
+- **Mit (árnyalás):** az emlékjelenetek tévésorai kikerültek. A hátterek saját pöttyözése maradt. A rátett effektek (sötét szél, köd, falárnyék, fényfoltok, gőz, füst, a jelenetváltás) sima átmenetek. A sötét mód csík és szemcse nélkül sötétedik.
+- **Mit (határőr):** a szörny háromszor annyi képkockából mozog, a körvonala folyamatosan olvad át a szemből álló őrébe, aztán gyullad a lámpa. A végén hátralép a sötétbe; oldalról sosem látszik.
+- **Mit (rétegek):** a bécsi vásáron a járókelők igazi lépő alakok, a pultok előtt mennek. A robogós utcában a fa a fal mögött áll, a vezeték a házak mögött fut.
+- **Mit (régi hiba):** az utcai esőtánc rétege túlélte a saját jelenetét; most eltűnik vele.
+- **Miért:** Virág: „itt elakad”, „a csíkos árnyalás nem jön be”, „ezerszer smoothabb legyen”, „az őr nem muszáj, hogy oldalról legyen ever”, „ez jó raszter”, „ilyen hiba ne legyen” (a fa törzse a falon).
+- **Nyom:** `game/project.godot` (canvas_items), `game/scripts/kocka.gd`, `jelenet.gd`, `hatul.gd`, `robogo.gd`, `szobam.gd`, `rajz.gd`; `game/shaders/*`; `game/tools/szorny_kozel.py`, `figurak.js`, `robogo.py`.
+- **Ellenőrzés:** 112 script betölt, ikonpróba rossz=0. A robogós rész úgy is végigfut, ha Bluem végig jobbra tart. Véletlen gombnyomásos próba 14 jeleneten script-hiba nélkül; öt közülük (étkezőasztal, berlini átrium, vonat, lépcsőház, hazatérés) nem ért véget a próbaidő alatt. 22 jelenet képe átnézve. Böngészőben három jelenet betölt; valódi gépen a mozgás simaságát még nem látta ember.
+
 ## 2026-12-28 — A terasz szűk lett, és három év telik el rajta
 
 - **Mit (hely):** a terasz valódi méretű, a figurák kétszer akkorák, mint máshol. Alacsony födém, közeli falak, befőttes polc, törülköző a kötélen, növények elöl-hátul. Minden látogatásra több a növény és kevesebb a hely. A kilátás arrébb tolódik, ahogy Bluem lép.

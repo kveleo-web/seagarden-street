@@ -232,7 +232,7 @@ static func kerek(n: CanvasItem, k: Vector2, r: float, f: float) -> void:
 	n.draw_rect(Rect2(k - Vector2(1, 1), Vector2(3, 3)), Color("a46c3e"))
 
 func _lo(r: Rajz, tex: Texture2D, sor: float, faz: float, hol: Vector2, szin := Color.WHITE) -> void:
-	r.draw_texture_rect_region(tex, Rect2(hol.round(), Vector2(110, 90)), Rect2(int(fposmod(faz, 1.0) * 8.0) * 110, sor, 110, 90), szin)
+	r.draw_texture_rect_region(tex, Rect2(hol, Vector2(110, 90)), Rect2(int(fposmod(faz, 1.0) * 8.0) * 110, sor, 110, 90), szin)
 
 # Megálláskor négy lábon áll: a test és a közeli hátsó láb a vágta első képkockája, a másik három láb itt készül.
 # Egy láb: [[y, bal, jobb], …] csukló- és térdpontok, köztük egyenletesen vékonyodik.
@@ -276,7 +276,7 @@ func _tavol(r: Rajz) -> void:
 	# szürkemarhák a távolban
 	for i in 4:
 		var x := fposmod(i * 330.0 - _ut * 0.55, 1320.0) - 80.0
-		r.draw_texture_rect_region(KEP, Rect2(roundf(x), 143, 62, 54), Rect2(0 if i % 2 else 64, 486, 62, 54), Color(0.93, 0.8, 0.82))
+		r.draw_texture_rect_region(KEP, Rect2(x, 143, 62, 54), Rect2(0 if i % 2 else 64, 486, 62, 54), Color(0.93, 0.8, 0.82))
 
 func _csikos_rajz(r: Rajz, cx: float, ostor: float) -> void:
 	var f := _t * 1.5

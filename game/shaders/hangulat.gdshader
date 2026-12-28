@@ -9,6 +9,6 @@ void fragment() {
 	vec3 s = mix(vec3(l), c, 0.62) * vec3(0.74, 0.79, 0.88);
 	vec2 g = (p - vec2(240.0, 140.0)) / vec2(480.0, 270.0) * vec2(1.05, 1.15);
 	float d = length(g) + 0.018 * sin(atan(g.y, g.x) * 5.0 + 1.0) + 0.012 * sin(atan(g.y, g.x) * 11.0);      // szabálytalan szélű, sima átmenet
-	s *= 1.0 - 0.36 * smoothstep(0.34, 0.7, d);
+	s *= 1.0 - 0.26 * smoothstep(0.34, 0.7, d);
 	COLOR = vec4(mix(c, s, ero), 1.0);
 }

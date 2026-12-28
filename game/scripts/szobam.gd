@@ -458,25 +458,10 @@ func _becs() -> void:
 		s.position = Vector2(d[1], d[2])
 		g.add_child(s)
 	Dupla.rendez(g, true)
-	var jarok := []
-	for i in 6:
-		jarok.append([30.0 + i * 84, (6.0 + i % 3 * 2) * (1.0 if i % 2 else -1.0), ["3a2f52", "4a2f46", "2f3a56"][i % 3]])
+	# járókelők: a havon, a pultok előtt mennek el, Bluem mögött; csak a foltjuk (Virág, 2026-12-28: „a pult mögötti objektumok mögé szorul”)
+	for d in [["neni", 30.0, 112.0, 7.0], ["berlini_bacsi", 214.0, 114.0, 9.0], ["vevo_a", 330.0, 111.5, 11.0], ["szomszed_a", 455.0, 113.0, 8.0]]:
+		_jarokelo(figura(d[0], d[1], d[2], d[1] > 240.0), d[3], g)
 	Rajz.uj(g, 1, func(r: Rajz):
-		for q in jarok:      # járókelők, párban és egyedül: csak a foltjuk
-			q[0] = fposmod(q[0] + q[1] * r.dt + 20.0, 520.0) - 20.0
-			var c := Color(q[2])
-			var l := 1.0 if fposmod(r.t * 2.2 + q[0], 1.0) < 0.5 else 0.0
-			var x := roundf(q[0])
-			var e := 1.0 if q[1] > 0 else -1.0
-			for d in [[-1.5, 85.0, 4, 1.5], [-2, 86.5, 5, 1], [-1.5, 87.5, 3.5, 4], [-1, 91.5, 2.5, 1.5], [-2.5, 93, 6, 1], [-3.5, 94, 7.5, 5], [-3, 99, 7, 6]]:      # sapka, arcél, nyak, váll, kabát
-				r.f(x + (d[0] if e > 0 else 0.5 - d[0] - d[2]), d[1], d[2], d[3], c)
-			r.f(x - 2 + l, 105, 2, 5, c)
-			r.f(x + 1 - l, 105, 2, 5, c)
-			r.f(x - 2.5 + l + (0.5 if e > 0 else -0.5), 109, 3, 1, c)
-			r.f(x + 0.5 - l + (0.5 if e > 0 else -0.5), 109, 3, 1, c)
-			r.f(x - 2, 93, 4.5, 1, c.lightened(0.16))      # sál
-			r.f(x + (1.5 if e > 0 else -1.5), 87.5, 0.5, 4, Color("f6b85a", 0.6))
-			r.f(x + (3.5 if e > 0 else -3.5), 94, 0.5, 10, Color("f6b85a", 0.6))
 		for i in 34:      # égők a fán: lent halványan, a csillag után alulról fölfelé kigyúlnak
 			var y := 88.0 - i * 2.1
 			var k := 3.0 + fposmod(y - 22.0, 17.0) * 0.5 + (y - 22.0) * 0.23
@@ -557,6 +542,18 @@ func _becs() -> void:
 	levego.kezi = 0.0
 	levego._volt = false
 	g.queue_free()
+
+func _jarokelo(f: AnimatedSprite2D, seb: float, g: Node) -> void:
+	f.z_index = 24
+	f.scale = Vector2(0.5, 0.5)      # akkorák, mint az árusok, és a képpontjuk is a háttéré
+	f.set_meta("kor_alap", 16.0)
+	f.set_meta("kor", 16.0)
+	f.modulate = Color(0.34, 0.3, 0.5)
+	g.tree_exiting.connect(f.queue_free)
+	while is_instance_valid(f) and is_instance_valid(g):
+		await setal(f, -24.0 if f.flip_h else 504.0, seb, false)
+		if is_instance_valid(f):
+			f.flip_h = not f.flip_h
 
 # A bódék (Virág, 2026-12-27: „a bécsi vásárban legyen akkor vmi”). Amihez hozzáér, attól egy fény a fára száll.
 var _fenyek := 0

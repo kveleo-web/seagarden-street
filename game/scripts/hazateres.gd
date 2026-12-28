@@ -490,7 +490,7 @@ func _krampusz(r: Rajz) -> void:
 	var bal: bool = _bl != null and _bl.position.x < x
 	var cs := (sin(_t * 17.0) if _ev == 0 else sin(_t * 5.0)) if _kramp > 0.0 or (jon and _ev == 0) else 0.0
 	r.p(x - 13, y - (6 if _ev == 0 else 3) + roundf(cs * (2.0 if _ev == 0 else 1.0)), 3, 2, Color("26222e"))
-	r.draw_set_transform(Vector2(x, y).round(), 0.0, Vector2(-1 if bal else 1, 1))
+	r.draw_set_transform(Vector2(x, y), 0.0, Vector2(-1 if bal else 1, 1))
 	Dupla.rajz(r, _krampkep, Rect2(-12, -24, 24, 24), Rect2(k * 24, 0, 24, 24))
 	if _ev == 1 and fposmod(_t, 4.4) < 1.6:      # nehezen vesz levegőt
 		r.p(-6, -9, 6, 1, Color("38333f"))
@@ -694,7 +694,7 @@ func _process(dt: float) -> void:
 
 # --- rajz ---
 func _holmi(r: Rajz, k: int, x: float, y: float, bal := false) -> void:
-	r.draw_set_transform(Vector2(x, y).round(), 0.0, Vector2(-1 if bal else 1, 1))
+	r.draw_set_transform(Vector2(x, y), 0.0, Vector2(-1 if bal else 1, 1))
 	Dupla.rajz(r, _kacat, Rect2(-12, -24, 24, 24), Rect2(k * 24, 0, 24, 24))
 	r.draw_set_transform(Vector2.ZERO)
 

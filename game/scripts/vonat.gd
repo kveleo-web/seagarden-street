@@ -246,7 +246,7 @@ func _atmenet(fn: Callable) -> void:
 func _vonat_rajz(r: Rajz) -> void:
 	if _vonat_x < 480.0:
 		for i in [-1, 0, 1]:
-			r.draw_texture_rect_region(KEP, Rect2(roundf(_vonat_x) + i * 480, 0, 480, 270), Rect2(480, 0, 480, 270))
+			r.draw_texture_rect_region(KEP, Rect2(_vonat_x + i * 480, 0, 480, 270), Rect2(480, 0, 480, 270))
 
 # ami a szerelvény előtt áll: oszlopok, pad, kuka, automata, menetrend; és a kijelző sorai
 func _peron_elol(r: Rajz) -> void:

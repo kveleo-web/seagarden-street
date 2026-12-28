@@ -732,7 +732,7 @@ func _gurul(d: Dictionary, dt: float) -> void:
 
 # --- rajz ---
 func _allat(r: Rajz, k: int, hol: Vector2, bal := false) -> void:
-	r.draw_set_transform(hol.round(), 0.0, Vector2(-1 if bal else 1, 1))
+	r.draw_set_transform(hol, 0.0, Vector2(-1 if bal else 1, 1))
 	Dupla.rajz(r, _allatok, Rect2(-16, -23, 32, 24), Rect2(k * 32, 0, 32, 24))
 	r.draw_set_transform(Vector2.ZERO)
 
@@ -1308,7 +1308,7 @@ const HANY := [3, 11, 28]
 func _baba_rajz(r: Rajz) -> void:
 	for b in _babak:
 		var z := 1 if b.l > 0.0 or _bpislog > 0.0 else 0
-		Dupla.rajz(r, _babatex, Rect2((b.p - Vector2(7, 19)).round(), Vector2(14, 20)), Rect2((b.k * 2 + z) * 14, 0, 14, 20))
+		Dupla.rajz(r, _babatex, Rect2(b.p - Vector2(7, 19), Vector2(14, 20)), Rect2((b.k * 2 + z) * 14, 0, 14, 20))
 	var b0 := _borond
 	if _bl and _borond.x < -90.0 and _kor == 3:
 		b0 = _bl.position + Vector2(-7, -13)

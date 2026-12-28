@@ -12,7 +12,7 @@
 - `art/referencia/`: Virág rajzai, dátummal a fájlnévben (`ÉÉÉÉ-HH-NN-tárgy.png`). Változatlanul tároljuk őket. Ami játékba kerül, annak a Godot-projektben lesz a helye.
 - `.claude/skills/`: projekt-skillek (például a `krindzs-kritikus`).
 
-- `game/`: a Godot 4.8-projekt (`project.godot`, 480×270, Compatibility renderer).
+- `game/`: a Godot 4.8-projekt (`project.godot`, 480×270-es világ a képernyő valódi felbontásán rajzolva, Compatibility renderer).
   - `game/art/`: a játékba került képek (Virág rajzai az `art/referencia/`-ból másolva).
   - `game/art/szereplok/`: a figurák (`bluem_felnott.png` 32×64 Virág rajza, `bluem_felnott_2.png` 32×64 átrajzolva, `bluem_ovis.png` 24×40)
   - `game/art/kantin/`: a kantinjelenet (`kantin_uj.png`, `kantin_asztal.png`, `bluem_ul_0..2.png`)..
@@ -58,6 +58,7 @@
 
 - `game/scripts/jelzo.gd`: útmutató fénypontok, és segítség annak, aki elakad.
 - `game/scripts/ceger.gd`: a címkép neoncégére; a cégér és az időfeliratok képei: `game/art/cim/` (`tools/felirat.py`).
+- `game/scripts/kocka.gd`: vonal, kör, sokszög kész képpontokból. `game/art/auto/or_alak.png`, `or_szembol.png`: a szörnyből szemből álló őr (`shaders/para_mogott.gdshader`, `tools/szorny_kozel.py`).
 - `game/shaders/legkor.gdshader`: közös sötét szél, köd, por. `game/shaders/falarnyek.gdshader`: falra vetülő árnyék, démonná nőhet.
 - `game/scripts/kar.gd`: nagyi karja. `game/scripts/radio.gd` + `game/hang/radio.wav`: rádió az autóban és a konyhában.
 - `game/art/auto/nagyi_kez*.png`: nagyi keze a szendviccsel (Pixelwright: `nagyi_kinal`, négy sáv egymás alatt: két kéz, megharapva, egy kéz, megharapva). A ruhaujjat a `scripts/kar.gd` rajzolja.

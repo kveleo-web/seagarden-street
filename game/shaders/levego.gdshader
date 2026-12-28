@@ -36,16 +36,16 @@ void fragment() {
 		// A sötét nem egyformán ül rá a képre (Virág, 2026-12-27): a szélekről és a homályos részekből kúszik elő, hullámzó nyelvekben.
 		// Ami világít, az maga körül visszatartja, és Bluem körül is megmarad a szín.
 		float fenyes = 0.0;
-		for (int i = 0; i < 14; i++) {
-			float r = i < 5 ? 7.0 : i < 9 ? 17.0 : 32.0, w = float(i) * 2.4 + 0.5;
+		for (int i = 0; i < 24; i++) {
+			float r = 6.0 + 2.1 * float(i), w = float(i) * 2.4 + 0.5;
 			vec3 t = texture(kep, (clamp(p + vec2(cos(w), sin(w) * 0.8) * r, vec2(0.0), M - 1.0) + 0.5) / M).rgb;
-			fenyes += smoothstep(0.62, 0.95, max(t.r, max(t.g, t.b))) * (r > 20.0 ? 0.6 : 1.0);
+			fenyes += smoothstep(0.5, 1.0, max(t.r, max(t.g, t.b))) * (1.15 - r * 0.012);
 		}
-		fenyes = min(1.0, fenyes / 5.0);
+		fenyes = min(1.0, fenyes / 13.0);
 		vec2 g = (p - bluem.xy) / vec2(bluem.z, bluem.z * 0.8);
 		float hull = felho(p / vec2(46.0, 34.0) + vec2(ido * 0.07, -ido * 0.05)) * 0.6 + felho(p / vec2(19.0, 15.0) - ido * 0.06) * 0.4;
 		float szel = length((p - vec2(240.0, 140.0)) / vec2(290.0, 175.0));
-		float s = smoothstep(0.35, 1.05, length(g) * 0.5 + szel * 0.55 + (hull - 0.5) * 0.7 - fenyes * 0.75);
+		float s = smoothstep(0.28, 1.15, length(g) * 0.5 + szel * 0.55 + (hull - 0.5) * 0.7 - fenyes * 0.75);
 		s *= melyseg;      // sima, hullámzó sötét, raszter és csík nélkül (Virág, 2026-12-28)
 		float l = dot(c, vec3(0.3, 0.55, 0.15));
 		c = mix(c, (mix(vec3(l), c, 0.45) * vec3(0.5, 0.56, 0.78)) * 0.62, s);

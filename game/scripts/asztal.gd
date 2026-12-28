@@ -397,7 +397,7 @@ func _process(dt: float) -> void:
 
 # --- rajz ---
 func _dolog(r: Rajz, k: int, x: float, y: float, bal := false) -> void:
-	r.draw_set_transform(Vector2(x, y).round(), 0.0, Vector2(-1 if bal else 1, 1))
+	r.draw_set_transform(Vector2(x, y), 0.0, Vector2(-1 if bal else 1, 1))
 	r.draw_texture_rect_region(_apro, Rect2(-20, -48, 40, 48), Rect2(k * 40, 0, 40, 48))
 	r.draw_set_transform(Vector2.ZERO)
 
@@ -448,8 +448,8 @@ func _kozep_rajz(r: Rajz) -> void:
 
 func _batyu(r: Rajz, x: float, y: float) -> void:
 	if _baba.x < 0.0:      # a baba feje kilóg
-		r.draw_texture_rect_region(_babatex, Rect2(roundf(x) - 6, roundf(y) - 26, 14, 12), Rect2(56, 0, 14, 12))
-	r.draw_texture_rect_region(_kacat, Rect2(roundf(x) - 12, roundf(y) - 24, 24, 24), Rect2(48, 0, 24, 24))
+		r.draw_texture_rect_region(_babatex, Rect2(x - 6, y - 26, 14, 12), Rect2(56, 0, 14, 12))
+	r.draw_texture_rect_region(_kacat, Rect2(x - 12, y - 24, 24, 24), Rect2(48, 0, 24, 24))
 
 func _elol_rajz(r: Rajz) -> void:
 	if _szatyor.x > 0.0:
@@ -458,7 +458,7 @@ func _elol_rajz(r: Rajz) -> void:
 		_batyu(r, bluem.position.x + (-9 if bluem.flip_h else 9), bluem.position.y - 4)
 	if _kocsi and _gond:
 		var b := _gond.flip_h
-		r.draw_set_transform(Vector2(_gond.position.x + (-24 if b else 24), _gond.position.y).round(), 0.0, Vector2(-1 if b else 1, 1))
+		r.draw_set_transform(Vector2(_gond.position.x + (-24 if b else 24), _gond.position.y), 0.0, Vector2(-1 if b else 1, 1))
 		r.draw_texture_rect_region(_apro, Rect2(-20, -48, 40, 48), Rect2(160, 0, 40, 48))
 		if not _szek:
 			r.draw_texture_rect_region(_apro, Rect2(-14, -70, 40, 48), Rect2(0, 0, 40, 48))
