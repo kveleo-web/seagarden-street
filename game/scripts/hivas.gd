@@ -216,8 +216,13 @@ func _r(kulcs: String, ki := 0, auto := 1.5) -> void:      # valaki beszél: a s
 
 func _menet() -> void:
 	_dia = "var"
-	while _hallatszik:
+	var var_ta := 0.0
+	while _hallatszik and var_ta < 6.0:      # aki rögtön bejött, ne a várakozó képernyőt nézze
 		await get_tree().process_frame
+		var_ta += get_process_delta_time()
+	for p in get_children():
+		if p is AudioStreamPlayer and p.is_in_group("foszlany"):
+			create_tween().tween_property(p, "volume_db", -50.0, 1.0)
 	await get_tree().create_timer(0.8, false).timeout
 	_dia = "asztal"
 	await get_tree().create_timer(1.4, false).timeout

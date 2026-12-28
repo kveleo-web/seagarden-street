@@ -11,6 +11,7 @@ Minden fejezetnek van saját lapja. Új fejezet lapja a rajz előtt készül el,
 | 3. | `05-tancora.md` | a levél | az óra, a szóló | a közepéig játszható |
 | végig | `09-kathe-greta.md` | Terrence telefonja, a régi blog | Käthe levele, a greti.msg | az első nyomok játszhatók |
 | végig | `11-fokusz.md` | a lakás, Terrence | nagyi doboza, a kék váza | javaslat a fókuszra, Virág dönt |
+| végig | `12-kivulallo-szem.md` | – | – | lista: hol érthetetlen, hol lassú |
 | később | `04-otletek-kirakat.md` | – | az utca, karikatúrák | ötlet |
 
 ## Ami végigfut a játékon
