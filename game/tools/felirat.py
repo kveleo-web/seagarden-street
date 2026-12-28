@@ -21,6 +21,8 @@ B = {
  'P': (10, [[(0, 24), (0, 0), (5, 0), *iv(5, 7.5, 5, 7.5, -90, 90), (0, D)]]),
  'K': (10, [[(0, 0), (0, 24)], [(10, 0), (0, D), (3, D - 3), (10, 24)]]),
  'U': (11, [[(0, 0), (0, 18), *iv(5.5, 18, 5.5, 6, 180, 0), (11, 0)]]),
+ 'B': (10, [[(0, 0), (4.5, 0), *iv(4.5, 7.5, 4.5, 7.5, -90, 90), (0, D)], [(4.5, D), *iv(5, 19.5, 5, 4.5, -90, 90), (0, 24), (0, 0)]]),
+ 'L': (9, [[(0, 0), (0, 21), *iv(3, 21, 3, 3, 180, 90), (9, 24)]]),
  'I': (0, [[(0, 0), (0, 24)]]),
  'X': (10, [[(0, 0), (10, 24)], [(10, 0), (0, 24)]]),
  '1': (4, [[(0, 5), (4, 0), (4, 24)]]),
@@ -64,7 +66,7 @@ if __name__ == '__main__':
             g = max(0, 1 - min(math.hypot(i - e, j - f) for e, f in a) / 19) ** 1.7
             if g * 16 > BAYER[j % 4][i % 4] + .6: q[i, j + 2 * HH] = H('e0405e') + (int(40 + 90 * g),)
     im.crop((0, 0, int(w) + P, HH * 3)).save('art/cim/ceger.png'); print(int(w) + P, hely)
-    for nev, s in {'hetfo_hu': 'HÉTFŐ', 'hetfo_en': 'MONDAY', '1988': '1988', 'masnap_hu': 'MÁSNAP', 'masnap_en': 'NEXT DAY', 'nyar_hu': 'NYÁR', 'nyar_en': 'SUMMER', 'pentek_hu': 'PÉNTEK', 'pentek_en': 'FRIDAY'}.items():
+    for nev, s in {'hetfo_hu': 'HÉTFŐ', 'hetfo_en': 'MONDAY', '1988': '1988', 'masnap_hu': 'MÁSNAP', 'masnap_en': 'NEXT DAY', 'nyar_hu': 'NYÁR', 'nyar_en': 'SUMMER', 'pentek_hu': 'PÉNTEK', 'pentek_en': 'FRIDAY', 'berlin': 'BERLIN'}.items():
         if not s: continue
         l, w = rajz(s, 1, E2, 7, 2, 11, 6); im = Image.new('RGBA', (int(w) + 5, 40)); q = im.load()
         for _, _, a in l:

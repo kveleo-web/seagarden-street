@@ -93,6 +93,13 @@ ALAK.szomszed_fiu = { haj: 'bozont', h: BARNA, k: R('adzs', 0, 1, 2, 3), n: FN, 
 // a vonatút (scripts/vonat.gd) és Terrence, aki Bluem 31 éves korától vele jön
 ALAK.bluem_26 = { ...ALAK.bluem_felnott, h: ['3a1c1c', '5a2622', '783326', '92442e'], k: R('bkabat', 0, 1, 2, 3) };
 ALAK.bluem_26_ul = { ...ALAK.bluem_26, ul: 1 };
+// Berlin (scripts/berlin.gd): Bluem huszonnégy évesen, vasalt blúzban, kint kabátban; két idősebb helyi kolléga mackóban; a nagydarab fiú
+ALAK.bluem_24 = { ...ALAK.bluem_felnott, h: SZOKE, k: ['a89a94', 'd0c6be', 'ece4da', 'fffaf0'], n: ['1a1c2e', '26283e', '34364e', '44466a'], cipzar: 0, gomb: 1, alja: 38, bo: 0 };
+ALAK.bluem_24_kabat = { ...ALAK.bluem_felnott, h: SZOKE, k: R('rozsa', 0, 1, 2, 3), n: ['1a1c2e', '26283e', '34364e', '44466a'], alja: 26, bo: 1, cipzar: 0, gomb: 1 };
+ALAK.berlini_neni = { haj: 'bozont', h: SZURKE, k: ['5a3a62', '7a5284', '9a70a4', 'be96c4'], n: ['5a3a62', '6a4674', '7a5284', '9a70a4'], c: ['8a8e98', 'c4c8d0', 'eceef2'], v: 12.8, d: 13.4, c_: 14.4, has: 1.6, alja: 37, cipzar: 1, gorny: 2.6, mag: .95 };
+ALAK.berlini_neni_ul = { ...ALAK.berlini_neni, ul: 1 };
+ALAK.berlini_bacsi = { haj: 'bozont', h: ['7a7c86', 'a0a2ac', 'c8cad2', 'e8eaf0'], k: ['1c5a68', '286e82', '358a98', '6cbcb8'], n: ['1a4c5a', '1c5a68', '286e82', '358a98'], c: ['4a3a34', '6e5646', '92765e'], v: 14, d: 14.2, c_: 13.4, has: 3, alja: 38, cipzar: 1, gorny: 3, bajusz: 1, mag: .99 };
+ALAK.nagydarab = { haj: 'fiu', h: BARNA, k: ['23422e', '335c3e', '487a50', '6a9c68'], n: FN, c: R('kod', 0, 2, 4), v: 18.6, d: 18.8, c_: 16.6, t: 1.3, has: 4.4, alja: 37, terpesz: 1.2, mag: 1.07 };
 ALAK.kalauz = { haj: 'sapka', h: SZURKE, sap: R('farmer', 0, 1, 2, 3), k: R('farmer', 0, 1, 2, 3), n: R('belso', 0, 1, 2, 3), c: R('csizma', 0, 1, 2), v: 14, d: 13, c_: 12.6, has: 2.6, alja: 38, gomb: 1, bajusz: 1, gorny: 1.4 };
 // nagyobb alkatú, szakállas férfi (Virág, 2026-12-26); a fonatai vállig érnek
 ALAK.terrence = { haj: 'raszta', fon: .48, h: R('ohaj', 0, 0, 1, 2), k: R('lsky', 0, 1, 2, 3), n: R('orz', 0, 1, 2, 3), c: R('ules', 0, 1, 3), v: 18, d: 16.4, c_: 14.4, t: 1.26, has: 2.4, alja: 37, cipzar: 1, szakall: 1, terpesz: 1.15, mag: 1.05 };
