@@ -72,9 +72,8 @@ func _ready() -> void:
 	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
 	for n in ["hullam", "tucsok", "siraly", "arboc", "suttog", "only4you", "varos", "varos_t", "villamos", "villcseng", "szirena", "nesz_dzseki1", "nesz_dzseki2", "nesz_papir", "nesz_dobol", "nesz_sohaj", "nesz_taska", "betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "agyrugo", "babak", "eroter", "ero_bzz", "ero_brrt", "ero_shh", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj", "anyu_konyha", "anyu_szoba", "feszultseg"] + BESZED + ANYU:
-		if not ResourceLoader.exists("res://hang/%s.wav" % n):      # még nincs felvéve
-			continue
-		_hangok[n] = "res://hang/%s.wav" % n
+		if ResourceLoader.exists(hangut(n)):      # ami még nincs felvéve, kimarad
+			_hangok[n] = hangut(n)
 	for f in ResourceLoader.list_directory("res://hang"):      # minden kimondott mondat, ami fel van véve; kézi lista nem kell hozzá
 		if f.begins_with("sz_") and f.ends_with(".wav") and not _hangok.has(f.get_basename()):
 			_hangok[f.get_basename()] = "res://hang/" + f
@@ -333,6 +332,11 @@ func _elore() -> void:
 			await get_tree().process_frame
 			hangja(n)
 
+# a hosszú háttérhangok ogg-ban vannak (tools/hang_tomorit.py), a rövidek wav-ban
+func hangut(nev: String) -> String:
+	var o := "res://hang/%s.ogg" % nev
+	return o if ResourceLoader.exists(o) else "res://hang/%s.wav" % nev
+
 # minden hang akkor töltődik be, amikor először kell: nyolcszáz egyszerre másodpercekre megállította az indulást (Virág, 2026-12-28: „ahol lefagy”)
 func hangja(nev: String) -> AudioStream:
 	if _hangok[nev] is String:
@@ -350,12 +354,15 @@ func hang(nev: String, db := 0.0, pitch := 1.0) -> void:
 
 # a körbejáró változat külön példány: ha ugyanaz a fájl egyszer is megszólal valahol, az ne szóljon örökké
 var _korosek := {}
-func koros(nev: String) -> AudioStreamWAV:
+func koros(nev: String) -> AudioStream:
 	if not _korosek.has(nev):
-		var s: AudioStreamWAV = load("res://hang/%s.wav" % nev).duplicate()
-		s.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		s.loop_begin = 0
-		s.loop_end = int(s.get_length() * s.mix_rate)
+		var s: AudioStream = load(hangut(nev)).duplicate()
+		if s is AudioStreamWAV:
+			s.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			s.loop_begin = 0
+			s.loop_end = int(s.get_length() * s.mix_rate)
+		else:
+			s.loop = true
 		_korosek[nev] = s
 	return _korosek[nev]
 

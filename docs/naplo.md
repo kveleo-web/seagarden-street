@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – Hely a webes csomagban; miért hétfő
+
+**Mit:** 13 hosszú háttérhang wav helyett ogg, a csomag 1,7 MB-tal kisebb. Beírva, hogy a hétfő Bluem heti egy irodai napja.
+**Miért:** A berlini átriumhoz hely kell; a hétfőt Virág magyarázta meg.
+**Nyom:** `tools/hang_tomorit.py`, `beall.gd` (`hangut`, `koros`), `pc.gd`, `ora.gd`, `hangolo.gd`, `CLAUDE.md`, `docs/fejezetek/10-hetfok-kore.md`.
+**Ellenőrzés:** 103 szkript betölt, a hívás és a lakás robotja végigér, négy hangnál a minták száma egyezik. Füllel nincs meghallgatva.
+
 ## 2026-12-28 – A Márk-szál kimarad
 
 **Mit:** Kikerült a tervből és a tábláról. A gyűjteményben (`docs/sztori-a-kartyakbol.md`) megmarad.

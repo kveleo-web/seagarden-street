@@ -398,7 +398,7 @@ func _boritekos() -> void:
 
 func _szam(n: int, tol: float) -> void:
 	_cdszam = n
-	_zene.stream = load("res://hang/cd_alter.wav" if n == 1 else "res://hang/cd_metal.wav")
+	_zene.stream = load("res://hang/cd_alter.ogg" if n == 1 else "res://hang/cd_metal.ogg")
 	_zene.volume_db = -9.0
 	_zene.play(tol)
 

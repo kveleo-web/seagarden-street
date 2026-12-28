@@ -101,7 +101,7 @@ func _ready() -> void:
 	add_child(_fedo)
 	legkor({"feny": Vector2(420, 150), "sugar": Vector2(400, 220), "sotet": 0.22, "por": 0.5}, 480.0, 3)
 	_zene = AudioStreamPlayer.new()
-	_zene.stream = load("res://hang/torna.wav")
+	_zene.stream = load("res://hang/torna.ogg")
 	_zene.volume_db = -14.0
 	add_child(_zene)
 	_zene.finished.connect(_zene.play)      # körbejár

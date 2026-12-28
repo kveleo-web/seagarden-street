@@ -38,3 +38,5 @@ Mindig a háziállataikat, a családtagokat és hasonlókat kellett rajzolgatnia
 **Hogyan látsszon (első javaslat, a bögrealátét és a bevásárlólista nincs megépítve):** a szülői ház falán évről évre több keretezett állat és családtag lóg. A kérés mindig kedves, és mindig ugyanaz. Bluem saját, elvont rajza sosem kerül keretbe: alátét lesz belőle, vagy a hátoldalára írják a bevásárlólistát. Krampusz halála után megint őt kérik tőle, és hogy ez milyen, azt senki nem mondja ki. Kapcsolódik a gyerekkori rajzhoz (`Beall.rajza`), a festő nagypapához és a 32 éves grafikai szálhoz.
 
 **Kimarad (Virág, 2026-12-28):** a Márk-szál. „Így is, úgy is ez a jövő.”
+
+**Miért hétfő (Virág, 2026-12-28):** heti négy nap otthoni munka, egy nap iroda: ez a hétfő. Emiatt hétfőnként számít, mi van rajta, és ki mit szól hozzá; a többi napon senki nem látja.

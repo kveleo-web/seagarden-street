@@ -21,13 +21,7 @@ func _ready() -> void:
 	for a in ADOK:
 		var p := AudioStreamPlayer.new()
 		var n: String = a[1] + "_" + Beall.nyelv if a[1] in ["duo", "harmadik"] else a[1]
-		var s: AudioStream = (load("res://hang/%s.%s" % [n, "ogg" if a[1] in ["duo", "harmadik"] else "wav"])).duplicate()
-		if s is AudioStreamOggVorbis:
-			s.loop = true
-		else:
-			s.loop_mode = AudioStreamWAV.LOOP_FORWARD
-			s.loop_end = int(s.get_length() * s.mix_rate)
-		p.stream = s
+		p.stream = Beall.koros(n)
 		p.volume_db = -60.0
 		add_child(p)
 		p.play()
