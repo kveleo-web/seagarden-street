@@ -12,6 +12,8 @@ var _be := 0.0
 var _all := 0.0
 var _zar := false
 signal kesz
+static var most: LevelOlvas      # a nyitott lap
+var sotet := false      # valaki lekapcsolta a monitort
 
 static func fut(j: Jelenet, l: Array, monitor := false) -> void:
 	var n := LevelOlvas.new()
@@ -19,9 +21,11 @@ static func fut(j: Jelenet, l: Array, monitor := false) -> void:
 	n.kepernyo = monitor
 	n.z_index = 60
 	j.ui.add_child(n)
+	most = n
 	j.bemenet = n._bem
 	await n.kesz
 	j.bemenet = Callable()
+	most = null
 	n.queue_free()
 
 func _bem(e: InputEvent) -> void:
@@ -43,6 +47,15 @@ func _bem(e: InputEvent) -> void:
 			Beall.hang("kattan" if kepernyo else "nesz_papir", -14.0, 1.0)
 		else:
 			_zarul()
+
+func kikapcsol() -> void:
+	if _zar:
+		return
+	_zar = true
+	sotet = true
+	Beall.hang("kattan", -8.0, 0.7)
+	await get_tree().create_timer(0.9, false).timeout
+	_zarul()
 
 func _zarul() -> void:
 	_zar = true
@@ -67,6 +80,9 @@ func _draw() -> void:
 	draw_texture(l.kep, p, Color(1, 1, 1, e))
 	if l.has("rajz"):
 		l.rajz.call(self, p)
+	if sotet:
+		draw_rect(Rect2(p, m), Color("0c0c14"))
+		draw_rect(Rect2(p, Vector2(m.x, 1)), Color("2a2c3c"))
 	var sorok: Array = l.get("sorok", [])
 	if sorok.is_empty():
 		return

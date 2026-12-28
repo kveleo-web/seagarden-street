@@ -23,6 +23,9 @@ func _ready() -> void:
 			var h: Vector2 = [Vector2(110, 240), Vector2(262, 240), Vector2(110, 222), Vector2(428, 240), Vector2(262, 222), Vector2(112, 206)][i]
 			r.draw_texture_rect_region(T, Rect2(h - Vector2(20, 40), Vector2(40, 40)), Rect2([0, 40, 0, 40, 80, 40][i], 0, 40, 40)))
 
+func _este() -> bool:
+	return not reggel
+
 func _olt() -> void:
 	var a := bluem.animation
 	bluem.sprite_frames = Ruha.frames(ALAK[("bluem_f%d" % Beall.fules) if _fules else "felnott"][0], visel)

@@ -20,6 +20,7 @@ Minden nyom mellé jut egy ellenkező is. Aki azt hiszi, tudja a választ, a kö
 | Apu postafiókja | `pc.gd`, Levelek | Gréta válaszolt: „Vegyél fel valami kéket” (a kék Terrence pulóverében tér vissza) | a jelszó Bluem kitalált születésnapja, 19840607 (Virág); a számpárok a folyosói automatánál jönnek elő, összekeverve; mellette az egérke receptje, „dupla fahéj, úgy szereti”, és Bluem első próbalevele, amit eltett |
 | Terrence régi blogja | `lakas.gd`, a kisszoba gépe | M.-ről ír, a kék pulóverről; bluem hozzászólt | „egyszer neked is lesz ilyen” |
 | Terrence telefonja | `lakas.gd`, magától | este felvillan, ő odanéz | „A nyomda.” Lehet, hogy tényleg |
+| Terrence elrakodik | `lakas.gd`, esténként | dolgok tűnnek el a helyükről, és ha Bluem odamegy, másról beszél | vigyáz rá: teát visz, fölállítja a gép mellől, vacsorázni hívja |
 
 A levél egy része elázott és kikopott, Bluem is csak töredékesen olvassa. Az orgona (nagypapa kedvenc virága) sora tiszta, és egy préselt ág van a lap aljára téve.
 

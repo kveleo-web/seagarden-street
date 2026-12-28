@@ -2,6 +2,17 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — Terrence rakodik, és fölállítja Bluemet a gép mellől
+
+- **Mit (lakás, este):** amíg Bluem másfelé jár, Terrence konyharuhába tekerve eltesz pár dolgot; estéről estére kevesebb van a helyén. Ha Bluem közel megy, becsuk egy fiókot, és teát kínál. A gépnél először teát visz, másodszor a vállára teszi a kezét, harmadszor lekapcsolja a monitort: „Gyere, kihűl a vacsora.” Aznap este nincs több nyomozás. Ettől kezdve a következő estéken hamarabb jön.
+- **A kanapén** filmből idéz. Bluem sem a filmre, sem a rendezőre nem emlékszik, és Terrence ezt szereti benne. Csak a melegebb fényből látszik.
+- **Családi fotók:** Terrence anyukájának három képe. Ha Bluem nézi, a saját arca csúnyára rajzolódik; ha Terrence, akkor ugyanazon a képen rendes. Az üvegen a néző tükörképe látszik.
+- **Miért:** Virág kérése. A nyomozás megfordul: Bluem titkot lát abban, hogy Terrence dug előle valamit, pedig vigyáz rá. Hogy a telefonján ki ír, továbbra sem derül ki.
+- **Határ:** hogy mit és miért tesz el, senki nem mondja ki; nincs hozzá közelkép, és nem lehet megkeresni. Ez nem lehet feladvány.
+- **Kitalált:** a mondatok, a film, a keresések, a fotók és rajtuk Terrence anyukájának külseje, a kisfiú.
+- **Nyom:** `game/scripts/lakas.gd` (`_pakol`, `_gep`, `_filmes`, `_fotok`), `csaladi.gd`, `level_olvas.gd`, `tools/csaladi.py`, `tools/kereso.py`; mentett: `Beall.elrakta`, `Beall.felallt`.
+- **Ellenőrzés:** az este végigjátszva magyarul, a hétfők körében angolul is; reggel Terrence nem rakodik. Hang még nincs a mondatokhoz.
+
 ## 2026-12-28 — A robogós fiú, és a rossz érzés, ami később bármikor visszajön
 
 - **Mit:** új rész a házban, a gyerekszoba és papa halála között. Nyár, Bluem tizenöt, Argoszt sétáltatja: szőkésbarna haj, top, pattanásos váll, rózsaszín napszemüveg. A hosszú rasztás robogós fiú egyszer odaszól neki, aztán a haverjával nevet. Egy este brahiból fölhívja a vezetékest. Anyu nagy feneket kerít neki. A második sétán minden jelnek látszik, a fiú mégis oda se néz, a haverjának dudál, a kátyú miatt lassít. Bluem körül kialszanak a színek.

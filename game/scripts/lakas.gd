@@ -64,6 +64,14 @@ func _ready() -> void:
 	Beall.hatterhang("eso", -26.0)
 	_teri = _ulo("terrence", 178, 235, false)
 	Rajz.uj(self, 3, _tel_rajz)
+	_elrakva = Beall.elrakta
+	_gepn = 1 if Beall.felallt else 0
+	Rajz.uj(self, 5, _viszi_rajz)
+	_nyomoz.set_meta("szorny", 0.0)
+	add_child(_nyomoz)
+	szorny(_nyomoz)
+	if _este():
+		_pakol()
 	if este:
 		_dob[0].x = 380.0
 		_dob[0].y = 128.0
@@ -167,12 +175,14 @@ func _helyek() -> void:
 		0:
 			hely(130, 146, _maszik.bind(1), false, false, Vector2(136, 196))
 			hely(230, 243, _maszik.bind(2), false, false, Vector2(240, 196))
-			targy(18, 44, _gep, Rect2(19, 177, 24, 17), Vector2(31, 172))
+			if not _gep_ki:
+				targy(18, 44, _gep, Rect2(19, 177, 24, 17), Vector2(31, 172))
 			if Beall.patko:
 				targy(228, 246, _patko_szol, Rect2(227, 98, 20, 22), Vector2(237, 100))
 			if Beall.rajza == 2:
 				targy(228, 246, _rajzat, Rect2(229, 64, 60, 36), Vector2(259, 78))
 			diszlet(66, 82, _szekreny, Rect2(64, 152, 18, 88), Vector2(73, 160))
+			targy(106, 127, _fotok, Rect2(110, 146, 30, 20), Vector2(125, 142))
 			diszlet(148, 156, _kopog, Rect2(146, 100, 8, 60), Vector2(150, 140))
 			targy(176, 214, _kanape, Rect2(158, 196, 60, 40), Vector2(200, 186))
 			diszlet(160, 174, _ablak, Rect2(168, 46, 46, 134), Vector2(190, 110))
@@ -366,10 +376,330 @@ func _gep() -> void:
 	bluem.flip_h = false
 	Beall.hang("betu", -14.0)
 	await _nyul(0.9)
-	await LevelOlvas.fut(self, [{"kep": load("res://art/fejezet3/blog_lap.png"), "p": Vector2(80, 24), "rajz": _blog}], true)
+	if not _este():
+		await _blogot()
+		return
+	while _jar:
+		await get_tree().process_frame
+	_gepn += 1
+	bluem.visible = false
+	_bl_ul = _ulo(("bluem_f%d" % Beall.fules) if _fules else "bluem_felnott", 30, 238, false)
+	create_tween().tween_method(func(v: float): _nyomoz.set_meta("szorny", v), _nyomoz.get_meta("szorny", 0.0), [0.35, 0.6, 0.95][mini(_gepn, 3) - 1], 5.0)
+	match _gepn:
+		1:
+			_teat_hoz()
+			await _blogot()
+		2:
+			_kereses = 0.0
+			_vallara()
+			await _keres()
+		_:
+			_kereses = 0.0
+			_leallit()
+			await _keres()
+	while _jar:
+		await get_tree().process_frame
+	if _bl_ul:
+		_bl_ul.queue_free()
+		_bl_ul = null
+	bluem.visible = true
+	if _gepn >= 3:
+		await _vacsorahoz()
+		return
 	bluem.flip_h = false      # a szoba túlsó végében ott ül, akiről szól
-	await var_(1.2)
-	_teltel = 0.0
+	await var_(0.8)
+	create_tween().tween_method(func(v: float): _nyomoz.set_meta("szorny", v), _nyomoz.get_meta("szorny", 0.0), 0.0, 9.0)
+	if _gepn == 1:
+		_teltel = 0.0
+
+func _blogot() -> void:
+	await LevelOlvas.fut(self, [{"kep": load("res://art/fejezet3/blog_lap.png"), "p": Vector2(80, 24), "rajz": _blog}], true)
+
+func _keres() -> void:
+	await LevelOlvas.fut(self, [{"kep": load("res://art/fejezet3/kereso.png"), "p": Vector2(90, 40), "rajz": _keresorajz}], true)
+
+# amit beír, és amit a gép felel rá
+var _kereses := 0.0
+func _keresorajz(n: Node2D, p: Vector2) -> void:
+	var m := str(mini(_gepn, 3))
+	var regi := _kereses
+	_kereses += get_process_delta_time()
+	var q := Beall.t("ke_q" + m)
+	var db := clampi(int((_kereses - 0.7) * 9.0), 0, q.length())
+	if db != clampi(int((regi - 0.7) * 9.0), 0, q.length()):
+		Beall.hang("betu", -20.0, randf_range(0.9, 1.1))
+	Iras.rajzol(n, "Wuggle", p + Vector2(20, 26), Color("3a6a94"))
+	Iras.rajzol(n, q.left(db), p + Vector2(24, 51), Color("2a2430"))
+	if fposmod(_kereses, 1.0) < 0.6:
+		n.draw_rect(Rect2(p + Vector2(26 + Iras.szeles(q.left(db)), 51), Vector2(1, 11)), Color("2a2430"))
+	for i in 3:
+		if _kereses > 0.9 + q.length() / 9.0 + i * 0.35:
+			var y := p.y + 80 + i * 26
+			if m == "3":      # a kereső fejezi be helyette
+				Iras.rajzol(n, Beall.t("ke_3" + "abc"[i]), Vector2(p.x + 24, y), Color("4a4656"))
+			else:
+				Iras.rajzol(n, Beall.t("ke_2" + "abc"[i]), Vector2(p.x + 24, y), Color("2f5a9a") if i else Color("8a3a34"))
+
+# --- Terrence rakodik (Virág, 2026-12-28) ---
+# Amíg Bluem másfelé jár, estéről estére eltesz pár dolgot a lakásból. Hogy miért, senki nem mondja, és amit elvisz, azt a játékos nem keresheti meg.
+# Bluem ebből is titkot olvas ki. A gép mellől is ő állítja föl: először teát visz, aztán a vállára teszi a kezét, harmadszor lekapcsolja a monitort.
+const PAKOL := [[372.0, Vector2(374, 178)], [394.0, Vector2(394, 158)], [417.0, Vector2(417, 234)], [58.0, Vector2(59, 190)]]
+var _elrakva := 0
+var _jar: AnimatedSprite2D
+var _kezben := ""            # "ruha": konyharuhába tekerve viszi; "bogre"
+var _gepn := 0
+var _gep_ki := false
+var _bogre := false
+var _nyomoz := Node2D.new()
+var _uresnel := 0.0
+
+func _este() -> bool:
+	return true
+
+func _teri_fel() -> AnimatedSprite2D:
+	while _jar:
+		await get_tree().process_frame
+	_jar = figura("terrence", 180, TALP[0])
+	_jar.z_index = 1
+	_teri.visible = false
+	Beall.hang("dobban", -28.0, 1.2)
+	return _jar
+
+func _teri_le() -> void:
+	await setal(_jar, 180, 56)
+	_figurak.erase(_jar)
+	_jar.queue_free()
+	_jar = null
+	_kezben = ""
+	_teri.visible = true
+	Beall.hang("dobban", -28.0, 1.1)
+
+func _pakol() -> void:
+	var var_ido := 9.0
+	while _elrakva < PAKOL.size():
+		await get_tree().process_frame
+		if _agyban:
+			return
+		var x: float = PAKOL[_elrakva][0]
+		if jatekos == null or _foglalt or _jar or _gep_ki or (_szint == 0 and absf(bluem.position.x - x) < 100.0):
+			continue
+		var_ido -= get_process_delta_time()
+		if var_ido > 0.0:
+			continue
+		var_ido = 16.0
+		await _teri_fel()
+		await setal(_jar, x - 6.0, 56)
+		_jar.flip_h = false
+		await var_(0.3)
+		if _szint == 0 and _lepcso < 0 and absf(bluem.position.x - x) < 70.0:      # rajtakapta: becsuk egy fiókot, és másról beszél
+			Beall.hang("kattan", -12.0, 0.7)
+			_jar.flip_h = bluem.position.x < _jar.position.x
+			await mond(_jar, "pk_t", {"auto": 1.0})
+		else:
+			_jar.play("nyul")
+			await var_(0.5)
+			_elrakva += 1
+			Beall.elrakta = _elrakva
+			_kezben = "ruha"
+			Beall.hang("nesz_dzseki2", -20.0, 1.1)
+			await var_(0.4)
+		await _teri_le()
+
+func _teat_hoz() -> void:
+	await _teri_fel()
+	_kezben = "bogre"
+	await setal(_jar, 66, 56)
+	_jar.play("nyul")
+	await var_(0.4)
+	_kezben = ""
+	_bogre = true
+	Beall.hang("koppan", -18.0, 1.4)
+	await var_(0.5)
+	await _teri_le()
+
+func _vallara() -> void:
+	await get_tree().create_timer(3.0, false).timeout
+	await _teri_fel()
+	await setal(_jar, 48, 48)
+	_jar.play("nyul")
+	while LevelOlvas.most:
+		await get_tree().process_frame
+	_jar.play("nyul")      # a keze a vállán marad egy kicsit
+	_jar.frame = 2
+	_jar.pause()
+	await get_tree().create_timer(2.2, false).timeout
+	allj(_jar)
+	await _teri_le()
+
+func _leallit() -> void:
+	await get_tree().create_timer(3.4, false).timeout
+	await _teri_fel()
+	await setal(_jar, 50, 56)
+	while LevelOlvas.most and _kereses < 1.6 + Beall.t("ke_q3").length() / 9.0 + 2.0:
+		await get_tree().process_frame
+	_jar.play("nyul")
+	await var_(0.4)
+	if LevelOlvas.most:
+		await LevelOlvas.most.kikapcsol()
+	else:
+		Beall.hang("kattan", -8.0, 0.7)
+	_gep_ki = true
+	create_tween().tween_method(func(v: float): _nyomoz.set_meta("szorny", v), _nyomoz.get_meta("szorny", 0.0), 0.0, 6.0)
+	await var_(0.8)
+	await mond(_jar, "ge_t", {"auto": 1.2})
+	_figurak.erase(_jar)
+	var t := _jar
+	_jar = null
+	_kisero = t
+var _kisero: AnimatedSprite2D
+
+func _vacsorahoz() -> void:      # együtt mennek át a kanapéhoz; aznap este nincs több nyomozás
+	Beall.felallt = true
+	_figurak.append(_kisero)
+	setal(bluem, 212, 46)
+	await get_tree().create_timer(0.7, false).timeout
+	await setal(_kisero, 180, 46)
+	_figurak.erase(_kisero)
+	_kisero.queue_free()
+	_kisero = null
+	_teri.visible = true
+	while absf(bluem.position.x - 212.0) > 1.0:
+		await get_tree().process_frame
+	_film = true
+	await _melle()
+	_helyek()
+
+# Terrence anyukájának családi fotói (Virág, 2026-12-28). Bluem iszonyat csúnyának látja magát rajtuk, Terrence nem. Ugyanazok a képek.
+var _fotozott := false
+func _fotok() -> void:
+	bluem.flip_h = false
+	await _nyul(0.4)
+	await Csaladi.fut(self, false, [0, 1, 2])
+	if not _este() or _fotozott:
+		return
+	_fotozott = true
+	await _teri_fel()
+	await setal(_jar, 138, 56)
+	await Csaladi.fut(self, true, [0, 1, 2])
+	await mond(_jar, "cs_t1", {"auto": 1.1})
+	await mond(bluem, "cs_b1", {"auto": 0.7})
+	await mond(_jar, "cs_t2", {"auto": 1.2})
+	_teri_le()
+	await var_(1.4)
+	await Csaladi.fut(self, false, [2])      # még egyszer megnézi, ugyanazt
+
+# Terrence filmből idéz. Bluem soha egyetlen rendezőre és sorra sem emlékszik, és Terrence pont ezt szereti benne (Virág, 2026-12-28).
+# Nem mondja ki, nem javítja ki: közelebb dől, és körülöttük melegebb lesz a fény. A film és az idézet kitalált.
+var _film := false
+var _meleg := 0.0
+var _melegcel := 0.0
+func _filmes() -> void:
+	await mond(_teri, "fi_t1", {"auto": 1.8})
+	var m: Array = await Mondat.fut(self, _bl_ul, [["fi_a", ["fi_a1", "fi_a2"]]], 14.0)
+	if m.size() == 2:
+		await mond_szoveg(_bl_ul, Mondat.szoveg(m), {"auto": 1.2})
+	await get_tree().create_timer(0.9, false).timeout
+	_melegcel = 0.55
+	await mond(_teri, "fi_t2", {"auto": 1.2})
+	await mond(_bl_ul, "fi_b1", {"auto": 1.4})
+	_teri.frame = 1
+	_melegcel = 1.0
+	await get_tree().create_timer(1.3, false).timeout
+	await mond(_teri, "fi_t3", {"auto": 1.3})
+	_teri.frame = 0
+	await get_tree().create_timer(1.0, false).timeout
+	await mond(_teri, "fi_t4", {"auto": 1.2})
+	await mond(_bl_ul, "fi_b2", {"auto": 1.6})
+	_teri.position.x = 180.0
+	_vetit = true
+	await get_tree().create_timer(2.0, false).timeout
+var _vetit := false
+
+func _viszi_rajz(r: Rajz) -> void:
+	var f := _jar if _jar else _kisero
+	if f and _kezben != "":
+		var h := f.position + Vector2(-9 if f.flip_h else 9, -25)
+		if _kezben == "ruha":
+			r.p(h.x - 4, h.y, 9, 5, Color("d8cfc0"))
+			r.p(h.x - 4, h.y, 9, 1, Color("f0e8d8"))
+			r.p(h.x - 1, h.y, 1, 5, Color("b85a50"))
+			r.p(h.x + 2, h.y, 1, 5, Color("b85a50"))
+			r.p(h.x - 4, h.y + 4, 9, 1, Color("aca090"))
+		else:
+			_bogret(r, h)
+	_meleg = move_toward(_meleg, _melegcel, r.dt * 0.25)
+	if _meleg > 0.0:
+		Ragyogas.fenyfolt(r, Vector2(192, 206), 110, 84, Color(1.0, 0.8, 0.5, 0.15 * _meleg))
+	if _vetit:      # a film fénye a lapos gépről, az ölükben
+		var v := 0.16 + 0.05 * sin(r.t * 2.3) + 0.04 * sin(r.t * 5.1 + 1.0)
+		r.p(187, 214, 12, 1, Color("8a8a98"))
+		r.p(188, 208, 10, 6, Color("2a2c3c"))
+		r.p(189, 209, 8, 4, Color(0.6, 0.76, 0.92).lerp(Color(0.92, 0.8, 0.6), 0.5 + 0.5 * sin(r.t * 0.7)))
+		Ragyogas.fenyfolt(r, Vector2(193, 204), 60, 46, Color(0.7, 0.84, 1.0, v * 0.6))
+
+func _bogret(r: Rajz, h: Vector2) -> void:
+	r.p(h.x - 2, h.y, 5, 5, Color("c8742a"))
+	r.p(h.x - 2, h.y, 5, 1, Color("f0c890"))
+	r.p(h.x - 2, h.y + 4, 5, 1, Color("8a4a1c"))
+	r.p(h.x + 3, h.y + 1, 1, 3, Color("c8742a"))
+
+# ami még a helyén van; ami nincs, annak csak a helye látszik
+func _holmik(r: Rajz) -> void:
+	r.p(365, 167, 16, 3, Color("5a4636"))
+	r.p(365, 167, 16, 1, Color("8a6a4a"))
+	if _elrakva < 1:
+		for q in [[367, 7], [371, 9], [376, 6]]:
+			r.p(q[0], 166, 2, 5, Color("2a2430"))
+			r.p(q[0], 171, 2, q[1], Color("c8ccd0"))
+			r.p(q[0] + 1, 171, 1, q[1] - 1, Color("8c9098"))
+	if _elrakva < 2:      # bádogdoboz a hűtő tetején
+		r.p(388, 149, 13, 9, Color("d8d4c4"))
+		r.p(388, 149, 13, 2, Color("f0ece0"))
+		r.p(388, 151, 13, 1, Color("a8a498"))
+		r.p(399, 149, 2, 9, Color("b0ac9c"))
+		r.p(393, 153, 3, 1, Color("4a8a6a"))
+		r.p(394, 152, 1, 3, Color("4a8a6a"))
+	else:
+		r.p(388, 157, 13, 1, Color("c4bcae"))
+	if _elrakva < 3:      # flakonok a mosdó alatt
+		for q in [[412, 9, "4a82c4", "8ab4dc"], [416, 7, "e0b84a", "f6e08a"], [430, 8, "c05a78", "e494a8"]]:
+			r.p(q[0], 234 - q[1], 4, q[1], Color(q[2]))
+			r.p(q[0], 234 - q[1], 1, q[1], Color(q[3]))
+			r.p(q[0] + 1, 232 - q[1], 2, 2, Color("ece6da"))
+	r.p(57, 190, 5, 6, Color("4a7a78"))      # pohár a gép mellett
+	r.p(57, 190, 2, 6, Color("74a8a0"))
+	r.p(60, 185, 1, 5, Color("e0a83c"))
+	if _elrakva < 4:
+		r.p(57, 186, 2, 2, Color("d8603a"))
+		r.p(58, 188, 1, 2, Color("a83c24"))
+	r.p(111, 148, 30, 17, Color(0.03, 0.08, 0.07, 0.45))      # három családi fotó egy keretben
+	r.p(110, 146, 30, 17, Color("6e4a30"))
+	r.p(110, 146, 30, 1, Color("a8744a"))
+	for i in 3:
+		var x := 112 + i * 9
+		r.p(x, 148, 8, 13, Color(["8a6248", "8ab4b8", "b49a78"][i]))
+		r.p(x, 157, 8, 4, Color(["e8dcc8", "e8dcc8", "7a4a52"][i]))
+		for q in [[[1, 150, 0], [3, 152, 1], [5, 151, 2]], [[1, 152, 2], [3, 153, 1], [5, 150, 0]], [[1, 152, 1], [3, 152, 2], [5, 150, 0]]][i]:
+			r.p(x + q[0], q[1], 2, 2, Color(["33251c", "b4a69a", "a8431f"][q[2]]))
+			r.p(x + q[0], q[1] + 2, 2, 1, Color("e4ac86"))
+			r.p(x + q[0], q[1] + 3, 2, 157 - q[1] - 2, Color(["2a2934", "923848", "65704e"][q[2]]))
+	if _gep_ki:
+		r.p(21, 179, 20, 12, Color("0e0e16"))
+		r.p(21, 179, 20, 1, Color("1e2030"))
+	if _bogre:
+		_bogret(r, Vector2(44, 191))
+
+# ha megáll egy üres hely előtt, Terrence felé néz
+func _uresre_nez(dt: float) -> void:
+	if jatekos == null or _foglalt or _szint != 0 or not _este():
+		_uresnel = 0.0
+		return
+	var ott := false
+	for i in _elrakva:
+		ott = ott or absf(bluem.position.x - PAKOL[i][0]) < 14.0
+	_uresnel = _uresnel + dt if ott and _v == 0.0 else 0.0
+	if _uresnel > 1.3 and _uresnel - dt <= 1.3:
+		bluem.flip_h = (_jar.position.x if _jar else _teri.position.x) < bluem.position.x
 
 # Terrence régi blogja, a mentett lapok közt. Akkor még csak olvasta (Virág, 2026-12-27: bloggerként ismerkedtek meg).
 func _blog(n: Node2D, p: Vector2) -> void:
@@ -503,6 +833,11 @@ func _konyv() -> void:
 
 # leül Terrence mellé. Itt nem jön se tenger, se csillag: esik az eső, ég a lámpa.
 func _kanape() -> void:
+	while _jar:
+		await get_tree().process_frame
+	await _melle()
+
+func _melle() -> void:
 	bluem.visible = false
 	_bl_ul = _ulo(("bluem_f%d" % Beall.fules) if _fules else "bluem_felnott", 203, 235, true)
 	Beall.hang("dobban", -24.0, 1.3)
@@ -522,14 +857,20 @@ func _kanape() -> void:
 	ugrik(kamera, z.x * 2.0, Vector2(190, 184), 2.4)
 	Beall.hatterhang("eso", -20.0)
 	await get_tree().create_timer(3.0, false).timeout
-	if beszel:
+	if _film:
+		_film = false
+		await _filmes()
+	elif beszel:
 		await _melo()
 	await var_nyomas()
+	_melegcel = 0.0
+	_vetit = false
 	ugrik(kamera, z.x, h, 0.7)
 	await var_(0.5)
 	kovet = k
 	Beall.hatterhang("eso", -26.0)
 	_bl_ul.queue_free()
+	_bl_ul = null
 	bluem.visible = true
 
 # Mindketten a saját munkájukról beszélnek. Bármit mond az egyik, a másik a sajátját folytatja (Virág, 2026-12-27).
@@ -560,6 +901,8 @@ func _lefekszik() -> void:
 		_fuleset_vesz()
 	await setal(bluem, 324, 40)
 	bluem.visible = false
+	while _jar:
+		await get_tree().process_frame
 	_agyban = true
 	Beall.hang("dobban", -22.0, 1.2)
 	await get_tree().create_timer(1.6, false).timeout
@@ -607,6 +950,7 @@ func _process(dt: float) -> void:
 	if _lepcso >= 0 and jatekos != null and not _foglalt:
 		_lepcson()
 	_t += dt
+	_uresre_nez(dt)
 	if not _repul.is_empty():
 		_repul.t = minf(1.0, _repul.t + dt * 0.45)
 	_sziget(dt)
@@ -700,6 +1044,7 @@ func _emlekek(r: Rajz) -> void:
 		r.draw_texture_rect_region(_allatkep, Rect2(53, 68, 17, 13), Rect2(13 * 32 + 14, 5, 17, 13))
 
 func _hatul(r: Rajz) -> void:
+	_holmik(r)
 	_emlekek(r)
 	_sziget_rajz(r)
 	if _szomszed:      # szemben eloltják a villanyt, máshol fölgyullad

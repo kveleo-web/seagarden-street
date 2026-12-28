@@ -76,7 +76,7 @@ A szóló jelenet (`szolo.gd`) már erről szól: a fény, amiben a másik lány
 - **A két szál egy:** a családban a hamis jelet hangosan megünneplik (robogós fiú), a valódit elteszik és hallgatnak róla (Käthe levele). Bluem mindkettőt örökli: mindent jelnek lát, és semmit nem kérdez meg.
 - **Három jel, három kimenet:** a robogós fiúé hamis, a babáé igaz (Bluem előre látta, legyintettek), Terrence-é eldöntetlen. A baba nélkül a robogós rész azt sugallja, hogy Terrence is ártatlan, és elbillen a „sosem dől el”.
 - **A hallgatásnak nincs döntése:** Käthe levelét Bluem elolvassa, és a doboz becsukódik. Nem lehet eltenni, visszatenni vagy anyunak megmutatni, pedig ez a mag.
-- **Terrence csak gyanúsított:** kedves, de kevés olyan pillanat van, amiért fájna elveszíteni.
+- **Terrence csak gyanúsított:** kedves, de kevés olyan pillanat van, amiért fájna elveszíteni. (Azóta kész: a vigyázós, filmes este és a családi fotók, `lakas.gd`.)
 - **Anyu is látszani akar:** a FLIDA őre őt nézi, a robogós fiúnál a lányán át örül. Ugyanaz az éhség egy nemzedékkel feljebb.
 - **A mentornak van már jelöltje:** Baba, az új csapatvezető a hívásban. Négyszemközti időpontot küld, minden időpontban ráér, és nem tud Bluemről semmit.
 
