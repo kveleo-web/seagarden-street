@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — Berlin: a kvíz nyilvános volt
+
+- **Mit:** a jegyzetekben és a táblán javítva: a kvíz a támogatott cég nyilvános honlapján volt, senki nem szólt rá Bluemre; az érzés belülről jött. Terrence blogja kikerült a berlini részből.
+- **Miért:** Virág pontosította a saját történetét.
+- **Nyom:** `docs/fejezetek/08-otletek-nemetorszag.md`, `11-fokusz.md`, `10-hetfok-kore.md`.
+- **Ellenőrzés:** a kvíz minden említése átnézve a `docs/` lapjain.
+
 ## 2026-12-28 — A pesti lány naplója: gyöngyvér
 
 - **Mit:** a kitalált naplóíró neve pötyi helyett gyöngyvér (fül és fejléc). A rajz fájlneve (`potyi_rajz`) maradt.

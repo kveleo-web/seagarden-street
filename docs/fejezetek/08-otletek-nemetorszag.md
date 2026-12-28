@@ -17,7 +17,7 @@ Virág kérése (2026-12-27), későbbi részekhez. Még nem épül.
 5. Utána kiírás az intraneten: a svédasztal csak a berlini kollégáknak van.
 6. A támogatott cég honlapján kvíz: hogyan érezné magát, ha a support nem csak anyanyelvi kollégákból állna.
 
-**Hogyan látsszon:** Bluem a kvízre véletlenül akad rá, kattintgatás közben. Mindig is szeretett nyomozni, és meglátni azt, ami nem neki szól (Virág, 2026-12-28); ez köti a Käthe–Gréti-szálhoz. Nem tölti ki, csak elolvassa. Senki nem mondja ki, mi a baj. A nagydarab fiúból kiderül, hogy rendes. A cég, az ügyfél és a fiú nem lehet felismerhető.
+**Hogyan látsszon:** a kvíz a támogatott cég nyilvános honlapján van, bárki láthatja; Bluem kattintgatás közben véletlenül akad rá. Nem titok, és nem szólnak neki, hogy nincs hozzá köze. Csak magában kezdi szarul, nagyon külföldinek érezni magát (Virág, 2026-12-28). A játék ezt nem írja ki. Az egyetlen dolog, amit tényleg jeleznek nekik, a svédasztalos kiírás. Nem tölti ki, csak elolvassa. Senki nem mondja ki, mi a baj. A nagydarab fiúból kiderül, hogy rendes. A cég, az ügyfél és a fiú nem lehet felismerhető.
 
 ### A helyszín (Virág, 2026-12-28)
 

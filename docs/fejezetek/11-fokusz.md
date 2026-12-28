@@ -32,7 +32,7 @@ Nem az öröklődik, hogy a férfiaknak titkuk van, hanem az, hogy a nők megtal
 
 1. **Este, a telefon.** Terrence zuhanyzik, a telefonja az asztalon felvillan. Megnézi, vagy nem. Ha megnézi, olyat lát, ami mindkettőt jelentheti. Ha nem, tovább villog. Egyik sem a jó válasz.
 2. **Bluem doboza.** Amit talál, azt elteszi. Egyszer csak ugyanolyan tele van, mint nagyié.
-3. **Berlin.** Ugyanazzal a kattintgatással akad rá a kvízre és Terrence akkori blogjára. Nappal udvariasan jelzik neki, mi nem neki szól, este egyedül olvassa, kinek szólt a kék pulóver. A németek ugyanúgy mosolyognak, csak írásban.
+3. **Berlin.** A kvíz a támogatott cég nyilvános honlapján van, bárki láthatja. Senki nem szól Bluemnek, senki nem néz rá. Magában kezdi szarul és nagyon külföldinek érezni magát (Virág, 2026-12-28). Ez köti a fő szálhoz: a szorongás itt is belül indul, kívülről nem látszik semmi. Terrence blogja nem ide tartozik, az a lakásban marad.
 
 ## Ami háttérbe megy (nem törlődik)
 
