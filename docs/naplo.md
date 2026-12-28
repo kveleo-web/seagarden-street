@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — A pesti lány naplója: gyöngyvér
+
+- **Mit:** a kitalált naplóíró neve pötyi helyett gyöngyvér (fül és fejléc). A rajz fájlneve (`potyi_rajz`) maradt.
+- **Miért:** Virág kérése.
+- **Nyom:** `game/scripts/pc.gd`, `szovegek.gd`.
+- **Ellenőrzés:** képernyőképen a fül és a fejléc.
+
 ## 2026-12-28 — Fókuszjavaslat: ami öröklődik
 
 - **Mit:** az összes fejezetlap és a kártyák átnézése; javaslat, hogyan álljon középre a Käthe–Gréti–Terrence-szál. A játékban semmi nem változott. A berlini átrium rajza erre vár.

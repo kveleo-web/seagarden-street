@@ -661,7 +661,7 @@ func _valaszt(e: InputEvent, katt: bool, ok: bool, l: int, n: int) -> void:
 const LAPOK := ["blackharbour", "naplok", "lama", "macska", "ora"]
 var _naplo := 0
 var _potyi: Texture2D = load("res://art/fejezet3/potyi_rajz.png")      # ahogy Bluem elképzeli
-var _pn := 0                        # pötyi hányadik bejegyzése
+var _pn := 0                        # gyöngyvér hányadik bejegyzése
 var _pir := ""
 var _pt := 0.0
 var _isen := [false, false, false]      # hozzászólt-e
@@ -688,7 +688,7 @@ func _lap_be(e: InputEvent, katt: bool, ok: bool, l: int) -> void:
 				if Rect2(K + Vector2(10 + i * 91, 44), Vector2(88, 14)).has_point(e.position):
 					_naplo = i
 			ir = Rect2(K + Vector2(14, 140), Vector2(130, 18)).has_point(e.position)
-		if ir and _naplo == 2:      # pötyinek nem küldi el: beírja, aztán kitörli
+		if ir and _naplo == 2:      # gyöngyvérnek nem küldi el: beírja, aztán kitörli
 			if _pir == "":
 				_pir = Beall.t("pc_pir%d" % (_pn % 4 + 1))
 				_pt = 0.0
@@ -1288,7 +1288,7 @@ func _bongeszo(r: Rajz) -> void:
 			_sz(r, Beall.t("pc_naplok"), 14, 32, Color("7a5446"))
 			for i in 3:
 				r.p(K.x + 10 + i * 91, K.y + 44, 88, 14, Color("d0b48c") if i == _naplo else Color("dcd4c0"))
-				_sz(r, ["hetesbusz", "nemalszom", "pötyi"][i], 16 + i * 91, 48, Color("4a2e1e"))
+				_sz(r, ["hetesbusz", "nemalszom", "gyöngyvér"][i], 16 + i * 91, 48, Color("4a2e1e"))
 			var fej_ := Betuk.tord(["19:20", "03:10", Beall.t("pc_n3c")][_naplo], 256)      # a pesti lány naplójának angol címe van
 			for i in fej_.size():
 				_sz(r, fej_[i], 16, 63 + i * 10, Color("9a7a5a") if _naplo < 2 else Color("a8386e"))

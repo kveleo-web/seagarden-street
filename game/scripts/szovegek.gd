@@ -1141,7 +1141,7 @@ const T := {
 	"pc_lama": ["LAGYMATAG LÁMA KLUB", "HALF-HEARTED LLAMA CLUB"],
 	"pc_n1": ["A hetes buszon van egy néni, aki mindenkinek köszön. Ma se köszönt vissza senki. Én már leszálltam, amikor visszaköszöntem. Az ajtónak.", "There's an old lady on the number seven who says hello to everyone. Nobody said it back today either. I did, after I got off. To the door."],
 	"pc_n2": ["Arra ébredtem, hogy elhallgatott a hűtő. Kimentem hozzá. Ott álltunk ketten a konyhában, aztán megint elindult, én meg visszafeküdtem.", "I woke up because the fridge went quiet. I went out to it. The two of us stood in the kitchen, then it started again and I went back to bed."],
-	"pc_n3c": ["yours till friday, pötyi", "yours till friday, pötyi"],
+	"pc_n3c": ["yours till friday, gyöngyvér", "yours till friday, gyöngyvér"],
 	"pc_p1": ["Tegnap ketten is átültek miattam a villamoson. Az egyik rossz irányba ment. Az ő dolga.", "Two people gave up their seats for me on the tram yesterday. One was going the wrong way. His problem."],
 	"pc_p2": ["Kérdezte valaki, mitől vagyok ilyen. Mondtam, hogy nem reggeliztem. Leírta. Komolyan elővett egy tollat.", "Someone asked what makes me like this. I said I'd skipped breakfast. He wrote it down. He actually took out a pen."],
 	"pc_p3": ["Új csizma. Kényelmetlen. Nem járni vettem, hanem megérkezni.", "New boots. Uncomfortable. I didn't buy them for walking, I bought them for arriving."],

@@ -40,5 +40,5 @@ Filmes utalásnál mindenhol: Bluem nem ismeri fel, a többiek igen.
 - A levelezőtárs csak véletlenül holland, angolul beszéltek a KVAK-on és postai levélben is. A netes részből a holland elemek kikerültek, a szerepjáték angol. (A lemezes otthoni gép hollandja maradt, mert az a gép tényleg onnan jött.)
 - Gimis számítástechnika-órán talált érdekes naplókat és a teveklubot (a játékban: NAPLÓK és Lagymatag láma klub).
 - Egy menő, alternatívabb életet élő pesti lány naplóját követte, akinek a címében ott volt a beceneve. Flegma volt. Megalapozta benne a „hogyan kellene élnem és gondolkodnom”-ot, és abból tudta meg, hogy ő sosem lesz menő, és sosem fognak úgy nézni rá, mint a lányra.
-- A játékban a lány kitalált (pötyi, „yours till friday, pötyi”). Bluem beírja neki a hozzászólást, aztán kitörli. Hogy mit gondol, azt a játék nem mondja ki.
+- A játékban a lány kitalált (gyöngyvér, „yours till friday, gyöngyvér”). Bluem beírja neki a hozzászólást, aztán kitörli. Hogy mit gondol, azt a játék nem mondja ki.
 - Akkoriban azt hitte, hogy ez a lány egy divatrajzoló rajzolta világban él: hosszú hajjal, nádszálkarcsún, pasizva a világban, és főleg Budapesten. A játékban ez a kép a naplója mellett (`potyi_rajz`, saját rajz; a rajzoló képei csak hangulatnak szolgáltak, nincsenek lemásolva és bemásolva).

@@ -24,7 +24,7 @@ Nem az öröklődik, hogy a férfiaknak titkuk van, hanem az, hogy a nők megtal
 | Autó | egy dalnál apu lehalkítja a rádiót; anyu kinéz az ablakon |
 | FLIDA | változatlan, de visszatér: ahogy ott az őr figyelte anyut, úgy áll évekkel később Bluem Terrence mögött, az őr árnyékával |
 | Halasbódé | papa abbahagyja a keringőt, amikor nagyi odaér |
-| A balettos lány, pötyi | már most is arról szól, hogy Bluem valaki más akar lenni; M. ennek a folytatása |
+| A balettos lány, gyöngyvér | már most is arról szól, hogy Bluem valaki más akar lenni; M. ennek a folytatása |
 | Lift, lépcsőház | „Láttam a barátodat, jó későn jött haza. Biztos sokat dolgozik szegény.” Kedvesen, és egész este ott marad |
 | Rendelés | az első holmi egy kék pulóver. Azért rendel, hogy valaki más legyen, nem a kollégák miatt |
 
