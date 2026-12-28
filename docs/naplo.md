@@ -2,6 +2,14 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 — A terasz megszólal
+
+- **Mit:** Terrence anyukája (Mária, angolul Eryn) és Pista az alattuk lévő teraszról (V.Balu, angolul W.L. Oxley) magyarul és angolul beszél. Bluem néma, csak felirata van.
+- **Mit (méret):** a terasz, a ház és a `ht_` jelenet mondatai ogg-ban vannak, mert a webes csomag túllépte a 33 554 432 bájtos határt. Most 33 262 440 bájt, kb. 290 kB a tartalék: a következő hangok előtt újra tömöríteni kell.
+- **Miért:** Virág: „Megemeltem, vedd fel”.
+- **Nyom:** `game/hang/sz_pn_*.ogg`, `game/tools/forras/csalad/terasz*`, `csalad_hang.py`, `hang_tomorit.py`, `beall.gd` (a `sz_` hang ogg is lehet). ElevenLabs: 1003 kredit.
+- **Ellenőrzés:** a terasz két nyelven végigjátszva, mind a 762 kimondott mondat betölt, 112 script betölt, böngészőben a jelenet elindul. Füllel még senki nem hallgatta meg; a vágások hossza a szöveghez illik.
+
 ## 2026-12-28 — A terasz hangjai előkészítve, felvételre várnak
 
 - **Mit:** a teraszjelenet felvételi listája kész (`terasz1`–`terasz3`, `terasz_lent`, `terasz_le`), magyarul és angolul. Terrence anyukája: Mária, angolul Eryn; Pista az alattuk lévő teraszról: V.Balu, angolul W.L. Oxley, tompán. Elsőre lelkes, a harmadik látogatásra csak a dolgát mondja.

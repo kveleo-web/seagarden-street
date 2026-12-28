@@ -80,7 +80,7 @@ func _ready() -> void:
 		if ResourceLoader.exists(hangut(n)):      # ami még nincs felvéve, kimarad
 			_hangok[n] = hangut(n)
 	for f in ResourceLoader.list_directory("res://hang"):      # minden kimondott mondat, ami fel van véve; kézi lista nem kell hozzá
-		if f.begins_with("sz_") and f.ends_with(".wav") and not _hangok.has(f.get_basename()):
+		if f.begins_with("sz_") and f.get_extension() in ["wav", "ogg"] and not _hangok.has(f.get_basename()):
 			_hangok[f.get_basename()] = "res://hang/" + f
 	for n in FOSZLANY:
 		_hangok[n] = "res://hang/%s.ogg" % n
