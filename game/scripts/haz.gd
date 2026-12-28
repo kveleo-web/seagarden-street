@@ -95,6 +95,7 @@ func _ready() -> void:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://shaders/teve.gdshader")
 		m.set_shader_parameter("lap", load("res://art/haz/haz_teve.png"))
+		m.set_shader_parameter("lap2", load("res://art/dupla/haz_teve.png"))
 		r.material = m
 		add_child(r)
 		_tv.append(m)
@@ -206,6 +207,7 @@ func _process(dt: float) -> void:
 	_antenna(dt)
 	_mozog(dt)
 	_nagyitas(dt)
+	_dupla()
 	_nevet = maxf(0.0, _nevet - dt)
 	for k in _csalad:
 		var s: Sprite2D = _csalad[k]
@@ -316,6 +318,15 @@ func _mozog(dt: float) -> void:
 
 # közelebb: Z, vagy az egér görgője; a kép Bluemet követi (Virág, 2026-12-27)
 var _nagy := 1.0
+func _dupla() -> void:
+	var d: bool = _kam != null and _kam.is_current() and _kam.zoom.x > 1.5
+	Dupla.rendez(self, d)
+	for m in _tv + [_feny]:
+		m.set_shader_parameter("n", 2.0 if d else 1.0)
+
+func _exit_tree() -> void:
+	Dupla.be = false
+
 var _nagyc := 1.0
 var _kovp := Vector2.ZERO
 func _nagyitas(dt: float) -> void:
@@ -339,11 +350,11 @@ func _unhandled_input(e: InputEvent) -> void:
 	if _szabad and not _ul and not _fog and _bl != null:
 		var g: int = e.button_index if e is InputEventMouseButton and e.pressed else 0
 		if e.is_action_pressed("nagyit"):
-			_nagyc = 2.0 if _nagyc < 1.5 else 3.0 if _nagyc < 2.5 else 1.0
+			_nagyc = 2.0 if _nagyc < 1.5 else 1.0      # csak kétszeres van: ahhoz van nagyban megrajzolva minden
 		elif g == MOUSE_BUTTON_WHEEL_UP:
-			_nagyc = minf(3.0, _nagyc + 1.0)
+			_nagyc = 2.0
 		elif g == MOUSE_BUTTON_WHEEL_DOWN:
-			_nagyc = maxf(1.0, _nagyc - 1.0)
+			_nagyc = 1.0
 	var katt: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
 	var ok := e.is_action_pressed("ok")
 	var elenged: bool = e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT      # nyomva tartva forgat; a rövid kattintás lejjebb a házban elengedi
@@ -706,8 +717,22 @@ func _gurul(d: Dictionary, dt: float) -> void:
 # --- rajz ---
 func _allat(r: Rajz, k: int, hol: Vector2, bal := false) -> void:
 	r.draw_set_transform(hol.round(), 0.0, Vector2(-1 if bal else 1, 1))
-	r.draw_texture_rect_region(_allatok, Rect2(-16, -23, 32, 24), Rect2(k * 32, 0, 32, 24))
+	Dupla.rajz(r, _allatok, Rect2(-16, -23, 32, 24), Rect2(k * 32, 0, 32, 24))
 	r.draw_set_transform(Vector2.ZERO)
+
+func _antenna_kozel(r: Rajz, a: float, h: Color, s: Color) -> void:
+	r.f(152.5, 19, 0.5, 41, Color("33353e"))
+	for y in [21.0, 30.0]:
+		var w: float = (22.0 if y > 25.0 else 17.0) * cos(a)
+		r.draw_line(Vector2(152 - w, y), Vector2(152 + w, y), h, 0.5)
+		r.draw_line(Vector2(152 - w, y + 0.5), Vector2(152 + w, y + 0.5), s, 0.5)
+		for k in 7:
+			var x: float = 152.0 + (k - 3) * w / 3.0
+			var e := Vector2((4.0 + absf(k - 3.0)) * sin(a), 2 + absf(sin(a)) * 1.5)
+			r.draw_line(Vector2(x, y) - e, Vector2(x, y) + e, h if k % 2 else s, 0.5)
+			r.f(x - 0.5, y - 0.5, 1.5, 1.5, s)
+		r.f(150, y - 1, 4, 3, s)
+		r.f(150, y - 1, 4, 0.5, h)
 
 func _hatul_rajz(r: Rajz) -> void:
 	# az antenna a tetőn: a szöge szerint rövidül
@@ -716,7 +741,9 @@ func _hatul_rajz(r: Rajz) -> void:
 	r.p(151, 19, 2, 41, s)
 	r.p(151, 19, 1, 41, h)
 	var a := _szog * 2.0
-	for y in [21.0, 30.0]:
+	if Dupla.be:
+		_antenna_kozel(r, a, h, s)
+	for y in ([] if Dupla.be else [21.0, 30.0]):
 		var w: float = (22.0 if y > 25.0 else 17.0) * cos(a)
 		r.draw_line(Vector2(152 - w, y), Vector2(152 + w, y), h, 1.0)
 		for k in 7:
@@ -727,7 +754,7 @@ func _hatul_rajz(r: Rajz) -> void:
 	if _ures:
 		return
 	if _kalap:      # a falon papa képe, alatta polcon az urna
-		r.draw_texture(PAPAKICSI, Vector2(281, 202))
+		Dupla.rajz(r, PAPAKICSI, Rect2(281, 202, 30, 34), Rect2(0, 0, 30, 34))
 	if _resz < 3:      # a rúdon a fogantyú vele fordul
 		r.p(152 - roundf(9 * cos(a)), 92, maxf(2.0, roundf(absf(18 * cos(a)))), 2, h)
 		r.p(152 + roundf(9 * sin(a)) - 1, 91, 3, 4, Color("c23446"))
@@ -754,6 +781,15 @@ func _hatul_rajz(r: Rajz) -> void:
 			r.p(SAMLI - 6, y - 9, 14, 1, Color("5a3a26"))
 			r.p(SAMLI - 5, y - 8, 2, 9, Color("6e4a30"))
 			r.p(SAMLI + 5, y - 8, 2, 9, Color("6e4a30"))
+			if Dupla.be:
+				r.f(SAMLI - 6, y - 11, 14, 0.5, Color("c48a50"))
+				r.f(SAMLI - 4, y - 10, 5, 0.5, Color("7c4e30"))
+				r.f(SAMLI + 1, y - 9.5, 4, 0.5, Color("7c4e30"))
+				for x in [-5.0, 5.0]:
+					r.f(SAMLI + x, y - 8, 0.5, 9, Color("8a5a38"))
+					r.f(SAMLI + x + 1.5, y - 8, 0.5, 9, Color("4a2e1e"))
+				r.f(SAMLI - 3, y - 4, 8, 1, Color("5a3a26"))
+				r.f(SAMLI - 3, y - 4, 8, 0.5, Color("8a5a38"))
 
 func _hatul_allatok(r: Rajz) -> void:
 	# kalitka állványon
@@ -825,10 +861,20 @@ func _elol_rajz(r: Rajz) -> void:
 
 func _fent_rajz(r: Rajz) -> void:
 	# a terítő csipkéje a képernyő elé lóg
-	for x in range(171, 207):
+	for x in ([] if Dupla.be else range(171, 207)):
 		var l := int(3.0 - absf(fposmod(x - 170.0, 12.0) - 6.0) * 0.5)
 		if l > 0:
 			r.p(x, 206, 1, l, Color("ece6da").lerp(Color("4a4a66"), 1.0 - clampf(_szint.x + 0.2, 0.0, 1.0)))
+	if Dupla.be:      # közelről: ívek, bennük lyukacsokkal
+		var fe := Color("ece6da").lerp(Color("4a4a66"), 1.0 - clampf(_szint.x + 0.2, 0.0, 1.0))
+		for i in 72:
+			var u := absf(fposmod(i, 12.0) - 5.5) / 5.5
+			var l := roundf(7.0 * sqrt(maxf(0.0, 1.0 - u * u)) + (i / 12) % 2 * 1.0) / 2.0 + 0.5
+			r.f(171 + i * 0.5, 206, 0.5, l, fe if int(i) % 12 != 5 or l < 3.0 else fe.darkened(0.12))
+		for i in 6:
+			r.f(173.5 + i * 6, 207, 0.5, 0.5, Color("3a3846"))
+			r.f(172.5 + i * 6, 206.5, 0.5, 0.5, Color("3a3846"))
+			r.f(174.5 + i * 6, 206.5, 0.5, 0.5, Color("3a3846"))
 	# a sötétben csak a macska szeme látszik
 	if Beall.allat and _resz == 1 and _macska.simi <= 0.0 and fposmod(_t, 4.2) > 0.16:
 		for x in [1, 5]:
@@ -1022,7 +1068,7 @@ const HANY := [3, 11, 28]
 func _baba_rajz(r: Rajz) -> void:
 	for b in _babak:
 		var z := 1 if b.l > 0.0 or _bpislog > 0.0 else 0
-		r.draw_texture_rect_region(_babatex, Rect2((b.p - Vector2(7, 19)).round(), Vector2(14, 20)), Rect2((b.k * 2 + z) * 14, 0, 14, 20))
+		Dupla.rajz(r, _babatex, Rect2((b.p - Vector2(7, 19)).round(), Vector2(14, 20)), Rect2((b.k * 2 + z) * 14, 0, 14, 20))
 	var b0 := _borond
 	if _bl and _borond.x < -90.0 and _kor == 3:
 		b0 = _bl.position + Vector2(-7, -13)
@@ -1045,7 +1091,7 @@ func _anyu_tart(kor: int) -> void:
 var _anyurajz: Rajz
 func _anyu_elott(r: Rajz) -> void:
 	if _kor > 0 and _tvbe[1] > 0.5:      # a szekrény tetején a virág: előbb lekonyul, aztán csak a szára marad
-		r.draw_texture_rect_region(_haz.texture, Rect2(226, 122, 14, 8), Rect2(480 + 246, 122, 14, 8))
+		Dupla.rajz(r, _haz.texture, Rect2(226, 122, 14, 8), Rect2(480 + 246, 122, 14, 8))
 		for q in ([[229, 127, 4], [233, 125, 6], [237, 128, 3]] if _kor == 1 else [[230, 128, 3], [234, 126, 5]]):
 			r.p(q[0], q[1], 1, q[2], Color("5a5a34"))
 		if _kor == 1:
@@ -1068,7 +1114,7 @@ func _anyu_elott(r: Rajz) -> void:
 		r.p(247, 185, 2, 3, Color("c8b45a"))
 	if _kor >= 2 and _csalad.anyu.visible:
 		var y := 169.0 if fposmod(_t, 7.0) > 0.5 else 168.0
-		r.draw_texture_rect_region(_babatex, Rect2(268, y - 15, 14, 20), Rect2((5 * 2 + (1 if _bpislog > 0.0 or fposmod(_t, 6.3) < 0.14 else 0)) * 14, 0, 14, 20))
+		Dupla.rajz(r, _babatex, Rect2(268, y - 15, 14, 20), Rect2((5 * 2 + (1 if _bpislog > 0.0 or fposmod(_t, 6.3) < 0.14 else 0)) * 14, 0, 14, 20))
 		var k := roundf(sin(minf(fposmod(_t, 7.0), 1.6) / 1.6 * PI) * 3.0)      # néha megigazítja a haját
 		r.p(277, y - 11 + k, 4, 2, Color("daa07c"))
 		r.p(279, y - 10 + k, 7, 3, Color("a47c86"))

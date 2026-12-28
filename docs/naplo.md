@@ -2,6 +2,20 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-28 – A ház és a padlásszoba nagyban is megépítve, egyenes profilok, a poszter fiúja
+
+- **Mit:**
+  - Átnéztem mind a 293 képet, keveredik-e bennük a képpontméret. A rajzok maguk rendben vannak (két képen akad néhány apró folt). A keveredést a kétszeres kameranagyítás okozta: a felnagyított háttér raszterén éles feliratok és fények álltak.
+  - Nagyításkor a ház (`haz.gd`, `hazateres.gd`) és a padlásszoba (`szobam.gd`, mindig közelről látszik) külön, nagyban megrajzolt képre vált: ház, udvar, ég, szoba, a három gondolatkép, poszterek, bécsi álom, fenyő, 25 figuralap. Raszter egyikben sincs. A háziállatok, babák és kacatok a kis rajzból finomodtak, nem új rajzok.
+  - A háromszoros nagyítás megszűnt. A lámpafény, a tévé, a gondolat széle, a fényfoltok, az árnyék, az antenna és a samli közelről finom. A távoli házképről is lekerült a raszter, az udvar kis képe a nagyból készül.
+  - Fejek (Virág: „az egyenes profil jobb, mint a gömb”): a közös fejrajzban a homlok, az orr és az áll egy vonalba került, laposabb a fejtető és a tarkó. Minden járó és ülő figura új lapot kapott. Kézzel átrajzolva: anyu köntösben, a kantin hátsó vendégei, a bécsi árusok és járókelők.
+  - A poszter az ágy fölött egyértelműen fiú, mellé ragasztva jegy és újságkivágás. Bluem odaáll elé, nézi, a fiú visszanéz és elmosolyodik; minden puszi nyoma megmarad. Ha benyitnak, a kép megint csak papír.
+  - A kijelölés fénye nem égeti ki a telített színeket (`derites.gdshader`).
+- **Miért:** Virág: „nagytíásra a nagyban felépített szoba jöjjön, és ne a ditheres mixeles káosz”; „anyának itt ne legyen gömbfeje”; „ezt mindenkinél ellenőrizd”; a poszternél „vmi rajongást jobban lehetne mutatni”.
+- **Nyom:** `scripts/dupla.gd`, `art/dupla/`, `tools/haz_nagy.py`, `haz_nagy_kint.py`, `szoba_nagy.py`, `figura_dupla.py`, `haz_simit.py`, `kantin_fejek.py`, `figurak.js` (`LAPOS`, `DUPLA=1`).
+- **Ellenőrzés:** 97 script betölt, ház- és jelenetrobotok végigérnek, véletlen kattintás négy jelenetben hiba nélkül, képek közelről és távolról megnézve.
+- **Maradt:** a földszinti ablakban nappal is éjszaka van; a liftes képnagyításnál (`lakas.gd` ugrás) és a nagyított árnyékoknál még van kétféle képpontméret.
+
 ## 2026-12-28 – Fagyás a szendvicsnél, képeslap az első refrénnel, kilépő a főcímre, virágos Wien-út, zene a halasnál, homokvár apa nélkül
 
 **Mit**

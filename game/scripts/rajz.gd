@@ -26,6 +26,10 @@ func _draw() -> void:
 func p(x: float, y: float, w: float, h: float, c: Color) -> void:
 	draw_rect(Rect2(roundf(x), roundf(y), w, h), c)
 
+# közeli nézetben fél egységre is ülhet: ott az egy képpont
+func f(x: float, y: float, w: float, h: float, c: Color) -> void:
+	draw_rect(Rect2(roundf(x * 2.0) / 2.0, roundf(y * 2.0) / 2.0, w, h), c)
+
 # szöveges kis rajz: soronként betűk, a szótár adja a színeket
 func minta(sorok: Array, hol: Vector2, sz: Dictionary, tukor := false) -> void:
 	for y in sorok.size():

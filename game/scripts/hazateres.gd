@@ -465,7 +465,7 @@ func _krampusz(r: Rajz) -> void:
 	var cs := (sin(_t * 17.0) if _ev == 0 else sin(_t * 5.0)) if _kramp > 0.0 or (jon and _ev == 0) else 0.0
 	r.p(x - 13, y - (6 if _ev == 0 else 3) + roundf(cs * (2.0 if _ev == 0 else 1.0)), 3, 2, Color("26222e"))
 	r.draw_set_transform(Vector2(x, y).round(), 0.0, Vector2(-1 if bal else 1, 1))
-	r.draw_texture_rect_region(_krampkep, Rect2(-12, -24, 24, 24), Rect2(k * 24, 0, 24, 24))
+	Dupla.rajz(r, _krampkep, Rect2(-12, -24, 24, 24), Rect2(k * 24, 0, 24, 24))
 	if _ev == 1 and fposmod(_t, 4.4) < 1.6:      # nehezen vesz levegőt
 		r.p(-6, -9, 6, 1, Color("38333f"))
 	r.draw_set_transform(Vector2.ZERO)
@@ -593,7 +593,7 @@ func _process(dt: float) -> void:
 # --- rajz ---
 func _holmi(r: Rajz, k: int, x: float, y: float, bal := false) -> void:
 	r.draw_set_transform(Vector2(x, y).round(), 0.0, Vector2(-1 if bal else 1, 1))
-	r.draw_texture_rect_region(_kacat, Rect2(-12, -24, 24, 24), Rect2(k * 24, 0, 24, 24))
+	Dupla.rajz(r, _kacat, Rect2(-12, -24, 24, 24), Rect2(k * 24, 0, 24, 24))
 	r.draw_set_transform(Vector2.ZERO)
 
 func _kacat_rajz(r: Rajz) -> void:
@@ -607,9 +607,9 @@ func _kacat_rajz(r: Rajz) -> void:
 		_krampusz(r)
 	_ajto_rajz(r)
 	if _kep > 0.0:      # félrecsúszott kép
-		r.draw_texture_rect_region(_haz.texture, Rect2(98, 136, 22, 15), Rect2(578, 152, 22, 15))
+		Dupla.rajz(r, _haz.texture, Rect2(98, 136, 22, 15), Rect2(578, 152, 22, 15))
 		for x in 22:
-			r.draw_texture_rect_region(_haz.texture, Rect2(98 + x, 134 + int(x * 0.24), 1, 15), Rect2(578 + x, 136, 1, 15))
+			Dupla.rajz(r, _haz.texture, Rect2(98 + x, 134 + int(x * 0.24), 1, 15), Rect2(578 + x, 136, 1, 15))
 	if Beall.rajza == 1:      # amit a vendégeknek megmutatott, azóta itt lóg
 		RajzProg.falra(r, Vector2(125, 131), true)
 	# a samli a tévé előtt

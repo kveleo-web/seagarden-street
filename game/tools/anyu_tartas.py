@@ -25,18 +25,18 @@ jjhhhhhhi..
 jjhhhhhwhi.
 jjjhhhhhi..
 jjjjhhhhj..
-jjkjhhhkj.."""), 2: (13, 14, """......bb......
-...bbaaaab....
+jjkjhhhkj.."""), 2: (13, 14, """......ab......
+...baaaaab....
 ..baaccaaaa...
-.bbacaaaaaab..
-bbaabaaaaaaab.
-bbabaaaabaddd.
-.bbbaaaabadddd
-bbbbaaabafbdde
-.bbbbaaabffdde
-bbabbaaagffde.
-bbbabbaaggfg..
-.bbjbbaaagg...
+..baacaaaaab..
+.bbaaaaaaddd..
+.bbaaaabaddde.
+..bbaaabaddde.
+.bbbaaabafdde.
+.bbbbaaabfdde.
+..bbbaaabffde.
+.bbabbaaaggf..
+..bjbbaaagg...
 ..jiibbbaagg..
 ..jhhhibbawi..
 .jjhhhhiiwwhi.

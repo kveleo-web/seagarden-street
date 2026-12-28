@@ -13,10 +13,20 @@ func _init(gyerek := false, nagy := 0) -> void:
 	z_as_relative = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
+var _k := false
+func _process(_dt: float) -> void:
+	if _k != Dupla.be:
+		_k = Dupla.be
+		queue_redraw()
+
 func _draw() -> void:
 	# szabálytalan, pöttyös folt: középen tömör, a széle felbomlik
 	var w := (11 if _gyerek else 15) + _nagy
 	var c := Color(0.06, 0.05, 0.08, 0.36)
+	if Dupla.be:      # közelről lapos, tömör folt
+		for q in [[0.0, 0.5, 1.5], [0.5, 0.5, 0.0], [1.0, 0.5, 0.5], [1.5, 0.5, 3.0]]:
+			draw_rect(Rect2(-w / 2 + q[2] - 1.0, q[0] - 0.5, w + 2.0 - q[2] * 2.0, q[1]), c)
+		return
 	draw_rect(Rect2(-w / 2 + 2, -1, w - 2, 1), c)
 	draw_rect(Rect2(-w / 2, 0, w + 1, 1), c)
 	draw_rect(Rect2(-w / 2 + 3, 1, w - 5, 1), c)

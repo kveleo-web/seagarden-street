@@ -15,7 +15,7 @@ var ejjel := false                     # próbához: az estétől
 var _bl: AnimatedSprite2D
 var _tex: Texture2D = load("res://art/haz/szobam.png")
 var _alom: Sprite2D
-var _arny: AnimatedSprite2D
+var _arny: Sprite2D
 var _ajto := 0.0                       # 0 nyitva, 1 csukva
 var _ajtocel := 0.0
 var _gond := -1
@@ -51,11 +51,11 @@ func _ready() -> void:
 	m.shader = load("res://shaders/gondolat.gdshader")
 	_alom.material = m
 	Rajz.uj(self, -8, _alom_rajz)
-	_arny = AnimatedSprite2D.new()     # az árnyéka, amilyennek képzeli
-	_arny.sprite_frames = load(ALAK.felnott[0])
-	_arny.animation = "walk"
-	_arny.scale = Vector2(1.5, 1.5)
-	_arny.offset = Vector2(0, -29)
+	_arny = Sprite2D.new()     # az árnyéka, amilyennek képzeli
+	_arny.texture = load("res://art/dupla/arny_felnott.png")
+	_arny.hframes = 16
+	_arny.scale = Vector2(0.5, 0.5)
+	_arny.offset = Vector2(0, -87)
 	_arny.modulate = Color(0.0, 0.0, 0.0, 0.0)
 	_arny.z_index = -7
 	add_child(_arny)
@@ -295,8 +295,14 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	super._unhandled_input(e)
 
+func _exit_tree() -> void:
+	Dupla.be = false
+
 func _process(dt: float) -> void:
 	super._process(dt)
+	Dupla.rendez(self, true)      # ez a szoba mindig közelről látszik
+	if is_instance_valid(_nyilas):
+		Dupla.rendez(_nyilas.get_child(0), true)
 	_t += dt
 	_ajto = move_toward(_ajto, _ajtocel, dt * 3.2)
 	if _becsben:
@@ -360,11 +366,11 @@ func _alom_rajz(r: Rajz) -> void:
 func _ajto_rajz(r: Rajz) -> void:
 	# a tok és a folyosó a gondolat elé kerül; a látogató e mögött áll
 	if _vendeg == null:
-		r.draw_texture_rect_region(_tex, Rect2(192, 30, 38, 78), Rect2(192, 30, 38, 78))
+		Dupla.rajz(r, _tex, Rect2(192, 30, 38, 78), Rect2(192, 30, 38, 78))
 	else:
-		r.draw_texture_rect_region(_tex, Rect2(192, 30, 4, 78), Rect2(192, 30, 4, 78))
-		r.draw_texture_rect_region(_tex, Rect2(226, 30, 4, 78), Rect2(226, 30, 4, 78))
-		r.draw_texture_rect_region(_tex, Rect2(192, 30, 38, 4), Rect2(192, 30, 38, 4))
+		Dupla.rajz(r, _tex, Rect2(192, 30, 4, 78), Rect2(192, 30, 4, 78))
+		Dupla.rajz(r, _tex, Rect2(226, 30, 4, 78), Rect2(226, 30, 4, 78))
+		Dupla.rajz(r, _tex, Rect2(192, 30, 38, 4), Rect2(192, 30, 38, 4))
 	var w := roundf(lerpf(4.0, 30.0, _ajto))
 	var x := 226.0 - w      # jobbra nyílik
 	r.p(x, 34, w, 73, Color("ece6da"))
@@ -373,7 +379,16 @@ func _ajto_rajz(r: Rajz) -> void:
 		for y in [40, 74]:
 			r.p(x + 4, y, w - 8, 26, Color("d4ccc0"))
 			r.p(x + 5, y + 1, w - 9, 25, Color("e2dace"))
+	if w > 12:      # a kazetták éle
+		for y in [40.0, 74.0]:
+			r.f(x + 4, y, w - 8, 0.5, Color("a8a298"))
+			r.f(x + 4, y, 0.5, 26, Color("b8b0a4"))
+			r.f(x + 4.5, y + 25.5, w - 8.5, 0.5, Color("fffbef"))
+			r.f(x + w - 4.5, y, 0.5, 26, Color("fffbef"))
+	r.f(x + w - 0.5, 34, 0.5, 73, Color("fffbef"))
 	r.p(x + 2, 70, 2, 3, Color("c8a05a"))
+	r.f(x + 2, 70, 1, 0.5, Color("fff0b8"))
+	r.f(x + 2, 72.5, 2, 0.5, Color("8a6430"))
 	if _ajto > 0.95:      # fény az ajtó alatt, és aki épp odaért
 		r.p(196, 106, 30, 2, Color("f6d890"))
 		var hatra: float = JON[mini(_hanyadik, JON.size() - 1)] - _csukva
@@ -407,7 +422,7 @@ func _feny_rajz(r: Rajz) -> void:
 	if _becsben or _lampa <= 0.0:
 		return
 	r.draw_colored_polygon(PackedVector2Array([Vector2(196, 107), Vector2(226, 107), Vector2(206, 135), Vector2(128, 135)]), Color(1.0, 0.86, 0.5, 0.2))
-	r.draw_texture_rect_region(_tex, Rect2(196, 34, 26, 73), Rect2(196, 34, 26, 73), Color(1, 1, 1, 0.0 if _paplan and _van_valaki() else 0.75))
+	Dupla.rajz(r, _tex, Rect2(196, 34, 26, 73), Rect2(196, 34, 26, 73), Color(1, 1, 1, 0.0 if _paplan and _van_valaki() else 0.75))
 	if _lampa > 1.5:      # zseblámpa a paplan alatt
 		var f := 0.9 + 0.1 * sin(_t * 5.0)
 		for d in [[36, 91, 30, 13, 0.3], [40, 88, 22, 14, 0.35], [45, 90, 12, 10, 0.4]]:
@@ -434,6 +449,7 @@ func _becs() -> void:
 		s.centered = false
 		s.position = Vector2(d[1], d[2])
 		g.add_child(s)
+	Dupla.rendez(g, true)
 	var jarok := []
 	for i in 6:
 		jarok.append([30.0 + i * 84, (6.0 + i % 3 * 2) * (1.0 if i % 2 else -1.0), ["3a2f52", "4a2f46", "2f3a56"][i % 3]])
@@ -443,12 +459,16 @@ func _becs() -> void:
 			var c := Color(q[2])
 			var l := 1.0 if fposmod(r.t * 2.2 + q[0], 1.0) < 0.5 else 0.0
 			var x := roundf(q[0])
-			r.p(x - 2, 88, 5, 5, c)
-			r.p(x - 3, 93, 7, 11, c)
-			r.p(x - 4, 97, 9, 7, c)
-			r.p(x - 3 + l, 104, 2, 5, c)
-			r.p(x + 2 - l, 104, 2, 5, c)
-			r.p(x - 2 + (4 if q[1] > 0 else 0), 88, 1, 15, Color("f6b85a", 0.7))
+			var e := 1.0 if q[1] > 0 else -1.0
+			for d in [[-1.5, 85.0, 4, 1.5], [-2, 86.5, 5, 1], [-1.5, 87.5, 3.5, 4], [-1, 91.5, 2.5, 1.5], [-2.5, 93, 6, 1], [-3.5, 94, 7.5, 5], [-3, 99, 7, 6]]:      # sapka, arcél, nyak, váll, kabát
+				r.f(x + (d[0] if e > 0 else 0.5 - d[0] - d[2]), d[1], d[2], d[3], c)
+			r.f(x - 2 + l, 105, 2, 5, c)
+			r.f(x + 1 - l, 105, 2, 5, c)
+			r.f(x - 2.5 + l + (0.5 if e > 0 else -0.5), 109, 3, 1, c)
+			r.f(x + 0.5 - l + (0.5 if e > 0 else -0.5), 109, 3, 1, c)
+			r.f(x - 2, 93, 4.5, 1, c.lightened(0.16))      # sál
+			r.f(x + (1.5 if e > 0 else -1.5), 87.5, 0.5, 4, Color("f6b85a", 0.6))
+			r.f(x + (3.5 if e > 0 else -3.5), 94, 0.5, 10, Color("f6b85a", 0.6))
 		for i in 34:      # égők a fán: lent halványan, a csillag után alulról fölfelé kigyúlnak
 			var y := 88.0 - i * 2.1
 			var k := 3.0 + fposmod(y - 22.0, 17.0) * 0.5 + (y - 22.0) * 0.23
@@ -589,9 +609,19 @@ func _bodek(r: Rajz) -> void:
 		var kozel: bool = absf(_bl.position.x - q[0]) < 44.0
 		var b := (1.0 if _bl.position.x > q[0] else -1.0) if kozel else 0.0
 		var y := 1.0 if kozel and fposmod(r.t, 2.6) < 0.4 else 0.0
-		r.p(q[0] - 4, 91, 9, 6, Color(q[1]))
-		r.p(q[0] - 2 + b, 85 + y, 5, 6, Color("d8a078"))
-		r.p(q[0] - 3 + b, 83 + y, 7, 3, Color(q[2]))
+		var ru := Color(q[1])
+		r.f(q[0] - 1.5, 89, 3.5, 3, Color("a8704e"))      # nyak, váll, kabát
+		r.f(q[0] - 3, 91, 7, 1, ru)
+		r.f(q[0] - 4.5, 92, 10, 5, ru)
+		r.f(q[0] - 4.5, 93, 1.5, 4, ru.darkened(0.25))
+		r.f(q[0] + 4, 92.5, 1, 4, ru.lightened(0.14))
+		r.f(q[0] - 1.5, 91, 4, 1.5, Color(q[2]))
+		r.f(q[0] - 2 + b, 83.5 + y, 4.5, 6, Color("d8a078"))      # fej: egyenes, hosszúkás
+		r.f(q[0] - 1.5 + b, 89.5 + y, 3.5, 0.5, Color("d8a078"))
+		r.f(q[0] - 2 + b, 84 + y, 1, 5, Color("b87a5a"))
+		r.f(q[0] - 2.5 + b, 81.5 + y, 5.5, 2.5, Color(q[2]))
+		r.f(q[0] - 2 + b, 81 + y, 4, 0.5, Color(q[2]).lightened(0.12))
+		r.f(q[0] - 2.5 + b, 84 + y, 0.5, 2, Color(q[2]))
 	# puncsosüst gőze
 	for i in 5:
 		var u := fposmod(r.t * 0.35 + i * 0.2, 1.0)
@@ -696,6 +726,7 @@ func _tini() -> void:
 	_figurak.erase(_bl)
 	_bl.queue_free()
 	_bl = figura("bluem_tini", 58, TALP)
+	Rajz.uj(self, -4, _rajong)
 	_bl.z_index = 2
 	await _sotet(false, 1.4)
 	await setal(_bl, 84, 30)
@@ -723,17 +754,53 @@ func _tini() -> void:
 
 # a szőke az ágy fölött: körülnéz, odahajol, és persze benyitnak
 var _volt_puszi := false
+var _nyom := 0            # hány rúzsnyom van már rajta; megmaradnak
+var _nez := 0.0           # visszanéz rá, amíg csukva az ajtó
+const NYOM := [Vector2(69, 78), Vector2(59.5, 74.5), Vector2(66, 67), Vector2(61, 81.5), Vector2(71, 72), Vector2(57, 68), Vector2(64, 86), Vector2(73, 84)]
+func _rajong(r: Rajz) -> void:
+	for i in mini(_nyom, NYOM.size()):
+		var c := Color("b82a48") if i % 2 == 0 else Color("a83a70")
+		var p: Vector2 = NYOM[i]
+		r.f(p.x, p.y, 1, 0.5, c)
+		r.f(p.x + 1.5, p.y, 1, 0.5, c)
+		r.f(p.x - 0.5, p.y + 0.5, 3.5, 0.5, c)
+		r.f(p.x, p.y + 1.5, 2.5, 0.5, c)
+		r.f(p.x + 0.5, p.y + 2, 1.5, 0.5, c)
+	if _nez <= 0.0:
+		return
+	Ragyogas.fenyfolt(r, Vector2(65, 76), 60, 66, Color(1.0, 0.72, 0.62, 0.3 * _nez))
+	if _nez > 0.5:      # a szeme felé fordul, a szája sarka fölmegy
+		for x in [60.5, 66.5]:
+			r.f(x, 74.5, 2.5, 1, Color("f0ece0"))
+			r.f(x + 1.5, 74.5, 1, 1, Color("286e82"))
+		r.f(62, 80, 5.5, 0.5, Color("9a4a44"))
+		r.f(61.5, 79.5, 0.5, 0.5, Color("9a4a44"))
+		r.f(67.5, 79.5, 0.5, 0.5, Color("9a4a44"))
+		r.f(63, 80.5, 3.5, 0.5, Color("f0ece0"))
+		r.f(63, 81, 3.5, 0.5, Color("c07a68"))
+
 func _puszi() -> void:
 	_bl.flip_h = false
 	await var_(0.4)
 	_bl.flip_h = true
 	await var_(0.5)
+	await setal(_bl, 76, 22)      # odaáll elé, egy darabig csak nézi
+	_bl.flip_h = true
+	var tw := create_tween()
+	tw.tween_property(self, "_nez", 1.0, 1.1)
+	await var_(1.3)
 	_bl.play("nyul")
-	await var_(0.8)
+	await var_(0.5)
+	_nyom += 1
+	Beall.hang("csepp", -20.0, 1.7)
+	await var_(0.9)
 	if _volt_puszi:
 		allj(_bl)
+		create_tween().tween_property(self, "_nez", 0.0, 1.6)
 		return
 	_volt_puszi = true
+	tw.kill()
+	_nez = 0.0
 	_ajtocel = 0.0
 	Beall.hang("kattan", -8.0, 0.8)
 	_vendeg = _ajtoban("anyu", 211, 107, true)
@@ -797,7 +864,7 @@ func _tancol() -> void:
 		if _mutatt > 0.0:
 			var e: Vector2 = [Vector2(-3, 0), Vector2(3, 0), Vector2(0, -3), Vector2(0, 3)][_mutat] * sin(minf(1.0, _mutatt * 2.2) * PI)
 			r.p(139, 19, 48, 34, Color("4aa4aa"))
-			r.draw_texture_rect_region(poszter, Rect2(141 + roundf(e.x), 20 + maxf(0.0, roundf(e.y)), 44, 33 - absf(roundf(e.y))), Rect2(141, 20 - minf(0.0, roundf(e.y)), 44, 33 - absf(roundf(e.y))))
+			Dupla.rajz(r, poszter, Rect2(141 + roundf(e.x), 20 + maxf(0.0, roundf(e.y)), 44, 33 - absf(roundf(e.y))), Rect2(141, 20 - minf(0.0, roundf(e.y)), 44, 33 - absf(roundf(e.y))))
 			_mutatt -= r.dt
 		if _tancfeny > 0.0:      # diszkófények, ahogy ő látja
 			for i in 5:

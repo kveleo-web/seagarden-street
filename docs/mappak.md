@@ -41,6 +41,8 @@
 - `game/tools/talpra.py`: a figuralapok talpra állítása (minden képkocka alja egy sorba). `game/scripts/arnyek.gd`: árnyék a figurák talpa alatt.
 - `game/tools/lagyit.py`: a fekete körvonalat a szomszédos szín sötétebb árnyalatára cseréli (minden új export után, a `talpra.py` után futtatandó).
 - `game/tools/kontur_nelkul.py`: a `lagyit.py` után fut, és teljesen kiveszi a körvonalat.
+- `game/art/dupla/` + `game/scripts/dupla.gd`: a kétszeres nagyítás külön megrajzolt képei, a kis képpel azonos néven. Ha egy kis kép változik, a párját is újra kell rajzolni: `tools/figura_dupla.py` (figurák), `haz_nagy.py`, `haz_nagy_kint.py` (ház, udvar, állatok), `szoba_nagy.py` (padlásszoba, Bécs, poszterek).
+- `game/tools/kantin_fejek.py`: a kantin hátsó vendégeinek feje; utána `vendeg_fejek.py`.
 - `game/tools/figurak.js` + `game/tools/figura_lapok.py`: az összes figura (kicsi, nagy, ülő, létrán mászó, démonból emberré váló) rajzolása és lapokra vágása (`node tools/figurak.js /tmp/f.json && python3 tools/figura_lapok.py /tmp/f.json`).
 - `game/art/bolt/`, `game/scripts/bolt.gd`, `krem.gd`: a BOMIDO belül és a krém elkenése.
 - `game/art/intermezzo/`, `game/scripts/lift.gd`, `halasbode.gd`, `folyoso.gd`: az 1987-es közjáték és a kerete. A lift belseje közelről `lift_bent.png`, a hozzá való nagy alakok `art/fejezet1/*_kozel.png` (`tools/figurak.js`).

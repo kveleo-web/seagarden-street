@@ -19,5 +19,6 @@ void fragment() {
 	float puha = max(0.0, 1.0 - dot(q, q) * 0.8);
 	float m = max(smoothstep(0.06, 0.2, d) * szel, puha * 0.3);
 	m *= 1.0 - 0.65 * smoothstep(0.45, 0.95, dot(c, vec3(0.3, 0.59, 0.11)));      // ami eleve világos, az ne égjen ki
-	COLOR = vec4(c + ero * m * (c * vec3(0.72, 0.56, 0.34) + vec3(0.07, 0.05, 0.02)), 1.0);
+	float hely = 1.0 - 0.62 * max(c.r, max(c.g, c.b));      // telített színnél is marad hely fölötte (piros takaró, arc)
+	COLOR = vec4(c + ero * m * (c * hely * vec3(0.72, 0.56, 0.34) + vec3(0.07, 0.05, 0.02)), 1.0);
 }

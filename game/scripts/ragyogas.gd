@@ -21,7 +21,22 @@ static func folt(w: int, h: int) -> Texture2D:
 		_kepek[k] = ImageTexture.create_from_image(im)
 	return _kepek[k]
 
+# közeli nézetben raszter nélkül, sok halk lépcsővel, a képernyő képpontjain
+static func _finom(w: int, h: int) -> Texture2D:
+	var k := Vector3i(w, h, 2)
+	if not _kepek.has(k):
+		var im := Image.create(w * 2, h * 2, false, Image.FORMAT_RGBA8)
+		for y in h * 2:
+			for x in w * 2:
+				var e := clampf(1.0 - Vector2((x + 0.5) / w - 1.0, (y + 0.5) / h - 1.0).length(), 0.0, 1.0)
+				im.set_pixel(x, y, Color(1, 1, 1, ceilf(e * e * (3.0 - 2.0 * e) * 14.0) / 14.0))
+		_kepek[k] = ImageTexture.create_from_image(im)
+	return _kepek[k]
+
 static func fenyfolt(r: Rajz, kozep: Vector2, w: int, h: int, c: Color) -> void:
+	if Dupla.be:
+		r.draw_texture_rect(_finom(w, h), Rect2((kozep * 2.0 - Vector2(w, h)).round() / 2.0, Vector2(w, h)), false, c)
+		return
 	r.draw_texture(folt(w, h), (kozep - Vector2(w, h) / 2.0).round(), c)
 
 # négyágú csillanás: kinyílik és elfogy; u: 0..1
