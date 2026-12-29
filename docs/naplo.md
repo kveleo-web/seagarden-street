@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Két idegen figuracsomag tanulságai
+
+- **Mit:** a mostani figurák két átdolgozott változatát egymás mellé tettem, és a tanulságokat leírtam. A játékban semmi nem változott.
+- **Miért:** Virág küldte őket, azzal, hogy a másodikból még semmit ne vegyünk át, csak tanuljunk belőle.
+- **Nyom:** `docs/kepi-irany.md`, utolsó szakasz.
+- **Ellenőrzés:** a fő figurák egymás mellett, állva és járás közben, a színeik megszámolva.
+
 ## 2026-12-29 – A Krampusz-rajz nem akad meg
 
 - **Mit:** Ha a játékos 20 másodpercig nem nyúl a rajzlaphoz, Bluem magától satírozni kezd, és befejezi a rajzot.

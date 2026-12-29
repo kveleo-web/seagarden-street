@@ -179,3 +179,15 @@ Két minta: a sapkás munkás, és a szélben álló, bő kabátos lány sziluet
 - Ránézésre látszik, ki mit csinál. Aki beszélget, az valahová dől, mutat valamit, legyint; aki vár, az közben eszik, olvas, telefonál. A tartás előbb mesél, mint a buborék.
 - Az állatok (krokodil, galamb, zsiráf) a tömeg részei: ugyanolyan komoly rajz, mint az embereké, és senki nem néz oda.
 
+## Tanulságok a két átdolgozott figuracsomagból (2026-12-29)
+
+Virág a mostani figurák két idegen átdolgozását küldte el. **Átvenni semmit nem szabad belőlük, csak tanulni** (Virág: a második „talán nagyon gyerekmesés”, „tök más stílus, de van személyisége”, a kis figurákon „színileg kurvajó” megoldásokkal).
+
+- **Az árnyék színt vált, nem csak sötétedik.** Zöld kabáté a mélykék-zöld, rózsaszíné a bíbor, a piros pulóveré a lilás bordó, a kék ruháé az ultramarin. Nálunk az árnyék ugyanaz a szín, feketével keverve, ettől tompa.
+- **A fény is színt vált:** a kék ruha világosa zöldes, a farmeré lilás. A világos oldal nagy, összefüggő folt, nem egy képpontnyi csík.
+- **A közelebbi kar világosabb a törzsnél.** Ettől válik le a testről vonal nélkül is. Nálunk a kar és a törzs egyszínű, csak egy sötét csík van köztük.
+- **A bőr árnyéka meleg vörös, de csak a távolabbi karon és lábon,** kevés helyen. Ha mindenhol ott van, leégettnek látszik.
+- **A fejforma egyénít.** Kontyos, félrefésült, lenyírt, kalapos fej egyetlen foltból is más ember. Ehhez nem kell nagyobb fej.
+- **Kevés szín elég:** a színesebb hatás figuránként 24–29 színből kijön; a több mint száz szín szemcsés.
+
+**Ami nem a mienk:** nagy, gömbölyű fej; kiugró, egy képpontos orr és piros száj (a kis figuráknak nincs arca); egyforma, párnás váll és külön csőként lógó kar; minden alakon ugyanaz a tartás; rövid haj Bluemen; a rózsaszín nadrág bőrszínűnek látszó hátsó lába.
