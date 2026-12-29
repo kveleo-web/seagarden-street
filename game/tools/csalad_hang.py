@@ -8,9 +8,9 @@ from concurrent.futures import ThreadPoolExecutor
 from scipy.signal import butter, sosfilt
 F = 'tools/forras/csalad/'; R = 32000
 T = {k: (h, e) for k, h, e in re.findall(r'"(\w+)": \["((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\]', open('scripts/szovegek.gd').read())}
-HANG = {'hu': {'y': 'xjlfQQ3ynqiEyRpArrT8', 'a': 'dhkvh0NEl1MzSwcemtpw', 'p': 'zqSgQYLgidMI4Wt9Eiri', 'n': 'GR7sEEuYK7zwbszBt9zK', 't': 'WNxHBFUm0NC5fojx98kr', 'l': 'FjP9B4mLkNfFrNuqoeIk'},
-        'en': {'y': 'MnUw1cSnpiLoLhpd3Hqp', 'a': '1SM7GgM6IMuvQlz2BwM3', 'p': 'pqHfZKP75CvOlQylNhV4', 'n': '5u41aNhyCU6hXOcjPPv0', 't': 'kdnRe2koJdOK4Ovxn2DI', 'l': 'gOkFV1JMCt0G0n9xmBwV'}}
-MAG = {'y': .92, 'a': 1, 'p': 1, 'n': 1, 't': 1, 'l': 1}      # y: anyu, a: apu, p: papa, n: nagyi, t: Terrence anyukája, l: Pista az alattuk lévő teraszon
+HANG = {'hu': {'y': 'xjlfQQ3ynqiEyRpArrT8', 'a': 'dhkvh0NEl1MzSwcemtpw', 'p': 'zqSgQYLgidMI4Wt9Eiri', 'n': 'GR7sEEuYK7zwbszBt9zK', 't': 'WNxHBFUm0NC5fojx98kr', 'l': 'FjP9B4mLkNfFrNuqoeIk', 'f': 'TumdjBNWanlT3ysvclWh', 'g': 'So1xYhVoPuU9ivXmy9r8'},
+        'en': {'y': 'MnUw1cSnpiLoLhpd3Hqp', 'a': '1SM7GgM6IMuvQlz2BwM3', 'p': 'pqHfZKP75CvOlQylNhV4', 'n': '5u41aNhyCU6hXOcjPPv0', 't': 'kdnRe2koJdOK4Ovxn2DI', 'l': 'gOkFV1JMCt0G0n9xmBwV', 'f': '9zLFHNGnMvMZLsvkq9sl', 'g': 'Hnpxw7UVU42zyEQIcdkL'}}
+MAG = {'y': .92, 'a': 1, 'p': 1, 'n': 1, 't': 1, 'l': 1, 'f': 1, 'g': 1}      # f: a robogós fiú, g: a haverja, y: anyu, a: apu, p: papa, n: nagyi, t: Terrence anyukája, l: Pista az alattuk lévő teraszon
 KIEJT = {'lecsó': 'letcho', 'Lecsó': 'Letcho', 'Pista': 'Pishta'}      # az angol hangnak
 KI, HA, SO = '[calling to the next room] ', '[quietly] ', '[sighs] '
 # (terem, sorok): ki, kulcs, játékmód
@@ -33,10 +33,15 @@ J = {
  # szárazabb, önironikus változat (Virág, 2026-12-28: „árnyaltabb és szarkasztikusabb a maga egyszerű módján”)
  'teraszb1': ('terasz', [('t', 'pn_1', '[cheerful] '), ('t', 'pn_a1', '[deadpan] '), ('t', 'pn_a2', '[dry] '), ('t', 'pn_a3', '[deadpan] '), ('t', 'pn_a5', '[wry] '), ('t', 'pn_a7', '[knowingly] '), ('t', 'pn_h4', '[deadpan] '), ('t', 'pn_m2', '[dry] ')]),
  'teraszb2': ('terasz', [('t', 'pn_b3', '[conspiratorial] '), ('t', 'pn_b4', '[wry] '), ('t', 'pn_c3', '[quietly, warm] ')]),
+ # a robogós fiú (Virág jóváhagyta, 2026-12-29). Csak viccel, nem gonosz. Bluem néma.
+ 'robogos_ut': ('utca', [('f', 'rb_f1', '[calling out, amused] '), ('g', 'rb_f2', '[casual] '), ('f', 'rb_f3', '[shrugging it off] ')]),
+ 'robogos_tel': ('telefon', [('f', 'rb_h1', '[cheeky, holding back a laugh] '), ('g', 'rb_h2', '[whispering, giggling] '), ('f', 'rb_h3', '[playful] '), ('f', 'rb_h4', '[cheerful] ')]),
+ 'robogos_haz': ('haz', [('y', 'rb_i1', '[calling to the next room, excited] '), ('y', 'rb_a1', '[eager] '), ('y', 'rb_a2', '[delighted] '), ('y', 'rb_a3', '[knowingly] '), ('a', 'rb_p1', '[dry] '), ('y', 'rb_a4', '[warm] '), ('y', 'rb_a5', '[cheerful] ')]),
+ 'robogos_kapu': ('utca', [('y', 'rb_a7', '[eager] '), ('y', 'rb_a8', '[reassuring] ')]),
  'terasz_lent': ('lent', [('l', 'pn_l1', '[calling up] ')]),
  'terasz_le': ('terasz', [('t', 'pn_l2', '[calling down, cheerful] ')]),
 }
-TEREM = {'terasz': ([(5, .12), (8, .08)], 10500), 'lent': ([(12, .2), (23, .12)], 2600), 'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
+TEREM = {'utca': ([], 11000), 'telefon': ([], 3300), 'terasz': ([(5, .12), (8, .08)], 10500), 'lent': ([(12, .2), (23, .12)], 2600), 'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
 os.makedirs(F, exist_ok=True)
 munka = [(n, ny) for n in J for ny in ('hu', 'en') if len(sys.argv) < 3 or n.startswith(sys.argv[2])]
 def kiejt(x): return re.sub('|'.join(KIEJT), lambda m: KIEJT[m[0]], x)
@@ -93,6 +98,7 @@ def vag(q):
         ir, hz = TEREM[terem]; y = np.concatenate([x, np.zeros(1200)])
         for ms, v in ir: d = int(ms * R / 1000); y[d:d + len(x)] += sosfilt(butter(1, 3800, fs=R, output='sos'), x) * v
         y = sosfilt(butter(1, hz, fs=R, output='sos'), y)
+        if terem == 'telefon': y = sosfilt(butter(4, [320, 3300], 'band', fs=R, output='sos'), y) * 1.25      # a kagylóból szól
         z = np.flatnonzero(np.sqrt(np.convolve(y ** 2, np.ones(640) / 640, 'same')) > .009); y = y[max(0, z[0] - 900):z[-1] + 3000]
         y[:300] *= np.linspace(0, 1, 300); y[-1800:] *= np.linspace(1, 0, 1800); y *= min(1, .85 / abs(y).max())
         nev = s[1]; e0.append(round(len(y) / R, 1))

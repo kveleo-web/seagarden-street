@@ -34,7 +34,7 @@ func _ready() -> void:
 	ml.add_child(_menu)
 	_menu.inditas.connect(_indit)
 	_menu.folytatas.connect(_folytat)
-	_menu.fomenu.connect(func(): get_tree().paused = false; get_tree().reload_current_scene())
+	_menu.fomenu.connect(func(): Beall.cimre())
 	# tesztelésre: index.html#otthon=3 közvetlenül egy jelenettel indul (a játékos nem látja)
 	if OS.has_feature("web"):
 		var h := str(JavaScriptBridge.eval("location.hash")).trim_prefix("#")
@@ -44,14 +44,14 @@ func _ready() -> void:
 			_menu.visible = false
 			if p[0] == "tanc":
 				await _innentol("level")
-				get_tree().reload_current_scene()
+				Beall.cimre()
 				return
 			if p[0] in ["kozjatek", "masodik"]:
 				if p[0] == "kozjatek":
 					await _kozjatek()
 				await _lepes("nemet")
 				await _nyaralo()
-				get_tree().reload_current_scene()
+				Beall.cimre()
 				return
 			if p[-1] in ["allattal", "allatnelkul"]:      # próbához: megsimogatta-e a kutyát
 				Beall.allat = p[-1] == "allattal"
@@ -76,7 +76,7 @@ func _ready() -> void:
 				else:
 					n.feloldas = int(p[1])
 			await _jelenet(n)
-			get_tree().reload_current_scene()
+			Beall.cimre()
 			return
 	_cimkep()
 
@@ -174,13 +174,13 @@ func _indit() -> void:
 		allt = await _innentol({2: "nemet", 4: "haz", 5: "hazateres", 6: "asztal", 7: "vonat", 8: "hivas", 9: "utca"}[_menu.honnan])
 	while allt:      # a demó határa: a képeslapról egyenesen folytatható
 		if not await _vege(true):
-			get_tree().reload_current_scene()
+			Beall.cimre()
 			return
 		allt = await _innentol(SORREND[SORREND.find(DEMO_VEGE) + 1])
 	if _ment:
 		Beall.allas_torol()
 	await _vege()
-	get_tree().reload_current_scene()      # vissza a főcímre
+	Beall.cimre()      # vissza a főcímre
 
 # A játék sorrendje. Minden állomásnál ment, onnan folytatható (Beall.allas_ki).
 # Az elejétől az „este” állomásig tart a demó: Terrence üzenete a kantinban, a gyerekkor, Karl, a hazalátogatás, aztán az az este (szerkesztés, 2026-12-29).

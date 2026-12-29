@@ -118,3 +118,5 @@
 - `game/scripts/jatek.gd` állomásai: a `haz` a hétvége, a `szobam` a kamaszszoba a robogós fiúval, a `hazevek` és a `haz41` a demó utáni évek. A demó az `este` állomásnál ér véget.
 - `game/shaders/szobafeny.gdshader`: lámpafoltok és sima sötétítés az esti lakásban (`lakas.gd`, `_estifeny`).
 - `game/tools/flida_polc.py`: a FLIDA polcainak átfestése. Egyszer fut, az eredeti képekből.
+- `game/tools/cimre_robot.gd`: minden állomásról visszalép a címképre a szünetmenüből (`-- uj flida ovi …`). Kiüríti a mentést, ezért külön felhasználói mappával kell futtatni (`XDG_DATA_HOME`).
+- A webes export csomagja két darab: `data1.pck.wasm` és `data2.pck.wasm`.

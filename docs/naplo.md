@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Fagyás a címképre visszalépéskor, a robogós rész hangja
+
+- **Mit:** A „Vissza a címképhez” előbb teljesen felszabadítja a jelenetet, és csak utána tölti be a címképet (`beall.gd`, `cimre`). Az átrendezés előtti mentést a játék félreteszi (`allas.cfg.regi`), és tiszta kezdést kínál. Az utcán a zeneválasztó alatt is megnyílik a szünetmenü. A robogós rész 16 mondata megszólal magyarul és angolul. A webes csomag két fájl, az `index.html` fűzi össze.
+- **Miért:** Virág: „idefagytam”, „meg régi állapotom maradt itt még”. A fából kivett, de még élő jelenet várakozó ciklusai végtelen körbe estek. A hangokat Virág jóváhagyta (773 kredit lett). A csomag elérte az egy fájlra szabott 32 MiB-ot.
+- **Nyom:** `jatek.gd`, `beall.gd`, `utca.gd`, `tools/export_web.sh`, `tools/csalad_hang.py` (`robogos_*`), `hang/sz_rb_*`.
+- **Ellenőrzés:** `tools/cimre_robot.gd` valódi gombnyomással minden állomásról visszalép a címképre; böngészőben az étkezőből, az autóból és a robogós részből is. A hangokat csak hosszra ellenőriztem, füllel nem.
+
 ## 2026-12-29 – Önkritika: rövidebb, átrendezett demó
 
 - **Mit:** Az új sorrend: étkező, autó, FLIDA, ovi, konyha és családi ház, hívás, régi gép, kamaszszoba a robogós fiúval, két hazatérés, este Terrence-szel, képeslap. A lift, a német hívás, a BOMIDO, a kert, a tánc, Berlin és a harmadik hazatérés a demó után jön. A hívásban egy keresés maradt, a hétvégén két válasz után továbbmegy a játék. A vacsora a filmsorokkal mindenkinek a fő útra került. Az esti lakásban egy meleg fény uralkodik (`shaders/szobafeny.gdshader`), a sötét végén csak a gép és a telefon világít. Egyféle jelölőpont van, és sosem ül Bluemre. A FLIDA polcai hátrébb húzódtak, a fejlécekben felirat van az üres téglalap helyett (`tools/flida_polc.py`).

@@ -76,6 +76,8 @@ func _process(dt: float) -> void:
 	_villamos(dt, k)
 
 func _unhandled_input(e: InputEvent) -> void:
+	if e.is_action_pressed("szunet"):      # a zeneválasztó alatt is meg lehessen állni
+		return
 	if _valaszt >= 0:
 		if e.is_action_pressed("balra"):
 			_valaszt = posmod(_valaszt - 1, 5)

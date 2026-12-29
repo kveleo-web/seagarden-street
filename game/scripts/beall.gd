@@ -221,6 +221,7 @@ func _akciok() -> void:
 func _betolt() -> void:
 	_masolatbol(FAJL)
 	_masolatbol(ALLAS)
+	_regi_allas()
 	var c := ConfigFile.new()
 	if c.load(FAJL) != OK:
 		return
@@ -251,6 +252,7 @@ func allas_ki(hol: String, ut: Dictionary) -> void:
 	_hol_ut = ut
 	var c := ConfigFile.new()
 	c.set_value("a", "hol", hol)
+	c.set_value("a", "rend", REND)
 	c.set_value("a", "ut", ut)
 	c.set_value("a", "fules", fules)
 	for k in DONTES:
@@ -281,6 +283,25 @@ func _masolatbol(f: String) -> void:
 # Fejezetválasztás: innentől a jelenetek közbenső pontjai sem írnak a mentésbe.
 func mentes_nelkul() -> void:
 	_hol = ""
+
+# Vissza a címképre. A jelenetet előbb teljesen felszabadítjuk: ha csak kikerül a fából, a benne várakozó
+# ciklusok fa nélkül futnak tovább, és végtelen körbe esnek (Virág: „idefagytam”, 2026-12-29).
+func cimre() -> void:
+	_cimre.call_deferred()
+
+func _cimre() -> void:
+	var fa := get_tree()
+	fa.paused = false
+	fa.unload_current_scene()
+	fa.change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+
+# Az átrendezett demó előtti mentés rossz helyre vinne: félretesszük, és a címkép tiszta kezdést kínál.
+const REND := 2
+func _regi_allas() -> void:
+	var c := ConfigFile.new()
+	if van_allas() and c.load(ALLAS) == OK and c.get_value("a", "rend", 1) < REND:
+		DirAccess.copy_absolute(ALLAS, ALLAS + ".regi")
+		allas_torol()
 
 func allas_felre() -> void:
 	if van_allas():
