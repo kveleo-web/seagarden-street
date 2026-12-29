@@ -91,13 +91,22 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - Az alkotótábor kisvárosi színházteremben volt (fekete linópadló), és a valóságban is ebből lett tornaterem.
   - Szocreál csak az óvodáskori jelenetekben. Mire Bluem iskolás, nincs szocializmus és nincs határőr; mindenki németül és angolul akar tudni. A szülők a németet erőltetik, az angolt mindenki jobban viszi.
   - A felnövő Bluemet a felnövés, a gimi és a szabadság reménye ragyogja körül. A jószagú külföldiek jele szirom és enyhe aura, nem csík.
-  - Anyu jól tud németül: a nyelvtana jó, a kiejtése túlzóan magyaros, pattogós, a tempója lassabb a németekénél (Virág, 2026-12-27). Az irodai német hívásban egyre több a nyelvtani hiba, nem betűk hullanak ki.
+  - Anyu jól tud németül: a nyelvtana jó, a kiejtése túlzóan magyaros, pattogós, a tempója lassabb a németekénél (Virág, 2026-12-27). Az átvett irodai német hívásban Bluemből stressz alatt betanult tankönyvi mondatok jönnek ki, hibátlanul és rossz helyen (Virág, 2026-12-29: „máshogy legyen szar”); nem nyelvtani hibák, és nem betűk hullanak ki.
   - A magyar szöveg természetes legyen, élő fordulatokkal.
   - **Ég:** a puszta felhőrajza (nagy, lapos, szabálytalan szélű foltok) a minta minden jelenethez, borult és éjszakai időhöz is.
   - **Növények:** a határ fenyői a mérce: csipkés szél, több réteg, mögötte halványabb sor.
   - Ablakokban mindenütt legyenek meglepetések, és ami tud, mozogjon. Rejtett jutalom lehet, felirat és jelvény nélkül.
   - **Bleibe:** Bluem munkahelye kitalált telco. Szlogen: „Bleibe verbunden.”, változatai (KIND, OBEN, SATT), itt-ott ferdeangol „beliBE”. A tárgyak maradásra biztatnak. Időről időre kínos kötelező oktatás jön kitalált szereplőkkel; a pont, a konfetti és a kabala csak a cég tananyagáé, a játéké nem.
   - **A céges szövegek mércéje a Sonka Ottó-modul** (Virág: „lehet, hogy gagyi, de pont ez a természetesség kell”): komoly arccal előadott, hétköznapi butaság, magyarázat és kikacsintás nélkül. A többi oktatás és felirat is ehhez igazodik.
+- **Átnézés (Virág, 2026-12-29):**
+  - Mellékszereplő sosem csak áll: van egy-két félreérthetetlen mozdulata, és a tartásából látszik, mit csinál (`cselekves.gd`, `tools/tartasok.py`). A BOMIDO őre a pultnak dőlve az eladónak mutogatja a telefonját.
+  - Budapesten és magyar helyeken állatok is vannak a tömegben: csöves krokodil, kéregető galamb, sznob zsiráf. Senki nem nézi meg őket.
+  - Ha a játékos nem nyúl hozzá, a játék legfeljebb 35 mp után magától továbblép (`Beall.MAGATOL`). Kivétel a tábori színház.
+  - A homokvárat egyedül, próbálgatva építi föl; hogyan kell, azt semmi nem súgja. Ha kész, anyu nem mondja, hogy majd apu megcsinálja, és a siker később is érződik.
+  - A családi fotókon Bluem átlagos, sima arcú, nagyjából Terrence-korú; sosem néz ki idősebbnek Terrence anyukájánál. Mi, a készítők józanul és jóindulattal nézünk Bluemre; a rémület a játéké.
+  - Terrence anyukája árnyalt és szarkasztikus, a maga egyszerű módján.
+  - Az egész játék felváltva nosztalgikus (gyerekkor) és álomszerű (hétfők). A lámpák udvara és az árnyék lehet nem pixeles, ha visszafogottan keveredik a rajzzal.
+  - A strandon rap szól.
 - A Plum Street Eleven külön, élő projekt (`kveleo-web/PaprikaCombat-Repo`). Ehhez a repóhoz nem nyúlsz, csak olvashatod.
 
 - A `docs/` lapjai (fejezetlapok, jegyzetek) munkajegyzetek Claude-nak, nem játékszöveg. A játékban a legtöbb dolog látványban és cselekvésben jelenik meg. A jegyzet abban segít, hogy a vizuál pontos legyen (például milyen cégér kerüljön egy boltra, mi legyen a keretben).

@@ -96,3 +96,47 @@ A 8. sáv két befejezése ide tartozik: visszateszi Käthe levelét a dobozba, 
 ## Sorrend, ha Virág rábólint
 
 Étkező és autó (hogy az első percben elinduljon a szál), utána az esti telefon, utána Berlin. (Az átrium 2026-12-28-án elkészült, Virág kérésére előbb.)
+
+## Újranézés (Virág kérésére, 2026-12-29; Claude javaslata, döntés még nincs)
+
+**Mitől tartozik össze minden:** Bluem egész életében jeleket olvas, és nem kérdez. A családban így maradtak életben a titkok, az irodában így marad fölszínen, Terrence mellett ebből lesz a horror. Ami ezt a mondatot nem szolgálja, az lehet választható.
+
+### Hol húznék
+
+Semmi nem törlődik; ezek kikerülnek a kötelező útból.
+
+| Mi | Miért | Hogyan |
+|---|---|---|
+| Hívás: második keresés az ábrán | ugyanaz a mozdulat, új jelentés nélkül | egyszer keres, másodszor a neve már nincs rajta |
+| Ovi és konyha: a harmadik mondatrakás | a harmadiknál már gyakorlat | két mondat döntés, a harmadik magától hangzik el |
+| Asztal: hosszú oktatáslánc | a vicc az elsőnél erős | egy oktatás kötelező, a többi a gépen marad |
+| Táncóra: egy kör | háromszor mutatja, hogy anyu nézi | kettő elég, a másodiknál anyu már mással beszél |
+| Régi gép, böngészős barangolás | szép, de megállítja a szálat | aki akar, marad; a játék nem vár rá |
+
+### Minek kell kijönnie
+
+1. **Este, a telefon.** A legrövidebb és legfontosabb jelenet, ami még nincs meg.
+2. **Bluem saját doboza.** Ne új helyszín legyen: a lakásban telik, hétfőről hétfőre, és ugyanolyan gomb kerül bele, mint nagyiéba.
+3. **Egy jó este Terrence-szel,** aminek semmi köze a gyanúhoz. Enélkül nincs mit elveszíteni.
+4. **Négyszemközt Babával.** Napszemüveg, aura, aztán a rossz név.
+5. **Egyetlen hangos kérdés** a legvégén. A válasz nem hangzik el.
+
+### A ritmus
+
+Négy érzés váltja egymást, és mindegyiknek megvan a saját eszköze. Kettő sosem jön egyszerre, és egyik sem kétszer egymás után.
+
+| Érzés | Mi csinálja | Példa, ami kész | Szabály |
+|---|---|---|---|
+| Feszültség | hallott beszéd, sűrűsödő levegő, valami, ami nem nyílik ki | étkező, BOMIDO, lift | ne kérjen közben ügyességet |
+| Feloldás | csend, egyszerű séta, egy tárgy, ami jólesik | elkent krém, tea, eső a korúton fejhallgatóval | legalább fél perc, közben semmi nem kérdez |
+| Boldogság | valami sikerül, és nem nézi senki | homokvár, a zászló a szobában, tánc a lámpa alatt | nincs ünneplés, csak később felbukkan |
+| Megható | egy kéz mozdulata egy tárggyal | nagyi szendvicse, papa orgonája, Terrence elrakja a poharat | szó nélkül, közelkép nélkül |
+
+**A horror mindig hétköznapi:** ugyanaz a tárgy, ugyanaz a hely, csak valaki már járt ott. A legerősebb pillanat az, amikor a gyerekkori jelenet mozdulata tér vissza felnőttként (hallgatózás az ajtónál, egy levél a gombok közt), és a játékos magától veszi észre.
+
+### Ami nincs kimondva
+
+- **Ami nemzedékről nemzedékre megy:** nagyi, anyu, Bluem ugyanazzal a mozdulattal teszik el, amit találtak. Ugyanaz a három képkocka, három ruhában.
+- **Ami a testben marad:** Bluem előbb veszi le a hangot a világról, aztán húzódik el. Az ajtózörgésre a teste már áll, mire a feje odafordul. A biztonságos helye mindig szűk: szekrény, fülke, fejhallgató.
+- **Ahogy a világot veszi:** a zajok rétegei, a sorba rakott tárgyak, a betanult mondatok. Idegen nyelven stresszben a tankönyv szólal meg belőle, hibátlanul és rossz helyen. A homokvárban ez az erő: megfigyeli, hogyan viselkedik a homok, és abból építkezik.
+- Szakszó, magyarázat, felismerés-jelenet ezután sincs.

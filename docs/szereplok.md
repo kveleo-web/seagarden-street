@@ -61,3 +61,41 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 Egy lakótelepi panel ötödikén laknak, a terasz tele az ő növényeivel; ajándékba is mindig növényt kér. Bluemet csak a parfümök és a kozmetikumok érdeklik, élőlényről nem tud gondoskodni: a kapott növény két hét múlva elpusztul. Az anyuka eleinte lelkesen magyarázott neki a növényekről és a főzésről, de pár év alatt föladták.
 
 Rövid, hullámos, féloldalt elválasztott szőke haj, kicsit irodai „karen”. Fix elképzelései vannak arról, ki hány évesen milyen: 35 fölött mindenki hízik, a negyvenet el kell fogadni. Bluem ezért szereti: nem lehet elvárni tőle, hogy megválogassa a szavait, vagy kivárja a jobb fényt. Nem tartozik a mosolyogva marók közé. A családjukban mindenkinek szabályos a feje. A fotókon (`csaladi.gd`) és a teraszon (`panel.gd`) szerepel. Hangjának jelölt: Mária, angolul Eryn (Virág még nem hallotta).
+
+## Teljes emberek (2026-12-29)
+
+Virág kérése: minden szereplő legyen annyira kidolgozott, amennyire a játék hossza engedi. Kicsiben ez négy dolog: mit akar, mit rejt el, miért szerethető, és hol mond ellent magának. Ami csillagos, az még nincs a játékban (Claude ötlete, nem életrajz).
+
+| Ki | Mit akar | Mit nem mond | Amiért szerethető | Ahol ellentmond magának |
+|---|---|---|---|---|
+| **Bluem** | hogy valaki lássa | hogy megtalálta | egyedül is felépíti a várat; mindent észrevesz | nyomoz, de kérdezni nem mer |
+| **Terrence** | csendes estét, és hogy Bluem jól legyen | hogy vigyáz rá; hogy mi villog a telefonján | sármnak tartja, hogy Bluem egy filmsorra sem emlékszik | mindent elrak előle, a saját telefonját viszont épp előtte fordítja le |
+| **Anyu** | hogy a lánya különb legyen, és hogy őt is nézzék | mit gondol a képeslapról | ott ül minden órán; a végén azt kérdezi: „Ezt egyedül csináltad?” | mások előtt dicsekszik vele, otthon javítja |
+| **Apu** | nyugalmat és motorversenyt | Grétit | egérkét süt a felesége születésnapjára | tizennégyszer elmenti a levelet, és nem küldi el |
+| **Papa** | hogy valahol másnak ismerjék | miért Karl | keringő a szájharmonikán, tavasszal egy ág orgona | cinikus, és közben megcímez egy borítékot |
+| **Nagyi** | hogy mindenki egyen | hogy olvasta | szendvics minden helyzetre | eltette a levelet, amit eldobhatott volna |
+| **A festő nagypapa** | hogy egyszer kiállítsák | hogy nem jött össze | * ugyanúgy tartja a ceruzát, mint Bluem | Bluem rajzát dicséri, a sajátjáról nem beszél |
+| **Terrence anyukája** | hogy valaki megkérdezze, mi nőtt meg | hogy észrevette: nem figyelnek rá | magán nevet először; mindig ad valamit | „nem szólok bele”, és már bele is szólt |
+| **Terrence apja** | hogy hagyják ülni | hogy ő locsol, amikor a felesége nem látja * | halk | sosem beszél a növényekről, mégis tudja a nevüket * |
+| **Zsolti** | hogy jó legyen a hangulat | hogy hallja, amit mondanak * | mindenkinek segít | egyedül tapsol, és nem zavarja |
+| **A sárkány** | hogy végre ő mondja meg | a hitelt | ha Bluem kiáll Zsolti mellett, másnap normálisan szól hozzá | a leértékelt széket mutogatja mint fogást |
+| **Az apuka** | hogy irigyeljék | Kati miatt hazudik | a folyosón ő biccent először | tökéletes családfő, aki sosem siet haza |
+| **A sarki néni** | hogy ne ő legyen a téma | amit Grétiről tud * | visszaköszön | mindenkit kibeszél, és mindenkinek ő viszi föl a csomagját * |
+| **Ingrid és Heidi** | egy jó nyarat | hogy holnap elfelejtik | odadobják a labdát | befogadják, de a tervből kihagyják |
+| **Ute és Uwe** | rendes vendéglátók lenni | hogy nem értették, mit mondott Bluem | tényleg kedvesek | mosolyognak, és már mással beszélnek |
+| **A robogós fiú** | megnevettetni a haverját | hogy nem gondolta komolyan | senkit nem bánt | egy brahiból lett Bluemnél történet |
+| **Baba** | hogy mindenkire legyen ideje | hogy azt sem tudja, ki Bluem | mindig ráér | a legkedvesebb mindenki közül, és ő téved a névben * |
+
+### Mit csinálnak, amikor nem beszélnek (kész, 2026-12-29)
+
+Rajz: `game/tools/tartasok.py`, a játékban `cselekves.gd`. A rajzokhoz a figura saját feje és ruhaszíne megy, így ugyanaz az ember marad.
+
+- **BOMIDO:** az őr a pultra dőlve mutogatja a telefonját az eladónak; az eladó legyint, nevet, odahajol. Bluemre csak akkor néznek, amikor a krémhez nyúl.
+- **Peron:** az úr újságot hajtogat, a néni pogácsát eszik, a galamb erre vár.
+- **Hívás, asztal, folyosó:** telefonáló és kávézó kollégák. **Gang:** a néni a szája elé tartott kézzel súg, a bácsi cigizik.
+- **FLIDA:** egyik két flakon közt választ, az úr címkét böngész karnyújtásnyira, a vörös nő szagol, a pénztáros lehúz.
+- **Ovi:** az óvónő int, egyik gyerek tornyot épít, a másik autózik, a harmadik babát ringat.
+- **Nyaraló:** Ute szívószállal iszik, Uwe nyújt, Ingrid labdát pattogtat, Heidi jégkrémet eszik. **Berlin:** a bácsi térképet néz.
+- **Állatok a városban:** csöves krokodil kartonon, takaróban (körút, a kiadó üzlet előtt), sálas, poharas galamb (lángosos, pláza, peron), hosszú kabátos, napszemüveges zsiráf, aki fölülről nézi a kirakatot (presszó, pláza). Senki nem nézi meg őket, és szöveg nincs róluk.
+
+**Terrence anyukája** szárazabb lett: „Én reggel velük kávézom. Ők legalább végighallgatnak.” Nem gonosz, magán is nevet („Ezt nem lehet elpusztítani. Én már próbáltam.”). A családi képeken Bluem nagyjából Terrence-korú, sima arcú, átlagos; ami torzít, az az ő szeme, és Terrence ugyanazt a képet rendesnek látja.

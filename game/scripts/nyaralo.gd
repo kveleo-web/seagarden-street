@@ -40,6 +40,8 @@ func _ready() -> void:
 	uwe = figura("uwe", 292, TALP - 6)
 	ingrid = figura("ingrid", 348, TALP)
 	heidi = figura("heidi", 446, TALP + 2, true)
+	for q in [[ute, "ute_iszik"], [uwe, "uwe_nyujt"], [ingrid, "ingrid_labda"], [heidi, "heidi_jegkrem"]]:
+		Cselekves.ad(self, q[0], q[1])
 	bluem = figura("bluem_nyar", 212, TALP + 4)
 	# az asztal lába a 250. sorig ér: aki az asztalhoz megy, elé kerül, nem bele
 	var elol := PackedVector2Array([Vector2(318, 0), Vector2(372, 17)])

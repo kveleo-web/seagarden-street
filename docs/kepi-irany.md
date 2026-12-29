@@ -172,3 +172,10 @@ Két minta: a sapkás munkás, és a szélben álló, bő kabátos lány sziluet
 
 - **Ívek (Virág, 2026-12-27):** ami a valóságban hajlik (autóablak sarka, kárpit széle, háttámla), az folyamatos ív, nem egymáshoz tört egyenes szakaszok.
 - **Jelzés (Virág, 2026-12-27):** az aktiválható tárgy maga kap enyhe fényt a körvonalán belül; keret és udvar nincs.
+
+## Fény, árnyék, tartás (Virág, 2026-12-29)
+
+- A lámpák udvara és a vetett árnyék lehet sima, nem pixeles átmenet, ha visszafogottan keveredik a rajzzal. Új fénynél az eredeti mellé téve nézzük meg; arcot, feliratot nem éget ki.
+- Ránézésre látszik, ki mit csinál. Aki beszélget, az valahová dől, mutat valamit, legyint; aki vár, az közben eszik, olvas, telefonál. A tartás előbb mesél, mint a buborék.
+- Az állatok (krokodil, galamb, zsiráf) a tömeg részei: ugyanolyan komoly rajz, mint az embereké, és senki nem néz oda.
+

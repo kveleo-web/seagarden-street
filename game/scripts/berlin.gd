@@ -50,6 +50,7 @@ func _ready() -> void:
 	_neni.set_meta("mag", 46)
 	add_child(_neni)
 	_bacsi = figura("berlini_bacsi", 290, TALP - 2, true)
+	Cselekves.ad(self, _bacsi, "berlini_bacsi_terkep")
 	_nagy = figura("nagydarab", 640, TALP - 1, true)
 	_nagy.visible = false
 	bluem = figura("bluem_24", 52, 214)

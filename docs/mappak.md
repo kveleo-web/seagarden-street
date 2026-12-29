@@ -106,3 +106,10 @@
 - `game/tools/forras/radio/`: a rádiós hangjáték
 
 **Újabb scriptek (2026-12-27):** `esotanc.gd` (tánc az esőben), `ikonok.gd` (súgóikonok), `level_olvas.gd` (levél és régi blog kézben). Rajzok: `tools/kathe_rajz.py`, `tools/blog_rajz.py`; betűk: `tools/forras/betu/`.
+
+## Új fájlok (2026-12-29)
+
+- `game/scripts/feny.gd` lámpaudvar és vetett árnyék (`shaders/udvar.gdshader`, `shaders/vetett.gdshader`); átmenet és emlék: `shaders/atmenet.gdshader`, `shaders/emlek.gdshader`
+- `game/scripts/cselekves.gd` a mellékszereplők mozdulatai; a képek: `game/tools/tartasok.py` → `game/art/tartas/`, `game/scripts/tartas_adat.gd` (gép írja, kézzel ne)
+- `game/tools/reszletek.py` rárajzolt részletek a kész hátterekre; `game/tools/csaladi.py` a családi fotók
+- `game/tools/tetlen_robot.gd` hozzá sem nyúlva végigvárja a jelenetet

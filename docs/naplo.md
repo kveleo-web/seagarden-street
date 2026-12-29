@@ -2,6 +2,24 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29: átnézés (részletek, emberek, légkör, várakozás)
+
+**Mit:** Virág nagy átnézési kérése.
+- *Emberek:* a mellékszereplőknek saját tartásuk és mozdulatuk van (`tools/tartasok.py`, `cselekves.gd`); a BOMIDO őre a pultnak dőlve mutogatja a telefonját az eladónak. Állatok a városban: krokodil, galamb, zsiráf.
+- *Terrence családja:* az anyuka szárazabb, magán is nevet (11 mondat, magyar és angol hanggal). A családi képeken Bluem nem ráncos.
+- *Légkör:* lámpaudvar és vetett árnyék (`feny.gd`), nosztalgikus gyerekkor, álomszerű hétfők, hosszabb átmenetek, a hang is átúszik. A strandon rap szól.
+- *Részletek:* a hívás előtere és a berlini utca (óra, cetlik, ottfelejtett telefon, kesztyű; bicikli, hirdetőoszlop, currywurst).
+- *Német:* a telefonnál nem a nyelvtana romlik el, hanem betanult tankönyvi mondatok jönnek ki belőle, hibátlanul és rossz helyen.
+- *Homokvár:* nehezebb (a vizes homok is csak előre meglocsolt helyen marad állva). Ha megvan, anyu azt kérdezi: „Ezt egyedül csináltad?” Később több idő jut Bluem mondataira, és a zászló ott áll a szobájában, a polcon.
+- *Várakozás:* legkésőbb 35 mp után a játék magától lép (`Beall.MAGATOL`, jelenetenként `magatol()`). Kivétel a tábori színház.
+- *Hiba:* beágyazott jelenet után a külső nem kapta vissza a légkörét; javítva (`Beall.levegoje`).
+
+**Miért:** „jöjjön le, hogy mit csinál a karakter”; „max. 35 mp idle után vidd tovább”; „ez a siker hasson ki későbbre”.
+
+**Nyom:** `docs/szereplok.md` (Teljes emberek), `docs/fejezetek/11-fokusz.md` (Újranézés), a táblán új rész.
+
+**Ellenőrzés:** `tools/tetlen_robot.gd` minden jelenetet végigvár úgy, hogy hozzá sem nyúl; a homokvár négy sorrenddel kipróbálva (rossz sorrendben sosem áll meg, jóban igen).
+
 ## 2026-12-28 — Simább karmozdulat és vágta, könnyebb kirakó és kifestő
 
 - **Mit (animáció):** a nyúló mozdulat 6 helyett 12 kocka minden generált figurán (a nagyban rajzoltakon is), és fürgébb. A séta egy árnyalattal gyorsabb, a közelképek hamarabb nyílnak. A lift kézzel rajzolt népe változatlan.

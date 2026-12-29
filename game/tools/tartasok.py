@@ -96,7 +96,9 @@ def ember(a, csipo=(0, -25), dol=0.0, labe=(4, 0), labh=(-3, 0), keze=None, kezh
         m = k.maszk(polik=[[(x - 2.6 * g, y - .4), (x + 1.6 * g, y - .4), (x + 5.0 * g, y + 1.0), (x + 5.0 * g, y + 2.1), (x - 2.6 * g, y + 2.1)]]); k.fest(m, a.cipo, kozel)
     def kar(t, kozel, h):
         ko, b = ik(h, S(t), fk, fk, konyok[0 if kozel else 1])
-        m = k.maszk(rud=[(h, ko, 2.5 * g, 2.1 * g), (ko, b, 2.1 * g, 1.5 * g)])
+        rov = getattr(a, 'rov', False)      # rövid ujj: a könyöktől csupasz kar
+        if rov: k.fest(k.maszk(rud=[(ko, b, 1.7 * g, 1.3 * g)]), [a.bor[0], a.bor[0], a.bor[1], a.bor[2]], kozel)
+        m = k.maszk(rud=[(h, ko, 2.5 * g, 2.1 * g)] if rov else [(h, ko, 2.5 * g, 2.1 * g), (ko, b, 2.1 * g, 1.5 * g)])
         if kozel:      # a kar a testtől egy sötét vonallal válik el
             for x, y in m:
                 for d in ((-1, 0), (0, 1), (1, 0)):
@@ -112,7 +114,9 @@ def ember(a, csipo=(0, -25), dol=0.0, labe=(4, 0), labh=(-3, 0), keze=None, kezh
     P = [(v[0] - 4.2 * g, v[1] + 1.2 * g), (v[0] - 1.6 * g, v[1] - 1.6 * g), (v[0] + 2.2 * g, v[1] - 1.6 * g), (v[0] + 4.6 * g, v[1] + 2.2 * g), (v[0] * .45 + c[0] * .55 + 5.2 * g, (v[1] + c[1]) / 2), (c[0] + 4.6 * g, c[1] + 1.5 * g)]
     if ul: P += [(c[0] + 1, c[1] + 4 * g), (c[0] - 4.6 * g, c[1] + 3 * g)]
     else: P += [(c[0] + 5.2 * g, c[1] + 25 * g + al_), (c[0] - 5.0 * g, c[1] + 25 * g + al_)]
-    P += [(c[0] - 4.8 * g, c[1]), (v[0] * .5 + c[0] * .5 - 3.8 * g, (v[1] + c[1]) / 2)]
+    if szoknya:      # derék, alatta bővülő szoknya
+        P = P[:4] + [(v[0] * .4 + c[0] * .6 + 3.4 * g, c[1] - 5 * g), (c[0] + 4.6 * g, c[1]), (c[0] + 8.0 * g, c[1] + 25 * g + al_), (c[0] - 8.4 * g, c[1] + 25 * g + al_)]
+    P += [(c[0] - 4.8 * g, c[1]), ((v[0] * .4 + c[0] * .6 - 3.0 * g, c[1] - 5 * g) if szoknya else (v[0] * .5 + c[0] * .5 - 3.8 * g, (v[1] + c[1]) / 2))]
     test = k.maszk(polik=[P]); k.fest(test, a.felso)
     alja = max(y for _, y in test)
     for x, y in test:
@@ -217,6 +221,25 @@ a = Alak('ovis_c', -19)
 def baba(y): return lambda k, p: [k.r(p[0] - 1, p[1] - 3 + y, 4, 5, 'd87aa0'), k.r(p[0], p[1] - 6 + y, 3, 3, 'e4b894'), k.r(p[0], p[1] - 7 + y, 3, 1, 'e8c04c')]
 P = dict(labe=(3, 0), labh=(-3, 0), konyok=(1, 1))
 ad('ovis_c_ringat', a, [E(a, **(P | dict(csipo=(0, -25))), keze=(7, -31), kezh=(9, -30), fejd=(0, 1), targy=baba(0)), E(a, **(P | dict(csipo=(1, -25), dol=1)), keze=(7, -32), kezh=(9, -31), fejd=(0, 1), targy=baba(0)), E(a, **P, keze=(7, -36), kezh=(9, -35), fejd=(0, 0), targy=baba(0))], [[0, .5], [1, .5], [0, .5], [1, .5], [2, 1.2]])
+
+# --- a nyaraló: Ute iszik, Uwe nyújt, Ingrid labdát pattogtat, Heidi jégkrémet eszik
+def pohar(k, p): k.r(p[0], p[1] - 7, 5, 8, 'bcd4dc'); k.r(p[0], p[1] - 5, 5, 6, 'e8a040'); k.r(p[0], p[1] - 7, 1, 8, 'eef6f8'); k.r(p[0] + 3, p[1] - 11, 1, 6, 'd84a4a')
+def jeg(k, p): k.r(p[0] + 1, p[1] - 3, 2, 5, 'd8b088'); k.r(p[0], p[1] - 11, 4, 8, 'e0607a'); k.r(p[0], p[1] - 11, 1, 8, 'f49aa8'); k.r(p[0] + 1, p[1] - 12, 2, 1, 'e0607a')
+def labda(x, y):
+    def f(k, p):
+        k.fest(k.maszk(rud=[((x, y), (x + .1, y), 4.6, 4.6)]), P4('8a2a34', 'c23c44', 'e0584e', 'f08a70')); k.r(x - 4, y, 9, 1, 'f4ecd8')
+    return f
+def P4(*c): return [hx(x) for x in c]
+P = dict(csipo=(0, -25), labe=(4, 0), labh=(-3, 0))
+R = P | dict(szoknya=True)
+a = Alak('ute_nagy', -12, 10); a.rov = True; ad('ute_iszik', a, [E(a, **R, keze=(8, -32), targy=pohar), E(a, **R, keze=(8, -42), fejd=(0, 0), targy=pohar), E(a, **R, keze=(9, -30), kezh=(6, -40), targy=pohar), E(a, **R, keze=(8, -32), kezh=(9, -30), targy=pohar)],
+   [[0, 1.6], [1, 1.2], [0, 1.8], [2, 1.4], [3, 1.2], [0, 1.0], [1, .9]])
+a = Alak('uwe_nagy', -23); a.rov = True; a.felso = P4('a89078', 'd2bea2', 'eaddc4', 'faf2e0'); ad('uwe_nyujt', a, [E(a, **P), E(a, **(P | dict(dol=-1)), keze=(-3, -62), kezh=(4, -62), konyok=(1, -1)), E(a, **(P | dict(dol=-4)), keze=(-9, -60), kezh=(-3, -62), konyok=(1, -1)),
+   E(a, **(P | dict(dol=5)), keze=(9, -60), kezh=(14, -58), konyok=(1, -1)), E(a, **P, keze=(-4, -28), konyok=(1, 1), kezh=(5, -27))], [[4, 1.8], [1, .7], [2, 1.0], [1, .3], [3, 1.0], [1, .3], [2, 1.0], [1, .3], [3, 1.0], [1, .5], [0, 1.0], [4, 1.4]])
+a = Alak('ingrid_nagy', -12, 12); a.rov = True; a.felso = P4('b08a78', 'd8b49c', 'f0d8bc', 'fff0d8'); ad('ingrid_labda', a, [E(a, **R, keze=(12, -27), targyh=labda(16, y), kezh=(7, -28)) for y in (-31, -24, -14, -5)], [[0, .1], [1, .08], [2, .07], [3, .06], [2, .07], [1, .08]] * 4 + [[0, .9]])
+a = Alak('heidi_nagy', -12); a.rov = True; a.felso = P4('b4847c', 'dcaea0', 'f2d0c0', 'fde8da'); ad('heidi_jegkrem', a, [E(a, **R, keze=(9, -33), targy=jeg), E(a, **R, keze=(8, -41), targy=jeg), E(a, **R, keze=(9, -34), kezh=(8, -44), targy=jeg)], [[0, 1.4], [1, .8], [0, .3], [1, .6], [0, 1.6], [2, 1.0]])
+a = Alak('berlini_bacsi', -22); ad('berlini_bacsi_terkep', a, [E(a, **P, keze=(11, -36), kezh=(14, -36), fejd=(0, 1), targy=ujsag(0)), E(a, **(P | dict(dol=1)), keze=(12, -37), kezh=(14, -37), fejd=(1, 1), targy=ujsag(1)), E(a, **P, keze=(12, -30), kezh=(17, -44), targyh=lambda k, p: None)],
+   [[0, 2.4], [1, .4], [0, 2.0], [2, 1.6], [0, 1.8]])
 
 # --- állatok a tömegben (Virág, 2026-12-28 és 29): csöves krokodil, kéregető galamb, sznob zsiráf. Senki nem néz oda; saját rajzok.
 def P4(*c): return [hx(x) for x in c]
