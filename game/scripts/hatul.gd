@@ -24,6 +24,8 @@ var _nezelodik := false
 var _tav := 0.0
 var _kerek: AudioStreamPlayer
 var _all := false          # a határon áll a sor, a táj sem mozdul
+var _elozov := 0.0
+var _kepfeny: Array = []      # a közelkép két fényrétege
 var _kinalt := 0           # hányszor kínálta nagyi
 var evett := false
 var _var_dontes := false
@@ -132,6 +134,14 @@ func _process(dt: float) -> void:
 	_tav += dt
 	var v := 0.0 if _all else clampf(sin(_tav * 0.55) * 26.0, 0.0, 14.0)
 	_kerek.volume_db = lerpf(_kerek.volume_db, linear_to_db(0.0001 + v / 14.0 * 0.16), minf(1.0, dt * 4.0))
+	# a kinti fény bejön a kocsiba: fékezéskor és állva piros, haladás közben a lámpák sorban végigfutnak rajtuk
+	var fek := 1.0 if v < _elozov or v <= 0.0 else 0.0
+	_elozov = v
+	szel.piros = move_toward(szel.piros, fek, dt * (6.0 if fek > 0.0 else 2.5))
+	szel.kek = move_toward(szel.kek, 0.55 + 0.45 * sin(_tajx * TAU / 120.0), dt * 1.6)
+	for s in _kepfeny:
+		if is_instance_valid(s[0]):
+			s[0].self_modulate.a = szel.feny_ereje(s[1])
 	_tajx = fmod(_tajx + v * dt, 480.0)
 	_taj.region_rect.position.x = -floorf(_tajx)
 	_szem.queue_redraw()
@@ -289,11 +299,16 @@ func _kep(ki: String) -> Sprite2D:
 	s.modulate = Color(0.9, 0.88, 0.95, 0.0)
 	ui.add_child(s)
 	ui.move_child(s, 0)
+	_kepfeny.clear()
+	for sz in ["kek", "piros"]:
+		var f := Szelvedo.fenyreteg("%s_%s" % [ki, sz], sz)
+		s.add_child(f)
+		_kepfeny.append([f, sz])
 	return s
 
 func _kez_megy(p: Vector2, t: float, nagy := 0.0) -> void:
 	var tw := create_tween().set_parallel()
-	tw.tween_property(_kez, "nagy", nagy if nagy > 0.0 else 1.0, t).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(_kez, "nagy", nagy if nagy > 0.0 else Kar.MERET[0], t).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(_kez, "hova", p, t).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	await tw.finished
 	_kez.hova = p
@@ -317,11 +332,11 @@ func _kinal() -> void:
 	_kez.valtozat = egy
 	_kez.modulate = Color(0.9, 0.88, 0.95, 0.0)
 	_kez.visible = true
-	var be := Vector2(82, 150)
-	var ki := Vector2(82, 206)
+	var be := Vector2(80, 146)
+	var ki := Vector2(80, 176)
 	if _kinalt in [1, 3]:
 		# szemből: a szendvics már ott van a kezében, az ölében; onnan emeli fel
-		_kez.beallit([Vector2(112, 290), Vector2(372, 284)], ki, [Vector2(145, 176), Vector2(341, 176)])
+		_kez.beallit([Vector2(126, 272), Vector2(356, 272)], ki, [Vector2(162, 210), Vector2(318, 210)])
 		arc = _kep("nagyi")
 		var tw := create_tween().set_parallel()
 		tw.tween_property(arc, "modulate:a", 1.0, 0.25)
@@ -353,7 +368,7 @@ func _kinal() -> void:
 		var hol := _kez.hova
 		await _kez_megy(hol.lerp(ki, 0.16), 0.3, _kez.nagy)
 		await var_(0.25)
-		await _kez_megy(hol + Vector2(0 if arc else 12, -10), 0.5, minf(_kez.nagy + 0.12, 1.56))
+		await _kez_megy(hol + Vector2(0 if arc else 12, -10), 0.5, minf(_kez.nagy + 0.12, 1.4))
 		await mond(null, "a_bluem%d" % mini(_kinalt, 3), {"hol": Vector2(240, 250), "auto": 0.9})
 	if arc:
 		await _kez_megy(ki, 0.7)       # visszateszi az ölébe

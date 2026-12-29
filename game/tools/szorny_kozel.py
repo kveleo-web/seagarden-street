@@ -22,6 +22,15 @@ def kozep(P):
     te = min(y for _, y in P); s = [x for x, y in P if te + 12 < y < te + 50]
     return (min(s) + max(s)) / 2, te
 
+def kockas(kep):      # ugyanaz a kétszeres képpont, mint az arcoké (Virág, 2026-12-29: ne legyen elkerekített)
+    a = np.asarray(kep); h, w = a.shape[0] // 2 + a.shape[0] % 2, a.shape[1] // 2; o = np.zeros((h * 2, w * 2, 4), np.uint8)
+    for y in range(h):
+        for x in range(w):
+            q = [tuple(int(v) for v in c) for c in a[y * 2:y * 2 + 2, x * 2:x * 2 + 2].reshape(-1, 4) if c[3] > 128]
+            if len(q) * 2 >= a[y * 2:y * 2 + 2, x * 2:x * 2 + 2].size // 4:
+                e = [c for c in q if c[0] > 130]; o[y * 2:y * 2 + 2, x * 2:x * 2 + 2] = max(e or q, key=q.count)      # a szeme fénye megmarad
+    return Image.fromarray(o[:a.shape[0]])
+
 k = json.load(open(sys.argv[1]))['or_arny_oriasi']; N = len(k)
 # az őr szemből, a cellában ott, ahol állni fog
 elol = Image.open('art/auto/hatar_or_kozel.png').convert('RGBA'); or_ = Image.new('RGBA', (SZ, H)); or_.paste(elol, (135 - 240 + TUK, 29))
@@ -42,7 +51,7 @@ for n, q in enumerate(k):
     for p, c in q.items():
         x, y = map(int, p.split(',')); x -= BAL; xs.append(x); px[x, y] = tuple(int(c[j:j + 2], 16) for j in (0, 2, 4)) + (255,)
     assert min(xs) > 0 and max(xs) < SZ - 1, (n, min(xs), max(xs))
-    ki.paste(kep, (n % OSZLOP * SZ, n // OSZLOP * H))
+    kep = kockas(kep); ki.paste(kep, (n % OSZLOP * SZ, n // OSZLOP * H))
 ki.save('art/auto/szorny_kozel.png', optimize=True); or_.save('art/auto/or_szembol.png')
 
 def tavolsag(a):

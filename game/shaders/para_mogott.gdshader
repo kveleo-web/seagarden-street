@@ -15,9 +15,9 @@ void vertex() { hol = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy; }
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
 	if (alak < 1.0) {
-		vec2 u = vec2(UV.x * 0.5, UV.y);
+		vec2 u = (floor(UV * vec2(160.0, 95.5)) + 0.5) / vec2(160.0, 95.5) * vec2(0.5, 1.0);      // alakulás közben is kétszeres képpontokból áll
 		float t = mix(texture(alakok, u).r, texture(alakok, u + vec2(0.5, 0.0)).r, alak);
-		float b = mix(texture(alakok, u - vec2(0.0024, 0.0)).r, texture(alakok, u + vec2(0.4976, 0.0)).r, alak);
+		float b = mix(texture(alakok, u - vec2(0.0032, 0.0)).r, texture(alakok, u + vec2(0.4968, 0.0)).r, alak);
 		c = t < 0.5 ? vec4(0.0) : vec4(b < 0.5 ? vec3(0.27, 0.33, 0.49) * 0.7 : c.a > 0.5 ? c.rgb : vec3(0.03, 0.035, 0.07), 1.0);
 	}
 	if (arny) c.rgb = vec3(0.03, 0.035, 0.07);

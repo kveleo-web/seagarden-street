@@ -20,6 +20,7 @@
   - `game/tools/export_web.sh`: böngészős export artifacthoz.
   - `game/art/fejezet1/`: az 1. fejezet hátterei (FLIDA, ovi, konyha, pláza két rétegben) és figuralapjai (`*.png` + `*.tres` SpriteFrames).
   - `game/art/auto/`: a FranChia belülről és kívülről (szélvédő tisztán és esőben, a család hátulról, oldalablak, esti táj, határ, kocsi). Forrás: Pixelwright; az esős szélvédő: `game/tools/szelvedo_eso.py`. A család: Pixelwright `auto_csalad`. A hűtőn lévő prospektus: `game/art/fejezet1/prospektus.png`.
+  - A kocsi alakjai (2026-12-29 óta): `game/tools/gpt_kozel.py` (papa, nagyi, az őr közelről, Virág GPT-lapjáról; a lap maga nincs a repóban), `auto_tarko.py` (a család hátulról, a visszapillantó), `auto_kozel.py` (tányér, szendvics, nagyi keze), `auto_feny.py` (a kinti fény maszkjai), `szorny_kozel.py` (szörny és őr az ablaknál). A `kozeli_arc.py` már nem kell.
   - `game/hang/`: halk, szintetizált hangok; a forrásuk a `game/tools/hangok.py`.
   - `game/scripts/mondat.gd`: a félmondat-választás (kezdés, aztán befejezés; mások szavai kiszorítják a sajátot); `game/scripts/vitrin.gd`: a FLIDA krémes vitrinje közelről.
   - `game/scripts/szo.gd`: a hallott szavak papírfecnijei: gyűjtés, kimondás vagy lenyelés (a hatásuk a `haz.gd`-ben).

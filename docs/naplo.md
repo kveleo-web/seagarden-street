@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 (GPT közelképei a kocsiban, kockás szörnyárnyék)
+
+- **Mit:** Papa, nagyi és a határőr közelképe a Virág által küldött GPT-lapról került be: ugyanazok a formák, színek és vonások, a játék képpontrácsán, kétszeres képponttal. A szülők, papa és nagyi hátulról ugyanebben a nyelvben készült el újra, a visszapillantóban apu szemével együtt. Nagyi felsőteste ép: a karjai a vállából indulnak, előtte enyhén rövidülő tányér, a tenyere alul tartja, a hüvelykujja a peremen. A szendvics néhány lapos folt. A kinti fény bejön a kocsiba: a lámpák hidegen végigfutnak a sziluettek szélén, a féklámpa pirosa fékezéskor és állva erősödik. A szörny az ablaknál és a falra vetülő árnyékok szabályos, lépcsős képpontokból állnak.
+- **Miért:** Virág: „a kocsiban pls vedd át gpt közelijeit teljesen”; „szörnyárnyékok már nem pixelartok, hanem elkerekítettek, ez gigagáz”; „szülőknek is ilyen stílusú tarkót”; „a szendó sem kell, hogy részletes legyen”; „a külső világ fényviszonyai az autóbelsőben jöjjenek át”; „miért esett szét így a nagyi?”.
+- **Nyom:** `tools/gpt_kozel.py`, `auto_tarko.py`, `auto_kozel.py`, `auto_feny.py`, `szorny_kozel.py`; `scripts/kar.gd`, `hatul.gd`, `szelvedo.gd`; `shaders/falarnyek.gdshader`, `para_mogott.gdshader`; `art/auto/`.
+- **Ellenőrzés:** nagyi tányér nélkül is kirajzolva; régi és új árnyék egymás mellett; robot a hatul, otthon, ovi, bolt, halasbode, nyaralo jeleneten. Apu új hangja még nincs felvéve, Virág választ a minták közül.
+
 ## 2026-12-29 – Fagyás a címképre visszalépéskor, a robogós rész hangja
 
 - **Mit:** A „Vissza a címképhez” előbb teljesen felszabadítja a jelenetet, és csak utána tölti be a címképet (`beall.gd`, `cimre`). Az átrendezés előtti mentést a játék félreteszi (`allas.cfg.regi`), és tiszta kezdést kínál. Az utcán a zeneválasztó alatt is megnyílik a szünetmenü. A robogós rész 16 mondata megszólal magyarul és angolul. A webes csomag két fájl, az `index.html` fűzi össze.

@@ -106,6 +106,10 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - Oldalról a nők eleje és háta nem lehet egyforma. A ruha sosem áttetsző és nem válik szét.
   - Terrence rendes testalkatú, van egy kis pocakja, de nem az a fő jellemvonása. A fejek kisebbek, Bluem frufruja nem áll el.
   - Hogy Bluem szép-e, a játékos dönti el; a személyiségét nekünk kell megrajzolni.
+- **A kocsi közelképei (Virág, 2026-12-29):** papa, nagyi és az őr a GPT-lapról van, konkrétan az. Ennél részletesebb közelkép nem kell, tárgy sem (szendvics: lowres, plakátszerű). Karos közelképnél előbb a teljes, összefüggő felsőtest készül el, elé a tárgy, végül a ráfogó kéz; a tárgy nélkül is ép embernek kell látszania.
+- **Szörnyárnyék (Virág, 2026-12-29):** szabályos, lépcsős pixelart, sosem elkerekített, átalakulás közben sem.
+- **A kinti fény bejön (Virág, 2026-12-29):** az autóban a külvilág fényei (lámpák, féklámpa) az alakok szélén látszanak, lapos foltban, és együtt változnak azzal, ami kint történik.
+- **Apu hangja (Virág, 2026-12-29):** kishitű kisvárosi tesitanár, nem színész: halk, hétköznapi, bizonytalan.
 - **Figurák formavilága (Virág, 2026-12-29):** a GPT-féle V5 csomag formáit követjük (teltebb haj, kabátesés, gallér, zseb, szegély, nagy nyugodt ruhafolt), a másik, „gyerekmesés” csomagból csak a színes árnyék a tanulság. A próbalapot Virág jóváhagyta, és minden figura ebben készült el (2026-12-29); új figura is ebben készül.
 - **Átnézés (Virág, 2026-12-29):**
   - Mellékszereplő sosem csak áll: van egy-két félreérthetetlen mozdulata, és a tartásából látszik, mit csinál (`cselekves.gd`, `tools/tartasok.py`). A BOMIDO őre a pultnak dőlve az eladónak mutogatja a telefonját.

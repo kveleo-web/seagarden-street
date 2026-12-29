@@ -19,7 +19,7 @@ const HELY := {
 
 # amit ránézésre a szélvédő rajzából világosítunk ki: a rádió, apunál a tükör is
 const TARGY := {"radio": Rect2(206, 198, 68, 30), "tukor": Rect2(213, 36, 55, 16)}
-const SZEMEK := [Rect2(229, 45, 7, 2), Rect2(247, 45, 7, 2)]
+const SZEMEK := [Rect2(230, 46, 6, 2), Rect2(248, 46, 6, 2)]
 var _pislog := 0.0
 var _kov := 3.0
 
@@ -63,8 +63,7 @@ func _ready() -> void:
 	sz.draw.connect(func():
 		if _pislog > 0.0:
 			for r in SZEMEK:
-				sz.draw_rect(r, Color("7c5048"))
-				sz.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 2), Vector2(r.size.x, 1)), Color("4a3034")))
+				sz.draw_rect(r, Color("945f4b")))
 	add_child(sz)
 	_szemek = sz
 	var tex: Texture2D = load("res://art/auto/alakok.png")
@@ -81,6 +80,26 @@ func _ready() -> void:
 		s.modulate = Color(FENYBEN, 0.0)
 		add_child(s)
 		_fenyek[k] = s
+
+	for nev in ["kek", "piros"]:
+		_kint[nev] = fenyreteg("feny_" + nev, nev)
+		add_child(_kint[nev])
+
+# A kinti fény a sziluettek szélén (tools/auto_feny.py); mennyi jön be, azt a hatul.gd állítja aszerint, ami kint történik.
+const SZIN := {"kek": Color(0.5, 0.7, 0.88), "piros": Color(0.86, 0.26, 0.22)}
+var kek := 0.55
+var piros := 1.0
+var _kint := {}
+
+static func fenyreteg(kep: String, sz: String) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = load("res://art/auto/%s.png" % kep)
+	s.centered = false
+	s.self_modulate = SZIN[sz]
+	return s
+
+func feny_ereje(sz: String) -> float:
+	return (0.14 + 0.34 * kek) if sz == "kek" else 0.5 * piros
 
 func ranez(kit: String) -> void:
 	var tw := create_tween().set_parallel()
@@ -100,6 +119,8 @@ func sopor(d := 0.9) -> void:
 
 func _process(dt: float) -> void:
 	_ido += dt
+	for sz in _kint:
+		_kint[sz].self_modulate.a = feny_ereje(sz)
 	_mat.set_shader_parameter("ido", _ido)
 	if ritmus > 0.0 and _ido - _t0 > 2.0 * _d + ritmus:
 		sopor(_d)
