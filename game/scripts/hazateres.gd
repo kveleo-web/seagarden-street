@@ -719,6 +719,9 @@ func _process(dt: float) -> void:
 				else:
 					h.v = 0.0
 
+func _nappal() -> float:
+	return 1.0 - _eg2.modulate.a if _eg2 else 1.0
+
 # --- rajz ---
 func _holmi(r: Rajz, k: int, x: float, y: float, bal := false) -> void:
 	r.draw_set_transform(Vector2(x, y), 0.0, Vector2(-1 if bal else 1, 1))

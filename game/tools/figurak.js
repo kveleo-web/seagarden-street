@@ -255,13 +255,13 @@ function kep(A, F) {
   let bal = -c - bo, jobb = c + bo;
   if (!A.ul && !kid && alja < 34) for (const J of labak) for (let i = 0; i < 2; i++) for (let t = 0; t <= 1; t += .1) { const h = mix(J[i][1], J[i + 1][1], t), x = mix(J[i][0], J[i + 1][0], t); if (h > alja * M && h < alja * M + 9) { bal = Math.min(bal, x - lw[1] / 2 - .6); jobb = Math.max(jobb, x + lw[1] / 2 + .4); } }
   const ru = A.uj || kid ? (x, y, a, b) => { const q = (x - a) / (b - a + .01); return q < .24 ? k[1] : q > .86 && y < P([0, m.der + 2])[1] ? k[3] : k[2]; } : A.dem ? (x, y, a, b) => x > b - (D > .3 ? 1.6 : 1) ? k[3] : k[1 + (y % 3 === 0 && x < a + 3 ? 1 : 0)] : (x, y, a, b) => { const r = (x - a) / (b - a + .01); return r < .2 ? k[1] : r < .8 ? k[2] : k[3]; };
-  const sh = m.sh, dr = m.der, hp = m.hip, al = A.ul ? 40 : alja;
+  const sh = m.sh, dr = m.der, hp = m.hip, al = A.ul ? (kid ? hp - 3 : 40) : alja;      // gyereknél a felnőtt ülőmagasság kifordította a törzset
   if (A.ul) { bal = -c; jobb = c + 2; }
   const no = A.c_ > A.v - 1.2, far0 = no ? 1 : .5;
   const lg = walk ? Math.sin(4 * PI * (p - .12)) * .9 : 0;      // a szegély késve lendül
   if (U1) { bal -= 0; jobb -= .6; }
   const FH = (a, b) => A.ferfi ? b : a;
-  const tor = A.uj ? [[-nw - .8, a0 - 1.6], [nw + .2, a0 - 2.4], [v - 2 + tw * .7, sh - .6], [v - .5 + tw * .7, sh - 4], [v + FH(.5, 0) + tw * .4 + has * .3, mix(sh, dr, .5)], [d + FH(1.2, .9) + has * .8, dr + 3], [d + .1 + has, dr - .6], [Math.max(c - .3, d + has * .8), hp + 3], ...(A.ul ? [[c + 3.4, hp + 2.8], [c + 5, hp - .6], [c + 2.4, al + .4], [-c + 1, al], [-c - 1, hp - .6]] : [[mix(c + .2, jobb, .5), mix(hp, al, .45)], [jobb + lg, al + .4], [bal + lg, al - .3], [-c - FH(1.2, .3), hp - 1.2]]), [-c - FH(.5, 0), hp + 3], [-d + FH(1.5, .5), dr + .6], [-v + .8 - tw * .5, mix(sh, dr, .55)], [-v + .1 - tw * .7, sh - 4.6], [-v + 1.7 - tw * .7, sh - .6]]
+  const tor = A.uj ? [[-nw - .8, a0 - 1.6], [nw + .2, a0 - 2.4], [v - 2 + tw * .7, sh - .6], [v - .5 + tw * .7, sh - 4], [v + FH(A.top ? .6 : 1.1, 0) + tw * .4 + has * .3, mix(sh, dr, .42)], [v + FH(.7, -.2) + tw * .3 + has * .5, mix(sh, dr, .66)], [d + FH(1.2, .9) + has * .8, dr + 3], [d + .1 + has, dr - .6], [Math.max(c - .3, d + has * .8), hp + 3], ...(A.ul ? [[c + 3.4, hp + 2.8], [c + 5, hp - .6], [c + 2.4, al + .4], [-c + 1, al], [-c - 1, hp - .6]] : [[mix(c + .2, jobb, .5), mix(hp, al, .45)], [jobb + lg, al + .4], [bal + lg, al - .3], [-c - FH(1.2, .3), hp - 1.2]]), [-c - FH(.5, 0), hp + 3], [-d + FH(1.5, .5), dr + .6], [-v + FH(1.6, .8) - tw * .5, mix(sh, dr, .55)], [-v + FH(.9, .1) - tw * .7, sh - 4.6], [-v + 1.7 - tw * .7, sh - .6]]
     : kid ? [[-nw - .4, a0 - 2], [nw, a0 - 2.2], [v - 1.5, sh - .2], [v - .4, sh - 3.4], [d + 1.7, dr + .2], [c + .9, hp + .6], [c, al], [-c, al], [-c - .8, hp - .4], [-d + .8, dr + .6], [-v - .2, sh - 3.8], [-v + 1.3, sh - .2]]      // gyerek: kis pocak, homorú derék
     : !A.dem && !A.ul ? [[-nw - .6, a0 - 1.8], [nw, a0 - 2.4], [v - 1.6, sh + .2], [v - .1, sh - 4], [v + (no ? 1 : .4) + has * .5, mix(sh, dr, .55)], [d - .4 + has, dr - 1], [Math.max(c - .4, d + has * .7), hp + 1], [mix(c, jobb, .6), mix(hp, al, .5)], [jobb, al], [bal, al], [mix(-c - far0, bal, .6), mix(hp, al, .5)], [-c - far0, hp + 1], [-d + 1, dr + .4], [-v + .1, mix(sh, dr, .5)], [-v - .3, sh - 4.4], [-v + 1.6, sh + .2]]      // mell, homorú derék, fenék
     : [[-nw - .6, a0 - 1.8], [nw, a0 - 2.4], [v - 1.6, sh + .4], [v + .2, sh - 4], [v - .3 + has * .5, mix(sh, dr, .6)], [d + has, dr - 1], [Math.max(c, d + has * .7), hp + 1], [mix(c, jobb, .6), mix(hp, al, .5)], [jobb, al], [bal, al], [mix(-c, bal, .6), mix(hp, al, .5)], [-c, hp + 1], [-d, dr], [-v + .6, mix(sh, dr, .6)], [-v - .2, sh - 4], [-v + 1.4, sh + .5]];
@@ -288,7 +288,7 @@ function kep(A, F) {
     else { for (const [x, y, w] of [[0, -4, 1], [-1, -3, 3], [-4, -2, 9], [-3, -1, 7], [-2, 0, 5], [-2, 1, 5], [-3, 2, 2], [2, 2, 2]]) for (let i = 0; i < w; i++) f(x + i, y, PAL['kruha.2']); for (const [x, y] of [[-3, 5], [-2, 5], [-1, 6], [0, 5], [1, 5], [2, 6], [3, 5]]) f(x, y, PAL['viz.4']); } }
   // top: a mellkas felső része és a váll csupasz, a pánt a ruha színe; csak a ruhára esik
   // trikó: kerek, kis kivágás a nyak tövében; a váll és a kar csupasz (a kar foltja adja)
-  if (A.top) folt([[-1.8, a0 + 1], [v - 2, a0 + 1], [v - 2.2, sh - 1.6], [1.8, sh - 3], [-.4, sh - 2.2]].map(P), (x, y, a, b) => BOR[2], ks);
+  if (A.top) folt([[-1.6, a0 + 1], [v - 2.6, a0 + 1], [v - 2.4, sh - .2], [1.2, sh - 1.4], [-.8, sh - .4]].map(P), (x, y, a, b) => BOR[2], ks);
   // gallér
   if (!A.hajtoka && !A.csupa) folt((kid ? [[-nw - 1, a0 - 1.4], [0, a0 - 2.6], [nw + .8, a0 - 2], [nw + .6, a0 - 4], [0, a0 - 4.6], [-nw - 1, a0 - 3.6]] : [[-nw - 1.2, a0 - .6], [0, a0 - 2.8], [nw + 1, a0 - 2], [nw + 1, a0 - 4.6], [0, a0 - 5.4], [-nw - 1.6, a0 - 3.6]]).map(P), A.dem ? k[1] : A.rov && !kid ? k[1] : k[3]);
 
@@ -428,7 +428,7 @@ for (const n in ALAK) { const a = ALAK[n]; if (!a.all || a.tart || a.telefon || 
   const t = ALL[/^bluem_(kamasz|tini|top)/.test(n) ? 'kamasz' : /^bluem/.test(n) && a.kid ? 'gyerek' : /^bluem_(samli|int)/.test(n) ? 0 : /^bluem/.test(n) ? 'bluem' : /^terrence/.test(n) ? 'terrence' : /^anyu/.test(n) ? 'anyu' : /^apu/.test(n) ? 'apu' : /^(nagyi|neni)/.test(n) ? 'nagyi' : 0];
   if (t) a.tart = { 16: t[0], 17: { ...t[0], fejd: t[0].fejd + .03 }, 24: t[1], 25: t[2], 26: { ...t[2], fejd: t[2].fejd + .04 } }; }
 // a tévé előtt sem egyforma sor: anyu előrehajol, apu hátradől, papa besüpped, nagyi a kezére néz (Virág, 2026-12-29)
-const ULT = { anyu: [4, .1, [-.1, 1.3], [-.06, 1.2]], apu: [-5, -.06, [-.62, .7], [-.1, .9]], papa: [8, .24, [0, .9], [-.1, .9]], nagyi: [2.5, .3, [-.3, 1.75], [-.2, 1.5]], bluem: [4.5, .16, [-.5, 1.75], [-.4, 1.4]], kamasz: [7, .28, [.4, 2.75], [-.2, 1.3]], kicsi: [-1, -.12, [-.3, .5], [-.2, .5]] };
+const ULT = { anyu: [4, .1, [.05, 1.35], [-.06, 1.2]], apu: [-5, -.06, [-.62, .7], [-.1, .9]], papa: [8, .24, [0, .9], [-.1, .9]], nagyi: [2.5, .3, [-.3, 1.75], [-.2, 1.5]], bluem: [4.5, .16, [.06, 1.35], [.2, 1.3]], kamasz: [7, .28, [.4, 2.75], [.1, 1.3]], kicsi: [-1, -.12, [.12, 1.2], [.3, 1.3]] };
 for (const n in ALAK) { const a = ALAK[n]; if (!/_ul$/.test(n) || a.tart || a.dem || /^(robogos|haver)/.test(n)) continue;
   const u = ULT[/^bluem_ovis/.test(n) ? 'kicsi' : /^bluem_kamasz/.test(n) ? 'kamasz' : (n.match(/^(anyu|apu|papa|nagyi|bluem)/) || [])[1]]; if (!u) continue;
   const g = /oreg|lev/.test(n) ? 3 : 0; a.tart = [0, 1, 2].map(i => ({ gorny: u[0] + g, fejd: u[1] * (i ? .3 : 1), kf: u[3], ...(i ? {} : { kp: u[2] }) })); }

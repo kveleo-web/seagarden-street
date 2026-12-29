@@ -99,6 +99,13 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - Ablakokban mindenütt legyenek meglepetések, és ami tud, mozogjon. Rejtett jutalom lehet, felirat és jelvény nélkül.
   - **Bleibe:** Bluem munkahelye kitalált telco. Szlogen: „Bleibe verbunden.”, változatai (KIND, OBEN, SATT), itt-ott ferdeangol „beliBE”. A tárgyak maradásra biztatnak. Időről időre kínos kötelező oktatás jön kitalált szereplőkkel; a pont, a konfetti és a kabala csak a cég tananyagáé, a játéké nem.
   - **A céges szövegek mércéje a Sonka Ottó-modul** (Virág: „lehet, hogy gagyi, de pont ez a természetesség kell”): komoly arccal előadott, hétköznapi butaság, magyarázat és kikacsintás nélkül. A többi oktatás és felirat is ehhez igazodik.
+- **Arc és test (Virág, 2026-12-29):**
+  - A kis figuráknak nincs arca; a testük, a tartásuk és a mozgásuk mesél. Egy fő szín, egy árnyék, egy visszafogott fényfolt. „Minden pixelnek legyen jelentősége.”
+  - **Közelkép: a minta a kamaszszoba szőke poszterfiúja.** Kis belső rács (a fej 36–52 képpont), egész számú nagyítás, sorról sorra megadott képpontok (`tools/portre.py`), kevés tónus, pár képpontnyi vonások. Nagyobb képen sincs több arcrészlet. Nem egyforma arcok, csak azonos színvonal.
+  - Az arányokat mérni kell a poszterfiúhoz: a szem a fej felénél van, a nyak megszakítás nélkül fut a fejből a gallérba és nem lúdnyak, papa mellkasa lapos.
+  - Oldalról a nők eleje és háta nem lehet egyforma. A ruha sosem áttetsző és nem válik szét.
+  - Terrence rendes testalkatú, van egy kis pocakja, de nem az a fő jellemvonása. A fejek kisebbek, Bluem frufruja nem áll el.
+  - Hogy Bluem szép-e, a játékos dönti el; a személyiségét nekünk kell megrajzolni.
 - **Átnézés (Virág, 2026-12-29):**
   - Mellékszereplő sosem csak áll: van egy-két félreérthetetlen mozdulata, és a tartásából látszik, mit csinál (`cselekves.gd`, `tools/tartasok.py`). A BOMIDO őre a pultnak dőlve az eladónak mutogatja a telefonját.
   - Budapesten és magyar helyeken állatok is vannak a tömegben: csöves krokodil, kéregető galamb, sznob zsiráf. Senki nem nézi meg őket.

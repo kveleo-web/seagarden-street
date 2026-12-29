@@ -33,6 +33,7 @@ var _dolgok: Array = []
 var _haz: Sprite2D
 var _eg: Sprite2D
 var _feny: ShaderMaterial
+var _figyel := Vector3.ONE
 var _szint := Vector3(0.8, 0.8, 0.0)
 var _tv: Array = []          # 0: lent, 1: fent
 var _tvzaj := [1.0, 1.0]
@@ -234,6 +235,12 @@ func _process(dt: float) -> void:
 		_teve_ele(_bl)
 		_fejet_le(_bl, 2 if _guggol else -1)
 	_feny.set_shader_parameter("szint", _szint)
+	var cel := Vector3.ONE
+	if _kam and _kam.zoom.x > 1.5 and (_bl or _ulo):
+		var itt: float = _ulo.position.y if _ul and _ulo else _bl.position.y if _bl else 189.0
+		cel = Vector3(1.0 if itt > 196.0 else 0.34, 1.0 if itt > 122.0 and itt <= 226.0 else 0.34, 1.0 if itt <= 146.0 else 0.3)
+	_figyel = _figyel.lerp(cel, minf(1.0, dt * 4.0))
+	_feny.set_shader_parameter("figyel", _figyel)
 	_feny.set_shader_parameter("alak", Vector2(385, 96) if _resz == 3 else _bl.position - Vector2(0, 22) if _bl and _bl.visible else _ulo.position - Vector2(0, 22) if _ulo else Vector2(-99, -99))
 	_feny.set_shader_parameter("hold", 1.0 if _resz == 1 else 0.0)
 
@@ -763,9 +770,13 @@ func _antenna_kozel(r: Rajz, a: float, h: Color, s: Color) -> void:
 		r.f(150, y - 1, 4, 0.5, h)
 
 var _ablak: Texture2D = load("res://art/haz/haz_ablak_nappal.png")
+func _nappal() -> float:
+	return 1.0 if _resz == 2 else 0.0
+
 func _hatul_rajz(r: Rajz) -> void:
-	if _resz == 2:      # nappal a földszinti ablakban is nappal van
-		Dupla.rajz(r, _ablak, Rect2(224, 206, 34, 28), Rect2(0, 0, 34, 28))
+	var nap := _nappal()
+	if nap > 0.02:      # nappal a földszinti ablakban is nappal van
+		Dupla.rajz(r, _ablak, Rect2(224, 206, 34, 28), Rect2(0, 0, 34, 28), Color(1, 1, 1, nap))
 	# az antenna a tetőn: a szöge szerint rövidül
 	var h := Color("8e9098")
 	var s := Color("4a4c56")

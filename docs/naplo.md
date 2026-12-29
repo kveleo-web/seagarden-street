@@ -2,6 +2,15 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – A ház közelről, saját ülő tartások, egészséges alakok, portrépróba
+
+- **Mit:** A ház és a hazalátogatás az első másodpercek után közelről követi Bluemet; a teljes metszet csak érkezéskor, az antennánál, az évek alatt és kézi kicsinyítéskor látszik. Amelyik szinten nem vagyunk, félhomályba húzódik, a szobák sarka felé fogy a fény. Nappal a földszinti ablakban nappal van. Nagyítás-váltásnál rövid elsötétülés van, két kép sosem látszik egymáson.
+  Figurák: a tévé előtt mindenki másképp ül (anyu előrehajol, apu hátradől, papa besüpped, nagyi a kezére néz); ülve a kisgyerek felsője már egybefüggő (a törzse eddig kifordult önmagából); a nők mellkasa és háta oldalról különbözik; a nyári felső nem pánt nélküli.
+  Portrépróba: `docs/kepek/portreproba.png` (papa, nagyi, határőr, Bluem A/B/C) a szobai szőke poszterfiú nyelvén. **A játékban még a régi közelképek vannak.**
+- **Miért:** Gemini: a demó 44%-a ugyanaz a metszet, a nagyítás kettős expozíciónak látszik. Virág: a kisgyerek felsője áttetsző, a hát ugyanolyan, mint a mell; a közeli arcok torzak, a minta a poszterfiú. A próbára: „na ez már valami, csak figyelj az arányokra”.
+- **Nyom:** `scripts/haz.gd` (`_nagyitas`, `_tavol`, `_figyel`, `_nappal`), `scripts/hazateres.gd`, `scripts/jelenet.gd` (`ugrik`), `shaders/haz_feny.gdshader`, `tools/figurak.js` (`ULT`), `tools/portre.py`, `tools/portre_hatter.py`, `tools/portre_lap.py`.
+- **Ellenőrzés:** robotjátékos képei a házról és a hazalátogatásról, minden script betölt. Böngészőben és exportálva még nem néztem.
+
 ## 2026-12-29: két app az irodában, és átnéző csomag
 
 **Mit:** az asztalos hétfőn egy kolléga nagy dologként mutatja be az appját. Bluem egy délelőtt alatt megcsinálja ugyanazt (a frissítés gombot is odateszi, aztán rájön, hogy a szám magától számol, és kitörli), egymás mellé teszi a kettőt, annyit mond: „Ja.”, és bezárja a sajátját. Az első változat (a cég a babának írja jóvá) kikerült: közhelyesebb volt, mint ami tényleg történt. A demóról képes átnéző csomag készül.
