@@ -39,7 +39,7 @@ func _ready() -> void:
 		Rajz.uj(self, 1, _kutya)
 	kamerat(1.0, 135.0, bluem)
 	Beall.hatterhang("eso", -20.0)
-	hely(415, 480, _be, true, false, Vector2(452, 128))
+	hely(415, 480, _be, false, false, Vector2(452, 128))      # nem érintésre: Bluem mellette indul, és egy lépéssel kint volna
 	targy(76, 110, _homok, Rect2(72, 176, 44, 26), Vector2(92, 184))
 	diszlet(18, 46, _fa, Rect2(0, 100, 62, 104), Vector2(33, 172))
 	_indul()

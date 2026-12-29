@@ -5,6 +5,8 @@ extends Node2D
 # Utána lefut Virág saját mondata arról, hogy a játék AI-jal készült, végül fölötte a kilépő: vissza a főcímhez, vagy újra a képeslap.
 # Ferdén fekszik az asztalon, a játékos forgatja oda-vissza. Képek: tools/koszono.py
 signal vege
+var folytathato := false      # a demó határán innen egyenesen tovább lehet menni
+var tovabb := false      # ezt választotta
 const ELOL = preload("res://art/cim/koszono_elol.png")
 const HATUL = preload("res://art/cim/koszono_hatul.png")
 const TOLL = preload("res://art/cim/koszono_toll.png")
@@ -91,13 +93,13 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if _mod == 2:
 		if e is InputEventMouse:
-			for i in 2:
+			for i in _gombok().size():
 				if _gombhely(i).grow(4).has_point(e.position):
 					_gomb = i
 					if egerrel:
 						_valaszt()
 		elif e.is_action_pressed("balra") or e.is_action_pressed("jobbra") or e.is_action_pressed("fel") or e.is_action_pressed("le"):
-			_gomb = 1 - _gomb
+			_gomb = posmod(_gomb + (-1 if e.is_action_pressed("balra") or e.is_action_pressed("fel") else 1), _gombok().size())
 			Beall.hang("kattan", -20.0)
 		elif e.is_action_pressed("ok"):
 			_valaszt()
@@ -121,11 +123,13 @@ func _tovabb() -> void:
 
 func _valaszt() -> void:
 	Beall.hang("kattan", -14.0)
-	if _gomb == 1:
+	var mit: String = _gombok()[_gomb]
+	if mit == "ko_lap":
 		_mod = 0
 		create_tween().tween_property(_zene, "volume_db", -3.0, 1.5)
 		return
 	_zar = true
+	tovabb = mit == "ko_tov"
 	create_tween().tween_property(_zene, "volume_db", -50.0, 1.1).set_ease(Tween.EASE_IN)
 	vege.emit()
 
@@ -133,9 +137,18 @@ func _sorok() -> PackedStringArray:
 	return Beall.t("ko_ai").split("|")
 
 func _gombhely(i: int) -> Rect2:
-	var w := [Iras.szeles(Beall.t("ko_fo")) + 24, Iras.szeles(Beall.t("ko_lap")) + 24]
-	var x: int = 240 - (w[0] + w[1] + 14) / 2
-	return Rect2(x + (w[0] + 14 if i == 1 else 0), 206, w[i], 22)
+	var x := 0
+	var hol := []
+	for k in _gombok():
+		var w: int = Iras.szeles(Beall.t(k)) + 24
+		hol.append(Rect2(x, 206, w, 22))
+		x += w + 14
+	var r: Rect2 = hol[i]
+	r.position.x += 240 - (x - 14) / 2
+	return r
+
+func _gombok() -> Array:
+	return ["ko_tov", "ko_lap", "ko_fo"] if folytathato else ["ko_fo", "ko_lap"]
 
 func _fedolap() -> void:
 	draw_rect(Rect2(0, 0, 480, 270), Color(0.05, 0.035, 0.06, 0.95 * _fedo))
@@ -153,15 +166,15 @@ func _fedolap() -> void:
 				for x in RajzProg.W:
 					draw_rect(Rect2(184 + x * 2, 18 + y * 2, 2, 2), RajzProg.SZINEK[Beall.rajz[y * RajzProg.W + x]])
 		draw_texture_rect_region(Ceger.KEP, Rect2(240 - Ceger.KEP.get_width() / 2, 74, Ceger.KEP.get_width(), Ceger.H), Rect2(0, Ceger.H, Ceger.KEP.get_width(), Ceger.H))
-		var v := Beall.t("vege1")
+		var v := Beall.t("vege2" if folytathato else "vege1")
 		Iras.rajzol(self, v, Vector2(240 - Iras.szeles(v) / 2, 158), Color("a8a090"))
-		for i in 2:
+		for i in _gombok().size():
 			var r := _gombhely(i)
 			var be := i == _gomb
 			draw_rect(r.grow(1), Color("0d0a10"))
 			draw_rect(r, Color("5a4a5e") if be else Color("332b3c"))
 			draw_rect(Rect2(r.position, Vector2(r.size.x, 1)), Color("8a7a90") if be else Color("4c4256"))
-			Iras.rajzol(self, Beall.t("ko_fo" if i == 0 else "ko_lap"), r.position + Vector2(12, 7), Color("fff0d0") if be else Color("a8a090"))
+			Iras.rajzol(self, Beall.t(_gombok()[i]), r.position + Vector2(12, 7), Color("fff0d0") if be else Color("a8a090"))
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 480, 270), Color("2a1c1a"))

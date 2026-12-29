@@ -149,7 +149,7 @@ func _fut() -> void:
 	await var_(4.6)
 	create_tween().tween_property(_z, "volume_db", -40.0, 1.0)
 	Beall.fulesben = _rajta      # úgy lép be a házba, ahogy az utcán jött
-	vege.emit()
+	vege.emit(null)
 
 # A HASZNÁLT előtti lámpa alatt, amíg szól a dal (esotanc.gd)
 const LAMPA := 1029.0

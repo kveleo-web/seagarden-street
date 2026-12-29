@@ -105,6 +105,15 @@ func _jatek() -> void:
 	await jel.var_(2.6)
 	vege.emit()
 
+# Ha senki nem nyúl hozzá: vár egy kicsit, hátha gondolkodik, aztán abbahagyja (Beall.MAGATOL).
+var _all_t := 0
+func magatol() -> bool:
+	_all_t += 1
+	if _all_t >= 3 and _valaszt:
+		_valaszt = false
+		_valasztott.emit(-1)
+	return _valaszt or _all_t >= 3
+
 var _letette := false
 signal _valasztott(i)
 func _unhandled_input(e: InputEvent) -> void:
@@ -128,6 +137,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif not e.is_action_pressed("ok"):
 		return
 	_valaszt = false
+	_all_t = 0
 	get_viewport().set_input_as_handled()
 	_valasztott.emit(_hol)
 

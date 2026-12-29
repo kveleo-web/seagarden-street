@@ -454,8 +454,14 @@ func _kijarat() -> void:
 	if not _kabatban:
 		Beall.hang("arboc", -14.0, 0.8)
 		await var_(0.7)
+		for i in 4:      # összehúzza magát a huzatban
+			bluem.offset.x += 1.0 if i % 2 == 0 else -1.0
+			await var_(0.07)
 		bluem.flip_h = true
-		await setal(bluem, 1020, 44)
+		for h in helyek:      # arra néz, ahol a kabátja maradt
+			if h.x0 == 120.0:
+				h.fo = true
+		await setal(bluem, 970, 44)
 		return
 	elenged()
 	helyek.clear()

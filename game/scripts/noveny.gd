@@ -28,6 +28,7 @@ static func fut(j: Jelenet, kakt := false) -> void:
 	j.bemenet = n._bem
 	await n.kesz
 	j.bemenet = Callable()
+	n.queue_free()
 
 func _bem(e: InputEvent) -> void:
 	if _zar or _be < 1.0:

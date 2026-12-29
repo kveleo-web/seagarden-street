@@ -366,11 +366,13 @@ func _kimondja() -> void:
 		await _szolal("anyu", "ht_szep", 1.6)
 	await _szolal("anyu", "ht_a2", 1.2)
 	var n := 0
+	var kimondta := false
 	while true:
 		var m: Array = await Mondat.fut(self, _ulo, [["ht_e1", ["ht_e1a", "ht_e1b"]], ["ht_e2", ["ht_e2a", "ht_e2b"]]], 26.0)
 		if (m.size() < 2 or Beall.tetlen > Beall.MAGATOL - 8.0) and n >= 2:      # nem jön ki belőle; apu hangosítja vissza a tévét
 			break
 		if m.size() == 2 and m[1] == "ht_e2b":
+			kimondta = true
 			await _mondta(m)
 			break
 		if m.size() == 2:
@@ -380,10 +382,11 @@ func _kimondja() -> void:
 			await _szolal("apu_", "ht_v4", 1.2)
 		n += 1
 		await _szolal("anyu", "ht_a3" if n % 2 == 1 else "ht_a4", 1.2)
-	_volt["mondta"] = true
-	_hangs[1].volume_db = -30.0
-	await get_tree().create_timer(3.4, false).timeout
-	await _veszekszenek()
+	if kimondta:      # ha nem jött ki belőle, nincs min összeveszni
+		_volt["mondta"] = true
+		_hangs[1].volume_db = -30.0
+		await get_tree().create_timer(3.4, false).timeout
+		await _veszekszenek()
 	Beall.hang("kattan", -14.0, 0.8)      # apu felhangosítja
 	_fal = 9.0
 	await get_tree().create_timer(2.2, false).timeout

@@ -295,3 +295,10 @@ func _magacel() -> Dictionary:
 	if not reggel:
 		return super._magacel()
 	return _keres_hely("_maszik") if _szint > 0 else _keres_hely("_indul" if _valasztott else "_szekreny")
+
+# Nyitott szekrénynél fölveszi, ami épp elöl van; a telefont magától leteszi, nem rendel (különben a kör sosem érne véget).
+func magatol() -> bool:
+	if bemenet == _lapon and _lap.get("be", 0.0) >= 0.6:
+		_dont.emit(-1 if _lap.mit == "tel" else _lap.sel)
+		return true
+	return super.magatol()

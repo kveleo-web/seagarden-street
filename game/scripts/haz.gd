@@ -400,7 +400,7 @@ func _elakadt(mp := 28.0) -> bool:
 	if _ul or _fog or _beszel or not _szabad or _papakep:
 		_tetlen = 0.0
 	else:
-		_tetlen += get_process_delta_time()
+		_tetlen += get_process_delta_time() * (0.35 if Beall.tetlen < 4.0 else 1.0)      # aki sétál és nézelődik, annak több ideje van
 	if _tetlen > mp:
 		_tetlen = 0.0
 		return true
@@ -1532,7 +1532,9 @@ func _robogos() -> void:
 	await mond(null, "rb_h1", kagylo)
 	await mond(null, "rb_h2", {"hol": Vector2(436, 146), "auto": 0.6})
 	await mond(null, "rb_h3", kagylo)
-	await Mondat.fut(self, _bl, [["rb_e1", ["rb_v1", "rb_v2"]]], 9.0)
+	var mit: Array = await Mondat.fut(self, _bl, [["rb_e1", ["rb_v1", "rb_v2"]]], 9.0)
+	if mit.size() == 2:
+		await mond_szoveg(_bl, Mondat.szoveg(mit), {"auto": 1.0})
 	await mond(null, "rb_h4", {"hol": Vector2(410, 128), "auto": 0.8})
 	Beall.hang("suttog", -18.0, 1.35)
 	await var_(0.4)

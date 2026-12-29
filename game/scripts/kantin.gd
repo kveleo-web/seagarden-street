@@ -188,10 +188,14 @@ func _palatabla(r: Rajz) -> void:
 # Ami közben Bluemben feljön (nyel.gd). Ha kimondja, a szomszéd asztal elhallgat, és odanéz; ha lenyeli, beszélnek tovább.
 const NYELES := [[0.5, "ny_k2"], [0.85, "ny_k3"]]
 var _nyi := 0
+var _nyel := false
 func _feljon(k: String) -> void:
 	if _csend:
 		return
-	if not await Nyel.fut(self, _bluem, k, 5.0, Vector2(238, 142)):
+	_nyel = true      # amíg ezzel küzd, nem eszik, és a jelenet sem érhet véget alatta
+	var lenyelte: bool = await Nyel.fut(self, _bluem, k, 5.0, Vector2(238, 142))
+	_nyel = false
+	if not lenyelte:
 		_csend = true
 		await get_tree().create_timer(2.6, false).timeout
 		_csend = false
@@ -221,7 +225,7 @@ func _asztal() -> void:      # a szomszéd asztal, egyben felvéve; újra beülv
 			ido += dt
 			_most = b
 			_hol = ido / Beall.hossz(n)
-			if b == "duo_" and _nyi < NYELES.size() and _hol > NYELES[_nyi][0] and _figyel:
+			if b == "duo_" and _nyi < NYELES.size() and _hol > NYELES[_nyi][0] and _figyel and _falat < FALATOK.size() - 1:
 				_feljon(NYELES[_nyi][1])
 				_nyi += 1
 			if b == t[0]:
@@ -379,7 +383,10 @@ var _figyel := false
 var _zaj: AudioStreamPlayer
 
 func _input(e: InputEvent) -> void:
-	if _figyel and not e.is_echo() and (e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)):
+	super._input(e)      # szünet ikon, súgósáv
+	if get_viewport().is_input_handled():
+		return
+	if _figyel and not _nyel and not e.is_echo() and (e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)):
 		_kert = true
 		get_viewport().set_input_as_handled()
 
@@ -404,8 +411,8 @@ func _run() -> void:
 	sugo("sug_falat")
 	for i in FALATOK.size():
 		while true:
-			while not _kert or _foglal:
-				if _foglal:
+			while not _kert or _foglal or _nyel:
+				if _foglal or _nyel:
 					_kert = false
 				await get_tree().process_frame
 			_kert = false

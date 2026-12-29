@@ -148,12 +148,20 @@ func _indit() -> void:
 	await _sotetit(0.6)
 	_cim.queue_free()
 	await _hangsor()
-	_ment = true
+	# Fejezetválasztásnál a rendes mentés érintetlen marad, és a döntések tiszta lappal indulnak (átnézés, 2026-12-29).
+	_ment = _menu.honnan <= 1 or not Beall.van_allas()
+	if _menu.honnan > 1:
+		Beall.uj_jatek()
+		Beall.mentes_nelkul()
 	var allt := false
 	if _menu.honnan == 0:      # ott folytatja, ahol abbahagyta
 		var allas := Beall.allas_be()
 		_ut = allas.get("ut", {})
-		allt = await _innentol(allas.get("hol", "auto"))
+		if allas.is_empty() or not allas.hol in SORREND:      # sérült vagy ismeretlen mentés: félretesszük, nem írjuk felül
+			Beall.allas_felre()
+			_ut = {}
+			allas = {"hol": "auto"}
+		allt = await _innentol(allas.hol)
 	elif _menu.honnan == 1:
 		Beall.uj_jatek()
 		_ut = {}
@@ -163,14 +171,20 @@ func _indit() -> void:
 		allt = await _innentol(["level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "berlin", "haz", "panel"][_menu.jelenet])
 	else:
 		allt = await _innentol({2: "nemet", 4: "haz", 5: "hazateres", 6: "asztal", 7: "vonat", 8: "hivas", 9: "utca"}[_menu.honnan])
-	if not allt:
+	while allt:      # a demó határa: a képeslapról egyenesen folytatható
+		if not await _vege(true):
+			get_tree().reload_current_scene()
+			return
+		allt = await _innentol(SORREND[SORREND.find("haz") + 1])
+	if _ment:
 		Beall.allas_torol()
-	_vege()
+	await _vege()
+	get_tree().reload_current_scene()      # vissza a főcímre
 
 # A játék sorrendje. Minden állomásnál ment, onnan folytatható (Beall.allas_ki).
 const SORREND := ["auto", "flida", "ovi_kint", "ovi", "otthon", "jelen", "bolt", "lift", "nemet", "nyaralo", "haz", "level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "evek", "berlin", "vonat", "hazateres", "asztal", "hivas", "utca", "lepcsohaz", "lakas", "panel", "kor"]
 # Bluem hány éves a jelenet elején és a végén. Ami nincs itt, az a jelen (42). Ahol nagyot ugrik az idő, a haja mutatja (hajido.gd).
-const KORA := {"auto": [4, 4], "flida": [4, 4], "ovi_kint": [4, 4], "ovi": [4, 4], "otthon": [4, 4], "nyaralo": [5, 42], "haz": [5, 18], "level": [42, 17], "vendeg": [9, 9], "gep": [10, 10], "tabor": [11, 11],
+const KORA := {"auto": [4, 4], "flida": [4, 4], "ovi_kint": [4, 4], "ovi": [4, 4], "otthon": [4, 4], "nyaralo": [5, 42], "haz": [5, 18], "level": [42, 17], "ora": [17, 17], "panel": [37, 42], "vendeg": [9, 9], "gep": [10, 10], "tabor": [11, 11],
 	"szolo": [15, 17], "pc": [18, 18], "evek": [18, 26], "berlin": [24, 24], "vonat": [26, 26], "hazateres": [30, 41]}
 var _kora := -1
 var _ment := false
@@ -186,6 +200,7 @@ func _innentol(nev: String) -> bool:      # igaz, ha a demó végénél megállt
 	while i < SORREND.size():
 		_ut["resz"] = _resz
 		_allomas(SORREND[i])
+		var robogos: bool = _ut.get("robogos", false)      # a menüből indított robogós rész nem a demó vége
 		var most: Array = KORA.get(SORREND[i], [42, 42])
 		if _resz == 0 and _kora >= 0 and absi(_kora - most[0]) >= 2 and HajIdo.szin(_kora) != HajIdo.szin(most[0]):
 			await HajIdo.fut(_menu.get_parent(), _kora, most[0])
@@ -193,7 +208,7 @@ func _innentol(nev: String) -> bool:      # igaz, ha a demó végénél megállt
 		_kora = most[1]
 		_resz = 0
 		_ut["resz"] = 0
-		if SORREND[i] == "haz":      # itt zárul a demó, amikor Bluem elköltözik (a folyosó fejezetzárás); a címlapon a Folytatás innen visz tovább
+		if SORREND[i] == "haz" and not robogos:      # itt zárul a demó, amikor Bluem elköltözik (a folyosó fejezetzárás); a címlapon a Folytatás innen visz tovább
 			_allomas(SORREND[i + 1])
 			return true
 		i += 2 if SORREND[i] == "level" else 1      # a levélből az óra elsötétülés nélkül nyílik
@@ -254,7 +269,7 @@ func _lepes(nev: String) -> void:
 			await _jelenet(_uj(nev))
 
 # A hétfők köre (Virág, 2026-12-28): reggel fölvesz valamit, a liftben elhúzódnak tőle, az oviban összezárul a kör, este rendel vagy leteszi a telefont.
-# Megszakad, ha gyerekként egyedül is örül a kertben, vagy ha két egymás utáni este leteszi, és van kibe kapaszkodnia. Egy rendelés után elölről kezdi.
+# Megszakad, ha gyerekként egyedül is örül a kertben, vagy ha két egymás utáni este leteszi; ha nincs kibe kapaszkodnia, ahhoz három este kell. Egy rendelés után elölről kezdi.
 func _kor() -> void:
 	var k: Dictionary = Beall.kor
 	if k.is_empty():
@@ -264,7 +279,7 @@ func _kor() -> void:
 		match k.hol:
 			"reggel":
 				k.visel = await _jelenet(_uj("kor_lakas"))
-				k.hol = "lift" if k.letett < 2 else "letesz"
+				k.hol = "lift" if k.letett < (2 if Beall.zsolti or Beall.kati == 2 or Beall.kathe else 3) else "letesz"
 			"lift":
 				var l = _uj("kor_lift")
 				l.visel = k.visel
@@ -283,7 +298,7 @@ func _kor() -> void:
 					k.doboz += 1
 					if not d.uj in k.van:
 						k.van.append(d.uj)
-				elif Beall.zsolti or Beall.kati == 2 or Beall.kathe:
+				else:
 					k.letett += 1
 				k.hol = "reggel"
 			_:      # a vége: ugyanaz a lift
@@ -426,11 +441,14 @@ func _uj(nev: String) -> Node:
 	n.set_script(load("res://scripts/%s.gd" % nev))
 	return n
 
-func _vege() -> void:
+func _vege(folytathato := false) -> bool:      # igaz, ha tovább akar játszani
 	_fut = false
 	var kp := Koszono.new()      # képeslap: köszönet, alatta a refrén
+	kp.folytathato = folytathato
 	_szin.add_child(kp)
 	await _vilagosit(1.6)
-	await kp.vege      # onnan a főcímre lép vissza
+	await kp.vege
 	await _sotetit(0.9)
-	get_tree().reload_current_scene()
+	kp.queue_free()
+	_fut = kp.tovabb
+	return kp.tovabb

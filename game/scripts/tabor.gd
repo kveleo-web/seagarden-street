@@ -319,6 +319,9 @@ func _fut() -> void:
 
 # Senki nem mondja meg, mi a teendő, és magától sem megy tovább (Virág, 2026-12-26: „maradjon titokzatos”, „ragadjon be”).
 # A vászon és az ablak a kulcs; a kötél minden húzásra lejjebb engedi a vásznat.
+func magatol() -> bool:
+	return true if jatekos != null and (_le < 1.0 or _pokroc < 1.0) else super.magatol()
+
 func _elokeszul() -> void:
 	await mond(_bent[2].n, "tb_esik", {"auto": 1.3})
 	hely(384, 414, _kotel, false, false, Vector2(399, 78))

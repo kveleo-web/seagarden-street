@@ -140,3 +140,17 @@ Négy érzés váltja egymást, és mindegyiknek megvan a saját eszköze. Kett�
 - **Ami a testben marad:** Bluem előbb veszi le a hangot a világról, aztán húzódik el. Az ajtózörgésre a teste már áll, mire a feje odafordul. A biztonságos helye mindig szűk: szekrény, fülke, fejhallgató.
 - **Ahogy a világot veszi:** a zajok rétegei, a sorba rakott tárgyak, a betanult mondatok. Idegen nyelven stresszben a tankönyv szólal meg belőle, hibátlanul és rossz helyen. A homokvárban ez az erő: megfigyeli, hogyan viselkedik a homok, és abból építkezik.
 - Szakszó, magyarázat, felismerés-jelenet ezután sincs.
+
+## Külső átnézések (Codex és Gemini, 2026-12-29; döntés még nincs)
+
+**Mindkettő ezt mondja:** a demó véget ér, mielőtt kiderül, mitől fél Bluem. Mindkettő rövidítené a kantin, a táncóra, a hívás és az ovi ismétlődő részeit.
+
+**Döntésre vár:**
+- A demó íve: üzenet Terrence-től, gyerekkor, Karl neve, Käthe levele, este, felvillanó telefon.
+- Ugyanaz a mozdulat három generációban (nagyi, anyu, Bluem lefordít vagy eltesz valamit).
+- Húzások: a hívás második keresése, az ovi és a konyha középső mondata, két céges oktatás, a táncóra évei, a szóló hossza, a lift eleje.
+- A panel a lakás elé, Berlin az évek közé.
+- Käthe levele ne legyen véletlenül kihagyható. Apu jelszavához legyen nyom a házban is.
+- Terrence anyukájánál kevesebb csattanó (a hangokat újra kell venni).
+
+**Nem vesszük át:** az olajkutas mondat (Virágnak tetszett), „Mostantól Huba a Kati” és a „filé, savé” (szándékos).

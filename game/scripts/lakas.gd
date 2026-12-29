@@ -979,10 +979,9 @@ func _melle() -> void:
 
 # Mindketten a saját munkájukról beszélnek. Bármit mond az egyik, a másik a sajátját folytatja (Virág, 2026-12-27).
 var _melo_volt := false
-static var _melo_este := 0
 func _melo() -> void:
-	var e := str(_melo_este % 3)
-	_melo_este += 1
+	var e := str(Beall.melo_este % 3)
+	Beall.melo_este += 1
 	await mond(_teri, "lm%s_t1" % e, {"auto": 1.4})
 	var m: Array = await Mondat.fut(self, _bl_ul, [["lm%s_a" % e, ["lm%s_a1" % e, "lm%s_a2" % e]], ["lm%s_b" % e, ["lm%s_b1" % e, "lm%s_b2" % e]]], 20.0)
 	if m.size() == 2:

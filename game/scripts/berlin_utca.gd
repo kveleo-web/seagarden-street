@@ -65,11 +65,10 @@ var _falat := -1      # -1: még nem kért
 func _bodes() -> void:
 	elenged()
 	var hova := 312.0
-	var tw := create_tween()      # odalép a pulthoz, vagyis fölfelé is
-	tw.tween_property(bluem, "position:y", 209.0, clampf(absf(bluem.position.y - 209.0) / 30.0, 0.05, 1.0))
+	var ut: PackedVector2Array = bluem.get_meta("ut")
+	var innen := bluem.position
+	utvonal(bluem, PackedVector2Array([innen, Vector2(hova - 29.0, 209.0)] if innen.x < hova - 29.0 else [Vector2(hova - 29.0, 209.0), innen]))      # odalép a pulthoz, vagyis fölfelé is
 	await setal(bluem, hova - 29.0, 44)
-	if tw.is_running():
-		await tw.finished
 	bluem.flip_h = false
 	await var_(0.4)
 	_int_ = 1.0
@@ -87,6 +86,9 @@ func _bodes() -> void:
 		allj(bluem)
 		await var_(1.1)
 	_int_ = 1.0
+	utvonal(bluem, PackedVector2Array([Vector2(hova - 29.0, 209.0), Vector2(hova + 24.0, TALP)]))      # vissza a járdára
+	await setal(bluem, hova + 24.0, 44)
+	utvonal(bluem, ut)
 	iranyit(bluem, 70, 620, 44)
 
 func _tal(r: Rajz) -> void:

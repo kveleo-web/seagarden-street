@@ -2,6 +2,26 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29: külső átnézések (Codex, Gemini) hibái javítva
+
+**Mit:**
+- *Mentés:* a fejezetválasztás nem ír a rendes mentésbe, és tiszta lappal indul. Sérült mentésről másolat készül (`allas.cfg.hibas`).
+- *Demó vége:* a képeslap utáni kilépőn „Játszom tovább” is van.
+- *Hétfők köre:* mindig véget ér. Két letett este elég, ha van kibe kapaszkodni, különben három. Magára hagyva leteszi a telefont. A kert ajtaja nem érintésre visz ki.
+- *Hazalátogatás:* ha Bluem nem mondta ki, hogy Terrence-szel él, nem vesznek össze rajta.
+- *Ház:* aki sétál, annak több ideje van, mielőtt az idő továbbmegy. A robogós fiúnak adott válasz látszik.
+- *Kantin:* működik a szünet ikon, és lenyelés közben nem ér véget a jelenet.
+- *Berlin:* kabát nélkül a kijáratnál összehúzza magát, és kijelölődik a hely, ahol a kabátja van. A currywurstnál nem ugrik.
+- *Homokvár, tábor:* magára hagyva a vár nem merít percekig vizet; a tábori vászon nem indul el magától.
+- *Kisebb:* az óra és a panel életkora, bent maradt növényes kép, a szájharmonika hangja a kertben és a záró liftben.
+- *Szöveg:* összeillő félmondatok, hibátlan német tankönyvi mondatok, természetesebb angol, a blogon látszik a szerző és az év, két sötét módú mondat bújtatottabb.
+
+**Miért:** Virág két külső átnézést kért.
+
+**Nyom:** ami döntést kér (vágás, sorrend, hangnem): `docs/fejezetek/11-fokusz.md`, „Külső átnézések”.
+
+**Ellenőrzés:** mentés, sérült mentés, fejezetválasztás és a demó határa robottal; a hétfők köre hozzányúlás nélkül végigér.
+
 ## 2026-12-29: átnézés (részletek, emberek, légkör, várakozás)
 
 **Mit:** Virág nagy átnézési kérése.

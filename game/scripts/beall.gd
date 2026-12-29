@@ -76,7 +76,7 @@ func _ready() -> void:
 			n.bus = &"Vilag")
 	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
-	for n in ["hullam", "tucsok", "siraly", "arboc", "suttog", "only4you", "varos", "varos_t", "villamos", "villcseng", "szirena", "nesz_dzseki1", "nesz_dzseki2", "nesz_papir", "nesz_dobol", "nesz_sohaj", "nesz_taska", "betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "babak", "eroter", "ero_bzz", "ero_brrt", "ero_shh", "robogo", "robogo_duda", "robogo_cseng", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj", "anyu_konyha", "anyu_szoba", "feszultseg"] + BESZED + ANYU:
+	for n in ["harmonika", "hullam", "tucsok", "siraly", "arboc", "suttog", "only4you", "varos", "varos_t", "villamos", "villcseng", "szirena", "nesz_dzseki1", "nesz_dzseki2", "nesz_papir", "nesz_dobol", "nesz_sohaj", "nesz_taska", "betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "babak", "eroter", "ero_bzz", "ero_brrt", "ero_shh", "robogo", "robogo_duda", "robogo_cseng", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj", "anyu_konyha", "anyu_szoba", "feszultseg"] + BESZED + ANYU:
 		if ResourceLoader.exists(hangut(n)):      # ami még nincs felvéve, kimarad
 			_hangok[n] = hangut(n)
 	for f in ResourceLoader.list_directory("res://hang"):      # minden kimondott mondat, ami fel van véve; kézi lista nem kell hozzá
@@ -98,6 +98,7 @@ func _ready() -> void:
 var tetlen := 0.0      # mióta nem nyomott semmit
 # Ha senki nem nyúl hozzá, a játék továbbviszi (Virág, 2026-12-29: „max. 35 mp idle után vidd tovább”). Az első után sűrűbben lép.
 const MAGATOL := 35.0
+var melo_este := 0      # hányadik munkáról szóló este jön Terrence-szel
 var var_all := false      # felépült-e a homokvár apu nélkül
 func _magatol() -> void:
 	if tetlen < MAGATOL or get_tree().paused or not is_instance_valid(_lev_j) or not _lev_j.is_inside_tree() or not _lev_j.is_visible_in_tree():
@@ -237,7 +238,7 @@ func _betolt() -> void:
 # Hol tart a játék, és mit döntött eddig: minden jelenet elején elmenti, a címképről folytatható.
 const ALLAS := "user://allas.cfg"
 var DONTES := {	"var_all": false,
-"rajz": PackedByteArray(), "rajza": 0, "krampi": false, "kiallt": false, "kathe": false, "levele": 0, "noveny": false, "greti": false, "robogo": false, "elrakta": 0, "felallt": false, "patko": false, "nyelt": 0, "otthon": "", "itelet": false, "jart": {}, "kati": 0, "illat": 0, "allat": true, "vett": [], "szavak": {}, "koszont": false, "homok": 0, "zsolti": false, "kor": {}}
+"melo_este": 0, "rajz": PackedByteArray(), "rajza": 0, "krampi": false, "kiallt": false, "kathe": false, "levele": 0, "noveny": false, "greti": false, "robogo": false, "elrakta": 0, "felallt": false, "patko": false, "nyelt": 0, "otthon": "", "itelet": false, "jart": {}, "kati": 0, "illat": 0, "allat": true, "vett": [], "szavak": {}, "koszont": false, "homok": 0, "zsolti": false, "kor": {}}
 func uj_jatek() -> void:
 	for k in DONTES:
 		var v = DONTES[k]
@@ -276,6 +277,14 @@ func _masolatbol(f: String) -> void:
 			var ki := FileAccess.open(f, FileAccess.WRITE)
 			if ki:
 				ki.store_buffer(Marshalls.base64_to_raw(b))
+
+# Fejezetválasztás: innentől a jelenetek közbenső pontjai sem írnak a mentésbe.
+func mentes_nelkul() -> void:
+	_hol = ""
+
+func allas_felre() -> void:
+	if van_allas():
+		DirAccess.copy_absolute(ALLAS, ALLAS + ".hibas")
 
 func van_allas() -> bool:
 	return FileAccess.file_exists(ALLAS)
