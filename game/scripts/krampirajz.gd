@@ -18,6 +18,7 @@ var _db := 0
 var _k := Vector2(20, 12)
 var _regi := Vector2(-1, -1)
 var _nesz := 0.0
+var _maga := 0.0      # mióta rajzol magától
 
 static func fut(j: Jelenet) -> void:
 	var n := KrampiRajz.new()
@@ -68,7 +69,11 @@ func _process(dt: float) -> void:
 	if _be < 1.0:
 		return
 	var huz := Input.is_action_pressed("ok")
-	if Beall.eger:
+	if Beall.tetlen > Beall.MAGATOL - 15.0:      # senki nem nyúl hozzá: Bluem magától rajzolni kezd, ide-oda satírozva
+		_maga += dt
+		huz = true
+		_k = Vector2((0.5 - 0.5 * cos(_maga * 5.0)) * (W - 1), clampf(_maga * 3.2 + 1.5 * sin(_maga * 1.7), 0.0, H - 1))
+	elif Beall.eger:
 		var e := (to_local(get_global_mouse_position()) - HOL) / 4.0
 		huz = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and Rect2(-3, -3, W + 6, H + 6).has_point(e)
 		_k = e.clamp(Vector2.ZERO, Vector2(W - 1, H - 1))

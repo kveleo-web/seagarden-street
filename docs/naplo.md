@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – A Krampusz-rajz nem akad meg
+
+- **Mit:** Ha a játékos 20 másodpercig nem nyúl a rajzlaphoz, Bluem magától satírozni kezd, és befejezi a rajzot.
+- **Miért:** a tétlen próbán a hazalátogatás ezen a ponton örökre megállt; a szabály szerint legfeljebb 35 mp után tovább kell lépnie.
+- **Nyom:** `scripts/krampirajz.gd` (`_maga`).
+- **Ellenőrzés:** tétlen robot, `hazateres` a végéig.
+
 ## 2026-12-29 – A ház közelről, saját ülő tartások, egészséges alakok, portrépróba
 
 - **Mit:** A ház és a hazalátogatás az első másodpercek után közelről követi Bluemet; a teljes metszet csak érkezéskor, az antennánál, az évek alatt és kézi kicsinyítéskor látszik. Amelyik szinten nem vagyunk, félhomályba húzódik, a szobák sarka felé fogy a fény. Nappal a földszinti ablakban nappal van. Nagyítás-váltásnál rövid elsötétülés van, két kép sosem látszik egymáson.
