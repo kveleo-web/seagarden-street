@@ -2,6 +2,8 @@
 
 Virág: „általánosságban mutatom ehhez a játékhoz”. Tehát **minden helyszínre** érvényes, nem csak az autóra. A képeket nem másoljuk be, és nem másoljuk le. A legközelebbi minta a Cats and the Other Lives.
 
+**Nincs mixel (Virág, 2026-12-29):** egy jelenetben egy képpontméret, közös rácson. Más rajzot nem mintázunk át tört arányban: a körvonala kerül a rácsra, egyszer. Ami közeledik, annak minden állása külön rajz.
+
 ## Egységes stílus (az összes referencia újranézése után, 2026-12-25)
 
 Miből készült: Virág külső referenciáiból, meg abból, amit a játékban kifejezetten jónak mondott (a puszta ege, a határ fenyői, a halasbódé, a lovaglás). **Amit Claude saját rajzaiból hibaként küldött vissza, az nem minta** (lásd „Így ne”).

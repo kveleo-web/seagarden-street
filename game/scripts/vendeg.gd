@@ -353,26 +353,30 @@ func _magas(px: float) -> float:
 			return h.e - minf(f * h.m * 1.25, h.m)
 	return 156.0
 
+# kétszeres képpont, mint az oldalablak
+func _k(r: Rajz, x: float, y: float, w: float, h: float, c: Color) -> void:
+	r.draw_rect(Rect2(roundf(x / 2.0) * 2.0, roundf(y / 2.0) * 2.0, maxf(2.0, roundf(w / 2.0) * 2.0), maxf(2.0, roundf(h / 2.0) * 2.0)), c)
+
 func _taj_rajz(r: Rajz) -> void:
 	var dt := minf(r.dt, 0.05)
 	_tav += _sebes * dt
-	r.p(36, 24, 412, 176, Color("161b30"))
+	_k(r, 36, 24, 412, 176, Color("161b30"))
 	# ég: nagy, lapos foltok
 	for i in 5:
 		var fx := fposmod(i * 131.0 - _tav * 0.03, 620.0) - 130.0
 		var fy := 40.0 + (i * 23) % 48
-		r.p(fx, fy, 104, 5, Color("222a45"))
-		r.p(fx + 14, fy - 4, 58, 4, Color("222a45"))
-		r.p(fx - 22, fy + 5, 88, 4, Color("1c2239"))
+		_k(r, fx, fy, 104, 5, Color("222a45"))
+		_k(r, fx + 14, fy - 4, 58, 4, Color("222a45"))
+		_k(r, fx - 22, fy + 5, 88, 4, Color("1c2239"))
 	for i in 9:
-		r.p(60 + (i * 47) % 370, 36 + (i * 31) % 52, 1, 1, Color("8594af"))
+		_k(r, 60 + (i * 47) % 370, 36 + (i * 31) % 52, 1, 1, Color("8594af"))
 	# távoli dombok
 	for i in 104:
 		var x := 36.0 + i * 4
 		var q := x + _tav * 0.12
 		var m := roundf((sin(q * 0.013) * 9.0 + sin(q * 0.031 + 1.0) * 5.0) / 2.0) * 2.0
-		r.p(x, 122 - m, 4, 78, Color("1f2741"))
-	r.p(36, 156, 412, 44, Color("0f1220"))
+		_k(r, x, 122 - m, 4, 78, Color("1f2741"))
+	_k(r, 36, 156, 412, 44, Color("0f1220"))
 	for h in _hazak:
 		var x: float = roundf((h.x - _tav) / 2.0) * 2.0
 		if x > 450.0 or x + h.w < 34.0:
@@ -381,26 +385,26 @@ func _taj_rajz(r: Rajz) -> void:
 		for s in int(h.w / 2.0):
 			var u: float = 1.0 - absf((s * 2.0 + 1.0) / h.w * 2.0 - 1.0)
 			var t: float = roundf((h.e - minf(u * h.m * 1.25, h.m)) / 2.0) * 2.0
-			r.p(x + s * 2, t, 2, 158.0 - t, Color("0f1220"))
-			r.p(x + s * 2, t, 2, 2, Color("2b3352"))
+			_k(r, x + s * 2, t, 2, 158.0 - t, Color("0f1220"))
+			_k(r, x + s * 2, t, 2, 2, Color("2b3352"))
 		if h.k:
-			r.p(x + h.w * 0.7, h.e - h.m - 4.0, 5, 12, Color("0f1220"))
+			_k(r, x + h.w * 0.7, h.e - h.m - 4.0, 5, 12, Color("0f1220"))
 		if h.a < 2:
-			r.p(x + h.w * 0.3, h.e + 8, 8, 10, Color("e0a04a"))
-			r.p(x + h.w * 0.3 + 3, h.e + 8, 1, 10, Color("0f1220"))
+			_k(r, x + h.w * 0.3, h.e + 8, 8, 10, Color("e0a04a"))
+			_k(r, x + h.w * 0.3 + 3, h.e + 8, 1, 10, Color("0f1220"))
 		elif h.a == 2:      # itt tévéznek
-			r.p(x + h.w * 0.4, h.e + 9, 10, 8, Color("4c7490") if int(r.t * 5.0) % 3 else Color("6cbcb8"))
+			_k(r, x + h.w * 0.4, h.e + 9, 10, 8, Color("4c7490") if int(r.t * 5.0) % 3 else Color("6cbcb8"))
 	_futo(r, dt)
 	# lámpák közel: elhúznak az ablak előtt
 	for i in 14:
 		var x := i * 170.0 + 90.0 - _tav * 1.5
 		if x > 30.0 and x < 450.0:
-			r.p(x, 66, 3, 134, Color("090b14"))
-			r.p(x - 16, 66, 19, 3, Color("090b14"))
-			r.p(x - 17, 69, 9, 2, Color("ffd890"))
+			_k(r, x, 66, 3, 134, Color("090b14"))
+			_k(r, x - 16, 66, 19, 3, Color("090b14"))
+			_k(r, x - 17, 69, 9, 2, Color("ffd890"))
 			for n in 7:
-				r.p(x - 18 - n * 2, 72 + n * 4, 11 + n * 4, 3, Color(1.0, 0.82, 0.5, 0.09 - n * 0.011))
-	r.p(36, 184, 412, 16, Color("090b14"))
+				_k(r, x - 18 - n * 2, 72 + n * 4, 11 + n * 4, 3, Color(1.0, 0.82, 0.5, 0.09 - n * 0.011))
+	_k(r, 36, 184, 412, 16, Color("090b14"))
 
 # a kis figura a tetőkön: magától fut, Space-re ugrik; ha nem ugrik, felmászik
 func _futo(r: Rajz, dt: float) -> void:

@@ -1,6 +1,6 @@
 """A család hátulról a kocsiban, a GPT-lap nyelvén (Virág, 2026-12-29: „szülőknek is ilyen stílusú tarkót”): kétszeres képpont, lapos foltok, egy fő szín, egy árnyék, egy kevés fény.
-Papa és nagyi színei a közelképeikéi (tools/gpt_kozel.py). A visszapillantóban apu szeme is ilyen.
-Futtatás a game/ mappából: python3 tools/auto_tarko.py && python3 tools/szelvedo_eso.py -> art/auto/alakok.png, szelvedo.png"""
+Papa és nagyi színei a közelképeikéi (tools/kocsi_kozel.py).
+Futtatás a game/ mappából: python3 tools/auto_tarko.py -> art/auto/alakok.png"""
 from PIL import Image
 H = lambda c: tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 im = Image.new('RGBA', (240, 135)); p = im.load()
@@ -46,7 +46,7 @@ for x, w in ((43, 56), (145, 52)):
     tomb(ULA, [(94, j - 5, j - 2), (98, j - 5, j), (114, j - 4, j + 1), (134, j - 4, j + 2 if x < 99 else j)])
 
 # --- nagyi: szürke, göndör haj, fehér gallér, lila virágos ruha ---
-LI, LIA, VI = '735e7f', '5d4b6e', 'b85a8e'
+LI, LIA, VI = '7e5a92', '654877', 'c4629c'
 tomb(LI, [(78, 0, 30), (82, 0, 35), (87, 0, 39), (94, 0, 42), (104, 0, 43), (118, 0, 45), (134, 0, 49)])
 tomb(LIA, [(80, 25, 32), (87, 29, 39), (94, 31, 42), (104, 32, 43), (118, 33, 45), (134, 34, 49)])
 for x, y in ((8, 89), (19, 96), (6, 105), (27, 106), (14, 116), (37, 112), (28, 122), (8, 127), (41, 126)):
@@ -80,11 +80,3 @@ teg(211, 51, 29, 3, KAS); tomb(KA, [(54, 203, 239), (56, 200, 239), (57, 200, 23
 FA, FAA = '46587e', '35435f'
 for x in (98, 122): tomb(FA, [(125, x + 7, x + 14), (127, x + 3, x + 18), (131, x, x + 20), (134, x, x + 21)]); tomb(FAA, [(125, x + 13, x + 14), (127, x + 14, x + 18), (131, x + 15, x + 20), (134, x + 15, x + 21)])
 im.resize((480, 270), 0).save('art/auto/alakok.png', optimize=True)
-
-sz = Image.open('art/auto/szelvedo.png').convert('RGBA'); q = sz.load()
-def T(x, y, w, h, c):
-    for a in range(x, x + w):
-        for b in range(y, y + h): q[a, b] = H(c)
-T(224, 40, 34, 10, BORA); T(224, 40, 34, 1, HAJA); T(226, 42, 12, 8, 'b98468'); T(238, 44, 6, 6, 'b98468'); T(244, 42, 2, 8, NYAK)
-T(227, 42, 10, 2, HAJA); T(246, 42, 10, 2, HAJA); T(230, 46, 6, 2, '3a2622'); T(248, 46, 6, 2, '3a2622')
-sz.convert('RGB').save('art/auto/szelvedo.png')

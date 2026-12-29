@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – A kocsi egyetlen képpontmérettel („MIXEL!”)
+
+- **Mit:** Az egész kocsijelenet egy rácson van (240×135, kétszeres képpont): nagyi, papa, az őr, a szörnyárnyék, a tarkók, a szélvédő, az oldalablak, a táj, a pára, az eső, az ablaktörlő és a fények. Nagyi Virág GPT-képe szerint készült, papa ugyanabban a kocsiban ül. A tányér közeledése 24 (oldalról 10) külön megrajzolt állás.
+- **Miért:** Virág: „folt, pixelek fura lépcsőzetessége… léptékének ÁLLANDÓ különbségei (MIXEL!)”. Az ok az volt, hogy a GPT-rajz kockáit tört arányban mintáztuk át, a tányért tört számmal nagyítottuk, a szélvédő pedig fele akkora képpontokból állt, mint az alakok.
+- **Nyom:** `tools/kocsi_kozel.py` (a körvonal egyszer, simítva kerül a rácsra; a gpt_kozel.py és az auto_kozel.py helyett), `tools/kocsi_elol.py` (a szelvedo_eso.py helyett), `tools/racs_mero.py`, `scripts/kar.gd`, `scripts/para.gd`, `scripts/szelvedo.gd`, `scripts/vendeg.gd` (a hazaút tája), `shaders/ablaktorlo.gdshader`, `shaders/para_mogott.gdshader`.
+- **Ellenőrzés:** a mérő minden képen 0 vegyes kockát talál; élő képernyőképen álló jelenetben a feliratokon kívül szintén nincs eltérés. A szörny lépés közben simán csúszik, ott a rácshoz képest elmozdul, a megállásnál visszaül.
+
 ## 2026-12-29 (GPT közelképei a kocsiban, kockás szörnyárnyék)
 
 - **Mit:** Papa, nagyi és a határőr közelképe a Virág által küldött GPT-lapról került be: ugyanazok a formák, színek és vonások, a játék képpontrácsán, kétszeres képponttal. A szülők, papa és nagyi hátulról ugyanebben a nyelvben készült el újra, a visszapillantóban apu szemével együtt. Nagyi felsőteste ép: a karjai a vállából indulnak, előtte enyhén rövidülő tányér, a tenyere alul tartja, a hüvelykujja a peremen. A szendvics néhány lapos folt. A kinti fény bejön a kocsiba: a lámpák hidegen végigfutnak a sziluettek szélén, a féklámpa pirosa fékezéskor és állva erősödik. A szörny az ablaknál és a falra vetülő árnyékok szabályos, lépcsős képpontokból állnak.

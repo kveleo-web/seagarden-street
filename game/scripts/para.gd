@@ -3,7 +3,7 @@ extends Node2D
 # A párás oldalablak. Ahol Bluem ujja végighúz, ott kilátszik az esti táj; a vonalak végéből
 # néha lefut egy csepp. Nyilak vagy kar: az ujj mozog. Egér: lenyomva rajzol. Nincs értékelve, nincs cél.
 
-const UVEG := [Vector2(34, 193), Vector2(91, 58), Vector2(107, 41), Vector2(140, 32), Vector2(429, 32), Vector2(439, 193)]
+const UVEG := [Vector2(38, 195), Vector2(88, 58), Vector2(104, 40), Vector2(136, 30), Vector2(433, 28), Vector2(443, 195)]      # a kerete alá is befut
 const SZIN := Color(0.36, 0.44, 0.56)
 
 var aktiv := false
@@ -22,24 +22,22 @@ func _ready() -> void:
 	_hang.stop()
 	_kep = Image.create(480, 270, false, Image.FORMAT_RGBA8)
 	var pol := PackedVector2Array(UVEG)
-	for y in range(28, 193):
-		for x in range(32, 445):
-			if Geometry2D.is_point_in_polygon(Vector2(x, y), pol):
+	for cy in range(14, 98):      # kétszeres képpont, mint a kocsi
+		for cx in range(16, 223):
+			var p := Vector2(cx * 2 + 1, cy * 2 + 1)
+			if Geometry2D.is_point_in_polygon(p, pol):
 				# a szélek felé sűrűbb a pára
-				var d := Vector2((x - 240) / 230.0, (y - 112) / 100.0).length()
-				_kep.set_pixel(x, y, Color(SZIN, 0.8 + 0.1 * clampf(d * 0.9, 0.0, 1.0)))
+				var d := Vector2((p.x - 240) / 230.0, (p.y - 112) / 100.0).length()
+				_kep.fill_rect(Rect2i(cx * 2, cy * 2, 2, 2), Color(SZIN, 0.8 + 0.1 * snappedf(clampf(d * 0.9, 0.0, 1.0), 0.25)))
 	_tex = ImageTexture.create_from_image(_kep)
 
 func _torol(p: Vector2, r: float) -> void:
-	for y in range(int(p.y - r), int(p.y + r) + 1):
-		for x in range(int(p.x - r), int(p.x + r) + 1):
-			if x < 0 or y < 0 or x > 479 or y > 269:
-				continue
-			if Vector2(x, y).distance_to(p) <= r + 0.3:
-				var c := _kep.get_pixel(x, y)
-				if c.a > 0.0:
-					c.a = 0.0
-					_kep.set_pixel(x, y, c)
+	var ko := (p * 0.5).floor()
+	var n := ceili(r * 0.5)
+	for cy in range(int(ko.y) - n, int(ko.y) + n + 1):
+		for cx in range(int(ko.x) - n, int(ko.x) + n + 1):
+			if cx >= 0 and cy >= 0 and cx < 240 and cy < 135 and Vector2(cx, cy).distance_to(ko) <= r * 0.5 + 0.3:
+				_kep.fill_rect(Rect2i(cx * 2, cy * 2, 2, 2), Color(0, 0, 0, 0))
 	_valtozott = true
 
 func _huz(a: Vector2, b: Vector2) -> void:
@@ -92,4 +90,4 @@ func _draw() -> void:
 	draw_texture(_tex, Vector2.ZERO)
 	if aktiv:
 		# hol van az ujja: egy apró, meleg folt
-		draw_rect(Rect2(_ujj.round() - Vector2(1, 1), Vector2(3, 3)), Color("daa07c"))
+		draw_rect(Rect2((_ujj * 0.5).floor() * 2.0 - Vector2(2, 2), Vector2(4, 4)), Color("daa07c"))

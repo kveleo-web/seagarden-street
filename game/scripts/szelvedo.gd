@@ -142,7 +142,8 @@ func _torlo_rajz() -> void:
 	var a := A0 - f * (A0 - A1)
 	var dir := Vector2(cos(a), -sin(a))
 	var n := Vector2(-dir.y, dir.x)
+	_torlo.draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2))      # kétszeres képpont, mint a kocsi
 	for pv in PV:
-		Kocka.vonal(_torlo, pv, (pv + dir * 48.0).round(), Color("0a0c15"), 2.0)
-		Kocka.vonal(_torlo, (pv + dir * 34.0).round(), (pv + dir * HOSSZ).round(), Color("0a0c15"), 3.0)
-		Kocka.vonal(_torlo, (pv + dir * 34.0 + n).round(), (pv + dir * HOSSZ + n).round(), Color("30354c"), 1.0)
+		var tov: Vector2 = pv * 0.5
+		Kocka.vonal(_torlo, tov.round(), (tov + dir * HOSSZ * 0.5).round(), Color("0a0c15"), 1.0)
+		Kocka.vonal(_torlo, (tov + dir * 17.0 + n).round(), (tov + dir * HOSSZ * 0.5 + n).round(), Color("30354c"), 1.0)

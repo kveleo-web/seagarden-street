@@ -34,7 +34,7 @@ var _kez: Kar
 var _radio: Radio
 var _arny: Array = []      # a határőr: a pára mögött és rajta átderengve
 const ORFENT := 12.0       # a lap teteje az oldalablakban
-const ORKOZEP := 259.0     # a (tükrözött) lapon itt van a test közepe
+const ORKOZEP := 260.0     # a (tükrözött) lapon itt van a test közepe
 var _feny: Sprite2D
 
 func _ready() -> void:
@@ -76,7 +76,9 @@ func _oldalt() -> void:
 	_taj.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_taj.modulate = Color(1.25, 1.25, 1.3)
 	_oldal.add_child(_taj)
-	_oldal.add_child(Hatas.uj("eso", [Rect2(44, 30, 392, 160)], 46, [Color(0.75, 0.82, 0.95, 0.4), Color(0.6, 0.7, 0.9, 0.3)]))
+	var esik := Hatas.uj("eso", [Rect2(22, 15, 196, 80)], 30, [Color(0.75, 0.82, 0.95, 0.4), Color(0.6, 0.7, 0.9, 0.3)])
+	esik.scale = Vector2(2, 2)      # kétszeres képpont, mint a kocsi
+	_oldal.add_child(esik)
 	for i in 2:
 		var ar := Sprite2D.new()
 		ar.texture = load("res://art/auto/szorny_kozel.png")
@@ -113,7 +115,7 @@ func _oldalt() -> void:
 	_kez.z_index = 2
 	ui.add_child(_kez)
 	_radio = Radio.new()
-	_radio.skala = Rect2(212, 203, 56, 9)
+	_radio.skala = Rect2(212, 204, 56, 8)
 	_radio.hol = Vector2(240, 192)
 	_tarto.add_child(_radio)
 
@@ -122,7 +124,7 @@ func _fenyfolt() -> ImageTexture:
 	var im := Image.create(190, 190, false, Image.FORMAT_RGBA8)
 	for y in 190:
 		for x in 190:
-			var d := Vector2(x - 95, y - 95).length() / 95.0
+			var d := Vector2(x / 2 * 2 - 94, y / 2 * 2 - 94).length() / 95.0
 			var e := (1.0 - d) * 1.5
 			if e > 0.0:
 				im.set_pixel(x, y, Color(1.0, 0.95, 0.76, minf(1.0, e) * lerpf(0.85, 0.5, smoothstep(0.15, 0.45, d))))
@@ -143,7 +145,7 @@ func _process(dt: float) -> void:
 		if is_instance_valid(s[0]):
 			s[0].self_modulate.a = szel.feny_ereje(s[1])
 	_tajx = fmod(_tajx + v * dt, 480.0)
-	_taj.region_rect.position.x = -floorf(_tajx)
+	_taj.region_rect.position.x = -floorf(_tajx * 0.5) * 2.0
 	_szem.queue_redraw()
 	_nyilak()
 
@@ -296,7 +298,7 @@ func _kep(ki: String) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = load("res://art/auto/%s_kozel.png" % ki)
 	s.centered = false
-	s.modulate = Color(0.9, 0.88, 0.95, 0.0)
+	s.modulate = Color(1, 1, 1, 0)
 	ui.add_child(s)
 	ui.move_child(s, 0)
 	_kepfeny.clear()
@@ -330,13 +332,13 @@ func _kinal() -> void:
 	var arc: Sprite2D = null
 	var egy := 0 if _kinalt in [1, 3] else 2      # szemből két kézzel nyújtja, oldalról eggyel
 	_kez.valtozat = egy
-	_kez.modulate = Color(0.9, 0.88, 0.95, 0.0)
+	_kez.modulate = Color(1, 1, 1, 0)
 	_kez.visible = true
-	var be := Vector2(80, 146)
-	var ki := Vector2(80, 176)
+	var be := Kar.ELOL
+	var ki := Kar.ELOL + Vector2(0, 32)
 	if _kinalt in [1, 3]:
 		# szemből: a szendvics már ott van a kezében, az ölében; onnan emeli fel
-		_kez.beallit([Vector2(126, 272), Vector2(356, 272)], ki, [Vector2(162, 210), Vector2(318, 210)])
+		_kez.beallit(Vector2.ZERO, ki, true)
 		arc = _kep("nagyi")
 		var tw := create_tween().set_parallel()
 		tw.tween_property(arc, "modulate:a", 1.0, 0.25)
@@ -348,8 +350,8 @@ func _kinal() -> void:
 		szel.ranez("nagyi")
 		ki = Vector2(-290, 190)
 		be = Vector2(62 + _kinalt * 6, 112)
-		_kez.beallit([Vector2(-60, 300)], ki)
-		_kez.modulate = Color(0.74, 0.73, 0.86)
+		_kez.beallit(Vector2(-60, 300), ki)
+		_kez.modulate = Color(0.86, 0.85, 0.93)
 	_kez_megy(be, 1.0)
 	await mond(null, "a_nagyi%d" % _kinalt, {"hol": Vector2(392, 92) if arc else FEJ["nagyi"], "auto": 0.7})
 	sugo("sug_kinal")
@@ -388,7 +390,7 @@ func _siet(be: Vector2) -> void:
 		await var_(2.2)
 		if not _var_dontes:
 			return
-		await _kez_megy(be + (Vector2(8, -2) if _kinalt in [2, 4] else Vector2(0, -7)) * (i + 1), 0.9, Kar.MERET[i + 1])
+		await _kez_megy(be + (Vector2(8, -2) if _kinalt in [2, 4] else Vector2(0, -3)) * (i + 1), 0.9, Kar.MERET[i + 1])
 
 func _mond(ki: String, kulcs: String, idegen := false) -> void:
 	await mond(null, kulcs, {"hol": FEJ[ki], "auto": 1.5, "idegen": idegen})
@@ -441,7 +443,7 @@ func _letesz() -> void:
 	# mellette ül, bal felől: a karja alulról nyúlik be
 	_kez.valtozat = 2
 	_kez.modulate = Color(0.8, 0.79, 0.9)
-	_kez.beallit([Vector2(-80, 320)], Vector2(-300, 230))
+	_kez.beallit(Vector2(-80, 320), Vector2(-300, 230))
 	_kez.visible = true
 	_kez_megy(Vector2(-26, 150), 1.0)
 	await mond(null, "a_nagyi5", {"hol": Vector2(110, 128), "auto": 1.1})

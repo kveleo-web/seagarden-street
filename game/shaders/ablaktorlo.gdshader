@@ -30,7 +30,7 @@ varying vec4 szinezes;   // a Sprite2D modulate-je: enélkül nem működne az �
 void vertex() { szinezes = COLOR; }
 
 void fragment() {
-	vec2 p = floor(UV * vec2(480.0, 270.0));
+	vec2 p = floor(UV * vec2(240.0, 135.0)) * 2.0 + 1.0;      // kétszeres képpont, mint a rajz
 	float l = max(utolso(p, p1), utolso(p, p2));
 	float a = l < -999.0 ? 1.0 : clamp((ido - l) / vissza, 0.0, 1.0);
 	float r = fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);

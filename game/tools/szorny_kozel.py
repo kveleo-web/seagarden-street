@@ -1,12 +1,12 @@
 """A határőr szarvas alakja közelről, az oldalablakhoz (scripts/hatul.gd). Sosem fordul oldalra: a szörny árnya szemből álló őrré olvad (Virág, 2026-12-28).
-art/auto/szorny_kozel.png: 10×15 kocka, 320×191 (0-47 séta, 48-149 összehúzódik); or_szembol.png: az őr ugyanebben a cellában;
+art/auto/szorny_kozel.png: 10×15 kocka, 320×192 (0-47 séta, 48-149 összehúzódik); or_szembol.png: az őr ugyanebben a cellában;
 or_alak.png: két távolságkép egymás mellett (az utolsó kocka és az őr körvonala), a köztes alakot ezekből számolja a para_mogott.gdshader.
 Futtatás a game/ mappából: CSAK=or_arny_oriasi node tools/figurak.js /tmp/f.json && python3 tools/szorny_kozel.py /tmp/f.json"""
 import json, sys
 from PIL import Image
 import numpy as np
-W, H = 400, 191
-BAL, SZ, OSZLOP, TUK = 50, 320, 10, 259      # a kivágás bal széle és szélessége; a tükrözött cellában itt a test közepe (ORKOZEP)
+W, H = 400, 192
+BAL, SZ, OSZLOP, TUK = 50, 320, 10, 260      # a kivágás bal széle és szélessége; a tükrözött cellában itt a test közepe (ORKOZEP)
 # Emberként ugyanakkora, mint a szemközti arckép (Virág, 2026-12-27: „szemből és oldalról tök más arányú”): 1.3-szoros, a sapka teteje helyben marad.
 NAGY, KOZEP = 1.3, (111, 48)
 
@@ -33,7 +33,7 @@ def kockas(kep):      # ugyanaz a kétszeres képpont, mint az arcoké (Virág, 
 
 k = json.load(open(sys.argv[1]))['or_arny_oriasi']; N = len(k)
 # az őr szemből, a cellában ott, ahol állni fog
-elol = Image.open('art/auto/hatar_or_kozel.png').convert('RGBA'); or_ = Image.new('RGBA', (SZ, H)); or_.paste(elol, (135 - 240 + TUK, 29))
+elol = Image.open('art/auto/hatar_or_kozel.png').convert('RGBA'); or_ = Image.new('RGBA', (SZ, H)); or_.paste(elol, (134 - 240 + TUK, 30))
 P = [(SZ - 1 - x + BAL, y) for y in range(H) for x in range(SZ) if or_.getpixel((x, y))[3] > 128]; CEL = kozep(P)
 ki = Image.new('RGBA', (SZ * OSZLOP, H * -(-N // OSZLOP)))
 for n, q in enumerate(k):

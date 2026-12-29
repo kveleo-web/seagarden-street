@@ -1,11 +1,8 @@
 """A kinti fény a kocsiban (Virág, 2026-12-29): a határállomás hideg lámpái és az előttük álló autó féklámpája a sziluettek szélén, lapos, lépcsős foltban.
 A képek csak maszkok (fehér); a színt és az erőt a szelvedo.gd és a hatul.gd adja, aszerint, ami kint történik.
-Futtatás a game/ mappából, az auto_tarko.py és a gpt_kozel.py után: python3 tools/auto_feny.py -> art/auto/feny_kek.png, feny_piros.png, papa_kek.png, papa_piros.png, nagyi_kek.png, nagyi_piros.png"""
-import os, sys
+Futtatás a game/ mappából, az auto_tarko.py és a kocsi_kozel.py után: python3 tools/auto_feny.py -> art/auto/feny_kek.png, feny_piros.png, papa_kek.png, papa_piros.png, nagyi_kek.png, nagyi_piros.png"""
 import numpy as np
 from PIL import Image
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import portre_hatter
 def tol(m, dx, dy):
     o = np.zeros_like(m); h, w = m.shape; o[max(0, dy):h + min(0, dy), max(0, dx):w + min(0, dx)] = m[max(0, -dy):h + min(0, -dy), max(0, -dx):w + min(0, -dx)]; return o
 def el(m, dx, dy, n):      # a (dx, dy) felől jövő fény n képpontnyi sávja
@@ -23,9 +20,10 @@ f = (Y < 100)
 ment('feny_kek', V((befele(1) | fole(1)) & f), V((befele(3) | fole(2)) & f & (Y < 92)))
 p = (Y > 70) & (abs(X - 120) < 92)
 ment('feny_piros', V((befele(1) | (fole(1) & (Y > 88))) & p & (Y > 76)), V((befele(4) | (fole(3) & (Y > 88))) & p & (Y > 76)))
-bg = np.asarray(portre_hatter.kocsi())[..., :3].astype(int)
+bg = np.asarray(Image.open('tools/forras/kocsi_belul.png').convert('RGB')).astype(int)
 for n in ('papa', 'nagyi'):
     k = np.asarray(Image.open(f'art/auto/{n}_kozel.png').convert('RGB').resize((240, 135), 0)).astype(int); m = np.abs(k - bg).sum(-1) > 0
-    m = np.pad(m, 6, mode='edge'); fent = Y < (118 if n == 'papa' else 84)
+    m[:, :80] = False; m[:, 160:] = False      # a sorompó és az ablak nem ő
+    m = np.pad(m, 6, mode='edge'); fent = Y < (118 if n == 'papa' else 70)
     ment(n + '_kek', V((el(m, 1, 0, 1) | el(m, 0, -1, 1)) & fent), V((el(m, 1, 0, 3) | el(m, 0, -1, 2)) & fent))      # az ablak mögötte és mellette
-    ment(n + '_piros', V(el(m, -1, 0, 1) & (Y > 30) & (Y < (135 if n == 'papa' else 84))), V(el(m, -1, 0, 3) & (Y > 30) & (Y < (135 if n == 'papa' else 84))))      # az autó eleje balra van
+    ment(n + '_piros', V(el(m, -1, 0, 1) & (Y > 30) & (Y < (135 if n == 'papa' else 70))), V(el(m, -1, 0, 3) & (Y > 30) & (Y < (135 if n == 'papa' else 70))))      # az autó eleje balra van

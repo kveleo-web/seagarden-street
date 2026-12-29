@@ -107,6 +107,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - Terrence rendes testalkatú, van egy kis pocakja, de nem az a fő jellemvonása. A fejek kisebbek, Bluem frufruja nem áll el.
   - Hogy Bluem szép-e, a játékos dönti el; a személyiségét nekünk kell megrajzolni.
 - **A kocsi közelképei (Virág, 2026-12-29):** papa, nagyi és az őr a GPT-lapról van, konkrétan az. Ennél részletesebb közelkép nem kell, tárgy sem (szendvics: lowres, plakátszerű). Karos közelképnél előbb a teljes, összefüggő felsőtest készül el, elé a tárgy, végül a ráfogó kéz; a tárgy nélkül is ép embernek kell látszania.
+- **Nincs mixel (Virág, 2026-12-29):** egy jelenetben egyetlen képpontméret van, közös rácson; tört nagyítás és tört átméretezés soha. A lépcsők egyenletesek, nincs magányos képpont és foltos bőr. Méri a `tools/racs_mero.py`.
 - **Szörnyárnyék (Virág, 2026-12-29):** szabályos, lépcsős pixelart, sosem elkerekített, átalakulás közben sem.
 - **A kinti fény bejön (Virág, 2026-12-29):** az autóban a külvilág fényei (lámpák, féklámpa) az alakok szélén látszanak, lapos foltban, és együtt változnak azzal, ami kint történik.
 - **Apu hangja (Virág, 2026-12-29):** kishitű kisvárosi tesitanár, nem színész: halk, hétköznapi, bizonytalan.
