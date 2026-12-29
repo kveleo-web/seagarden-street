@@ -157,3 +157,13 @@ Négy érzés váltja egymást, és mindegyiknek megvan a saját eszköze. Kett�
 
 **Nem vesszük át, mert művi:** egymás mellett lapozható életkor-album, szembeállított mondatpárok az irodában, a blog érzelmi megfejtése.
 **Szándékos marad:** az olajkutas mondat, „Mostantól Huba a Kati”, „filé, savé”.
+
+## Kíváncsiság: egyetlen jelenet, nem rendszer (terv, 2026-12-29; Virág: „káosz ne legyen belőle”)
+
+**A gondolat:** a többieknek is van belső világuk, és Bluem is elintézett már valakit annyival, hogy unalmas. Látszani jó, de az igazi az, ha valaki továbbgondolja, amit mondott.
+
+**A jelenet:** a nő, akit a kantinban a húszmilliós önrészről és a grillről hallani, délután megáll Bluem asztalánál. Az egyik félmondat a pénzre felel, a másik azt kérdezi, milyen kint ülni. Ha ezt kérdezi, néhány másodpercig az ő kertje látszik este, amikor már mindenki bement. Aztán vissza, és folytatja a hitelt.
+
+**Később:** ha Bluem kérdezett, a nő egy másik hétfőn a liftben visszakérdez valamire, amit Bluem mondott. Ha nem, a nő csak köszön.
+
+**Korlátok:** egy ember, egy kert, egy visszakérdezés. Nincs kérdezős rendszer, nem lépünk be mások fejébe sorban, senki nem mondja ki a tanulságot. A demóban nincs benne, az irodai részhez tartozik.

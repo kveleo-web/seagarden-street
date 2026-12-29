@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29: terv a kíváncsiságról
+
+**Mit:** egy jelenet terve, a játék nem változott.
+
+**Miért:** Virág: „tök fontos, de káosz ne legyen belőle”.
+
+**Nyom:** `docs/fejezetek/11-fokusz.md`, utolsó rész.
+
+**Ellenőrzés:** nincs mit futtatni.
+
 ## 2026-12-29: a demó új íve, rövidítések, két fény a végén
 
 **Mit:**
