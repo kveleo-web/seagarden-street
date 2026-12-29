@@ -92,7 +92,7 @@ def kisor(sorok, x, s, koz, sorkoz, ki, szin=None):
                 for i in range(x):
                     for j in range(x):
                         d = ((i + .5) ** 2 + (j + .5) ** 2) ** .5
-                        if d < n or (n + v < d <= n + 2 * v + .3 if x < 15 else 3.2 < d <= 5 or 6.4 < d <= 8.2): p[a + f - (1 if x < 15 else 3) + i, y - 2 - j] = A
+                        if d < n or (n + v < d <= n + 2 * v + .3 if x < 15 else 3.2 < d <= 5 or 6.4 < d <= 8.2): p[a + f + (1 if x < 15 else 0) + i, y - 2 - j] = A
             if c == 'o':
                 m = 1 if x < 15 else 3
                 for i in range(m + (x < 15) * 0):
