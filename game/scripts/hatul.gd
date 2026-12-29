@@ -462,7 +462,7 @@ func _megallnak() -> void:
 	sugo("")
 	_all = true
 	if _radio.be:
-		_radio.kapcsol()                       # apa kikapcsolja
+		_radio.ki()                       # apa kikapcsolja
 	Beall.hatterhang("", 0)
 	Beall.hatterhang("eso", -30.0, true)
 	await var_(1.0)

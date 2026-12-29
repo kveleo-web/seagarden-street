@@ -33,6 +33,8 @@ var _lepes := 0.0
 var _alma := false
 var _paplan := false
 var _lampa := 0.0
+var _alkony := 0.0      # 0: délután, 1: éjszaka
+var _este_van := false
 var _fedo: ColorRect
 var _ej: ColorRect
 var _eleg := false
@@ -167,22 +169,31 @@ func _menet() -> void:
 			await get_tree().process_frame
 		while _latogat or _gond >= 0:
 			await get_tree().process_frame
-		elenged()
-		sugo("")
-		await _sotet(true, 1.2)
-	# este: az ajtó nyitva, a folyosóról besüt a fény
+	# Este lesz, lassan (Virág, 2026-12-29: „nagyon hirtelen jön el az éjszaka”): délután óta sárgul, aztán kékül a szoba, közben Bluem végig jár-kel.
+	# Vágás nincs; a végén a folyosón felkapcsolják a lámpát, és anyu kinyitja az ajtót.
 	helyek.clear()
-	_ajtocel = 0.0
-	_ajto = 0.0
-	_ej.color.a = 0.5
-	_lampa = 1.0
-	_bl.position = Vector2(150, TALP)
+	_este_van = true
+	if ejjel:
+		_bl.position = Vector2(150, TALP)
+		_ajto = 0.0
+		_ajtocel = 0.0
+		_alkony = 1.0
+		_lampa = 1.0
+	else:
+		create_tween().tween_property(self, "_alkony", 1.0, 9.0 * (1.0 - _alkony))
+		while _alkony < 0.86:
+			await get_tree().process_frame
+		_ajtocel = 0.0
+		Beall.hang("kattan", -14.0, 0.8)
+		create_tween().tween_property(self, "_lampa", 1.0, 1.4)
+		await get_tree().create_timer(0.8, false).timeout
 	targy(28, 70, func(): _elbujt.emit(), Rect2(8, 74, 76, 44), Vector2(46, 94))
 	helyek[-1].fo = true
 	helyek[-1]["mit"] = "paplan"
-	get_tree().create_timer(11.0, false).timeout.connect(func(): if not _paplan: _elbujt.emit())
-	await _sotet(false, 1.2)
-	iranyit(_bl, 20, 222, 40)
+	get_tree().create_timer(16.0, false).timeout.connect(func(): if not _paplan: _elbujt.emit())
+	if ejjel:
+		await _sotet(false, 1.2)
+		iranyit(_bl, 20, 222, 40)
 	_szol("anyu", "szob_ej", 1.6)
 	sugo("sug_szobam")
 	await _elbujt
@@ -370,14 +381,19 @@ func _process(dt: float) -> void:
 		Dupla.rendez(_nyilas.get_child(0), true)
 	_t += dt
 	_ajto = move_toward(_ajto, _ajtocel, dt * 3.2)
+	if not _este_van and not most and not _eleg:
+		_alkony = minf(0.42, _alkony + dt * 0.42 / 30.0)      # a délután már a játék közben is fogy
+	if not most:
+		var kek := smoothstep(0.3, 0.8, _alkony)      # előbb meleg, aztán kék
+		_ej.color = Color(lerpf(0.34, 0.05, kek), lerpf(0.13, 0.05, kek), lerpf(0.12, 0.14, kek), 0.5 * _alkony)
 	if _becsben:
 		_k.position.x = lerpf(_k.position.x, clampf(_bl.position.x, 120.0, 360.0), minf(1.0, dt * 3.0))
 	if is_instance_valid(_bl) and not _becsben:      # a napfoltban világosabb, a falnál hűvösebb
 		var nap := 1.0 - smoothstep(24.0, 46.0, absf(_bl.position.x - 138.0))
-		_bl.self_modulate = Color(0.8, 0.74, 0.88).lerp(Color(1.06, 1.0, 0.92), nap if _ej.color.a < 0.1 else 0.0)
+		_bl.self_modulate = Color(0.8, 0.74, 0.88).lerp(Color(1.06, 1.0, 0.92), nap * (1.0 - smoothstep(0.1, 0.6, _alkony)))
 	if _resz_tini:
 		return
-	if _paplan or ejjel or _ej.color.a > 0.0:
+	if _paplan or ejjel or _este_van:
 		return
 	var zart := _ajto > 0.95
 	if zart and not _latogat:
@@ -497,8 +513,8 @@ func _elol_rajz(r: Rajz) -> void:
 func _feny_rajz(r: Rajz) -> void:
 	if _becsben or _lampa <= 0.0:
 		return
-	Kocka.sokszog(r, PackedVector2Array([Vector2(196, 107), Vector2(226, 107), Vector2(206, 135), Vector2(128, 135)]), Color(1.0, 0.86, 0.5, 0.2))
-	Dupla.rajz(r, _tex, Rect2(196, 34, 26, 73), Rect2(196, 34, 26, 73), Color(1, 1, 1, 0.0 if _paplan and _van_valaki() else 0.75))
+	Kocka.sokszog(r, PackedVector2Array([Vector2(196, 107), Vector2(226, 107), Vector2(206, 135), Vector2(128, 135)]), Color(1.0, 0.86, 0.5, 0.2 * minf(1.0, _lampa)))
+	Dupla.rajz(r, _tex, Rect2(196, 34, 26, 73), Rect2(196, 34, 26, 73), Color(1, 1, 1, 0.0 if _paplan and _van_valaki() else 0.75 * minf(1.0, _lampa)))
 	if _lampa > 1.5:      # zseblámpa a paplan alatt
 		var f := 0.9 + 0.1 * sin(_t * 5.0)
 		for d in [[36, 91, 30, 13, 0.3], [40, 88, 22, 14, 0.35], [45, 90, 12, 10, 0.4]]:

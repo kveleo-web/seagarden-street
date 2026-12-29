@@ -344,8 +344,8 @@ func _ejszaka() -> void:
 	_kozelit(1.0, Vector2(240, 135))
 	var nappal_ := _szint
 	var tw := create_tween().set_parallel()
-	tw.tween_property(_eg2, "modulate:a", 1.0, 1.2)
-	tw.tween_property(self, "_szint", nappal_ * 0.6, 1.2)
+	tw.tween_property(_eg2, "modulate:a", 1.0, 6.0).set_trans(Tween.TRANS_SINE)      # lassan megy le a nap
+	tw.tween_property(self, "_szint", nappal_ * 0.6, 6.0).set_trans(Tween.TRANS_SINE)
 	await tw.finished
 	await var_(1.0)
 	await _szolal("anyu", "ht_a6", 1.4)
@@ -360,8 +360,8 @@ func _ejszaka() -> void:
 	_hangs[0].volume_db = -60.0
 	await get_tree().create_timer(1.4, false).timeout
 	tw = create_tween().set_parallel()
-	tw.tween_property(_eg2, "modulate:a", 0.0, 1.5)
-	tw.tween_property(self, "_szint", nappal_, 1.5)
+	tw.tween_property(_eg2, "modulate:a", 0.0, 3.5).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(self, "_szint", nappal_, 3.5).set_trans(Tween.TRANS_SINE)
 	tw.tween_method(func(v): _tvbe = [v, v], 0.0, 1.0, 1.5)
 	await tw.finished
 	await _szolal("anyu", "ht_a7", 1.4)
@@ -369,8 +369,8 @@ func _ejszaka() -> void:
 # 37 évesen estig marad
 func _estere() -> void:
 	var tw := create_tween().set_parallel()
-	tw.tween_property(_eg2, "modulate:a", 1.0, 5.0)
-	tw.tween_property(self, "_szint", _szint * 0.8, 5.0)
+	tw.tween_property(_eg2, "modulate:a", 1.0, 11.0).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(self, "_szint", _szint * 0.8, 11.0).set_trans(Tween.TRANS_SINE)
 	await get_tree().create_timer(3.0, false).timeout
 	await _szolal("anyu", "ht_b4", 1.2)
 	# kitérni lehet, nemet mondani nem

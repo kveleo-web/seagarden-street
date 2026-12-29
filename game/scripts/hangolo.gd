@@ -1,12 +1,12 @@
 class_name Hangolo
 extends Node2D
-# A magnó rádiója: a mutatót kézzel kell tekerni (Virág, 2026-12-27: misztikum a rádióból). Három adó tisztán jön, és fölöttük egy régi hangjáték,
+# A magnó rádiója: a mutatót kézzel kell tekerni (Virág, 2026-12-27: misztikum a rádióból). Hét adó tisztán jön (a feliratosak: adok.gd), és fölöttük egy régi hangjáték,
 # amelynek minden mondata visszajön még valaki szájából: az irodában, a hívásban, otthon, anyutól (Virág, 2026-12-27: „foreshadowy”).
 # A skála legszélén, ahol már nincs felirat, egy olyan beszélgetés szól, ami csak évtizedekkel később hangzik el, Bluem munkahelyén.
 # Közben a falon az árnyéka felnőtté válik. Szöveg nem magyarázza; később, az irodában ugyanazokat a hangokat hallani.
 
 signal vege
-const ADOK := [[89.0, "valcer"], [94.5, "flida_radio"], [99.0, "sorozat"], [106.6, "duo"], [103.2, "harmadik"]]
+const ADOK := [[89.4, "valcer"], [94.4, "flida_radio"], [99.0, "sorozat"], [106.6, "duo"], [103.6, "harmadik"], [87.4, "ado_ido"], [91.9, "ado_sziv"], [96.7, "ado_josno"], [101.3, "ado_jatek"]]
 var j: Jelenet
 var _f := 91.5
 var _t := 0.0
@@ -15,6 +15,7 @@ var _zar := false
 var _zaj: AudioStreamPlayer
 var _p: Array = []
 var _idegen := 0.0
+var _ora := {}
 var _jel: Node2D
 
 func _ready() -> void:
@@ -55,10 +56,12 @@ func _process(dt: float) -> void:
 	elif not _zar:
 		_f = clampf(_f + ir * dt * 3.4, 87.0, 108.0)
 	var jo := 0.0
-	for i in 5:
+	for i in ADOK.size():
 		var u := _tiszta(i)
+		if i > 4:      # a műsor elölről kezdődik, ha odateker
+			_ora[i] = _ora.get(i, 0.0) + dt if u > 0.5 else 0.0
 		jo = maxf(jo, u)
-		_p[i].volume_db = linear_to_db(maxf(0.0005, u * u * _be)) - (7.0 if i >= 3 else 12.0)
+		_p[i].volume_db = linear_to_db(maxf(0.0005, u * u * _be)) - (7.0 if i in [3, 4] else 15.0 if i > 4 else 12.0)
 		_p[i].pitch_scale = 1.0 if i != 3 else 1.0 - 0.012 * sin(_t * 1.7)      # messziről jön, kicsit úszik
 	_zaj.volume_db = linear_to_db(maxf(0.0005, (1.0 - jo * 0.86) * _be)) - 17.0
 	_idegen = move_toward(_idegen, _tiszta(3), dt * 0.35)
@@ -101,11 +104,16 @@ func _draw() -> void:
 	_r(m, 197, 2, 26, "e0483a")
 	_r(m, 197, 1, 26, "ff8a6a")
 	var jo := 0.0
-	for i in 5:
+	for i in ADOK.size():
 		jo = maxf(jo, _tiszta(i))
 	for i in 5:      # térerő
 		_r(320 + i * 6, 236 - i, 4, 1 + i, "94d2c8" if jo * 5.0 > i + 0.5 else "4a4456")
 	_r(130, 228, 14, 8, "4a4456")
 	_r(130, 228, 14, 1, "6e687c")
 	_r(132 + fposmod(_f * 5.0, 10.0), 229, 1, 6, "8a8498")
+	for i in range(5, ADOK.size()):
+		var sorok: Array = Adok.MAGNO[ADOK[i][1]]
+		var k := Adok.sor(sorok, _ora.get(i, 0.0), 3.1)
+		if k >= 0:
+			Radio.felirat(self, Beall.t(sorok[k]), Vector2(240, 172), clampf(_tiszta(i) * 2.0 - 1.0, 0.0, 1.0))
 	Iras.sugosor(self, Beall.sugo("sug_hangol"), 472, 255, _be)
