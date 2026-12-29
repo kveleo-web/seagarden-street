@@ -416,6 +416,9 @@ func _var_vagy_nyom(mp: float) -> void:
 		_gombnyomas.disconnect(fn)
 
 func _fedodik(a: float, t := 0.9) -> void:
+	if t <= 2.0:
+		await Beall.takar(_fedo, a > 0.5)
+		return
 	var tw := create_tween()
 	tw.tween_property(_fedo, "color:a", a, t)
 	await tw.finished

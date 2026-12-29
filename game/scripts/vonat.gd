@@ -230,21 +230,9 @@ func _felszall() -> void:
 	await _atmenet(_kocsi)
 
 func _atmenet(fn: Callable) -> void:
-	var r := ColorRect.new()
-	r.color = Color(0.03, 0.03, 0.05, 0.0)
-	r.size = Vector2(480, 270)
-	r.z_index = 90
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ui.add_child(r)
-	var tw := create_tween()
-	tw.tween_property(r, "color:a", 1.0, 0.7)
-	await tw.finished
+	await Beall.kimerevit()
 	fn.call()
-	await get_tree().create_timer(0.3, false).timeout
-	tw = create_tween()
-	tw.tween_property(r, "color:a", 0.0, 0.8)
-	await tw.finished
-	r.queue_free()
+	await Beall.elvag()
 
 func _vonat_rajz(r: Rajz) -> void:
 	if _vonat_x < 480.0:

@@ -2,6 +2,15 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Vágás az átúszás helyett, és egy ajtó, amin a játékos megy át
+
+- **Mit:** Két hely között nincs többé hullámzó elmosódás és elsötétülés: a régi kép 0,4 másodpercig áll, alatta már a következő hely szól, aztán egy kockában ott vagyunk. Ugyanez a házon, a szobán, a gépen, a táboron, a vendégségen, a vonaton és a híváson belül is. A hétfők képszéli hullámzása is megszűnt, csak a hűvösebb szín maradt.
+- **Próba (ovi → otthon):** Bluem az ovi ajtajához ér, az kinyílik, mögötte az otthoni konyha, már hallani a csapot. A játékos átviszi rajta, és megállás nélkül a konyhaajtón lép ki.
+- **Miért:** Virág: „az átúszások nagyon gázosak”, „ez a hullámos izé”, „mint egy slideshow, abszolút semmi játékérzésem nincs”.
+- **Nyom:** `scripts/beall.gd` (`kimerevit`, `elvag`, `takar`, `atlep`), `jatek.gd`, `ovi.gd` (`_ajto`), `otthon.gd`, `hajido.gd`, `haz.gd`, `szobam.gd`, `pc.gd`, `tabor.gd`, `vendeg.gd`, `robogo.gd`, `vonat.gd`, `hivas.gd`, `shaders/emlek.gdshader`; az `atmenet.gdshader` törölve.
+- **Hol nézi csak a játékos (robottal mérve, a leghosszabb egybefüggő szakasz):** határ kívülről 8 mp (végig), ovi 13 és 8 mp, otthon 12 és 7 mp, saját szoba 10, 9 és 8 mp, ház eleje 6 mp. A hívás 55 és 37 mp-es szakaszában van mit nyomkodni, a robot ezt nem látja. Az autós rész és a kantin nincs ebben a mérésben.
+- **Ellenőrzés:** a demó állomásai kirajzolva végigfutottak, az ajtó képkockánként átnézve.
+
 ## 2026-12-29 – Négy hiányzó angol mondat a házban
 
 - **Mit:** Anyu három és nagyi egy mondata (`haz_b2_d`, `haz_b4`, `haz_b6`, `haz_b3`) angolul is megszólal, a meglévő hangjukon.

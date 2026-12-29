@@ -25,9 +25,6 @@ func _ready() -> void:
 	_sotet.color = Color(0.03, 0.03, 0.05)
 	_sotet.size = Vector2(480, 270)
 	_sotet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# Átmenet: a kép ellágyul és elúszik, az új Bluem körül élesedik ki (shaders/atmenet.gdshader)
-	_sotet.material = ShaderMaterial.new()
-	_sotet.material.shader = load("res://shaders/atmenet.gdshader")
 	l.add_child(_sotet)
 	var ml := CanvasLayer.new(); ml.layer = 30; add_child(ml)
 	_menu = Menu.new()
@@ -102,24 +99,24 @@ func _folytat() -> void:
 	_menu.visible = false
 	get_tree().paused = false
 
+# Elsötétülés csak a címképnél és a játék végén van; két hely között vágás (Beall.kimerevit, elvag).
 func _atmenet(cel: float, t: float) -> void:
-	var m: ShaderMaterial = _sotet.material
-	m.set_shader_parameter("arnyalat", Color(1.12, 0.98, 0.8) if Beall.nosztalgikus() else Color(0.86, 0.95, 1.14))
-	m.set_shader_parameter("kozep", Beall.bluem_helye())
-	m.set_shader_parameter("ido", Time.get_ticks_msec() / 1000.0)
 	var honnan := _sotet.color.a
-	var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN if cel > 0.5 else Tween.EASE_OUT)
+	var tw := create_tween().set_trans(Tween.TRANS_SINE)
 	tw.tween_method(func(v: float):
 		_sotet.color.a = v
-		Beall.uszas = v      # a hang is vele úszik el, nem elvágódik
-		m.set_shader_parameter("ido", Time.get_ticks_msec() / 1000.0)
-		m.set_shader_parameter("kozep", Beall.bluem_helye()), honnan, cel, t)
+		Beall.uszas = v, honnan, cel, t)
 	await tw.finished
 
 func _sotetit(t := 0.8) -> void:
 	await _atmenet(1.0, t * 0.75)
 
 func _vilagosit(t := 0.8) -> void:
+	if Beall.allokep():
+		_sotet.color.a = 0.0
+		Beall.uszas = 0.0
+		await Beall.elvag()
+		return
 	await _atmenet(0.0, t * 0.95)
 
 # az elején, sötétben: hanggal érdemes. Bármelyik gombbal továbbléphető.
@@ -378,10 +375,10 @@ func _jelenet(n: Node) -> Variant:
 	while not v.has("e"):
 		await get_tree().process_frame
 	var e = v.e
-	await _sotetit(0.9)
+	await Beall.kimerevit()
 	Beall.csend()
 	n.queue_free()
-	await get_tree().create_timer(0.12, false).timeout
+	await get_tree().process_frame
 	return e
 
 func _fejezet() -> bool:
@@ -405,7 +402,7 @@ func _fejezet() -> bool:
 	a.queue_free()
 	k.queue_free()
 	await hatul.vege
-	await _sotetit(0.3)
+	await Beall.kimerevit()
 	_ut.szenya = not hatul.evett
 	hatul.queue_free()
 	Beall.csend()
@@ -433,10 +430,9 @@ func _kozjatek() -> void:
 		_vilagosit(0.9)
 	await hb.vege
 	Beall.pont(2)
-	await _sotetit(0.9)
+	await Beall.kimerevit()
 	Beall.csend()
 	hb.queue_free()
-	await get_tree().create_timer(0.4, false).timeout
 	await _jelenet(_uj("folyoso"))
 
 # 2. fejezet: német telefon a folyosón -> nyaraló, anyu kérdése -> póni, fogat vagy marad -> a hívás a jelenben
@@ -467,7 +463,7 @@ func _level() -> void:
 	_szin.add_child(o)
 	l.queue_free()
 	await o.vege
-	await _sotetit(0.3)
+	await Beall.kimerevit()
 	Beall.csend()
 	o.queue_free()
 

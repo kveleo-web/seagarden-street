@@ -95,7 +95,9 @@ func _odafordul() -> void:
 	allj(anyu)
 
 func _indul() -> void:
-	await var_(0.5)
+	# az ajtón lép be, megállás nélkül, onnan, ahol az oviban bement
+	bluem.position.x = 452
+	await setal(bluem, 429, 42)
 	iranyit(bluem, 184, 432, 50)
 
 # A hűtőn a Pusztafahrt prospektusa: Bluem szívesen menne a német ismerősökkel. Anyu visszakérdez, és ennyi.

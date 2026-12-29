@@ -141,7 +141,65 @@ const KAR_KI := 0.3
 var _kar := {"balra": 0.0, "jobbra": 0.0, "fel": 0.0, "le": 0.0}
 
 var _tompa: AudioEffectLowPassFilter
-var uszas := 0.0      # jelenetváltáskor a hang is elúszik: halkul és tompul (jatek.gd)
+var uszas := 0.0      # a címképről induláskor és a végén a hang is elúszik: halkul és tompul (jatek.gd)
+
+# --- vágás (Virág, 2026-12-29: az átúszás „gázos”, „mint egy slideshow”) ---
+# Két hely között nincs áttűnés és elsötétülés: a régi kép egy pillanatig áll, alatta már a következő hely szól, aztán egyetlen kockában ott vagyunk.
+const TART := 0.38
+var atlep := false      # a játékos maga vitte át Bluemet (nyitott ajtó): várakozás nélkül, azonnal
+var _allo: CanvasLayer
+var _allo_n := 0
+func allokep() -> bool:
+	return is_instance_valid(_allo)
+
+func kimerevit() -> void:
+	if allokep() or DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	var im := get_tree().root.get_texture().get_image()
+	if im == null or im.is_empty() or allokep():
+		return
+	_allo = CanvasLayer.new()
+	_allo.layer = 25
+	var k := TextureRect.new()
+	k.texture = ImageTexture.create_from_image(im)
+	k.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	k.size = Vector2(480, 270)
+	k.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_allo.add_child(k)
+	add_child(_allo)
+	_allo_n += 1
+	var n := _allo_n
+	get_tree().create_timer(4.0).timeout.connect(func():      # semmiképp ne ragadjon rajta
+		if n == _allo_n:
+			_elenged())
+
+func _elenged() -> void:
+	if allokep():
+		_allo.queue_free()
+	_allo = null
+
+func elvag(tart := TART) -> void:
+	if allokep():
+		if atlep:
+			await get_tree().process_frame      # az új hely első kockája
+			await get_tree().process_frame
+		else:
+			await get_tree().create_timer(tart, false).timeout
+	atlep = false
+	_elenged()
+
+# egy jeleneten belüli váltás: a fekete lap helyett is vágás
+func takar(lap: ColorRect, be: bool) -> void:
+	if be:
+		await kimerevit()
+		if is_instance_valid(lap):
+			lap.color.a = 1.0
+	else:
+		if is_instance_valid(lap):
+			lap.color.a = 0.0
+		await elvag()
+
 func _tompit() -> void:
 	AudioServer.set_bus_volume_db(1, -17.0 * burok + linear_to_db(maxf(0.02, 1.0 - uszas)))
 	var b := maxf(burok, uszas * 0.8)
@@ -555,7 +613,7 @@ func hatterhang(nev: String, db := -6.0, masodik := false) -> void:
 	p.volume_db = -40.0
 	p.play()
 	_hatter_tw[p] = create_tween()
-	_hatter_tw[p].tween_property(p, "volume_db", db, 1.0)
+	_hatter_tw[p].tween_property(p, "volume_db", db, 0.25 if allokep() else 1.0)      # vágásnál a hang viszi át
 
 func csend() -> void:
 	hatterhang("")

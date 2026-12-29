@@ -72,6 +72,36 @@ func _vadolnak(be: bool) -> void:
 	for i in 2:
 		demon(_gyerek_arny[i][0], 5.0 + i * 3.0 if be else 0.1, -1.0 if be else 0.0, 2.0)
 
+# Az ajtó, amin a játékos maga viszi haza (Virág, 2026-12-29: ne legyen slideshow): ahogy odaér, kinyílik, és mögötte már az otthoni konyha van.
+const AJTO := Rect2(441, 135, 31, 71)
+func _ajto() -> void:
+	var kony: Texture2D = load("res://art/fejezet1/konyha_lampa.png")
+	Rajz.uj(self, -8, func(r: Rajz):
+		if not r.d.nyit and is_instance_valid(bluem) and bluem.position.x > 418.0:
+			r.d.nyit = true
+			Beall.hang("kattan", -10.0, 0.7)
+			Beall.hatterhang("csepp", -17.0, true)
+		if not r.d.nyit:
+			return
+		r.d.u = minf(1.0, r.d.u + r.dt / 0.3)
+		var w := roundf(AJTO.size.x * smoothstep(0.0, 1.0, r.d.u))
+		if w < 2.0:
+			return
+		# a bal szélén nyílik, a lapja a jobb félfán fordul be
+		# tapéta, faburkolat, padló: a konyha falának darabja, a lámpa felől világosabb
+		r.draw_texture_rect_region(kony, Rect2(AJTO.position, Vector2(w, 40)), Rect2(284, 108, w, 40))
+		r.p(AJTO.position.x, AJTO.position.y + 40, w, 24, Color("6b3f28"))
+		r.p(AJTO.position.x, AJTO.position.y + 40, w, 2, Color("a5683a"))
+		for x in range(5, int(w), 8):
+			r.p(AJTO.position.x + x, AJTO.position.y + 42, 1, 22, Color("4a2a20"))
+		r.p(AJTO.position.x, AJTO.position.y + 64, w, 7, Color("5a3a44"))
+		r.p(AJTO.position.x + w - 5, AJTO.position.y, 1, AJTO.size.y, Color("2b2a33"))
+		r.p(AJTO.position.x + w - 4, AJTO.position.y, 4, AJTO.size.y, Color("8f8c78"))
+		r.p(AJTO.position.x + w - 1, AJTO.position.y, 1, AJTO.size.y, Color("6d6b60"))
+		# a konyhai lámpa fénye kiesik a padlóra
+		for i in 12:
+			r.p(AJTO.position.x - i * 2, 206 + i, (w - 4) + i, 1, Color(1.0, 0.72, 0.4, 0.2 * r.d.u)), {"nyit": false, "u": 0.0})
+
 signal _bent
 func _mondja(m: Array) -> void:
 	await mond_szoveg(bluem, Mondat.szoveg(m))
@@ -154,11 +184,12 @@ func _fut() -> void:
 	setal(b, 176, 28)
 	setal(c, 214, 26)
 	setal(ovono, 84, 22)
-	hely(436, 452, func(): _bent.emit(), true, true, Vector2(446, 150))
+	hely(450, 460, func(): _bent.emit(), true, true, Vector2(456, 150))
 	helyek[-1].fo = true
-	iranyit(bluem, 280, 452, 42)
+	_ajto()
+	iranyit(bluem, 280, 460, 42)
 	sugo("sug_jar")
 	await _bent
-	elenged()
 	sugo("")
+	Beall.atlep = true      # nem áll meg: a következő kockában már otthon lép ki az ajtón
 	vege.emit("jo" if siker else "rossz")

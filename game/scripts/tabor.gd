@@ -395,6 +395,9 @@ func _atalakul() -> void:
 	await var_(1.3)
 
 func _tw_fedo(a: float, t: float) -> void:
+	if t <= 2.0:
+		await Beall.takar(_fedo, a > 0.5)
+		return
 	var tw := create_tween()
 	tw.tween_property(_fedo, "color:a", a, t)
 	await tw.finished

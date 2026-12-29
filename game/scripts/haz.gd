@@ -979,6 +979,9 @@ var _forgatta := false
 
 # --- a három rész ---
 func _sotet(be_: bool, t := 1.0) -> void:
+	if t <= 2.0:
+		await Beall.takar(_fedo, be_)
+		return
 	var tw := create_tween()
 	tw.tween_property(_fedo, "color:a", 1.0 if be_ else 0.0, t)
 	await tw.finished

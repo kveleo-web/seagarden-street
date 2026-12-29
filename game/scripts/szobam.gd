@@ -90,6 +90,9 @@ func _ready() -> void:
 	_menet()
 
 func _sotet(be: bool, t := 1.0) -> void:
+	if t <= 2.0:
+		await Beall.takar(_fedo, be)
+		return
 	var tw := create_tween()
 	tw.tween_property(_fedo, "color:a", 1.0 if be else 0.0, t)
 	await tw.finished

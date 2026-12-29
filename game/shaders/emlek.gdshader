@@ -1,7 +1,7 @@
 shader_type canvas_item;
 // A jelenetek levegője (Virág, 2026-12-29: „váltakozóan álomszerű és nosztalgikus”). A rajz marad éles pixelart, csak a fénye és a széle változik.
 // nosztalgia: egy régi nyári fotó melege: a sötétje meleg barnába hajlik, az egyik sarokból lassan be-bejön a fény.
-// alom: néha megindul a kép széle, mintha víz alatt lenne, és hűvösebb lesz; Bluem körül minden a helyén marad.
+// alom: néha hűvösebb lesz a kép széle. Nem hullámzik (Virág, 2026-12-29: „ez a hullámos izé”).
 uniform sampler2D kep : hint_screen_texture, filter_nearest, repeat_disable;
 uniform float nosztalgia = 0.0;
 uniform float alom = 0.0;
@@ -10,8 +10,7 @@ uniform float ido = 0.0;
 void fragment() {
 	vec2 p = SCREEN_UV * vec2(480.0, 270.0);
 	float t = smoothstep(0.35, 1.15, length((p - kozep) / vec2(260.0, 170.0)));
-	vec2 e = vec2(sin(p.y * 0.026 + ido * 0.8) + 0.6 * sin(p.x * 0.017 - ido * 0.5), 0.7 * sin(p.x * 0.021 + ido * 0.65)) * 1.4 * t * alom;
-	vec3 c = texture(kep, clamp(SCREEN_UV + e / vec2(480.0, 270.0), vec2(0.001), vec2(0.999))).rgb;
+	vec3 c = texture(kep, SCREEN_UV).rgb;
 	float l = dot(c, vec3(0.3, 0.59, 0.11));
 	c = mix(c, mix(vec3(l), c, 0.86) * vec3(0.92, 0.98, 1.06) + vec3(0.008, 0.008, 0.022) * (1.0 - l), alom * (0.45 + 0.55 * t));
 	// a meleg a sötétekre és a középtónusokra ül, a világos nem ég ki

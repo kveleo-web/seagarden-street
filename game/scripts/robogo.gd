@@ -79,8 +79,8 @@ func _jarmu(nev: String, k: int) -> Node2D:
 	add_child(n)
 	return n
 
-func _sotetul(be: bool, t := 0.6) -> void:
-	await create_tween().tween_property(_fedo, "color:a", 1.0 if be else 0.0, t).finished
+func _sotetul(be: bool, _t := 0.6) -> void:
+	await Beall.takar(_fedo, be)
 
 # a kutya mindig egy lépéssel előbbre jár, a póráz a kezétől a nyakörvéig lóg
 const ALLAT := preload("res://art/haz/haz_allatok.png")
