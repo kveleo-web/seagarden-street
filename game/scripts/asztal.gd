@@ -363,13 +363,7 @@ func _felmeres() -> void:
 	await get_tree().create_timer(3.2, false).timeout
 	_kerdes = -1
 
-# Egy kolléga nagy dologként mutatja be az appját. Bluem egy délelőtt alatt megcsinálja ugyanazt, egymás mellé teszi a kettőt, és bezárja
-# (Virág, 2026-12-29: ilyet bárki csinálhat, Bluem is). Az idő múlását maga az app mutatja: mindkét ablak azt írja, hány perc van még ötig.
-var _kesz := -1.0      # hány darab van meg Bluem ablakából (0–5); -1: nincs nyitva
-var _hatra := 493.0
-var _gomb := false     # Bluem ablakában is ott a frissítés gomb
-var _iksz := false     # a saját ablaka bezárható
-var _siet := false     # gombnyomásra jön a következő darab
+# Egy kolléga nagy dologként mutatja be az appját, aztán Bluem gépén marad (Virág, 2026-12-29). Ami utána jön, az a játékosé: ketapp.gd.
 func _ketapp() -> void:
 	var v := figura("vevo_b", 452, TALP + 2)
 	v.z_index = 2
@@ -381,110 +375,10 @@ func _ketapp() -> void:
 	v.flip_h = true
 	_el(v, 430.0)
 	_ul.frame = 1
-	await var_(1.2)
-	var lap := Rajz.uj(ui, 18, _ketapp_rajz)
-	lap.modulate.a = 0.0
-	create_tween().tween_property(lap, "modulate:a", 1.0, 0.5)
-	bemenet = func(e: InputEvent):
-		if e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
-			_siet = true
-	await var_(2.6)      # először csak a kollégáé van nyitva
-	_kesz = 0.0
-	Beall.hang("kattan", -16.0, 1.1)
-	for i in 5:
-		await _kopog(1.7)
-		_kesz = i + 1.0
-		_hatra -= [22.0, 27.0, 31.0, 40.0, 36.0][i]
-		if i == 3:      # odateszi a frissítés gombot is; megáll a keze, a szám magától ketyeg tovább, és kitörli (Virág, 2026-12-29)
-			_gomb = true
-			Beall.hang("kattan", -20.0, 1.3)
-			await var_(1.3)
-			for k in 2:
-				_hatra -= 1.0
-				Beall.hang("koppan", -24.0, 1.8)
-				await var_(1.0)
-			_gomb = false
-		Beall.hang("kattan", -20.0, 1.3)
-	bemenet = Callable()
-	await var_(1.6)
-	# a sajátját a játékos zárja be; ha nem teszi, a két szám együtt ketyeg egyet, és mindkettő nyitva marad
-	var zar := {"b": false}
-	_iksz = true
-	bemenet = func(e: InputEvent):
-		if e.is_action_pressed("ok") or e.is_action_pressed("megse") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and Rect2(428, 30, 24, 20).has_point(e.position)):
-			zar.b = true
-	var meddig := 14.0
-	while not zar.b and meddig > 0.0:
-		await get_tree().process_frame
-		meddig -= get_process_delta_time()
-	bemenet = Callable()
-	_iksz = false
-	if zar.b:
-		Beall.hang("kattan", -14.0, 0.9)
-		_kesz = -1.0
-	else:
-		_hatra -= 1.0
-		Beall.hang("koppan", -24.0, 1.8)
-	await var_(2.0)
-	var tw := create_tween()
-	tw.tween_property(lap, "modulate:a", 0.0, 0.5)
-	await tw.finished
-	lap.queue_free()
+	await var_(0.8)
+	await Ketapp.fut(self)
 	_ul.frame = 0
 	await var_(0.8)
-
-func _kopog(mp: float) -> void:
-	_siet = false
-	var t := 0.0
-	var kov := 0.2
-	while t < mp and not _siet:
-		await get_tree().process_frame
-		t += get_process_delta_time()
-		if t > kov:
-			kov += randf_range(0.09, 0.2)
-			Beall.hang("betu", -17.0, randf_range(0.9, 1.15))
-
-func _ketapp_rajz(r: Rajz) -> void:
-	r.p(0, 0, 480, 270, Color("15131f"))
-	r.p(16, 14, 448, 206, Color("2b3a58"))
-	r.p(16, 208, 448, 12, Color("1c2438"))
-	r.p(20, 210, 14, 8, Color("c98a3c"))
-	r.p(38, 210, 14, 8, Color("3d5078"))
-	r.p(16, 220, 448, 5, Color("3a3546"))
-	r.p(16, 220, 448, 1, Color("57506a"))
-	r.p(16, 225, 448, 1, Color("0c0b12"))
-	_ablak(r, 34, 5.0, true)
-	if _kesz >= 0.0:
-		_ablak(r, 252, _kesz, false)
-		if _iksz:
-			Jelzo.pont(r, Vector2(439, 40), true, 1.0, _t, true)
-
-func _ablak(r: Rajz, x: float, db: float, ove: bool) -> void:
-	r.p(x + 3, 37, 194, 160, Color(0.05, 0.05, 0.1, 0.45))
-	r.p(x, 34, 194, 160, Color("e8e2d4"))
-	r.p(x, 34, 194, 12, Color("a8492e") if ove else Color("4a5a78"))
-	r.p(x + 184, 37, 6, 6, Color("e8e2d4"))
-	if ove:
-		Iras.rajzol(r, Beall.t("as_abl"), Vector2(x + 6, 36), Color("ffeed0"))
-	if db >= 1.0:      # a szám
-		var n := str(int(_hatra))
-		Iras.rajzol(r, n, Vector2(x + 97 - Iras.szeles(n, 4) / 2.0, 62), Color("2c2a3a"), 4)
-	if db >= 2.0:
-		var f := Beall.t("as_abl2")
-		Iras.rajzol(r, f, Vector2(x + 97 - Iras.szeles(f) / 2.0, 104), Color("6a6476"))
-	if db >= 3.0:      # mennyi telt el a napból
-		var u := (493.0 - _hatra) / 493.0
-		r.p(x + 22, 124, 150, 9, Color("c4bcae"))
-		r.p(x + 22, 124, 150.0 * u + 12.0, 9, Color("d07a3a"))
-		r.p(x + 22, 131, 150.0 * u + 12.0, 2, Color("a85a2c"))
-	if ove or _gomb:
-		r.p(x + 62, 144, 70, 17, Color("4a7a78"))
-		r.p(x + 62, 159, 70, 2, Color("335856"))
-		var g := Beall.t("as_abl3")
-		Iras.rajzol(r, g, Vector2(x + 97 - Iras.szeles(g) / 2.0, 147), Color("ffeed0"))
-	if ove:
-		r.p(x, 182, 194, 12, Color("d6cdbb"))
-		Iras.rajzol(r, Beall.t("as_abl4"), Vector2(x + 6, 184), Color("8a4a34"))
 
 func _estig() -> void:
 	await var_(0.8)

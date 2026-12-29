@@ -2,6 +2,18 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – A kétappos délelőtt, első játszható változat
+
+- **Szándék:** Bluem azért maradjon a gép előtt, mert élvezi. Ne feladat legyen, és ne következzen belőle sérülés.
+- **Megvalósítva (`ketapp.gd`):**
+  - Norbi appja használható: ötig, ebédig és ovizárásig számol, délután már a másnapi ebédig. A „Ne módosítsd!” kikerült.
+  - Bluem a céges segéddel csinál egyet, ha a játékos megnyitja az üres lapot. A számláló az első üzenetre kész. A további három üzenet egy esti utcát tesz mögé.
+  - A kép ideje húzható, minden ablakban külön állítható, mikor gyullad ki a villany. Minden ablaknak hangja van, az este lejátszható.
+  - Bármikor el lehet jönni, bezárni és újra megnyitni is. Közben megy az óra a tálcán.
+- **Futó játékban ellenőrizve (robot):** egérrel és billentyűvel végig, magyarul és angolul. Ha a játékos nem nyúl hozzá, 36 mp után megy tovább.
+- **Mellékesen:** a közelképek elnyelik a kattintást a tétlenségmérő elől, így kattintgatás közben is letelhet a 35 mp. Itt és a kantinban javítva, a többi közelképnél még nem.
+- **Mit értett meg belőle valaki, aki nem ismeri a játékot:** nem tudjuk, még senki nem próbálta.
+
 ## 2026-12-29 – Film, telefon, falat
 
 - **Mit (csak `lakas.gd` és `kantin.gd`):**
