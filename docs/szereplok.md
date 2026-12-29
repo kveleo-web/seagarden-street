@@ -61,7 +61,7 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 
 - **Papa:** Miklós (ElevenLabs `zqSgQYLgidMI4Wt9Eiri`). Művelt, cinikus, hétköznapi ember, nem színész.
 - **Nagyi:** még nincs kiválasztva. Kedves hangú nő, mélyítés nélkül, enyhén vidékies.
-- **Apu:** Tamás (ElevenLabs `6vbpfSP90eFGo979ywgW`; Virág, 2026-12-29). Kishitű kisvárosi tesitanár: halk, hétköznapi, bizonytalan, nem színész. Angol hangja még választásra vár.
+- **Apu:** Tamás (ElevenLabs `6vbpfSP90eFGo979ywgW`; Virág, 2026-12-29). Kishitű kisvárosi tesitanár: halk, hétköznapi, bizonytalan, nem színész. Angolul Chuck (`IXa3pM2v3YjF2UVeGPGR`; Virág, 2026-12-29).
 - **Anyu:** Vera. Mindannyian: `game/tools/anyu_hang.py` (az asztali mondatok `asztal_*`, felvételre várnak).
 
 ## Terrence anyukája (Virág, 2026-12-28)

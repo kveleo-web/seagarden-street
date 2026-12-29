@@ -9,7 +9,7 @@ from scipy.signal import butter, sosfilt
 F = 'tools/forras/csalad/'; R = 32000
 T = {k: (h, e) for k, h, e in re.findall(r'"(\w+)": \["((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\]', open('scripts/szovegek.gd').read())}
 HANG = {'hu': {'y': 'xjlfQQ3ynqiEyRpArrT8', 'a': '6vbpfSP90eFGo979ywgW', 'p': 'zqSgQYLgidMI4Wt9Eiri', 'n': 'GR7sEEuYK7zwbszBt9zK', 't': 'WNxHBFUm0NC5fojx98kr', 'l': 'FjP9B4mLkNfFrNuqoeIk', 'f': 'TumdjBNWanlT3ysvclWh', 'g': 'So1xYhVoPuU9ivXmy9r8'},
-        'en': {'y': 'MnUw1cSnpiLoLhpd3Hqp', 'a': '1SM7GgM6IMuvQlz2BwM3', 'p': 'pqHfZKP75CvOlQylNhV4', 'n': '5u41aNhyCU6hXOcjPPv0', 't': 'kdnRe2koJdOK4Ovxn2DI', 'l': 'gOkFV1JMCt0G0n9xmBwV', 'f': '9zLFHNGnMvMZLsvkq9sl', 'g': 'Hnpxw7UVU42zyEQIcdkL'}}
+        'en': {'y': 'MnUw1cSnpiLoLhpd3Hqp', 'a': 'IXa3pM2v3YjF2UVeGPGR', 'p': 'pqHfZKP75CvOlQylNhV4', 'n': '5u41aNhyCU6hXOcjPPv0', 't': 'kdnRe2koJdOK4Ovxn2DI', 'l': 'gOkFV1JMCt0G0n9xmBwV', 'f': '9zLFHNGnMvMZLsvkq9sl', 'g': 'Hnpxw7UVU42zyEQIcdkL'}}
 MAG = {'y': .92, 'a': 1, 'p': 1, 'n': 1, 't': 1, 'l': 1, 'f': 1, 'g': 1}      # f: a robogós fiú, g: a haverja, y: anyu, a: apu, p: papa, n: nagyi, t: Terrence anyukája, l: Pista az alattuk lévő teraszon
 KIEJT = {'lecsó': 'letcho', 'Lecsó': 'Letcho', 'Pista': 'Pishta'}      # az angol hangnak
 KI, HA, SO = '[calling to the next room] ', '[quietly] ', '[sighs] '
@@ -47,7 +47,7 @@ J = {
 }
 TEREM = {'utca': ([], 11000), 'telefon': ([], 3300), 'terasz': ([(5, .12), (8, .08)], 10500), 'lent': ([(12, .2), (23, .12)], 2600), 'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
 os.makedirs(F, exist_ok=True)
-munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and not (n.startswith('apu_') and ny == 'en')]      # apu angol hangja még nincs kiválasztva
+munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2]))]
 def kiejt(x): return re.sub('|'.join(KIEJT), lambda m: KIEJT[m[0]], x)
 def felvesz(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'
@@ -59,12 +59,14 @@ def felvesz(q):
     kr = v.headers.get('character-cost'); d = json.load(v); open(ki, 'wb').write(base64.b64decode(d['audio_base64']))
     json.dump([[s['dialogue_input_index'], s['start_time_seconds'], s['end_time_seconds']] for s in d['voice_segments']], open(ki + '.json', 'w'))
     return n, ny, 'kredit', kr
+ZAJ = 'afftdn=nr=24:nf=-34:tn=1,agate=threshold=0.022:ratio=4:range=0.04:attack=4:release=140'      # apu angol hangja mögött alapzaj van: vágás és keverés előtt kiszűrjük
+def zajos(ki): return 'apu_' in ki and ki.endswith('_en.mp3')
 def hatarok(ki, sz, betuk):
     """Hol ér véget egy mondat. A kapott időbélyegek fokozatosan lemaradnak a hangtól, ezért a vágás mindig valódi csendbe kerül:
     azt a csendsort választja, ahol a lemaradás egyenletes, a csend hosszú, és a mondatok hossza arányos a szövegükkel."""
     n = len(betuk)
     if n == 1: return [(0, 99)]
-    o = subprocess.run(['ffmpeg', '-i', ki, '-af', 'silencedetect=-38dB:0.1', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    o = subprocess.run(['ffmpeg', '-i', ki, '-af', (ZAJ + ',silencedetect=-38dB:0.1') if zajos(ki) else 'silencedetect=-38dB:0.1', '-f', 'null', '-'], capture_output=True, text=True).stderr
     m = re.search(r'Duration: 00:(\d+):([\d.]+)', o); L = int(m[1]) * 60 + float(m[2])
     K = [float(x) for x in re.findall(r'silence_start: (-?[\d.]+)', o)]; V = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', o)] + [L]
     cs = [(max(a, 0), b) for a, b in zip(K, V)]
@@ -88,18 +90,20 @@ def vag(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'; terem, sor = J[n]
     if not os.path.exists(ki): return n, ny, 'nincs felvétel'
     sz = json.load(open(ki + '.json')); h = hatarok(ki, sz, [len(re.sub(r'\W', '', T[x[1]][ny == 'en'])) for x in sor]); sz = [[i, a, b] for i, (a, b) in enumerate(h)]
-    def be(m): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', ki] + ([] if m == 1 else ['-af', f'rubberband=pitch={m}:formant=preserved:pitchq=quality']) + ['-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768
+    def be(m): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', ki] + ((['-af', ZAJ] if zajos(ki) else []) if m == 1 else ['-af', f'rubberband=pitch={m}:formant=preserved:pitchq=quality']) + ['-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768
     hang = {m: be(m) for m in {MAG[s[0]] if ny == 'hu' else 1 for s in sor}}; e0 = []
     ref = {}      # beszélőnként egy hangerő
     for i, s in enumerate(sor):
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; ref.setdefault(s[0], []).append(x[int(min(q[1] for q in sz if q[0] == i) * R):int(max(q[2] for q in sz if q[0] == i) * R)])
     ref = {k: np.sqrt(np.mean(np.concatenate(v)[abs(np.concatenate(v)) > .02] ** 2)) for k, v in ref.items()}
     for i, s in enumerate(sor):
-        if s[0] == 'a' and ny == 'hu' and not n.startswith('apu_'): continue
+        if s[0] == 'a' and not n.startswith('apu_'): continue
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; a, b = min(q[1] for q in sz if q[0] == i), max(q[2] for q in sz if q[0] == i)
         el = max([q[2] for q in sz if q[0] < i], default=0); ko = min([q[1] for q in sz if q[0] > i], default=len(x) / R)
         x = x[int(max((el + a) / 2, a - .12) * R):int(min((ko + b) / 2, b + .3) * R)].copy()
-        x = sosfilt(butter(2, [80, 13500], 'band', fs=R, output='sos'), x); x = np.tanh(x / ref[s[0]] * .17) 
+        x = sosfilt(butter(2, [80, 13500], 'band', fs=R, output='sos'), x); g = 1
+        if zajos(ki): g = np.clip(ref[s[0]] / np.sqrt(np.mean(x[abs(x) > .01] ** 2)), 1, 5) ** .7      # az elmotyogott sorai is hallatszanak
+        x = np.tanh(x * g / ref[s[0]] * .17)
         ir, hz = TEREM[terem]; y = np.concatenate([x, np.zeros(1200)])
         for ms, v in ir: d = int(ms * R / 1000); y[d:d + len(x)] += sosfilt(butter(1, 3800, fs=R, output='sos'), x) * v
         y = sosfilt(butter(1, hz, fs=R, output='sos'), y)

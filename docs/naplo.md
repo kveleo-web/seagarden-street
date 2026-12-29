@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Apu új angol hangja
+
+- **Mit:** Apu 14 angol mondata új hangon szól (Chuck, a négy minta közül a 4-es). Az ágyban mondott „Nézed még?” angolul eddig néma volt, most megszólal.
+- **Miért:** Virág választotta, hogy angolul se legyen színészkedő.
+- **Nyom:** `tools/csalad_hang.py` (az `apu_` csoportok angolul is), `hang/sz_*_en.ogg`. A hang mögötti alapzajt a script kiszűri, az elmotyogott sorokat följebb húzza.
+- **Ellenőrzés:** gépi leirattal minden mondat a szöveg szerint hangzik el.
+
 ## 2026-12-29 – Apu új magyar hangja
 
 - **Mit:** Apu mind a 20 magyar mondata új hangon szól (Tamás, a négy minta közül a 2-es).
