@@ -35,6 +35,12 @@ func _ready() -> void:
 	o.position.x = VARRAT
 	o.z_index = -10
 	add_child(o)
+	var zaszlok := Sprite2D.new()      # ugyanazok, mint reggel (ovi_kint.gd)
+	zaszlok.texture = load("res://art/fejezet1/szocreal_ovi_kint.png")
+	zaszlok.centered = false
+	zaszlok.position.x = VARRAT
+	zaszlok.z_index = -9
+	add_child(zaszlok)
 	add_child(Hatas.uj("zapor", [Rect2(0, 0, VARRAT + 480.0, 210)], 230, [Color(0.72, 0.78, 0.9, 0.2), Color(0.82, 0.86, 0.95, 0.13)]))
 	Rajz.uj(self, -5, _fenyek)
 	for q in [["or", LANGOS - 22.0, false], ["elado", LANGOS + 21.0, true]]:

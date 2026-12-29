@@ -182,8 +182,8 @@ func _indit() -> void:
 # Ami utána jön, a képeslapról folytatható; onnan ugyanaz a hétfő megy tovább, a kihagyott emlékekkel.
 # A gyerekkor és a mostani hétfő váltakozik, a ház nem jön egy tömbben (átrendezés a külső átnézések nyomán, 2026-12-29).
 # A negyvenes Bluem a gerinc (Virág, 2026-12-29): kisgyerek, hívás, két gép egymás után (tíz és negyvenkettő), aztán ugyanaz a ház háromszor, és az este.
-const SORREND := ["auto", "flida", "ovi", "seta", "hivas", "konyv1", "otthon", "gep", "delelott", "konyv2", "haza", "haz", "szobam", "haz41", "konyv3", "este",
-	"jelen", "bolt", "lift", "nemet", "ovi_kint", "hazszombat", "nyaralo", "level", "ora", "vendeg", "tabor", "szolo", "hazevek", "pc", "evek", "berlin", "vonat", "hazateres", "panel", "asztal", "utca", "lepcsohaz", "lakas", "kor"]
+const SORREND := ["auto", "flida", "ovi_kint", "ovi", "seta", "hivas", "konyv1", "otthon", "gep", "delelott", "konyv2", "haza", "haz", "szobam", "haz41", "konyv3", "este",
+	"jelen", "bolt", "lift", "nemet", "hazszombat", "nyaralo", "level", "ora", "vendeg", "tabor", "szolo", "hazevek", "pc", "evek", "berlin", "vonat", "hazateres", "panel", "asztal", "utca", "lepcsohaz", "lakas", "kor"]
 const DEMO_VEGE := "este"
 # Bluem hány éves a jelenet elején és a végén. Ami nincs itt, az a jelen (42). Ahol nagyot ugrik az idő, a haja mutatja (hajido.gd).
 const KORA := {"auto": [4, 4], "flida": [4, 4], "ovi_kint": [4, 4], "ovi": [4, 4], "otthon": [4, 4], "nyaralo": [5, 42], "haz": [5, 5], "hazszombat": [5, 5], "szobam": [12, 16], "hazevek": [16, 18], "level": [42, 17], "ora": [17, 17], "panel": [37, 42], "vendeg": [9, 9], "gep": [10, 10], "tabor": [11, 11],
@@ -353,7 +353,7 @@ func _kor() -> void:
 # Időfelirat a jelenet elején: a jelenben mindig ugyanaz a hétfő. Ahol nem tudni, mikor vagyunk, ott nincs (a tábornál szándékosan).
 # ahol Bluem még gyerek, vagy közelkép van: ott nem jön elő a robogós érzés
 const GYEREK := ["haz.gd", "nyaralo.gd", "puszta.gd", "vendeg.gd", "gep.gd", "tabor.gd", "szolo.gd", "kert.gd", "seta.gd", "haza.gd", "ovi.gd", "ovi_kint.gd", "otthon.gd", "flida.gd", "hatul.gd", "kor_lift.gd"]
-const MIKOR := {"berlin": "berlin", "kantin": "hetfo", "auto": "1988", "ovi": "masnap", "jelen": "hetfo", "nemet": "hetfo", "nyaralo": "nyar", "haz": "pentek", "level": "hetfo", "asztal": "hetfo", "delelott": "hetfo", "hivas": "hetfo", "lepcsohaz": "hetfo", "kor_lakas": "hetfo"}
+const MIKOR := {"berlin": "berlin", "kantin": "hetfo", "auto": "1988", "ovi_kint": "masnap", "jelen": "hetfo", "nemet": "hetfo", "nyaralo": "nyar", "haz": "pentek", "level": "hetfo", "asztal": "hetfo", "delelott": "hetfo", "hivas": "hetfo", "lepcsohaz": "hetfo", "kor_lakas": "hetfo"}
 var _mikor: Sprite2D
 func _idofelirat(n: Node) -> void:
 	var nev: String = n.get_script().resource_path.get_file().get_basename()

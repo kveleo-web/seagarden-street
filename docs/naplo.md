@@ -2,6 +2,20 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Séták az emlékek között, mozisabb snittek, a könyv, és hogy Bluem ügyes is lehet
+
+- **Szándék (Virág):** egyértelmű elalvás az autóban; az őrt meg lehessen kérdezni, és Bluem megtapasztalja, milyen ügyesnek lenni; az óvónő ne faggasson; az emlékeket séta kösse össze, ne vágás; mozisabb snittek.
+- **Megvalósítva:**
+  - Autó: az őr után Bluem szeme magától nehezedik el. Aki rajzol, ébren tartja, gombra rögtön lecsukódik.
+  - FLIDA: anyu kérdése után az őr megszólítható (a vitrinből a tükörképe is), és a tesztert egyedül is meg lehet találni. Mindkettő `Beall.ugyes`: az oviban, a konyhában, a boltban és este is számít.
+  - Ovi: az őr csak akkor kerül szóba, ha Bluem említi. Ha nem, a néni hozza szóba kint, másképp, ha Bluem reggel köszönt neki. Ezért az `ovi_kint` visszakerült a demóba, az ovi elé.
+  - `seta.gd`: az ovitól a körútig egy séta, Bluem egy oszlop mögött kamasz, egy plakát mögött felnőtt lesz. `haza.gd`: ugyanez visszafelé, egy elhúzó busz mögött lesz újra kislány, és a családi ház ablakaiban már a két tévé villog.
+  - Kantin: Bleibe-reklám nyitósnittben és a mennyezeti kijelzőn (`reklam.gd`), több tányércsörgés, közelebbi Apgar-beszélgetés, hátizsák a szék mellett.
+  - Könyv (`konyv.gd`): három dupla oldal, pecsét, két ismeretlen levelezése a margón, és egy húszas évekbeli váró hangja (`tools/varo.py`).
+  - Szerkeszthető kétnyelvű szövegkönyv artifactként (`tools/parbeszed_lap.py`).
+- **Futó játékban ellenőrizve (robot):** FLIDA őrrel és egyedül; ovi mindkét ága, a néni köszönéssel és anélkül; a két séta; a kantin végig; a demó szakaszai a képeslapig. Az utcai pár és a néni mondatai még hang nélkül vannak.
+- **Mit értett meg egy kívülálló:** nem tudjuk, még senki nem játszotta.
+
 ## 2026-12-29 – Új demósorrend, és Dorka üres ágya a régi szobában
 
 - **Szándék:** a negyvenes Bluem legyen a gerinc, és a játék ne legyen feladatsor. A sorrendet Virág hagyta jóvá.

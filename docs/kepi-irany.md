@@ -193,3 +193,8 @@ Virág a mostani figurák két idegen átdolgozását küldte el. **Átvenni sem
 - **Kevés szín elég:** a színesebb hatás figuránként 24–29 színből kijön; a több mint száz szín szemcsés.
 
 **Ami nem a mienk:** nagy, gömbölyű fej; kiugró, egy képpontos orr és piros száj (a kis figuráknak nincs arca); egyforma, párnás váll és külön csőként lógó kar; minden alakon ugyanaz a tartás; rövid haj Bluemen; a rózsaszín nadrág bőrszínűnek látszó hátsó lába.
+
+## Snittek és séták (Virág, 2026-12-29)
+
+- **Mozisabb snitt:** a kocsi közelképei és a poszterfiú a minta. 160×90 képpont háromszorosan, nagy lapos foltok, kevés tónus, 2–6 mp, utána vissza a játékba. Mindig olyat mutat, ami a jelenetben ott van.
+- **Emlékek összekötése:** Bluem sétál, és valami eltakarja (oszlop, plakát, busz). Mire előjön, más korú, és más helyen jár. Nincs áttűnés, a két hely egymás mellett áll egy világban. Az oszlop oda- és visszafelé ugyanaz.

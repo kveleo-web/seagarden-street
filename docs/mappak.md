@@ -122,3 +122,5 @@
 - `game/tools/flida_polc.py`: a FLIDA polcainak átfestése. Egyszer fut, az eredeti képekből.
 - `game/tools/cimre_robot.gd`: minden állomásról visszalép a címképre a szünetmenüből (`-- uj flida ovi …`). Kiüríti a mentést, ezért külön felhasználói mappával kell futtatni (`XDG_DATA_HOME`).
 - A webes export csomagja két darab: `data1.pck.wasm` és `data2.pck.wasm`.
+
+**Séták, snittek, könyv (2026-12-29):** `game/scripts/seta.gd`, `haza.gd` (sétával összekötött helyek), `snitt.gd` (közeli snittek, 160×90 háromszorosan; rajz: `tools/snittek.py`), `reklam.gd` (Bleibe-reklám; betűk: `tools/cegres.py`), `konyv.gd` (a könyv; lapok: `tools/konyv.py`, hang: `tools/varo.py`), `hatizsak.gd`. Az utcai árnyak: `tools/arnyparos.py`. Hangok: `tools/tanyer.py`, `tools/busz_hang.py`. A szövegkönyv-lap: `tools/parbeszed_lap/`, adatai: `tools/parbeszed_lap.py`.

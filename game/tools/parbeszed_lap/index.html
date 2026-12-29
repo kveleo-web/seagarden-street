@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<title>Sea Garden – párbeszédek</title>
+<meta name="claude:search" content="Szerkeszthető, kétnyelvű szövegkönyv a Sea Garden játékhoz: jelenetenként egymás mellett a magyar és az angol mondat. Bármelyik sor átírható, a változás magától mentődik, az eredeti visszatehető. Kereshető, és szűrhető az átírt sorokra. Forgatókönyv, dialóguslista, fordítási tábla.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15131f);--ink:light-dark(#1b1826,#ece6dc);--halk:light-dark(#625d70,#a49db2);--vonal:light-dark(#d9d5e0,#38334a);--sav:light-dark(#efedf4,#211d30);--piros:light-dark(#b3203a,#ff7f86);--ceg:#2a2240}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--ceg);color:#f4ecdc}
+header img{display:block;width:100%;height:clamp(120px,22vw,230px);object-fit:cover;object-position:44% 100%;image-rendering:pixelated}
+header div,main,.sav>div{max-width:1240px;margin:auto;padding-inline:16px}
+h1{font:600 clamp(32px,5vw,46px)/1.05 "IBM Plex Sans Condensed",sans-serif;margin:0;padding-top:18px}
+header p{margin:6px 0 0;padding-bottom:18px;max-width:64ch;color:#d5cbe0}
+.sav{position:sticky;top:0;z-index:3;background:var(--sav);border-bottom:1px solid var(--vonal)}
+.sav>div{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px;align-items:center}
+select,input[type=search],button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--vonal);border-radius:4px;min-height:44px;padding:0 12px}
+select{flex:2 1 220px;font-weight:600}input[type=search]{flex:2 1 180px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--piros);border-color:var(--piros);color:var(--bg)}
+:focus-visible{outline:2px solid var(--piros);outline-offset:1px}
+#all{flex:1 0 100%;font-size:14px;color:var(--halk);margin:0}
+h2{font:600 30px/1.1 "IBM Plex Sans Condensed",sans-serif;margin:28px 0 2px}
+h2 small{font:400 16px "IBM Plex Sans",sans-serif;color:var(--halk);margin-left:6px}
+h3{font-size:18px;margin:34px 0 0}h3+p{margin:2px 0 8px;color:var(--halk);font-size:14px}
+.sor{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--vonal);align-items:start}
+.sor>b{font-size:14px;padding-top:9px;font-weight:600;overflow-wrap:anywhere}
+.sor>b i{display:block;font:400 13px/1.3 "IBM Plex Sans",sans-serif;color:var(--halk)}
+textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:4px;padding:7px 9px;resize:none;overflow:hidden;display:block;min-height:40px}
+textarea:hover{border-color:var(--vonal)}textarea:focus{background:var(--sav)}
+.atirt{color:var(--piros)}
+.regi{font-size:14px;color:var(--halk);margin:0;padding:0 10px 4px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.regi s{overflow-wrap:anywhere}.regi button{min-height:32px;font-size:14px;padding:0 9px}
+main{padding-bottom:70px}
+@media(max-width:700px){.sor{grid-template-columns:1fr}.sor>b{padding:0 10px}.sor>b i{display:inline;margin-left:8px}.sor>div+div textarea{color:var(--halk)}.sor>div+div textarea.atirt{color:var(--piros)}.sav{position:static}html{scroll-padding-top:0}}
+</style></head><body>
+<header><img src="fej.png" alt="Esti körút a játékból"><div><h1>Párbeszédek</h1><p>Bal oldalt magyarul, jobb oldalt angolul. Írj bele bármelyikbe, magától elmenti. Az átírt sor piros, alatta ott marad az eredeti.</p></div></header>
+<div class="sav"><div>
+<select id="jelenet" aria-label="Jelenet"></select>
+<input id="keres" type="search" placeholder="Keresés minden jelenetben" aria-label="Keresés">
+<button id="csak" aria-pressed="false">Csak az átírtak</button>
+<button id="masol">Átírtak másolása</button>
+<p id="all" role="status">Betöltés…</p></div></div>
+<main id="lap"></main>
+<script>{
+const $=i=>document.getElementById(i),NY=['hu','en'],LS='sg-parbeszed-piszkozat';
+const uj=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e};
+let J=[],sorok={},atir={},db=null,csak=false,all=$('all'),sorban={},var_={},kesz=false;
+let pisz={};try{pisz=JSON.parse(localStorage.getItem(LS)||'{}')}catch{}
+const szol=s=>all.textContent=s;
+const hany=()=>Object.keys(atir).length;
+const allapot=()=>szol((hany()?hany()+' sor átírva. ':'Még nincs átírt sor. ')+(db?'Minden mentve.':'A mentés itt most nem érhető el, a szöveg csak ebben a böngészőben marad meg.'));
+const ert=(k,n)=>atir[k]?.[n]??sorok[k][n];
+const nyul=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const piszkozat=()=>{try{localStorage.setItem(LS,JSON.stringify(pisz))}catch{}};
+
+async function ment(k){                      // soronként egyszerre egy írás
+  if(!db){return}
+  if(sorban[k]){sorban[k]=2;return}
+  sorban[k]=1;szol('Mentés…');
+  try{do{sorban[k]=1;const a=atir[k],d=db.doc('atiras/'+k);
+    if(a)await d.set({hu:a.hu??sorok[k].hu,en:a.en??sorok[k].en,alap_hu:sorok[k].hu,alap_en:sorok[k].en});else await d.delete();
+  }while(sorban[k]===2);delete pisz[k];piszkozat();allapot()}
+  catch(e){szol('Ezt nem sikerült elmenteni. Ebben a böngészőben megmaradt, a következő átírásnál újra megpróbálja.')}
+  sorban[k]=0}
+
+function valt(k,n,v){
+  const a={...atir[k]};if(v===sorok[k][n])delete a[n];else a[n]=v;
+  if(Object.keys(a).length)atir[k]=a;else delete atir[k];
+  pisz[k]=atir[k]??null;piszkozat();clearTimeout(var_[k]);var_[k]=setTimeout(()=>ment(k),700)}
+
+function cella(k,n){
+  const t=uj('textarea',{id:k+'-'+n,rows:1,value:ert(k,n),spellcheck:true,lang:n});
+  t.setAttribute('aria-label',(sorok[k].ki||k)+(n=='hu'?', magyar':', angol'));
+  const regi=uj('p',{className:'regi',hidden:true}),d=uj('div',{},t,regi);
+  const jelol=()=>{const m=atir[k]?.[n]!=null;t.classList.toggle('atirt',m);regi.hidden=!m;
+    if(m&&!regi.firstChild)regi.append(uj('s',{textContent:sorok[k][n]||'(üres)'}),uj('button',{textContent:'Vissza',onclick(){t.value=sorok[k][n];valt(k,n,t.value);jelol();nyul(t);t.focus()}}))};
+  t.addEventListener('input',()=>{valt(k,n,t.value);jelol();nyul(t)});
+  t.addEventListener('blur',()=>{if(pisz[k]!==undefined){clearTimeout(var_[k]);ment(k)}});
+  t._friss=()=>{if(document.activeElement!==t&&pisz[k]===undefined){t.value=ert(k,n);jelol();nyul(t)}};
+  jelol();return d}
+const egysor=k=>uj('div',{className:'sor'},uj('b',{textContent:sorok[k].ki},uj('i',{textContent:k})),cella(k,'hu'),cella(k,'en'));
+
+function rajz(){
+  const q=$('keres').value.trim().toLocaleLowerCase('hu'),lap=$('lap'),mind=q||csak;let db_=0;
+  const jo=k=>(!csak||atir[k])&&(!q||(k+' '+sorok[k].ki+' '+ert(k,'hu')+' '+ert(k,'en')).toLocaleLowerCase('hu').includes(q));
+  lap.replaceChildren();
+  for(const j of J){
+    if(!mind&&j.nev!==$('jelenet').value)continue;
+    const a=j.sorok.filter(jo),h=(j.hallott||[]).map(x=>({cim:x.cim,sorok:x.sorok.filter(jo)})).filter(x=>x.sorok.length);
+    if(!a.length&&!h.length)continue;
+    if(db_>300)break;
+    lap.append(uj('h2',{textContent:j.nev},uj('small',{textContent:j.mikor})),...a.map(k=>(db_++,egysor(k))));
+    for(const x of h)lap.append(uj('h3',{textContent:x.cim}),uj('p',{textContent:'Ezt csak hallani. Ha átírod, új hangfelvétel kell hozzá.'}),...x.sorok.map(k=>(db_++,egysor(k))));
+  }
+  if(!db_)lap.append(uj('p',{textContent:csak?'Itt gyűlnek majd az átírt sorok.':'Erre nincs találat.'}));
+  lap.querySelectorAll('textarea').forEach(nyul)}
+
+$('jelenet').onchange=()=>{$('keres').value='';csak=false;$('csak').ariaPressed='false';rajz();try{localStorage.setItem('sg-parbeszed-hol',$('jelenet').value)}catch{}};
+let kt;$('keres').oninput=()=>{clearTimeout(kt);kt=setTimeout(rajz,250)};
+$('csak').onclick=()=>{csak=!csak;$('csak').ariaPressed=String(csak);rajz()};
+$('masol').onclick=async()=>{
+  const s=Object.keys(atir).filter(k=>sorok[k]).map(k=>k+NY.filter(n=>atir[k][n]!=null).map(n=>'\n  '+n+': '+sorok[k][n]+'\n   → '+atir[k][n]).join('')).join('\n\n');
+  if(!s)return szol('Nincs még mit másolni.');
+  try{await navigator.clipboard.writeText(s);szol(hany()+' átírt sor a vágólapon.')}catch{szol('A böngésző nem engedte a másolást.')}};
+let sz=innerWidth;addEventListener('resize',()=>{if(innerWidth!==sz){sz=innerWidth;document.querySelectorAll('textarea').forEach(nyul)}});
+
+async function indul(){
+  try{J=await(await fetch('sorok.json')).json()}catch{return szol('A szöveget nem sikerült betölteni. Frissítsd az oldalt!')}
+  const fel=r=>(sorok[r[0]]={ki:r[1],hu:r[2],en:r[3]},r[0]);
+  for(const j of J){j.sorok=j.sorok.map(fel);for(const h of j.hallott||[])h.sorok=h.sorok.map(fel);$('jelenet').append(uj('option',{value:j.nev,textContent:j.nev+' ('+j.mikor+')'}))}
+  try{const h=localStorage.getItem('sg-parbeszed-hol');if(J.some(j=>j.nev===h))$('jelenet').value=h}catch{}
+  for(const k in pisz)if(sorok[k]&&pisz[k])atir[k]=pisz[k];
+  rajz();szol('A korábbi átírások betöltése…');
+  const ido=setTimeout(()=>{if(!kesz)allapot()},10000);
+  db=await(window.claude?.use?.('db')??null);
+  if(!db){clearTimeout(ido);return allapot()}
+  db.collection('atiras').onSnapshot(s=>{
+    const uja={};for(const d of s.docs){const v=d.data();if(!sorok[d.id])continue;const a={};for(const n of NY)if(typeof v[n]=='string'&&v[n]!==sorok[d.id][n]&&v[n]!==v['alap_'+n])a[n]=v[n];if(Object.keys(a).length)uja[d.id]=a}
+    for(const k in pisz){if(!sorok[k])continue;if(pisz[k])uja[k]=pisz[k];else delete uja[k]}
+    atir=uja;clearTimeout(ido);
+    if(!kesz){kesz=true;for(const k in pisz)if(sorok[k])ment(k);if(csak)rajz()}
+    document.querySelectorAll('textarea').forEach(t=>t._friss?.());if(!Object.values(sorban).some(Boolean))allapot()
+  },()=>{clearTimeout(ido);szol('A korábbi átírásokat nem sikerült betölteni. Amit most írsz, ebben a böngészőben megmarad.')})}
+indul()}
+</script></body></html>
