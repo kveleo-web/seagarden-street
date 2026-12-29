@@ -861,7 +861,7 @@ const T := {
 	"as_abl": ["ÖtigPro 4.2", "UntilFive Pro 4.2"],
 	"as_abl2": ["perc van még ötig", "minutes until five"],
 	"as_abl3": ["Frissítés", "Refresh"],
-	"as_abl4": ["Készítette: B. Ne módosítsd!", "Made by B. Do not edit!"],
+	"as_abl4": ["Készítette: Norbi. Ne módosítsd!", "Made by Norbi. Do not edit!"],
 	"as_kosz": ["Köszönjük! Az új kolléga válaszát rögzítettük.", "Thank you! The new colleague's answer has been recorded."],
 	"asztal": ["Hétfő: az asztal", "Monday: the desk"],
 	"tf_anyu": ["Anyu", "Mom"],
