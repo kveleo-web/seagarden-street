@@ -39,6 +39,7 @@ J = {
  'robogos_haz': ('haz', [('y', 'rb_i1', '[calling to the next room, excited] '), ('y', 'rb_a1', '[eager] '), ('y', 'rb_a2', '[delighted] '), ('y', 'rb_a3', '[knowingly] '), ('a', 'rb_p1', '[dry] '), ('y', 'rb_a4', '[warm] '), ('y', 'rb_a5', '[cheerful] ')]),
  'robogos_kapu': ('utca', [('y', 'rb_a7', '[eager] '), ('y', 'rb_a8', '[reassuring] ')]),
  # apu újra, magában (Virág, 2026-12-29: ne színészkedjen; kishitű kisvárosi tesitanár). A többi csoportban a régi hangja van, onnan már nem vágjuk.
+ 'baba_en': ('haz', [('y', 'haz_b2_d', HA), ('y', 'haz_b4', '[softly, tired] '), ('y', 'haz_b6', HA), ('n', 'haz_b3')]),      # csak angolul: a haz_baba magyarul már megvan
  'apu_haz': ('haz', [('a', 'haz_be1', '[quietly, tired] '), ('a', 'haz_s2', '[mumbling, matter-of-fact] '), ('a', 'haz_k2'), ('a', 'haz_k4', HA), ('a', 'haz_h1', '[mumbling] '), ('a', 'haz_b5', '[hesitant, quietly] '), ('a', 'rb_p1', '[unsure] ')]),
  'apu_tev': ('haz', [('a', 'haz_f1', '[quietly, to himself] '), ('a', 'haz_f3', '[mumbling, content] '), ('a', 'haz_hiv2', KI), ('a', 'haz_hiv4', KI)]),
  'apu_rud': ('haz', [('a', 'haz_fent1', KI), ('a', 'haz_lent2', KI), ('a', 'haz_jaj', SO)]),
@@ -47,7 +48,7 @@ J = {
 }
 TEREM = {'utca': ([], 11000), 'telefon': ([], 3300), 'terasz': ([(5, .12), (8, .08)], 10500), 'lent': ([(12, .2), (23, .12)], 2600), 'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
 os.makedirs(F, exist_ok=True)
-munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2]))]
+munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) != ('baba_en', 'hu')]
 def kiejt(x): return re.sub('|'.join(KIEJT), lambda m: KIEJT[m[0]], x)
 def felvesz(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'

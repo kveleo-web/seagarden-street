@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Négy hiányzó angol mondat a házban
+
+- **Mit:** Anyu három és nagyi egy mondata (`haz_b2_d`, `haz_b4`, `haz_b6`, `haz_b3`) angolul is megszólal, a meglévő hangjukon.
+- **Miért:** angolul némák voltak; Virág kérte a pótlásukat.
+- **Nyom:** `tools/csalad_hang.py` (`baba_en`), `hang/sz_haz_b*_en.ogg`.
+- **Ellenőrzés:** gépi leirattal szó szerint a szöveg, a hangerejük a magyaréhoz igazodik.
+
 ## 2026-12-29 – Apu új angol hangja
 
 - **Mit:** Apu 14 angol mondata új hangon szól (Chuck, a négy minta közül a 4-es). A „Nézed még?” angolul eddig néma volt, most megszólal.
