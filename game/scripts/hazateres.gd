@@ -101,7 +101,9 @@ func _mit(d: Dictionary) -> String:
 	return "vissza" if _kezben and d.get("mit", "") == "doboz" else super._mit(d)
 
 func _fodolog(d: Dictionary) -> bool:
-	return d.get("mit", "") in ["ul", "kapu"] or (_gombert and d.get("mit", "") == "doboz")
+	if _gombert:
+		return d.get("mit", "") in ["doboz", "mutat"]
+	return d.get("mit", "") == ("kapu" if _volt.get("kesz", false) else "ul")
 
 # látogatásról látogatásra messzebb áll a kanapétól, annál inkább, mennyi mindent hagyott rá másokra; szóba nem hozza senki
 func _samlix() -> float:

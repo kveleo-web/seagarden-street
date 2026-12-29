@@ -49,7 +49,7 @@ func _draw() -> void:
 			var kp := j.kepernyo(ter.get_center() if ter.has_area() else h.jel)
 			aura(self, Rect2(kp - ter.size * z / 2.0, ter.size * z), rajta, a, _t)
 			var hol := j.kepernyo(h.jel).round()
-			if h.fo and _all > 5.0 and (hol.x < 4.0 or hol.x > 476.0):
+			if h.fo and _all > 2.5 and (hol.x < 4.0 or hol.x > 476.0):
 				szele[0 if hol.x < 4.0 else 1] = true
 			var rala := _rajta_all(hol)      # Bluem arcára, hajára, kezére nem kerül jel; ott a tárgy fénye elég
 			var m := latszik(rajta, h.fo, _all)
@@ -60,14 +60,29 @@ func _draw() -> void:
 			if h.has("mit") and (is_same(h, alatta) if Beall.eger else is_same(h, itt)):
 				cimke(self, hol - Vector2(0, 22 if h.fo else 12), h.mit.call() if h.mit is Callable else h.mit)
 	for i in 2:
+		if szele[i] and j.kamera:      # merre tovább: apró fények futnak előtte a járdán
+			var ut := []
+			for k in 9:
+				ut.append(j.kepernyo(j.jatekos.position + Vector2((18.0 + k * 12.0) * (-1.0 if i == 0 else 1.0), 2.0)))
+			futofeny(self, ut, _t, minf(1.0, _all - 2.5) * _a)
 		if szele[i]:
 			var x := (6.0 if i == 0 else 473.0) + roundf(sin(_t * 2.6) * 1.4) * (-1.0 if i == 0 else 1.0)
-			var c := Color("ffd27a", minf(1.0, (_all - 5.0) * 0.8) * 0.9 * _a)
+			var c := Color("ffd27a", minf(1.0, (_all - 2.5) * 0.8) * 0.9 * _a)
 			for k in 4:
 				for e in [-1, 1]:
 					var p := Vector2(x + (k if i == 0 else -k), 150 + e * k)
 					draw_rect(Rect2(p + Vector2(0, 1), Vector2(2, 1)), Color(0.04, 0.05, 0.12, c.a * 0.7))
 					draw_rect(Rect2(p, Vector2(2, 1)), c)
+
+# egymás után fölvillanó apró fények egy útvonalon: az irányt a futásuk mutatja
+static func futofeny(n: CanvasItem, ut: Array, t: float, a := 1.0) -> void:
+	for i in ut.size():
+		var u := fposmod(t * 0.75 - i * 0.11, 1.0)
+		var e := a * (1.0 - 0.55 * i / 9.0) * (0.22 + 0.78 * pow(maxf(0.0, 1.0 - u * 1.7), 1.5))
+		var p: Vector2 = ut[i].round()
+		n.draw_rect(Rect2(p + Vector2(-1, 1), Vector2(4, 1)), Color(0.04, 0.05, 0.12, 0.5 * e))
+		n.draw_rect(Rect2(p, Vector2(2, 1)), Color("ffd27a", e))
+		n.draw_rect(Rect2(p + Vector2(-1, 0), Vector2(4, 1)), Color("ffd27a", e * 0.35))
 
 # lefelé mutató meleg nyíl afölött, ami továbbvisz
 static func nyil(n: CanvasItem, p: Vector2, t: float, a := 1.0) -> void:

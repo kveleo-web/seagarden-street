@@ -415,18 +415,33 @@ func _unhandled_input(e: InputEvent) -> void:
 
 # Mióta nem csinált semmit. Aki elakad, annál is továbbmegy az idő; kiírás nincs róla (Virág, 2026-12-28).
 var _tetlen := 0.0
-func magatol() -> bool:      # a későbbi éveknek saját órájuk van; egy odaküldött gombnyomás csak újraindítaná
-	return true if _resz == 3 else super.magatol()
+func magatol() -> bool:      # aki elakad: Bluem magától elindul ahhoz, ami továbbvisz (a kép bezárul, ha épp egy nyitva maradt)
+	if _papakep:
+		_allj_fel.emit()
+		return true
+	if _szabad and _bl != null and not _ul and not _fog and not _beszel:
+		if _celpontja < 0.0:
+			for d in _dolgok:
+				if _el(d) and _fodolog(d):
+					_celdolog = d
+					_celpontja = d.s
+					break
+		return true      # ha nincs hová, az este magától ér véget; egy odaküldött gomb csak visszaültetné
+	return super.magatol()
 
 func _elakadt(mp := 28.0) -> bool:
-	if _ul or _fog or _beszel or not _szabad or _papakep:
+	# csak a valódi tétlenség számít: aki megy, vagy épp nyomott valamit, attól nem veszik el az irányítást (Virág, 2026-12-29: „befagy”)
+	if _ul or _fog or _beszel or not _szabad or _papakep or _megy_e() or Beall.tetlen < 0.3:
 		_tetlen = 0.0
 	else:
-		_tetlen += get_process_delta_time() * (0.35 if Beall.tetlen < 4.0 else 1.0)      # aki sétál és nézelődik, annak több ideje van
+		_tetlen += get_process_delta_time()
 	if _tetlen > mp:
 		_tetlen = 0.0
 		return true
 	return false
+
+func _megy_e() -> bool:
+	return _seb_ != 0.0 or _celpontja >= 0.0
 
 func _csinal(d: Dictionary) -> void:
 	_tetlen = 0.0
@@ -930,6 +945,16 @@ func _pont_rajz(r: Rajz) -> void:
 	if not _szabad or _fog or _ul or _bl == null:
 		return
 	var eg := vilag(get_viewport().get_mouse_position())
+	if Beall.tetlen > 3.0 and not _megy_e():      # merre tovább: apró fények indulnak el előtte a padlón, a lépcsőn is
+		for d in _dolgok:
+			if _el(d) and _fodolog(d) and absf(d.s - _s) > 40.0:
+				var ut := []
+				for i in 9:
+					var q := _s + signf(d.s - _s) * (16.0 + i * 11.0)
+					if absf(q - _s) < absf(d.s - _s):
+						ut.append(kepernyo(_hol(q)[0] - Vector2(0, 2)))
+				Jelzo.futofeny(r, ut, _t, minf(1.0, Beall.tetlen - 3.0))
+				break
 	for d in _dolgok:
 		if not _el(d):
 			continue
@@ -971,7 +996,7 @@ func _mit(d: Dictionary) -> String:
 # mi viszi tovább az estét
 func _fodolog(d: Dictionary) -> bool:
 	match _resz:
-		1: return d.fn == _rud if not _forgatta else d.fn.get_method() == "_samli"
+		1: return d.fn == _rud if not _forgatta else _ult == 0 and d.fn.get_method() == "_samli"
 		2: return d.fn.get_method() == "_samli" and int(d.s > _itt(0, 470.0)) == (1 if _ult % 2 == 0 else 0)
 		3: return d.fn == _agynal if _kor < 2 else _mit(d) == "borond"
 	return false
@@ -1271,16 +1296,22 @@ func _pentek() -> void:
 	var ott := 0.0
 	while true:      # aki egyszer leült és felállt, annak lassan vége az estének
 		await get_tree().process_frame
-		if _elakadt(20.0):
+		if _elakadt(60.0):
 			break
-		if _ult > 0 and not _ul and not _fog:
+		if _ul or _fog:
+			ott = 0.0
+		elif _forgatta and _ult > 0:      # amíg nem járt fent az antennánál, addig nincs vége: ezért jött föl
 			ott += get_process_delta_time()
-			if ott > 5.0:
+			if (ott > 9.0 and not _megy_e()) or ott > 45.0:
 				break
+	await _szolal("anyu", "haz_fogmosas", 1.3)      # közben még mehet: nem áll meg a lépcső közepén
 	_szabad = false
+	if _fog:
+		_enged()
+	if _ul:
+		_allj_fel.emit()
 	allj(_bl)
 	sugo("")
-	await _szolal("anyu", "haz_fogmosas", 1.3)
 	create_tween().tween_property(self, "_szint", Vector3(0.3, 0.3, 0.0), 1.2)
 
 func _hetvege() -> void:
@@ -1322,7 +1353,9 @@ func _hetvege() -> void:
 				_szolal("nagy", "haz_hiv3", 1.5)
 			else:
 				_szolal("apu_", "haz_hiv4", 1.5)
-		if ott > 34.0 or _felelt >= 2 or (_szok.zseb.is_empty() and ((_ult >= 2 and ott > 8.0) or ott > 20.0)):      # két felelet elég; a harmadik már ugyanaz
+		if _megy_e() and ott < 70.0:
+			continue
+		if ott > 45.0 or _felelt >= 2 or (_szok.zseb.is_empty() and ((_ult >= 2 and ott > 8.0) or ott > 20.0)):      # két felelet elég; a harmadik már ugyanaz
 			break
 	_szavas(false)
 	_szabad = false
@@ -1485,24 +1518,25 @@ func _kesobb() -> void:
 		if kor == 2:
 			_borond = Vector2(104, 257)
 			_dolog(0, 104, Rect2(92, 240, 24, 18), func(): kesz.b = true)
+			_dolgok[-1]["mit"] = "borond"      # a szomszéd szintekről is ez a cél
 		await _sotet(false, 1.2)
 		_szabad = true
 		sugo("sug_haz")
 		if kor == 0:
 			await _szolal("anyu", "haz_b1", 1.5)
-			while not _ul and not _elakadt(14.0):
+			while _ulo == null and not _elakadt(24.0):      # _ulo: az ágyon ül; papa képénél is „ül”, az nem számít
 				await get_tree().process_frame
 			await get_tree().create_timer(2.4, false).timeout
 		elif kor == 1:
-			while _lerakott < 2 and not _elakadt(14.0):
+			while _lerakott < 2 and not _elakadt(24.0):
 				await get_tree().process_frame
 			await _szolal("anyu", "haz_b2", 1.7)
 			_nezed()
 			var t := 0.0
-			while t < 7.0 and not _ul:
+			while (t < 9.0 or _megy_e()) and _ulo == null and t < 40.0:
 				t += get_process_delta_time()
 				await get_tree().process_frame
-			if _ul:
+			if _ulo:
 				await get_tree().create_timer(2.4, false).timeout
 		else:
 			_marad()
@@ -1512,7 +1546,8 @@ func _kesobb() -> void:
 					Beall.hang("motor", -15.0, 1.25)
 					_celdolog = _dolgok[-1]
 					_celpontja = _celdolog.s
-					_tetlen = 20.0
+		while _papakep or (_ul and _ulo == null):      # a nyitott képpel nem megyünk tovább: ott ragadna a képernyőn
+			await get_tree().process_frame
 		if kor < 2:
 			_szabad = false
 			sugo("")
