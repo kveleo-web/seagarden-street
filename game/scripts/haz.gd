@@ -923,7 +923,9 @@ func _pont_rajz(r: Rajz) -> void:
 		if (t < 16.0 and is_same(d, _legkozelebb())) if not Beall.eger else d.r.has_point(eg):
 			Jelzo.cimke(r, Vector2(q.x, q.y - (22.0 if fo else 12.0)), _mit(d))
 		Jelzo.aura(r, Rect2(kepernyo(c) - d.r.size * z / 2.0, d.r.size * z), rajta, 1.0 if rajta or t < 90.0 else 0.6, _t)
-		Jelzo.pont(r, q, rajta, 1.0 if fo or rajta or t < 90.0 else 0.45, _t, fo)
+		var m := Jelzo.latszik(rajta, fo, Beall.tetlen)
+		if m > 0.0:
+			Jelzo.pont(r, q, rajta, m, _t, fo)
 
 func _legkozelebb() -> Dictionary:
 	var jo := {}
@@ -1045,8 +1047,14 @@ func _csond(t: float) -> void:      # egy pillanatra mindenki elhallgat
 	create_tween().tween_property(self, "_fal", -16.0, 0.3)
 	await get_tree().create_timer(t, false).timeout
 
+var _kerdezte := {}
 func _felel(ki: String, k: String) -> void:
 	var fent := ki in ["anyu", "apu"]
+	if _kerdezte.has(ki + k):      # ugyanazt másodszor: rá se néz
+		await _csond(1.0)
+		create_tween().tween_property(self, "_fal", 0.0, 0.8)
+		return
+	_kerdezte[ki + k] = true
 	match k:
 		"karl":
 			if ki == "papa":      # nem felel, hanem játszik
@@ -1448,11 +1456,11 @@ func _kesobb() -> void:
 		sugo("sug_haz")
 		if kor == 0:
 			await _szolal("anyu", "haz_b1", 1.5)
-			while not _ul and not _elakadt():
+			while not _ul and not _elakadt(14.0):
 				await get_tree().process_frame
-			await get_tree().create_timer(3.2, false).timeout
+			await get_tree().create_timer(2.4, false).timeout
 		elif kor == 1:
-			while _lerakott < 2 and not _elakadt():
+			while _lerakott < 2 and not _elakadt(14.0):
 				await get_tree().process_frame
 			await _szolal("anyu", "haz_b2", 1.7)
 			_nezed()
@@ -1466,7 +1474,7 @@ func _kesobb() -> void:
 			_marad()
 			while not kesz.b:
 				await get_tree().process_frame
-				if _elakadt() and _celpontja < 0.0:      # apu kint beindítja a kocsit; ha ez sem mozdítja, Bluem magától megy a bőröndhöz
+				if _elakadt(18.0) and _celpontja < 0.0:      # apu kint beindítja a kocsit; ha ez sem mozdítja, Bluem magától megy a bőröndhöz
 					Beall.hang("motor", -15.0, 1.25)
 					_celdolog = _dolgok[-1]
 					_celpontja = _celdolog.s

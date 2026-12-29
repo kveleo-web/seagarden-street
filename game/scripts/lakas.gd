@@ -1059,9 +1059,9 @@ func _lefekszik() -> void:
 	_fuzer = false
 	create_tween().tween_property(self, "_sotet", 0.76, 0.5)
 	Beall.hatterhang("eso", -20.0)
-	await get_tree().create_timer(4.0, false).timeout
+	await get_tree().create_timer(2.6, false).timeout
 	_macska = 0.0
-	await get_tree().create_timer(4.5, false).timeout
+	await get_tree().create_timer(2.8, false).timeout
 	if demo:
 		await _sotetben()
 		_ejjel = 0.0
@@ -1117,7 +1117,7 @@ func _ketfeny() -> void:
 	await get_tree().create_timer(1.6, false).timeout
 	bemenet = _fenyre
 	Beall.tetlen = 0.0
-	while not _feny_kesz and Beall.tetlen < Beall.MAGATOL - 2.0:      # amíg az egér mozog, gondolkodik
+	while not _feny_kesz and Beall.tetlen < 18.0:      # amíg az egér mozog, gondolkodik
 		await get_tree().process_frame
 	bemenet = Callable()
 	if not _feny_kesz:

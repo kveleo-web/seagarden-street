@@ -1,6 +1,7 @@
 class_name Jelzo
 extends Node2D
-# Útmutató: éles fehér fénypont azon, amivel lehet valamit csinálni; az egér alatt, vagy ha Bluem ott áll, kinyúlnak a sugarai.
+# Útmutató: maga a tárgy kap enyhe fényt (derites.gd). Fénypont csak akkor van rajta, ha épp ott az egér vagy Bluem, vagy ha a játékos
+# egy ideje nem csinál semmit (Virág bírálói, 2026-12-29: egyszerre túl sok csillag volt szétszórva a képen).
 # A meleg fényű, nagyobb pont viszi tovább a történetet, a kis fehér csak megpiszkálható apróság (Virág, 2026-12-27: érthető játékmenet).
 # Beszélgetés közben nem látszik.
 
@@ -55,7 +56,9 @@ func _draw() -> void:
 				for i in 20:
 					var v := Vector2.from_angle(i * TAU / 20.0) * (4.0 + 9.0 * q)
 					draw_rect(Rect2((hol + v).round(), Vector2.ONE), Color("ffd27a", a * 0.85 * (1.0 - q)))
-			pont(self, hol, rajta, a, _t, h.fo)
+			var m := latszik(rajta, h.fo, _all)
+			if m > 0.0:
+				pont(self, hol, rajta, a * m, _t, h.fo)
 			if h.has("mit") and h.fo and _all > 7.0:
 				nyil(self, hol, _t, _a)
 			if h.has("mit") and (is_same(h, alatta) if Beall.eger else is_same(h, itt)):
@@ -90,6 +93,10 @@ static func cimke(n: CanvasItem, p: Vector2, mit: String) -> void:
 static func aura(n: CanvasItem, ter: Rect2, rajta: bool, a: float, t: float) -> void:
 	var ero := (0.8 + 0.08 * sin(t * 3.0)) if rajta else (0.38 + 0.06 * sin(t * 1.7 + ter.position.x * 0.05))
 	Derites.be(n, ter, ero * a)
+
+# mennyire látszik a pont: rajta állva teljesen; magától csak annak, aki elakadt, előbb az, ami továbbvisz
+static func latszik(rajta: bool, fo: bool, all: float) -> float:
+	return 1.0 if rajta else smoothstep(4.0, 6.0, all) if fo else 0.6 * smoothstep(12.0, 15.0, all)
 
 # Apró, éles fehér fénypont (Virág, 2026-12-25): egy képpontnyi mag, tűhegyes sugarakkal. Ha rajta az egér,
 # vagy Bluem ott áll, a sugarak kinyúlnak.

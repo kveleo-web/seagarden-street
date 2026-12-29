@@ -11,9 +11,14 @@ var _t := 0.0
 var _fr: Array = []
 var _be := 0.0
 var _zar := false
+var volt: Array = []
+
+func allas() -> Array:
+	return _all.duplicate()
 
 func _ready() -> void:
-	for h in HELY:
+	_all = volt.duplicate()
+	for i in range(_all.size(), HELY.size()):
 		_all.append(0.0)
 
 func _process(dt: float) -> void:

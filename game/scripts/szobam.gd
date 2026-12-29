@@ -139,7 +139,7 @@ func _menet() -> void:
 	targy(28, 70, func(): _elbujt.emit(), Rect2(8, 74, 76, 44), Vector2(46, 94))
 	helyek[-1].fo = true
 	helyek[-1]["mit"] = "paplan"
-	get_tree().create_timer(40.0, false).timeout.connect(func(): if not _paplan: _elbujt.emit())
+	get_tree().create_timer(26.0, false).timeout.connect(func(): if not _paplan: _elbujt.emit())
 	await _sotet(false, 1.2)
 	await _szol("anyu", "szob_ej", 1.6)
 	iranyit(_bl, 20, 222, 40)
@@ -152,17 +152,17 @@ func _menet() -> void:
 	Beall.hang("lepes", -18.0, 0.7)
 	await var_(1.2)
 	for i in 2:
-		await _kis_alom(i, 2.4)
+		await _kis_alom(i, 1.5 - i * 0.4)
 		if i == 1:      # valaki elmegy az ajtó előtt, megáll, továbbmegy
 			var a := figura("anyu", 236, 107, true)
 			a.z_index = -9
 			a.modulate = Color(0.12, 0.1, 0.2)
-			await setal(a, 211, 24)
-			await get_tree().create_timer(1.8, false).timeout
-			await setal(a, 184, 24)
+			await setal(a, 211, 30)
+			await get_tree().create_timer(1.2, false).timeout
+			await setal(a, 184, 30)
 			a.queue_free()
-			await var_(1.0)
-	await _sotet(true, 1.6)
+			await var_(0.3)
+	await _sotet(true, 1.2)
 	Beall.hatterhang("", 0, true)
 	await _becs()
 	await _tini()
@@ -536,7 +536,7 @@ func _becs() -> void:
 	for q in [[50, _puncs], [316, _hogomb], [376, _kisvonat], [434, _harang]]:
 		targy(q[0] - 18, q[0] + 20, q[1], Rect2(q[0] - 24, 70, 50, 42), Vector2(q[0], 80), true)
 		helyek[-1]["mit"] = "stand"
-	get_tree().create_timer(110.0, false).timeout.connect(func(): _reggel.emit())
+	get_tree().create_timer(80.0, false).timeout.connect(func(): _reggel.emit())
 	_fara()
 	await _reggel
 	_fut_ = maxf(_fut_, 0.01)
@@ -728,7 +728,7 @@ func _fara() -> void:
 				Beall.hang("ding", -12.0, 1.3)
 				await create_tween().tween_property(self, "_fut_", 1.0, 3.2).finished
 				var t := 0.0      # ha maradt még valami, körbejárhatja a kivilágított teret
-				while t < (6.0 if _fenyek >= 4 else 24.0):
+				while t < (4.0 if _fenyek >= 4 else 12.0):
 					t += get_process_delta_time()
 					await get_tree().process_frame
 				_reggel.emit()
@@ -842,12 +842,18 @@ func _puszi() -> void:
 	_vendeg = null
 	_ajtocel = 1.0
 
+var _tukorben: Array = []
 func _tukorhoz() -> void:
 	sugo("")
 	_tukor_ = TiniTukor.new()
+	_tukor_.volt = _tukorben      # amit egyszer kinyomott, az úgy marad
 	ui.add_child(_tukor_)
 	_jz.visible = false
 	await _tukor_.vege
+	_tukorben = _tukor_.allas()
+	for d in helyek:
+		if d.get("mit") is String and d.mit == "tukor" and _tukorben.min() > 0.0:
+			d.fo = false      # nem hívja vissza
 	_tukor_.queue_free()
 	_jz.visible = true
 	_tukor_ = null

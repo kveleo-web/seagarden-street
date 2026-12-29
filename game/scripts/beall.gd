@@ -373,6 +373,7 @@ func levegoje(j: Node2D, nev: String) -> void:
 	_lev_cel = Vector2(q[0], q[1])
 	_lev_j = j
 	_lev_t = 0.0
+	tetlen = minf(tetlen, MAGATOL - 16.0)      # új helyen mindig marad idő körülnézni, akkor is, ha az előzőben nem nyúlt semmihez
 
 func nosztalgikus() -> bool:
 	return _lev_cel.x >= 0.5

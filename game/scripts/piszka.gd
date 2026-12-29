@@ -64,4 +64,6 @@ func _draw() -> void:
 		if dolgok[i].v > 0.0 or not Rect2(4, 4, 472, 262).has_point(r.get_center()):
 			continue
 		Jelzo.aura(self, r, i == _sel or kozel, a, _t)
-		Jelzo.pont(self, r.get_center().round(), i == _sel or kozel, a, _t + i * 0.7)
+		var lat := Jelzo.latszik(i == _sel or kozel, false, Beall.tetlen)
+		if lat > 0.0:
+			Jelzo.pont(self, r.get_center().round(), i == _sel or kozel, a * lat, _t + i * 0.7)
