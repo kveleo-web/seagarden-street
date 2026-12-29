@@ -362,7 +362,7 @@ func _felmeres() -> void:
 # (Virág, 2026-12-29: ilyet bárki csinálhat, Bluem is). Az idő múlását maga az app mutatja: mindkét ablak azt írja, hány perc van még ötig.
 var _kesz := -1.0      # hány darab van meg Bluem ablakából (0–5); -1: nincs nyitva
 var _hatra := 493.0
-var _hiba := false
+var _gomb := false     # Bluem ablakában is ott a frissítés gomb
 var _siet := false     # gombnyomásra jön a következő darab
 func _ketapp() -> void:
 	var v := figura("vevo_b", 452, TALP + 2)
@@ -389,11 +389,15 @@ func _ketapp() -> void:
 		await _kopog(1.7)
 		_kesz = i + 1.0
 		_hatra -= [22.0, 27.0, 31.0, 40.0, 36.0][i]
-		if i == 3:      # a frissítés gomb elromlik; kitörli, magától is számol
-			_hiba = true
-			Beall.hang("koppan", -16.0, 0.7)
-			await _kopog(2.2)
-			_hiba = false
+		if i == 3:      # odateszi a frissítés gombot is; megáll a keze, a szám magától ketyeg tovább, és kitörli (Virág, 2026-12-29)
+			_gomb = true
+			Beall.hang("kattan", -20.0, 1.3)
+			await var_(1.3)
+			for k in 2:
+				_hatra -= 1.0
+				Beall.hang("koppan", -24.0, 1.8)
+				await var_(1.0)
+			_gomb = false
 		Beall.hang("kattan", -20.0, 1.3)
 	bemenet = Callable()
 	await var_(3.2)
@@ -451,12 +455,11 @@ func _ablak(r: Rajz, x: float, db: float, ove: bool) -> void:
 		r.p(x + 22, 124, 150, 9, Color("c4bcae"))
 		r.p(x + 22, 124, 150.0 * u + 12.0, 9, Color("d07a3a"))
 		r.p(x + 22, 131, 150.0 * u + 12.0, 2, Color("a85a2c"))
-	if ove or _hiba:      # frissítés gomb csak a kollégáén marad (Virág, 2026-12-29: magától számoló számhoz minek); Bluemén hibásan, lecsúszva villan föl
-		var y := 144.0 if ove else 158.0
-		r.p(x + 62, y, 70, 17, Color("4a7a78") if ove else Color("9a5030"))
-		r.p(x + 62, y + 15, 70, 2, Color("335856") if ove else Color("6c3420"))
-		var g := Beall.t("as_abl3") if ove else "?"
-		Iras.rajzol(r, g, Vector2(x + 97 - Iras.szeles(g) / 2.0, y + 3), Color("ffeed0"))
+	if ove or _gomb:
+		r.p(x + 62, 144, 70, 17, Color("4a7a78"))
+		r.p(x + 62, 159, 70, 2, Color("335856"))
+		var g := Beall.t("as_abl3")
+		Iras.rajzol(r, g, Vector2(x + 97 - Iras.szeles(g) / 2.0, 147), Color("ffeed0"))
 	if ove:
 		r.p(x, 182, 194, 12, Color("d6cdbb"))
 		Iras.rajzol(r, Beall.t("as_abl4"), Vector2(x + 6, 184), Color("8a4a34"))
