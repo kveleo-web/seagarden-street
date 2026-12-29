@@ -41,6 +41,20 @@ def lapok(bal, jobb, fej, mag):
             x += w * 5 + 26
         for a in q: im.putpixel(a, H(V) + (255,))
         t(504, 330, 236, 1, T)
+    def pecset(cx, cy):      # ovális gumibélyegző: kopott, egyenetlen nyomás
+        for q in (0, 5):
+            for i in range(900):
+                a = i / 900 * 2 * math.pi; x, y = round(cx + (74 - q) * math.cos(a)), round(cy + (34 - q) * math.sin(a))
+                if r.random() > .16 + .3 * (math.sin(a * 2 + 1) > .75): im.putpixel((x, y), H('5a5f9c' if r.random() > .3 else '8486a8') + (255,))
+    if mag == 1: pecset(612, 406)
+    if mag == 6: pecset(612, 406)
+    if mag == 2:      # szivar égette lyuk, hamu
+        e(352, 400, 6, '6a4a2c'); e(352, 400, 4, '1c1210'); t(340, 412, 5, 1, 'a89c84'); t(330, 408, 3, 1, 'b8ac90'); t(346, 418, 2, 1, 'a89c84')
+    if mag == 4: d.arc((250, 356, 326, 432), 20, 330, fill=H('b98a86') + (255,), width=2); e(300, 440, 2, 'b98a86'); e(309, 434, 1, 'b98a86')      # borospohár talpa
+    if mag == 6:      # préselt pipacs
+        s_ = [(300, 330), (296, 360), (301, 392), (298, 428)]; d.line(s_, fill=H('7c7a4a') + (255,), width=2); pg([(298, 392), (282, 384), (276, 390), (290, 396)], '7c7a4a')
+        for P_ in ([(300, 330), (276, 322), (272, 304), (288, 296), (300, 310)], [(300, 330), (324, 320), (328, 302), (310, 294), (300, 310)], [(286, 298), (300, 290), (314, 298), (300, 318)]): pg(P_, 'a8443c')
+        pg([(300, 330), (276, 322), (274, 312), (296, 322)], 'c2685a'); pg([(300, 330), (322, 320), (326, 308), (304, 322)], '8a342e'); e(300, 316, 4, '3a2a2c')
     if mag == 5: d.ellipse((620, 356, 700, 436), outline=H('cbb283') + (255,), width=3); t(630, 352, 26, 6, P)      # kávé
     if mag in (1, 3, 5) and mag != 5: pg([(752, 20), (776, 20), (776, 44)], P); d.polygon([(753, 20), (776, 20), (776, 43)], fill=(0, 0, 0, 0)); pg([(752, 20), (752, 44), (776, 44)], P3)
     if mag == 2: t(676, 4, 44, 60, 'c86a5a'); t(676, 4, 2, 60, 'e08a78'); t(684, 24, 28, 2, 'f0dcc0'); t(684, 30, 20, 2, 'f0dcc0'); t(684, 40, 28, 14, '9c4a40'); t(688, 44, 12, 6, 'f0dcc0')      # villamosjegy könyvjelzőnek

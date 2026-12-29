@@ -1,6 +1,7 @@
 """A Bleibe reklámjának dőlt, vastag betűi (Virág, 2026-12-29): egy szárvastagság, vízszintes csúsztatás három soronként egy képponttal, így a szélük mindenhol egyforma lépcső.
 Kimenet: art/snitt/rekl_<nyelv>_<név>.png. Futtatás a game/ mappából: python3 tools/cegres.py"""
 from PIL import Image
+V, N, K = 'f4ecd8', 'f8c468', '18264a'
 EK = {'Á': 'A', 'É': 'E', 'Ó': 'O'}
 def betu(c, w, h, s, b):
     """egy betű képpontjai; w széles, h magas, s a szár, b a gerenda"""
@@ -77,7 +78,6 @@ def kis(c, x, s):
     if c == 's':
         w = round(x * .84); r = (x - 2) // 3 if x < 15 else (x - 4) // 3; m = (x - r) // 2
         t(1, 0, w - 1, r); t(0, 1, s, m + r - 2); t(1, m, w - 2, r); t(w - s, m + 1, s, x - m - 2); t(0, x - r, w - 1, r)
-    if c == 'á': [t(f - 1 + i, asc + (2 if x > 15 else 1) - i, s, 1 + (x > 15)) for i in range(3 if x < 15 else 4)]
     return q, w
 def kisor(sorok, x, s, koz, sorkoz, ki, szin=None):
     im = Image.new('RGBA', (400, 120)); p = im.load(); C = tuple(int((szin or V)[i:i + 2], 16) for i in (0, 2, 4)) + (255,); y = round(x * .42) + 2
@@ -86,10 +86,20 @@ def kisor(sorok, x, s, koz, sorkoz, ki, szin=None):
         for c in sz:
             q, w = kis(c, x, s)
             for i, j in q: p[a + i, y + j] = C
+            A = tuple(int(N[k:k + 2], 16) for k in (0, 2, 4)) + (255,); f = x // 2      # az ékezet a térerő jele; az o-ban egy pont ül (Virág: „fél fokkal intelligensebb”)
+            if c == 'á':
+                n, v = (2, 1) if x < 15 else (2, 2)
+                for i in range(x):
+                    for j in range(x):
+                        d = ((i + .5) ** 2 + (j + .5) ** 2) ** .5
+                        if d < n or (n + v < d <= n + 2 * v + .3 if x < 15 else 3.2 < d <= 5 or 6.4 < d <= 8.2): p[a + f - (1 if x < 15 else 3) + i, y - 2 - j] = A
+            if c == 'o':
+                m = 1 if x < 15 else 3
+                for i in range(m + (x < 15) * 0):
+                    for j in range(m): p[a + (x - m) // 2 + i, y + (x - m) // 2 + j] = A
             a += w + koz
         y += sorkoz
     B = im.getbbox(); im.crop((0, B[1], B[2], B[3])).save(f'art/snitt/rekl_{ki}.png', optimize=True); print(ki, B)
-V, N, K = 'f4ecd8', 'f8c468', '18264a'
 for ny, gr, n1, n2, a, b in (('hu', 'GRATULÁLUNK', 'VADKERTI', 'ÁKOS', 'NYERJ TÉVÉT', 'VAGY TELÓT'), ('en', 'CONGRATS', 'ÁKOS', 'VADKERTI', 'WIN A TV', 'OR A PHONE')):
-    kisor(('gratu', 'lálunk') if ny == 'hu' else ('con', 'grats'), 11, 4, 1, 21, f'{ny}_grat'); sor(n1, 6, 11, 2, 2, 1, N, f'{ny}_nev1'); sor(n2, 6, 11, 2, 2, 1, N, f'{ny}_nev2')
-    kisor((gr.lower(),), 19, 6, 2, 0, f'{ny}_grat_l'); sor(n1 + ' ' + n2, 9, 16, 3, 3, 2, N, f'{ny}_nev_l'); sor(a, 8, 13, 3, 2, 1, K, f'{ny}_ny1'); sor(b, 8, 13, 3, 2, 1, 'f4ecd8', f'{ny}_ny2')
+    kisor(('gratu', 'lálunk') if ny == 'hu' else ('con', 'grats'), 11, 3, 1, 21, f'{ny}_grat'); sor(n1, 6, 11, 2, 2, 1, N, f'{ny}_nev1'); sor(n2, 6, 11, 2, 2, 1, N, f'{ny}_nev2')
+    kisor((gr.lower(),), 19, 5, 2, 0, f'{ny}_grat_l'); sor(n1 + ' ' + n2, 9, 16, 3, 3, 2, N, f'{ny}_nev_l'); sor(a, 8, 13, 3, 2, 1, K, f'{ny}_ny1'); sor(b, 8, 13, 3, 2, 1, 'f4ecd8', f'{ny}_ny2')

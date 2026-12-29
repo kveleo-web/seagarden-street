@@ -1,3 +1,4 @@
+class_name Seta
 extends Jelenet
 # Ovi után, esőben (Virág, 2026-12-29). Bluem kislányként jön ki az ajtón, elmegy a néni és a rakétás mászóka mellett, és ahogy tovább sétál,
 # a lakótelep helyén a körút van, ő pedig felnőtt, az irodába tart. Ahol valami eltakarja, onnan jön ki idősebben; vágás nincs.
@@ -77,7 +78,11 @@ func _fenyek(r: Rajz) -> void:
 
 # ami Bluem előtt áll: a hirdetőoszlop és a világító plakát
 func _elol(r: Rajz) -> void:
-	var x := OSZLOP - 21.0
+	oszlop(r, OSZLOP)
+	_plakat(r)
+
+static func oszlop(r: Rajz, kozep: float) -> void:
+	var x := kozep - 21.0
 	r.p(x + 2, 88, 38, 134, Color("3a3444"))
 	r.p(x + 2, 88, 3, 134, Color("5a5068"))
 	r.p(x + 29, 88, 11, 134, Color("26222e"))
@@ -96,6 +101,8 @@ func _elol(r: Rajz) -> void:
 	r.p(x + 9, 156, 14, 2, Color("d8d0c0"))
 	r.p(x + 9, 162, 17, 1, Color("8a94a8"))
 	r.p(x + 9, 166, 11, 1, Color("8a94a8"))
+
+func _plakat(r: Rajz) -> void:
 	var p := PLAKAT - 25.0
 	r.p(p, 118, 50, 100, Color("20222e"))
 	r.p(p + 3, 121, 44, 84, Snitt.KEK)

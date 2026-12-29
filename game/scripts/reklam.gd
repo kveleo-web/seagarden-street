@@ -100,7 +100,7 @@ static func szeles(ci: CanvasItem, ido: float) -> void:
 	var t := fmod(ido, 15.0)
 	if t < 5.2:
 		ci.draw_rect(Rect2(0, 0, 452, 50), KEK)
-		Snitt.ivek(ci, Vector2(400, 29), t * 2.4, 24.0, 10.0, Rect2(346, 0, 106, 50))
+		Snitt.ivek(ci, Vector2(400, 29), t * 2.4, 24.0, 10.0, Rect2(353, 0, 99, 50))
 		_kep(ci, FK, 370, 50.0 * (1.0 - _be(t, 0.0, 0.45)))
 		if t > 0.45:
 			Snitt.logo(ci, 395, 37, Color("18264a"), Color("f8c468"))

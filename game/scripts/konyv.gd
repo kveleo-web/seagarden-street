@@ -19,7 +19,7 @@ func _ready() -> void:
 	super._ready()
 	for b in ["a", "b"]:
 		_kep.append(load("res://art/kozben/konyv_%d%s.png" % [hanyadik, b]))
-	Beall.hatterhang("eso", -24.0)
+	Beall.hatterhang("varo", -9.0)      # a könyvben másik szoba szól (tools/varo.py)
 	Beall.hang("nesz_papir", -16.0, 0.85)
 	_r = Rajz.uj(self, 0, _lap)
 	_r.scale = Vector2(0.5, 0.5)      # az egész jelenet egy finomabb, közös rácson: apró betű, egyetlen képpontméret
@@ -82,9 +82,24 @@ func _hasab(r: Rajz, k: String, x: float) -> void:
 			y += 14
 		y += 14
 
+# a váró pecsétje, és két ismeretlen, aki a margón levelez: az egyik ceruzával, a másik lila tintával
+const JEGY := {
+	"1a": [[false, "kv_p1", 212, 158, "5a5f9c"]], "1b": [[true, "kv_l1", -340, 60, "77706a"]],
+	"2a": [[false, "kv_l2", 104, 126, "6a4a86"]], "2b": [[true, "kv_l3", -272, 96, "77706a"]],
+	"3a": [[false, "kv_l4", 104, 132, "6a4a86"]], "3b": [[false, "kv_p1", 212, 158, "5a5f9c"], [true, "kv_l5", -272, 60, "77706a"]]}
+func _jegy(r: Rajz, melyik: int, bal: bool) -> void:
+	for q in JEGY["%d%s" % [hanyadik, "ab"[melyik]]]:
+		if q[0] != bal:
+			continue
+		var y: int = q[3]
+		for s in Beall.t(q[1]).split("|"):
+			_sor(r, s, q[2] + (0 if q[1] != "kv_p1" else -Iras.szeles(s) / 2), y, Color(Color(q[4]), 0.85))
+			y += 13
+
 func _oldal(r: Rajz, melyik: int, bal: bool) -> void:
 	var x := -376.0 if bal else 0.0
 	var lap: int = LAPSZAM[hanyadik - 1] + melyik * 2 + (0 if bal else 1)
+	_jegy(r, melyik, bal)
 	_sor(r, "Flibs", x + SZAM, -198, TINTA)
 	_sor(r, Beall.t("kv_fej"), x + TORZS, -198, TINTA)
 	_sor(r, str(lap), x + SZAM, 192, TINTA)

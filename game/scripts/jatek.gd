@@ -182,7 +182,7 @@ func _indit() -> void:
 # Ami utána jön, a képeslapról folytatható; onnan ugyanaz a hétfő megy tovább, a kihagyott emlékekkel.
 # A gyerekkor és a mostani hétfő váltakozik, a ház nem jön egy tömbben (átrendezés a külső átnézések nyomán, 2026-12-29).
 # A negyvenes Bluem a gerinc (Virág, 2026-12-29): kisgyerek, hívás, két gép egymás után (tíz és negyvenkettő), aztán ugyanaz a ház háromszor, és az este.
-const SORREND := ["auto", "flida", "ovi", "seta", "hivas", "konyv1", "otthon", "gep", "delelott", "konyv2", "haz", "szobam", "haz41", "konyv3", "este",
+const SORREND := ["auto", "flida", "ovi", "seta", "hivas", "konyv1", "otthon", "gep", "delelott", "konyv2", "haza", "haz", "szobam", "haz41", "konyv3", "este",
 	"jelen", "bolt", "lift", "nemet", "ovi_kint", "hazszombat", "nyaralo", "level", "ora", "vendeg", "tabor", "szolo", "hazevek", "pc", "evek", "berlin", "vonat", "hazateres", "panel", "asztal", "utca", "lepcsohaz", "lakas", "kor"]
 const DEMO_VEGE := "este"
 # Bluem hány éves a jelenet elején és a végén. Ami nincs itt, az a jelen (42). Ahol nagyot ugrik az idő, a haja mutatja (hajido.gd).
@@ -233,6 +233,8 @@ func _lepes(nev: String) -> void:
 			var st = _uj("seta")
 			st.kerdez = _ut.get("ovi") == "nem" and not Beall.ugyes
 			_ut.neninel = await _jelenet(st)
+		"haza":
+			await _jelenet(_uj("haza"))
 		"otthon":
 			var h = _uj("otthon")
 			h.szavak = _ut.get("szavak", [])
@@ -350,7 +352,7 @@ func _kor() -> void:
 
 # Időfelirat a jelenet elején: a jelenben mindig ugyanaz a hétfő. Ahol nem tudni, mikor vagyunk, ott nincs (a tábornál szándékosan).
 # ahol Bluem még gyerek, vagy közelkép van: ott nem jön elő a robogós érzés
-const GYEREK := ["haz.gd", "nyaralo.gd", "puszta.gd", "vendeg.gd", "gep.gd", "tabor.gd", "szolo.gd", "kert.gd", "seta.gd", "ovi.gd", "ovi_kint.gd", "otthon.gd", "flida.gd", "hatul.gd", "kor_lift.gd"]
+const GYEREK := ["haz.gd", "nyaralo.gd", "puszta.gd", "vendeg.gd", "gep.gd", "tabor.gd", "szolo.gd", "kert.gd", "seta.gd", "haza.gd", "ovi.gd", "ovi_kint.gd", "otthon.gd", "flida.gd", "hatul.gd", "kor_lift.gd"]
 const MIKOR := {"berlin": "berlin", "kantin": "hetfo", "auto": "1988", "ovi": "masnap", "jelen": "hetfo", "nemet": "hetfo", "nyaralo": "nyar", "haz": "pentek", "level": "hetfo", "asztal": "hetfo", "delelott": "hetfo", "hivas": "hetfo", "lepcsohaz": "hetfo", "kor_lakas": "hetfo"}
 var _mikor: Sprite2D
 func _idofelirat(n: Node) -> void:

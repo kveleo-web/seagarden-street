@@ -257,7 +257,7 @@ func _orhoz() -> void:
 	await mond(orseg, "f_o3", {"idegen": true})
 	allj(orseg)
 	helyek.clear()
-	hely(684, 712, _elveszi, false, false, Vector2(TESZTER, 158))
+	hely(684, 712, func(): _elveszi(), false, false, Vector2(TESZTER, 158))
 	iranyit(bluem, 16, 706, 44)
 	kovet = bluem
 	while orseg.position.x < TESZTER - 34.0:      # megvárja, ha lemarad
@@ -418,10 +418,10 @@ func _indul() -> void:
 	if _el:
 		await mond(anyu, "f_a1b", {"auto": 2.4})
 	if _el:      # innentől meg lehet kérdezni az őrt; vele együtt mozog (_kovet_or). A teszterek asztalát senki nem említi.
-		hely(250, 270, _orhoz, false, false, Vector2(258, 140))
+		hely(250, 270, func(): _orhoz(), false, false, Vector2(258, 140))
 		_orhely = helyek[-1]
 		_orhely.fo = false
-		rejtett(684, 712, _magatol_talal, Rect2(688, 166, 30, 46))
+		rejtett(684, 712, func(): _magatol_talal(), Rect2(688, 166, 30, 46))
 	await var_(16.0)
 	if _el and not _kiser and jatekos and bluem.position.x < 480:
 		mond(anyu, "f_hivas", {"auto": 1.8})
@@ -437,7 +437,7 @@ func _vitrin() -> void:
 		iranyit(bluem, 16, 706, 44)
 		return
 	if i == -3:
-		await _orhoz()
+		_orhoz()      # nem várjuk meg: közben Bluem szabadon jár
 		return
 	await _krem(i)
 
