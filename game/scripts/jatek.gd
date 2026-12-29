@@ -258,6 +258,10 @@ func _lepes(nev: String) -> void:
 			ha.robogos = _ut.get("robogos", false)
 			_ut.erase("robogos")
 			await _jelenet(ha)
+		"hazateres":
+			var ht = _uj("hazateres")
+			ht.honnan = _resz
+			await _jelenet(ht)
 		"level":
 			await _level()
 		"este":

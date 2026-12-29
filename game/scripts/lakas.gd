@@ -1063,11 +1063,52 @@ func _lefekszik() -> void:
 	_macska = 0.0
 	await get_tree().create_timer(4.5, false).timeout
 	if demo:
+		await _sotetben()
 		_ejjel = 0.0
 		Beall.hang("ertesites", -20.0, 0.8)
 		await _ketfeny()
 	Beall.fulesben = false
 	vege.emit(true)
+
+# A sötétben: ha odahajolt a telefonhoz és nem kérdezett, Terrence magától mondja, hogy ki volt. Aztán leesik a korlátról a fülhallgató,
+# és a határőr mondatából a saját, belső poénjuk lesz (Virág, 2026-12-29: főleg belső poénokon nevetnek).
+var _eses := -1.0
+var _nevet := 0.0
+func _sotetben() -> void:
+	var o := {"hol": Vector2(338, 98), "auto": 1.4}
+	var b := {"hol": Vector2(314, 98), "auto": 1.6}
+	if _telnel and not _ki_irt:
+		await mond(null, "tn_4", o)
+		await var_(0.6)
+		await mond(null, "tn_5", b)
+		await var_(2.4)
+	var tw := create_tween()
+	tw.tween_property(self, "_eses", 1.0, 0.55).from(0.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tw.finished
+	Beall.hang("dobban", -12.0, 1.5)
+	Beall.hang("koppan", -12.0, 0.8)
+	await var_(1.7)
+	await mond(null, "ej_1", o)
+	await var_(0.5)
+	await mond(null, "ej_2", b)
+	var n := create_tween()      # rázkódik a takaró
+	n.tween_property(self, "_nevet", 1.0, 0.3)
+	n.tween_interval(1.9)
+	n.tween_property(self, "_nevet", 0.0, 1.4)
+	await n.finished
+	await var_(2.0)
+
+func _raz() -> float:
+	return roundf(_nevet * 1.2 * maxf(0.0, sin(_t * 23.0) * (0.6 + 0.4 * sin(_t * 5.0))))
+
+func _fules_esik(r: Rajz) -> void:
+	var p := Vector2(371, roundf(lerpf(104.0, 231.0, maxf(0.0, _eses))))
+	r.p(p.x + 2, p.y, 6, 1, Color("6a5a70"))
+	r.p(p.x + 1, p.y + 1, 1, 2, Color("6a5a70"))
+	r.p(p.x + 8, p.y + 1, 1, 2, Color("4a3e52"))
+	r.p(p.x, p.y + 3, 3, 5, Color("a8627c"))
+	r.p(p.x, p.y + 3, 1, 5, Color("cc8a9c"))
+	r.p(p.x + 7, p.y + 3, 3, 5, Color("74425a"))
 
 # A demó vége: a sötétben két fény ég, a telefon és Bluem gépe, rajta egy félbehagyott rajz. A játékos dönti el, melyikhez nyúl; egyikhez sem kötelező.
 var _feny_sel := -1          # 0: a gép, 1: a telefon
@@ -1075,10 +1116,9 @@ var _feny_kesz := false
 func _ketfeny() -> void:
 	await get_tree().create_timer(1.6, false).timeout
 	bemenet = _fenyre
-	var t := 0.0
-	while not _feny_kesz and t < 22.0:
+	Beall.tetlen = 0.0
+	while not _feny_kesz and Beall.tetlen < Beall.MAGATOL - 2.0:      # amíg az egér mozog, gondolkodik
 		await get_tree().process_frame
-		t += get_process_delta_time()
 	bemenet = Callable()
 	if not _feny_kesz:
 		return
@@ -1128,7 +1168,7 @@ func _ejjelrajz() -> void:
 	bemenet = func(e: InputEvent):
 		if e.is_action_pressed("megse") or e.is_action_pressed("vissza") or (e is InputEventMouseButton and e.pressed and Rect2(342, 178, 30, 24).has_point(e.position)):
 			ki.b = true
-	while not ki.b and Beall.tetlen < Beall.MAGATOL - 2.0:
+	while not ki.b and Beall.tetlen < 180.0:      # rajzolás közben gondolkodni is szabad
 		if Input.is_action_pressed("ok") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			Beall.tetlen = 0.0      # hosszan húzott vonal közben se lépjen tovább
 		await get_tree().process_frame
@@ -1324,7 +1364,7 @@ func _hatul(r: Rajz) -> void:
 			r.p(355, 127, 8, 1, Color("ece6d8"))
 	if _agyban:
 		if _ketten:
-			r.draw_texture_rect_region(T, Rect2(296, 102, 60, 24), Rect2(280, 96, 60, 24))
+			r.draw_texture_rect_region(T, Rect2(296, 102 - _raz(), 60, 24), Rect2(280, 96, 60, 24))
 		else:
 			r.draw_texture_rect_region(T, Rect2(296, 108, 60, 18), Rect2(216, 102, 60, 18))
 
@@ -1370,10 +1410,12 @@ func _fent(r: Rajz) -> void:
 			r.p(212, 48, 268, 132, s)
 			r.p(0, 180, 480, 90, s)
 			if _ketten:      # ők ketten a sötétben is kivehetők, a korlát mögött
-				r.draw_texture_rect_region(T, Rect2(296, 102, 60, 24), Rect2(280, 96, 60, 24), Color(0.62, 0.6, 0.82, minf(_sotet, 0.8)))
+				r.draw_texture_rect_region(T, Rect2(296, 102 - _raz(), 60, 24), Rect2(280, 96, 60, 24), Color(0.62, 0.6, 0.82, minf(_sotet, 0.8)))
 				for x in [306, 318, 330, 342, 354]:
 					r.p(x, 109, 1, 17, Color("241c26"))
 				r.p(296, 107, 60, 2, Color("2a2028"))
+			if demo and _ketten:
+				_fules_esik(r)
 			if 19 in _kint:
 				for k in 3:
 					Kocka.kor(r, Vector2(226, 232), 34.0 - k * 9.0, Color(1.0, 0.95, 0.7, 0.07 * _sotet))

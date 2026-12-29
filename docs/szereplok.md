@@ -6,6 +6,14 @@ Munkajegyzet a vizuálhoz és a jelenetekhez, nem játékszöveg. Minden Virágt
 
 A főhős. 1988-ban ovis, a jelenben 42 éves. Rövidlátó (lásd `docs/PROJEKT.md`, Látvány).
 
+**Milyen, amikor semmi baj nincs (Virág, 2026-12-29):**
+- Abszurd dolgokon nevet, amiknek az abszurditását főleg ő látja; sokszor csak magában visít. Terrence-szel belső poénjaik vannak: hétköznapi helyzetben idéznek kiforgatott mondatokat.
+- Elvontan és elmélyülten gondolkodik. A kollégák szerint túlbonyolítja; szerinte ők beszélnek sablonosan, és leegyszerűsítik a bonyolultat. Van, hogy egy részleten pörög, és nem látja a fától az erdőt.
+- Lelkesedik azon, ki miért viselkedik úgy és miért azt a képet mutatja magáról, a stílusvilágokon, a generációs különbségeken, a lehetséges jövőkön, a parfümös és a betegségekről szóló videókon. Munkahelyen visszafogja magát.
+- Ha tetszeni akar valakinek, lelkes lesz, és új témákat, szakmákat akar megtanulni. Az előnytelent elfedi, a jót kiemeli, de nem a nőcisebb irányba megy.
+- Igazságtalan: ha valaki „igazándiból”-t mond, vagy nem tudja, mi az a tl;dr, butának könyveli el, úgy is szól hozzá, és nem engedi, hogy mást mutasson magából.
+- Ha rákattan valamire, sokáig csinálja, akkor is, ha senki nem kérte (egy app a céges MI-segéddel).
+
 ## Jöttment
 
 Bluem barátja. A „Jöttment” a saját maga választotta grafikusi márkaneve. Virág szerint talán a saját traumája miatt választotta, és talán Bluem traumatizálta. A valódi neve a játékban Terrence (Virág, 2026-12-23). A valódi ember neve nem kerül a repóba. UI/UX-tervező, nem plakátokat csinál: gombokról, kékekről, élesítésről beszél (Virág, 2026-12-28). Raszta haja van (Virág, 2026-12-25). Nagyobb alkatú férfi, szakálla van (Virág, 2026-12-26). Együtt laknak; Bluem mellett alszik, a nagyszoba galériáján (Virág, 2026-12-26). Bluem 31 éves korától együtt járnak haza a szülőkhöz (Virág, 2026-12-26).

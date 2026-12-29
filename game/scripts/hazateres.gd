@@ -17,6 +17,7 @@ const BABAK := [[262, 138], [274, 138], [310, 138], [320, 138], [172, 134], [184
 const BDB := [0, 14, 42]
 
 var masodik := false         # próbához: a 37 éves látogatástól
+var honnan := 0               # mentésből: hányadik látogatás; +3, ha az előzőn nem mondta ki, hogy Terrence-szel él
 var harmadik := false        # próbához: az utolsó látogatástól
 var _ev := 0
 var _kimondta := true        # megmondta-e, hogy Terrence-szel él
@@ -41,7 +42,8 @@ func _forog() -> void:
 	_ures = true
 	_szabad = false
 	_kalap = true
-	_ev = 2 if harmadik else 1 if masodik else 0
+	_ev = 2 if harmadik else 1 if masodik else honnan % 3
+	_kimondta = honnan < 3
 	_haz.region_rect.position.x = 480.0
 	_eg.region_rect.position.x = 480.0
 	Telefon.ad(self, 30, func(): return _szabad and _bl != null, func(f): _szabad = not f, func(): return {"u": 1.0, "le": false, "ido": "tf_itthon", "jel": 2, "itthon": true})
@@ -75,6 +77,7 @@ func _forog() -> void:
 		if _ev == 2:
 			break
 		await _evek()
+		Beall.pont(_ev + (0 if _kimondta else 3))
 	await get_tree().create_timer(2.4, false).timeout
 	for p in _hangs + _hos:
 		p.stop()
@@ -612,7 +615,7 @@ func _mutatja() -> void:
 
 # ha Bluem annak idején nagyitól kérdezte meg, ki az a Karl: a kabátból kifejtett névcímke is itt van, a gombok közt
 func _nevcimke(n: CanvasItem, p: Vector2) -> void:
-	if Beall.szavak.get("karl", "") != "nagy":
+	if Beall.szavak.get("karl", "nagy") != "nagy":      # aki a kabátnál nem vette észre, itt találja meg
 		return
 	var w := Iras.szeles("Karl") + 12
 	var q := p + Vector2(84, 146)

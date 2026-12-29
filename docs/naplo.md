@@ -2,6 +2,22 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29: a harmadik GPT-átnézés hibái, és egy saját poén
+
+**Mit:**
+- A hazalátogatás látogatásonként ment.
+- Ha a gyerek Bluemből nem jön ki a mondat, az külön eset: anyu már viszi is a rajzot.
+- Karl neve a gombok közt is ott van annak, aki a kabátnál nem vette észre; apu a papa kabátjának gombját kéri.
+- Aki szó nélkül hajolt oda Terrence telefonjához, annak Terrence a sötétben magától mondja, ki írt.
+- Az éjszakai rajzolásból csak három perc tétlenség léptet ki; a két fénynél a mozgó egér is gondolkodásnak számít.
+- Lefekvés után leesik a fülhallgató, és a határőr mondata a kettejük belső poénja lesz.
+
+**Miért:** a felnőtt Bluemről keveset látni, amikor semmi baj nincs. Virág válaszai a `docs/szereplok.md` elején.
+
+**Nyom:** `hazateres.gd` `honnan`, `gep.gd` `_vendegek`, `lakas.gd` `_sotetben`.
+
+**Ellenőrzés:** a két fény mindhárom ága, a befejezetlen mondat, a hazalátogatás mentésből és tétlenül, a mentés, a képek és a böngésző rendben.
+
 ## 2026-12-29: Bluem nem irigy
 
 **Mit:** a kantinban a hitelnél, az Apgarnál, a futásnál és a konyhaszigetnél tiszta marad a levegő, Bluem unottan tologatja az uborkát. A gyerekszobánál, Katinál, a „keressen mást”-nál és az éjszakáknál sűrűsödik.
