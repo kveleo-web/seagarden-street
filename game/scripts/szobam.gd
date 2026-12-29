@@ -53,6 +53,7 @@ func _ready() -> void:
 			for i in 12:
 				r.f(44.5 - i * 0.5, 38.5 + (0.5 if i % 6 > 3 else 0.0), 0.5, 4.0 - i / 4 * 0.5, Color("c85690") if i % 5 < 3 else Color("fff0b8"))
 			r.f(44, 48, 3.5, 4, Color(0.74, 0.86, 0.9, 0.55)); r.f(44, 48, 0.5, 4, Color("e8f4f6")); r.f(47, 48, 0.5, 4, Color("8aa4b0")); r.f(44, 51.5, 3.5, 0.5, Color("8aa4b0")))
+	_nappal()
 	_alom = hatter(_tex, 1, -9)
 	_alom.region_enabled = true
 	_alom.region_rect = Rect2(480, 0, 240, 108)
@@ -139,6 +140,45 @@ func _most() -> void:
 	sugo("")
 	await setal(_bl, 214, 40)
 	await _sotet(true, 1.0)
+
+# Délután világos van odakint is (az ablak addig mindig éjszakát mutatott): kék ég, aztán lángoló, aztán a rajzolt este.
+const EGEK := [{"2b3145": "9cc4d4", "272537": "8fb0a4", "322d45": "c8d8cc", "433e5e": "c8d8cc", "1f1d2c": "7c9c8c"}, {"2b3145": "7a6a9c", "272537": "5c4668", "322d45": "f0a070", "433e5e": "f0a070", "1f1d2c": "503c5c"}]
+var _egek: Array = []
+func _nappal() -> void:
+	var p := Dupla.parja(_tex)
+	if p == null or most or ejjel:
+		return
+	var im := p.get_image()
+	if im.is_compressed():
+		im.decompress()
+	var hol := Rect2i(168, 44, 104, 90)
+	for e in EGEK:
+		var ki := Image.create(hol.size.x, hol.size.y, false, Image.FORMAT_RGBA8)
+		var ures := true
+		for y in hol.size.y:
+			for x in hol.size.x:
+				var c := im.get_pixel(hol.position.x + x, hol.position.y + y)
+				if c.b > c.r and c.v < 0.42 and c.s < 0.6 and c.r < 0.3:      # az üveg mögötti kékek
+					var jo: String = "2b3145"
+					var d := 9.0
+					for k in e:
+						var q := Color(k)
+						var m := absf(q.r - c.r) + absf(q.g - c.g) + absf(q.b - c.b)
+						if m < d:
+							d = m
+							jo = k
+					ki.set_pixel(x, y, Color(e[jo]))
+					ures = false
+		if ures:
+			return
+		var s := Sprite2D.new()
+		s.texture = ImageTexture.create_from_image(ki)
+		s.centered = false
+		s.scale = Vector2(0.5, 0.5)
+		s.position = Vector2(hol.position) / 2.0
+		s.z_index = -10
+		add_child(s)
+		_egek.append(s)
 
 func _menet() -> void:
 	if most:
@@ -385,6 +425,10 @@ func _process(dt: float) -> void:
 		_alkony = minf(0.42, _alkony + dt * 0.42 / 30.0)      # a délután már a játék közben is fogy
 	if not most:
 		var kek := smoothstep(0.3, 0.8, _alkony)      # előbb meleg, aztán kék
+		if _egek.size() == 2:
+			_egek[0].modulate.a = 1.0 - smoothstep(0.1, 0.42, _alkony) if not _este_van and not _resz_tini else 0.0
+			_egek[1].modulate.a = 1.0 - smoothstep(0.42, 0.85, _alkony) if not _resz_tini else 0.0
+			_egek[0].visible = _egek[0].modulate.a > 0.0
 		_ej.color = Color(lerpf(0.34, 0.05, kek), lerpf(0.13, 0.05, kek), lerpf(0.12, 0.14, kek), 0.5 * _alkony)
 	if _becsben:
 		_k.position.x = lerpf(_k.position.x, clampf(_bl.position.x, 120.0, 360.0), minf(1.0, dt * 3.0))
@@ -439,13 +483,11 @@ func _alom_rajz(r: Rajz) -> void:
 		2:      # sárga villamos a hídon
 			var x := fposmod(_t * 22.0, 320.0) - 50.0
 			for k in 2:
-				r.p(x + k * 19, 80, 18, 8, Color("f6b85a") * Color(1, 1, 1, a))
-				for q in 4:
-					r.p(x + k * 19 + 2 + q * 4, 81, 3, 3, Color("fff0b8") * Color(1, 1, 1, a))
+				_apro_(r, 12, x + k * 17.5, 82, a)
 		3:      # buborékok
 			for i in 9:
 				var y := 100.0 - fposmod(_t * (9.0 + i) + i * 23.0, 100.0)
-				r.p(18 + i * 25 + sin(_t + i) * 3.0, y, 2, 2, Color(0.78, 0.95, 0.9, a * 0.8))
+				r.f(18 + i * 25 + sin(_t + i) * 3.0, y, 1.0 + 0.5 * (i % 2), 1.0 + 0.5 * (i % 2), Color(0.78, 0.95, 0.9, a * 0.8))
 
 func _ajto_rajz(r: Rajz) -> void:
 	# a tok és a folyosó a gondolat elé kerül; a látogató e mögött áll
@@ -482,6 +524,11 @@ func _ajto_rajz(r: Rajz) -> void:
 				if lx + q >= 196:
 					r.p(lx + q, 106, 5, 2, Color("3a2420"))
 
+const PAPLAN := preload("res://art/haz/paplan.png")      # tools/szobam_apro.py: ugyanazon a finom rácson, mint a szoba
+const APROK := preload("res://art/haz/aprok.png")
+func _apro_(r: Rajz, i: int, x: float, y: float, a := 1.0) -> void:
+	r.draw_texture_rect_region(APROK, Rect2(roundf(x * 2.0) / 2.0, roundf(y * 2.0) / 2.0, 18, 12), Rect2(i * 36, 0, 36, 24), Color(1, 1, 1, a))
+
 func _elol_rajz(r: Rajz) -> void:
 	if _becsben:
 		return
@@ -494,21 +541,15 @@ func _elol_rajz(r: Rajz) -> void:
 			r.f(11.5 + n * 4.2, 102, 2.5, 0.5, Color("d8cdb8") if k == "karl" else Color("4a4250"))
 			n += 1
 	if _alma:
-		r.p(166, 80, 5, 4, Color("c23446"))
-		r.p(167, 79, 3, 1, Color("c23446"))
-		r.p(168, 78, 1, 1, Color("4a2e1e"))
-		r.p(167, 80, 1, 1, Color("f0a0a0"))
+		_apro_(r, 0, 166, 79.5)
 	if _ul_ and _gond == 0:      # a füzet az ölében
-		r.p(54, 100, 10, 2, Color("fffbe8"))
-		r.p(54, 102, 10, 1, Color("a8386e"))
-		r.p(60 + sin(_t * 9.0) * 2.0, 97, 1, 4, Color("26406a"))
+		_apro_(r, 1, 54, 100)
+		var tx := 59.0 + sin(_t * 9.0) * 2.0
+		for q in 5:
+			r.f(tx + q * 0.5, 100.0 - q, 0.5, 1, Color("26406a"))
 	if _paplan:
-		for d in [[30, 92, 42, 14], [35, 88, 32, 5], [41, 85, 20, 4]]:
-			r.p(d[0], d[1], d[2], d[3], Color("c23446"))
-		r.p(41, 85, 20, 1, Color("dc5868"))
-		r.p(35, 88, 6, 1, Color("dc5868"))
-		for x in [38, 52, 62]:
-			r.p(x, 95, 5, 5, Color("f6eeb0"))
+		var le := 0.5 if sin(_t * 1.5) > 0.4 else 0.0      # lélegzik alatta
+		r.draw_texture_rect_region(PAPLAN, Rect2(28, 83 + le, 46, 25 - le), Rect2(92 if _lampa > 1.5 else 0, 0, 92, 50 - le * 2.0))
 
 func _feny_rajz(r: Rajz) -> void:
 	if _becsben or _lampa <= 0.0:
@@ -516,9 +557,7 @@ func _feny_rajz(r: Rajz) -> void:
 	Kocka.sokszog(r, PackedVector2Array([Vector2(196, 107), Vector2(226, 107), Vector2(206, 135), Vector2(128, 135)]), Color(1.0, 0.86, 0.5, 0.2 * minf(1.0, _lampa)))
 	Dupla.rajz(r, _tex, Rect2(196, 34, 26, 73), Rect2(196, 34, 26, 73), Color(1, 1, 1, 0.0 if _paplan and _van_valaki() else 0.75 * minf(1.0, _lampa)))
 	if _lampa > 1.5:      # zseblámpa a paplan alatt
-		var f := 0.9 + 0.1 * sin(_t * 5.0)
-		for d in [[36, 91, 30, 13, 0.3], [40, 88, 22, 14, 0.35], [45, 90, 12, 10, 0.4]]:
-			r.p(d[0], d[1], d[2], d[3], Color(1.0, 0.78, 0.4, d[4] * f))
+		Ragyogas.fenyfolt(r, Vector2(47, 95), 74, 52, Color(1.0, 0.76, 0.4, 0.3 + 0.03 * sin(_t * 5.0)))
 
 func _van_valaki() -> bool:
 	return _figurak.size() > 1
@@ -554,7 +593,7 @@ func _becs() -> void:
 			var c: Color = [Color("ffdc8a"), Color("f0a8c4"), Color("94d2c8"), Color("ff9a5a")][i % 4]
 			if be:
 				Ragyogas.fenyfolt(r, Vector2(x, y), 14, 14, Color(c, 0.28 + 0.1 * sin(r.t * 2.0 + i)))
-			r.p(x, y, 2, 2, c if be else Color(c, 0.35))
+			r.f(x, y, 1.5, 1.5, c if be else Color(c, 0.35))
 		if _csillag == 2:
 			Ragyogas.fenyfolt(r, Vector2(270, 60), 190, 170, Color(1.0, 0.8, 0.45, 0.3 * _fut_)))
 	Rajz.uj(g, 2, _bodek)
@@ -567,21 +606,19 @@ func _becs() -> void:
 			for i in 7:
 				var u := fposmod(r.t * 0.45 + i / 7.0, 1.0)
 				var h := _csh.lerp(CSUCS, u * 0.6) + Vector2(0, sin(u * PI + i) * 5.0)
-				r.p(h.x, h.y, 2 if i % 3 == 0 else 1, 1, Color(1.0, 0.86, 0.5, sin(u * PI) * 0.8))
+				r.f(h.x, h.y, 1 if i % 3 == 0 else 0.5, 0.5, Color(1.0, 0.86, 0.5, sin(u * PI) * 0.8))
 		var a := 0.42 + 0.08 * sin(r.t * 1.6)
 		Ragyogas.fenyfolt(r, _csh, 46, 46, Color(1.0, 0.78, 0.4, a))
 		if _csillag == 1:      # körbeveszi, amerre megy
 			Ragyogas.fenyfolt(r, _bl.position - Vector2(0, 22), 84, 92, Color(1.0, 0.76, 0.42, a * 0.7))
 			for i in 4:
 				Ragyogas.csillan(r, _bl.position + Vector2(cos(r.t * 1.1 + i * 1.57) * 20.0, -24 + sin(r.t * 1.1 + i * 1.57) * 17.0), fposmod(r.t * 0.6 + i * 0.25, 1.0), Color("fff0c0"), 2)
-		for q in [[0, -4, 1, 9], [-1, -2, 3, 5], [-4, -1, 9, 2], [-3, 1, 7, 1], [-3, 2, 2, 2], [2, 2, 2, 2]]:
-			r.p(_csh.x + q[0], _csh.y + q[1], q[2], q[3], Color("e0a05a"))
-		r.p(_csh.x - 1, _csh.y - 1, 2, 2, Color("fffbef"))
+		_apro_(r, 2, _csh.x - 4, _csh.y - 3.5)
 		_kavar = maxf(0.0, _kavar - r.dt * 0.22)
 		_ho += r.dt * (1.0 - _kavar * 5.0)      # a megrázott hógömbtől fölfelé száll
 		for i in 60:      # hó
 			var m := 1.0 + i % 3 * 0.5
-			r.p(fposmod(i * 47.3 + sin(r.t * 0.7 + i) * 8.0 + _kavar * sin(_ho * 0.5 + i * 0.9) * 26.0, 480.0), fposmod(i * 31.7 + _ho * 9.0 * m, 138.0) - 3.0, 2 if i % 9 == 0 else 1, 2 if i % 9 == 0 else 1, Color(1, 1, 1, 0.5 + 0.15 * (i % 3))))
+			r.f(fposmod(i * 47.3 + sin(r.t * 0.7 + i) * 8.0 + _kavar * sin(_ho * 0.5 + i * 0.9) * 26.0, 480.0), fposmod(i * 31.7 + _ho * 9.0 * m, 138.0) - 3.0, 1 if i % 4 == 0 else 0.5, 1 if i % 4 == 0 else 0.5, Color(1, 1, 1, 0.5 + 0.15 * (i % 3))))
 	_becsben = true
 	levego.kezi = 0.5
 	helyek.clear()
@@ -714,57 +751,43 @@ func _bodek(r: Rajz) -> void:
 	# puncsosüst gőze
 	for i in 5:
 		var u := fposmod(r.t * 0.35 + i * 0.2, 1.0)
-		r.p(36 + sin(u * 5.0 + i) * 3.0, 92 - u * 24.0, 2, 2, Color(1, 0.96, 0.9, 0.4 * (1.0 - u)))
+		r.f(36 + sin(u * 5.0 + i) * 3.0, 92 - u * 24.0, 1.0 + u, 1.0 + u, Color(1, 0.96, 0.9, 0.4 * (1.0 - u)))
 	if _bogre > 0.0:
 		_bogre -= r.dt
 		var p := _bl.position + Vector2(-9 if _bl.flip_h else 6, -28)
 		Ragyogas.fenyfolt(r, p + Vector2(2, 0), 34, 34, Color(1.0, 0.7, 0.35, 0.35 * minf(1.0, _bogre)))
-		r.p(p.x, p.y, 4, 5, Color("9c2438"))
-		r.p(p.x, p.y, 4, 1, Color("f4ecd8"))
+		_apro_(r, 3, p.x, p.y)
 		for i in 3:
 			var u := fposmod(r.t * 0.5 + i * 0.33, 1.0)
-			r.p(p.x + 1 + sin(u * 6.0 + i), p.y - 2 - u * 11.0, 1, 2, Color(1, 1, 1, 0.5 * (1.0 - u)))
+			r.f(p.x + 1.5 + sin(u * 6.0 + i), p.y - 2 - u * 11.0, 0.5, 1.5, Color(1, 1, 1, 0.5 * (1.0 - u)))
 	# hógömb a pulton; benne egy szürke panel, egyetlen égő ablakkal
 	var hx := 303.0 + (sin(r.t * 40.0) if _kavar > 0.93 else 0.0)
-	r.p(hx - 4, 87, 9, 8, Color("a8c4dc"))
-	r.p(hx - 3, 86, 7, 10, Color("c4dcea"))
-	r.p(hx - 2, 89, 5, 6, Color("6a7086"))
-	r.p(hx, 91, 1, 1, Color("ffdc8a"))
-	r.p(hx - 4, 95, 9, 2, Color("6e4426"))
-	r.p(hx - 2, 87, 2, 1, Color("ffffff"))
+	_apro_(r, 4, hx - 4, 90)
 	# bádogvonat a pulton körbe
 	if _vonatka >= 0.0:
 		_vonatka += r.dt
 		var v := 356.0 + fposmod(_vonatka * 13.0, 38.0)
 		for i in 3:
-			var x := roundf(v - i * 6.0)
+			var x := v - i * 5.5
 			if x < 355.0 or x > 392.0:
 				continue
-			r.p(x, 93, 5, 3, [Color("c23446"), Color("3e7a5a"), Color("d09a34")][i])
-			r.p(x, 96, 1, 1, Color("1e1a28"))
-			r.p(x + 3, 96, 1, 1, Color("1e1a28"))
-			if i == 0:
-				r.p(x + 3, 91, 1, 2, Color("1e1a28"))
+			_apro_(r, 5 + i, x, 92)
 		for i in ABLAKOK.size():
 			var f := clampf(_vonatka * 1.6 - i * 0.22, 0.0, 1.0)
 			if f > 0.0:
 				Ragyogas.fenyfolt(r, Vector2(ABLAKOK[i][0], ABLAKOK[i][1]), 16, 18, Color(1.0, 0.8, 0.45, 0.5 * f))
 	else:
 		for i in 3:
-			r.p(358 + i * 6, 93, 5, 3, [Color("d09a34"), Color("3e7a5a"), Color("c23446")][i])
+			_apro_(r, 7 - i, 358 + i * 5.5, 92)
 	# csengő a pulton; galambok a toronyról
-	r.p(420, 91, 5, 4, Color("d8b04a"))
-	r.p(419, 95, 7, 1, Color("8a6a24"))
-	r.p(422, 90, 1, 1, Color("8a6a24"))
+	_apro_(r, 8, 419, 91.5)
 	if _kong > 0.0:
 		_kong += r.dt
 	for i in 5:
 		var u := maxf(0.0, _kong - i * 0.18)
 		var g := Vector2(168 + i * 4 + u * (18 + i * 11) * (1 if i % 2 else -1), 34 + i % 2 * 8 - u * 9.0 - sin(u * 2.0 + i) * 3.0)
 		if g.y > -6.0:
-			r.p(g.x, g.y, 3, 2, Color("8a88b0"))
-			if u > 0.0:
-				r.p(g.x + 1, g.y - (2 if fposmod(r.t * 7.0 + i, 1.0) < 0.5 else -2), 2, 2, Color("b0aed0"))
+			_apro_(r, 9 if u <= 0.0 else 10 if fposmod(r.t * 7.0 + i, 1.0) < 0.5 else 11, g.x, g.y)
 	# fények útban a fa felé
 	for q in _repul.duplicate():
 		q[1] += r.dt / 1.7
@@ -772,7 +795,8 @@ func _bodek(r: Rajz) -> void:
 		var cel := Vector2(270, 88 - _fenyek * 15)
 		var h: Vector2 = q[0].lerp(cel, u) - Vector2(0, sin(u * PI) * 26.0)
 		Ragyogas.fenyfolt(r, h, 22, 22, Color(1.0, 0.85, 0.5, 0.6))
-		r.p(h.x - 1, h.y - 1, 3, 3, Color("fff0c0"))
+		r.f(h.x - 0.5, h.y - 1, 1, 2, Color("fff0c0"))
+		r.f(h.x - 1, h.y - 0.5, 2, 1, Color("fff0c0"))
 		if q[1] >= 1.0:
 			_repul.erase(q)
 			_fenyek += 1
