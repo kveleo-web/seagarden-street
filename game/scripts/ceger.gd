@@ -19,6 +19,7 @@ const CORE := preload("res://art/cim/core.png")
 const COREHOL := Vector2(256, 47)
 # egy motoros árnyképe húz át a vizes úton, időnként, amíg a játékos el nem indítja a játékot (Virág, 2026-12-29; tools/chopper.py)
 const ATER := Chopper.ATER
+const SZOLAL := ATER / 2.0 - 0.35
 var _mt := -4.0
 
 func _ready() -> void:
@@ -31,8 +32,10 @@ func _process(dt: float) -> void:
 	_t += dt
 	if _mt < 0.0 and _mt + dt >= 0.0:
 		Beall.szol(self, "chopper", -9.0)
+	if _kor % 2 == 1 and _mt < SZOLAL and _mt + dt >= SZOLAL:
+		Chopper.odaszol(self, "mt_%d" % (_kor / 2 % 3 + 1))
 	_mt += dt
-	if _mt > ATER:
+	if _mt > ATER + 1.2:
 		_mt = -randf_range(11.0, 19.0)
 		_kor += 1
 	for i in BETUK.size():
@@ -105,8 +108,8 @@ func _motoros() -> void:
 		return
 	var x := roundf(194.0 + (_mt - ATER / 2.0) * 330.0)
 	var no := _kor % 2 == 1
-	if no and _mt > ATER / 2.0 - 0.35:
-		var a := 1.0 - smoothstep(ATER - 0.5, ATER, _mt)
+	if no and _mt > SZOLAL:
+		var a := 1.0 - smoothstep(ATER + 0.6, ATER + 1.2, _mt)
 		Radio.felirat(self, Beall.t("mt_%d" % (_kor / 2 % 3 + 1)), Vector2(clampf(x + 10.0, 210.0, 306.0), 262), a, Color("f0e0c8"))
 	if x > -260.0 and x < 560.0:
 		Chopper.rajz(self, x, 190.0, _mt, -1 if not no else 1 if _mt < ATER / 2.0 + 0.15 else 2)

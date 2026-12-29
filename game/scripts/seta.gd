@@ -151,6 +151,8 @@ func _plakat(r: Rajz) -> void:
 func _process(dt: float) -> void:
 	super._process(dt)
 	if _mt >= 0.0:
+		if _mt < Chopper.ATER / 2.0 - 0.5 and _mt + dt >= Chopper.ATER / 2.0 - 0.5:
+			Chopper.odaszol(self, "mt_4")
 		_mt += dt
 	if bluem == null or not _halad:
 		return

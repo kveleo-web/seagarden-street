@@ -2,6 +2,21 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Nyelvi lektorálás, új felvételek
+
+**Szándék (Virág):** a könyvbe tűzött emlékek és az egész szöveg szigorú lektorálása (döccenők, nyelvi rétegek, erőltetett magyar), és a jóváhagyott mondatok fölvétele.
+
+**Megvalósítva:**
+- Végigolvasva a teljes `szovegek.gd` magyarul és angolul, meg a hallott foszlányok jegyzete. Ami működött, az maradt (a hívás poénjai, Flibs, a Bleibe-oktatások, a foszlányok).
+- Könyv: tizenegy emlék újraírva. Kikerült a két betörő és a leszólt autó, mert keresettek voltak; a helyükön olyasmi áll, ami a jelenetben is megtörténik (puha maradt a kéz, papa a többiekről nem szól).
+- Réteg: a kicsi Bluem mindenütt „anyut” mond (eddig hol anya, hol anyu), apu is „apuként” írja alá a levelét.
+- Döccenők: félmondatok („megint oktatásom lesz”), a lasagnét nem főzik, rádiós mondatok, Terrence régi bejegyzésének angolja megint ugyanazt mondja, mint a magyar.
+- Fölvéve: `uj_1`, `mt_1–4` magyarul és angolul; csak magyarul, mert a szövege változott: `uj_3`, `haz_k6`, `hr_masanya`, `i_v4`. A motoros nő saját hangot kapott; kiabál, és ahogy elhúznak, halkul (`Chopper.odaszol`). Összesen kb. 470 kredit a felvétel.
+
+**Futó játékban ellenőrizve:** mind a hat könyvoldalpár (magyar, angol), a címkép három mondata hanggal és felirattal, a jelenetek betöltése, böngészős futás. A felvételeket leiratozóval is visszaellenőriztem a felirattal szemben. **Nem hallgattam meg füllel**, a hanglejtést Virágnak kell.
+
+**Kívülálló:** nem tudjuk.
+
 ## 2026-12-29 – Kevesebb trágárság
 
 - **Szándék (Virág):** indokolatlanul ne legyen trágárság; ami marad, legyen természetes és kedélyes.

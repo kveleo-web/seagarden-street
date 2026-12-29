@@ -29,3 +29,9 @@ static func rajz(ci: CanvasItem, x: float, y0: float, t: float, no := -1) -> voi
 	for i in 12:      # a kerék mögött fölvert víz
 		var u := fposmod(t * 4.0 + i * 0.173, 1.0)
 		ci.draw_rect(Rect2(roundf(x + 6 - u * (22 + i * 2)), roundf(y + 56 - sin(u * PI) * (6 + i % 4 * 3)), 2 if i % 3 == 0 else 1, 1), Color("93a4c8", 0.6 * (1.0 - u)))
+
+# a hátul ülő nő kiabál valamit; ahogy elhúznak, halkul (tools/csalad_hang.py, motoros)
+static func odaszol(hova: Node, kulcs: String) -> void:
+	var nev := Beall.sorhang(kulcs)
+	var p := Beall.szol(hova, nev, 0.0)
+	p.create_tween().tween_property(p, "volume_db", -16.0, Beall.hossz(nev) * 0.75).set_delay(Beall.hossz(nev) * 0.25).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
