@@ -354,14 +354,21 @@ var _lev := Vector2.ZERO
 var _lev_cel := Vector2.ZERO
 var _lev_t := 0.0
 var _lev_j: Node2D
+var _lev_kulso: Array = []
 func levegoje(j: Node2D, nev: String) -> void:
-	if is_instance_valid(_lev_j) and _lev_j != j and _lev_j.is_inside_tree() and not _lev_j.is_queued_for_deletion():      # beágyazott jelenet: utána a külső visszakapja a magáét
-		var regi := _lev_j
-		var cel := _lev_cel
+	# beágyazott jelenet: utána a külső visszakapja a magáét, akkor is, ha két beágyazott követi egymást
+	var kulso: Array = []
+	if is_instance_valid(_lev_j) and _lev_j != j:
+		kulso = _lev_j.get_meta("kulso", []) if _lev_j.is_queued_for_deletion() or not _lev_j.is_inside_tree() else [weakref(_lev_j), _lev_cel]
+	elif not is_instance_valid(_lev_j):
+		kulso = _lev_kulso
+	if not kulso.is_empty() and kulso[0].get_ref() and kulso[0].get_ref().is_inside_tree() and not kulso[0].get_ref().is_queued_for_deletion():
+		_lev_kulso = kulso
+		j.set_meta("kulso", kulso)
 		j.tree_exiting.connect(func():
-			if is_instance_valid(regi) and _lev_j == j:
-				_lev_j = regi
-				_lev_cel = cel, CONNECT_ONE_SHOT)
+			if kulso[0].get_ref() and (not is_instance_valid(_lev_j) or _lev_j == j):
+				_lev_j = kulso[0].get_ref()
+				_lev_cel = kulso[1], CONNECT_ONE_SHOT)
 	var q: Array = LEVEGO.get(nev, [0.0, 0.0])
 	_lev_cel = Vector2(q[0], q[1])
 	_lev_j = j

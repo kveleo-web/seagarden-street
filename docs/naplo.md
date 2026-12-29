@@ -12,6 +12,8 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 
 A jelenet tétlenül elakadt a saját asztal első megnézése után; javítva.
 
+Két egymás utáni beágyazott jelenet (szoba, robogó) után a ház nem kapta vissza a légkörét és a 35 mp-es továbblépést; javítva (`beall.gd`).
+
 Lassú gépen (kb. 12 képkocka/mp alatt) Bluem ide-oda járt a célpont körül, és ott ragadt; javítva (`jelenet.gd`).
 
 **Ellenőrzés:** a jelenet tétlenül végigér, a két felirat elfér. Tíz képkocka/mp-cel is végigér.
