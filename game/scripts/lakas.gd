@@ -102,6 +102,8 @@ func _estifeny() -> void:
 
 # ugyanaz a fény azokra, akik a sötétítés előtt vannak (a csukott dobozok)
 func _fenyben(p: Vector2) -> Color:
+	if _estif == null:
+		return Color.WHITE
 	var f := 0.0
 	var l: Array = _estif.get_shader_parameter("lampa")
 	var e: Array = _estif.get_shader_parameter("ero")

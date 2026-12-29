@@ -69,6 +69,11 @@ func _helyek() -> void:
 		helyek[-1]["fo"] = _valasztott
 	helyek = helyek.filter(func(h): return not h.fn in ([_bejarat, _lefekszik] if reggel else [_bejarat]))
 
+# az esti fény csak este ül a lakásra
+func _estifeny() -> void:
+	if not reggel:
+		super()
+
 # --- reggel ---
 func _van() -> Array:
 	return ["zold"] + (Beall.kor.get("van", []) as Array)

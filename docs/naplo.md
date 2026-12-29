@@ -2,6 +2,14 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Önkritika: rövidebb, átrendezett demó
+
+- **Mit:** Az új sorrend: étkező, autó, FLIDA, ovi, konyha és családi ház, hívás, régi gép, kamaszszoba a robogós fiúval, két hazatérés, este Terrence-szel, képeslap. A lift, a német hívás, a BOMIDO, a kert, a tánc, Berlin és a harmadik hazatérés a demó után jön. A hívásban egy keresés maradt, a hétvégén két válasz után továbbmegy a játék. A vacsora a filmsorokkal mindenkinek a fő útra került. Az esti lakásban egy meleg fény uralkodik (`shaders/szobafeny.gdshader`), a sötét végén csak a gép és a telefon világít. Egyféle jelölőpont van, és sosem ül Bluemre. A FLIDA polcai hátrébb húzódtak, a fejlécekben felirat van az üres téglalap helyett (`tools/flida_polc.py`).
+- **Miért:** Virág: „ne unjam, mert már nagyon unom”, „a gpt javaslatai alapján lehetne sorrendátrendezés”, és kemény önkritikát kért. A demó 32 perc volt, és a legfontosabb este a legtöbb játékosnak kimaradt.
+- **Nyom:** `jatek.gd` (SORREND, KORA, `_lepes`), `haz.gd` (`csak`), `hazateres.gd` (`rovid`), `hivas.gd`, `szobam.gd`, `lakas.gd`, `jelzo.gd`. A nyomozótábla tetején ott az új út.
+- **Ellenőrzés:** a tapogatózó robot 24,5 perc alatt ér a képeslapig, a tétlen is végigjut; véletlen kattintgatás a házban, a kamaszszobában, a hazatérésben, a hívásban és a lakásban beragadás nélkül; mentés, ikonok, angol kör rendben. Két régi hiba javítva: a hívás örökké tarthatott, és a robogós rész után leállt a magától továbblépés.
+- **Még gyenge:** a hazatérés hat perc, ez a leghosszabb egyben. Az ovi homályos. A közelképek (tányér, szendvics, levél) más kézből valónak látszanak.
+
 ## 2026-12-29 – A kamasz Bluem új tükörképe, frufru nélkül
 
 - **Mit:** A tükörben Bluem oldalról áll oda (B portré), egy pillanat alatt szembefordul magával (A portré), és amikor elmegy, elfordul. Szemből néha pislog. A haja hosszú, oldalra csúszott copf a háta közepéig. A pattanások a portré képpontrácsán ülnek. A 14 éves kis figura tupírozott frufruja is kikerült, ugyanezt a copfot kapta.

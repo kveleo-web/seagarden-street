@@ -143,6 +143,8 @@ Négy érzés váltja egymást, és mindegyiknek megvan a saját eszköze. Kett�
 
 ## Külső átnézések (Codex és Gemini, 2026-12-29; döntés még nincs)
 
+**Megépült (2026-12-29):** GPT sorrendje alapján rövidült és átrendeződött a demó (`docs/naplo.md`). A többi javaslatról még nincs döntés.
+
 **Mindkettő ezt mondja:** a demó véget ér, mielőtt kiderül, mitől fél Bluem. Mindkettő rövidítené a kantin, a táncóra, a hívás és az ovi ismétlődő részeit.
 
 **Megépült (2026-12-29):** a demó új íve, a telefonnál a játékos dönt, a húzások, a panel a lakás előtt, Käthe levele nem hagyható ki.
