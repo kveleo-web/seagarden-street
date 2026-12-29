@@ -396,6 +396,9 @@ func _unhandled_input(e: InputEvent) -> void:
 
 # Mióta nem csinált semmit. Aki elakad, annál is továbbmegy az idő; kiírás nincs róla (Virág, 2026-12-28).
 var _tetlen := 0.0
+func magatol() -> bool:      # a későbbi éveknek saját órájuk van; egy odaküldött gombnyomás csak újraindítaná
+	return true if _resz == 3 else super.magatol()
+
 func _elakadt(mp := 28.0) -> bool:
 	if _ul or _fog or _beszel or not _szabad or _papakep:
 		_tetlen = 0.0

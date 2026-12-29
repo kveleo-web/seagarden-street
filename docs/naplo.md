@@ -12,7 +12,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 
 A jelenet tétlenül elakadt a saját asztal első megnézése után; javítva.
 
-Két egymás utáni beágyazott jelenet (szoba, robogó) után a ház nem kapta vissza a légkörét és a 35 mp-es továbblépést; javítva (`beall.gd`).
+Két egymás utáni beágyazott jelenet (szoba, robogó) után a ház nem kapta vissza a légkörét és a 35 mp-es továbblépést; javítva (`beall.gd`). A ház késői éveiben a magától lépés csak újraindította a várakozást, ezért ott a jelenet saját órája visz tovább (`haz.gd`); 12 és 30 fps-en érintés nélkül végigmegy.
 
 Lassú gépen (kb. 12 képkocka/mp alatt) Bluem ide-oda járt a célpont körül, és ott ragadt; javítva (`jelenet.gd`).
 
