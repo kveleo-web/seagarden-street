@@ -760,6 +760,8 @@ func _process(delta: float) -> void:
 	elif _cel >= 0.0:
 		irany = sign(_cel - jatekos.position.x)
 		if abs(_cel - jatekos.position.x) < maxf(2.0, _seb * delta * 0.75):      # lassú gépen nagyobbat lép: ne járjon ide-oda a cél körül
+			if absf(_cel - jatekos.position.x) >= 2.0:
+				jatekos.position.x = _cel
 			_cel = -1.0
 			irany = 0.0
 			if not _celhely.is_empty():
