@@ -69,7 +69,7 @@ for (const n of ['anyu', 'apu_nyar', 'papa_nyar', 'nagyi_nyar', 'bluem_ovis']) A
 ALAK.nagyi_nyar_ul.n = R('bkabat', 0, 1, 2, 3);      // ülve hosszú, sötét szoknya
 ALAK.papa_nyar_ul.haj = 'fiu'; ALAK.papa_nyar_ul.sap = 0;      // bent nincs rajta kalap
 ALAK.bluem_kamasz = { ...ALAK.bluem_felnott, h: ['4e3e2e', '6e5c3c', ...R('khaj', 0, 1)], k: R('viz', 2, 3, 4, 5), v: 13, d: 9.8, c_: 12, t: 1, mag: .95 };
-ALAK.bluem_tini = { ...ALAK.bluem_kamasz, haj: 'tupir', k: R('kruha', 0, 1, 2, 3), v: 12.4, c_: 13.4, alja: 29, cipzar: 0, gomb: 1, pattanas: 1, gorny: 2, mag: .97 };      // tizennégy: tupírozott frufru, apu kockás inge, pattanások (Virág, 2026-12-27)
+ALAK.bluem_tini = { ...ALAK.bluem_kamasz, haj: 'oldalcopf', k: R('kruha', 0, 1, 2, 3), v: 12.4, c_: 13.4, alja: 29, cipzar: 0, gomb: 1, pattanas: 1, gorny: 2, mag: .97 };      // tizennégy: hosszú, oldalra csúszott copf, frufru nélkül, apu kockás inge, pattanások (Virág, 2026-12-27)
 Object.assign(ALAK.bluem_ovis_ul, { ules: 18, comb: 12.5 });      // a samlin: gyerekláb, nem felnőtt székhez
 // rózsaszín napszemüveg (Virág, 2026-12-28): a robogós nyáron, és felnőttként, ha mentoráltnak érzi magát, fölveheti
 const NAPSZ = ['8a2a58', 'e0609a', 'ffb4d0'];
@@ -308,10 +308,12 @@ function kep(A, F) {
   const alap = [[4.3, 9.2], [3.6, 12], [.4, 13.3], [-3.6, 12.2], [-5.5, 8.6], [-5.2, 5], [-3.8, 3.4], [-2.4, 4.6], [-2, 7.6], [-.4, 9.4], [2.2, 9.8]];
   const feny = () => A.uj && !A.rov && fh === 'derekig' ? haj([[1, 12.6], [3, 11.6], [1.6, 10.8], [-1, 11.4]], Z[3], Z) : haj([[.6, 12.8], [3.2, 11.4], [1.6, 10.2], [-1.6, 10.6], [-2.8, 11.8]], Z[3], Z);
   if (fh === 'bob') { haj([[4.4, 9.4], [3.4, 12.2], [0, 13.4], [-4, 12.2], [-6, 8.4], [-6.4, 3.4], [-6 + lib * .4, -.6], [-3.8, -2], [-2.2, -.4], [-2, 4], [-1.2, 8], [2, 10]], Z[2]); haj([[-3.4, 12], [-6.2, 8], [-6.6, 3], [-6, -1], [-4.4, -1.4], [-4.6, 5]], Z[1], Z); feny(); }
-  if (fh === 'tupir') {      // nagy, belőtt frufru és oldalra csúszott hajgumi
-    haj([[4.4, 9.4], [3.4, 13], [-1, 15], [-5, 13.4], [-7.2, 8.8], [-7.4, 3], [-6.8 + lib * .4, -2.4], [-4.4 + lib * .5, -3.4], [-2.4, -1], [-1.8, 4], [-1, 8], [2, 10]], Z[1]);
-    haj([[-1.2, 9.6], [-1.6, 14.2], [.6, 17], [3.8, 17.4], [6.6, 15.4], [7.2, 12], [6.2, 8.8], [4.8, 7.4], [3.4, 8.6], [1.4, 7.6]], Z[2]); haj([[1.2, 13], [2.2, 15.8], [4.6, 15.8], [5.6, 13.4], [3.6, 12]], Z[3], Z);
-    haj([[-6.2, 11.6], [-9.4, 13], [-10.6, 9], [-9.8 + lib, 4.6], [-7.6, 5.4], [-6.6, 8.6]], Z[2]); haj([[-6, 12], [-7.8, 12.2], [-7.4, 9.4], [-5.8, 9.4]], 'c85690');
+  if (fh === 'oldalcopf') {      // hátrafogott haj, oldalra csúszott hajgumi, hosszú copf a háta közepéig; frufru nincs (Virág, 2026-12-29)
+    const w = h => walk ? Math.sin(4 * PI * (p - .06 - h * .2)) * 1.3 * h : 0;
+    haj([[-4.4, 11.4], [-7, 11.6], [-8.8, 8.8], [-9.2 + w(.2), 3], [-9.6 + w(.5), -4], [-9.4 + w(.8), -11], [-8 + w(1), -16.4], [-6.4 + w(1), -13], [-5.4 + w(.6), -6], [-5, 1], [-4.2, 6]], Z[2]);
+    haj([[-7, 11.2], [-8.8, 8.6], [-9.2 + w(.2), 3], [-9.6 + w(.5), -4], [-9.4 + w(.8), -11], [-8.2 + w(1), -15.6], [-7.8 + w(.6), -7], [-7.4, 2]], Z[1], Z);
+    haj([[4.3, 9.4], [3.4, 12.2], [.2, 13.4], [-3.6, 12.4], [-5.6, 8.8], [-5.2, 5], [-3.8, 3], [-2.4, 4.4], [-1.8, 7.8], [.2, 9.8], [2.6, 10.4]], Z[2]); haj([[-3.4, 12], [-5.6, 8.6], [-5.2, 4.8], [-3.8, 3.2], [-4, 8]], Z[1], Z); feny();
+    haj([[-4.6, 12], [-6.6, 12], [-6.8, 9.4], [-4.8, 9.2]], 'c85690');
   }
   if (fh === 'francia') {      // vállig érő, laza, frufruval (Ute, Virág, 2026-12-27)
     haj([[4.9, 9], [4.2, 12.2], [.6, 13.8], [-3.8, 12.6], [-6.4, 8.8], [-7.2, 3.6], [-7.4 + lib * .4, -1.4], [-6.4 + lib * .7, -4.6], [-4.6 + lib * .6, -3.6], [-3, -4.4], [-1.8, -1.6], [-1.6, 3], [-1, 7.2], [1.6, 8.6]], Z[2]);

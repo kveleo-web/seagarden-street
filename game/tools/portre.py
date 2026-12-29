@@ -1,6 +1,6 @@
 """Közeli portrék a kamaszszoba szőke poszterfiújának nyelvén (Virág, 2026-12-29): kis belső rács, sorról sorra megadott képpontok, egész számú nagyítás.
 Az arc: egy alap, egy árnyék, egy sötét a vonásoknak. Szem 2-3 képpont, orr pár képpont, száj egy rövid sor. Sokszög, ellipszis, simítás nincs.
-Kimenet (próba, a játék még nem használja): <mappa>/<nev>.png, 100x100 rács, átlátszó háttér. python3 tools/portre.py <mappa>"""
+Kimenet: <mappa>/<nev>.png, 100x100 rács, átlátszó háttér: python3 tools/portre.py <mappa>. Mappa nélkül a játék tükre készül el (art/haz/tini_tukor.png: B, C, A kocka, 240x135)."""
 import sys
 from PIL import Image
 H = lambda c: tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
@@ -105,24 +105,29 @@ def _galler(l, n, dx=0):
     l.sor(58, n, '45-55*2 45-54 46-53 47-52 48-51 49-50 49', dx)
     l.sor(57, ING[2], '42-44 40-44 39-45 39-46 40-47 42-48 45-48', dx); l.sor(57, ING[1], '56-58 56-60 55-61 54-61 53-60 52-58 51-55', dx)
 
+def _copf(l, y0, dx=0):      # oldalra csúszott, hosszú copf: a válla előtt a háta közepéig érne; frufruja nincs (Virág, 2026-12-29)
+    h, h2, h3 = HAJ
+    l.sor(y0, h2, '61-67 61-70 62-72 62-73 63-74*3 63-75*6 64-75*5 64-74*7 63-74*6 63-73*7 62-73*7 62-72*7 61-72*6 61-71*5 62-71*4 62-70*3 63-70*2 63-68,70 64-67 65-66', dx)
+    l.sor(y0 + 3, h, '64-68 65-69 66-70*4 67-71*6 67-70*6 66-70*6 66-69*7 65-69*7 65-68*7 64-68*7 64-67*6 65-67*4 65-66*2', dx)
+    l.sor(y0 + 6, h3, '68-69*5 69*4 . . 68-69*3 68*4', dx)
+    l.sor(y0 + 22, '7a6030', '. . . . . . . . 72*9 71*10 70*9', dx)
+
 def bluem_a():      # szemből, a poszterfiú felépítésével
     l = Lap(); a, b, n, v = F; h, h2, h3 = HAJ
-    l.sor(17, h2, '62-68 62-71 62-73 63-74*2 64-75*7 65-75*5 66-74*6 67-74*4 67-73*5 68-72*4 68-71*3 69-70')                    # copf
-    _test(l); l.sor(48, n, '45-56*11'); _galler(l, n)
+    _test(l); l.sor(48, n, '45-56*11'); _galler(l, n); _copf(l, 17)
     l.sor(26, a, '42-58 40-60 39-61*15 39-60*3 40-60*2 41-59 42-58 43-57 45-55 47-53')
     l.sor(28, b, '58-61*4 57-61*12 56-60*3 55-60*2 54-59 53-58 51-57 49-55 49-53')
-    l.sor(13, h, '46-55 42-59 40-61 38-63 37-64 36-64 35-65*3 34-65*4 34-46,53-66 34-43,56-66 34-41,58-66 34-40,60-66 34-39,61-66*4 34-38,62-66*4 35-38,62-65*4 35-37,62-65*2 36-37 36')
+    l.sor(13, h, '46-55 42-59 40-61 38-63 37-64 36-64 35-65*3 34-65*4 34-46,53-66 34-43,56-66 34-41,58-66 34-40,60-66 34-39,61-66*4 34-38,62-66*4 35-38,62-63*4 35-37*2 36-37 36')
     l.sor(14, h2, '55-59 57-61 58-63 59-64 60-64 60-65*3 61-65*4 61-66*2 61-66 61-66*4 62-66*4 62-65*5')
     l.sor(16, h3, '43-49 41-45 40-43 38-41 38-40 37-39')
     l.sor(18, 'c85690', '65-67 65-68*3 65-67')
     l.sor(32, '8a6c44', '42-47,53-58 42-46,54-58'); l.sor(35, v, '43-45 43-45'); l.sor(35, v, '54-56 54-56')
     l.sor(40, b, '51 51 49-52'); l.sor(46, 'a85a54', '47-53')
-    return l.im
+    return _lyuk(l.im)
 
 def _profil(l, vonas):
     a, b, n, v = F; h, h2, h3 = HAJ
-    l.sor(20, h2, '62-68 62-71 62-73 64-75*2 65-76*5 66-76*5 66-75*6 67-75*5 67-74*4 68-73*4 69-72*3 70-71')
-    _test(l); l.sor(46, n, '45-57*13'); _galler(l, n, 1)
+    _test(l); l.sor(46, n, '45-57*13'); _galler(l, n); _copf(l, 20)
     # homlok, orrnyereg, kicsi orr, ajak, áll egy vonalban
     l.sor(27, a, '35-62*2 34-62*5 34-62 35-62*2 35-61 34-61 33-61 32-61 32-60 34-60 35-60 34-60 35-60 35-60 35-60 34-59 34-58 34-56 35-53 37-49 39-45')
     l.sor(41, b, '52-60*3 51-60*3 50-60 48-59 47-58 45-56 43-53 42-49 41-45')
@@ -133,13 +138,19 @@ def _profil(l, vonas):
     if vonas: l.sor(36, v, '38-39 38-39')
     if vonas > 1: l.sor(46, 'a85a54', '35-38')
 
+def _lyuk(im):      # egy-két képpontos lyuk a haj és a copf között: a sötét hajszín tölti ki
+    q = im.load()
+    for y in range(20, 60):
+        for x in range(1, 98):
+            if not q[x, y][3] and q[x - 1, y][3] and (q[x + 1, y][3] or q[x + 2, y][3]): q[x, y] = H(HAJ[1])
+    return im
+
 def bluem_b():      # profil, szinte arctalan: csak a szem
-    l = Lap(); _profil(l, 1); return l.im
+    l = Lap(); _profil(l, 1); return _lyuk(l.im)
 
 def bluem_c():      # enyhe háromnegyed
     l = Lap(); a, b, n, v = F; h, h2, h3 = HAJ
-    l.sor(18, h2, '63-69 63-72 63-74 64-75*2 65-76*6 66-76*6 67-75*5 68-75*5 69-74*4 69-73*3 70-71')
-    _test(l); l.sor(47, n, '45-56*12'); _galler(l, n)
+    _test(l); l.sor(47, n, '45-56*12'); _galler(l, n); _copf(l, 18)
     l.sor(25, a, '42-57 38-60 36-61*7 35-61*2 36-61*2 36-60*2 35-60*4 36-60*3 36-59*2 37-58 38-57 39-55 41-52 43-49')
     l.sor(27, b, '57-61*10 56-61 56-60*2 55-60*4 54-60*3 53-59*2 52-58 50-57 48-55 46-52 45-49')
     l.sor(15, h, '45-55 41-59 39-61 37-63 36-65 35-66 34-66*2 34-67*3 34-46,51-67 34-44,53-67 35-43,55-67 35-40,57-67 35-37,58-67 35-36,59-67 35,60-67 60-66*4 60-65*4 60-64*3 60-63*2')
@@ -150,8 +161,20 @@ def bluem_c():      # enyhe háromnegyed
     l.sor(41, h, '61-62 61-62 62 62-63 62 63')
     l.sor(32, '8a6c44', '38-41,47-52 38-40,47-51'); l.sor(35, v, '39-40 39-40'); l.sor(35, v, '48-50 48-50')
     l.sor(38, b, '44 44 43-44 41-44'); l.sor(46, 'a85a54', '40-46')
-    return l.im
+    return _lyuk(l.im)
 
 MIND = {'papa': papa, 'nagyi': nagyi, 'or': or_, 'bluem_a': bluem_a, 'bluem_b': bluem_b, 'bluem_c': bluem_c}
+
+def tukor():      # oldalról áll oda (B), szembefordul magával (A); a C a fordulás közepe
+    import portre_hatter as Hh
+    ki = Image.new('RGBA', (720, 135))
+    for i, f in enumerate((bluem_b(), bluem_c(), bluem_a())):
+        k = Hh.tukor().convert('RGBA'); t = Image.new('RGBA', (100, 117)); t.paste(f, (0, 0)); u = f.crop((0, 99, 100, 100))
+        for y in range(100, 117): t.paste(u, (0, y))
+        k.alpha_composite(t, (70, 18)); ki.paste(k, (i * 240, 0))
+    ki.convert('RGB').save('art/haz/tini_tukor.png', optimize=True)
+
 if __name__ == '__main__':
-    for k, f in MIND.items(): f().save(f'{sys.argv[1]}/{k}.png')
+    if len(sys.argv) > 1:
+        for n, f in MIND.items(): f().save(f'{sys.argv[1]}/{n}.png')
+    else: tukor()

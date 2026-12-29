@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – A kamasz Bluem új tükörképe, frufru nélkül
+
+- **Mit:** A tükörben Bluem oldalról áll oda (B portré), egy pillanat alatt szembefordul magával (A portré), és amikor elmegy, elfordul. Szemből néha pislog. A haja hosszú, oldalra csúszott copf a háta közepéig. A pattanások a portré képpontrácsán ülnek. A 14 éves kis figura tupírozott frufruja is kikerült, ugyanezt a copfot kapta.
+- **Miért:** Virág az A-t és a B-t választotta, és: „sosem volt tupírozott frufrum”. A C portré csak a fordulás köztes kockája, hogy a kép ne ugorjon.
+- **Nyom:** `tools/portre.py` (`tukor`, `_copf`), `scripts/tini_tukor.gd`, `tools/figurak.js` (`oldalcopf`), `art/haz/tini_tukor.png`. A régi `tools/tini_tukor.py` kikerült.
+- **Ellenőrzés:** a fordulás, a nyomkodás, a pislogás és a bezárás képen és futás közben; 115 szkript betölt; lapgyártó: nincs hiba; a szoba robotpróbája.
+
 ## 2026-12-29 – Minden figura az új formavilágban
 
 - **Mit:** A jóváhagyott próbalap módján újrarajzolva mind a 115 figuralap (álló, járó, ülő, guggoló, a kétszeres nagyítás és a mellékszereplők mozdulatai). Az árnyék színt vált (zöldből kékeszöld, pirosból bordó, kékből ultramarin), a közelebbi kar világosabb a törzsnél, a ruha nagyobb nyugodt folt. A kabátos felnőtt Bluemnek gallérja, zsebe, szegélye van; a galléros-árnyékos vonalak a csípőre tett kéznél egyszerűbbek lettek. A hajszínek életkoronként maradtak. A kis figuráknak továbbra sincs arca. A démonárnyékok változatlanok.

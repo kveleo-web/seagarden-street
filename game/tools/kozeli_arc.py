@@ -1,6 +1,6 @@
 """Egy arc minden közelképre (Virág, 2026-12-29; a mérce a szőke fiú a félhomályos plakáton): a bőr félárnyékban van, a szemöldök egy sötét sáv,
-a szem egy vonal, az orr egy árnyéksík, a száj két sáv. Körvonal, szemfehérje, ránc nincs. Szemből: őr, nagyi. Oldalról: papa, Bluem a tükörben.
-Futtatás a game/ mappából, az auto_kozel.py és a tini_tukor.py után (többször is futhat): python3 tools/kozeli_arc.py"""
+a szem egy vonal, az orr egy árnyéksík, a száj két sáv. Körvonal, szemfehérje, ránc nincs. Szemből: őr, nagyi. Oldalról: papa. (Bluem a tükörben: portre.py.)
+Futtatás a game/ mappából, az auto_kozel.py után (többször is futhat): python3 tools/kozeli_arc.py"""
 import sys
 from PIL import Image, ImageDraw
 sys.argv = sys.argv[:1]
@@ -52,26 +52,10 @@ def or_():
     S([(101, 72), (104, 72), (107, 87), (102, 90), (95, 89), (101, 85)], v3)
     S([(86, 95), (90, 92), (101, 90), (112, 92), (116, 95), (108, 95), (101, 94), (93, 95)], '3a3434'); S([(94, 97), (109, 97), (108, 98), (95, 98)], '4e2c30'); S([(97, 99), (106, 99), (104, 100), (99, 100)], '94584f')
     im.putalpha(a); im.save('art/auto/hatar_or_kozel.png')
-def tukor():
-    im = Image.open('art/haz/tini_tukor.png').convert('RGBA'); q = im.load()
-    for y in range(im.height):      # a fal és a tükörbeli szoba ugyanabban a lila félhomályban, mint a szoba (szoba_nagy.py)
-        for x in range(im.width):
-            c = q[x, y]
-            if c in ((150, 131, 100, 255), (138, 120, 94, 255)) or c[:3] in ((142, 106, 92), (154, 120, 106), (126, 110, 82)): q[x, y] = (int(c[0] * .55 + 8), int(c[1] * .5 + 6), int(c[2] * .74 + 16), 255)
-            elif x > 315 and 26 <= y < 119 and c[:3] in ((74, 164, 170), (232, 228, 216), (216, 168, 136), (220, 188, 116), (242, 193, 78)): q[x, y] = (int(c[0] * .5 + 10), int(c[1] * .45 + 8), int(c[2] * .62 + 26), 255)      # a plakát
-    im, d = homaly(im); F, S = rajzolok(d)
-    F([(206, 92), (240, 96), (244, 116), (234, 136), (214, 150), (202, 146), (200, 130), (204, 108)], v2)
-    F([(244, 98), (262, 100), (260, 116), (250, 134), (236, 147), (212, 159), (230, 144), (241, 128)], v3)
-    S([(203, 97), (212, 95), (223, 98), (222, 101), (212, 98), (204, 100)], '5e4634')      # szemöldök
-    S([(201, 106), (214, 106), (218, 108), (213, 109), (202, 108)], '33232a'); d.line([(203, 109), (206, 109)], fill=SZEM)
-    F([(203, 104), (206, 110), (207, 122), (200, 129), (194, 126), (193, 121), (199, 112)], v1); S([(207, 112), (211, 122), (205, 129), (196, 129), (203, 124)], v3)
-    S([(198, 139), (204, 138), (210, 140), (210, 141), (203, 141), (197, 141)], '6a3a3c'); S([(198, 142), (207, 142), (205, 145), (199, 145)], 'a8645a'); F([(201, 148), (212, 148), (216, 154), (208, 159), (202, 155)], v1)
-    F([(212, 113), (224, 110), (236, 116), (228, 121), (216, 120)], 'ab7463')      # arccsont
-    im.save('art/haz/tini_tukor.png')
 def visszapillanto():      # apu tekintete: szemöldök, vonalnyi szem, orrnyereg; nem rajzfilmszem
     im = Image.open('art/auto/szelvedo.png').convert('RGBA'); d = ImageDraw.Draw(im); T = lambda x, y, w, h, c: d.rectangle((x, y, x + w - 1, y + h - 1), fill=H(c))
     T(224, 41, 34, 9, v3); T(224, 41, 34, 1, v4); T(226, 47, 9, 3, v2); T(247, 47, 9, 3, v3); T(239, 43, 4, 7, v2); T(243, 43, 2, 7, v4)
     T(228, 42, 9, 1, '3a2a28'); T(227, 43, 4, 1, '3a2a28'); T(246, 42, 9, 1, '3a2a28'); T(252, 43, 4, 1, '3a2a28')
     T(229, 45, 7, 1, '33232a'); T(247, 45, 7, 1, '33232a'); T(232, 46, 2, 1, '46586c'); T(249, 46, 2, 1, '46586c')
     im.convert('RGB').save('art/auto/szelvedo.png')
-if __name__ == '__main__': papa(); nagyi(); or_(); tukor(); visszapillanto()
+if __name__ == '__main__': papa(); nagyi(); or_(); visszapillanto()
