@@ -150,6 +150,9 @@ func _sajat() -> void:
 		bluem.flip_h = bluem.position.x > D_X
 		await var_(0.7)
 		await _app("as_d")
+		for q in helyek:      # másodszorra is ide kell jönnie, magától is
+			if q.fo:
+				q.volt = false
 		return
 	helyek.clear()
 	sugo("")

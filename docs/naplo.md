@@ -10,6 +10,8 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 
 **Nyom:** `asztal.gd` `_ketapp`; `game/tools/demo_naplo.gd`, `game/tools/atnezo_csomag.py`.
 
+A jelenet tétlenül elakadt a saját asztal első megnézése után; javítva.
+
 **Ellenőrzés:** a jelenet tétlenül végigér, a két felirat elfér.
 
 ## 2026-12-29: a harmadik GPT-átnézés hibái, és egy saját poén
