@@ -16,6 +16,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - **Hallott foszlány leírt párbeszéd helyett (Virág, 2026-12-27):** a körülötte zajló életet hallani, felirat és buborék nélkül, hétköznapi, félbehagyott, nem színészes mondatokban. Buborék annak jár, aki Bluemhez szól. A terek tele vannak tárgyakkal: nincs visszhang, a távolságot hangerő, tompaság és oldal adja.
 - **A nyomasztás szabályai (Virág, 2026-12-27), a már kész és az ezután jövő részekre is:**
   - A háttérből jön: hallott, hétköznapi foszlányokból, amelyek nem Bluemnek szólnak. Akinek szóba kerül az élete, az sosem ő, mégis talál.
+  - **Bluem nem irigy (Virág, 2026-12-29):** a hitel, az Apgar, a szerelő és az építkezés untatja, nem fáj neki. Az élményre lenne kíváncsi (a grillhús íze, a délutáni fény a medencén, milyen sneakert akar a kamasz, mitől érezte magát valaki Nigellának), de arról sosem mesélnek. Nem megkeseredett: a levegő ott sűrűsödik, ahol valakit elintéznek, nem ott, ahol másnak jó.
   - Mosolyogva, udvariasan, becézve marnak. Nem kiabálnak, nem gonoszkodnak nyíltan.
   - Az önigazolás minden témába beszivárog (pénz, gyerek, ház, spórolás, főzés), és a túladagolásától lesz fojtó.
   - Saját magukat buktatják le egy apró részlettel. Senki nem mondja ki, mi a gáz: a szöveg, a felirat és Bluem sem.

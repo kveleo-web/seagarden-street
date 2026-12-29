@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29: Bluem nem irigy
+
+**Mit:** a kantinban a hitelnél, az Apgarnál, a futásnál és a konyhaszigetnél tiszta marad a levegő, Bluem unottan tologatja az uborkát. A gyerekszobánál, Katinál, a „keressen mást”-nál és az éjszakáknál sűrűsödik.
+
+**Miért:** Virág: a játékban megkeseredettnek látszott, aki irigy mások boldogságára.
+
+**Nyom:** `CLAUDE.md`, a nyomasztás szabályai; `kantin.gd` `UNALMAS`.
+
+**Ellenőrzés:** a jelenet végigér; a sűrűség a két fajta résznél lemérve.
+
 ## 2026-12-29: terv a kíváncsiságról
 
 **Mit:** egy jelenet terve, a játék nem változott.

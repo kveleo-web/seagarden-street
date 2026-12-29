@@ -164,6 +164,8 @@ Négy érzés váltja egymást, és mindegyiknek megvan a saját eszköze. Kett�
 
 **A jelenet:** a nő, akit a kantinban a húszmilliós önrészről és a grillről hallani, délután megáll Bluem asztalánál. Az egyik félmondat a pénzre felel, a másik azt kérdezi, milyen kint ülni. Ha ezt kérdezi, néhány másodpercig az ő kertje látszik este, amikor már mindenki bement. Aztán vissza, és folytatja a hitelt.
 
+**A kiindulás Virág saját mondata (2026-12-29):** Bluem nem irigy arra, hogy valakihez jön a szerelő; azt hiányolja, hogy a jó részéről soha nem mesélnek. A nő válasza ezért az ő példáiból épül: a grillhús íze, a délutáni fény a vízen. Nyitva marad az is, hogy lehet, csak eddig a rétegig nem jutott el.
+
 **Később:** ha Bluem kérdezett, a nő egy másik hétfőn a liftben visszakérdez valamire, amit Bluem mondott. Ha nem, a nő csak köszön.
 
 **Korlátok:** egy ember, egy kert, egy visszakérdezés. Nincs kérdezős rendszer, nem lépünk be mások fejébe sorban, senki nem mondja ki a tanulságot. A demóban nincs benne, az irodai részhez tartozik.

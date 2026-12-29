@@ -247,6 +247,30 @@ func _tavoli() -> void:      # a távolabbi asztalok, alattuk
 
 # Ahogy a többiek beszélnek, megtelik a levegő (Virág, 2026-12-27): ugyanaz az erőtér, mint a szörnyek körül, csak itt nincs szörny.
 # Falatról falatra nő, akkor is, ha Bluem nem eszik tovább; minden mondattal lök egyet. Amikor mindenki elhallgat, a levegő is megáll.
+# Az önrész, az Apgar, a futás és a konyhasziget nem bántja, csak untatja: nem irigy (Virág, 2026-12-29). Ilyenkor tiszta a levegő, és az uborkát tologatja.
+# Ott sűrűsödik, ahol valakit elintéznek: a „gyerekszoba”, Kati, a „keressen mást”, az éjszakák.
+const UNALMAS := [[0.0, 0.22], [0.6, 0.8], [0.87, 1.01]]
+var _untan := -1
+func _unalmas() -> bool:
+	if _most != "duo_" or _csend:
+		return false
+	for i in UNALMAS.size():
+		if _hol >= UNALMAS[i][0] and _hol < UNALMAS[i][1]:
+			if _untan != i and _hol > UNALMAS[i][0] + 0.05:
+				_untan = i
+				_piszkal()
+			return true
+	return false
+
+func _piszkal() -> void:
+	for k in [1, 0, 1, 1, 0]:
+		if _rag or _foglal or _nyel or not _figyel:
+			return
+		_bk(k)
+		if k == 1:
+			Beall.hang("koppan", -24.0, randf_range(1.5, 1.9))
+		await var_(0.3)
+
 var _feszult: Node2D
 var _regota := 0.0
 var _lok := 0.0
@@ -257,6 +281,8 @@ func _levego(dt: float) -> void:
 	if not _csend:
 		_regota += dt
 	var cel := 0.3 + 0.32 * _falat + minf(0.8, _regota / 45.0) + _lok
+	if _unalmas():
+		cel *= 0.25
 	_feszult.set_meta("szorny", 0.25 if _csend else minf(2.4, cel))
 
 # mindenki elhallgat, és ide figyel
