@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from scipy.signal import butter, sosfilt
 F = 'tools/forras/csalad/'; R = 32000
 T = {k: (h, e) for k, h, e in re.findall(r'"(\w+)": \["((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\]', open('scripts/szovegek.gd').read())}
-HANG = {'hu': {'y': 'xjlfQQ3ynqiEyRpArrT8', 'a': 'dhkvh0NEl1MzSwcemtpw', 'p': 'zqSgQYLgidMI4Wt9Eiri', 'n': 'GR7sEEuYK7zwbszBt9zK', 't': 'WNxHBFUm0NC5fojx98kr', 'l': 'FjP9B4mLkNfFrNuqoeIk', 'f': 'TumdjBNWanlT3ysvclWh', 'g': 'So1xYhVoPuU9ivXmy9r8'},
+HANG = {'hu': {'y': 'xjlfQQ3ynqiEyRpArrT8', 'a': '6vbpfSP90eFGo979ywgW', 'p': 'zqSgQYLgidMI4Wt9Eiri', 'n': 'GR7sEEuYK7zwbszBt9zK', 't': 'WNxHBFUm0NC5fojx98kr', 'l': 'FjP9B4mLkNfFrNuqoeIk', 'f': 'TumdjBNWanlT3ysvclWh', 'g': 'So1xYhVoPuU9ivXmy9r8'},
         'en': {'y': 'MnUw1cSnpiLoLhpd3Hqp', 'a': '1SM7GgM6IMuvQlz2BwM3', 'p': 'pqHfZKP75CvOlQylNhV4', 'n': '5u41aNhyCU6hXOcjPPv0', 't': 'kdnRe2koJdOK4Ovxn2DI', 'l': 'gOkFV1JMCt0G0n9xmBwV', 'f': '9zLFHNGnMvMZLsvkq9sl', 'g': 'Hnpxw7UVU42zyEQIcdkL'}}
 MAG = {'y': .92, 'a': 1, 'p': 1, 'n': 1, 't': 1, 'l': 1, 'f': 1, 'g': 1}      # f: a robogós fiú, g: a haverja, y: anyu, a: apu, p: papa, n: nagyi, t: Terrence anyukája, l: Pista az alattuk lévő teraszon
 KIEJT = {'lecsó': 'letcho', 'Lecsó': 'Letcho', 'Pista': 'Pishta'}      # az angol hangnak
@@ -38,12 +38,16 @@ J = {
  'robogos_tel': ('telefon', [('f', 'rb_h1', '[cheeky, holding back a laugh] '), ('g', 'rb_h2', '[whispering, giggling] '), ('f', 'rb_h3', '[playful] '), ('f', 'rb_h4', '[cheerful] ')]),
  'robogos_haz': ('haz', [('y', 'rb_i1', '[calling to the next room, excited] '), ('y', 'rb_a1', '[eager] '), ('y', 'rb_a2', '[delighted] '), ('y', 'rb_a3', '[knowingly] '), ('a', 'rb_p1', '[dry] '), ('y', 'rb_a4', '[warm] '), ('y', 'rb_a5', '[cheerful] ')]),
  'robogos_kapu': ('utca', [('y', 'rb_a7', '[eager] '), ('y', 'rb_a8', '[reassuring] ')]),
+ # apu újra, magában (Virág, 2026-12-29: ne színészkedjen; kishitű kisvárosi tesitanár). A többi csoportban a régi hangja van, onnan már nem vágjuk.
+ 'apu_haz': ('haz', [('a', 'haz_be1', '[quietly, tired] '), ('a', 'haz_s2', '[mumbling, matter-of-fact] '), ('a', 'haz_k2'), ('a', 'haz_k4', HA), ('a', 'haz_h1', '[mumbling] '), ('a', 'haz_b5', '[hesitant, quietly] '), ('a', 'rb_p1', '[unsure] ')]),
+ 'apu_tev': ('haz', [('a', 'haz_f1', '[quietly, to himself] '), ('a', 'haz_f3', '[mumbling, content] '), ('a', 'haz_hiv2', KI), ('a', 'haz_hiv4', KI)]),
+ 'apu_rud': ('haz', [('a', 'haz_fent1', KI), ('a', 'haz_lent2', KI), ('a', 'haz_jaj', SO)]),
  'terasz_lent': ('lent', [('l', 'pn_l1', '[calling up] ')]),
  'terasz_le': ('terasz', [('t', 'pn_l2', '[calling down, cheerful] ')]),
 }
 TEREM = {'utca': ([], 11000), 'telefon': ([], 3300), 'terasz': ([(5, .12), (8, .08)], 10500), 'lent': ([(12, .2), (23, .12)], 2600), 'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
 os.makedirs(F, exist_ok=True)
-munka = [(n, ny) for n in J for ny in ('hu', 'en') if len(sys.argv) < 3 or n.startswith(sys.argv[2])]
+munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and not (n.startswith('apu_') and ny == 'en')]      # apu angol hangja még nincs kiválasztva
 def kiejt(x): return re.sub('|'.join(KIEJT), lambda m: KIEJT[m[0]], x)
 def felvesz(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'
@@ -91,6 +95,7 @@ def vag(q):
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; ref.setdefault(s[0], []).append(x[int(min(q[1] for q in sz if q[0] == i) * R):int(max(q[2] for q in sz if q[0] == i) * R)])
     ref = {k: np.sqrt(np.mean(np.concatenate(v)[abs(np.concatenate(v)) > .02] ** 2)) for k, v in ref.items()}
     for i, s in enumerate(sor):
+        if s[0] == 'a' and ny == 'hu' and not n.startswith('apu_'): continue
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; a, b = min(q[1] for q in sz if q[0] == i), max(q[2] for q in sz if q[0] == i)
         el = max([q[2] for q in sz if q[0] < i], default=0); ko = min([q[1] for q in sz if q[0] > i], default=len(x) / R)
         x = x[int(max((el + a) / 2, a - .12) * R):int(min((ko + b) / 2, b + .3) * R)].copy()

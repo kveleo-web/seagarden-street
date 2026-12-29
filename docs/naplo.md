@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Apu új magyar hangja
+
+- **Mit:** Apu mind a 20 magyar mondata új hangon szól (Tamás, a négy minta közül a 2-es).
+- **Miért:** Virág: az előző túl színészes volt, nem elég kishitű kisvárosi tesitanár. A 2-es mintát Virág választotta.
+- **Nyom:** `tools/csalad_hang.py` (`apu_haz`, `apu_tev`, `apu_rud`), `tools/anyu_hang.py` (`asztal_apu`), `hang/sz_*.ogg`.
+- **Ellenőrzés:** gépi leirattal visszahallgatva minden mondat a szöveg szerint hangzik el, a vágás nem csonkít. Az angol mondatok még a régi hangon vannak, ahhoz Virág választ.
+
 ## 2026-12-29 – A kocsi egyetlen képpontmérettel („MIXEL!”)
 
 - **Mit:** Az egész kocsijelenet egy rácson van (240×135, kétszeres képpont): nagyi, papa, az őr, a szörnyárnyék, a tarkók, a szélvédő, az oldalablak, a táj, a pára, az eső, az ablaktörlő és a fények. Nagyi Virág GPT-képe szerint készült, papa ugyanabban a kocsiban ül. A tányér közeledése 24 (oldalról 10) külön megrajzolt állás.
