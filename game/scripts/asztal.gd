@@ -395,7 +395,7 @@ func _ketapp() -> void:
 		Beall.hang("kattan", -20.0, 1.3)
 	bemenet = Callable()
 	await var_(3.2)
-	await mond(null, "as_ja", {"hol": Vector2(240, 238), "auto": 1.4})
+	await mond(null, "as_ja", {"hol": Vector2(240, 246), "auto": 2.2})
 	await var_(0.8)
 	Beall.hang("kattan", -14.0, 0.9)
 	_kesz = -1.0      # bezárja a sajátját
