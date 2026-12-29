@@ -2,6 +2,19 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Elakadások, fényes pára, Bluem kézírása, Tavasz ébredése projekt, álmosabb levegő
+
+- **Szándék (Virág):** ne fagyjon be a ház; a séták átmenete legyen fokozatos és egyértelmű irányú; a könyvbe Bluem magától írja az emlékeit; a hívás legyen érthető, „corporate művi happiness”, látványos átszervezési ábrával és hülye projektnévvel; minden más álomszerűbb; lassabban jöjjön az este; több rádióadó szöveggel; mondogató nő a motoros mögött; a takaró ugyanolyan lépcsős legyen, mint a többi rajz.
+- **Megvalósítva:**
+  - Ház: a tétlen játékos helyett Bluem magától odamegy a fő dologhoz, a cél körül futófény jelzi az utat.
+  - Séták: fénylő esőpára (`parafuggony.gd`), Bluem a párában lesz idősebb vagy fiatalabb. Este: lassú, folyamatos sötétedés.
+  - Könyv: a végén üres lapok, ide ír Bluem saját kézírással (`tools/kezuras.py`, `kezuras.gd`), ragasztott képekkel (`tools/konyv_kepek.py`). A képek közelről nézhetők, a régebbi bejegyzések visszalapozhatók. Csak olyan van benne, ami a játékban megtörtént.
+  - Hívás: Tavasz ébredése projekt, a tavalyi a Pirkadat 2.0. Napirend, címdia, „Laposabb” dia hat szinttel, színes, olvasható ábra (péntek, ma, január), saját céges zene (`tools/tavasz_zene.py`). A lámpa érzékelőjén fogy a fénysor, a falon tábla mutatja, hogy integetni kell; a program kiírja, ha jelentkezésnek veszi.
+  - Levegő: `emlek.gdshader` derengése: puha udvar a világos dolgok körül, lilás árnyék, lassan úszó fény, és egy nagyon halk akkord (`tools/alom_hang.py`). A hívás, a gépek, a bolt és a kantin józan marad (`beall.gd`, `DERENG`).
+  - Rádiók: öt adó az autóban, négy új a magnón (`adok.gd`). Motoros nő: `tools/chopper.py`. Takaró és apróságok finom rácson, mérő: `tools/lepcso_mero.py`.
+- **Futó játékban ellenőrizve:** a ház és a hazatérés tétlen játékossal is végigér; a hívás gombnyomás nélkül végigmegy (146 mp); könyv mindhárom része, angolul is a harmadik; az új levegő az eredeti mellé téve öt helyszínen; az autórádió mind az öt adója.
+- **Mit értett meg egy kívülálló:** nem tudjuk, még senki nem játszotta.
+
 ## 2026-12-29: Core Memories a főcímen, krémreklám 1988-ból, választás az őrrel
 
 - **Szándék (Virág):** legyen egyértelmű, hogy az őrt is meg lehet kérdezni; a két nő beszélgetése a magyar szomszédokról kerüljön ki egy kiforgatott parfümhirdetésre, 1988-as technikával; a „Core Memories” az egész játék alcíme; az első időfelirat „random hétfő. > egy <” (angolul „a Monday. > one <”), és ne vesszen el a világos háttéren; a címlapon egy motoros árnyképe száguldjon át.

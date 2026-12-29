@@ -123,4 +123,6 @@
 - `game/tools/cimre_robot.gd`: minden állomásról visszalép a címképre a szünetmenüből (`-- uj flida ovi …`). Kiüríti a mentést, ezért külön felhasználói mappával kell futtatni (`XDG_DATA_HOME`).
 - A webes export csomagja két darab: `data1.pck.wasm` és `data2.pck.wasm`.
 
+**Kézírás, hívás, derengés (2026-12-29):** `kezuras.gd` (`tools/kezuras.py`), a könyvbe ragasztott képek `tools/konyv_kepek.py`; a hívás zenéje `tools/tavasz_zene.py`, nagy feliratai `tools/cegres.py`; az álom hangja `tools/alom_hang.py`, erőssége `beall.gd` (`DERENG`); fénylő pára `parafuggony.gd`; rádióadók `adok.gd`; motoros `chopper.gd`; lépcsőmérő `tools/lepcso_mero.py`.
+
 **Séták, snittek, könyv (2026-12-29):** `game/scripts/seta.gd`, `haza.gd` (sétával összekötött helyek), `snitt.gd` (közeli snittek, 160×90 háromszorosan; rajz: `tools/snittek.py`), `reklam.gd` (Bleibe-reklám; betűk: `tools/cegres.py`), `konyv.gd` (a könyv; lapok: `tools/konyv.py`, hang: `tools/varo.py`), `hatizsak.gd`. Az utcai árnyak: `tools/arnyparos.py`. Hangok: `tools/tanyer.py`, `tools/busz_hang.py`. A FLIDA krémreklámja: `tabla88.gd`; két gondolat közti választás: `ketto.gd`. Főcím: `ceger.gd`, `tools/core_neon.py`, `tools/chopper.py`. A szövegkönyv-lap: `tools/parbeszed_lap/`, adatai: `tools/parbeszed_lap.py`.

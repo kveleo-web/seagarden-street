@@ -207,14 +207,16 @@ signal _bent
 # a motoros, háta mögött a nővel: elhúznak előtte a vízben, a nő odaszól, és röhög
 var _mt := -1.0
 func _motor(r: Rajz) -> void:
-	if _mt < 0.0 or _mt > Chopper.ATER + 0.6:
+	if _mt < 0.0 or _mt > Chopper.ATER + 1.0:
 		return
 	var bal := get_viewport().get_canvas_transform().affine_inverse().origin.x
 	var x := roundf(bal + 194.0 + (_mt - Chopper.ATER / 2.0) * 330.0)
-	if _mt > Chopper.ATER / 2.0 - 0.5:
-		Radio.felirat(r, Beall.t("mt_4"), Vector2(roundf(bal) + clampf(x - bal + 10.0, 70.0, 350.0), 258), 1.0 - smoothstep(Chopper.ATER, Chopper.ATER + 0.6, _mt), Color("f0e0c8"))
 	if x > bal - 140.0 and x < bal + 560.0:
 		Chopper.rajz(r, x, 196.0, _mt, 1 if _mt < Chopper.ATER / 2.0 + 0.2 else 2)
+	if _mt > Chopper.ATER / 2.0 - 0.5:      # a motor előtt, a gombsávtól balra
+		r.draw_set_transform(Vector2(roundf(bal), 0))
+		Radio.felirat(r, Beall.t("mt_4"), Vector2(240, 268), 1.0 - smoothstep(Chopper.ATER + 0.4, Chopper.ATER + 1.0, _mt), Color("f0e0c8"))
+		r.draw_set_transform(Vector2.ZERO)
 
 # anyu megy elöl, ő mutatja az irányt; a párából már nem jön ki
 func _anyu_el() -> void:

@@ -127,6 +127,12 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - Terrence anyukája árnyalt és szarkasztikus, a maga egyszerű módján: egy egyszerű ember konzervatív szarkazmusa, csattanó nélkül. A veje laktózérzékenysége neki annyi, hogy „nem szereti”; Bluem negyven fölötti tervei idegenek neki (`docs/szereplok.md`).
   - Az egész játék felváltva nosztalgikus (gyerekkor) és álomszerű (hétfők). A lámpák udvara és az árnyék lehet nem pixeles, ha visszafogottan keveredik a rajzzal.
   - A strandon rap szól.
+- **Álmosabb játék, művi hívás (Virág, 2026-12-29):**
+  - Az általános hangulat sokkal álomszerűbb: puha fény, lassú levegő, halk hang, elmosás nélkül. A hívás ennek az ellentéte: „corporate művi happiness”, teljes Bleibe-arculat, Tavasz ébredése projekt (a tavalyi a Pirkadat 2.0). A hívás poénjai maradnak.
+  - Átsétálós helyek között fokozatos a váltás, nincs éles határvonal, és mindig látszik, merre kell menni. Az éjszaka lassan jön el.
+  - A könyvbe Bluem magától írja be a családi emlékeit, kézírással; ehhez nem kell semmit csinálni.
+  - Csúnya és korhatáros szavak mehetnek a könyvben és a párbeszédekben is.
+  - Egy rajzon belül mindennek ugyanakkora a képpontlépcsője (takaró, apróságok is); új rajznál a teljes képet végig kell mérni.
 - A Plum Street Eleven külön, élő projekt (`kveleo-web/PaprikaCombat-Repo`). Ehhez a repóhoz nem nyúlsz, csak olvashatod.
 
 - A `docs/` lapjai (fejezetlapok, jegyzetek) munkajegyzetek Claude-nak, nem játékszöveg. A játékban a legtöbb dolog látványban és cselekvésben jelenik meg. A jegyzet abban segít, hogy a vizuál pontos legyen (például milyen cégér kerüljön egy boltra, mi legyen a keretben).
