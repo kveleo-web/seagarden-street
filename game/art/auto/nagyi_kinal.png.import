@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2abmk32xcuaw"
-path="res://.godot/imported/nagyi_kez.png-e7ff5b5a0807ed08a5a86a7bc4b62a67.ctex"
+uid="uid://b6oqhk2uhdlub"
+path="res://.godot/imported/nagyi_kinal.png-fc11d011664c6bd3a46e635a072f12e9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/auto/nagyi_kez.png"
-dest_files=["res://.godot/imported/nagyi_kez.png-e7ff5b5a0807ed08a5a86a7bc4b62a67.ctex"]
+source_file="res://art/auto/nagyi_kinal.png"
+dest_files=["res://.godot/imported/nagyi_kinal.png-fc11d011664c6bd3a46e635a072f12e9.ctex"]
 
 [params]
 

@@ -30,7 +30,6 @@ var _var_dontes := false
 signal _dontes(elveszi)
 var _kez: Kar
 var _radio: Radio
-var _kez_tex: Array = []   # [egész, megharapott]
 var _arny: Array = []      # a határőr: a pára mögött és rajta átderengve
 const ORFENT := 12.0       # a lap teteje az oldalablakban
 const ORKOZEP := 259.0     # a (tükrözött) lapon itt van a test közepe
@@ -106,9 +105,7 @@ func _oldalt() -> void:
 	k.centered = false
 	k.modulate = Color(0.8, 0.82, 0.95)
 	_oldal.add_child(k)
-	_kez_tex = [load("res://art/auto/nagyi_kez.png"), load("res://art/auto/nagyi_kez_harapott.png"),
-		load("res://art/auto/nagyi_kez_egy.png"), load("res://art/auto/nagyi_kez_egy_harapott.png")]
-	_kez = Kar.new(_kez_tex[0])
+	_kez = Kar.new()
 	_kez.modulate = Color(0.86, 0.84, 0.92)
 	_kez.visible = false
 	_kez.z_index = 2
@@ -184,7 +181,7 @@ func _nez(e: InputEvent) -> void:
 	if _var_dontes:
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			_var_dontes = false      # a szendvicsre kattint: elveszi; máshova: elfordul
-			_dontes.emit(_kez.kez.get_rect().grow(8).has_point(_kez.kez.get_transform().affine_inverse() * e.position))
+			_dontes.emit(_kez.a_szendvicsen(e.position))
 		elif e.is_action_pressed("ok"):
 			_var_dontes = false
 			_dontes.emit(true)
@@ -294,8 +291,9 @@ func _kep(ki: String) -> Sprite2D:
 	ui.move_child(s, 0)
 	return s
 
-func _kez_megy(p: Vector2, t: float) -> void:
-	var tw := create_tween()
+func _kez_megy(p: Vector2, t: float, nagy := 0.0) -> void:
+	var tw := create_tween().set_parallel()
+	tw.tween_property(_kez, "nagy", nagy if nagy > 0.0 else 1.0, t).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(_kez, "hova", p, t).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	await tw.finished
 	_kez.hova = p
@@ -316,14 +314,14 @@ func _kinal() -> void:
 	_volt["nagyi"] = true
 	var arc: Sprite2D = null
 	var egy := 0 if _kinalt in [1, 3] else 2      # szemből két kézzel nyújtja, oldalról eggyel
-	_kez.kez.texture = _kez_tex[egy]
+	_kez.valtozat = egy
 	_kez.modulate = Color(0.9, 0.88, 0.95, 0.0)
 	_kez.visible = true
-	var be := Vector2(76, 146)
-	var ki := Vector2(76, 206)
+	var be := Vector2(82, 150)
+	var ki := Vector2(82, 206)
 	if _kinalt in [1, 3]:
 		# szemből: a szendvics már ott van a kezében, az ölében; onnan emeli fel
-		_kez.beallit([Vector2(134, 266), Vector2(354, 268)], ki, [Vector2(145, 176), Vector2(341, 176)])
+		_kez.beallit([Vector2(112, 290), Vector2(372, 284)], ki, [Vector2(145, 176), Vector2(341, 176)])
 		arc = _kep("nagyi")
 		var tw := create_tween().set_parallel()
 		tw.tween_property(arc, "modulate:a", 1.0, 0.25)
@@ -347,15 +345,15 @@ func _kinal() -> void:
 	if elveszi:
 		evett = true
 		Beall.hang("szendvics", -8.0)
-		_kez.kez.texture = _kez_tex[egy + 1]
+		_kez.valtozat = egy + 1
 		await var_(0.7)
 		await mond(null, "a_nagyi_na", {"hol": Vector2(392, 92) if arc else FEJ["nagyi"], "auto": 1.3})
 	else:
 		# elfordul: a kéz megáll, aztán még egyszer utána nyúl
 		var hol := _kez.hova
-		await _kez_megy(hol.lerp(ki, 0.16), 0.3)
+		await _kez_megy(hol.lerp(ki, 0.16), 0.3, _kez.nagy)
 		await var_(0.25)
-		await _kez_megy(hol + Vector2(0 if arc else 12, -10), 0.5)
+		await _kez_megy(hol + Vector2(0 if arc else 12, -10), 0.5, minf(_kez.nagy + 0.12, 1.56))
 		await mond(null, "a_bluem%d" % mini(_kinalt, 3), {"hol": Vector2(240, 250), "auto": 0.9})
 	if arc:
 		await _kez_megy(ki, 0.7)       # visszateszi az ölébe
@@ -369,13 +367,13 @@ func _kinal() -> void:
 	if arc:
 		arc.queue_free()
 
-# ha Bluem nem dönt, a szendvics egyre közelebb jön
+# ha Bluem nem dönt, a szendvics egyre közelebb jön, és egyre több helyet foglal; nagyi maga nem mozdul
 func _siet(be: Vector2) -> void:
 	for i in 4:
 		await var_(2.2)
 		if not _var_dontes:
 			return
-		await _kez_megy(be + (Vector2(8, -5) if _kinalt in [2, 4] else Vector2(0, -3)) * (i + 1), 0.5)
+		await _kez_megy(be + (Vector2(8, -2) if _kinalt in [2, 4] else Vector2(0, -7)) * (i + 1), 0.9, Kar.MERET[i + 1])
 
 func _mond(ki: String, kulcs: String, idegen := false) -> void:
 	await mond(null, kulcs, {"hol": FEJ[ki], "auto": 1.5, "idegen": idegen})
@@ -426,7 +424,7 @@ func _ablakhoz() -> void:
 # nagyi a rajzoláshoz is odanyújtja; ott is tartja
 func _letesz() -> void:
 	# mellette ül, bal felől: a karja alulról nyúlik be
-	_kez.kez.texture = _kez_tex[2]
+	_kez.valtozat = 2
 	_kez.modulate = Color(0.8, 0.79, 0.9)
 	_kez.beallit([Vector2(-80, 320)], Vector2(-300, 230))
 	_kez.visible = true

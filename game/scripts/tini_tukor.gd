@@ -3,7 +3,7 @@ extends Node2D
 # A tükör: pattanások (Virág, 2026-12-27: „jobban kellene ábrázolni”). Ki lehet nyomni őket; attól csak pirosabb lesz mind.
 
 signal vege
-const HELY := [[Vector2(247, 100), 2], [Vector2(243, 131), 3], [Vector2(223, 153), 2], [Vector2(209, 129), 2], [Vector2(237, 141), 2]]
+const HELY := [[Vector2(221, 130), 3], [Vector2(212, 120), 2], [Vector2(231, 139), 2], [Vector2(234, 124), 1], [Vector2(214, 145), 2]]
 const KEP := preload("res://art/haz/tini_tukor.png")
 var _all: Array = []      # 0 érett, 1 kinyomva
 var _i := 0
