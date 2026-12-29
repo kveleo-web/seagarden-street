@@ -2,6 +2,20 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Új demósorrend, és Dorka üres ágya a régi szobában
+
+- **Szándék:** a negyvenes Bluem legyen a gerinc, és a játék ne legyen feladatsor. A sorrendet Virág hagyta jóvá.
+- **Megvalósítva:**
+  - Demó: kantin, autó, FLIDA, ovi, konyha, hívás, régi gép (10), két app (42), péntek a házban (5), kamaszszoba és robogós fiú, hazalátogatás (41), este. A 30 és 37 éves látogatás, meg a ház szombatja a demó utánra került.
+  - A két app önálló állomás (`delelott.gd`), a gyerekkori gép sötét üvege után. Norbi közben beszél, a gép használható. Az irodai asztalnál már nincs.
+  - Negyvenegy évesen be lehet menni a régi szobába (`szobam.gd`, `_most`): ugyanaz a kép, és Dorka üres ágya az ajtó és a szoba többi része között. Dorka a nappaliban fekszik. Anyu mondata („Oda ne menj be…”) kikerült a jelenetből. Az ágy akkor is ott van, ha állatok nélkül megy a játék.
+  - Kantin: amerre a játékos néz, azt hallja jobban; a fülest vissza lehet venni. FLIDA: beszéd közben is lehet sétálni.
+  - Rövidítés: az oviból kikerült a kockatorony, a konyhában egy mondatrakás maradt, este egy kör a gépnél.
+  - Közelképeknél a játékos kattintása is számít tevékenységnek, így nem lép ki a keze alól a jelenet.
+- **Helyesbítés:** a szerkesztési táblázat szerint az ovit két mondatrakásra, a hívást egy keresésre kellett volna húzni. Mindkettő már korábban ennyi volt, ott nem változott semmi.
+- **Futó játékban ellenőrizve:** a sorrend robottal végigment a képeslapig; a szobában az asztalra, az ablakra és az ágyra kattintva is az ágy pereménél áll meg; tétlenül 29 mp után kijön.
+- **Mit értett meg egy kívülálló:** nem tudjuk, még senki nem játszotta.
+
 ## 2026-12-29 – A kétappos délelőtt, első játszható változat
 
 - **Szándék:** Bluem azért maradjon a gép előtt, mert élvezi. Ne feladat legyen, és ne következzen belőle sérülés.

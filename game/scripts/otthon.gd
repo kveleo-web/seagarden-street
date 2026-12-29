@@ -326,18 +326,15 @@ func _beszelget() -> void:
 		await _kimehet([])
 		vege.emit("jo")
 		return
-	var m1 := await Mondat.fut(self, bluem, [
-		["s_aztmondtak", ["v_loptunk", "v_tolvajok"]],
-		["s_semmi", ["v_csakbolt", "v_mindenki"]],
-	], 20.0)
-	await _mondja(m1)
-	if m1.size() < 2 or m1[0] == "s_semmi":      # aki kitér, azt még egyszer megkérdezi
-		await mond(anyu, "h_3")
-		await _mondja(await Mondat.fut(self, bluem, [["s_aztmondtak", ["v_loptunk", "v_tolvajok"]], ["s_hogymi", ["v_lopniakartunk", "v_nemislop"]]], 18.0))
-	await var_(0.4)
+	# az ovi mondatrakása után itt elég egy: ezt Bluem magától kimondja, és közben járkálhat (Virág, 2026-12-29)
+	_jarhat(true)
+	await mond_szoveg(bluem, Mondat.szoveg(["s_aztmondtak", "v_loptunk"]), {"auto": 1.4, "vele": bluem})
+	await var_(1.2)
 	_odafordul()          # elzárja a csapot, és odafordul
 	_arnyek_no(1.75)
 	await mond(anyu, "h_5")
+	_jarhat(false)
+	bluem.flip_h = bluem.position.x > anyu.position.x
 	demon(arnyek, 3.5, 11.0, 4.0)
 	var latta: Array = Ovi.MAGYARAZAT.filter(func(k): return k in szavak).slice(0, 2).map(func(k): return Ovi.VEG[k])
 	var m3 := await Mondat.fut(self, bluem, [

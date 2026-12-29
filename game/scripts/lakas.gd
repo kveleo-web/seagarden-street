@@ -67,7 +67,7 @@ func _ready() -> void:
 	_teri = _ulo("terrence", 178, 235, false)
 	Rajz.uj(self, 3, _tel_rajz)
 	_elrakva = Beall.elrakta
-	_gepn = 1 if Beall.felallt else 0
+	_gepn = 2 if demo else 1 if Beall.felallt else 0      # a demóban egy kör elég a gépnél: Terrence rögtön fölállítja
 	Rajz.uj(self, 5, _viszi_rajz)
 	_nyomoz.set_meta("szorny", 0.0)
 	add_child(_nyomoz)
@@ -606,7 +606,7 @@ func _vacsorahoz() -> void:      # együtt mennek át a kanapéhoz; aznap este n
 	_teri.visible = true
 	while absf(bluem.position.x - 212.0) > 1.0:
 		await get_tree().process_frame
-	_film = true
+	_film = not (demo and _tanyer)      # amit ma este már megnéztek, azt nem kezdik elölről
 	await _melle()
 	_helyek()
 

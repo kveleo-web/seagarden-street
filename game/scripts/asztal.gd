@@ -190,7 +190,6 @@ func _kiultet() -> void:
 	await _gondnok()
 	await _vezeto()
 	await _leul()
-	await _ketapp()
 	await _boritek()
 	await _pentek()
 	await _felmeres()
@@ -363,21 +362,6 @@ func _felmeres() -> void:
 	await get_tree().create_timer(3.2, false).timeout
 	_kerdes = -1
 
-# Egy kolléga nagy dologként mutatja be az appját, aztán Bluem gépén marad (Virág, 2026-12-29). Ami utána jön, az a játékosé: ketapp.gd.
-func _ketapp() -> void:
-	var v := figura("vevo_b", 452, TALP + 2)
-	v.z_index = 2
-	v.modulate.a = 0.0
-	create_tween().tween_property(v, "modulate:a", 1.0, 0.4)
-	await setal(v, 604, 50)
-	for k in ["as_app1", "as_app2", "as_app3"]:
-		await mond(v, k, {"auto": 1.5})
-	v.flip_h = true
-	_el(v, 430.0)
-	_ul.frame = 1
-	await var_(0.8)
-	await Ketapp.fut(self)
-	_ul.frame = 0
 	await var_(0.8)
 
 func _estig() -> void:

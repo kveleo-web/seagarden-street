@@ -21,7 +21,7 @@ var indul := false          # próbához: az utolsó évtől
 var innen := 0               # mentésből: 1 hétvége, 2 a szobája, 3–5 a későbbi évek
 var evek := false            # próbához: a kész padlástól
 var _resz := 1
-var csak := 0                # melyik darabja kell: 1 a péntek és a szombat, 2 a szobája és a robogós fiú, 0 a többi
+var csak := 0                # melyik darabja kell: 1 a péntek és a szombat, 3 csak a péntek, 2 a szobája és a robogós fiú, 0 a többi
 var _bl: AnimatedSprite2D
 var _s := 0.0                # hol tart az úton
 var _celpontja := -1.0
@@ -1001,6 +1001,11 @@ func _forog() -> void:
 	if _resz == 1:
 		await _pentek()
 		await _sotet(true)
+		if csak == 3:
+			for p in _hangs + _hos:
+				p.stop()
+			vege.emit(true)
+			return
 		_resz = 2
 		Beall.pont(1)
 	if _resz == 2:

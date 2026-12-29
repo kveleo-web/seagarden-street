@@ -117,7 +117,7 @@
 - `game/tools/tetlen_robot.gd` hozzá sem nyúlva végigvárja a jelenetet
 - `game/tools/portre.py`, `portre_hatter.py`, `portre_lap.py`: közeli portrék a poszterfiú nyelvén, a hátterük és a próbalap (`docs/kepek/portreproba.png`). A játékban a kamasz Bluem tükre van belőle (`art/haz/tini_tukor.png`, három kocka); papa, nagyi és a határőr még próba.
 - `docs/kepek/figurak_uj.png`: áttekintő lap a figurákról az új formavilágban (`game/tools/figurak.js`, 2026-12-29). A próbalapok, amelyekből lett: `docs/kepek/figuraproba.png`, `docs/kepek/figuraproba_jelenet.png`.
-- `game/scripts/jatek.gd` állomásai: a `haz` a hétvége, a `szobam` a kamaszszoba a robogós fiúval, a `hazevek` és a `haz41` a demó utáni évek. A demó az `este` állomásnál ér véget.
+- `game/scripts/jatek.gd` állomásai: a `haz` a péntek este, a `delelott` a két app, a `szobam` a kamaszszoba a robogós fiúval, a `haz41` a hazalátogatás Dorka ágyával; a demó után a `hazszombat`, a `hazevek` és a `hazateres` (30 és 37 évesen). A demó az `este` állomásnál ér véget.
 - `game/shaders/szobafeny.gdshader`: lámpafoltok és sima sötétítés az esti lakásban (`lakas.gd`, `_estifeny`).
 - `game/tools/flida_polc.py`: a FLIDA polcainak átfestése. Egyszer fut, az eredeti képekből.
 - `game/tools/cimre_robot.gd`: minden állomásról visszalép a címképre a szünetmenüből (`-- uj flida ovi …`). Kiüríti a mentést, ezért külön felhasználói mappával kell futtatni (`XDG_DATA_HOME`).
