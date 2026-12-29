@@ -19,6 +19,7 @@ func _ready() -> void:
 			if _bal >= x + 60.0:
 				r.p(x, 52, 62, 4, Color("3c4254")))
 	bluem = figura("felnott", 57, 209)
+	Hatizsak.ad(bluem)
 	illatos(bluem)
 	lepett.connect(func(f):
 		if f == bluem and not _itt:

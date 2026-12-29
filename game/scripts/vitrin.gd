@@ -3,7 +3,7 @@ extends Node2D
 # A krémes vitrin közelről, Bluem szemmagasságából. Hat tégely; egyik sincs teszternek jelölve.
 # Kettő majdnem egyforma. Kézbe lehet venni őket (német címke, Bluem egy mondata), és egyet odaadni anyának.
 # Amit Bluem kézbe vesz, arról lesz egy szava (Szocetli). Közben az üvegben látszik az őr: meg-megáll, és egyre közelebb jön.
-# Visszaadja a kiválasztott tégely sorszámát, -1-et, ha Bluem otthagyja a vitrint, -2-t, ha odaért az őr.
+# Visszaadja a kiválasztott tégely sorszámát, -1-et, ha Bluem otthagyja a vitrint, -2-t, ha odaért az őr, -3-at, ha Bluem az üvegben őt nézi: megfordul, és megkérdezi (Virág, 2026-12-29).
 
 signal _vege(i)
 
@@ -97,35 +97,45 @@ func _kozel() -> float:
 	var k := LEPES + ALL
 	return clampf((floorf(allas.ido / k) + maxf(0.0, fmod(allas.ido, k) - ALL) / LEPES) / UT, 0.0, 1.0)
 
+func _or_rect() -> Rect2:
+	return Rect2(roundf(lerpf(-70.0, 190.0, _kozel())) + 44.0, 92, 40, 50)
+
 # az őr tükörképe az üvegben, a tégelyek mögött
 func _tukorkep() -> void:
 	var kz := _kozel()
 	var nev := "walk" if _jon() and not _szol else "idle"
 	var n := _or.get_frame_count(nev)
 	var t := _or.get_frame_texture(nev, int(allas.ido * (24.0 if nev == "walk" else 0.8)) % n)
-	draw_texture_rect_region(t, Rect2(roundf(lerpf(-70.0, 190.0, kz)), 92, 128, 104), Rect2(0, 3, 64, 52), Color(0.5, 0.34, 0.42, lerpf(0.3, 0.75, kz)))
+	draw_texture_rect_region(t, Rect2(roundf(lerpf(-70.0, 190.0, kz)), 92, 128, 104), Rect2(0, 3, 64, 52), Color(0.5, 0.34, 0.42, lerpf(0.3, 0.75, kz)) if sel != 6 or _kezben >= 0 else Color(0.95, 0.78, 0.72, 0.95))
 
 func _unhandled_input(e: InputEvent) -> void:
 	if _szol or _kesz or _a < 0.9:
 		return
 	if _kezben < 0:
 		if e.is_action_pressed("balra"):
-			sel = (sel + 5) % 6
+			sel = (sel + 6) % 7
 		elif e.is_action_pressed("jobbra"):
-			sel = (sel + 1) % 6
+			sel = (sel + 1) % 7
 		elif e.is_action_pressed("ok"):
-			_kezbe(sel)
+			if sel == 6:
+				_vege.emit(-3)
+			else:
+				_kezbe(sel)
 		elif e.is_action_pressed("megse") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT):
 			_vege.emit(-1)
 		elif e is InputEventMouseMotion:
 			for i in 6:
 				if _tegely_rect(i).grow(4).has_point(e.position):
 					sel = i
+			if _or_rect().has_point(e.position):
+				sel = 6
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in 6:
 				if _tegely_rect(i).grow(4).has_point(e.position):
 					sel = i
 					_kezbe(i)
+			if _kezben < 0 and _or_rect().has_point(e.position):
+				_vege.emit(-3)
 		else:
 			return
 		get_viewport().set_input_as_handled()

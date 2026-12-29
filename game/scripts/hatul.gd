@@ -434,8 +434,10 @@ func _ablakhoz() -> void:
 		if volt_or:
 			utana = 0.0 if _para.rajzolt > vonal else utana + minf(get_process_delta_time(), 0.1)
 			vonal = _para.rajzolt
-		if volt_or and (kesz or utana > 6.0):      # magától is elalszik
-			break
+		if volt_or:      # Bluem szeme magától nehezedik el, ha nem rajzol; amíg rajzol, nyitva marad. A gomb rögtön lecsukja.
+			_csukva = move_toward(_csukva, 0.62 * smoothstep(2.0, 11.0, utana), minf(get_process_delta_time(), 0.1) * (0.9 if utana == 0.0 else 0.25))
+			if kesz or utana > 12.5:
+				break
 		if not volt_or and kesz:
 			ido = 100.0
 	sugo("")
@@ -537,7 +539,12 @@ func _megallnak() -> void:
 	_all = false
 	Beall.hatterhang("motor", -20.0)
 	Beall.hatterhang("eso", -16.0, true)
-	sugo("sug_para")
+	# az első pislogás: innentől lehet elaludni
+	var tw := create_tween()
+	tw.tween_property(self, "_csukva", 0.8, 0.45).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(self, "_csukva", 0.0, 0.6).set_trans(Tween.TRANS_SINE)
+	await tw.finished
+	sugo("sug_alszik")
 
 func _anyagos() -> void:
 	if not _arny[0].material:
@@ -581,6 +588,6 @@ func _or_jar(cel: float, seb: float, kor: float, db0: float, db1: float) -> void
 func _elalszik() -> void:
 	for p in [[0.55, 0.9, 0.12, 0.7], [0.8, 1.1, 0.3, 0.8], [1.0, 1.5, 1.0, 0.1]]:
 		var tw := create_tween()
-		tw.tween_property(self, "_csukva", p[0], p[1]).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(self, "_csukva", maxf(p[0], _csukva), p[1]).set_trans(Tween.TRANS_SINE)
 		tw.tween_property(self, "_csukva", p[2], p[3]).set_trans(Tween.TRANS_SINE)
 		await tw.finished

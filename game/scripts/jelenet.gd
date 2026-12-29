@@ -692,7 +692,7 @@ func iranyit(f: AnimatedSprite2D, xmin: float, xmax: float, seb := 40.0) -> void
 	_lendul = 0.0
 	_cel = -1.0
 	_terhang(f)
-	if fules == null and f.sprite_frames.resource_path.ends_with("/bluem_felnott.tres") and not get_script().resource_path.get_file() in ["lakas.gd", "kor_lakas.gd", "utca.gd", "hivas.gd", "panel.gd"]:
+	if fules == null and f.sprite_frames.resource_path.ends_with("/bluem_felnott.tres") and not get_script().resource_path.get_file() in ["lakas.gd", "kor_lakas.gd", "utca.gd", "hivas.gd", "panel.gd", "seta.gd"]:
 		fules = Fules.ad(self)
 var fules: Fules
 

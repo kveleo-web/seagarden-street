@@ -50,7 +50,7 @@ duo[9] = ra(duo[9], korty, hossz[9] - .2, .5)
 duo[10] = ra(duo[10], eves[:int(5 * R)], 1, .35)
 duo[12] = ra(duo[12], eves[int(3 * R):], .3, .35)
 KN = [(x, -.3 if i % 2 == 0 else -.6, 0 if i % 2 == 0 else .05) for i, x in enumerate(duo)]
-KN += [(haz[1], -.95, .75), (no[0], .75, .4), (haz[2], -.95, .8), (no[1], .75, .45), (haz[4], -.95, .7), (no[2], .8, .5)]      # kn_17-től: a távolabbi asztalok
+KN += [(haz[1], -.95, .75), (no[0], .45, .12), (haz[2], -.95, .8), (no[1], .75, .45), (haz[4], -.95, .7), (no[2], .8, .5)]      # kn_17-től: a távolabbi asztalok
 for i, (x, o, t) in enumerate(KN[16:]): ki2(f'kn_{i + 17}', x, o, t)
 kn = [x[0] for x in KN]
 # Összefüggő beszélgetések, egy fájlban, a felvétel saját tempójában. A sorok határát a tools/szohatar.py méri ki

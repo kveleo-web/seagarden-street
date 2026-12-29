@@ -11,7 +11,8 @@ var arnyek_nagy := 1.45
 
 var _kiirt := ""
 var szenya := false     # nagyi szendvicse kimaradt
-var csendes := false     # az oviban már sikerült elmondania: itt nincs mit helyre tenni
+var csendes := false     # az oviban már sikerült elmondania, vagy szóba se került: itt nincs mit helyre tenni
+var neninel := ""        # a néninél (seta.gd): "mondta" Bluem mondta ki, "neni" a néni hozta szóba
 var szavak: Array = []   # amit Bluem a FLIDA-ban észrevett
 
 const JO := ["v_melyik", "v_nyitva", "v_egyforma", "v_sokbetu", "v_nemtudod"]
@@ -320,31 +321,42 @@ func _beszelget() -> void:
 	sugo("")
 	bluem.flip_h = true
 	bluem.set_meta("buborek_x", 34.0)
-	await mond(anyu, "h_1")
-	if csendes:
+	await mond(anyu, "h_1a")
+	var a_nenirol := neninel == "mondta"
+	if csendes and not a_nenirol:
 		await mond(bluem, "h_semmi")
-		await _kimehet([])
+		if Beall.ugyes:
+			await _kimehet(["h_u1"])
+		elif neninel == "neni":
+			await mond(anyu, "h_n2", {"auto": 1.4})
+			await mond(bluem, "h_jo_", {"auto": 1.0})
+			await _kimehet([])
+		else:
+			await _kimehet([])
 		vege.emit("jo")
 		return
 	# az ovi mondatrakása után itt elég egy: ezt Bluem magától kimondja, és közben járkálhat (Virág, 2026-12-29)
 	_jarhat(true)
-	await mond_szoveg(bluem, Mondat.szoveg(["s_aztmondtak", "v_loptunk"]), {"auto": 1.4, "vele": bluem})
+	if a_nenirol:
+		await mond(bluem, "h_semmi", {"auto": 1.2, "vele": bluem})
+	else:
+		await mond_szoveg(bluem, Mondat.szoveg(["s_aztmondtak", "v_loptunk"]), {"auto": 1.4, "vele": bluem})
 	await var_(1.2)
 	_odafordul()          # elzárja a csapot, és odafordul
 	_arnyek_no(1.75)
-	await mond(anyu, "h_5")
+	await mond(anyu, "h_n1" if a_nenirol else "h_5")
 	_jarhat(false)
 	bluem.flip_h = bluem.position.x > anyu.position.x
 	demon(arnyek, 3.5, 11.0, 4.0)
 	var latta: Array = Ovi.MAGYARAZAT.filter(func(k): return k in szavak).slice(0, 2).map(func(k): return Ovi.VEG[k])
 	var m3 := await Mondat.fut(self, bluem, [
-		["s_rosszul", ["v_melyik", "v_beszeltek"], ["x_nemmondunk", "x_hallotta"]],
-		["s_nem", ["v_melyik"] + latta, ["x_mondtam", "x_tudja"]],
+		["s_rosszul", ["v_melyik"] if a_nenirol else ["v_melyik", "v_beszeltek"], ["x_nemmondunk", "x_hallottan" if a_nenirol else "x_hallotta"]],
+		["s_nem", ["v_melyik"] + latta, ["x_mondtam", "x_tudjan" if a_nenirol else "x_tudja"]],
 		["s_teis", ["v_nemtudod", "v_entsch"], ["x_hogynem", "x_istenem"]],
 	], 15.0, [
 		[1.6, anyu, "h_z1", -1],
 		[5.0, anyu, "h_z2", 0],
-		[8.6, anyu, "h_z3", 1],
+		[8.6, anyu, "h_z3n" if a_nenirol else "h_z3", 1],
 		[12.0, anyu, "h_z4", -1],
 	])
 	var siker: bool = m3.size() == 2 and m3[1] in JO

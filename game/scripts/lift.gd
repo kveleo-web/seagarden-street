@@ -44,6 +44,7 @@ func _bent() -> void:
 	_emberek[4].frame = 5
 	_emberek[4].pause()
 	bluem = figura("bluem_felnott_kozel", 304, 293, true)
+	Hatizsak.ad(bluem, 2.4)
 	Rajz.uj(self, 2, _doboz_rajz)
 	fenyforras([[Vector2(146, 24), 260.0, Color(0.92, 0.96, 1.0, 0.7)], [Vector2(334, 24), 260.0, Color(0.92, 0.96, 1.0, 0.7)], [_doboz_hol, 70.0, Color(1.0, 0.76, 0.42, 0.7)]])
 	legkor({"feny": Vector2(240, 120), "sugar": Vector2(330, 220), "sotet": 0.5}, 480.0, 4)

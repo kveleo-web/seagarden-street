@@ -1129,7 +1129,7 @@ func _sotetben() -> void:
 	Beall.hang("dobban", -12.0, 1.5)
 	Beall.hang("koppan", -12.0, 0.8)
 	await var_(1.7)
-	await mond(null, "ej_1", o)
+	await mond(null, "ej_1b" if Beall.ugyes else "ej_1", o)
 	await var_(0.5)
 	await mond(null, "ej_2", b)
 	var n := create_tween()      # rázkódik a takaró

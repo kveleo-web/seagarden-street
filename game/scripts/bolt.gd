@@ -166,9 +166,13 @@ func _teszter() -> void:
 		1:
 			await setal(bluem, 218, 34)
 			bluem.flip_h = false
-			demon(arnyek, 1.0, -1.0)          # ahogy Bluem hallja; a nyugodt válaszra visszahúzódik
-			await mond(elado, "b_elado")
-			await mond(bluem, "b_1")
+			if Beall.ugyes:      # megkérdezi, mint gyerekként
+				await mond(bluem, "b_0")
+				await mond(elado, "b_0b")
+			else:
+				demon(arnyek, 1.0, -1.0)          # ahogy Bluem hallja; a nyugodt válaszra visszahúzódik
+				await mond(elado, "b_elado")
+				await mond(bluem, "b_1")
 			create_tween().tween_property(arnyek.material, "shader_parameter/demon", 0.0, 1.0)
 			bluem.play("nyul")
 			await var_(1.4)

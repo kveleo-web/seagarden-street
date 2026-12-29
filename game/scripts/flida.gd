@@ -84,7 +84,12 @@ func _ready() -> void:
 	hely(454, 524, func(): await _polc(488, "f_c3", "f_polc3", "w_csillog"), false, true, Vector2(488, 112))
 	for h in helyek:
 		h["menet"] = true
-	hely(545, 695, _vitrin, false, false, Vector2(632, 132))
+	hely(545, 672, _vitrin, false, false, Vector2(632, 132))
+	hely(250, 270, _orhoz, false, false, Vector2(258, 140))      # az őr; vele együtt mozog (_kovet_or)
+	_orhely = helyek[-1]
+	_orhely.fo = false
+	rejtett(684, 712, _magatol_talal, Rect2(688, 166, 30, 46))
+	Rajz.uj(self, -3, _allvany)
 	Mutatvany.flida(self)
 	diszlet(334, 356, _kosarban, Rect2(334, 166, 22, 42), Vector2(344, 166))
 	diszlet(526, 546, _csapot, Rect2(530, 124, 18, 82), Vector2(539, 152))
@@ -231,6 +236,115 @@ func _or_all() -> void:
 		if _el and orseg.position.x < 262:
 			orseg.flip_h = not orseg.flip_h
 
+# --- megkérdezi (Virág, 2026-12-29: hadd tapasztalja meg, milyen ügyesnek lenni) ---
+# Az őr nem mord és nem kedves: megmutatja. Dicséret nincs, a krém a dolog vége.
+var _orhely := {}
+var _kiser := false
+const TESZTER := 700.0
+var _nala := 0      # 1: Bluemnél van a teszter
+func _orhoz() -> void:
+	_kiser = true
+	helyek.erase(_orhely)
+	elenged()
+	sugo("")
+	_kiirt = ""
+	allj(orseg)
+	var bal := bluem.position.x < orseg.position.x
+	await setal(bluem, orseg.position.x + (-26.0 if bal else 26.0), 44)
+	bluem.flip_h = not bal
+	orseg.flip_h = bal
+	bluem.play("nyul")      # a kézfején mutatja
+	await mond(bluem, "f_k1")
+	allj(bluem)
+	orseg.flip_h = false
+	orseg.play("nyul")
+	await mond(orseg, "f_o3", {"idegen": true})
+	allj(orseg)
+	helyek.clear()
+	hely(684, 712, _elveszi, false, false, Vector2(TESZTER, 158))
+	iranyit(bluem, 16, 706, 44)
+	kovet = bluem
+	while orseg.position.x < TESZTER - 34.0:      # megvárja, ha lemarad
+		if bluem.position.x > orseg.position.x - 62.0:
+			await setal(orseg, minf(TESZTER - 34.0, orseg.position.x + 40.0), 34)
+		else:
+			allj(orseg)
+			orseg.flip_h = true
+			await get_tree().process_frame
+	allj(orseg)
+	orseg.flip_h = false
+
+func _magatol_talal() -> void:      # magától is megtalálhatja
+	_kiser = true
+	await _elveszi(true)
+
+func _elveszi(maga := false) -> void:
+	helyek.clear()
+	elenged()
+	sugo("")
+	await setal(bluem, TESZTER - 11.0, 40)
+	bluem.flip_h = false
+	bluem.play("nyul")
+	await Snitt.fut(self, "teszter", 2.4)
+	Beall.hang("tegely_ra", -12.0, 1.1)
+	allj(bluem)
+	_nala = 1
+	if maga:
+		await _mondja("f_k5")
+	Rajz.uj(self, 3, func(r: Rajz):
+		if _nala == 1:
+			var ir := -1.0 if bluem.flip_h else 1.0
+			r.p(bluem.position.x + ir * 7.0 - 2.0, bluem.position.y - 20.0, 5, 4, Color("35687e"))
+			r.p(bluem.position.x + ir * 7.0 - 2.0, bluem.position.y - 21.0, 5, 1, Color("fbf4e2")))
+	hely(570, 640, func(): _odaer.emit(), true, true, Vector2(604, 132))
+	helyek[-1].fo = true
+	anyu.flip_h = false
+	iranyit(bluem, 560, 706, 44)
+	await _odaer
+	elenged()
+	helyek.clear()
+	_el = false
+	await setal(bluem, anyu.position.x + 22.0, 40)
+	bluem.flip_h = true
+	anyu.flip_h = false
+	await mond(anyu, "f_k2")
+	await mond(bluem, "f_k6" if maga else "f_k3")
+	_nala = 0
+	anyu.play("nyul")
+	Beall.hang("krem", -10.0)
+	await var_(1.4)
+	await mond(anyu, "f_k4")
+	bluem.play("nyul")
+	Beall.hang("krem", -14.0, 1.15)
+	await var_(1.8)
+	allj(bluem)
+	allj(anyu)
+	if not maga:      # az őr visszasétál a helyére; elmenőben Bluemre néz
+		await setal(orseg, 560.0, 34)
+		orseg.flip_h = false
+		await var_(0.9)
+		setal(orseg, 420.0, 34)
+	await var_(1.4)
+	Beall.ugyes = true
+	vege.emit(cetli.szavak)
+signal _odaer
+
+# a teszterek kis asztala a vitrin végén; a tábláját Bluem még nem tudja elolvasni
+func _allvany(r: Rajz) -> void:
+	r.p(700, 184, 3, 27, Color("7a4a34"))
+	r.p(694, 210, 15, 2, Color("5a3426"))
+	r.p(688, 182, 27, 3, Color("a5683a"))
+	r.p(688, 182, 27, 1, Color("d89a62"))
+	for i in 3:
+		if i == 1 and _nala > 0:
+			continue
+		r.p(690 + i * 8, 178, 6, 4, Color(["ece8dc", "35687e", "c23446"][i]))
+		r.p(690 + i * 8, 177, 6, 1, Color(["f4c8c8", "fbf4e2", "f6e8c4"][i]))
+	r.p(694, 167, 15, 7, Color("f4ecd8"))
+	r.p(696, 169, 11, 1, Color("a83468"))
+	r.p(696, 171, 8, 1, Color("c8b490"))
+	r.p(701, 174, 1, 3, Color("c8b490"))
+
 func _szo(k: String) -> void:
 	cetli.ad(k, fej(bluem) + Vector2(-20, -16))
 
@@ -271,7 +385,12 @@ func _megnez() -> void:
 
 # az őr a boltban is elindul Bluemék után, de tartja a távolságot; ha Bluem felé fordul, megáll
 func _kovet_or(delta: float) -> void:
-	if not _el:
+	if _orhely:
+		var ox := orseg.position.x
+		_orhely.x0 = ox - 15.0
+		_orhely.x1 = ox + 15.0
+		_orhely.jel = Vector2(ox, 142)
+	if not _el or _kiser:
 		return
 	var megy := bluem.position.x > 330.0 and orseg.position.x < minf(bluem.position.x - 110.0, 480.0) and not bluem.flip_h
 	if megy:
@@ -294,7 +413,7 @@ func _mondja(k: String) -> void:      # menet közben, magában
 
 func _indul() -> void:
 	await var_(0.6)
-	iranyit(bluem, 16, 690, 44)
+	iranyit(bluem, 16, 706, 44)
 	await setal(anyu, 600, 48)
 	anyu.flip_h = false
 	if not _el:
@@ -314,12 +433,16 @@ func _vitrin() -> void:
 	bluem.flip_h = false
 	var i: int = await Vitrin.nyit(self, cetli, _allas)
 	if i == -1:
-		iranyit(bluem, 16, 690, 44)
+		iranyit(bluem, 16, 706, 44)
+		return
+	if i == -3:
+		await _orhoz()
 		return
 	await _krem(i)
 
 func _krem(i: int) -> void:
 	helyek.clear()
+	_orhely = {}
 	_el = false
 	orseg.play("idle")
 	if i == -2:

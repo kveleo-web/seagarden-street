@@ -72,35 +72,28 @@ func _vadolnak(be: bool) -> void:
 	for i in 2:
 		demon(_gyerek_arny[i][0], 5.0 + i * 3.0 if be else 0.1, -1.0 if be else 0.0, 2.0)
 
-# Az ajtó, amin a játékos maga viszi haza (Virág, 2026-12-29: ne legyen slideshow): ahogy odaér, kinyílik, és mögötte már az otthoni konyha van.
+# Az ajtó, amin a játékos maga viszi ki: ahogy odaér, kinyílik, és mögötte már az eső van és a rakétás mászóka (seta.gd).
 const AJTO := Rect2(441, 135, 31, 71)
 func _ajto() -> void:
-	var kony: Texture2D = load("res://art/fejezet1/konyha_lampa.png")
+	var kint: Texture2D = load("res://art/fejezet1/ovi_kint.png")
 	Rajz.uj(self, -8, func(r: Rajz):
 		if not r.d.nyit and is_instance_valid(bluem) and bluem.position.x > 418.0:
 			r.d.nyit = true
 			Beall.hang("kattan", -10.0, 0.7)
-			Beall.hatterhang("csepp", -17.0, true)
+			Beall.hatterhang("eso", -17.0, true)
 		if not r.d.nyit:
 			return
 		r.d.u = minf(1.0, r.d.u + r.dt / 0.3)
 		var w := roundf(AJTO.size.x * smoothstep(0.0, 1.0, r.d.u))
 		if w < 2.0:
 			return
-		# a bal szélén nyílik, a lapja a jobb félfán fordul be
-		# tapéta, faburkolat, padló: a konyha falának darabja, a lámpa felől világosabb
-		r.draw_texture_rect_region(kony, Rect2(AJTO.position, Vector2(w, 40)), Rect2(284, 108, w, 40))
-		r.p(AJTO.position.x, AJTO.position.y + 40, w, 24, Color("6b3f28"))
-		r.p(AJTO.position.x, AJTO.position.y + 40, w, 2, Color("a5683a"))
-		for x in range(5, int(w), 8):
-			r.p(AJTO.position.x + x, AJTO.position.y + 42, 1, 22, Color("4a2a20"))
-		r.p(AJTO.position.x, AJTO.position.y + 64, w, 7, Color("5a3a44"))
-		r.p(AJTO.position.x + w - 5, AJTO.position.y, 1, AJTO.size.y, Color("2b2a33"))
+		r.draw_texture_rect_region(kint, Rect2(AJTO.position, Vector2(w, AJTO.size.y)), Rect2(137, 138, w, AJTO.size.y))
+		for i in 5:
+			r.p(AJTO.position.x + (i * 7 + int(r.t * 3.0) * 5) % maxi(1, int(w)), AJTO.position.y + fposmod(r.t * 150.0 + i * 17.0, 66.0), 1, 4, Color(0.75, 0.82, 0.95, 0.35))
 		r.p(AJTO.position.x + w - 4, AJTO.position.y, 4, AJTO.size.y, Color("8f8c78"))
 		r.p(AJTO.position.x + w - 1, AJTO.position.y, 1, AJTO.size.y, Color("6d6b60"))
-		# a konyhai lámpa fénye kiesik a padlóra
-		for i in 12:
-			r.p(AJTO.position.x - i * 2, 206 + i, (w - 4) + i, 1, Color(1.0, 0.72, 0.4, 0.2 * r.d.u)), {"nyit": false, "u": 0.0})
+		for i in 8:      # a nappali szürkesége a padlón
+			r.p(AJTO.position.x - i * 2, 206 + i, (w - 4) + i, 1, Color(0.6, 0.7, 0.9, 0.14 * r.d.u)), {"nyit": false, "u": 0.0})
 
 signal _bent
 func _mondja(m: Array) -> void:
@@ -130,14 +123,32 @@ func _fut() -> void:
 	await mond(ovono, "o_1")
 	await mond(a, "o_2")
 	await mond(ovono, "o_3")
-	# 1. mondat: mi volt a hétvégén
+	# 1. mondat: mi volt a hétvégén. Az óvónő nem faggatja (Virág, 2026-12-29): az őr csak akkor kerül szóba, ha Bluem oda viszi.
 	var latvany: Array = ["w_kosar", "w_eper", "w_virag", "w_csillog"].filter(func(k): return k in szavak).slice(0, 2).map(func(k): return VEG[k])
-	var v1: Array = ["v_or"] + latvany + ["v_eso"]
+	var or_ := "v_kerdeztem" if Beall.ugyes else "v_or"
+	var v1: Array = latvany + ["v_eso", or_]
 	var m1 := await Mondat.fut(self, bluem, [["s_ausztria", v1], ["s_bolt", v1]], 38.0, [[15.0, ovono, "o_na", -1]])
 	await _mondja(m1)
-	if not "v_or" in m1:
-		await mond(ovono, "o_meg")
-		await mond(bluem, "o_5")
+	if not or_ in m1:
+		await mond(ovono, "o_e1")
+		c.flip_h = true
+		await mond(c, "o_e2")
+		await mond(ovono, "o_rossz")
+		await _szet("nem")
+		return
+	if Beall.ugyes:
+		b.flip_h = false
+		await mond(b, "o_u1")
+		await mond(bluem, "o_u2")
+		await mond(a, "o_u3")
+		bluem.play("nyul")
+		await mond(bluem, "o_u4")
+		allj(bluem)
+		await mond(b, "o_u5", {"auto": 1.0})
+		await mond(a, "o_u6", {"auto": 1.0})
+		await mond(ovono, "o_rossz")
+		await _szet("jo")
+		return
 	b.flip_h = false
 	await mond(b, "o_6")
 	c.flip_h = true
@@ -177,8 +188,11 @@ func _fut() -> void:
 	else:
 		demon(_arny)
 		await mond(ovono, "o_rossz")
+	await _szet("jo" if siker else "rossz")
+
+# szétszélednek: Bluem addig marad és piszkál bármit, ameddig akar; az ajtónál ér véget
+func _szet(e: String) -> void:
 	await var_(0.6)
-	# szétszélednek: Bluem addig marad és piszkál bármit, ameddig akar; az ajtónál ér véget
 	setal(a, 150, 30)
 	setal(b, 176, 28)
 	setal(c, 214, 34)
@@ -190,5 +204,5 @@ func _fut() -> void:
 	sugo("sug_jar")
 	await _bent
 	sugo("")
-	Beall.atlep = true      # nem áll meg: a következő kockában már otthon lép ki az ajtón
-	vege.emit("jo" if siker else "rossz")
+	Beall.atlep = true      # nem áll meg: a következő kockában már kint van az ajtó előtt
+	vege.emit(e)
