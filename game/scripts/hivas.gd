@@ -2,6 +2,8 @@ extends Jelenet
 # Hétfő: az átszervezős hívás (Virág, 2026-12-26). Kitalált jelenet, a múlt hétfő (asztal.gd) folytatása.
 # Bluem egy telefonfülkéből csatlakozik. A fülke lámpája mozgásra ég: ha nem mozog, elalszik, integetni kell neki.
 # A hívásban ezt jelentkezésnek veszik. Közben meg kell találnia magát az ábrán, ami folyton átrendeződik.
+# Az átszervezés neve Tavasz ébredése projekt, a tavalyi a Pirkadat 2.0 volt (Virág, 2026-12-29): teljes céges arculat, zene, virágzó ábra, műjókedv.
+# Hogy mi miért történik, az látszik: a mozgásérzékelő fénye fogy, a program kiírja, ha Bluemet jelentkezőnek nézi, az ábra lépései meg vannak nevezve.
 # A végén a baba a csapatvezetője. Ezt senki nem magyarázza: ő töltötte ki a felmérést.
 
 const KEP := preload("res://art/hivas/hivas.png")
@@ -23,6 +25,17 @@ const DOBOZ := [
 	[Vector2(0, 2), Vector2(3, 2), Vector2(0, 2)], [Vector2(2, 3), Vector2(1, 3), Vector2(4, 2)], [Vector2(0, 3), Vector2(4, 3), Vector2(0, 3)],
 	[Vector2(3, 3), Vector2(2, 1), Vector2(1, 1)], [Vector2(1, 3), Vector2(3, 3), Vector2(3, 2)], [Vector2(-1, -1), Vector2(-1, -1), Vector2(3, 1)]]
 const OV := 13
+const TENTA := Color("18264a")
+const SARGA := Color("e8a03c")
+# osztályonként egy szín: sötét él, világos lap
+const OSZT := [[Color("c46a2c"), Color("ffd9a0")], [Color("3f8f78"), Color("bfe6d2")], [Color("c04c78"), Color("fbc8d6")], [Color("c04c78"), Color("fbc8d6")], [Color("c04c78"), Color("fbc8d6")],
+	[Color("4068b0"), Color("c2d8f6")], [Color("4068b0"), Color("dfe6f0")], [Color("7a5cae"), Color("dccff2")], [Color("80848c"), Color("e2e2dc")], [Color("80848c"), Color("e2e2dc")], [Color("b0b2b0"), Color("f0eee6")],
+	[Color("80848c"), Color("e2e2dc")], [Color("80848c"), Color("e2e2dc")], [Color("80848c"), Color("fff4c4")], [Color("c46a2c"), Color("ffd9a0")]]
+var _zene: AudioStreamPlayer
+var _dt := 0.0             # mióta látszik ez a dia
+var _nap := 0              # hányadik napirendi pont
+var _szirom: Array = []
+var _szo := {}              # a diák nagy feliratai
 
 var _mo: AudioStreamPlayer      # munkaduma a többi asztaltól
 var bent := false          # próbához: a hívástól
@@ -242,12 +255,34 @@ func _hivas() -> void:
 	valasz_x = 150.0
 	for i in 9:
 		_van[i] = true
+	for n in ["tav1", "tav2", "lapos"]:
+		_szo[n] = load("res://art/snitt/rekl_%s_%s.png" % ["en" if Beall.nyelv == "en" else "hu", n])
+	_zene = Beall.hurok(self, "tavasz")
+	_zenere(-15.0)
 	_menet()
+
+func _zenere(db: float) -> void:
+	create_tween().tween_property(_zene, "volume_db", db, 0.8)
+
+func _diara(d: String) -> void:
+	_dia = d
+	_dt = 0.0
+
+func _elo() -> bool:      # mennek a diák
+	return _dia in ["cim", "szintek", "abra"]
 
 func _r(kulcs: String, ki := 0, auto := 1.0) -> void:      # valaki beszél: a szöveg a dia alján
 	_beszel = ki
-	await mond(null, kulcs, {"hol": Vector2(272, 187), "auto": auto})
+	if ki == 0 and _elo():
+		_orom(5)
+	await mond(null, kulcs, {"hol": Vector2(272, 264 if _dia in ["abra", "szintek"] else 187), "auto": auto})      # az ábrát ne takarja
 	_beszel = -1
+
+# a kollégák képéből virágszirom száll: a program örömmel jelez Roland minden mondatára
+func _orom(n: int) -> void:
+	for i in n:
+		var k: int = [1, 2, 3, 5, 7].pick_random()
+		_szirom.append([Vector2(CSEMPE[k][0] + randf_range(6, 54), CSEMPE[k][1] + 28), -i * 0.13, randi() % 3])
 
 func _menet() -> void:
 	_dia = "var"
@@ -259,17 +294,24 @@ func _menet() -> void:
 		if p is AudioStreamPlayer and p.is_in_group("foszlany"):
 			create_tween().tween_property(p, "volume_db", -50.0, 1.0)
 	await get_tree().create_timer(0.8, false).timeout
-	_dia = "asztal"
+	_zenere(-60.0)      # beengedték: a várakozó zene elhallgat
+	_diara("asztal")
+	_nap = 1
 	await get_tree().create_timer(1.4, false).timeout
 	await _r("hv_1")
 	await _r("hv_1a", 1, 0.6)
 	await _r("hv_1b", 5, 0.6)
-	_dia = "nyaralas"
+	_diara("nyaralas")
 	await var_(1.0)
 	await _r("hv_1c", 2, 1.0)
-	_dia = "abra"
 	_atrendez(0, true)
+	_diara("cim")
+	_zenere(-13.0)
+	Beall.hang("taps", -24.0, 1.1)
 	await _r("hv_2")
+	await var_(1.2)
+	_zenere(-24.0)
+	await _r("hv_2b")
 	_porszi = true
 	Beall.hatterhang("motor", -20.0, true)
 	await _r("hv_3")
@@ -279,6 +321,9 @@ func _menet() -> void:
 	await _szun()
 	await _r("hv_4")
 	await _szun()
+	_nap = 2
+	_diara("szintek")
+	Beall.hang("ding", -18.0, 1.6)
 	await _r("hv_5")
 	if Beall.nyelt > 0:      # amit lenyelt, az itt beleegyezés
 		await _r("hv_egy")
@@ -289,6 +334,9 @@ func _menet() -> void:
 		await _r("hv_egy2", 0, 0.4)
 		await _r("hv_egy3")
 	await _szun()
+	_nap = 3
+	_diara("abra")
+	Beall.hang("ding", -18.0, 1.6)
 	await _r("hv_6")
 	await _kereses()
 	await _r("hv_7")
@@ -299,7 +347,9 @@ func _menet() -> void:
 	await var_(1.6)
 	await _r("hv_10")
 	_baba = true
+	_uzen("hv_tb")
 	await _atrendez(2)
+	_orom(14)
 	await var_(1.6)
 	await _r("hv_11")
 	_beszel = VENDEG
@@ -308,7 +358,10 @@ func _menet() -> void:
 	await get_tree().create_timer(1.6, false).timeout
 	_beszel = -1
 	await _r("hv_12")
+	_nap = 4
+	_zenere(-14.0)
 	await _taps()
+	_zenere(-24.0)
 	_kez = 0.0
 	await _szun()
 	await _r("hv_13")
@@ -316,6 +369,7 @@ func _menet() -> void:
 	await _szun()
 	await _r("hv_14", 0, 1.4)
 	Beall.hatterhang("", 0, true)
+	_zenere(-60.0)
 	for i in [0, 3, 1, 7, 2, 5, 4]:
 		_van[i] = false
 		Beall.hang("csippan", -24.0, 0.7)
@@ -489,7 +543,7 @@ func _tapsna() -> void:      # félúton meggondolja magát
 var _felenk := 2
 var _apro := 0.0
 func _integet() -> void:
-	if _kez > 0.0 and not _sotet and _dia == "abra":
+	if _kez > 0.0 and not _sotet and _elo():
 		_reagal()
 		return
 	if _int > 0.0 or _apro > 0.0:
@@ -508,7 +562,10 @@ func _integet() -> void:
 		_sotet = false
 		Beall.hang("kattan", -12.0, 0.9)
 		sugo("sug_abra" if _keres else "")
-	if _kam and _dia == "abra":
+	if _kam and _elo():
+		if not _jel:
+			_uzen("hv_tk")      # a program jelentkezésnek veszi
+			Beall.hang("ding", -18.0, 1.3)
 		_jel = true
 		_kez = 5.0
 
@@ -524,7 +581,7 @@ func _gombok() -> Array:
 	return _gx.map(func(x): return Rect2(roundf(x), 232, 22, 13))
 
 func _figyel() -> void:      # a kijelölés vagy az egér a némításra ért
-	if _csere or _csel >= 3 or _dia != "abra" or _kartya > 0 or _kilephet or not _gombok()[0].has_point(_val):
+	if _csere or _csel >= 3 or not _elo() or _kartya > 0 or _kilephet or not _gombok()[0].has_point(_val):
 		return
 	_csel += 1
 	_csere = true
@@ -564,7 +621,7 @@ func _nem() -> Rect2:
 
 func _doboz(i: int) -> Rect2:
 	var h: Vector2 = _hely_[i]
-	return Rect2((Vector2(147, 38) + Vector2(h.x * 51.0, h.y * 28.0)).round(), Vector2(46, 15))
+	return Rect2((Vector2(144, 60) + Vector2(h.x * 52.0, h.y * 32.0)).round(), Vector2(48, 17))
 
 # [terület, művelet, doboz sorszáma vagy -1]
 func _celok() -> Array:
@@ -669,6 +726,10 @@ func _unhandled_input(e: InputEvent) -> void:
 func _process(dt: float) -> void:
 	super._process(dt)
 	_t += dt
+	_dt += dt
+	for s in _szirom:
+		s[1] += dt
+	_szirom = _szirom.filter(func(s): return s[1] < 2.6)
 	_pislog = maxf(0.0, _pislog - dt)
 	_kez = maxf(0.0, _kez - dt)
 	_tost_t = maxf(0.0, _tost_t - dt)
@@ -696,7 +757,7 @@ func _process(dt: float) -> void:
 		elif volt > 0.0:
 			_ul.texture = _ulo
 			_ul.frame = 0
-	if _fazis == "hivas" and _dia == "abra" and not _sotet and not _mondat and not _tapsol and _magaban <= 0.0 and _hany < 4:
+	if _fazis == "hivas" and _elo() and not _sotet and not _mondat and not _tapsol and _magaban <= 0.0 and _hany < 4:
 		_all += dt
 		if _all > _var_lampa:
 			_sotet = true
@@ -804,13 +865,23 @@ func _hivas_rajz(r: Rajz) -> void:
 		if _kartya > 0:
 			_kartya_rajz(r)
 		return
-	Iras.rajzol(r, Beall.t("hv_cim"), Vector2(142, 10), Color("9caec7"))
+	_erzekelo(r)
+	Snitt.logo(r, 141, 9, SARGA, TENTA)
+	Iras.rajzol(r, Beall.t("hv_cim"), Vector2(156, 10), Color("ece6d8"))
+	if _nap > 0 and _nyitott == "":
+		var na := Beall.t("hv_n%d" % _nap)
+		Iras.rajzol(r, na, Vector2(470 - Iras.szeles(na), 10), Color("f8c468"))
 	if _nyitott != "":
 		var s := Beall.t("hv_ny_" + _nyitott)
 		Iras.rajzol(r, s, Vector2(470 - Iras.szeles(s), 10), Color("f6b85a"))
 	_dia_rajz(r)
 	for i in 9:
 		_csempe_rajz(r, i)
+	for s in _szirom:
+		if s[1] < 0.0:
+			continue
+		var u: float = s[1] / 2.6
+		_virag(r, (s[0] + Vector2(roundf(sin(s[1] * 3.0 + s[0].x) * 5.0), -roundf(u * 46.0))).round(), minf(1.0, (1.0 - u) * 2.5), s[2])
 	for s in _szivek:
 		if s[1] < 0.0:
 			continue
@@ -822,14 +893,14 @@ func _hivas_rajz(r: Rajz) -> void:
 	_gomb_rajz(r)
 	if _tost_t > 0.0:
 		var sz := Iras.szeles(_tost)
-		r.p(272 - sz / 2.0 - 6, 28, sz + 12, 14, Color("e08a2a"))
-		r.p(272 - sz / 2.0 - 5, 29, sz + 10, 12, Color("ece6da"))
-		Iras.rajzol(r, _tost, Vector2(roundf(272 - sz / 2.0), 29), Color("22283e"))
+		r.p(272 - sz / 2.0 - 6, 43, sz + 12, 14, Color("e08a2a"))
+		r.p(272 - sz / 2.0 - 5, 44, sz + 10, 12, Color("ece6da"))
+		Iras.rajzol(r, _tost, Vector2(roundf(272 - sz / 2.0), 44), Color("22283e"))
 	if _val.x >= 0.0 and not _mondat:
 		for c in _celok():
 			if c[0].has_point(_val):
 				_keret(r, c[0].grow(1), Color("f6b85a"))
-				if c[2] >= 0:
+				if c[2] >= 0 and _nev(c[2]) != Beall.t("hr_%d" % c[2]):
 					_cimke(r, c[0], _nev(c[2]))
 				break
 	if _kepernyo < 1.0:
@@ -851,11 +922,17 @@ func _cimke(r: Rajz, h: Rect2, s: String) -> void:      # a doboz szövege köze
 func _dia_rajz(r: Rajz) -> void:
 	var d := DIA
 	match _dia:
-		"var":
+		"var":      # céges várószoba, zenével
+			_tavasz(r, _dt, false)
 			var s := Beall.t("hv_var")
-			Iras.rajzol(r, s, Vector2(roundf(d.get_center().x - Iras.szeles(s) / 2.0), d.get_center().y - 5), Color("9caec7"))
+			Snitt.logo(r, d.get_center().x - 5, d.position.y + 44, TENTA, Color("ffe0a0"))
+			Iras.rajzol(r, s, Vector2(roundf(d.get_center().x - Iras.szeles(s) / 2.0), d.position.y + 66), TENTA)
 			for i in 3:
-				r.p(d.get_center().x - 8 + i * 7, d.get_center().y + 14, 3, 3, Color("f6b85a") if int(_t * 2.0) % 3 == i else Color("3e4c6a"))
+				r.p(d.get_center().x - 8 + i * 7, d.position.y + 84, 3, 3, TENTA if int(_t * 2.0) % 3 == i else Color("f8d8a8"))
+		"cim":
+			_tavasz(r, _dt, true)
+		"szintek":
+			_szintek(r)
 		"asztal":      # Roland asztala: tele mappákkal
 			r.p(d.position.x, d.position.y, d.size.x, d.size.y, Color("286e82"))
 			for i in 8:
@@ -889,54 +966,197 @@ func _dia_rajz(r: Rajz) -> void:
 			r.p(n.x - 38, n.y + 31, 4, 9, Color("daa07c"))
 			r.p(n.x + 2, n.y + 33, 22, 7, Color("22283e"))
 		"abra":
-			r.p(d.position.x, d.position.y, d.size.x, d.size.y, Color("ece6d8"))
-			r.p(d.position.x, d.position.y, d.size.x, 5, Color("e08a2a"))
-			r.p(d.position.x, d.end.y - 1, d.size.x, 1, Color("bcb3a8"))
 			_abra(r)
 	if _mondat:      # hogy a választék olvasható legyen fölötte
 		r.p(d.position.x, d.position.y, d.size.x, d.size.y, Color(0.08, 0.08, 0.14, 0.72))
 
+# --- a Tavasz ébredése projekt diái ---
+const VIRAG := [[Color("e87a9c"), Color("f8c468")], [Color("fff4e4"), Color("e8a03c")], [Color("8c7cd0"), Color("f8c468")]]
+func _virag(r: Rajz, p: Vector2, a := 1.0, sz := 0) -> void:
+	var c: Color = Color(VIRAG[sz][0], a)
+	r.p(p.x, p.y - 2, 2, 1, c)
+	r.p(p.x - 1, p.y - 1, 4, 1, c)
+	r.p(p.x - 2, p.y, 6, 2, c)
+	r.p(p.x - 1, p.y + 2, 4, 1, c)
+	r.p(p.x, p.y + 3, 2, 1, c)
+	r.p(p.x, p.y, 2, 2, Color(VIRAG[sz][1], a))
+
+# egy nagy virág kinyílik: u 0: bimbó, 1: nyitva
+func _nyilo(r: Rajz, tal: Vector2, mag: float, u: float, sz: int) -> void:
+	var fo := tal - Vector2(0, roundf(mag * clampf(u * 2.0, 0.15, 1.0)))
+	r.p(tal.x, fo.y, 2, tal.y - fo.y, Color("4a8a50"))
+	var lev := roundf((tal.y - fo.y) * 0.45)
+	if u > 0.3:
+		r.p(tal.x + 2, tal.y - lev, 5, 2, Color("6aa85c"))
+		r.p(tal.x + 4, tal.y - lev - 1, 4, 1, Color("6aa85c"))
+		r.p(tal.x - 5, tal.y - lev - 5, 5, 2, Color("6aa85c"))
+		r.p(tal.x - 6, tal.y - lev - 6, 4, 1, Color("6aa85c"))
+	var ny := clampf(u * 1.6 - 0.6, 0.0, 1.0)
+	var q := roundf(2.0 + ny * 4.0)
+	var ki := roundf(ny * 6.0)
+	var c: Color = VIRAG[sz][0]
+	for e in [Vector2(0, -1), Vector2(0.95, -0.31), Vector2(0.59, 0.81), Vector2(-0.59, 0.81), Vector2(-0.95, -0.31)]:
+		Kocka.kor(r, (fo + Vector2(1, 0) + e * ki).round(), q, c)
+	for e in [Vector2(0.59, 0.81), Vector2(-0.59, 0.81)]:
+		Kocka.kor(r, (fo + Vector2(1, 0) + e * ki).round(), maxf(1.0, q - 2.0), c.darkened(0.1))
+	if ny > 0.2:
+		Kocka.kor(r, fo + Vector2(1, 0), 3.0, VIRAG[sz][1])
+
+# napfelkelte lapos sávokban, lent nyíló virágok; a címlapon a projekt neve
+func _tavasz(r: Rajz, t: float, cim: bool) -> void:
+	var d := DIA
+	r.p(d.position.x, d.position.y, d.size.x, d.size.y, Color("ffe9c0"))
+	var kel := 1.0 - pow(1.0 - clampf(t / 1.8, 0.0, 1.0), 3.0)
+	var k := Vector2(d.get_center().x, d.position.y + 150 - roundf(kel * 26.0))
+	for i in 12:      # lassan forduló sugarak
+		var f := i * TAU / 12.0 + t * 0.05
+		for q in range(44, 190, 3):
+			var o := k + Vector2(cos(f), sin(f)) * q
+			var w := roundf(q * 0.13)
+			if o.y > d.position.y and o.y < d.position.y + 128 and o.x - w > d.position.x and o.x + w < d.end.x:
+				r.p(roundf(o.x - w), roundf(o.y), w * 2.0, 3, Color("ffdc9c"))
+	for i in 38:      # a nap korongja a domb mögött
+		var y := k.y - 38 + i
+		var w := roundf(sqrt(maxf(0.0, 38.0 * 38.0 - (38.0 - i) * (38.0 - i))))
+		if y < d.position.y + 132:
+			r.p(k.x - w, y, w * 2.0, 1, Color("f4a850"))
+	for x in range(int(d.position.x), int(d.end.x)):      # két domb
+		var a := roundf(126.0 + sin(x * 0.021) * 7.0)
+		r.p(x, d.position.y + a, 1, d.size.y - a, Color("8cc07c"))
+		var b := roundf(138.0 + sin(x * 0.034 + 2.0) * 5.0)
+		r.p(x, d.position.y + b, 1, d.size.y - b, Color("6aa85c"))
+	for i in 9:
+		_nyilo(r, Vector2(d.position.x + 16 + i * 29, d.end.y - 2 - (i * 5) % 7), 16.0 + (i * 7) % 11, clampf((t - 0.5 - i * 0.16) / 1.5, 0.0, 1.0), i % 3)
+	if not cim:
+		return
+	for i in 2:
+		var kep: Texture2D = _szo["tav%d" % (i + 1)]
+		var u := 1.0 - pow(1.0 - clampf((t - 0.3 - i * 0.25) / 0.6, 0.0, 1.0), 3.0)
+		var hely := Vector2(d.position.x + 18 + i * 16, d.position.y + 14 + i * 30)
+		var latsz := roundf(kep.get_width() * u)
+		if latsz > 0.0:
+			r.draw_texture_rect_region(kep, Rect2(hely, Vector2(latsz, 28)), Rect2(0, 0, latsz, 28))
+	if t > 1.3:
+		Snitt.logo(r, d.end.x - 74, d.position.y + 9, TENTA, Color("ffe0a0"))
+		Iras.rajzol(r, "bleibe", Vector2(d.end.x - 60, d.position.y + 11), TENTA)
+		Iras.rajzol(r, Beall.t("hv_d1"), Vector2(d.position.x + 36, d.position.y + 78), Color("a84a2c"))
+
+func _fejlec(r: Rajz) -> void:
+	var d := DIA
+	r.p(d.position.x, d.position.y, d.size.x, d.size.y, Color("fff8e8"))
+	r.p(d.position.x, d.position.y, d.size.x, 15, SARGA)
+	r.p(d.position.x, d.position.y + 15, d.size.x, 1, Color("c47a2c"))
+	Snitt.logo(r, d.position.x + 4, d.position.y + 2, TENTA, Color("ffe0a0"))
+
+# laposabb lesz: négy szintből hat, csak szélesebb rajzon
+func _szintek(r: Rajz) -> void:
+	var d := DIA
+	_fejlec(r)
+	var kep: Texture2D = _szo["lapos"]
+	r.draw_texture(kep, Vector2(d.position.x + 12, d.position.y + 20))
+	for o in 2:
+		var n := 4 + o * 2
+		var kx := d.position.x + 62 + o * 134
+		for i in n:
+			var u := clampf((_dt - 0.4 - o * 1.3 - i * 0.16) / 0.3, 0.0, 1.0)
+			if u <= 0.0:
+				continue
+			var w := roundf(((14.0 + i * 22.0) if o == 0 else (24.0 + i * 18.0)) * u)
+			var y := d.position.y + 130 - (n - i) * 13
+			var uj: bool = o == 1 and i in [1, 2]      # a két új szint
+			var sz: Array = [Color("c04c78"), Color("fbc8d6")] if uj else [Color("3f8f78"), Color("bfe6d2")]
+			r.p(kx - w / 2, y, w, 11, sz[0])
+			r.p(kx - w / 2 + 1, y + 1, maxf(0.0, w - 2), 9, sz[1])
+			if uj and u >= 1.0:
+				_virag(r, Vector2(kx - 1, y + 4), 1.0, 0)
+		var s := Beall.t("hv_d%d" % (2 + o))
+		if _dt > 0.4 + o * 1.3:
+			Iras.rajzol(r, s, Vector2(roundf(kx - Iras.szeles(s) / 2.0), d.position.y + 136), TENTA)
+	if _dt > 1.4:
+		for i in 9:      # nyíl
+			r.p(d.position.x + 122 + i, d.position.y + 100 - mini(i, 8 - i) * 0, 1, 2, SARGA)
+		for i in 5:
+			r.p(d.position.x + 131 + i, d.position.y + 96 + i, 1, 10 - i * 2, SARGA)
+
 func _abra(r: Rajz) -> void:
-	var von := Color("8594af")
-	for i in range(1, _hely_.size()):      # a vonalak a fölöttük lévőhöz futnak
+	var d := DIA
+	_fejlec(r)
+	var x := d.position.x + 24      # melyik változatot látjuk
+	for i in 3:
+		var s := Beall.t("hv_l%d" % i)
+		var w := Iras.szeles(s) + 12
+		if i == _valt:
+			r.p(x, d.position.y + 2, w, 12, TENTA)
+		Iras.rajzol(r, s, Vector2(x + 6, d.position.y + 3), Color("ffe9c0") if i == _valt else Color("8a5220"))
+		x += w
+		if i < 2:
+			for q in 3:
+				r.p(x + 3 + q, d.position.y + 6 + q, 1, 5 - q * 2, Color("8a5220"))
+			x += 9
+	var szar := Color("6aa85c")
+	var kesz := clampf(_dt / 1.2, 0.0, 1.0) if _valt == 0 else 1.0
+	for i in range(1, _hely_.size()):      # indák: a vonalak a fölöttük lévőhöz futnak
 		var h: Vector2 = _hely_[i]
-		if h.y < 0.6:
+		if h.y < 0.6 or (i == OV + 1 and not _baba) or kesz < 0.3 + i * 0.05:
 			continue
 		var b := _doboz(i)
 		var kx := b.get_center().x
 		if h.y < 1.5:
 			var f := _doboz(0)
 			var ky := roundf(lerpf(f.end.y, b.position.y, 0.5))
-			r.p(kx, ky, 1, b.position.y - ky, von)
-			r.p(minf(kx, f.get_center().x), ky, absf(kx - f.get_center().x) + 1, 1, von)
-			r.p(f.get_center().x, f.end.y, 1, ky - f.end.y, von)
+			r.p(kx, ky, 2, b.position.y - ky, szar)
+			r.p(minf(kx, f.get_center().x), ky, absf(kx - f.get_center().x) + 2, 2, szar)
+			r.p(f.get_center().x, f.end.y, 2, ky - f.end.y, szar)
+			r.p(kx + 2, ky + 3, 3, 1, Color("8cc07c"))
 		elif i == OV and _valt == 1:      # az övé csak szaggatott
-			for q in 3:
-				r.p(kx, b.position.y - 12 + q * 4, 1, 2, von)
+			for q in 4:
+				r.p(kx, b.position.y - 15 + q * 4, 2, 2, Color("b0b2b0"))
 		else:
-			var fol := 13.0      # a legközelebbi doboz ugyanabban az oszlopban
+			var fol := 15.0      # a legközelebbi doboz ugyanabban az oszlopban
 			for q in range(1, 4):
 				if _hely_.any(func(v): return absf(v.x - h.x) < 0.5 and absf(v.y - h.y + q) < 0.5):
-					fol = 28.0 * q - 15.0
+					fol = 32.0 * q - 17.0
 					break
-			r.p(kx, b.position.y - fol, 1, fol, von)
+			var fonok: bool = i == OV and _baba and _valt == 2
+			r.p(kx - (1 if fonok else 0), b.position.y - fol, 4 if fonok else 2, fol, SARGA if fonok else szar)
+			r.p(kx + 2, b.position.y - fol + 5, 3, 1, Color("8cc07c"))
 	for i in _hely_.size():
-		if i == OV + 1 and not _baba:
-			continue
-		if _hely_[i].y < -0.2:
+		if (i == OV + 1 and not _baba) or _hely_[i].y < -0.2 or kesz < i * 0.05:
 			continue
 		var b := _doboz(i)
 		var ove := i == OV and _megvan
-		r.p(b.position.x, b.position.y, b.size.x, b.size.y, Color("e08a2a") if ove else Color("7d8fa6"))
-		r.p(b.position.x + 1, b.position.y + 1, b.size.x - 2, b.size.y - 2, Color("fff4c4") if ove else Color("d8dada") if i else Color("c8dad2"))
-		var h := 10 + (i * 13) % 26      # olvashatatlanul apró betűk
-		var x := b.position.x + 5
-		while x < b.position.x + 5 + h:
-			var w := 2.0 + fposmod(x * 1.7 + i, 4.0)
-			r.p(x, b.position.y + 5, minf(w, b.end.x - 3 - x), 1, Color("4a4e62"))
-			x += w + 1
-		if i % 3 != 1:
-			r.p(b.position.x + 5, b.position.y + 9, 8 + (i * 7) % 20, 1, Color("8594af"))
+		var c: Array = OSZT[i]
+		r.p(b.position.x + 1, b.position.y + 2, b.size.x, b.size.y, Color(0.4, 0.3, 0.2, 0.16))
+		r.p(b.position.x, b.position.y, b.size.x, b.size.y, SARGA if ove else c[0])
+		r.p(b.position.x + 1, b.position.y + 3, b.size.x - 2, b.size.y - 4, Color("fff4c4") if ove else c[1])
+		var s := Beall.t("hr_%d" % i)
+		var bx := roundf(b.get_center().x - Iras.szeles(s) / 2.0)
+		if i == OV + 1:      # a fényképe is fent van már
+			r.draw_texture_rect_region(BABA, Rect2(b.position.x + 3, b.position.y + 3, 14, 13), Rect2(56, 0, 14, 13))
+			bx = b.position.x + 22
+		Iras.rajzol(r, s, Vector2(bx, b.position.y + 5), Color("9a9a94") if i in [6, 10] else TENTA)
+		if i % 3 == 0 or ove:
+			_virag(r, Vector2(b.end.x - 2, b.position.y), 1.0, 0 if i % 2 else 2)
+		if ove:
+			_keret(r, b.grow(1 + int(_t * 2.0) % 2), SARGA)
+
+# A fülke mozgásérzékelője: zöld, amíg mozgást lát; ha Bluem nem mozdul, a fénysora elfogy, és elalszik a lámpa. A táblája a falon mondja, mit kell tenni.
+func _erzekelo(r: Rajz) -> void:
+	var u := 0.0 if _sotet else clampf(1.0 - _all / _var_lampa, 0.0, 1.0)
+	r.p(115, 62, 15, 27, Color("10131f"))
+	r.p(116, 63, 13, 25, Color("ece6d8"))
+	r.p(120, 66, 5, 3, Color("e8a03c") if not _sotet else Color("8594af"))      # lámpa
+	r.p(121, 69, 3, 1, Color("7c8094"))
+	r.p(121, 74, 3, 3, TENTA)      # integető ember
+	r.p(120, 78, 5, 7, TENTA)
+	var fel := int(_t * 2.0) % 2
+	r.p(125, 77 - fel, 1, 3, TENTA)
+	r.p(126, 74 - fel, 1, 3, TENTA)
+	for i in 5:      # a lámpa fénysora
+		var eg := u > i / 5.0
+		r.p(57 + i * 4, 84, 3, 1, (Color("6ad07c") if u > 0.4 else Color("f6b85a") if u > 0.2 else Color("ff6a62")) if eg else Color("3a2c34"))
+	if u < 0.2 and not _sotet and _elo():
+		r.p(32, 77, 68, 170, Color(0.03, 0.03, 0.09, 0.22))
 
 func _csempe_rajz(r: Rajz, i: int) -> void:
 	var h := Rect2(CSEMPE[i][0], CSEMPE[i][1], 60, 36)
@@ -1012,7 +1232,8 @@ func _gomb_rajz(r: Rajz) -> void:
 
 func _kartya_rajz(r: Rajz) -> void:
 	r.p(180, 82, 256, 92, Color("ece6da"))
-	r.p(180, 82, 256, 4, Color("e08a2a"))
+	r.p(180, 82, 256, 4, SARGA)
+	Snitt.logo(r, 420, 89, SARGA, TENTA)
 	r.draw_texture_rect_region(BABA, Rect2(190, 94, 28, 40), Rect2(56, 0, 14, 20))
 	Iras.rajzol(r, Beall.t("hv_m1"), Vector2(230, 96), Color("7c8094"))
 	Iras.rajzol(r, Beall.t("hv_m2" if _kartya == 1 else "hv_m3"), Vector2(230, 114), Color("26222e"))

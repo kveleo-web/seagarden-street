@@ -22,6 +22,9 @@ def betu(c, w, h, s, b):
     if c == 'I': bal()
     if c == 'J': jo(); le(); t(0, h - b - 2, s, b + 2); ki(BL, JL)
     if c == 'L': bal(); le()
+    if c == 'B': bal(); fel(); le(); koz(); jo(); ki(JF, JL, *[(w - 1, m + i) for i in range(b)])
+    if c == 'F': bal(); fel(); t(0, m, w - 2, b)
+    if c == 'Z': fel(); le(); [t(round((w - s) * (1 - y / (h - 1))), y, s, 1) for y in range(h)]
     if c in 'KR':
         bal(); al = m + b
         if c == 'R': fel(); jo(); t(0, m, w, b); ki(JF); [q.discard((x, y)) for x in range(s, w) for y in range(al, h)]
@@ -103,3 +106,5 @@ def kisor(sorok, x, s, koz, sorkoz, ki, szin=None):
 for ny, gr, n1, n2, a, b in (('hu', 'GRATULÁLUNK', 'VADKERTI', 'ÁKOS', 'NYERJ TÉVÉT', 'VAGY TELÓT'), ('en', 'CONGRATS', 'ÁKOS', 'VADKERTI', 'WIN A TV', 'OR A PHONE')):
     kisor(('gratu', 'lálunk') if ny == 'hu' else ('con', 'grats'), 11, 3, 1, 21, f'{ny}_grat'); sor(n1, 6, 11, 2, 2, 1, N, f'{ny}_nev1'); sor(n2, 6, 11, 2, 2, 1, N, f'{ny}_nev2')
     kisor((gr.lower(),), 19, 5, 2, 0, f'{ny}_grat_l'); sor(n1 + ' ' + n2, 9, 16, 3, 3, 2, N, f'{ny}_nev_l'); sor(a, 8, 13, 3, 2, 1, K, f'{ny}_ny1'); sor(b, 8, 13, 3, 2, 1, 'f4ecd8', f'{ny}_ny2')
+for ny, a, b, c in (('hu', 'TAVASZ', 'ÉBREDÉSE', 'LAPOSABB'), ('en', 'SPRING', 'AWAKENING', 'FLATTER')):      # a hívás diái: a Tavasz ébredése projekt
+    sor(a, 13, 24, 4, 4, 3, K, f'{ny}_tav1'); sor(b, 13, 24, 4, 4, 3, K, f'{ny}_tav2'); sor(c, 9, 16, 3, 3, 2, K, f'{ny}_lapos')

@@ -5,7 +5,7 @@ import glob, os, subprocess
 H = os.path.join(os.path.dirname(__file__), '..', 'hang')
 # Minden kimondott mondat is (2026-12-28): beszédnek q4 elég, és kisebb, mint a Godot saját tömörítése.
 BESZED = [os.path.basename(f)[:-4] for f in sorted(glob.glob(os.path.join(H, 'sz_*.wav')))]
-for n in 'varos varos_t flida_duft flida_radio cd_alter cd_metal torna vizallas feszultseg iroda_moraj anyu_konyha anyu_szoba babak'.split() + BESZED:
+for n in 'varos varos_t flida_duft flida_radio cd_alter cd_metal torna vizallas feszultseg iroda_moraj anyu_konyha anyu_szoba babak tavasz'.split() + BESZED:
     w, o = os.path.join(H, n + '.wav'), os.path.join(H, n + '.ogg')
     if os.path.exists(w):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-c:a', 'libvorbis', '-q:a', '4' if n in BESZED else '5', o], check=True)
