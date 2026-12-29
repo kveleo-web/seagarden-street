@@ -24,6 +24,7 @@ func _ready() -> void:
 	utvonal(bluem, PackedVector2Array([Vector2(0, 208), Vector2(78, 208), Vector2(130, TALP), Vector2(560, TALP), Vector2(604, 210), Vector2(640, 210)]))
 	Rajz.uj(self, 6, _ho)
 	fenyforras([[Vector2(77, 160), 130.0, Color(1.0, 0.78, 0.5, 0.8)], [Vector2(188, 118), 110.0, Color(1.0, 0.88, 0.62, 0.6)], [Vector2(510, 118), 110.0, Color(1.0, 0.88, 0.62, 0.6)], [Vector2(612, 190), 90.0, Color(1.0, 0.76, 0.46, 0.7)]])
+	feny.kulon = [[Vector2(305, 168), 66.0, Color(1.0, 0.7, 0.38, 0.1)], [Vector2(187, 118), 34.0, Color(1.0, 0.9, 0.68, 0.2)], [Vector2(509, 118), 34.0, Color(1.0, 0.9, 0.68, 0.2)]]
 	legkor({"feny": Vector2(330, 170), "sugar": Vector2(420, 200), "sotet": 0.22, "por": 0.0}, 640.0)
 	kamerat(1.0, 135.0, bluem, 640)
 	lepett.connect(func(f):
@@ -39,12 +40,85 @@ func _fut() -> void:
 	await create_tween().tween_property(bluem, "modulate:a", 1.0, 0.5).finished
 	targy(330, 450, _felnez, Rect2(372, 0, 44, 190), Vector2(392, 84))
 	diszlet(214, 250, func(): Mutatvany.szor(self, 3, 26, Rect2(206, 140, 56, 20), Vector2(-6, 6), Vector2(4, 14), 60.0, 2.4, [Color("e4ecf4"), Color("c4cee2")], 238.0), Rect2(200, 124, 66, 80), Vector2(232, 150))
+	diszlet(140, 186, _csengo, Rect2(143, 174, 44, 30), Vector2(174, 178))
+	targy(270, 340, _bodes, Rect2(274, 146, 72, 56), Vector2(312, 158), true)
+	diszlet(430, 486, func(): Mutatvany.szor(self, 3, 14, Rect2(438, 180, 24, 6), Vector2(-4, 4), Vector2(2, 8), 60.0, 1.6, [Color("e4ecf4"), Color("c4cee2")], 203.0); _hoveg = true, Rect2(434, 176, 48, 28), Vector2(450, 184), true)
 	hely(584, 640, _metro, true, true, Vector2(612, 160))
 	helyek[-1].fo = true
 	iranyit(bluem, 70, 620, 44)
 	sugo("sug_seta")
 
+# a behavazott bicikli csengője: a hó alól szól, tompán
+func _csengo() -> void:
+	bluem.flip_h = bluem.position.x > 174.0
+	bluem.play("nyul")
+	await var_(0.5)
+	Beall.hang("robogo_cseng", -20.0, 1.5)
+	Mutatvany.szor(self, 3, 6, Rect2(172, 176, 8, 3), Vector2(-4, 4), Vector2(2, 8), 60.0, 1.2, [Color("e4ecf4")], 202.0)
+	await var_(0.5)
+	allj(bluem)
+
+# Currywurst (Virág, 2026-12-29): kitesznek elé egy papírtálcát, és ott a pultnál, a hóban megeszi. Három falat; utána csak a szósz marad.
+var _int_ := 0.0
+var _hoveg := false
+var _falat := -1      # -1: még nem kért
+func _bodes() -> void:
+	elenged()
+	var hova := 312.0
+	var tw := create_tween()      # odalép a pulthoz, vagyis fölfelé is
+	tw.tween_property(bluem, "position:y", 209.0, clampf(absf(bluem.position.y - 209.0) / 30.0, 0.05, 1.0))
+	await setal(bluem, hova - 29.0, 44)
+	if tw.is_running():
+		await tw.finished
+	bluem.flip_h = false
+	await var_(0.4)
+	_int_ = 1.0
+	Beall.hang("koppan", -22.0, 1.4)
+	await var_(1.0)
+	_falat = 3
+	Beall.hang("nesz_papir", -20.0, 1.2)
+	await var_(0.8)
+	while _falat > 0:
+		bluem.play("nyul")
+		await var_(0.55)
+		_falat -= 1
+		Beall.hang("krem", -24.0, 1.3)
+		await var_(0.5)
+		allj(bluem)
+		await var_(1.1)
+	_int_ = 1.0
+	iranyit(bluem, 70, 620, 44)
+
+func _tal(r: Rajz) -> void:
+	if _falat < 0:
+		return
+	var p := Vector2(301, 176)
+	r.p(p.x, p.y + 3, 12, 2, Color("d8ccb8")); r.p(p.x - 1, p.y + 2, 14, 1, Color("fbf4e4")); r.p(p.x + 1, p.y + 4, 10, 1, Color("b0a494"))
+	r.p(p.x + 1, p.y + 1, 10, 1, Color("a02c2c"))
+	for i in _falat:
+		r.p(p.x + 1 + i * 3, p.y - 1, 3, 3, Color("b45a30")); r.p(p.x + 1 + i * 3, p.y - 1, 3, 1, Color("c8402c")); r.p(p.x + 3 + i * 3, p.y + 1, 1, 1, Color("7a3420"))
+	if _falat > 0:
+		r.p(p.x + 2, p.y - 1, 1, 1, Color("e8b040")); r.p(p.x + 6, p.y - 1, 1, 1, Color("e8b040"))      # curry
+		for i in 2:
+			var u := fposmod(r.t * 0.4 + i * 0.5, 1.0)
+			r.p(p.x + 4 + i * 4 + sin(r.t * 1.6 + i) * 1.5, p.y - 3 - u * 8.0, 1, 2, Color(1, 1, 1, 0.35 * sin(u * PI)))
+	else:
+		r.p(p.x + 8, p.y, 4, 1, Color("d8b888"))      # a favilla
+
 func _fenyek(r: Rajz) -> void:
+	_int_ = maxf(0.0, _int_ - r.dt * 0.55)
+	if _int_ > 0.0:      # odabiccent
+		var e := roundf(sin(minf(1.0, _int_ * 2.0) * PI))
+		if e > 0.0:
+			r.p(303, 162, 7, 1, Color("b8743a"))
+			r.p(303, 163, 7, 3, Color("f4eee2"))
+			r.p(304, 166, 5, 5, Color("cc8a68"))
+	_tal(r)
+	for i in 3:      # gőz a sütő fölött, a kürtőből
+		var u := fposmod(r.t * 0.16 + i / 3.0, 1.0)
+		Ragyogas.fenyfolt(r, Vector2(334 + sin(r.t * 0.6 + i * 2.0) * 4.0 + u * 9.0, 145 - u * 34.0), 12 + int(u * 4.0) * 4, 10 + int(u * 4.0) * 3, Color(0.86, 0.88, 0.96, 0.32 * sin(u * PI)))
+	if _hoveg:
+		r.p(438, 184, 24, 3, Color("6a4a3c")); r.p(438, 184, 24, 1, Color("7c5844"))
 	var v := 0.5 + 0.5 * sin(r.t * 1.5)      # a csúcs piros lámpája a felhőben
 	if v > 0.35:
 		Ragyogas.fenyfolt(r, Vector2(392, 8), 40, 22, Color(1.0, 0.3, 0.34, 0.3 * v))

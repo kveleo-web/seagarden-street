@@ -123,13 +123,16 @@ const KAR_KI := 0.3
 var _kar := {"balra": 0.0, "jobbra": 0.0, "fel": 0.0, "le": 0.0}
 
 var _tompa: AudioEffectLowPassFilter
+var uszas := 0.0      # jelenetváltáskor a hang is elúszik: halkul és tompul (jatek.gd)
 func _tompit() -> void:
-	AudioServer.set_bus_volume_db(1, -17.0 * burok)
-	AudioServer.set_bus_effect_enabled(1, 0, burok > 0.01)
-	_tompa.cutoff_hz = lerpf(9000.0, 520.0, sqrt(burok))
+	AudioServer.set_bus_volume_db(1, -17.0 * burok + linear_to_db(maxf(0.02, 1.0 - uszas)))
+	var b := maxf(burok, uszas * 0.8)
+	AudioServer.set_bus_effect_enabled(1, 0, b > 0.01)
+	_tompa.cutoff_hz = lerpf(9000.0, 520.0, sqrt(b))
 
 func _process(_dt: float) -> void:
 	tetlen += _dt
+	_levego_fut(0.0 if get_tree().paused else _dt)
 	if AudioServer.bus_count > 2:
 		_tompit()
 	var v := Vector2.ZERO
@@ -302,8 +305,59 @@ func _hangulat_be() -> void:
 	_fakit.material = ShaderMaterial.new()
 	_fakit.material.shader = load("res://shaders/hangulat.gdshader")
 	l.add_child(_fakit)
+	_emlek = ColorRect.new()
+	_emlek.size = Vector2(480, 270)
+	_emlek.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_emlek.material = ShaderMaterial.new()
+	_emlek.material.shader = load("res://shaders/emlek.gdshader")
+	_emlek.visible = false
+	l.add_child(_emlek)
+	l.move_child(_emlek, 0)
 	_mely = hurok(self, "eroter")
 	_mely.pitch_scale = 0.7
+
+# A levegő jelenetenként (Virág, 2026-12-29): [nosztalgia, álom]. Ami nincs itt, az a mostani, józan kép (hívás, étkező, BOMIDO, gép).
+const LEVEGO := {"flida": [0.6, 0.0], "ovi_kint": [0.7, 0.0], "ovi": [0.45, 0.3], "otthon": [0.9, 0.0], "nyaralo": [0.9, 0.0], "puszta": [0.8, 0.35],
+	"halasbode": [1.0, 0.0], "homokvar": [1.0, 0.0], "haz": [0.75, 0.0], "ora": [0.55, 0.0], "vendeg": [0.7, 0.0], "tabor": [0.6, 0.4], "szolo": [0.3, 0.7], "robogo": [0.9, 0.0],
+	"hatul": [0.35, 0.8], "folyoso": [0.0, 0.9], "nemet": [0.0, 0.7], "lift": [0.0, 0.6], "kor_lift": [0.0, 0.9], "kert": [0.4, 1.0], "berlin_utca": [0.0, 0.8],
+	"vonat": [0.25, 0.7], "hazateres": [0.55, 0.0], "utca": [0.0, 0.6], "lepcsohaz": [0.0, 0.7], "lakas": [0.0, 0.5], "kor_lakas": [0.0, 0.6], "panel": [0.4, 0.0]}
+var _emlek: ColorRect
+var _lev := Vector2.ZERO
+var _lev_cel := Vector2.ZERO
+var _lev_t := 0.0
+var _lev_j: Node2D
+func levegoje(j: Node2D, nev: String) -> void:
+	var q: Array = LEVEGO.get(nev, [0.0, 0.0])
+	_lev_cel = Vector2(q[0], q[1])
+	_lev_j = j
+	_lev_t = 0.0
+
+func nosztalgikus() -> bool:
+	return _lev_cel.x >= 0.5
+
+# hol van Bluem a képen; ha nincs, a kép közepe
+func bluem_helye() -> Vector2:
+	if is_instance_valid(_lev_j) and _lev_j.is_inside_tree():
+		var b = _lev_j.get("jatekos")
+		if not is_instance_valid(b):
+			b = _lev_j.get("bluem")
+		if is_instance_valid(b) and b is Node2D and b.is_inside_tree():
+			var q: Vector2 = b.get_global_transform_with_canvas().origin - Vector2(0, 26)
+			return q.clamp(Vector2(40, 40), Vector2(440, 230))
+	return Vector2(240, 150)
+
+func _levego_fut(dt: float) -> void:
+	_lev = _lev.move_toward(_lev_cel, dt * 0.6)
+	_lev_t += dt
+	# az álom jön és megy: nagyjából félpercenként egyszer, hét másodpercre; ha kérdés vagy közelkép van, nem indul
+	var h := pow(maxf(0.0, sin(_lev_t * TAU / 27.0 - 0.9)), 2.0)
+	var m: ShaderMaterial = _emlek.material
+	_emlek.visible = _lev.x > 0.01 or _lev.y * h > 0.01
+	if _emlek.visible:
+		m.set_shader_parameter("nosztalgia", _lev.x)
+		m.set_shader_parameter("alom", _lev.y * h * [0.6, 1.0, 1.15, 1.3][hangulat])
+		m.set_shader_parameter("ido", _lev_t)
+		m.set_shader_parameter("kozep", bluem_helye())
 
 func nyomas() -> float:
 	return NYOMAS[hangulat]

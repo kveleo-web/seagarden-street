@@ -131,6 +131,7 @@ func _ready() -> void:
 	jz.j = self
 	ui.add_child(jz)
 	Beall.eszkoz.connect(_ujra_sugo)
+	Beall.levegoje(self, get_script().resource_path.get_file().get_basename())
 
 # a hosszabb szüneteket egységesen rövidebbre fogja: a csend megmarad, de nem ül le (a háttérben futó időzítők 5 mp fölött vannak)
 func var_(t: float) -> void:
@@ -186,7 +187,15 @@ static func _elfeny_uj() -> ShaderMaterial:
 	m.shader = preload("res://shaders/elfeny.gdshader")
 	return m
 
+var feny: Feny
+func _feny_be() -> Feny:
+	if feny == null:
+		feny = Feny.new()
+		add_child(feny)
+	return feny
+
 func fenyforras(lista: Array) -> void:
+	_feny_be().lista = lista
 	var hol: Array[Vector3] = []
 	var szin: Array[Color] = []
 	for i in 4:
@@ -405,6 +414,11 @@ func figura(nev: String, x: float, talp: float, balra := false) -> AnimatedSprit
 	f.set_meta("faz", ALLO)
 	f.set_meta("hol", f.position)
 	f.add_child(Arnyek.new(fh == GYEREK, 0 if fh < NAGY else 7 if f.get_meta("mag") > 60 else 2))
+	if float(f.get_meta("mag", 0.0)) < 90.0 and not get_script().resource_path.get_file().get_basename() in Feny.METSZET:
+		var v := Feny.Vetett.new()
+		v.f = f
+		v.feny = _feny_be()
+		f.add_child(v)
 	add_child(f)
 	_figurak.append(f)
 	return f

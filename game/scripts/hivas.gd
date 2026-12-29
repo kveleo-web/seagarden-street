@@ -131,6 +131,10 @@ func _folyoso() -> void:
 	targy(304, 358, _be, Rect2(292, 76, 76, 126), Vector2(330, 118))
 	helyek[-1].fo = true
 	diszlet(372, 400, _noveny, Rect2(372, 160, 28, 46), Vector2(386, 170))
+	diszlet(248, 290, _valaki_telefonja, Rect2(256, 150, 26, 52), Vector2(268, 172))
+	diszlet(404, 428, func(): _csepeg(Vector2(417, 166)), Rect2(410, 151, 14, 16), Vector2(417, 156))
+	diszlet(436, 466, func(): _csepeg(Vector2(448, 197)), Rect2(440, 150, 16, 52), Vector2(448, 170))
+	diszlet(118, 142, _gombot, Rect2(118, 196, 200, 14), Vector2(130, 198))
 	iranyit(bluem, 16, 466, 50)
 	sugo("sug_szobam")
 
@@ -141,6 +145,48 @@ func _hallgat() -> void:
 	_hallatszik = true
 	await hallja("taps", -4.0, 1.2)
 	_hallatszik = false
+
+# Valaki töltőn hagyta a telefonját a két fülke közt. Ha Bluem odanéz, felvillan. Nem az övé, és nem nyúl hozzá.
+var _tel_feny := 0.0
+func _valaki_telefonja() -> void:
+	bluem.flip_h = bluem.position.x > 266.0
+	await var_(0.5)
+	for i in 2:
+		_tel_feny = 1.0
+		Beall.hang("ertesites", -22.0, 0.8)
+		await get_tree().create_timer(1.1, false).timeout
+	bluem.flip_h = not bluem.flip_h
+
+var _cseppek: Array = []
+func _csepeg(p: Vector2) -> void:
+	Beall.hang("csepp", -16.0, 1.3)
+	_cseppek.append([p.x, p.y, 0.0])
+
+# a karácsonyfáról legurult gömb; odébb lökhető, és gurulva áll meg
+var _gomb := 130.0
+var _gomb_v := 0.0
+func _gombot() -> void:
+	_gomb_v = -70.0 if _gomb > bluem.position.x + 4.0 and _gomb > 236.0 else (70.0 if _gomb > bluem.position.x - 8.0 else -70.0)
+	Beall.hang("koppan", -20.0, 1.7)
+
+func _folyoso_elol(r: Rajz) -> void:
+	_tel_feny = maxf(0.0, _tel_feny - r.dt * 1.1)
+	if _tel_feny > 0.0:
+		r.p(260, 173, 8, 1, Color(0.75, 0.88, 1.0, _tel_feny))
+		Ragyogas.fenyfolt(r, Vector2(264, 170), 40, 26, Color(0.7, 0.85, 1.0, 0.4 * _tel_feny))
+	for c in _cseppek:
+		c[2] += r.dt * 260.0
+		c[1] += c[2] * r.dt
+		if c[1] < 201.0:
+			r.p(c[0], c[1], 1, 2, Color("b4d4dc"))
+	_cseppek = _cseppek.filter(func(c): return c[1] < 201.0)
+	_gomb_v = move_toward(_gomb_v, 0.0, r.dt * 42.0)
+	_gomb = clampf(_gomb + _gomb_v * r.dt, 118.0, 320.0)
+	var y := 199.0
+	r.p(_gomb - 2, y, 5, 5, Color("a02c3a"))
+	r.p(_gomb - 1, y - 1, 3, 7, Color("a02c3a"))
+	r.p(_gomb - 1, y, 2, 2, Color("e06a6a"))
+	r.p(_gomb - 2 + int(fposmod(_gomb / 4.0, 4.0)), y + 3, 2, 1, Color("e8c04c"))
 
 func _kave() -> void:      # csak forró víz jön
 	bluem.flip_h = true
@@ -711,6 +757,8 @@ func _targyal() -> void:
 
 # --- rajz ---
 func _hatul(r: Rajz) -> void:
+	if _fazis == "folyoso":
+		_folyoso_elol(r)
 	if _fazis == "targyalo":
 		r.draw_texture_rect_region(APRO, Rect2(134, 236 - 48, 40, 48), Rect2(0, 0, 40, 48))
 	if _fazis != "folyoso":

@@ -24,17 +24,9 @@ func _ready() -> void:
 	_sotet.color = Color(0.03, 0.03, 0.05)
 	_sotet.size = Vector2(480, 270)
 	_sotet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# Átmenet: a sötét nem egyszerre halványul, hanem középről nyílik ki, mint a szem.
-	var arny := Shader.new()
-	arny.code = """shader_type canvas_item;
-void fragment() {
-	vec2 p = floor(UV * vec2(480.0, 270.0));
-	float t = length((p - vec2(240.0, 150.0)) / vec2(290.0, 205.0));
-	float k = COLOR.a * 1.75 - 0.75 + 0.75 * clamp(t, 0.0, 1.0);
-	COLOR.a = COLOR.a >= 0.999 ? 1.0 : smoothstep(0.0, 1.0, k);
-}"""
-	var anyag := ShaderMaterial.new(); anyag.shader = arny
-	_sotet.material = anyag
+	# Átmenet: a kép ellágyul és elúszik, az új Bluem körül élesedik ki (shaders/atmenet.gdshader)
+	_sotet.material = ShaderMaterial.new()
+	_sotet.material.shader = load("res://shaders/atmenet.gdshader")
 	l.add_child(_sotet)
 	var ml := CanvasLayer.new(); ml.layer = 30; add_child(ml)
 	_menu = Menu.new()
@@ -109,15 +101,25 @@ func _folytat() -> void:
 	_menu.visible = false
 	get_tree().paused = false
 
-func _sotetit(t := 0.8) -> void:
-	var tw := create_tween()
-	tw.tween_property(_sotet, "color:a", 1.0, t * 0.55)
+func _atmenet(cel: float, t: float) -> void:
+	var m: ShaderMaterial = _sotet.material
+	m.set_shader_parameter("arnyalat", Color(1.12, 0.98, 0.8) if Beall.nosztalgikus() else Color(0.86, 0.95, 1.14))
+	m.set_shader_parameter("kozep", Beall.bluem_helye())
+	m.set_shader_parameter("ido", Time.get_ticks_msec() / 1000.0)
+	var honnan := _sotet.color.a
+	var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN if cel > 0.5 else Tween.EASE_OUT)
+	tw.tween_method(func(v: float):
+		_sotet.color.a = v
+		Beall.uszas = v      # a hang is vele úszik el, nem elvágódik
+		m.set_shader_parameter("ido", Time.get_ticks_msec() / 1000.0)
+		m.set_shader_parameter("kozep", Beall.bluem_helye()), honnan, cel, t)
 	await tw.finished
 
+func _sotetit(t := 0.8) -> void:
+	await _atmenet(1.0, t * 0.75)
+
 func _vilagosit(t := 0.8) -> void:
-	var tw := create_tween()
-	tw.tween_property(_sotet, "color:a", 0.0, t * 0.6)
-	await tw.finished
+	await _atmenet(0.0, t * 0.95)
 
 # az elején, sötétben: hanggal érdemes. Bármelyik gombbal továbbléphető.
 func _hangsor() -> void:

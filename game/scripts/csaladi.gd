@@ -80,4 +80,7 @@ func _draw() -> void:
 		Kocka.sokszog(self, PackedVector2Array([P + Vector2(200 + i * 14, 0), P + Vector2(206 + i * 14, 0), P + Vector2(150 + i * 14, 56), P + Vector2(144 + i * 14, 56)]), Color(1, 1, 1, 0.05 * _be))
 	if not terrence and kepek.size() > 1:      # amit akkor az anyukája mondott; ha Terrence nézi, ez nincs ott
 		var sz := Beall.t("cs_m%d" % kepek[_i])
-		Iras.rajzol(self, sz, Vector2(240 - Iras.szeles(sz) / 2, 234), Color(0.94, 0.9, 0.82, clampf((_t - 0.9) * 3.0, 0.0, 1.0)), 1, Color(0.05, 0.04, 0.06, clampf((_t - 0.9) * 3.0, 0.0, 1.0)))
+		var k_ := clampf((_t - 0.9) * 3.0, 0.0, 1.0)
+		var sor := sz.split("\n")
+		for i in sor.size():
+			Iras.rajzol(self, sor[i], Vector2(240 - Iras.szeles(sor[i]) / 2, 231 + i * 13), Color(0.94, 0.9, 0.82, k_), 1, Color(0.05, 0.04, 0.06, k_))

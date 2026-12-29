@@ -30,6 +30,9 @@ J = {
  'terasz1': ('terasz', [('t', 'pn_1', '[cheerful] '), ('t', 'pn_a1', '[enthusiastic] '), ('t', 'pn_a2'), ('t', 'pn_a3'), ('t', 'pn_a4'), ('t', 'pn_a5'), ('t', 'pn_a7'), ('t', 'pn_h2', '[delighted] '), ('t', 'pn_h3'), ('t', 'pn_h4'), ('t', 'pn_m2', '[brushing it off] '), ('t', 'pn_d1')]),
  'terasz2': ('terasz', [('t', 'pn_b1'), ('t', 'pn_b2'), ('t', 'pn_b3'), ('t', 'pn_b4'), ('t', 'pn_b5', '[kindly] ')]),
  'terasz3': ('terasz', [('t', 'pn_c1', '[trailing off] '), ('t', 'pn_c2'), ('t', 'pn_c3'), ('t', 'pn_c4')]),
+ # szárazabb, önironikus változat (Virág, 2026-12-28: „árnyaltabb és szarkasztikusabb a maga egyszerű módján”)
+ 'teraszb1': ('terasz', [('t', 'pn_1', '[cheerful] '), ('t', 'pn_a1', '[deadpan] '), ('t', 'pn_a2', '[dry] '), ('t', 'pn_a3', '[deadpan] '), ('t', 'pn_a5', '[wry] '), ('t', 'pn_a7', '[knowingly] '), ('t', 'pn_h4', '[deadpan] '), ('t', 'pn_m2', '[dry] ')]),
+ 'teraszb2': ('terasz', [('t', 'pn_b3', '[conspiratorial] '), ('t', 'pn_b4', '[wry] '), ('t', 'pn_c3', '[quietly, warm] ')]),
  'terasz_lent': ('lent', [('l', 'pn_l1', '[calling up] ')]),
  'terasz_le': ('terasz', [('t', 'pn_l2', '[calling down, cheerful] ')]),
 }
