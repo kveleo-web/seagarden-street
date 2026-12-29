@@ -1709,7 +1709,7 @@ const T := {
 	"nn_10": ["Persze, kicsim. Persze.", "Sure, sweetie. Sure."],
 	"nn_11": ["Félreértés volt.", "It was a misunderstanding."],
 	"nn_12": ["Hát persze. Én is mondtam neki.", "Well, of course. That's what I told her."],
-	"uj_1": ["A pasim szívesen játszana nagyobbakkal.", "My boyfriend wouldn't mind playing with bigger ones."],
+	"uj_1": ["Képzeld, a faszim nagyobb cickókkal játszana.", "So, get this, my boyfriend wants bigger boobs to play with."],
 	"uj_2": ["És te?", "And you?"],
 	"uj_3": ["Én meg cikinek érezném. Hogy mű.", "I'd feel weird about it. Them being fake."],
 	"uj_4": ["Hát, azt meg lehet szokni.", "Well, you can get used to that."],

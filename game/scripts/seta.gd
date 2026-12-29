@@ -1,13 +1,15 @@
 class_name Seta
 extends Jelenet
 # Ovi után, esőben (Virág, 2026-12-29). Bluem kislányként jön ki az ajtón, elmegy a néni és a rakétás mászóka mellett, és ahogy tovább sétál,
-# a lakótelep helyén a körút van, ő pedig felnőtt, az irodába tart. Ahol valami eltakarja, onnan jön ki idősebben; vágás nincs.
+# a lakótelep helyén a körút van, ő pedig felnőtt, az irodába tart. A kettő közt széles, fénylő esőpára van, abban korosodik;
+# vágás és határvonal nincs (Virág, 2026-12-29).
 # A lángos kivilágított ablaka előtt két árnyék (tools/arnyparos.py); a hangjuk a BOMIDO későbbi eladójáé és őréé. Bárki elmehet mellettük, vagy végighallgathatja őket.
 # Ha az oviban nem került szóba a bolt, a néni hozza szóba (szoba: került-e).
 
 const KOR0 := 1000.0      # a körút képének ez a pontja a világ bal széle
 const VARRAT := 636.0     # innen jobbra az ovi előtti kép
-const OSZLOP := 636.0     # hirdetőoszlop a varrat előtt: mögötte lesz kamasz
+const OSZLOP := 584.0     # hirdetőoszlop, már a pára szélén
+const KOROK := [[VARRAT + 62.0, "bluem_tini", 42.0], [VARRAT + 8.0, "bluem_kamasz", 38.0], [VARRAT - 44.0, "bluem_24", 34.0], [470.0, "felnott", 30.0]]      # hol, ki, milyen gyors
 const PLAKAT := 470.0     # világító plakát: mögötte lesz felnőtt
 const LANGOS := 318.0
 const VADKERTI := preload("res://art/snitt/focista.png")
@@ -26,7 +28,7 @@ func _ready() -> void:
 	u.texture = load("res://art/utca/korut.png")
 	u.centered = false
 	u.region_enabled = true
-	u.region_rect = Rect2(KOR0, 0, VARRAT, 270)
+	u.region_rect = Rect2(KOR0, 0, VARRAT + 60.0, 270)      # a pára mögött egymásra futnak
 	u.z_index = -10
 	add_child(u)
 	var o := Sprite2D.new()
@@ -54,11 +56,12 @@ func _ready() -> void:
 	bluem = figura("bluem", VARRAT + 423.0, 212, true)
 	bluem.z_index = 2
 	Rajz.uj(self, 5, _elol)
+	Parafuggony.uj(self, VARRAT + 4.0, 460.0, [Color("3a3f60"), Color("6e6486"), Color("44445c")])
 	kamerat(1.0, 135.0, bluem, int(VARRAT) + 480)
 	Beall.hatterhang("eso", -14.0)
 	_indul()
 
-# aki beszél, magyaráz; a másik közben eszik, csípőre teszi a kezét, a haját igazítja
+# aki beszél, magyaráz; a férfi közben eszik, a nő csípőre teszi a kezét vagy a vape-jét szívja
 const NO := preload("res://art/tartas/arny_no.png")
 const FERFI := preload("res://art/tartas/arny_ferfi.png")
 var _szol := -1
@@ -68,12 +71,36 @@ func _paros(r: Rajz) -> void:
 		var k: int = [1, 0, 1, 2, 1, 0][u % 6] if i == 1 else [2, 0, 2, 3, 2, 0][u % 6]
 		if _szol != i:
 			u = int(r.t / 1.3 + i)
-			k = [3, 3, 0, 3, 2, 3][u % 6] if i == 1 else [0, 1, 0, 0, 3, 1][u % 6]
+			k = [3, 2, 0, 3, 2, 3][u % 6] if i == 1 else [0, 1, 0, 0, 3, 1][u % 6]
+		if i == 1:
+			_noi = k
 		var x: float = _arnyak[i].position.x
 		var bal: bool = _arnyak[i].flip_h
 		r.draw_set_transform(Vector2(x, 201 - 60), 0.0, Vector2(-1 if bal else 1, 1))
 		r.draw_texture_rect_region(NO if i == 1 else FERFI, Rect2(-32, 0, 64, 64), Rect2(k * 64, 0, 64, 64))
 	r.draw_set_transform(Vector2.ZERO)
+	_goz(r, roundf(_arnyak[1].position.x) - 9.0, 201 - 46)
+
+# a nő vape-je: amikor a szájánál van, kék pont világít rajta; utána édes, nagy felhőt fúj
+var _slukk := 0.0
+var _felho: Array = []
+func _goz(r: Rajz, x: float, y: float) -> void:
+	if _noi == 2:
+		_slukk += r.dt
+		r.p(x - 6, y + 1, 1, 1, Color("8ce8ff"))
+	elif _slukk > 0.25:
+		_slukk = 0.0
+		for i in 26:
+			_felho.append({"p": Vector2(x, y + 1), "v": Vector2(randf_range(-34, -12), randf_range(-11, 1)), "t": -i * 0.045, "m": randf_range(6.0, 12.0)})
+	for f in _felho:
+		f.t += r.dt
+		if f.t > 0.0:
+			f.v *= 1.0 - r.dt * 1.1
+			f.p += (f.v + Vector2(-3, -5)) * r.dt
+			var u: float = f.t / 3.4
+			Ragyogas.fenyfolt(r, f.p, f.m * (1.0 + u * 3.0), f.m * (0.9 + u * 2.0), Color(0.93, 0.86, 0.9, 0.3 * minf(1.0, f.t * 5.0) * pow(maxf(0.0, 1.0 - u), 1.4)))
+	_felho = _felho.filter(func(f): return f.t < 3.4)
+var _noi := 0
 
 func _fenyek(r: Rajz) -> void:
 	for x in [29, 379]:      # utcai lámpák
@@ -125,36 +152,30 @@ func _process(dt: float) -> void:
 	if bluem == null or not _halad:
 		return
 	var x := bluem.position.x
-	bluem.position.y = lerpf(206.0, 212.0, smoothstep(OSZLOP - 14.0, OSZLOP + 14.0, x))
-	if _kor == 0 and x < OSZLOP + 2.0:
-		_no(1, "bluem_tini")
-	elif _kor == 1 and x < PLAKAT + 3.0:
-		_no(2, "felnott")
-	# visszafelé nem lehet megint kicsi: ami eltakarta, azon innen marad
-	for h in [[1, OSZLOP], [2, PLAKAT]]:
-		if _kor >= h[0] and x < h[1] - 34.0:
-			_xmax = minf(_xmax, h[1] - 34.0)
+	bluem.position.y = lerpf(206.0, 212.0, smoothstep(VARRAT - 50.0, VARRAT + 50.0, x))
+	if _kor < 4 and x < KOROK[_kor][0]:
+		_no()
+	# visszafelé nem lesz megint kicsi: ahol már idősebb, onnan nem megy vissza a párába
+	if _kor >= 1:
+		_xmax = minf(_xmax, KOROK[_kor - 1][0] + 4.0)
 
-func _no(k: int, nev: String) -> void:
-	_kor = k
+func _no() -> void:
+	var k: Array = KOROK[_kor]
+	_kor += 1
 	var regi := bluem
-	var uj := figura(nev, regi.position.x, regi.position.y, regi.flip_h)
-	uj.z_index = 2
-	uj.modulate = regi.modulate
-	if uj.sprite_frames.has_animation(regi.animation):
-		uj.play(regi.animation)
+	var uj := figura(k[1], regi.position.x, regi.position.y, regi.flip_h)
+	Parafuggony.csere(self, regi, uj, 0.7 if _kor < 4 else 0.35)
 	var cel := _cel
 	var fut := _lendul
 	bluem = uj
 	kovet = uj
-	iranyit(uj, 14, _xmax, 40 if k == 1 else 30)      # fölnőve lassabban megy
+	iranyit(uj, 14, _xmax, k[2])      # fölnőve lassabban megy
 	_cel = cel
 	_lendul = fut
-	_figurak.erase(regi)
-	regi.queue_free()
-	if k == 2:
-		Hatizsak.ad(uj)
+	if _kor == 2:
 		Beall.hatterhang("varos", -14.0, true)
+	if _kor == 4:
+		Hatizsak.ad(uj)
 
 func _indul() -> void:
 	await var_(0.5)
@@ -177,11 +198,14 @@ func _indul() -> void:
 	vege.emit(_szoba)
 signal _bent
 
-# anyu megy elöl; ő nem jön ki az oszlop mögül
+# anyu megy elöl, ő mutatja az irányt; a párából már nem jön ki
 func _anyu_el() -> void:
 	while anyu.position.x > VARRAT + 300.5:
 		await get_tree().process_frame
-	await setal(anyu, OSZLOP, 44)
+	var tw := create_tween()
+	tw.tween_interval(3.2)
+	tw.tween_property(anyu, "modulate:a", 0.0, 1.6)      # a párában tűnik el, előtte
+	await setal(anyu, VARRAT + 60.0, 44)
 	_figurak.erase(anyu)
 	anyu.queue_free()
 	anyu = null

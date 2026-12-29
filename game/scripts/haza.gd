@@ -33,7 +33,8 @@ func _ready() -> void:
 	add_child(Hatas.uj("zapor", [Rect2(0, 0, VARRAT + 440.0, 210)], 260, [Color(0.72, 0.78, 0.9, 0.2), Color(0.82, 0.86, 0.95, 0.13)]))
 	bluem = figura("felnott", VARRAT + 150.0, 206, true)
 	Hatizsak.ad(bluem)
-	Rajz.uj(self, 5, func(r: Rajz) -> void: Seta.oszlop(r, VARRAT))      # ugyanaz az oszlop, mint odafelé
+	Parafuggony.uj(self, VARRAT, 460.0, [Color("343e68"), Color("7c7698"), Color("4c4c68")])      # ugyanaz a pára, mint odafelé
+	Rajz.uj(self, 5, func(r: Rajz) -> void: Seta.oszlop(r, VARRAT + 70.0))      # ugyanaz az oszlop, mint odafelé
 	Rajz.uj(self, 6, _busz_rajz)
 	kamerat(1.0, 135.0, bluem, int(VARRAT) + 440)
 	Beall.hatterhang("eso", -14.0)
@@ -74,6 +75,7 @@ func _no() -> void:
 	var regi := bluem
 	var x := minf(regi.position.x, VARRAT - 14.0)
 	var uj := figura("bluem", x, 209, true)
+	Parafuggony.csere(self, regi, uj, 0.5)
 	bluem = uj
 	kovet = uj
 	var cel := _cel
@@ -81,8 +83,6 @@ func _no() -> void:
 	iranyit(uj, KAPU - 6.0, VARRAT - 14.0, 48)      # kicsinek futósabb
 	_cel = cel
 	_lendul = fut
-	_figurak.erase(regi)
-	regi.queue_free()
 	Beall.hatterhang("", 0.0, true)
 
 func _fenyek(r: Rajz) -> void:
