@@ -186,7 +186,7 @@ func _vendegek() -> void:
 		await mond_szoveg(h, Mondat.szoveg(m), {"auto": 1.2})
 	else:      # nem jött ki belőle: sem az igen, sem a nem; anyu már viszi is
 		if not m.is_empty():
-			await mond_szoveg(h, Mondat.szoveg(m) + "...", {"auto": 0.5})
+			await mond_szoveg(h, Mondat.szoveg(m), {"auto": 0.5})
 		await mond(null, "gp_fel", ajto)
 		Beall.hang("nesz_papir", -12.0, 1.1)
 	if megtart:

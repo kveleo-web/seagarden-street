@@ -854,6 +854,8 @@ const T := {
 	"gp_meg": ["Na, most rajzold le őket is!", "Okay, now draw them, too!"],
 	"as_b4": ["Na, legalább kialudhatod magad!", "Well, at least you get to sleep in!"],
 	"as_k": ["Milyen ma az asztala?", "How is your desk today?"],
+	"as_app1": ["A hónap ötlete: egy kolléga appja! Megmondja, hány perc van még ötig.", "Idea of the month: a colleague's app! It tells you how many minutes are left until five."],
+	"as_app2": ["Új app a közösben. Megmondja, hány perc van még ötig. Készítette: D asztal.", "New app in the shared folder. It tells you how many minutes are left until five. Made by: Desk D."],
 	"as_kosz": ["Köszönjük! Az új kolléga válaszát rögzítettük.", "Thank you! The new colleague's answer has been recorded."],
 	"asztal": ["Hétfő: az asztal", "Monday: the desk"],
 	"tf_anyu": ["Anyu", "Mom"],

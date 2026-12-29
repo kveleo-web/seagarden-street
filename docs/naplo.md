@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29: két app az irodában, és átnéző csomag
+
+**Mit:** az asztalos hétfő végén a cég egy kolléga appját ünnepli. Bluem közben kopog a gépén, és kész egy ugyanolyan; a cég a D asztalnak, vagyis a babának írja jóvá. A demóról képes átnéző csomag készül.
+
+**Miért:** Virág: egy kolléga agyonértékelt appjához hasonlót bárki csinálhat, Bluem is. Új jelenet nem lett belőle.
+
+**Nyom:** `asztal.gd` `_ketapp`; `game/tools/demo_naplo.gd`, `game/tools/atnezo_csomag.py`.
+
+**Ellenőrzés:** a jelenet tétlenül végigér, a két felirat elfér.
+
 ## 2026-12-29: a harmadik GPT-átnézés hibái, és egy saját poén
 
 **Mit:**

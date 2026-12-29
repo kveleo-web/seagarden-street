@@ -353,6 +353,17 @@ func _felmeres() -> void:
 	Beall.hang("csippan", -14.0, 1.2)
 	await get_tree().create_timer(3.2, false).timeout
 	_kerdes = -1
+	await _ketapp()
+
+# Egy kolléga agyonértékelt appja, és Bluemé, ami ugyanazt tudja, és kész, mire az ember megmosolyogja (Virág, 2026-12-29: ilyet bárki csinálhat, Bluem is).
+func _ketapp() -> void:
+	await _app("as_app1")
+	await var_(0.8)
+	for i in 16:
+		Beall.hang("betu", -15.0, randf_range(0.9, 1.15))
+		await var_(randf_range(0.07, 0.16) + (0.45 if i == 6 or i == 11 else 0.0))
+	await var_(0.7)
+	await _app("as_app2")
 
 func _estig() -> void:
 	await var_(0.8)
