@@ -131,7 +131,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - Az általános hangulat sokkal álomszerűbb: puha fény, lassú levegő, halk hang, elmosás nélkül. A hívás ennek az ellentéte: „corporate művi happiness”, teljes Bleibe-arculat, Tavasz ébredése projekt (a tavalyi a Pirkadat 2.0). A hívás poénjai maradnak.
   - Átsétálós helyek között fokozatos a váltás, nincs éles határvonal, és mindig látszik, merre kell menni. Az éjszaka lassan jön el.
   - A könyvbe Bluem magától írja be a családi emlékeit, kézírással; ehhez nem kell semmit csinálni.
-  - Csúnya és korhatáros szavak mehetnek a könyvben és a párbeszédekben is.
+  - Trágárság indokolatlanul nincs. Csak természetesen, ahogy élőben kicsúszik: „cickók” a vapelős nőnél, egy kedélyes „bazeg”, és néha a magyarban is „not gonna lie”, „WTF”, „hell nah”. Ritkán, jelenetenként legfeljebb egy-kettő.
   - Egy rajzon belül mindennek ugyanakkora a képpontlépcsője (takaró, apróságok is); új rajznál a teljes képet végig kell mérni.
 - A Plum Street Eleven külön, élő projekt (`kveleo-web/PaprikaCombat-Repo`). Ehhez a repóhoz nem nyúlsz, csak olvashatod.
 

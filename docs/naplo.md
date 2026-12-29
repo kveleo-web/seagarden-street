@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Kevesebb trágárság
+
+- **Szándék (Virág):** indokolatlanul ne legyen trágárság; ami marad, legyen természetes és kedélyes.
+- **Megvalósítva:** a motoros nő négy mondata, két könyvbejegyzés és egy rádiómondat átírva mindkét nyelven (`mt_1`–`mt_4`, `hk_2b`, `hk_3b`, `ra_q2`). A „cickók” marad.
+- **Futó játékban ellenőrizve:** könyv és séta képről.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-29 – Elakadások, fényes pára, Bluem kézírása, Tavasz ébredése projekt, álmosabb levegő
 
 - **Szándék (Virág):** ne fagyjon be a ház; a séták átmenete legyen fokozatos és egyértelmű irányú; a könyvbe Bluem magától írja az emlékeit; a hívás legyen érthető, „corporate művi happiness”, látványos átszervezési ábrával és hülye projektnévvel; minden más álomszerűbb; lassabban jöjjön az este; több rádióadó szöveggel; mondogató nő a motoros mögött; a takaró ugyanolyan lépcsős legyen, mint a többi rajz.
