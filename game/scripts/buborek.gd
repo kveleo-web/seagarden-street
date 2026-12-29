@@ -61,6 +61,7 @@ func mond(szoveg: String, anchor: Vector2, opt := {}) -> void:
 	y = max(y, 4.0)
 	position = Vector2(round(x), round(y))
 	_farok_x = clamp(anchor.x - float(opt.get("tolt", 0.0)) - position.x, 5.0, _w - 6.0)
+	_vele = opt.get("vele")
 	_lathato = 0.0
 	_kiirva = false
 	z_index = 50
@@ -70,7 +71,19 @@ func mond(szoveg: String, anchor: Vector2, opt := {}) -> void:
 	queue_redraw()
 	await kesz
 
+# menet közben is a beszélőnél marad
+var _vele: Node2D
+func _kovet() -> void:
+	var j := get_parent().get_parent() as Jelenet if get_parent() else null
+	if j == null or not is_instance_valid(_vele):
+		return
+	var a: Vector2 = j.fej(_vele)
+	position.x = roundf(clampf(a.x - _w / 2.0, 4.0, 476.0 - _w))
+	_farok_x = clampf(a.x - position.x, 5.0, _w - 6.0)
+
 func _process(delta: float) -> void:
+	if _vele != null:
+		_kovet()
 	if _zar:
 		return
 	if _lathato < _osszes:

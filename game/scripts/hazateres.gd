@@ -35,7 +35,6 @@ var _viszi := -1
 var _apu: AnimatedSprite2D
 var _keret := false
 var _nyit := 0.0
-var _dorka := 0.0
 var _terr: AnimatedSprite2D      # 31 éves kora óta együtt jönnek (Virág, 2026-12-26)
 
 func _forog() -> void:
@@ -721,7 +720,6 @@ func _process(dt: float) -> void:
 		_izzo = maxf(0.0, _izzo - dt)
 		var jo := _izzo > 0.8 or (_izzo > 0.0 and fposmod(_izzo * 9.0, 1.0) < 0.5)
 		_feny.set_shader_parameter("szint", _szint + Vector3(0, 0.3 if jo else 0.0, 0))
-	_dorka = maxf(0.0, _dorka - dt)
 	for h in _esik:
 		if h.le > 0.0 or h.v < 0.0:
 			h.v += 260.0 * dt
@@ -811,7 +809,7 @@ func _rajzok_fal(r: Rajz) -> void:
 		r.p(248, 127, 2, 1, Color("d8b46c"))
 		r.p(244, 134, 10, 1, Color("b08a4c"))
 
-# Bluem szobája a középső szinten; a végén Dorka ágya állja el az ajtaját
+# Bluem szobája a középső szinten; a végén bent Dorka üres ágya állja el az útját
 func _ajto_rajz(r: Rajz) -> void:
 	r.p(225, 141, 25, 48, Color("ece6da"))
 	r.p(249, 141, 1, 48, Color("b8b0a4"))
@@ -833,30 +831,42 @@ func _ajto_rajz(r: Rajz) -> void:
 		for y in [148, 168]:
 			r.p(250 - w, y, w - 6, 16, Color("c8c0b4"))
 		r.p(249 - w, 166, 1, 3, Color("a46c3e"))
-	if _ev == 2:
-		if Beall.allat:
-			_holmi(r, 17, 233, 187.0 - (1.0 if fposmod(_t, 2.9) < 0.25 or _dorka > 0.0 else 0.0), _bl != null and _bl.position.x < 233.0)
-			r.p(219, 184, 28, 5, Color("4c7490"))
-			r.p(219, 184, 28, 1, Color("7d8fa6"))
-			r.p(218, 182, 3, 7, Color("4c7490"))
-			r.p(245, 182, 3, 7, Color("2f5677"))
-		else:      # állat nélkül is eltorlaszolják: dobozok az ajtó előtt
-			for q in [[220, 176, 15, 13], [234, 179, 13, 10], [223, 166, 12, 10]]:
-				r.p(q[0], q[1], q[2], q[3], Color("b8a172"))
-				r.p(q[0], q[1], q[2], 1, Color("d8c596"))
-				r.p(q[0] + q[2] - 2, q[1] + 1, 2, q[3] - 1, Color("8c7a52"))
-				r.p(q[0] + 4, q[1] + 1, 2, q[3] - 1, Color("a08a5e"))
+	if _ev == 2 and Beall.allat:      # Dorka a szőnyegen fekszik, a családnál; az ágya bent van, üresen
+		_holmi(r, 17, DORKA, 189.0 - (1.0 if fposmod(_t, 2.9) < 0.25 else 0.0), _bl != null and _bl.position.x < DORKA)
+
+const DORKA := 256.0
+# a saját szobája, ugyanonnan nézve, mint régen (szobam.gd); amíg bent van, a ház és a tévé odakint megy tovább
+func _bemegy() -> void:
+	if not _szabad:
+		return
+	_szabad = false
+	_celpontja = -1.0
+	sugo("")
+	create_tween().tween_property(self, "_nyit", 1.0, 0.3)
+	Beall.hang("kattan", -14.0, 0.8)
+	await _sotet(true, 0.5)
+	_fal = -9.0
+	var sz := Szobam.new()
+	sz.most = true
+	sz.z_index = 40
+	_bl.visible = false
+	add_child(sz)
+	_fedo.color.a = 0.0
+	await sz.vege
+	_fedo.color.a = 1.0
+	sz.queue_free()
+	_kam.make_current()
+	_fal = 0.0
+	_bl.visible = true
+	_nyit = 0.0
+	Beall.hang("dobban", -16.0, 0.9)
+	_szabad = true
+	sugo("sug_haz")
+	await _sotet(false, 0.5)
 
 func _szobanal() -> void:
 	if _ev == 2:
-		_dorka = 1.6
-		_nyit = 0.12
-		Beall.hang("dobban", -14.0, 1.1)
-		await get_tree().create_timer(0.5, false).timeout
-		_nyit = 0.0
-		if not _volt.get("ajto", false):
-			_volt["ajto"] = true
-			await _szolal("anyu", "ht_c4" if Beall.allat else "ht_c4b", 1.8)
+		await _bemegy()
 		return
 	var tw := create_tween()
 	tw.tween_property(self, "_nyit", 0.0 if _nyit > 0.5 else 1.0, 0.4)

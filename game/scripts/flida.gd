@@ -77,11 +77,13 @@ func _ready() -> void:
 	_radio = Beall.hurok(self, "flida_radio", 12.0)
 	_bolt = Beall.hurok(self, "flida_bolt")
 	_eso = Beall.hurok(self, "eso")
-	hely(100, 160, func(): await mond(bluem, "f_ablak"), false, true, Vector2(130, 112))
-	hely(222, 254, func(): await mond(bluem, "f_kosar"); _szo("w_kosar"), false, true, Vector2(238, 158))
+	hely(100, 160, func(): await _mondja("f_ablak"), false, true, Vector2(130, 112))
+	hely(222, 254, func(): await _mondja("f_kosar"); _szo("w_kosar"), false, true, Vector2(238, 158))
 	hely(262, 332, func(): await _polc(296, "f_c1", "f_polc1", "w_eper"), false, true, Vector2(296, 112))
 	hely(358, 428, func(): await _polc(392, "f_c2", "f_polc2", "w_virag"), false, true, Vector2(392, 112))
 	hely(454, 524, func(): await _polc(488, "f_c3", "f_polc3", "w_csillog"), false, true, Vector2(488, 112))
+	for h in helyek:
+		h["menet"] = true
 	hely(545, 695, _vitrin, false, false, Vector2(632, 132))
 	Mutatvany.flida(self)
 	diszlet(334, 356, _kosarban, Rect2(334, 166, 22, 42), Vector2(344, 166))
@@ -281,10 +283,14 @@ func _kovet_or(delta: float) -> void:
 		allj(orseg)
 
 func _polc(x: float, cimke: String, mondat: String, szo: String) -> void:
-	bluem.flip_h = false
 	await mond(null, cimke, {"tabla": true, "hol": kepernyo(Vector2(x, 128)), "auto": 1.6, "vazlat": false})
-	await mond(bluem, mondat)
+	if not _el:
+		return
+	await _mondja(mondat)
 	_szo(szo)
+
+func _mondja(k: String) -> void:      # menet közben, magában
+	await mond(bluem, k, {"auto": 1.4, "vele": bluem})
 
 func _indul() -> void:
 	await var_(0.6)
@@ -334,15 +340,14 @@ func _krem(i: int) -> void:
 	await setal(orseg, 540, 44)
 	orseg.flip_h = false
 	bluem.flip_h = true
+	iranyit(bluem, 560, 690, 44)      # nem hozzá beszélnek: elbújhat anyu mögé, odaállhat közéjük, vagy a vitrint nézheti
 	await mond(orseg, "f_o1", {"idegen": true})
 	kovet = bluem
 	anyu.play("idle")
 	anyu.flip_h = true
 	await mond(anyu, "f_a4", {"idegen": true})
 	await mond(orseg, "f_o2", {"idegen": true})
-	bluem.flip_h = false
 	await mond(anyu, "f_a5", {"idegen": true})
-	bluem.flip_h = true
 	await mond(orseg, "f_o3", {"idegen": true})
 	await var_(1.6)
 	vege.emit(cetli.szavak)

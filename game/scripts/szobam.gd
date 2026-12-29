@@ -11,6 +11,7 @@ const HOL := [46.0, 152.0, 108.0]
 const JON := [7.5, 8.0, 7.0, 6.5]      # ennyivel a becsukás után érkeznek
 const KIK := [["anyu", "szob_v1"], ["papa_nyar", "szob_v2"], ["apu_nyar", "szob_v3"], ["anyu", "szob_v4"], ["nagyi_nyar", "szob_v5"]]
 
+var most := false                      # negyvenegy évesen: ugyanaz a szoba, ugyanonnan nézve, és egy üres kutyaágy az útban
 var ejjel := false                     # próbához: az estétől
 var _bl: AnimatedSprite2D
 var _tex: Texture2D = load("res://art/haz/szobam.png")
@@ -97,7 +98,51 @@ func _sotet(be: bool, t := 1.0) -> void:
 	tw.tween_property(_fedo, "color:a", 1.0 if be else 0.0, t)
 	await tw.finished
 
+# Virág, 2026-12-29: gyerekként megszokja, merre van az ágy, az ablak, az asztal. Felnőttként ugyanarra indulna, és nem jut el odáig.
+# Nincs felirat, zene, megoldás; az ágyat nem lehet elmozdítani. Az ajtó az egyetlen, amihez hozzáfér.
+const AGYSZEL := 196.0
+var _agy: Sprite2D
+func _most() -> void:
+	_resz_tini = true      # nincs gondolat, nincs benyitó
+	hatter(load("res://art/haz/kamasz_poszter.png"), 1, -5)
+	_ajto = 0.0
+	_ajtocel = 0.0
+	_agy = Sprite2D.new()
+	_agy.texture = load("res://art/haz/kutyaagy.png")
+	_agy.scale = Vector2(0.5, 0.5)
+	_agy.centered = false
+	_agy.position = Vector2(131, 107)
+	_agy.z_index = 1
+	add_child(_agy)
+	_figurak.erase(_bl)
+	_bl.queue_free()
+	_bl = figura("felnott", 211, TALP)
+	_bl.z_index = 2
+	_bl.flip_h = true
+	var ki := [false]
+	targy(204, 226, func(): ki[0] = true, Rect2(194, 32, 36, 78), Vector2(214, 72))
+	helyek[-1].fo = true
+	helyek[-1]["mit"] = "ki"
+	await _sotet(false, 1.0)
+	iranyit(_bl, AGYSZEL, 222, 44)
+	sugo("sug_szobam")
+	var rajta := false
+	while not ki[0]:
+		await get_tree().process_frame
+		var tol: bool = _bl.position.x <= AGYSZEL + 0.6 and (Input.get_axis("balra", "jobbra") < -0.1 or (_cel >= 0.0 and _cel <= AGYSZEL))
+		if tol and not rajta:      # a cipője az ágy pereméhez ér; az ágy marad
+			Beall.hang("nesz_dzseki2", -20.0, 0.7)
+		rajta = tol
+	elenged()
+	sugo("")
+	await setal(_bl, 214, 40)
+	await _sotet(true, 1.0)
+
 func _menet() -> void:
+	if most:
+		await _most()
+		vege.emit(true)
+		return
 	if not ejjel:
 		targy(196, 226, _ajtonal, Rect2(194, 32, 36, 78), Vector2(200, 72))
 		helyek[-1].fo = true
