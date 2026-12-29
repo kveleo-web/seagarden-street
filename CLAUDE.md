@@ -113,6 +113,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - **Ügyesség (Virág, 2026-12-29):** Bluem ebben a játékban megtapasztalhatja, milyen ügyesnek lenni, korán és később is (`Beall.ugyes`). Senki nem dicséri túl.
 - **Gudrun Flibs: Mentális test (Virág, 2026-12-29):** Bluem hátizsákjából lóg ki, a jelenetek közt olvasható. Modoros, belpesti-budai bölcsész hang, sosem szájbarágós. A hangja egy húszas évekbeli kórház luxusszárnyának várója: szomorúan boldog betegek, szivar, sakk, szerelem, ópium.
 - **A Bleibe hirdetései (Virág, 2026-12-29):** erősen animált, menő tipó, svájci tördelés, apró, kínosan komoly szöveg. Az irodaház falán csak egy „b” van.
+- **Core Memories (Virág, 2026-12-29)** az egész játék alcíme. A főcímen folyóírásos neon, régi budapesti cégér, nem dineres.
 - **Szörnyárnyék (Virág, 2026-12-29):** szabályos, lépcsős pixelart, sosem elkerekített, átalakulás közben sem.
 - **A kinti fény bejön (Virág, 2026-12-29):** az autóban a külvilág fényei (lámpák, féklámpa) az alakok szélén látszanak, lapos foltban, és együtt változnak azzal, ami kint történik.
 - **Apu hangja (Virág, 2026-12-29):** kishitű kisvárosi tesitanár, nem színész: halk, hétköznapi, bizonytalan.

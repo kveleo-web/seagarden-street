@@ -35,7 +35,13 @@ for i in (1, 2):
     ki(f'flida_penz{i}', o, min(.75, abs(o).max()))
 # két nő a polcnál: szelektív, a magyar szomszédok, a drága autó (tools/forras/flida_nok.txt); szárazon, közelről, egyben, hogy a szünetek is övék legyenek
 a = be('tools/forras/flida_nok.mp3'); a = sav(a, 100, 8500, 1); a = a / np.sqrt(np.mean(a[abs(a) > .02] ** 2)) * .17; a = np.tanh(a * 1.1) / 1.1
-w = np.where(abs(a) > .015)[0]; a = a[max(0, w[0] - 400):w[-1] + 1500]; ki('flida_nok', a, min(.8, abs(a).max()))
+w = np.where(abs(a) > .015)[0]; a = a[max(0, w[0] - 400):w[-1] + 1500]
+# ugyanez a mátrixtáblából (tabla88.gd): előtte egy kis dallam és csend (ELO = 9 mp), utána megint a dallam; kis hangszóró
+d = np.zeros(int(72 * R)); q = a / abs(a).max() * .8; d[int(9 * R):int(9 * R) + len(q)] += q
+for kezd in (.4, 64.2):
+    for i, f in enumerate((523.25, 659.26, 783.99, 659.26, 1046.5)):
+        s = np.arange(int(1.6 * R)) / R; tesz(d, np.sin(2 * np.pi * f * s + .6 * np.sin(4 * np.pi * f * s)) * np.exp(-s * 3.2) * np.minimum(1, s * 200) * .3, kezd + i * .3)
+d = sav(np.tanh(d * 1.2), 240, 5200, 1); ki('flida_duft', d, .75)
 # a biztonsági őr három mondata (tools/forras/flida_or.mp3): szláv akcentusú, folyékony osztrák német, kurtán (Virág, 2026-12-27)
 a = be('tools/forras/flida_or.mp3'); a = sav(a, 90, 9000, 1); a = a / np.sqrt(np.mean(a[abs(a) > .02] ** 2)) * .19; a = np.tanh(a * 1.1) / 1.1
 for i, (k, v) in enumerate(((.02, 2.28), (2.46, 5.28), (5.46, 7.7))): ki(f'sz_f_o{i + 1}', a[int(k * R):int(v * R)], min(.85, abs(a).max()))

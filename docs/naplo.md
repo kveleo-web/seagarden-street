@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29: Core Memories a főcímen, krémreklám 1988-ból, választás az őrrel
+
+- **Szándék (Virág):** legyen egyértelmű, hogy az őrt is meg lehet kérdezni; a két nő beszélgetése a magyar szomszédokról kerüljön ki egy kiforgatott parfümhirdetésre, 1988-as technikával; a „Core Memories” az egész játék alcíme; az első időfelirat „egy hétfő. > egy <”, és ne vesszen el a világos háttéren; a címlapon egy motoros árnyképe száguldjon át.
+- **Megvalósítva:** `ketto.gd`: anyu kérése után két gondolat közül választ („Megkeresem” / „Megkérdezem a bácsit”), a vitrinnél az utóbbi állandó gomb. `tabla88.gd`: fehér izzós mátrixtábla a DUFT-polcon (elsőre piros volt, de ütötte a magentát) (egy pont egy képpont), közelről hatszoros rácson. Krémreklámként indul, a szlogenek átcsúsznak a két nő mondataiba, a pontok egyik képből a másikba vándorolnak (tégely, flakon, házsor, autó, pék, ablak a gyerekkel, márkanév). A hang ugyanaz a felvétel, a táblából szól (`flida_duft`). A főcímen folyóírásos, zöldes cső bádogtesten (`tools/core_neon.py`, régi budapesti cégérek nyomán), motoros (`tools/chopper.py`), és a hétfős felirat sötét sávon (`tools/felirat.py`).
+- **Futó játékban ellenőrizve:** mindkét választás és a vitrin gombja az őrhöz visz; a tábla megnyílik és becsukható; címlap és kantin eleje képről.
+- **Kívülálló:** nem tudjuk, a tábla németjéből mennyi jön át annak, aki nem tud németül.
+
 ## 2026-12-29 – Séták az emlékek között, mozisabb snittek, a könyv, és hogy Bluem ügyes is lehet
 
 - **Szándék (Virág):** egyértelmű elalvás az autóban; az őrt meg lehessen kérdezni, és Bluem megtapasztalja, milyen ügyesnek lenni; az óvónő ne faggasson; az emlékeket séta kösse össze, ne vágás; mozisabb snittek.

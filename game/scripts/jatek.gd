@@ -353,7 +353,7 @@ func _kor() -> void:
 # Időfelirat a jelenet elején: a jelenben mindig ugyanaz a hétfő. Ahol nem tudni, mikor vagyunk, ott nincs (a tábornál szándékosan).
 # ahol Bluem még gyerek, vagy közelkép van: ott nem jön elő a robogós érzés
 const GYEREK := ["haz.gd", "nyaralo.gd", "puszta.gd", "vendeg.gd", "gep.gd", "tabor.gd", "szolo.gd", "kert.gd", "seta.gd", "haza.gd", "ovi.gd", "ovi_kint.gd", "otthon.gd", "flida.gd", "hatul.gd", "kor_lift.gd"]
-const MIKOR := {"berlin": "berlin", "kantin": "hetfo", "auto": "1988", "ovi_kint": "masnap", "jelen": "hetfo", "nemet": "hetfo", "nyaralo": "nyar", "haz": "pentek", "level": "hetfo", "asztal": "hetfo", "delelott": "hetfo", "hivas": "hetfo", "lepcsohaz": "hetfo", "kor_lakas": "hetfo"}
+const MIKOR := {"berlin": "berlin", "kantin": "elso", "auto": "1988", "ovi_kint": "masnap", "jelen": "hetfo", "nemet": "hetfo", "nyaralo": "nyar", "haz": "pentek", "level": "hetfo", "asztal": "hetfo", "delelott": "hetfo", "hivas": "hetfo", "lepcsohaz": "hetfo", "kor_lakas": "hetfo"}
 var _mikor: Sprite2D
 func _idofelirat(n: Node) -> void:
 	var nev: String = n.get_script().resource_path.get_file().get_basename()
@@ -368,13 +368,13 @@ func _idofelirat(n: Node) -> void:
 	_mikor = s
 	s.texture = load(f)
 	s.centered = false
-	s.position = Vector2(20, 20)
+	s.position = Vector2(20, 20) if MIKOR[nev] != "elso" else Vector2(0, 234)      # a focista alatt, sötét sávon
 	_menu.get_parent().add_child(s)
 	s.modulate.a = 0.0
 	var tw := s.create_tween()
 	tw.tween_property(s, "modulate:a", 1.0, 0.5)
 	tw.tween_interval(2.4)
-	tw.tween_property(s, "modulate:a", 0.0, 0.9)
+	tw.tween_property(s, "modulate:a", 0.0, 0.9 if MIKOR[nev] != "elso" else 0.05)
 	tw.tween_callback(s.queue_free)
 
 func _jelenet(n: Node) -> Variant:

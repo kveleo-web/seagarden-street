@@ -97,6 +97,9 @@ func _kozel() -> float:
 	var k := LEPES + ALL
 	return clampf((floorf(allas.ido / k) + maxf(0.0, fmod(allas.ido, k) - ALL) / LEPES) / UT, 0.0, 1.0)
 
+func _kerd_rect() -> Rect2:
+	return Rect2(14, 246, Iras.szeles(Beall.t("v_megkerdez")) + 14, 17)
+
 func _or_rect() -> Rect2:
 	return Rect2(roundf(lerpf(-70.0, 190.0, _kozel())) + 44.0, 92, 40, 50)
 
@@ -127,14 +130,14 @@ func _unhandled_input(e: InputEvent) -> void:
 			for i in 6:
 				if _tegely_rect(i).grow(4).has_point(e.position):
 					sel = i
-			if _or_rect().has_point(e.position):
+			if _or_rect().has_point(e.position) or _kerd_rect().has_point(e.position):
 				sel = 6
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in 6:
 				if _tegely_rect(i).grow(4).has_point(e.position):
 					sel = i
 					_kezbe(i)
-			if _kezben < 0 and _or_rect().has_point(e.position):
+			if _kezben < 0 and (_or_rect().has_point(e.position) or _kerd_rect().has_point(e.position)):
 				_vege.emit(-3)
 		else:
 			return
@@ -194,6 +197,14 @@ func _draw() -> void:
 			continue
 		var src := Rect2(i * 56, 0, 56, 56)
 		draw_texture_rect_region(_tegely, Rect2(KOZEP[i] - 28, 141 - _emel[i], 56, 56), src)
+	if _kezben < 0:      # a harmadik lehetőség mindig ott van
+		var s := Beall.t("v_megkerdez")
+		var r := _kerd_rect()
+		draw_rect(r.grow(1), TINTA)
+		draw_rect(r, Color("f2ecdc") if sel == 6 else Color("a39a94"))
+		if sel == 6:
+			draw_rect(Rect2(r.position + Vector2(0, r.size.y - 2), Vector2(r.size.x, 2)), Color("e08a2a"))
+		Iras.rajzol(self, s, r.position + Vector2(7, 5), TINTA)
 	if _kezben >= 0:
 		# a tégely közelről: a kép közepén, nagyban, mögötte elhalványul a vitrin
 		draw_rect(Rect2(0, 0, 480, 270), Color(0.08, 0.06, 0.08, 0.55))

@@ -233,6 +233,8 @@ Rezzenéstelen arccal; senki nem nevet rajta.
 4. Vonat: egy vele egykorú nő két gyerekkel rámosolyog, és elveszi a táskáját, hogy Bluem le tudjon ülni.
 
 ## FLIDA: két nő a polcnál (`game/tools/forras/flida_nok.txt`), felvéve
+
+2026-12-29 óta a mátrixtábla krémreklámjából szól (`tabla88.gd`).
 - A: So, das Altglas hab ich heut schon weggebracht. Weiß extra, grün extra.
 - B: Brav. Und die Deckel?
 - A: Die Deckel kommen extra, eh klar.

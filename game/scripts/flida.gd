@@ -10,6 +10,7 @@ var bluem: AnimatedSprite2D
 var orseg: AnimatedSprite2D
 const TALP := 212.0
 const AJTO := 172.0
+var _tabla: Tabla88
 const KINT := Color(0.5, 0.52, 0.72)     # esős este az utcán
 const BENT := Color(1.1, 1.06, 1.0)      # a bolt meleg fénye
 # Odabent világos és nyugodt minden (Virág, 2026-12-27): a vevők egy-egy jó krémért jönnek, fizetnek, mennek; a csapot elzárják,
@@ -80,46 +81,63 @@ func _ready() -> void:
 	hely(100, 160, func(): await _mondja("f_ablak"), false, true, Vector2(130, 112))
 	hely(222, 254, func(): await _mondja("f_kosar"); _szo("w_kosar"), false, true, Vector2(238, 158))
 	hely(262, 332, func(): await _polc(296, "f_c1", "f_polc1", "w_eper"), false, true, Vector2(296, 112))
-	hely(358, 428, func(): await _polc(392, "f_c2", "f_polc2", "w_virag"), false, true, Vector2(392, 112))
+	hely(358, 428, _duftnal, false, true, Vector2(393, 104))      # a mátrixtábla
 	hely(454, 524, func(): await _polc(488, "f_c3", "f_polc3", "w_csillog"), false, true, Vector2(488, 112))
 	for h in helyek:
-		h["menet"] = true
+		if h.fn != _duftnal:
+			h["menet"] = true
 	hely(545, 672, _vitrin, false, false, Vector2(632, 132))
 	Rajz.uj(self, -3, _allvany)
 	Mutatvany.flida(self)
+	_tabla = Tabla88.new()
+	_tabla.z_index = -5
+	add_child(_tabla)
 	diszlet(334, 356, _kosarban, Rect2(334, 166, 22, 42), Vector2(344, 166))
 	diszlet(526, 546, _csapot, Rect2(530, 124, 18, 82), Vector2(539, 152))
 	_viz = Beall.hurok(self, "eso")
 	_viz.pitch_scale = 2.1
 	Rajz.uj(self, -2, _vizsugar)
-	_ketten(va, vc)
+	_duft()
+	_vasarlo(va, 1, [604.0], 16.0)
+	_vasarlo(vc, 1, [470.0], 27.0)
 	_vasarlo(vb, 2, [500.0, 566.0], 5.0)
 	_or_all()
 	_indul()
 
-# Két nő a polcnál, közvetlenül Bluem mellett: szelektív, magyar szomszédok, drága autó. Felirat nincs, Bluem úgysem érti.
+# A mátrixtábla (tabla88.gd): krémreklám, amelyből lassan két nő beszélgetése lesz: szelektív, magyar szomszédok, drága autó. Bluem úgysem érti.
+# Akkor indul, amikor beér; ha később nézi meg, elölről kezdi.
 var _nok: AudioStreamPlayer
-func _ketten(a: AnimatedSprite2D, b: AnimatedSprite2D) -> void:
+func _duft() -> void:
 	await var_(1.0)
-	while _el and bluem.position.x < 214.0:      # akkor kezdik, amikor Bluem beér
+	while _el and bluem.position.x < 214.0:
 		await get_tree().process_frame
-	if not _el:
-		return
-	_nok = Beall.szol(self, "flida_nok", -30.0)
-	var ido := 0.0      # órával, mert a böngésző nem mindig jelzi a hang végét
-	while _el and ido < Beall.hossz("flida_nok") and is_instance_valid(_nok):
-		ido += get_process_delta_time()
-		var kozel := 1.0 - clampf((absf(bluem.position.x - 418.0) - 30.0) / 260.0, 0.0, 1.0)
-		_nok.volume_db = lerpf(_nok.volume_db, lerpf(-21.0, -2.0, kozel), 0.1)
+	if _el and not _tabla.fut:
+		_reklam()
+
+func _reklam() -> void:
+	_tabla.indul()
+	_nok = Beall.szol(self, "flida_duft", -30.0)
+	while _el and _tabla.fut:
+		var kozel := 1.0 if _nezi else 1.0 - clampf((absf(bluem.position.x - 393.0) - 30.0) / 260.0, 0.0, 1.0)
 		_nokozel = kozel
+		if is_instance_valid(_nok):
+			_nok.volume_db = lerpf(_nok.volume_db, lerpf(-23.0, -3.0, kozel), 0.1)
 		await get_tree().process_frame
 	_nokozel = 0.0
-	if not _el:      # megjött az őr: elhallgatnak
-		if is_instance_valid(_nok):
-			create_tween().tween_property(_nok, "volume_db", -60.0, 0.5)
-		return
-	_vasarlo(a, 1, [604.0], 0.6)
-	_vasarlo(b, 1, [470.0], 2.4)
+	if is_instance_valid(_nok) and _tabla.fut:      # megjött az őr: a tábla visszaáll a névre
+		_tabla.fut = false
+		create_tween().tween_property(_nok, "volume_db", -60.0, 0.5)
+
+var _nezi := false
+func _duftnal() -> void:
+	_nezi = true
+	if not _tabla.fut:
+		_reklam()
+	await _tabla.kozel(self)
+	_nezi = false
+	if _el:
+		await _mondja("f_polc2")
+		_szo("w_virag")
 
 var _nokozel := 0.0
 
@@ -417,6 +435,15 @@ func _indul() -> void:
 	await mond(anyu, "f_a1", {"auto": 1.8})
 	if _el:
 		await mond(anyu, "f_a1b", {"auto": 2.4})
+	while _el and _foglalt:      # épp megnéz valamit
+		await get_tree().process_frame
+	if _el and jatekos:      # két gondolata van; mindkettő jó (Virág, 2026-12-29: legyen egyértelmű, hogy az őrt is meg lehet kérdezni)
+		elenged()
+		var mit: int = await Ketto.valaszt(self, ["v_keres", "v_megkerdez"])
+		if mit == 1:
+			_orhoz()
+			return
+		iranyit(bluem, 16, 706, 44)
 	if _el:      # innentől meg lehet kérdezni az őrt; vele együtt mozog (_kovet_or). A teszterek asztalát senki nem említi.
 		hely(250, 270, func(): _orhoz(), false, false, Vector2(258, 140))
 		_orhely = helyek[-1]

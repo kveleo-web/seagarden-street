@@ -78,8 +78,8 @@ static func kicsi(ci: CanvasItem, t: float) -> void:
 			ci.draw_rect(Rect2(107, 30, 3, 2), Color("d8a07c"))
 			ci.draw_rect(Rect2(117, 30, 3, 2), Color("b47e60"))
 		_kep(ci, _b("grat"), 5 - 80.0 * (1.0 - _be(t, 0.35)), 4)
-		_kep(ci, _b("nev1"), 5 - 80.0 * (1.0 - _be(t, 0.55)), 48)
-		_kep(ci, _b("nev2"), 5 - 80.0 * (1.0 - _be(t, 0.7)), 66)
+		_kep(ci, _b("nev1"), 5 - 80.0 * (1.0 - _be(t, 0.55)), 45)
+		_kep(ci, _b("nev2"), 5 - 80.0 * (1.0 - _be(t, 0.7)), 62)
 		var u := (t - 0.95) / 1.0      # átszáll a kép előtt, egyet pattan a fején
 		if u > 0.0 and u < 1.0:
 			var x := lerpf(-6.0, 111.0, u / 0.5) if u < 0.5 else lerpf(111.0, 170.0, (u - 0.5) / 0.5)
