@@ -12,7 +12,9 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 
 A jelenet tétlenül elakadt a saját asztal első megnézése után; javítva.
 
-**Ellenőrzés:** a jelenet tétlenül végigér, a két felirat elfér.
+Lassú gépen (kb. 12 képkocka/mp alatt) Bluem ide-oda járt a célpont körül, és ott ragadt; javítva (`jelenet.gd`).
+
+**Ellenőrzés:** a jelenet tétlenül végigér, a két felirat elfér. Tíz képkocka/mp-cel is végigér.
 
 ## 2026-12-29: a harmadik GPT-átnézés hibái, és egy saját poén
 

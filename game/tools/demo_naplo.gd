@@ -1,6 +1,6 @@
 extends SceneTree
 # Végigjátssza a demót, két másodpercenként képet ment, és leírja, mikor ki irányít (külső átnézéshez; csomag: tools/atnezo_csomag.py).
-# godot --resolution 960x540 --fixed-fps 20 -s tools/demo_naplo.gd -- <mappa> [tetlen]
+# godot --resolution 960x540 --fixed-fps 12 -s tools/demo_naplo.gd -- <mappa> [tetlen]
 # A robot egyenletesen nézelődik: minden megfogható dolgot egyszer megnéz, aztán továbbmegy. „tetlen”: hozzá sem nyúl.
 var ki := ""
 var tetlen := false
@@ -39,11 +39,17 @@ func _allapot(n) -> Dictionary:
 		if c:
 			d.buborek = d.buborek or _van(c, "buborek.gd")
 			d.mondat = d.mondat or _van(c, "mondat.gd")
+	var kozeli := false      # közelkép, választó: külön rajzolt réteg figyeli a bemenetet
+	for c in [n, ui]:
+		if c:
+			for q in c.get_children():
+				if q.get_script() and (q.is_processing_unhandled_input() or q.is_processing_input()) and not q.get_script().resource_path.get_file() in ["telefon.gd", "fules.gd", "buborek.gd", "piszka.gd"]:
+					kozeli = true
 	var szabad: bool = n.get("jatekos") != null and not n.get("_foglalt")
 	if n.get("_szabad") is bool: szabad = n.get("_szabad")
 	if n.get("_figyel") is bool: szabad = n.get("_figyel")
 	if d.nev == "gep": szabad = n.get("_ki") > -1.5
-	d.iranyit = d.mondat or szabad or (n.get("bemenet") is Callable and n.get("bemenet").is_valid())
+	d.iranyit = d.mondat or kozeli or szabad or (n.get("bemenet") is Callable and n.get("bemenet").is_valid())
 	return d
 
 func _kovetkezo(n) -> Variant:
@@ -87,6 +93,9 @@ func _lep(n, a: Dictionary) -> void:
 		else:      # mindent megnézett: öt másodperc múlva a játék magától lép tovább
 			B.tetlen = maxf(B.tetlen, B.MAGATOL - 5.0)
 			var_t = 6.0
+	elif B.tetlen > 6.0:      # nem világos, mi jön: megpróbálja
+		await _akcio("ok", 0.1)
+		var_t = 3.0
 	else:
 		var_t = 0.5
 	foly = false
