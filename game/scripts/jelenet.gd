@@ -577,6 +577,16 @@ func _oldalrol(nev: String, x: float, db: float) -> void:
 	p.finished.connect(p.queue_free)
 	p.play()
 
+func _terben(nev: String, f: Node2D, messze: float, db: float) -> void:
+	var p := AudioStreamPlayer2D.new()
+	p.stream = Beall.hangja(nev)
+	p.volume_db = db
+	p.max_distance = messze
+	p.attenuation = 1.3
+	f.add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+
 # Ami anyu körül szól (tools/otthonzaj_hang.py). Amíg beszél, közelebb jön: ott áll mellette.
 var _anyuzaj: AudioStreamPlayer
 var _anyudb := -20.0
@@ -605,6 +615,8 @@ func mond(f: Node2D, kulcs: String, opt := {}) -> void:
 			_anyu_szol(Beall.hossz(Beall.sorhang(kulcs)))
 		if f == null and opt.has("hol"):      # aki nem látszik, onnan hallatszik, ahol a buboréka van
 			_oldalrol(Beall.sorhang(kulcs), opt.hol.x, opt.get("db", -5.0))
+		elif opt.has("messze") and f != null:      # a világban a helye: ahogy Bluem távolodik, halkul (a szám: hol nem hallani már)
+			_terben(Beall.sorhang(kulcs), f, opt.messze, opt.get("db", -5.0))
 		else:
 			Beall.szol(self, Beall.sorhang(kulcs), opt.get("db", -5.0))
 		opt = opt.merged({"neman": true, "auto": maxf(opt.get("auto", 1.0), Beall.hossz(Beall.sorhang(kulcs)) - Beall.t(kulcs).length() / Beall.betutempo())}, true)

@@ -8,14 +8,16 @@ from concurrent.futures import ThreadPoolExecutor
 from scipy.signal import butter, sosfilt
 F = 'tools/forras/csalad/'; R = 32000
 T = {k: (h, e) for k, h, e in re.findall(r'"(\w+)": \["((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\]', open('scripts/szovegek.gd').read())}
-HANG = {'hu': {'y': 'xjlfQQ3ynqiEyRpArrT8', 'a': '6vbpfSP90eFGo979ywgW', 'p': 'zqSgQYLgidMI4Wt9Eiri', 'n': 'GR7sEEuYK7zwbszBt9zK', 't': 'WNxHBFUm0NC5fojx98kr', 'l': 'FjP9B4mLkNfFrNuqoeIk', 'f': 'TumdjBNWanlT3ysvclWh', 'g': 'So1xYhVoPuU9ivXmy9r8'},
-        'en': {'y': 'MnUw1cSnpiLoLhpd3Hqp', 'a': 'IXa3pM2v3YjF2UVeGPGR', 'p': 'pqHfZKP75CvOlQylNhV4', 'n': '5u41aNhyCU6hXOcjPPv0', 't': 'kdnRe2koJdOK4Ovxn2DI', 'l': 'gOkFV1JMCt0G0n9xmBwV', 'f': '9zLFHNGnMvMZLsvkq9sl', 'g': 'Hnpxw7UVU42zyEQIcdkL'}}
-MAG = {'y': .92, 'a': 1, 'p': 1, 'n': 1, 't': 1, 'l': 1, 'f': 1, 'g': 1}      # f: a robogós fiú, g: a haverja, y: anyu, a: apu, p: papa, n: nagyi, t: Terrence anyukája, l: Pista az alattuk lévő teraszon
+HANG = {'hu': {'y': 'xjlfQQ3ynqiEyRpArrT8', 'a': '6vbpfSP90eFGo979ywgW', 'p': 'zqSgQYLgidMI4Wt9Eiri', 'n': 'GR7sEEuYK7zwbszBt9zK', 't': 'WNxHBFUm0NC5fojx98kr', 'l': 'FjP9B4mLkNfFrNuqoeIk', 'f': 'TumdjBNWanlT3ysvclWh', 'g': 'So1xYhVoPuU9ivXmy9r8', 'e': '3w3wekuD5gl2p2VY6XPZ', 'o': 'aHxQFXyVkyzQf4jXRhs3'},
+        'en': {'y': 'MnUw1cSnpiLoLhpd3Hqp', 'a': 'IXa3pM2v3YjF2UVeGPGR', 'p': 'pqHfZKP75CvOlQylNhV4', 'n': '5u41aNhyCU6hXOcjPPv0', 't': 'kdnRe2koJdOK4Ovxn2DI', 'l': 'gOkFV1JMCt0G0n9xmBwV', 'f': '9zLFHNGnMvMZLsvkq9sl', 'g': 'Hnpxw7UVU42zyEQIcdkL', 'e': '3w3wekuD5gl2p2VY6XPZ', 'o': 'aHxQFXyVkyzQf4jXRhs3'}}
+MAG = {'y': .92, 'a': 1, 'p': 1, 'n': 1, 't': 1, 'l': 1, 'f': 1, 'g': 1, 'e': 1, 'o': 1}      # f: a robogós fiú, g: a haverja, y: anyu, a: apu, p: papa, n: nagyi, t: Terrence anyukája, l: Pista az alattuk lévő teraszon, e: a BOMIDO eladója, o: az őre
 KIEJT = {'lecsó': 'letcho', 'Lecsó': 'Letcho', 'Pista': 'Pishta'}      # az angol hangnak
 KI, HA, SO = '[calling to the next room] ', '[quietly] ', '[sighs] '
 # (terem, sorok): ki, kulcs, játékmód
 J = {
  'konyha1': ('konyha', [('y', 'h_neni'), ('y', 'h_1'), ('y', 'h_3'), ('y', 'h_5', HA), ('y', 'h_jo3', HA), ('y', 'h_r1', HA), ('y', 'h_r2', HA), ('y', 'h_r1_d', HA)]),
+ 'konyha4': ('konyha', [('y', 'h_1a')]),      # 2026-12-29
+ 'utca_par': ('utca', [('e' if i % 2 else 'o', f'uj_{i}') for i in range(1, 11)]),      # a két árnyék a lángosnál (seta.gd), Virág jóváhagyta, 2026-12-29
  'konyha2': ('konyha', [('y', 'h_puszta2'), ('y', 'hp_na'), ('y', 'hp_v_lovak'), ('y', 'hp_v_lanyok'), ('y', 'hp_v_milyen'), ('y', 'hp_v_sose'), ('y', 'hp_v_nemtetszik'), ('y', 'hp_v_messze'), ('y', 'hp_v_semmi'), ('y', 'hp_majd', SO), ('y', 'h_puszta2_d'), ('y', 'hp_majd_d')]),
  'konyha3': ('konyha', [('y', 'hr_honnan'), ('y', 'hr_v_johetek'), ('y', 'hr_v_kerdezzem'), ('y', 'hr_v_szeretnem'), ('y', 'hr_v_semmit'), ('y', 'hr_v_semmi'), ('y', 'hr_tilt'), ('y', 'hr_masanya'), ('y', 'hr_v_nemmegyek'), ('y', 'hr_tilt_d')]),
  'haz_rud': ('haz', [('a', 'haz_be1', SO), ('y', 'haz_be2', KI), ('a', 'haz_fent1', KI), ('p', 'haz_fent2', KI), ('y', 'haz_fent3', KI), ('n', 'haz_fent4', KI), ('n', 'haz_lent1'), ('a', 'haz_lent2', KI), ('p', 'haz_lent3', KI), ('y', 'haz_lent4', KI), ('a', 'haz_jaj')]),
@@ -90,7 +92,7 @@ def hatarok(ki, sz, betuk):
 def vag(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'; terem, sor = J[n]
     if not os.path.exists(ki): return n, ny, 'nincs felvétel'
-    sz = json.load(open(ki + '.json')); h = hatarok(ki, sz, [len(re.sub(r'\W', '', T[x[1]][ny == 'en'])) for x in sor]); sz = [[i, a, b] for i, (a, b) in enumerate(h)]
+    sz = json.load(open(ki + '.json')); h = [(x[1], x[2]) for x in json.load(open(ki + '.hatar.json'))] if os.path.exists(ki + '.hatar.json') else hatarok(ki, sz, [len(re.sub(r'\W', '', T[x[1]][ny == 'en'])) for x in sor]); sz = [[i, a, b] for i, (a, b) in enumerate(h)]
     def be(m): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', ki] + ((['-af', ZAJ] if zajos(ki) else []) if m == 1 else ['-af', f'rubberband=pitch={m}:formant=preserved:pitchq=quality']) + ['-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768
     hang = {m: be(m) for m in {MAG[s[0]] if ny == 'hu' else 1 for s in sor}}; e0 = []
     ref = {}      # beszélőnként egy hangerő

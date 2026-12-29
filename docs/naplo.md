@@ -13,7 +13,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
   - Kantin: Bleibe-reklám nyitósnittben és a mennyezeti kijelzőn (`reklam.gd`), több tányércsörgés, közelebbi Apgar-beszélgetés, hátizsák a szék mellett.
   - Könyv (`konyv.gd`): három dupla oldal, pecsét, két ismeretlen levelezése a margón, és egy húszas évekbeli váró hangja (`tools/varo.py`).
   - Szerkeszthető kétnyelvű szövegkönyv artifactként (`tools/parbeszed_lap.py`).
-- **Futó játékban ellenőrizve (robot):** FLIDA őrrel és egyedül; ovi mindkét ága, a néni köszönéssel és anélkül; a két séta; a kantin végig; a demó szakaszai a képeslapig. Az utcai pár és a néni mondatai még hang nélkül vannak.
+- **Futó játékban ellenőrizve (robot):** FLIDA őrrel és egyedül; ovi mindkét ága, a néni köszönéssel és anélkül; a két séta; a kantin végig; a demó szakaszai a képeslapig. Az utcai pár és anyu új kérdése föl van véve magyarul és angolul (`tools/csalad_hang.py`, `utca_par`, `konyha4`; 328 kredit); a pár hangja a távolsággal halkul. A néni mondatai még hang nélkül vannak.
 - **Mit értett meg egy kívülálló:** nem tudjuk, még senki nem játszotta.
 
 ## 2026-12-29 – Új demósorrend, és Dorka üres ágya a régi szobában

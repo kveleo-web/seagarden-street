@@ -223,6 +223,6 @@ func _beszelgetnek() -> void:
 		if not is_inside_tree() or bluem.position.x < 40.0:
 			return
 		_szol = 1 - i % 2
-		await mond(_arnyak[[1, 0, 1, 0, 1, 0, 1, 0, 1, 0][i]], "uj_%d" % (i + 1), {"auto": 1.6, "vele": _arnyak[[1, 0, 1, 0, 1, 0, 1, 0, 1, 0][i]]})
+		await mond(_arnyak[[1, 0, 1, 0, 1, 0, 1, 0, 1, 0][i]], "uj_%d" % (i + 1), {"auto": 0.5, "messze": 620.0, "db": -1.0, "vele": _arnyak[[1, 0, 1, 0, 1, 0, 1, 0, 1, 0][i]]})
 		_szol = -1
 		await var_(0.35)
