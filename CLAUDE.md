@@ -106,6 +106,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - Oldalról a nők eleje és háta nem lehet egyforma. A ruha sosem áttetsző és nem válik szét.
   - Terrence rendes testalkatú, van egy kis pocakja, de nem az a fő jellemvonása. A fejek kisebbek, Bluem frufruja nem áll el.
   - Hogy Bluem szép-e, a játékos dönti el; a személyiségét nekünk kell megrajzolni.
+- **Figurák formavilága (Virág, 2026-12-29):** a GPT-féle V5 csomag formáit követjük (teltebb haj, kabátesés, gallér, zseb, szegély, nagy nyugodt ruhafolt), a másik, „gyerekmesés” csomagból csak a színes árnyék a tanulság. Előbb próbalap, a játékba csak Virág jóváhagyása után kerül.
 - **Átnézés (Virág, 2026-12-29):**
   - Mellékszereplő sosem csak áll: van egy-két félreérthetetlen mozdulata, és a tartásából látszik, mit csinál (`cselekves.gd`, `tools/tartasok.py`). A BOMIDO őre a pultnak dőlve az eladónak mutogatja a telefonját.
   - Budapesten és magyar helyeken állatok is vannak a tömegben: csöves krokodil, kéregető galamb, sznob zsiráf. Senki nem nézi meg őket.

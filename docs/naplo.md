@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Figurapróba: színes árnyékok, teltebb formák
+
+- **Mit:** próbalap négy alakról a mostaniak mellett, és ugyanez a játék három jelenetében. A játék figurái nem változtak.
+- **Miért:** Virág kérte a próbalapot, és hogy a formák a GPT-féle csomagot kövessék.
+- **Nyom:** `game/tools/figurak_proba.js`, `docs/kepek/figuraproba.png`, `docs/kepek/figuraproba_jelenet.png`.
+- **Ellenőrzés:** a próbafigurák minden kockája egyben van, a talpuk a helyén; a kantinban, a lakásban és az óvodánál egymás mellett megnézve. A lakás meleg fényében a haj túl narancs volt, ezért sötétebb lett.
+
 ## 2026-12-29 – Két idegen figuracsomag tanulságai
 
 - **Mit:** a mostani figurák két átdolgozott változatát egymás mellé tettem, és a tanulságokat leírtam. A játékban semmi nem változott.
