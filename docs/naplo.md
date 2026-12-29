@@ -4,7 +4,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 
 ## 2026-12-29: két app az irodában, és átnéző csomag
 
-**Mit:** az asztalos hétfőn egy kolléga nagy dologként mutatja be az appját. Bluem egy délelőtt alatt megcsinálja ugyanazt, egymás mellé teszi a kettőt, annyit mond: „Ja.”, és bezárja a sajátját. Az első változat (a cég a babának írja jóvá) kikerült: közhelyesebb volt, mint ami tényleg történt. A demóról képes átnéző csomag készül.
+**Mit:** az asztalos hétfőn egy kolléga nagy dologként mutatja be az appját. Bluem egy délelőtt alatt megcsinálja ugyanazt (frissítés gomb nélkül, mert a szám magától számol), egymás mellé teszi a kettőt, annyit mond: „Ja.”, és bezárja a sajátját. Az első változat (a cég a babának írja jóvá) kikerült: közhelyesebb volt, mint ami tényleg történt. A demóról képes átnéző csomag készül.
 
 **Miért:** Virág: egy kolléga agyonértékelt appjához hasonlót bárki csinálhat, Bluem is. Új jelenet nem lett belőle.
 

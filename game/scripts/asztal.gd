@@ -389,7 +389,7 @@ func _ketapp() -> void:
 		await _kopog(1.7)
 		_kesz = i + 1.0
 		_hatra -= [22.0, 27.0, 31.0, 40.0, 36.0][i]
-		if i == 3:      # elromlik, aztán jó
+		if i == 3:      # a frissítés gomb elromlik; kitörli, magától is számol
 			_hiba = true
 			Beall.hang("koppan", -16.0, 0.7)
 			await _kopog(2.2)
@@ -451,11 +451,11 @@ func _ablak(r: Rajz, x: float, db: float, ove: bool) -> void:
 		r.p(x + 22, 124, 150, 9, Color("c4bcae"))
 		r.p(x + 22, 124, 150.0 * u + 12.0, 9, Color("d07a3a"))
 		r.p(x + 22, 131, 150.0 * u + 12.0, 2, Color("a85a2c"))
-	if db >= 4.0:      # a gomb; amíg hibás, lecsúszva és üresen áll
-		var y := 158.0 if _hiba and not ove else 144.0
-		r.p(x + 62, y, 70, 17, Color("9a5030") if _hiba and not ove else Color("4a7a78"))
-		r.p(x + 62, y + 15, 70, 2, Color("6c3420") if _hiba and not ove else Color("335856"))
-		var g := "?" if _hiba and not ove else Beall.t("as_abl3")
+	if ove or _hiba:      # frissítés gomb csak a kollégáén marad (Virág, 2026-12-29: magától számoló számhoz minek); Bluemén hibásan, lecsúszva villan föl
+		var y := 144.0 if ove else 158.0
+		r.p(x + 62, y, 70, 17, Color("4a7a78") if ove else Color("9a5030"))
+		r.p(x + 62, y + 15, 70, 2, Color("335856") if ove else Color("6c3420"))
+		var g := Beall.t("as_abl3") if ove else "?"
 		Iras.rajzol(r, g, Vector2(x + 97 - Iras.szeles(g) / 2.0, y + 3), Color("ffeed0"))
 	if ove:
 		r.p(x, 182, 194, 12, Color("d6cdbb"))
