@@ -2,6 +2,21 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Film, telefon, falat
+
+- **Mit (csak `lakas.gd` és `kantin.gd`):**
+  - **Film:** ha Bluem nem választ, nincs több mondat, a vetítés indul. A „negyedszer is?” és a „Jó.” csak válasz után hangzik el. Az „Azt nélküled fejeztem be.” után nincs rendezős kitérő.
+  - **Telefon:** a rajz, a jelző és a 40×36-os találati terület ugyanabból a pontból számol (`TEL`). Az egérrel keresgélés nem tolja ki a kivárást.
+  - **Falat:** a kéz és a kattintás ugyanazt az engedélyt kérdezi (`_ehet`). Rágás közbeni kattintás nem lesz falat.
+- **Miért:** Codex/GPT kritikája, 1–3. pont, Virág küldte.
+- **Megfigyelve robottal:**
+  - A választás megjelenésétől a filmig: hallgatva 14 mp, a két válasszal 16 és 12 mp. Az első javítás után a hallgatás még 28 mp volt, mert a türelem-beállítás alapból duplázza az időt.
+  - A film indulásából annyi látszik, hogy az asztalon kigyullad a laptop. A várakozás alatt senki nem mozdul láthatóan.
+  - (299,117), (299,107) és (288,117) talál, (375,130) nem, 960×540-es és 1920×1080-as ablakban is. Téves kattintás és keresgélés mellett a kijelző kb. 20 mp után elalszik.
+  - Rágás közbeni két kattintás után a következő falat megvárta az új kattintást, és a kéz visszajött, megszakítással és anélkül is.
+  - Mellékesen: a kantin elnyelte a kattintást a tétlenségmérő elől, ezért 35 mp után evés közben is magától lépett. Ez javítva.
+- **Nem próbáltuk:** emberrel egyiket sem.
+
 ## 2026-12-29 – Ovi, konyha, kamaszszoba: amíg mások beszélnek, a játékosnak is van dolga
 
 - **Mit:**
@@ -23,8 +38,8 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
   - Nagyi kétszer kínál, nem négyszer, és a kezét egyszerre csak egy mozgás viszi; a „kidobom” mondat kikerült.
   - A hívásban az is megkapja a „jó így, ugye?” kérdést, aki addig semmit nem nyelt le; a választ nem várják meg.
   - A kétappos résznél a játékos zárja be Bluem ablakát, vagy hagyja nyitva. A kolléga szövege szerényebb lett, a „Ja.” kikerült.
-  - A filmes estén Terrence arra felel, amit a játékos választott; ha hallgat, elindítja a filmet.
-  - A kantinban a súgókéz csak akkor van kint, amikor enni lehet; a harmadik falat a másodikkal együtt megy.
+  - A filmes estén Terrence arra felel, amit a játékos választott; ha hallgat, elindítja a filmet. *(Helyesbítés: ebben az állapotban a hallgatás után Terrence még rákérdezett, és Bluem igent mondott. Javítva a „Film, telefon, falat” bejegyzésben.)*
+  - A kantinban a súgókéz csak akkor van kint, amikor enni lehet *(helyesbítés: két falat között eltűnhetett; javítva ugyanott)*; a harmadik falat a másodikkal együtt megy.
   - Angol és magyar szövegjavítások (nagyi, szék, kontrollersúgó).
 - **Nem vettük át:** a hívás vicceinek megritkítását (Virág: „a hívásos rész geci jó”), és a medencében ülős mondatot (Virág döntése: az élményről Bluemnek sosem mesélnek).
 - **Anyu mondata:** „Az a lakás a miénk is.” helyett „Azt a lakást mi vettük.” (Virág választotta), magyarul és angolul újra fölvéve (53 kredit, `tools/anyu_hang.py`, `vettuk`).

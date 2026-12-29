@@ -442,9 +442,13 @@ func _viszi() -> void:
 	_huzza = false
 	_ember.visible = false
 
-# egy nyomás előre is eltárolódik, így lehet kapkodni
+# Egyetlen engedély van: a kéz és a kattintás is ezt kérdezi. Rágás közben leadott kattintás nem számít.
 var _kert := false
-var _eheto := false
+var _kez := false      # kint van-e a súgókéz
+var _kov := 0          # hányadik falat jön
+func _ehet() -> bool:
+	return _figyel and not _rag and not _foglal and not _nyel and (_kov < 1 or not _fuleben)
+
 var _figyel := false
 var _zaj: AudioStreamPlayer
 
@@ -453,7 +457,9 @@ func _input(e: InputEvent) -> void:
 	if get_viewport().is_input_handled():
 		return
 	if _figyel and not _nyel and not e.is_echo() and (e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)):
-		_kert = true
+		_kert = _kert or _ehet()
+		if not e.has_meta("magatol"):
+			Beall.tetlen = 0.0      # itt elnyeljük a kattintást, a Beall nem látja; enélkül evés közben is lelépne magától
 		get_viewport().set_input_as_handled()
 
 func _run() -> void:
@@ -475,24 +481,24 @@ func _run() -> void:
 	_uzenet()
 	_elviszi()
 	for i in FALATOK.size():
-		# A kis kéz akkor van kint, amikor tényleg lehet enni; ami közben (szék, lenyelt mondat) kattintás volt, nem falat.
 		# Minden kattintás egy falat, csak a második húzza magával a harmadikat; aki siet, az lemarad a beszélgetésről (átnézés, 2026-12-29).
 		while true:
-			var eheto: bool = (i < 1 or not _fuleben) and not _foglal and not _nyel
-			if eheto != _eheto:
-				_eheto = eheto
-				if eheto:
+			var ehet := _ehet()
+			if ehet and (_kert or i == 2):
+				break
+			if ehet != _kez:
+				_kez = ehet
+				if ehet:
 					sugo("sug_falat")
 				elif not _nyel:
 					sugo("")
-			if eheto and (_kert or i == 2):
-				break
-			if not eheto:
+			if not ehet:
 				_kert = false
 			await get_tree().process_frame
-		_kert = false
-		sugo("")
 		_rag = true
+		_kert = false
+		_kez = false
+		sugo("")
 		if not _fuleben:
 			create_tween().tween_property(_zaj, "volume_db", lerpf(-25.0, -13.0, i / 5.0), 0.6)
 		_falat = i
@@ -521,5 +527,6 @@ func _run() -> void:
 		_bk(1)
 		await var_(f[0])
 		_bk(0)
-		_rag = false
+		_kov = i + 1
 		await var_(0.08)
+		_rag = false

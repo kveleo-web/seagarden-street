@@ -636,21 +636,26 @@ var _meleg := 0.0
 var _melegcel := 0.0
 func _filmes() -> void:
 	await mond(_teri, "fi_t1", {"auto": 1.8})
-	var m: Array = await Mondat.fut(self, _bl_ul, [["fi_a", ["fi_a1", "fi_a2"]]], 14.0)
+	var m: Array = await Mondat.fut(self, _bl_ul, [["fi_a", ["fi_a1", "fi_a2"]]], 7.0)      # alap türelemmel 14 mp
 	if m.size() == 2:
 		await mond_szoveg(_bl_ul, Mondat.szoveg(m), {"auto": 1.2})
 		await get_tree().create_timer(0.7, false).timeout
 		_melegcel = 0.55
-		await mond(_teri, "fi_r1" if m[1] == "fi_a1" else "fi_r2", {"auto": 1.5})      # emlékszik rá, ki mit csinált közben
-		await mond(_bl_ul, "fi_b1", {"auto": 1.4})
-		_teri.frame = 1
-		await get_tree().create_timer(0.8, false).timeout
-		await mond(_teri, "fi_t3", {"auto": 1.3})
-		_teri.frame = 0
+		if m[1] == "fi_a1":
+			await mond(_teri, "fi_r1", {"auto": 1.5})      # emlékszik rá, ki mit csinált közben
+			await mond(_bl_ul, "fi_b1", {"auto": 1.4})
+			_teri.frame = 1
+			await get_tree().create_timer(0.8, false).timeout
+			await mond(_teri, "fi_t3", {"auto": 1.3})
+			_teri.frame = 0
+		else:
+			await mond(_teri, "fi_r2", {"auto": 1.5})      # erre Bluem nem mond semmit
+		_melegcel = 1.0
+		await get_tree().create_timer(0.9, false).timeout
+		await mond(_teri, "fi_t4", {"auto": 1.2})
+		await mond(_bl_ul, "fi_b2", {"auto": 1.6})
+	# ha Bluem hallgatott, senki nem kérdez és senki nem egyezik bele: a film elindul
 	_melegcel = 1.0
-	await get_tree().create_timer(0.9, false).timeout
-	await mond(_teri, "fi_t4", {"auto": 1.2})
-	await mond(_bl_ul, "fi_b2", {"auto": 1.6})
 	_teri.position.x = 180.0
 	_vetit = true
 	await get_tree().create_timer(2.0, false).timeout
@@ -1147,6 +1152,8 @@ func _fules_esik(r: Rajz) -> void:
 	r.p(p.x + 7, p.y + 3, 3, 5, Color("74425a"))
 
 # A demó vége: a sötétben két fény ég, a telefon és Bluem gépe, rajta egy félbehagyott rajz. A játékos dönti el, melyikhez nyúl; egyikhez sem kötelező.
+const TEL := Vector2(296, 115)                      # a telefon bal felső sarka a párnán; ebből számol a rajz, a jelző és a találat is
+const TEL_HELY := Rect2(TEL - Vector2(17, 19), Vector2(40, 36))
 var _feny_sel := -1          # 0: a gép, 1: a telefon
 var _feny_kesz := false
 var _telki := 0.0            # elalszik a kijelző
@@ -1155,9 +1162,16 @@ var _fordit := false         # lefelé fordítva
 func _ketfeny() -> void:
 	await get_tree().create_timer(1.6, false).timeout
 	bemenet = _fenyre
-	Beall.tetlen = 0.0
-	while not _feny_kesz and Beall.tetlen < 18.0:      # amíg az egér mozog, gondolkodik
+	# ha a két fény egyikéhez ér, újraindul a várakozás; a sötétben keresgélés nem tolja ki
+	var var_ido := 0.0
+	var volt := -1
+	while not _feny_kesz and var_ido < 18.0:
 		await get_tree().process_frame
+		var_ido += get_process_delta_time()
+		if _feny_sel != volt:
+			volt = _feny_sel
+			if volt >= 0:
+				var_ido = 0.0
 	bemenet = Callable()
 	if not _feny_kesz:      # kivárja: a kijelző magától alszik el, senki nem mozdul
 		create_tween().tween_property(self, "_telki", 1.0, 0.25)
@@ -1184,7 +1198,7 @@ func _fenyre(e: InputEvent) -> void:
 	elif e.is_action_pressed("jobbra") or e.is_action_pressed("fel"):
 		_feny_sel = 1
 	elif e is InputEventMouse:
-		_feny_sel = 0 if Rect2(4, 160, 66, 60).has_point(e.position) else 1 if Rect2(290, 90, 90, 44).has_point(e.position) else -1
+		_feny_sel = 0 if Rect2(4, 160, 66, 60).has_point(e.position) else 1 if TEL_HELY.has_point(e.position) else -1
 	var katt: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
 	if _feny_sel >= 0 and (katt or e.is_action_pressed("ok")):
 		_feny_kesz = true
@@ -1485,18 +1499,18 @@ func _fent(r: Rajz) -> void:
 		Ragyogas.fenyfolt(r, Vector2(31, 188), 100, 84, Color(0.66, 0.74, 1.0, 0.3))
 		if bemenet.is_valid():
 			Jelzo.pont(r, Vector2(31, 172), _feny_sel == 0, 1.0, _t, true)
-			Jelzo.pont(r, Vector2(299, 107), _feny_sel == 1, 1.0, _t)
+			Jelzo.pont(r, TEL + Vector2(3, -8), _feny_sel == 1, 1.0, _t)
 	if _ejjel >= 0.0:      # a párna mellett, a sötétben
 		_ejjel += r.dt
 		var e := minf(1.0, _ejjel * 4.0) * (1.0 - _telki)
 		# a párna sarkán, Bluem feje előtt, a korlát mögött
-		r.p(296, 115, 7, 5, Color("16121a"))
+		r.p(TEL.x, TEL.y, 7, 5, Color("16121a"))
 		if _fordit:      # csak a széle alól szivárog
 			e *= 0.22
-			r.p(296, 115, 7, 1, Color("2c2834"))
-			r.p(296, 120, 7, 1, Color(Color("cfe6f4"), e * 2.0))
+			r.p(TEL.x, TEL.y, 7, 1, Color("2c2834"))
+			r.p(TEL.x, TEL.y + 5, 7, 1, Color(Color("cfe6f4"), e * 2.0))
 		else:
-			r.p(297, 116, 5, 3, Color(Color("cfe6f4"), e))
+			r.p(TEL.x + 1, TEL.y + 1, 5, 3, Color(Color("cfe6f4"), e))
 		if _nyulka > 0.0:      # a takaró alól
 			var kx := roundf(lerpf(313.0, 301.0, _nyulka))
 			r.p(kx + 4, 116, 317 - kx - 4, 4, Color("3a3a5a"))
