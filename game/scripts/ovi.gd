@@ -102,6 +102,72 @@ func _ajto() -> void:
 		for i in 12:
 			r.p(AJTO.position.x - i * 2, 206 + i, (w - 4) + i, 1, Color(1.0, 0.72, 0.4, 0.2 * r.d.u)), {"nyit": false, "u": 0.0})
 
+# --- kockák (Virág, 2026-12-29: „abszolút semmi játékérzésem nincs”): amíg a többiek beszélnek, Bluem tornyot rak maga elé.
+# Ugyanaz a gomb rakja, ami a mondatokat tovább viszi. Magasabbra rakni lehet, de megbillen. Ha elrontja a választ, a lány
+# átsétál rajta, észre sem veszi; ha helyre teszi, a kisautós fiú rárak egyet.
+const TORONY := Vector2(287, 219)
+const KSZIN := [["c8443c", "e8786a", "7e2632"], ["e0a83c", "f6d07a", "94642a"], ["3f6fa8", "7aa4d0", "27466e"], ["4f8a58", "84ba80", "2e5a42"]]
+const LEGF := 8
+var _epit := false
+var _kockak: Array = []      # {p, v, szin, le: hova esik, all}
+var _ledolt := false
+func _kocka_uj() -> void:
+	var n := _kockak.filter(func(k): return k.all).size()
+	if n >= LEGF:
+		_ledol(0.0)
+		return
+	Beall.hang("koppan", -17.0, 1.25 + n * 0.05)
+	_kockak.append({"p": TORONY + Vector2(randi_range(-1, 1) if n > 0 else 0, -5 * (n + 1) - 4), "cel": TORONY.y - 5 * (n + 1), "v": Vector2.ZERO, "szin": KSZIN[_kockak.size() % 4], "all": true})
+	if bluem.sprite_frames.has_animation("nyul"):
+		bluem.play("nyul")
+
+# a lány a tornyon át megy el
+func _athalad() -> void:
+	while is_instance_valid(c) and c.position.x > TORONY.x + 5.0:
+		await get_tree().process_frame
+	_ledol(-1.0)
+
+func _ledol(ir: float) -> void:
+	var volt := false
+	for k in _kockak:
+		if k.all:
+			volt = true
+			k.all = false
+			k.cel = TORONY.y - 5 + randi_range(0, 7)
+			k.v = Vector2(ir * randf_range(14.0, 34.0) + randf_range(-16.0, 16.0), randf_range(-46.0, -14.0))
+	if volt:
+		_ledolt = true
+		for i in 4:
+			get_tree().create_timer(0.12 + i * 0.09, false).timeout.connect(Beall.hang.bind("koppan", -13.0 - i * 2.0, randf_range(0.95, 1.4)))
+
+func _kocka_rajz(r: Rajz) -> void:
+	for k in _kockak:
+		if k.all:
+			k.p.y = move_toward(k.p.y, k.cel, r.dt * 40.0)
+		elif k.p.y < k.cel or k.v.y < 0.0:
+			k.v.y += 220.0 * r.dt
+			k.p += k.v * r.dt
+			k.p.x = clampf(k.p.x, 262.0, 295.0)
+			if k.p.y >= k.cel:
+				k.p.y = k.cel
+				k.v = Vector2.ZERO
+		var p: Vector2 = k.p.round()
+		r.p(p.x - 3, p.y, 7, 5, Color(k.szin[0]))
+		r.p(p.x - 3, p.y, 7, 1, Color(k.szin[1]))
+		r.p(p.x + 3, p.y + 1, 1, 4, Color(k.szin[2]))
+		r.p(p.x - 3, p.y + 4, 7, 1, Color(k.szin[2]))
+
+func _input(e: InputEvent) -> void:
+	super._input(e)      # nem nyeli el: ugyanaz a nyomás a mondatot is tovább viszi
+	if _epit and not e.is_echo() and not get_viewport().is_input_handled() and (e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)):
+		_kocka_uj()
+
+func _rakhat(be: bool) -> void:
+	_epit = be
+	sugo("sug_kocka" if be and _kockak.size() < 3 else "")
+	if not be:
+		allj(bluem)
+
 signal _bent
 func _mondja(m: Array) -> void:
 	await mond_szoveg(bluem, Mondat.szoveg(m))
@@ -127,14 +193,17 @@ func _fut() -> void:
 	sugo("")
 	await setal(bluem, 303.5, 30)
 	bluem.flip_h = true
-	await var_(0.6)
+	Rajz.uj(self, 1, _kocka_rajz)
+	_rakhat(true)
 	await mond(ovono, "o_1")
 	await mond(a, "o_2")
 	await mond(ovono, "o_3")
 	# 1. mondat: mi volt a hétvégén
 	var latvany: Array = ["w_kosar", "w_eper", "w_virag", "w_csillog"].filter(func(k): return k in szavak).slice(0, 2).map(func(k): return VEG[k])
 	var v1: Array = ["v_or"] + latvany + ["v_eso"]
+	_rakhat(false)
 	var m1 := await Mondat.fut(self, bluem, [["s_ausztria", v1], ["s_bolt", v1]], 38.0, [[15.0, ovono, "o_na", -1]])
+	_rakhat(true)
 	await _mondja(m1)
 	if not "v_or" in m1:
 		await mond(ovono, "o_meg")
@@ -145,6 +214,7 @@ func _fut() -> void:
 	await mond(a, "o_8b")
 	b.flip_h = false
 	a.flip_h = false
+	_rakhat(false)
 	# 2. mondat: a pillanat. Amit a boltban nem vett észre, az itt sincs meg.
 	var sajat: Array = MAGYARAZAT.filter(func(k): return k in szavak).map(func(k): return VEG[k])
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(self, "_arny_nagy", 2.1, 9.0)
@@ -175,6 +245,10 @@ func _fut() -> void:
 		b.flip_h = true
 		await mond(ovono, "o_jo3")
 		await mond(b, "o_jo4")
+		if not _kockak.is_empty():
+			await setal(b, 272, 34)
+			_kocka_uj()
+			await var_(0.7)
 	else:
 		demon(_arny)
 		await mond(ovono, "o_rossz")
@@ -182,7 +256,9 @@ func _fut() -> void:
 	# szétszélednek: Bluem addig marad és piszkál bármit, ameddig akar; az ajtónál ér véget
 	setal(a, 150, 30)
 	setal(b, 176, 28)
-	setal(c, 214, 26)
+	setal(c, 214, 34)
+	if not siker:
+		get_tree().create_timer(1.4, false).timeout.connect(_athalad)
 	setal(ovono, 84, 22)
 	hely(450, 460, func(): _bent.emit(), true, true, Vector2(456, 150))
 	helyek[-1].fo = true

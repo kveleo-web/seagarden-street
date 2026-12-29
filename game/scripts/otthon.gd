@@ -151,25 +151,29 @@ func _huto() -> void:
 	else:
 		await mond(anyu, "hr_v_semmi")
 	await var_(0.6)
-	await mond(anyu, "hr_tilt")
-	await mond(anyu, "hr_masanya")
+	_jarhat(true)
+	await mond(anyu, "hr_tilt", {"auto": 1.0})
+	await mond(anyu, "hr_masanya", {"auto": 1.0})
+	_jarhat(false)
 	m = await Mondat.fut(self, bluem, [["hr_e3", ["hr_nemmegyek", "hr_mehetek"]]], 11.0)
 	if m.size() == 2:
 		await _mondja(m)
-	await var_(1.0)
+	await var_(0.6)
+	_jarhat(true)
 	if m.size() == 2 and m[1] == "hr_nemmegyek":
 		Beall.otthon = "nem"
-		await mond(anyu, "hr_v_nemmegyek")
+		await mond(anyu, "hr_v_nemmegyek", {"auto": 1.0})
 		_mosogat()
 		await var_(1.6)
 	else:
 		if m.size() < 2:
 			Beall.otthon = "csend"
-		await mond(anyu, "hp_majd")
+		await mond(anyu, "hp_majd", {"auto": 1.0})
 		_mosogat()
 		await var_(0.9)
-		await mond(bluem, "hp_mikor")
+		await mond(bluem, "hp_mikor", {"auto": 1.0})
 		await var_(1.8)      # csak a csap folyik
+	_jarhat(false)
 	iranyit(bluem, 184, 432, 50)
 
 # A német karácsonyi szakácskönyv: csak nézi.
@@ -270,6 +274,42 @@ func _kozelrol(kep: String, eleven := Callable()) -> void:
 func _mondja(m: Array) -> void:
 	await mond_szoveg(bluem, Mondat.szoveg(m))
 
+# Járkálhat, miközben anyu beszél; hozzányúlni addig nem lehet semmihez.
+var _felre: Array = []
+func _jarhat(be: bool) -> void:
+	if be:
+		_felre = helyek.duplicate()
+		helyek.clear()
+		bluem.remove_meta("buborek_x")
+		iranyit(bluem, 184, 432, 50)
+	else:
+		helyek = _felre
+		elenged()
+		bluem.set_meta("buborek_x", 34.0)
+	_foglalt = not be
+
+# Amíg anyu a maga változatát mondja, Bluem már mehet: a mondatok a hátának szólnak, és az ajtón a játékos viszi ki (Virág, 2026-12-29).
+func _kimehet(sorok: Array) -> void:
+	var ki := {"b": false}
+	helyek.clear()
+	bluem.remove_meta("buborek_x")
+	hely(424, 440, func(): ki.b = true, true, true, Vector2(436, 150))
+	helyek[-1].fo = true
+	iranyit(bluem, 184, 440, 44)
+	_foglalt = false      # az anyunál lévő hely még tart, de a lába már az övé
+	_odafordul()
+	for k in sorok:
+		await mond(anyu, k, {"auto": 1.0})
+		await var_(0.3)
+	if "h_r2" in sorok:
+		await var_(0.8)
+		await mond(bluem, "h_r3", {"auto": 1.0})
+	_mosogat()
+	while not ki.b:
+		await get_tree().process_frame
+	elenged()
+	await setal(bluem, 456, 44)
+
 func _beszelget() -> void:
 	elenged()
 	if radio.be:
@@ -283,7 +323,7 @@ func _beszelget() -> void:
 	await mond(anyu, "h_1")
 	if csendes:
 		await mond(bluem, "h_semmi")
-		await var_(1.4)
+		await _kimehet([])
 		vege.emit("jo")
 		return
 	var m1 := await Mondat.fut(self, bluem, [
@@ -318,11 +358,7 @@ func _beszelget() -> void:
 	if siker:
 		_arnyek_no(1.2)
 		await var_(0.6)
-		await mond(anyu, "h_jo3")
+		await _kimehet(["h_jo3"])
 	else:
-		await mond(anyu, "h_r1")
-		await mond(anyu, "h_r2")
-		await var_(0.8)
-		await mond(bluem, "h_r3")
-	await var_(1.2)
+		await _kimehet(["h_r1", "h_r2"])
 	vege.emit("jo" if siker else "rossz")

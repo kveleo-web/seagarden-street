@@ -8,7 +8,7 @@ const TALP := 122.0
 const LAP := [2, 4, 3]                 # napló: a város; magnó: az utca; ablak: a tengerkert
 const HONNAN := [Vector2(46, 92), Vector2(154, 76), Vector2(108, 50)]
 const HOL := [46.0, 152.0, 108.0]
-const JON := [9.5, 8.0, 7.0, 6.5]      # ennyivel a becsukás után érkeznek
+const JON := [7.5, 8.0, 7.0, 6.5]      # ennyivel a becsukás után érkeznek
 const KIK := [["anyu", "szob_v1"], ["papa_nyar", "szob_v2"], ["apu_nyar", "szob_v3"], ["anyu", "szob_v4"], ["nagyi_nyar", "szob_v5"]]
 
 var ejjel := false                     # próbához: az estétől
@@ -107,18 +107,11 @@ func _menet() -> void:
 		helyek[0]["mit"] = func(): return "ajtocs" if _ajtocel < 0.5 else "ajtony"
 		for i in 3:
 			helyek[i + 1]["mit"] = ["naplo", "ablak", "magno"][i]
-		# előbb megmutatja, miért kell a csukott ajtó: ír, benyitnak, és nyitva hagyják
+		# csukott ajtónál indul, és rögtön a játékosé; az első benyitás így közben éri (Virág, 2026-12-29)
 		_bl.position = Vector2(90, TALP)
 		_ajto = 1.0
 		_ajtocel = 1.0
 		await _sotet(false, 1.0)
-		await setal(_bl, 58, 34)
-		await var_(0.8)
-		Beall.hang("lepes", -14.0, 0.8)
-		await var_(0.6)
-		_bl.flip_h = false
-		await _benyit()
-		await var_(0.5)
 		iranyit(_bl, 20, 222, 44)
 		sugo("sug_szobam")
 		get_tree().create_timer(26.0, false).timeout.connect(func(): _eleg = true)      # akkor is este lesz, ha csak az ajtót csukogatja (Virág, 2026-12-27: „ne ejtsen foglyul”)
@@ -144,8 +137,8 @@ func _menet() -> void:
 	helyek[-1]["mit"] = "paplan"
 	get_tree().create_timer(11.0, false).timeout.connect(func(): if not _paplan: _elbujt.emit())
 	await _sotet(false, 1.2)
-	await _szol("anyu", "szob_ej", 1.6)
 	iranyit(_bl, 20, 222, 40)
+	_szol("anyu", "szob_ej", 1.6)
 	sugo("sug_szobam")
 	await _elbujt
 	elenged()
@@ -154,34 +147,52 @@ func _menet() -> void:
 	_paplan = true
 	Beall.hang("lepes", -18.0, 0.7)
 	await var_(1.2)
-	for i in [1]:
-		await _kis_alom(i, 1.0)
-		if i == 1:      # valaki elmegy az ajtó előtt, megáll, továbbmegy
-			var a := figura("anyu", 236, 107, true)
-			a.z_index = -9
-			a.modulate = Color(0.12, 0.1, 0.2)
-			await setal(a, 211, 30)
-			await get_tree().create_timer(1.2, false).timeout
-			await setal(a, 184, 30)
-			a.queue_free()
-			await var_(0.3)
+	await _paplan_alatt()
 	await _sotet(true, 1.2)
 	Beall.hatterhang("", 0, true)
 	await _becs()
 	await _tini()
 	vege.emit(true)
 
+# A zseblámpa a játékosé. A lépteket előbb hallani, mint ahogy anyu az ajtóhoz ér: ha a paplan alatt még ég a fény, megáll és néz, ha nem, továbbmegy.
+func _paplan_alatt() -> void:
+	_lampa = 2.0
+	sugo("sug_zseb")
+	bemenet = func(e: InputEvent):
+		if not e.is_echo() and (e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)):
+			_lampa = 1.0 if _lampa > 1.5 else 2.0
+			Beall.hang("kattan", -20.0, 1.7)
+	await _kis_alom(1, 1.6)
+	for i in 3:
+		Beall.hang("lepes", -22.0 + i * 3.0, 0.75)
+		await get_tree().create_timer(0.42, false).timeout
+	var a := _ajtoban("anyu", 236, 107, true)      # csak a nyitott ajtóban látszik
+	a.modulate = Color(0.12, 0.1, 0.2)
+	_vendeg = a
+	await setal(a, 211, 30)
+	if _lampa > 1.5:
+		var t := 0.0
+		while _lampa > 1.5 and t < 3.2:
+			await get_tree().process_frame
+			t += get_process_delta_time()
+		await get_tree().create_timer(0.7, false).timeout
+	bemenet = Callable()
+	sugo("")
+	await setal(a, 184, 30)
+	_vendeg = null
+	a.queue_free()
+	_lampa = 1.0
+	await var_(0.3)
+
 func _kis_alom(i: int, t: float) -> void:
 	_alom.region_rect.position.x = LAP[i] * 240
 	_alom.material.set_shader_parameter("innen", Vector2(54, 84))
 	_gond = -1
 	var tw := create_tween()
-	tw.tween_method(func(v): _alom.material.set_shader_parameter("be", v), 0.0, 0.36, 1.2)
-	tw.tween_interval(t)
-	tw.tween_method(func(v): _alom.material.set_shader_parameter("be", v), 0.36, 0.0, 0.25)
-	_lampa = 2.0
+	tw.tween_method(func(v): _alom.material.set_shader_parameter("be", v if _lampa > 1.5 else 0.0), 0.0, 0.36, 1.2)
+	tw.tween_method(func(v): _alom.material.set_shader_parameter("be", v if _lampa > 1.5 else 0.0), 0.36, 0.36, t)
+	tw.tween_method(func(v): _alom.material.set_shader_parameter("be", v if _lampa > 1.5 else 0.0), 0.36, 0.0, 0.25)
 	await tw.finished
-	_lampa = 1.0
 
 # --- az ajtó ---
 func _ajtonal() -> void:

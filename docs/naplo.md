@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Ovi, konyha, kamaszszoba: amíg mások beszélnek, a játékosnak is van dolga
+
+- **Mit:**
+  - **Ovi:** a mesekör alatt Bluem kockatornyot rak ugyanazzal a gombbal, amely a mondatokat továbbviszi. Rossz válasz után a hátizsákos lány átmegy a tornyon, jó válasz után a kisautós fiú is rárak egyet.
+  - **Konyha:** anyu három hosszabb beszéde alatt Bluem járkálhat. A legelső beszélgetés végén a játékos megy ki az ajtón.
+  - **Kamaszszoba:** nincs bejátszott eleje, rögtön irányítható. A paplan alatt a zseblámpa le- és felkapcsolható: ha ég, anyu megáll az ajtóban, ha nem, továbbmegy.
+- **Miért:** Virág: „abszolút semmi játékérzésem nincs”, „Mehet az ovi, aztán a konyha és a kamaszszoba”.
+- **Nyom:** `ovi.gd`, `otthon.gd`, `szobam.gd`, `ikonok.gd`, `szovegek.gd`, `tools/demo_naplo.gd`.
+- **Megfigyelve robottal:** az oviban 13 helyett 4 mp a leghosszabb szakasz, amikor csak nézni lehet; a szobában 10 helyett 6 mp. A konyhát az utolsó módosítás után nem mértük újra. Emberrel nem próbáltuk.
+
 ## 2026-12-29 – A GPT forráskritikája nyomán
 
 - **Mit:**

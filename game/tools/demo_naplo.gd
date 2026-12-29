@@ -51,6 +51,7 @@ func _allapot(n) -> Dictionary:
 	if n.get("_szabad") is bool: szabad = n.get("_szabad")
 	if n.get("_figyel") is bool: szabad = n.get("_figyel")
 	if d.nev == "gep": szabad = n.get("_ki") > -1.5
+	if n.get("_epit") == true: kozeli = true      # az oviban, a kockáknál
 	if n.get("_kinn") == true: kozeli = true      # az udvaron, a kutyánál
 	d.iranyit = d.mondat or kozeli or szabad or (n.get("bemenet") is Callable and n.get("bemenet").is_valid())
 	return d
