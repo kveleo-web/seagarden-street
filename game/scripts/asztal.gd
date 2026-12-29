@@ -570,7 +570,7 @@ func _batyu(r: Rajz, x: float, y: float) -> void:      # a földön
 	r.draw_texture_rect_region(_szattex, Rect2(x - 12, y - 20, 24, 20), Rect2(24, 0, 24, 20))
 
 # a kézben: a két fül a tenyérbe fut, a szatyor egy ütemmel késve leng utána
-const TENYER := [[-3, -21], [-3, -21], [-3, -22], [-3, -22], [-2, -23], [-1, -23], [-1, -22], [0, -22], [0, -21], [0, -21], [0, -22], [0, -22], [-1, -23], [-2, -23], [-2, -22], [-3, -22]]
+const TENYER := [[-3, -21], [-3, -21], [-3, -22], [-3, -22], [-2, -23], [-2, -23], [-1, -22], [0, -22], [0, -21], [0, -21], [0, -22], [0, -22], [-1, -23], [-2, -23], [-2, -22], [-3, -22]]
 var _leng := 0.0
 var _lengv := 0.0
 func _lenget(dt: float) -> void:

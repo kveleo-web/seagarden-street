@@ -108,11 +108,50 @@ func _auto_el() -> void:
 	_kocsi.position = Vector2(-240, 56)
 	_kocsi.modulate = Color(0.42, 0.5, 0.58)
 	c.add_child(_kocsi)
-	_kep(load("res://art/kantin/vendeg_fejek.png"), Vector2(0, 152))      # a vendégek az autó előtt ülnek
+	_vendegek()
 	Rajz.uj(_kocsi, 0, func(r: Rajz):
 		for i in 26:      # fényszóró az esőben
 			if i % 2 == 0:
 				r.p(154 + i * 3, 27 - i * 0.2, 6, 5 + i * 0.7, Color(2.2, 1.9, 1.2, 0.34 * (1.0 - i / 26.0))))
+
+# a hátsó asztaloknál ülők: mesél, hátradől és nevet, a tányérja fölé hajol, az állát támasztja, a telefonját nézi; mindenki a maga idejében mozdul
+const VENDEG := [[26, false, 0.0, [[0, 2.6], [1, 0.9], [0, 1.4], [2, 0.7]]], [74, true, 1.7, [[0, 3.8], [1, 1.5], [0, 2.2], [2, 1.1]]], [118, false, 0.6, [[0, 1.9], [1, 0.5], [2, 0.8], [1, 0.4]]], [166, true, 3.1, [[0, 6.5], [1, 2.1], [0, 4.2], [2, 1.2]]], [314, false, 2.2, [[0, 4.4], [1, 0.5], [0, 5.1], [2, 1.6]]]]
+func _vendegek() -> void:
+	var o := Node2D.new()
+	var kep: Texture2D = load("res://art/kantin/vendegek.png")
+	var asztal: Texture2D = load("res://art/kantin/kantin_uj.png")
+	var ido := [0.0]
+	var volt := []
+	var allas := func(v: Array) -> int:
+		var ossz := 0.0
+		for p in v[3]:
+			ossz += p[1]
+		var t: float = fmod(ido[0] + v[2], ossz)
+		for p in v[3]:
+			if t < p[1]:
+				return p[0]
+			t -= p[1]
+		return 0
+	o.draw.connect(func():
+		for i in VENDEG.size():
+			var v: Array = VENDEG[i]
+			o.draw_set_transform(Vector2(v[0], 145), 0.0, Vector2(-1 if v[1] else 1, 1))
+			o.draw_texture_rect_region(kep, Rect2(-32, 0, 64, 64), Rect2(allas.call(v) * 64, i * 64, 64, 64))
+		o.draw_set_transform(Vector2.ZERO)
+		for x in [33, 125, 321]:      # az asztallap és a tányérok előttük
+			var sz := 29 if x == 321 else 33
+			o.draw_texture_rect_region(asztal, Rect2(x, 181, sz, 3), Rect2(x, 181, sz, 3)))
+	add_child(o)
+	var ora := Timer.new()
+	ora.wait_time = 0.1
+	ora.autostart = true
+	ora.timeout.connect(func():
+		ido[0] += 0.1
+		var most := VENDEG.map(allas)
+		if most != volt:
+			volt.assign(most)
+			o.queue_redraw())
+	o.add_child(ora)
 
 # az ablakosztás és a lámpák az eső előtt
 func _osztas() -> void:

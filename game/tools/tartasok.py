@@ -21,7 +21,7 @@ class Alak:
         im = Image.open(re.search(r'path="res://([^"]+png)"', t)[1]).convert('RGBA').crop((r[0], r[1], r[0] + r[2], r[1] + r[3]))
         bb = im.getbbox(); s.mag = bb[3] - bb[1]; s.gy = r[2] == 48; cx = r[2] // 2; talp = bb[3] - 1
         s.k = s.mag / 56.0
-        f = s.fejh = 11 if s.gy else 13      # a fej magassága a nyakkal
+        f = s.fejh = 10 if s.gy else 12      # a fej magassága a nyakkal
         s.fej = Image.new('RGBA', im.size); s.fej.paste(im.crop((0, 0, r[2], bb[1] + f)), (0, 0))
         if haj:      # a vállra omló haj is a fejhez tartozik
             sz = Counter(im.getpixel((x, y)) for y in range(bb[1], bb[1] + f) for x in range(bb[0], cx) if im.getpixel((x, y))[3])
