@@ -2,6 +2,14 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – Minden figura az új formavilágban
+
+- **Mit:** A jóváhagyott próbalap módján újrarajzolva mind a 115 figuralap (álló, járó, ülő, guggoló, a kétszeres nagyítás és a mellékszereplők mozdulatai). Az árnyék színt vált (zöldből kékeszöld, pirosból bordó, kékből ultramarin), a közelebbi kar világosabb a törzsnél, a ruha nagyobb nyugodt folt. A kabátos felnőtt Bluemnek gallérja, zsebe, szegélye van; a galléros-árnyékos vonalak a csípőre tett kéznél egyszerűbbek lettek. A hajszínek életkoronként maradtak. A kis figuráknak továbbra sincs arca. A démonárnyékok változatlanok.
+- **Miért:** Virág: „Mehet az összes figura”, „gpt formavilágát viszont pls kövesd”.
+- **Közben javítva:** a gyerek Bluem két ülő lapja (`bluem_nyar_ul`, `bluem_polo_ul`) felnőtt székhez való lábszárat kapott, most gyerekarányú (Virág vette észre; jelenleg egyik jelenet sem használja őket). A boltban vett sárga kabát (`ruha.gd`) az új zöldeket festi át. A böngészős csomagból kimaradnak a háttérképek használaton kívüli munkafájljai (`export_presets.cfg`), mert a csomag átlépte a feltöltési határt.
+- **Nyom:** `tools/figurak.js` (`KEZI`, `HAJ`, `sorra`), `scripts/ruha.gd`, `export_presets.cfg`; a próbafájl (`tools/figurak_proba.js`) beolvadt és kikerült.
+- **Ellenőrzés:** régi–új összevető lap minden alakról; lapgyártó: nincs hiba, talpcsúszás 0; 115 szkript betölt; 14 jelenet képen; ház, hazatérés, lakás robotpróbája elakadás nélkül; böngészőben kantin, lakás, ház, óvoda hibátlanul indul.
+
 ## 2026-12-29 – Figurapróba: színes árnyékok, teltebb formák
 
 - **Mit:** próbalap négy alakról a mostaniak mellett, és ugyanez a játék három jelenetében. A játék figurái nem változtak.

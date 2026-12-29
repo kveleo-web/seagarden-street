@@ -4,7 +4,7 @@ class_name Ruha
 
 const SOR := ["kabat", "csizma", "parfum"]      # ebben a sorrendben kínálja a telefon
 const AR := {"kabat": "34 900", "csizma": "42 900", "parfum": "74 900"}
-const KABAT := [["33382a", "6a3f1e"], ["474e3a", "a2682a"], ["5e664c", "cc9034"], ["78805e", "e9b858"]]
+const KABAT := [["28403e", "6a3230"], ["3e5a48", "9a5c2a"], ["66754c", "c48a34"], ["8a9458", "e9b858"], ["4a6248", "aa6c2c"], ["7a8652", "d69e42"]]      # a figura mostani zöldjei (tools/figurak.js)
 const CSIZMA := [["16121a", "5c1624"], ["26222e", "962838"], ["38333f", "c8404c"]]
 static var _kesz := {}
 
@@ -54,7 +54,7 @@ static func _szam(s: String) -> int:
 static func rajz(r: Rajz, mi: String, x: float, y: float) -> void:
 	match mi:
 		"kabat", "zold":
-			var c: Array = ["6a3f1e", "a2682a", "cc9034", "e9b858"] if mi == "kabat" else ["33382a", "474e3a", "5e664c", "78805e"]
+			var c: Array = ["6a3f1e", "a2682a", "cc9034", "e9b858"] if mi == "kabat" else ["28403e", "3e5a48", "66754c", "8a9458"]
 			r.p(x, y, 1, 4, Color("8a92a8"))
 			for i in 5:
 				r.p(x - 2 - i * 2, y + 4 + i, 5 + i * 4, 1, Color("6e4a30"))

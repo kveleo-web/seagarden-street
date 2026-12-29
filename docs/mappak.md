@@ -114,4 +114,4 @@
 - `game/tools/reszletek.py` rárajzolt részletek a kész hátterekre; `game/tools/csaladi.py` a családi fotók
 - `game/tools/tetlen_robot.gd` hozzá sem nyúlva végigvárja a jelenetet
 - `game/tools/portre.py`, `portre_hatter.py`, `portre_lap.py`: közeli portrék a poszterfiú nyelvén, a hátterük és a próbalap (`docs/kepek/portreproba.png`). A játék még nem használja.
-- `game/tools/figurak_proba.js`: a figurarajzoló próbaváltozata (színes árnyékok, GPT-féle formák) négy alakkal: a mai Bluem, a kis Bluem, Terrence, nagyi. Próbalapok: `docs/kepek/figuraproba.png`, `figuraproba_jelenet.png`. A játék még nem használja.
+- `docs/kepek/figurak_uj.png`: áttekintő lap a figurákról az új formavilágban (`game/tools/figurak.js`, 2026-12-29). A próbalapok, amelyekből lett: `docs/kepek/figuraproba.png`, `docs/kepek/figuraproba_jelenet.png`.
