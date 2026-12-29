@@ -82,8 +82,8 @@ if __name__ == '__main__':
             if g * 16 > BAYER[j % 4][i % 4] + .6: q[i, j + 2 * HH] = H('e0405e') + (int(40 + 90 * g),)
     im.crop((0, 0, int(w) + P, HH * 3)).save('art/cim/ceger.png'); print(int(w) + P, hely)
     # az első hétfő a világos kijelző előtt jelenik meg (Virág, 2026-12-29): sötét sávon áll
-    for nev, s in {'elso_hu': 'random hétfő.  > egy <', 'elso_en': 'a Monday.  > one <'}.items():
-        l, w = rajz(s, 1, E2, 6, 20, 2, 9); im = Image.new('RGBA', (int(w) + 16, 36), (18, 15, 28, 236)); q = im.load()
+    for nev, s in {'elso_hu': 'random hétfő. > egy <', 'elso_en': 'a Monday. > one <'}.items():
+        l, w = rajz(s, 1, E2, 6, 20, 2, 9); im = Image.new('RGBA', (int(w) + 12, 36), (18, 15, 28, 236)); q = im.load()
         for _, _, a in l:
             for i, j in a: q[i, j] = H('efe6d0') + (255,)
         im.save(f'art/cim/{nev}.png')
