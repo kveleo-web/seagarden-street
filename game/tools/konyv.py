@@ -24,7 +24,8 @@ def lapok(bal, jobb, fej, mag):
         x, w = r.randrange(24, 700), r.randrange(10, 40); y = r.choice((20, 446)); t(x, y, w, r.randrange(1, 4), 'd8c89c')
     for _ in range(9): t(r.choice((r.randrange(40, 340), r.randrange(440, 740))), r.randrange(330, 440), 2, 1, 'cdb988')
     e = lambda x, y, q, c: d.ellipse((x - q, y - q, x + q, y + q), fill=H(c) + (255,)); pg = lambda L, c: d.polygon(L, fill=H(c) + (255,))
-    for x in (60, 436): t(x, 56, 304, 1, T)      # élőfej alatti vonal
+    if mag < 7:
+        for x in (60, 436): t(x, 56, 304, 1, T)      # élőfej alatti vonal
     X, Y = 128, 100      # az ábra a szöveghasábban, 236x236-os négyzeten
     if bal == 1:
         e(X + 118, Y + 118, 118, V); e(X + 118, Y + 118, 112, P); e(X + 82, Y + 86, 28, K); e(X + 150, Y + 74, 18, S); e(X + 158, Y + 150, 37, T); e(X + 88, Y + 160, 11, V); t(X + 195, Y + 148, 41, 4, T)
@@ -61,3 +62,4 @@ def lapok(bal, jobb, fej, mag):
     return ferden(im)
 if __name__ == '__main__':
     for i, (n, b, j, f) in enumerate((('1a', 1, 0, ''), ('1b', 0, 0, '3'), ('2a', 2, 0, ''), ('2b', 0, 0, '6'), ('3a', 3, 0, ''), ('3b', 0, 0, '10'))): lapok(b, j, f, i + 1).save(f'art/kozben/konyv_{n}.png', optimize=True)
+    for i in range(3): lapok(0, 0, '', 7 + i).save(f'art/kozben/konyv_ures{i + 1}.png', optimize=True)      # üres lapok a végén: ide ír Bluem
