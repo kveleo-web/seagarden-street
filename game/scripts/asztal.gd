@@ -360,7 +360,7 @@ func _felmeres() -> void:
 
 # Egy kolléga nagy dologként mutatja be az appját. Bluem egy délelőtt alatt megcsinálja ugyanazt, egymás mellé teszi a kettőt, és bezárja
 # (Virág, 2026-12-29: ilyet bárki csinálhat, Bluem is). Az idő múlását maga az app mutatja: mindkét ablak azt írja, hány perc van még ötig.
-var _kesz := 0.0       # hány darab van meg Bluem ablakából (0–5)
+var _kesz := -1.0      # hány darab van meg Bluem ablakából (0–5); -1: nincs nyitva
 var _hatra := 493.0
 var _hiba := false
 var _siet := false     # gombnyomásra jön a következő darab
@@ -382,7 +382,9 @@ func _ketapp() -> void:
 	bemenet = func(e: InputEvent):
 		if e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
 			_siet = true
-	await var_(2.0)
+	await var_(2.6)      # először csak a kollégáé van nyitva
+	_kesz = 0.0
+	Beall.hang("kattan", -16.0, 1.1)
 	for i in 5:
 		await _kopog(1.7)
 		_kesz = i + 1.0
