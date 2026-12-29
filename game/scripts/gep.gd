@@ -434,3 +434,15 @@ func _sugo_rajz() -> void:
 	var s := _sugo_szoveg.split("    ", false)
 	for i in s.size():
 		Iras.sugosor(_sugo, s[i], 472, 255 - (s.size() - 1 - i) * 15, _sugo_a)
+
+# Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): a jelenet magától lép tovább.
+func magatol() -> bool:
+	if bemenet.is_valid():
+		return false
+	if _ki == -1.0:
+		if _bent >= 0:
+			_kiad()
+		else:
+			_sel = 7
+			_dug()
+	return true

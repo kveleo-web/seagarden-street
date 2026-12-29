@@ -108,6 +108,7 @@ func _menet() -> void:
 	await _hazafele()
 	vege.emit(null)
 
+var _atadja := false
 func _palya() -> void:
 	_halalok = 0
 	_j.irany = 0.0
@@ -118,8 +119,16 @@ func _palya() -> void:
 	var figy := func(): allapot.kesz = true
 	_j.kesz.connect(figy, CONNECT_ONE_SHOT)
 	var var_ta := 0.0
+	_atadja = false
 	while not allapot.kesz:
 		await get_tree().process_frame
+		if _atadja:
+			_atadja = false
+			_j.iranyit = false
+			_j.irany = 0.0
+			await _tw_j(1.0)
+			_j.kesz.disconnect(figy)
+			break
 		if _halalok > 0 or _ossz > 0:
 			sugo("") if _sugo_kulcs != "" and _j.x > 30.0 else null
 		if _add:
@@ -417,3 +426,10 @@ func _futo(r: Rajz, dt: float) -> void:
 	KisJatek.alak(r, _fut_x / 2.0, _fut_y / 2.0 - 6.0, 1.0, 0.0 if _fut_all else _tav / 6.0 + 0.01, not lent and not _fut_all, c)
 	if _fut_all:
 		r.p(floorf(_fut_x / 2.0) * 2.0 + 6.0, floorf(_fut_y / 2.0) * 2.0 - (12.0 if int(r.t * 4.0) % 2 else 10.0), 2, 4, c)
+
+# Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): a jelenet magától lép tovább.
+func magatol() -> bool:
+	if _j.iranyit and _valasz.is_empty():      # visszaadja a gépet
+		_atadja = true
+		return true
+	return false

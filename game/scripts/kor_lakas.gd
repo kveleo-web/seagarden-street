@@ -289,3 +289,9 @@ func _tel_rajz(r: Rajz) -> void:
 	if _tel_lent != Vector2.ZERO:      # kijelzővel lefelé
 		r.p(_tel_lent.x, _tel_lent.y - 2, 9, 2, Color("16121a"))
 		r.p(_tel_lent.x, _tel_lent.y - 2, 9, 1, Color("38333f"))
+
+# Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): a jelenet magától lép tovább.
+func _magacel() -> Dictionary:
+	if not reggel:
+		return super._magacel()
+	return _keres_hely("_maszik") if _szint > 0 else _keres_hely("_indul" if _valasztott else "_szekreny")

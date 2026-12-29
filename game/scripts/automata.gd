@@ -106,3 +106,9 @@ func _draw() -> void:
 			draw_rect(Rect2(222, 224, 34, 18), Color("d89a3e")); draw_rect(Rect2(222, 224, 34, 3), Color("f6c878")); draw_rect(Rect2(230, 230, 18, 6), Color("f8f5ea"))
 	draw_rect(Rect2(152, 208, 176, 12), Color(0.5, 0.55, 0.7, 0.16))
 	Iras.sugosor(self, Beall.sugo("sug_szam"), 472, 255, 1.0)
+
+# Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): otthagyja.
+func magatol() -> bool:
+	if _esik < 0.0:
+		kesz.emit()
+	return true

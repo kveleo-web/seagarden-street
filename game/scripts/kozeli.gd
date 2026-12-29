@@ -649,3 +649,13 @@ func _kifesto_rajz() -> void:
 	Kocka.sokszog(self, PackedVector2Array([v + Vector2(10, 5), v + Vector2(17, 10), v + Vector2(13, 14), v + Vector2(7, 9)]), Color("b2b2bc"))
 	Kocka.sokszog(self, PackedVector2Array([v + Vector2(17, 10), v + Vector2(62, 47), v + Vector2(59, 50), v + Vector2(13, 14)]), Color("c23446"))
 var _ecset := Vector2(300, 200)
+
+# Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): a jelenet magától lép tovább.
+func magatol() -> bool:
+	if _a < 0.9 or _rag:
+		return true
+	if mod == "valaszt":
+		_ok()
+	else:
+		_vege()
+	return true

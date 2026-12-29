@@ -96,10 +96,27 @@ func _ready() -> void:
 
 # Útmutató (Virág, 2026-12-27: „túl szájbarágós”): egy sor egyszer jelenik meg, aztán csak annak, aki elakadt.
 var tetlen := 0.0      # mióta nem nyomott semmit
+# Ha senki nem nyúl hozzá, a játék továbbviszi (Virág, 2026-12-29: „max. 35 mp idle után vidd tovább”). Az első után sűrűbben lép.
+const MAGATOL := 35.0
+var var_all := false      # felépült-e a homokvár apu nélkül
+func _magatol() -> void:
+	if tetlen < MAGATOL or get_tree().paused or not is_instance_valid(_lev_j) or not _lev_j.is_inside_tree() or not _lev_j.is_visible_in_tree():
+		return
+	tetlen = MAGATOL - 7.0
+	if _lev_j.magatol():
+		return
+	for le in [true, false]:
+		var e := InputEventAction.new()
+		e.action = "ok"
+		e.pressed = le
+		e.set_meta("magatol", true)
+		Input.parse_input_event(e)
 var sugott := {}       # melyik sort látta már
 var cimkek := 0        # hány feliratos dolgot csinált meg; kettő után már tudja
 
 func _input(e: InputEvent) -> void:
+	if e.has_meta("magatol"):
+		return
 	if e.is_pressed() and not e.is_echo() or (e is InputEventJoypadMotion and abs(e.axis_value) > 0.5):
 		tetlen = 0.0
 	if e is InputEventJoypadButton or (e is InputEventJoypadMotion and abs(e.axis_value) > 0.5):
@@ -132,6 +149,7 @@ func _tompit() -> void:
 
 func _process(_dt: float) -> void:
 	tetlen += _dt
+	_magatol()
 	_levego_fut(0.0 if get_tree().paused else _dt)
 	if AudioServer.bus_count > 2:
 		_tompit()
@@ -218,7 +236,8 @@ func _betolt() -> void:
 
 # Hol tart a játék, és mit döntött eddig: minden jelenet elején elmenti, a címképről folytatható.
 const ALLAS := "user://allas.cfg"
-var DONTES := {"rajz": PackedByteArray(), "rajza": 0, "krampi": false, "kiallt": false, "kathe": false, "levele": 0, "noveny": false, "greti": false, "robogo": false, "elrakta": 0, "felallt": false, "patko": false, "nyelt": 0, "otthon": "", "itelet": false, "jart": {}, "kati": 0, "illat": 0, "allat": true, "vett": [], "szavak": {}, "koszont": false, "homok": 0, "zsolti": false, "kor": {}}
+var DONTES := {	"var_all": false,
+"rajz": PackedByteArray(), "rajza": 0, "krampi": false, "kiallt": false, "kathe": false, "levele": 0, "noveny": false, "greti": false, "robogo": false, "elrakta": 0, "felallt": false, "patko": false, "nyelt": 0, "otthon": "", "itelet": false, "jart": {}, "kati": 0, "illat": 0, "allat": true, "vett": [], "szavak": {}, "koszont": false, "homok": 0, "zsolti": false, "kor": {}}
 func uj_jatek() -> void:
 	for k in DONTES:
 		var v = DONTES[k]
@@ -327,6 +346,13 @@ var _lev_cel := Vector2.ZERO
 var _lev_t := 0.0
 var _lev_j: Node2D
 func levegoje(j: Node2D, nev: String) -> void:
+	if is_instance_valid(_lev_j) and _lev_j != j and _lev_j.is_inside_tree() and not _lev_j.is_queued_for_deletion():      # beágyazott jelenet: utána a külső visszakapja a magáét
+		var regi := _lev_j
+		var cel := _lev_cel
+		j.tree_exiting.connect(func():
+			if is_instance_valid(regi) and _lev_j == j:
+				_lev_j = regi
+				_lev_cel = cel, CONNECT_ONE_SHOT)
 	var q: Array = LEVEGO.get(nev, [0.0, 0.0])
 	_lev_cel = Vector2(q[0], q[1])
 	_lev_j = j

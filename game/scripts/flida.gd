@@ -53,6 +53,10 @@ func _ready() -> void:
 	var va := figura("flida_nola", 401, TALP - 2)
 	var vb := figura("flida_ur", 470, TALP + 1, true)
 	var vc := figura("flida_voros", 429, TALP - 2, true)
+	Cselekves.ad(self, _pultos, "flida_penz_huz")
+	Cselekves.ad(self, va, "flida_nola_valogat")
+	Cselekves.ad(self, vb, "flida_ur_olvas")
+	Cselekves.ad(self, vc, "flida_voros_szagol")
 	anyu = figura("anyu", 92, TALP)
 	bluem = figura("bluem", 66, TALP)
 	bluem.z_index = 2

@@ -134,3 +134,9 @@ func _draw() -> void:
 		draw_texture_rect_region(_kepek, Rect2(p, Vector2(-40 if s.m > 3 else 40, 34)), Rect2((s.m % 4) * 40, 0, 40, 34))
 	draw_texture(_villa_kep, _villa.round() - Vector2(20, -3), Color(0.12, 0.06, 0.12, 0.32))
 	draw_texture(_villa_kep, _villa.round() - Vector2(14, 6))
+
+# Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): a jelenet magától lép tovább.
+func magatol() -> bool:
+	if not _kesz:
+		_zar()
+	return true

@@ -28,6 +28,8 @@ func _ready() -> void:
 		hely(330, 480, _megtorpan, true, true)
 	hely(340, 470, _bejarat, false, false, Vector2(405, 84))
 	hely(690, 720, func(): await _el(), true, true)
+	Cselekves.allat(self, "zsiraf", 512, KINT - 4.0, true, 5).modulate = _feny(512.0)      # a kirakatot nézi, fölülről
+	Cselekves.allat(self, "galamb", 636, KINT - 2.0, true, 5).modulate = _feny(636.0)
 	Mutatvany.plaza(self)
 	_jarokelok()
 	_indul()

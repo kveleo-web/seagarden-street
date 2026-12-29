@@ -41,7 +41,7 @@ func _fut() -> void:
 	targy(330, 450, _felnez, Rect2(372, 0, 44, 190), Vector2(392, 84))
 	diszlet(214, 250, func(): Mutatvany.szor(self, 3, 26, Rect2(206, 140, 56, 20), Vector2(-6, 6), Vector2(4, 14), 60.0, 2.4, [Color("e4ecf4"), Color("c4cee2")], 238.0), Rect2(200, 124, 66, 80), Vector2(232, 150))
 	diszlet(140, 186, _csengo, Rect2(143, 174, 44, 30), Vector2(174, 178))
-	targy(270, 340, _bodes, Rect2(274, 146, 72, 56), Vector2(312, 158), true)
+	targy(270, 340, _bodes, Rect2(294, 156, 50, 44), Vector2(312, 158), true)
 	diszlet(430, 486, func(): Mutatvany.szor(self, 3, 14, Rect2(438, 180, 24, 6), Vector2(-4, 4), Vector2(2, 8), 60.0, 1.6, [Color("e4ecf4"), Color("c4cee2")], 203.0); _hoveg = true, Rect2(434, 176, 48, 28), Vector2(450, 184), true)
 	hely(584, 640, _metro, true, true, Vector2(612, 160))
 	helyek[-1].fo = true

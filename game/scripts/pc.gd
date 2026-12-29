@@ -861,7 +861,7 @@ func _process(dt: float) -> void:
 			if volt and _kivel == i + 1:
 				_opcbe = 0.0
 	var nyom := _vonal == "tarcsaz" and _ejjel and (Input.is_action_pressed("ok") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)) and _tarcsa > 0.25
-	_parna = move_toward(_parna, 1.0 if nyom else 0.0, dt * 6.0)
+	_parna = move_toward(_parna, 1.0 if nyom or (_ejjel and Beall.tetlen > Beall.MAGATOL - 8.0) else 0.0, dt * 6.0)
 	if _vonal == "tarcsaz" and not _telefon:
 		_modem.volume_db = lerpf(-11.0, -29.0, _parna)
 		_modem.pitch_scale = 1.0
@@ -1550,3 +1550,25 @@ func _szoba_rajz(v: Node2D) -> void:
 		Szocetli.rajzol(v, q, t, _opcbe, Color("fffaf0") if i == _opcsel else Color("ece5d3"))
 		if i == _opcsel:
 			v.draw_rect(Rect2(q.position - Vector2(5, 0), Vector2(3, 13)), Color(Color("e08a2a"), _opcbe))
+
+# Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): a jelenet magától lép tovább.
+func magatol() -> bool:
+	if not _szoba.is_empty() or _boritek >= 0.0 or _cdszam > 0:
+		return false
+	if _ablak == "kep" or _fedo.color.a > 0.3 or _foglalt:
+		return true
+	if _vonal != "el":
+		if _telefon and not _ejjel:
+			_alkudozik()
+		elif _vonal != "tarcsaz":
+			_parna = 1.0
+			_tarcsaz()
+	elif _kesz_kep == null and not _szamol:      # elindítja a számolást
+		_szamol = true
+	elif not _opc.is_empty():
+		_ablak = "uzenet"
+		_kivel_ir(0)
+		_dontott.emit(_opcsel)
+	elif _alhat:
+		_nyit(5)
+	return true

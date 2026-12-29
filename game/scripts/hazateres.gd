@@ -368,6 +368,8 @@ func _kimondja() -> void:
 	var n := 0
 	while true:
 		var m: Array = await Mondat.fut(self, _ulo, [["ht_e1", ["ht_e1a", "ht_e1b"]], ["ht_e2", ["ht_e2a", "ht_e2b"]]], 26.0)
+		if (m.size() < 2 or Beall.tetlen > Beall.MAGATOL - 8.0) and n >= 2:      # nem jön ki belőle; apu hangosítja vissza a tévét
+			break
 		if m.size() == 2 and m[1] == "ht_e2b":
 			await _mondta(m)
 			break
@@ -840,3 +842,17 @@ func _papirlap(r: Rajz, p: Vector2) -> void:
 	r.p(p.x, p.y, 5, 5, Color("ecdfc0"))
 	for i in 2:
 		r.p(p.x + 1, p.y + 1 + i * 2, 3, 1, Color("8c8494"))
+
+# Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): a jelenet magától lép tovább.
+func magatol() -> bool:
+	if _kinn:
+		_bem = "be"
+		return true
+	if not _szabad or _ul or _fog or _beszel or _celpontja >= 0.0:
+		return false
+	for d in _dolgok:
+		if d.get("mit", "") == ("kapu" if _volt.get("kesz", false) else "ul"):
+			_celdolog = d
+			_celpontja = d.s
+			return true
+	return false

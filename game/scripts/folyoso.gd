@@ -254,3 +254,11 @@ func _dal() -> void:
 
 func _ajtozar() -> void:
 	Beall.hang("csippan", -14.0, 0.6)
+
+# Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): Bluem végigmegy a folyosón.
+func magatol() -> bool:
+	if jatekos == null or _foglalt:
+		return super.magatol()
+	_celhely = {}
+	_cel = 536.0
+	return true

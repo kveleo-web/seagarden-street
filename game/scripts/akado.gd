@@ -30,6 +30,9 @@ static func fut(jel: Jelenet, bl: Node2D, elejek: Array, vegek: Array, opt := {}
 	m.bluem = bl
 	m.hossz = opt.get("hossz", 16.0)
 	m.rag = opt.get("rag", 1.0)
+	if Beall.var_all:      # akinek egyszer egyedül is sikerült (homokvár), az nyugodtabban keresi a szavakat
+		m.hossz *= 1.4
+		m.rag *= 0.55
 	m.kozbe = opt.get("kozbe", []).duplicate()
 	for q in 2:
 		for k in [elejek, vegek][q]:

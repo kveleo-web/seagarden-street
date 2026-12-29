@@ -1323,3 +1323,35 @@ func _sziget_rajz(r: Rajz) -> void:
 			r.p(p.x, p.y, 2, 2, Color(1.0, 0.86, 0.5, 0.9 * u))
 			r.p(p.x - 1, p.y, 4, 2, Color(1.0, 0.75, 0.4, 0.28 * u))
 			r.p(p.x, p.y - 1, 2, 4, Color(1.0, 0.75, 0.4, 0.28 * u))
+
+# Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): a jelenet magától lép tovább.
+func magatol() -> bool:
+	if jatekos == null or _foglalt:
+		return false
+	if _cel >= 0.0:
+		return true
+	if _lepcso >= 0:
+		_cel = LAB[_lepcso * 2 + (0 if _lepcso == 0 else 1)].x
+		return true
+	var h := _magacel()
+	if h.is_empty():
+		return false
+	if bluem.position.x >= h.x0 and bluem.position.x <= h.x1:
+		_hely(h)
+	else:
+		_celhely = h
+		_cel = (h.x0 + h.x1) / 2.0
+	return true
+
+# este: föl a hálóba, az ágyon álló dobozt kibontja, lefekszik
+func _magacel() -> Dictionary:
+	if _szint == 2:
+		return _keres_hely("_lefekszik") if _dob.is_empty() or _dob[0].nyit else helyek[0]
+	return _keres_hely("_maszik", _szint == 0)
+
+func _keres_hely(nev: String, utolso := false) -> Dictionary:
+	var jo := {}
+	for h in helyek:
+		if h.fn.get_method() == nev and (jo.is_empty() or utolso):
+			jo = h
+	return jo

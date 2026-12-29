@@ -831,6 +831,35 @@ func _unhandled_input(e: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			_hely(h)
 
+# Ha a játékos sokáig nem nyúl hozzá: Bluem magától odamegy a következő dologhoz, végül a kijárathoz. Igaz, ha volt mit csinálnia.
+func magatol() -> bool:
+	for sz in [self, ui]:
+		for c in sz.get_children():
+			if c is not Jelenet and c.has_method("magatol") and not c.is_queued_for_deletion():
+				return c.magatol()
+	if jatekos == null or _foglalt:
+		return false
+	if _cel >= 0.0:
+		return true
+	var jo := {}
+	var pont := 1e9
+	for h in helyek:
+		if h.has("rejtett") or h.volt:
+			continue
+		var x: float = clampf((h.x0 + h.x1) / 2.0, _xmin, _xmax)
+		var q := absf(x - jatekos.position.x) + (4000.0 if h.apro and not h.fo else 2000.0 if h.erint else 0.0)
+		if q < pont:
+			pont = q
+			jo = h
+	if jo.is_empty():
+		return false
+	if jatekos.position.x >= jo.x0 and jatekos.position.x <= jo.x1:
+		_hely(jo)
+		return true
+	_celhely = {} if jo.erint else jo
+	_cel = clampf((jo.x0 + jo.x1) / 2.0, _xmin, _xmax)
+	return true
+
 var _celhely := {}
 var _nyomva := -1.0
 var _nyomott := 0.0

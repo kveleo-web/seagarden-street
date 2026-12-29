@@ -55,6 +55,7 @@ func _ready() -> void:
 	_kollega.set_meta("mag", 46)
 	add_child(_kollega)
 	_fulke = figura("kollega_de", 767, 206, true)
+	Cselekves.ad(self, _fulke, "kollega_de_kave")
 	_fulke.z_index = -8
 	_fulke.modulate = Color(0.62, 0.72, 0.84)
 	fenyforras([[Vector2(310, 40), 260.0, Color(1.0, 0.84, 0.62, 0.7)], [Vector2(690, 40), 260.0, Color(1.0, 0.84, 0.62, 0.7)]])

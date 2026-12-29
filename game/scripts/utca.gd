@@ -38,6 +38,9 @@ func _ready() -> void:
 	Rajz.uj(self, 6, _eso)
 	for i in 70:
 		_csepp.append([randf() * 500.0, randf() * 270.0, randf_range(170, 260), randf()])
+	# csöves krokodil a kiadó üzlet előtt, kéregető galamb a lángosnál, sznob zsiráf a presszónál (Virág, 2026-12-29); senki nem nézi meg őket
+	for q in [["krokodil", 591, 186, false], ["galamb", 1330, 188, true], ["zsiraf", 1764, 187, false]]:
+		Cselekves.allat(self, q[0], q[1], q[2], q[3], -4).modulate = Color(0.72, 0.7, 0.86)
 	fuleles(bluem)
 	_varos = Beall.hurok(self, "varos")
 	_tompa = Beall.hurok(self, "varos_t")
@@ -431,3 +434,14 @@ func _megy_el(f: AnimatedSprite2D, e: float, v: float) -> void:
 		await get_tree().process_frame
 	if is_instance_valid(f):
 		f.queue_free()
+
+# Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): a jelenet magától lép tovább.
+func magatol() -> bool:
+	if _valaszt >= 0 or jatekos == null or _foglalt:
+		return false
+	if not helyek.is_empty() and helyek[0].x0 >= 1650.0:
+		if bluem.position.x >= helyek[0].x0:
+			_hely(helyek[0])
+			return true
+	_cel = 1764.0
+	return true

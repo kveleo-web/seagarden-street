@@ -3,8 +3,9 @@ extends Node2D
 # A halasbódé után: apu elment, a kis lapát meg a vödör ott maradt. Bluem egyedül próbál várat építeni (Virág, 2026-12-25:
 # „kellene valami, amiből kijön, hogy egyedül mennyire nem vagyok talpraesett”).
 # A homok tényleg homok: oszlopokból áll, és ami meredek, leomlik. Szárazon rögtön; vizesen egy kicsit megáll, aztán az is.
-# Virág, 2026-12-28: „lehessen sikeresen felépíteni apa nélkül, nagy nehezen”. A vizes, teli vödör első tornya még leomlik, de átáztatja
-# a helyét; ugyanoda a második már megáll (aki előbb vizet önt oda, annak rögtön). Két torony után jön a fal, a kapu és a zászló. Semmi nem mondja ki.
+# Virág, 2026-12-28: „lehessen sikeresen felépíteni apa nélkül, nagy nehezen”; 2026-12-29: „legyen nehezebb megtalálni, hogy hogyan kell”.
+# Amit a homok tud: szárazon szétfolyik; vizesen, telve megáll egy kicsit, de a száraz talajról alulról kipereg; csak előre meglocsolt helyen
+# marad meg. Ha kétszer kap vizet, sár. Mindkét toronynak kell a saját vizes helye. A játék nem jelzi a jó lépést, csak a homok mutatja.
 
 signal vege
 const FOLD := 226.0
@@ -25,6 +26,8 @@ var _hol := 2
 var _valaszt := false
 var _tele := 0                 # hány lapátnyi homok van a vödörben (0–2)
 var _vizes := false
+var _sar := false              # túl sok vizet kapott
+var _feladta := false
 var _viz := 0.0                # víz a vödörben
 var _vodor := Vector2(60, 118)
 var _fejjel := false
@@ -71,13 +74,15 @@ func _ready() -> void:
 	_jatek()
 
 func _jatek() -> void:
-	while _all_mar < 2 and _tett < 24:
+	while _all_mar < 2 and _tett < 40 and not _feladta:
 		jel.sugo("sug_homok" if _tett < 5 else "")
 		_valaszt = true
 		var i: int = await _valasztott
 		jel.sugo("")
+		if i < 0:
+			break
 		_tett += 1
-		create_tween().tween_property(self, "_este", minf(1.0, _tett / 20.0), 1.5)
+		create_tween().tween_property(self, "_este", minf(1.0, _tett / 30.0), 1.5)
 		match i:
 			0: await _lapatol()
 			1: await _vodorrel()
@@ -87,10 +92,14 @@ func _jatek() -> void:
 			await _teso()
 	if _all_mar >= 2:
 		await _kesz_var()
+		Beall.var_all = true      # ez megmarad: később több ideje van a mondataira, és a zászló ott áll a szobájában
+		await jel.var_(1.4)
+		await jel.mond(null, "i_h3v", {"hol": Vector2(400, 88), "auto": 2.2})
+		await jel.var_(1.6)
 	else:
 		await _teso()
-	await jel.var_(1.2)
-	await jel.mond(null, "i_h3", {"hol": Vector2(400, 88), "auto": 2.2})
+		await jel.var_(1.2)
+		await jel.mond(null, "i_h3", {"hol": Vector2(400, 88), "auto": 2.2})
 	_letette = true
 	create_tween().tween_property(self, "_este", 1.35, 2.4)
 	await jel.var_(2.6)
@@ -172,7 +181,8 @@ func _merit() -> void:
 	_szor(Vector2(232, 72), 22, 20.0, true)
 	await jel.var_(0.4)
 	_viz = 1.0
-	if _tele > 0:      # a benne lévő homok egyben elsötétül
+	if _tele > 0:      # a benne lévő homok egyben elsötétül; másodszorra már sár
+		_sar = _vizes
 		_vizes = true
 	var tw := create_tween()
 	tw.tween_property(self, "_vodor", Vector2(60, 118), 1.4).set_trans(Tween.TRANS_SINE)
@@ -205,14 +215,14 @@ func _vodorrel() -> void:
 			await _merit()
 		return
 	var cx: float = TORONY[_all_mar]
-	var megall: bool = _vizes and _tele >= 2 and _alap[_all_mar]
+	var megall: bool = _vizes and not _sar and _tele >= 2 and _alap[_all_mar]
 	await _mozdit("_vodor", Vector2(cx - 35, 96), 0.7)
 	_fejjel = true
 	Beall.hang("vodor", -6.0)
 	await _mozdit("_vodor", Vector2(cx - 35, FOLD - minf(_magas(cx), 16.0) - 82), 0.25)
 	await jel.var_(0.5)
 	# a torony: alul szélesebb, mert a vödör fejjel lefelé van
-	var m := 58.0 if _tele >= 2 else 32.0
+	var m := 22.0 if _sar else 58.0 if _tele >= 2 else 32.0
 	var alap := minf(_magas(cx), 16.0)
 	for i in SZEL:
 		var d := absf(i + BAL - cx)
@@ -222,8 +232,9 @@ func _vodorrel() -> void:
 			_cx[i] = cx
 			_szilard[i] = 1 if megall else 0
 			_nedves[i] = 1.0 if _vizes else 0.0
-	var jo := _vizes and _tele >= 2
-	_all = 2.6 if jo else 0.7
+	var jo := _vizes and not _sar and _tele >= 2
+	_all = 2.6 if jo else 0.3 if _sar else 0.7
+	_sar = false
 	_omlik = 0.0
 	_omlas_x = cx + (24.0 if _tornyok % 2 == 0 else -24.0)
 	_tele = 0
@@ -232,18 +243,16 @@ func _vodorrel() -> void:
 	_fejjel = false
 	create_tween().tween_property(self, "_vodor", Vector2(60, 118), 0.8).set_trans(Tween.TRANS_SINE)
 	while _all > 0.0:
+		if jo and not megall and _all < 1.8 and randf() < 0.35:      # alul, a száraz homokon kezd kiperegni
+			_szor(Vector2(cx + (24.0 if randf() < 0.5 else -24.0), FOLD - 5), 1, 4.0)
 		await get_tree().process_frame
 	if megall:      # pereg egy kicsit, aztán mégis marad
 		_omlik = 9999.0
 		_szor(Vector2(cx, FOLD - m - 8), 7, 16.0)
 		Beall.hang("eso", -16.0, 1.5)
 		_all_mar += 1
-		if _all_mar < 2:
-			_atazik(1)
 		await jel.var_(0.9)
 		return
-	if jo:
-		_atazik(_all_mar)
 	Beall.hang("omlik", -7.0)
 	await jel.var_(2.1)
 	_tornyok += 1
@@ -321,6 +330,10 @@ func _szor(p: Vector2, db: int, szel: float, viz := false) -> void:
 
 func _process(dt: float) -> void:
 	_t += dt
+	if _valaszt and Beall.tetlen > Beall.MAGATOL:      # föladta: vár nélkül megy tovább
+		_valaszt = false
+		_feladta = true
+		_valasztott.emit(-1)
 	dt = minf(dt, 0.05)
 	if _all > 0.0:
 		_all -= dt
@@ -420,12 +433,6 @@ func _katica_rajz() -> void:
 	draw_rect(Rect2(p.x + (3 if cos(_kat_u * 0.22) > 0.0 else -1), p.y, 1, 2), Color("1d1520"))
 	draw_rect(Rect2(p.x + 1, p.y, 1, 1), Color("1d1520"))
 
-# víz, homok, homok, kiborít; aki száraz homokkal kezdte, annak a víz a következő
-func _kovetkezo() -> int:
-	if _tele >= 2:
-		return 1 if _vizes else 2
-	return 0 if _viz > 0.0 or _tele > 0 else 2
-
 func _mit(i: int) -> String:
 	match i:
 		0: return "homok" if _tele < 2 else "homok_teli"
@@ -472,10 +479,7 @@ func _draw() -> void:
 				var w := 14.0 - absf(y - 6) * 2.0
 				draw_rect(Rect2((_kez + Vector2(20 - w * 0.7, 26 + y)).round(), Vector2(roundf(w * 1.6), 1)), Color("ecdeb8") if y < 3 else Color("d8c596"))
 	if _valaszt:
-		var kov := _kovetkezo()
-		for i in 4:
-			Jelzo.pont(self, HELY[i], i == _hol, _a, _t, i == kov)
-		if Beall.tetlen > 7.0:
-			Jelzo.nyil(self, HELY[kov], _t, _a)
-		Jelzo.cimke(self, HELY[_hol] - Vector2(0, 20 if _hol == kov else 10), _mit(_hol))
+		for i in 4:      # mind egyforma: hogy melyik jön, azt a homokból kell kitalálni
+			Jelzo.pont(self, HELY[i], i == _hol, _a, _t, false)
+		Jelzo.cimke(self, HELY[_hol] - Vector2(0, 10), _mit(_hol))
 	_katica_rajz()

@@ -26,6 +26,7 @@ func _ready() -> void:
 	add_child(Hatas.uj("zapor", [Rect2(140, 95, 60, 66), Rect2(216, 95, 60, 66)], 16, [Color(0.75, 0.83, 0.92, 0.32), Color(0.85, 0.9, 0.97, 0.22)]))
 	Rajz.uj(self, -8, _rajz)
 	kol = figura("kollega_de", 330, 205, true)
+	_tel = Cselekves.ad(self, kol, "kollega_de_telefon")
 	bluem = figura("felnott", 320 if vissza else 57, 209)
 	tukor(720.0, 214.0, 0.0, 0.2)
 	_fenyek()
@@ -50,6 +51,7 @@ func _ready() -> void:
 	else:
 		_eleje()
 
+var _tel: Cselekves
 # --- eleje ---
 func _eleje() -> void:
 	iranyit(bluem, 50, 560, 42)
@@ -91,6 +93,7 @@ func _hivas() -> void:
 	bluem.position.x = 292
 	bluem.flip_h = false
 	await var_(2.8)
+	_tel.be = false
 	await mond(kol, "d_9", {"auto": 1.4})
 	kol.play("nyul")
 	await var_(0.6)
@@ -102,7 +105,8 @@ func _hivas() -> void:
 	allj(bluem)
 	_csus = true
 	var hol := Vector2(kepernyo(bluem.position).x + 34, 128)
-	# három kör: minden körben hibásabb a nyelvtana (Virág, 2026-12-25)
+	# három kör. Nem a ragozása romlik el (Virág, 2026-12-29: „máshogy legyen szar”): ijedtében a nyelvkönyv mondatai jönnek ki belőle,
+	# hibátlanul, csak semmi közük ahhoz, amit kérdeztek. Minél tovább vár, annál messzebbről.
 	var korok := [
 		["d_h1", ["de_e1", "de_e2", "de_e3"], ["de_v1", "de_v2", "de_v3"], 0, 0.13, 15.0, "d_h1b"],
 		["d_h2", ["de_e2", "de_e4", "de_e1"], ["de_v4", "de_v5", "de_v2"], 1, 0.17, 12.0, "d_h2b"],
@@ -269,3 +273,11 @@ func _rajz(r: Rajz) -> void:
 		var p := bluem.position + Vector2(4.0 if not bluem.flip_h else -5.0, -51)
 		r.p(p.x, p.y, 2, 5, Color("161328"))
 		r.p(p.x, p.y + 5, 2, 2, Color("daa07c"))
+
+# Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): a jelenet magától lép tovább.
+func magatol() -> bool:
+	if jatekos == null or _foglalt:
+		return false
+	_celhely = {}
+	_cel = clampf(kol.position.x - 70.0 if not vissza else 570.0, _xmin, _xmax)
+	return true

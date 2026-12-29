@@ -61,6 +61,8 @@ func _ready() -> void:
 	ab.play(randf() * 30.0)
 	_neni = figura("szomszed_a", 284, FENT.y, true)
 	_bacsi = figura("szomszed_b", 252, FENT.y)
+	Cselekves.ad(self, _neni, "szomszed_a_sug")
+	Cselekves.ad(self, _bacsi, "szomszed_b_cigi")
 	_fiu = figura("szomszed_fiu", 296, 62, true)
 	_levego = Node2D.new()
 	_levego.set_meta("szorny", 0.0)
@@ -528,3 +530,16 @@ func _elol(r: Rajz) -> void:
 		for i in 14:
 			var a := i * 2.4
 			r.p(444 + roundf(cos(a) * (6 + _por * 16)), 212 + roundf(sin(a) * (7 + _por * 9) - _por * 8), 2, 2, Color(0.75, 0.68, 0.55, 0.5 * (1.0 - _por / 1.3)))
+
+# Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): a jelenet magától lép tovább.
+func magatol() -> bool:
+	if jatekos == null or _foglalt:
+		return false
+	if not _lepcso and _cel < 0.0:
+		var h: Dictionary = helyek[4 if _szint == 0 else -1]
+		if bluem.position.x >= h.x0 and bluem.position.x <= h.x1:
+			_hely(h)
+		else:
+			_celhely = h
+			_cel = (h.x0 + h.x1) / 2.0
+	return true

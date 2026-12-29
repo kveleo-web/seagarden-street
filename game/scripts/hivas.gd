@@ -117,6 +117,7 @@ func _folyoso() -> void:
 	tukor(480.0, 206.0, 0.0, 0.2)
 	legkor({"feny": Vector2(300, 120), "sugar": Vector2(330, 180), "sotet": 0.4, "por": 0.2}, 480.0)
 	_kolle = figura("kollega", 208, 196, true)
+	Cselekves.ad(self, _kolle, "kollega_telefon")
 	_kolle.z_index = -7
 	_kolle.modulate = Color(0.16, 0.16, 0.27)
 	bluem = figura("felnott", -14, TALP)
@@ -1033,3 +1034,17 @@ func _kartya_rajz(r: Rajz) -> void:
 		r.p(n.position.x, n.position.y, n.size.x, n.size.y, Color("bcb3a8"))
 		s = Beall.t("hv_mn")
 		Iras.rajzol(r, s, (n.get_center() - Vector2(Iras.szeles(s) / 2.0, 5)).round(), Color("26222e"))
+
+# Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): a jelenet magától lép tovább.
+func magatol() -> bool:
+	if _fazis != "hivas" or _mondat or _tapsol:
+		return super.magatol()
+	if _kartya > 0:
+		_elfogadta.emit()
+	elif _kilephet:
+		_kilepett.emit()
+	elif _sotet:
+		_integet()
+	elif _keres:
+		_ez(OV)
+	return true

@@ -17,7 +17,7 @@ const TALP := 212.0
 func _ready() -> void:
 	super._ready()
 	hatter(load("res://art/bolt/bomido_bent.png"))
-	elado = figura("elado", 426, 191, true)      # dobogón áll: a pult a derekáig ér
+	elado = figura("elado", 419, 191, true)      # dobogón áll: a pult a derekáig ér
 	arnyek = falarnyek({"demon": 0.0, "ero": 0.62, "suru": 0.98, "fogy": Vector2(120, 206), "szin": Color(0.13, 0.02, 0.06)})
 	# a kassza az eladó előtt
 	var k := Sprite2D.new()
@@ -27,9 +27,10 @@ func _ready() -> void:
 	k.region_rect = Rect2(396, 162, 74, 44)
 	k.position = Vector2(396, 162)
 	add_child(k)
-	orseg = figura("or", 118, 209)
+	orseg = figura("or", 379, 209)
 	orseg.set_meta("hang", -14.0)
-	var v := figura("vevo_b", 352, 209)
+	_dumal = [Cselekves.ad(self, orseg, "or_duma"), Cselekves.ad(self, elado, "elado_duma")]
+	var v := figura("vevo_b", 330, 209)
 	bluem = figura("felnott", 14, TALP)
 	tukor(480.0, 214.0, 0.0, 0.28)
 	_cso = Villodzas.uj([Rect2(211, 54, 10, 2), Rect2(265, 54, 10, 2)], Rect2(180, 62, 110, 208), 0.2)
@@ -74,7 +75,7 @@ func _kijelzo() -> void:
 		bluem.flip_h = false
 		await mond(null, "b_lista1" if _elso_szam() else "b_lista2", {"tabla": true, "hol": Vector2(430, 118), "auto": 2.6, "vazlat": false}), Rect2(432, 144, 24, 18), Vector2(444, 146), true)
 
-# Az őr és az eladó a boltot átkiabálva beszél, Bluem feje fölött (Virág, 2026-12-27). Csak hallani.
+# Az őr és az eladó a pultnál beszélget, Bluemre rá se néznek (Virág, 2026-12-27). Csak hallani.
 # Ha Bluem a teszterhez lép, elhallgatnak; utána onnan folytatják, ahol abbahagyták (Virág, 2026-12-27: kíváncsi lett volna rájuk).
 func _duma() -> void:
 	await var_(2.2)
@@ -124,15 +125,14 @@ func _nezelodo(v: AnimatedSprite2D) -> void:
 		await get_tree().create_timer(0.9, false).timeout
 		allj(v)
 		await get_tree().create_timer(1.1, false).timeout
-	await setal(v, 352, 30.0, false)
+	await setal(v, 334, 30.0, false)
 	while not _kesz:
 		await var_(randf_range(2.5, 5.0))
-		await setal(v, randf_range(306, 374), 22.0, false)
+		await setal(v, randf_range(300, 346), 22.0, false)
 		v.flip_h = randf() < 0.5
 
 func _indul() -> void:
 	await setal(bluem, 48, 40 if feloldas != 2 else 62)
-	orseg.flip_h = true
 	iranyit(bluem, 8, 384, 46 if feloldas != 2 else 62)
 
 func _process(delta: float) -> void:
@@ -140,16 +140,19 @@ func _process(delta: float) -> void:
 	if bluem == null or orseg == null:
 		return
 	bluem.z_index = 1
+	for d in _dumal:
+		d.be = not _pultnal and (not _kesz or feloldas == 1)
 	arnyek_kovet(arnyek, elado, Vector2(392, 205), 1.75)
 	if jatekos and not _foglalt:
 		# az őr utánafordul
-		orseg.flip_h = bluem.position.x < orseg.position.x
+		orseg.flip_h = _kesz and bluem.position.x < orseg.position.x
 		var k := "sug_megnez" if bluem.position.x >= 186 and bluem.position.x <= 288 and not _kesz else ("sug_jar" if bluem.position.x < 90 or _kesz else "")
 		if k != _kiirt:
 			_kiirt = k
 			sugo(k)
 
 var _pultnal := false
+var _dumal: Array = []      # az őr a pultnak dőlve mutogatja a telefonját az eladónak (Virág, 2026-12-29); ha Bluem a krémhez nyúl, abbahagyják
 func _asztal() -> void:
 	_pultnal = true
 	await _teszter()
@@ -180,6 +183,7 @@ func _teszter() -> void:
 			bluem.speed_scale = 2.4
 			bluem.play("nyul")
 			await var_(0.5)
+			setal(orseg, 344, 30)
 			await setal(bluem, 384, 84)
 			demon(arnyek, 0.7, 2.0)
 			await mond(elado, "b_2a")
@@ -195,8 +199,7 @@ func _teszter() -> void:
 			await var_(0.55)
 			bluem.pause()
 			_cso.indul()
-			orseg.flip_h = false
-			await setal(orseg, 158, 26)
+			await setal(orseg, 276, 30)
 			await var_(0.6)
 			allj(bluem)
 			bluem.flip_h = true

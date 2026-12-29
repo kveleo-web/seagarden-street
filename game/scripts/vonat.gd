@@ -109,6 +109,9 @@ func _peron() -> void:
 	Beall.hatterhang("plaza", -20.0)
 	var a := figura("vevo_a", 338, 230, true)
 	var n := figura("neni", 372, 232, true)
+	Cselekves.ad(self, a, "vevo_a_ujsag")
+	Cselekves.ad(self, n, "neni_eszik")
+	Cselekves.allat(self, "galamb", 300, 231, false).modulate = Color(0.8, 0.8, 0.95)      # a pogácsára vár
 	_varok = [a, n]
 	for f in _varok:
 		f.z_index = 1

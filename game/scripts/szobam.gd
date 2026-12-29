@@ -44,6 +44,12 @@ func _ready() -> void:
 		var s := hatter(_tex, 1, d[1])
 		s.region_enabled = true
 		s.region_rect = Rect2(d[0] * 240, 0, 240, 135)
+	if Beall.var_all:      # a homokvár zászlaja egy pohárban, a polcon
+		Rajz.uj(self, -4, func(r: Rajz):
+			r.f(45, 38, 1, 14, Color("d8b088")); r.f(45.5, 38, 0.5, 14, Color("a8784e"))
+			for i in 12:
+				r.f(44.5 - i * 0.5, 38.5 + (0.5 if i % 6 > 3 else 0.0), 0.5, 4.0 - i / 4 * 0.5, Color("c85690") if i % 5 < 3 else Color("fff0b8"))
+			r.f(44, 48, 3.5, 4, Color(0.74, 0.86, 0.9, 0.55)); r.f(44, 48, 0.5, 4, Color("e8f4f6")); r.f(47, 48, 0.5, 4, Color("8aa4b0")); r.f(44, 51.5, 3.5, 0.5, Color("8aa4b0")))
 	_alom = hatter(_tex, 1, -9)
 	_alom.region_enabled = true
 	_alom.region_rect = Rect2(480, 0, 240, 108)
@@ -705,7 +711,7 @@ func _fara() -> void:
 	var magatol := false
 	while _becsben and _csillag < 2:
 		await get_tree().process_frame
-		if not magatol and _elakadt(40.0):
+		if not magatol and _elakadt(33.0):
 			magatol = true
 			if _csillag == 0:
 				_csh = _bl.position + Vector2(0, -58)
@@ -763,7 +769,7 @@ func _tini() -> void:
 	for i in 5:
 		helyek[i]["mit"] = ["ki", "puszi", "radio", "tukor", "tanc"][i]
 	_tetlen = 0.0
-	while not _indul and not _elakadt(45.0):
+	while not _indul and not _elakadt(33.0):
 		await get_tree().process_frame
 	elenged()
 	sugo("")

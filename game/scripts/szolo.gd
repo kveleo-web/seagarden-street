@@ -146,7 +146,7 @@ func _fut() -> void:
 	vege.emit(null)
 
 func _nyom() -> bool:
-	return Input.is_action_pressed("ok") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	return Beall.tetlen > Beall.MAGATOL - 8.0 and _allapot == "tanc" or Input.is_action_pressed("ok") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 
 func _process(dt: float) -> void:
 	super._process(dt)
@@ -162,7 +162,7 @@ func _process(dt: float) -> void:
 			# nincs rá súgó: ha a játékos nyom valamit, Bluem lába a fény felé csúszik, a karja a lányét követi
 			_nyujt = move_toward(_nyujt, 1.0 if _szolo > 0.0 and (_nyom() or ir < -0.3) else 0.0, dt * 0.9)
 		"jar":
-			var cel := ir
+			var cel := ir if Beall.tetlen < Beall.MAGATOL - 8.0 else -1.0
 			if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 				cel = signf(vilag(get_viewport().get_mouse_position()).x - _x)
 			var uj := clampf(_x + cel * 27.0 * dt, 200.0, HELYEM.x)

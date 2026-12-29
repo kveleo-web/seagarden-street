@@ -124,7 +124,7 @@ func _process(dt: float) -> void:
 	if not _rohan:
 		return
 	_all = maxf(0.0, _all - dt)
-	var hajt := Input.is_action_pressed("jobbra") or (Beall.eger and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
+	var hajt := Input.is_action_pressed("jobbra") or (Beall.eger and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)) or Beall.tetlen > Beall.MAGATOL - 8.0
 	var cel := 0.0 if _all > 0.0 else (142.0 if hajt else 96.0) if not Input.is_action_pressed("balra") else 50.0
 	_sebr = move_toward(_sebr, cel, dt * (300.0 if cel < _sebr else 90.0))
 	_x += _sebr * dt
