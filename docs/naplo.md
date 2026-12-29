@@ -17,7 +17,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
   - A kantinban a súgókéz csak akkor van kint, amikor enni lehet; a harmadik falat a másodikkal együtt megy.
   - Angol és magyar szövegjavítások (nagyi, szék, kontrollersúgó).
 - **Nem vettük át:** a hívás vicceinek megritkítását (Virág: „a hívásos rész geci jó”), és a medencében ülős mondatot (Virág döntése: az élményről Bluemnek sosem mesélnek).
-- **Nyitva:** az „Az a lakás a miénk is” cseréje; ez hangfelvétel is.
+- **Anyu mondata:** „Az a lakás a miénk is.” helyett „Azt a lakást mi vettük.” (Virág választotta), magyarul és angolul újra fölvéve (53 kredit, `tools/anyu_hang.py`, `vettuk`).
 - **Nyom:** `beall.gd` (`van_kivel`), `jatek.gd`, `otthon.gd`, `nyaralo.gd`, `hazateres.gd`, `lakas.gd`, `hatul.gd`, `kar.gd`, `hivas.gd`, `asztal.gd`, `kantin.gd`, `kor_lakas.gd`, `szovegek.gd`.
 - **Ellenőrzés:** a hazatérés mindkét útja és a hívás robottal végigjátszva, a mondatok kiírva; nagyi elutasítása három időpontban, képkockánként legfeljebb egy állás; a telefonos zárás képekről.
 

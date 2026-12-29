@@ -15,12 +15,13 @@ CS = {      # egy felvétel egy hangulat; a szám a hangmagasság (idősebb anyu
  'sotet': (.9, 'n_a5_d n_a1_d n_a3_d n_r0_d n_r3_d n_r4_d h_puszta2_d hp_majd_d hr_tilt_d szob_v1_d szob_haz_d haz_b2_d haz_k6_d ht_a7_d ht_k4_d h_r1_d'),
  'nemet': (.9, 'n_g1 n_g2 n_g3 a_anyu1 a_anyu2 f_a4 f_a5')}
 # a halasbódé asztala, mindenki a saját hangján, mélyítés nélkül; angolul még nincs hozzájuk amerikai hang
+CS |= {'vettuk': (.84, 'ht_k4')}      # újra fölvéve (Virág, 2026-12-29); az 'oreg' után áll, hogy vágáskor ez maradjon meg
 CS |= {'asztal_anyu': (.9, 'i_v9 i_v6 i_h2 i_h3'), 'asztal_apu': (1, 'i_v1 i_v3 i_v4 i_v8 i_v5 i_v7'), 'asztal_papa': (1, 'i_p1 i_p2 i_s1 i_s3 i_h5'), 'asztal_nagyi': (1, 'i_n1 i_n2 i_n3 i_s2 i_h4')}
 KIE = {'asztal_apu': '6vbpfSP90eFGo979ywgW', 'asztal_papa': 'zqSgQYLgidMI4Wt9Eiri', 'asztal_nagyi': 'GR7sEEuYK7zwbszBt9zK'}      # nagyi: „Fake Nagyi”, Virág saját hangja (2026-12-27)
 ELO = {'i_v1': '[quietly, hesitant] ', 'i_v3': '[mumbling] ', 'i_v8': '[quietly] ', 'i_v5': '[tired, apologetic] ', 'i_v7': '[quietly, unsure] '}
 # Hol áll, miközben mondja: [a szoba első visszaverődései (ms, erő), tompítás Hz]. Lecsengő visszhang nincs, a terek tele vannak holmival.
 CSEMPE, SZOBA, AUTO, BOLT = [((7, .34), (11, .3), (17, .24), (23, .18), (31, .12)), 8500], [((9, .26), (15, .2), (26, .12)), 5200], [((3, .42), (5, .36), (8, .28)), 3600], [((13, .24), (21, .2), (34, .16), (43, .1)), 6500]
-HOL = {'flida': BOLT, 'nyar': SZOBA, 'otthon': CSEMPE, 'haz': CSEMPE, 'szoba': SZOBA, 'oreg': CSEMPE, 'konyha': CSEMPE, 'dallas': SZOBA, 'sotet': CSEMPE, 'nemet': AUTO}
+HOL = {'flida': BOLT, 'nyar': SZOBA, 'otthon': CSEMPE, 'haz': CSEMPE, 'szoba': SZOBA, 'oreg': CSEMPE, 'vettuk': CSEMPE, 'konyha': CSEMPE, 'dallas': SZOBA, 'sotet': CSEMPE, 'nemet': AUTO}
 def terben(a, hol):
     ki = a.copy()
     for ms, v in hol[0]: d = int(ms * R / 1000); ki[d:] += sosfilt(butter(1, 2600 + 14000 / ms, fs=R, output='sos'), a)[:-d] * v
