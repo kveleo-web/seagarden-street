@@ -60,6 +60,8 @@ func _ready() -> void:
 	_fulke.modulate = Color(0.62, 0.72, 0.84)
 	fenyforras([[Vector2(310, 40), 260.0, Color(1.0, 0.84, 0.62, 0.7)], [Vector2(690, 40), 260.0, Color(1.0, 0.84, 0.62, 0.7)]])
 	bluem = figura("felnott", 44, 204)
+	bluem.sprite_frames = load("res://art/fejezet1/bluem_visz.tres")      # szatyorral a kezében
+	bluem.play("idle")
 	bluem.z_index = 2
 	kamerat(1.0, 135.0, bluem, 960)
 	tukor(960.0, 214.0, 0.0, 0.22)
@@ -81,6 +83,7 @@ func _menet() -> void:
 		_bogre = true
 		_szabad_db = 0
 		_szatyor = Vector2(716, TALP)
+		bluem.sprite_frames = load("res://art/fejezet1/bluem_felnott.tres")
 		_baba = Vector2(633, 201)
 		await _leul()
 		await _boritek()
@@ -164,6 +167,8 @@ func _kiultet() -> void:
 	bluem.flip_h = true
 	await var_(0.4)
 	_szatyor = Vector2(716, TALP)
+	bluem.sprite_frames = load("res://art/fejezet1/bluem_felnott.tres")
+	bluem.play("idle")
 	Beall.hang("dobban", -16.0, 1.2)
 	await var_(0.8)
 	bluem.play("nyul")
@@ -505,6 +510,7 @@ func _process(dt: float) -> void:
 	super._process(dt)
 	_t += dt
 	_pislog = maxf(0.0, _pislog - dt)
+	_lenget(dt)
 
 # --- rajz ---
 func _dolog(r: Rajz, k: int, x: float, y: float, bal := false) -> void:
@@ -557,16 +563,46 @@ func _kozep_rajz(r: Rajz) -> void:
 	if _baba.x > 0.0:
 		r.draw_texture_rect_region(_babatex, Rect2(_baba.x - 7, _baba.y - 19, 14, 20), Rect2(56 + (14 if _pislog > 0.0 or fposmod(_t, 6.0) < 0.12 and _este < 0.1 else 0), 0, 14, 20))
 
-func _batyu(r: Rajz, x: float, y: float) -> void:
+var _szattex: Texture2D = load("res://art/haz/szatyor.png")
+func _batyu(r: Rajz, x: float, y: float) -> void:      # a földön
 	if _baba.x < 0.0:      # a baba feje kilóg
-		r.draw_texture_rect_region(_babatex, Rect2(x - 6, y - 26, 14, 12), Rect2(56, 0, 14, 12))
-	r.draw_texture_rect_region(_kacat, Rect2(x - 12, y - 24, 24, 24), Rect2(48, 0, 24, 24))
+		r.draw_texture_rect_region(_babatex, Rect2(x - 6, y - 24, 14, 10), Rect2(56, 0, 14, 10))
+	r.draw_texture_rect_region(_szattex, Rect2(x - 12, y - 20, 24, 20), Rect2(24, 0, 24, 20))
+
+# a kézben: a két fül a tenyérbe fut, a szatyor egy ütemmel késve leng utána
+const TENYER := [[-3, -21], [-3, -21], [-3, -22], [-3, -22], [-2, -23], [-1, -23], [-1, -22], [0, -22], [0, -21], [0, -21], [0, -22], [0, -22], [-1, -23], [-2, -23], [-2, -22], [-3, -22]]
+var _leng := 0.0
+var _lengv := 0.0
+func _lenget(dt: float) -> void:
+	if not bluem or not bluem.visible:
+		return
+	var cel := 0.0
+	if bluem.animation == "walk":
+		cel = -1.3 * cos(TAU * (bluem.frame + bluem.frame_progress) / 16.0)
+	_lengv += ((cel - _leng) * 55.0 - _lengv * 6.0) * minf(dt, 0.04)
+	_leng = clampf(_leng + _lengv * minf(dt, 0.04), -3.0, 3.0)
+
+func _kezben(r: Rajz) -> void:
+	var k: Array = TENYER[clampi(bluem.frame, 0, 15)] if bluem.animation == "walk" else [-2, -22]
+	var b := bluem.flip_h
+	var h := bluem.position + Vector2(-k[0] if b else k[0], k[1])
+	var x := h.x + (-_leng if b else _leng) + (-2.0 if b else 2.0)
+	var y := bluem.position.y - 3.0
+	var fel := y - 15.0
+	r.draw_texture_rect_region(_babatex, Rect2(x + (-10 if b else -4), fel - 7.0, 14, 8), Rect2(56, 0, 14, 8))
+	for o in [-5.0, 4.0]:
+		for i in 6:
+			var t := i / 5.0
+			r.p(lerpf(h.x, x + o, t * t), lerpf(h.y + 1.0, fel, t), 1, 1.6, Color("8a2436") if o > 0.0 else Color("5e1a28"))
+	r.draw_texture_rect_region(_szattex, Rect2(x - 12, fel - 4.0, 24, 20), Rect2(0, 0, 24, 20))
+	r.p(h.x - 1.0, h.y - 1.0, 3, 2, Color("daa07c"))      # az ujjai a fülre záródnak
+	r.p(h.x - 1.0, h.y + 1.0, 3, 1, Color("9a644c"))
 
 func _elol_rajz(r: Rajz) -> void:
 	if _szatyor.x > 0.0:
 		_batyu(r, _szatyor.x, _szatyor.y)
 	elif bluem and bluem.visible and _este < 1.0:
-		_batyu(r, bluem.position.x + (-9 if bluem.flip_h else 9), bluem.position.y - 4)
+		_kezben(r)
 	if _kocsi and _gond:
 		var b := _gond.flip_h
 		r.draw_set_transform(Vector2(_gond.position.x + (-24 if b else 24), _gond.position.y), 0.0, Vector2(-1 if b else 1, 1))
