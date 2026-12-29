@@ -8,6 +8,8 @@ var B: Node
 var latott := {}
 var var_t := 0.0
 var fogy := 0
+var proba := 0
+var bem_t := 0.0      # mióta figyel ugyanaz a külön jelenetrész
 var foly := false
 func _init(): _f.call_deferred()
 
@@ -49,6 +51,7 @@ func _allapot(n) -> Dictionary:
 	if n.get("_szabad") is bool: szabad = n.get("_szabad")
 	if n.get("_figyel") is bool: szabad = n.get("_figyel")
 	if d.nev == "gep": szabad = n.get("_ki") > -1.5
+	if n.get("_kinn") == true: kozeli = true      # az udvaron, a kutyánál
 	d.iranyit = d.mondat or kozeli or szabad or (n.get("bemenet") is Callable and n.get("bemenet").is_valid())
 	return d
 
@@ -80,21 +83,41 @@ func _lep(n, a: Dictionary) -> void:
 	elif a.buborek:
 		await _akcio("ok", 0.1)
 		var_t = 2.2
+	elif n.get("bemenet") is Callable and n.bemenet.is_valid() and bem_t > 9.0:      # rajzol: húz pár vonalat, aztán leteszi
+		if bem_t > 28.0:
+			await _akcio("megse", 0.1)
+			var_t = 4.0
+		else:
+			var i: String = ["balra", "fel", "jobbra", "le"][proba % 4]
+			proba += 1
+			_akcio("ok", 1.0)
+			await _akcio(i, 0.9)
+			var_t = 0.4
+	elif n.get("_kinn") == true or (a.iranyit and n.get("_szabad") == false):      # megnézi, aztán továbbmegy
+		proba += 1
+		await _akcio(["ok", "jobbra"][proba % 2], 0.4)
+		var_t = 3.5
 	elif a.iranyit:
 		var p = _kovetkezo(n)
 		if p != null:
 			fogy = 0
 			await _katt(p)
+			var o := 0.0      # megvárja, hogy odaérjen
+			while is_instance_valid(n) and o < 14.0 and (n.get("_celpontja") is float and n.get("_celpontja") >= 0.0 or n.get("_cel") is float and n.get("_cel") >= 0.0):
+				await process_frame
+				o += root.get_process_delta_time()
 			var_t = 3.0
 		elif fogy < 4:
 			fogy += 1
 			await _akcio("ok", [0.1, 1.6][fogy % 2])
 			var_t = 2.0
 		else:      # mindent megnézett: öt másodperc múlva a játék magától lép tovább
-			B.tetlen = maxf(B.tetlen, B.MAGATOL - 5.0)
+			if n.get("_tetlen") is float: n._tetlen = maxf(n._tetlen, 24.0)      # a háznak saját órája van
+			else: B.tetlen = maxf(B.tetlen, B.MAGATOL - 5.0)
 			var_t = 6.0
 	elif B.tetlen > 6.0:      # nem világos, mi jön: megpróbálja
-		await _akcio("ok", 0.1)
+		proba += 1
+		await _akcio(["ok", "jobbra", "ok", "vissza"][proba % 4], 0.3)
 		var_t = 3.0
 	else:
 		var_t = 0.5
@@ -106,15 +129,26 @@ func _f():
 	ki = OS.get_cmdline_user_args()[0] + "/"
 	tetlen = OS.get_cmdline_user_args().has("tetlen")
 	B = root.get_node("Beall"); B.uj_jatek()
+	var tol := ""      # „tol=haz,498”: a mentésből folytatja, és onnan írja tovább a naplót
+	var t := 0.0
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("tol="):
+			tol = a.trim_prefix("tol=").split(",")[0]
+			t = float(a.split(",")[1])
 	var j = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate(); root.add_child(j); current_scene = j
 	await create_timer(0.3).timeout
 	j._menu.visible = false; j._cim.queue_free(); j._ment = true; j._fut = true
 	var v := {"kesz": false}
-	var fn := func(): await j._fejezet(); v.kesz = true; await j._vege(true)
+	var fn := func():
+		if tol == "": await j._fejezet()
+		else:
+			j._ut = B.allas_be().get("ut", {})
+			await j._innentol(tol)
+		v.kesz = true; await j._vege(true)
 	fn.call()
-	var f := FileAccess.open(ki + "naplo.csv", FileAccess.WRITE)
+	var f := FileAccess.open(ki + ("naplo.csv" if tol == "" else "naplo2.csv"), FileAccess.WRITE)
 	f.store_line("mp,jelenet,iranyit,buborek,mondatvalasztas")
-	var t := 0.0; var kep := 0; var utan := 0.0; var utnap := -1.0; var elozo := ""
+	var kep := int(t / 2.0); var utan := 0.0; var utnap := -1.0; var elozo := ""
 	while utan < 14.0 and t < 3600.0:
 		await process_frame
 		var dt := root.get_process_delta_time()
@@ -133,5 +167,6 @@ func _f():
 			root.get_texture().get_image().save_jpg("%s%04d.jpg" % [ki, kep * 2], 0.9)
 			kep += 1
 		var_t -= dt
+		bem_t = bem_t + dt if n and n.get("bemenet") is Callable and n.bemenet.is_valid() and not a.mondat else 0.0
 		if n and not tetlen and not v.kesz and not foly and var_t <= 0.0: _lep(n, a)
 	print("vege kesz=", v.kesz, " t=", int(t)); quit()
