@@ -1,7 +1,7 @@
 extends Jelenet
 # Ovi után, esőben (Virág, 2026-12-29). Bluem kislányként jön ki az ajtón, elmegy a néni és a rakétás mászóka mellett, és ahogy tovább sétál,
 # a lakótelep helyén a körút van, ő pedig felnőtt, az irodába tart. Ahol valami eltakarja, onnan jön ki idősebben; vágás nincs.
-# A lángos kivilágított ablaka előtt két árnyék: a BOMIDO őre és eladója. Bárki elmehet mellettük, vagy végighallgathatja őket.
+# A lángos kivilágított ablaka előtt két árnyék (tools/arnyparos.py); a hangjuk a BOMIDO későbbi eladójáé és őréé. Bárki elmehet mellettük, vagy végighallgathatja őket.
 # Ha az oviban nem került szóba a bolt, a néni hozza szóba (szoba: került-e).
 
 const KOR0 := 1000.0      # a körút képének ez a pontja a világ bal széle
@@ -9,6 +9,7 @@ const VARRAT := 636.0     # innen jobbra az ovi előtti kép
 const OSZLOP := 636.0     # hirdetőoszlop a varrat előtt: mögötte lesz kamasz
 const PLAKAT := 470.0     # világító plakát: mögötte lesz felnőtt
 const LANGOS := 318.0
+const VADKERTI := preload("res://art/snitt/focista.png")
 var bluem: AnimatedSprite2D
 var anyu: AnimatedSprite2D
 var neni: AnimatedSprite2D
@@ -35,12 +36,12 @@ func _ready() -> void:
 	add_child(o)
 	add_child(Hatas.uj("zapor", [Rect2(0, 0, VARRAT + 480.0, 210)], 230, [Color(0.72, 0.78, 0.9, 0.2), Color(0.82, 0.86, 0.95, 0.13)]))
 	Rajz.uj(self, -5, _fenyek)
-	for q in [["or", LANGOS - 13.0, false, "or_duma"], ["elado", LANGOS + 15.0, true, "elado_duma"]]:
+	for q in [["or", LANGOS - 22.0, false], ["elado", LANGOS + 21.0, true]]:
 		var f := figura(q[0], q[1], 201, q[2])
-		f.modulate = Color(0.07, 0.06, 0.12)      # csak az árnyuk, a lángos ablaka előtt
+		f.self_modulate.a = 0.0      # csak az árnyuk látszik
 		f.set_meta("hang", -80.0)
-		Cselekves.ad(self, f, q[3])
 		_arnyak.append(f)
+	Rajz.uj(self, 0, _paros)
 	neni = figura("neni", VARRAT + 262.0, 210, false)
 	anyu = figura("anyu", VARRAT + 398.0, 212, true)
 	bluem = figura("bluem", VARRAT + 423.0, 212, true)
@@ -49,6 +50,23 @@ func _ready() -> void:
 	kamerat(1.0, 135.0, bluem, int(VARRAT) + 480)
 	Beall.hatterhang("eso", -14.0)
 	_indul()
+
+# aki beszél, magyaráz; a másik közben eszik, csípőre teszi a kezét, a haját igazítja
+const NO := preload("res://art/tartas/arny_no.png")
+const FERFI := preload("res://art/tartas/arny_ferfi.png")
+var _szol := -1
+func _paros(r: Rajz) -> void:
+	for i in 2:
+		var u := int(r.t / 0.55 + i * 3)
+		var k: int = [1, 0, 1, 2, 1, 0][u % 6] if i == 1 else [2, 0, 2, 3, 2, 0][u % 6]
+		if _szol != i:
+			u = int(r.t / 1.3 + i)
+			k = [3, 3, 0, 3, 2, 3][u % 6] if i == 1 else [0, 1, 0, 0, 3, 1][u % 6]
+		var x: float = _arnyak[i].position.x
+		var bal: bool = _arnyak[i].flip_h
+		r.draw_set_transform(Vector2(x, 201 - 60), 0.0, Vector2(-1 if bal else 1, 1))
+		r.draw_texture_rect_region(NO if i == 1 else FERFI, Rect2(-32, 0, 64, 64), Rect2(k * 64, 0, 64, 64))
+	r.draw_set_transform(Vector2.ZERO)
 
 func _fenyek(r: Rajz) -> void:
 	for x in [29, 379]:      # utcai lámpák
@@ -82,7 +100,8 @@ func _elol(r: Rajz) -> void:
 	r.p(p, 118, 50, 100, Color("20222e"))
 	r.p(p + 3, 121, 44, 84, Snitt.KEK)
 	Snitt.ivek(r, Vector2(PLAKAT, 160), r.t, 18.0, 9.0, Rect2(p + 3, 121, 44, 60))
-	r.draw_texture_rect_region(load("res://art/snitt/focista.png"), Rect2(p + 3, 124, 44, 66), Rect2(28, 8, 44, 66))
+	r.draw_texture_rect_region(VADKERTI, Rect2(p + 3, 122, 44, 68), Rect2(28, 11, 44, 68))
+	Snitt.logo(r, PLAKAT - 6, 178, Color("18264a"), Color("f8c468"))
 	r.p(p + 3, 190, 44, 15, Color("e8a03c"))
 	Iras.rajzol(r, "BLEIBE", Vector2(roundf(PLAKAT - Iras.szeles("BLEIBE") / 2.0), 194), Color("18264a"))
 	r.p(p + 4, 218, 5, 6, Color("20222e"))
@@ -115,7 +134,7 @@ func _no(k: int, nev: String) -> void:
 	var fut := _lendul
 	bluem = uj
 	kovet = uj
-	iranyit(uj, 14, _xmax, 40)
+	iranyit(uj, 14, _xmax, 40 if k == 1 else 30)      # fölnőve lassabban megy
 	_cel = cel
 	_lendul = fut
 	_figurak.erase(regi)
@@ -141,11 +160,14 @@ func _indul() -> void:
 	await _bent
 	elenged()
 	sugo("")
+	await Snitt.fut(self, "hatul", 3.6)      # a kamera Bluem háta mögött: az üvegiroda
 	vege.emit(_szoba)
 signal _bent
 
 # anyu megy elöl; ő nem jön ki az oszlop mögül
 func _anyu_el() -> void:
+	while anyu.position.x > VARRAT + 300.5:
+		await get_tree().process_frame
 	await setal(anyu, OSZLOP, 44)
 	_figurak.erase(anyu)
 	anyu.queue_free()
@@ -182,10 +204,12 @@ func _neninel() -> void:
 
 # Csak akkor kezdik, amikor Bluem már látja őket. Nem neki beszélnek; amíg a közelben van, folytatják.
 func _beszelgetnek() -> void:
-	while _kor < 2 or bluem.position.x > LANGOS + 120.0:
+	while bluem.position.x > LANGOS + 235.0:
 		await get_tree().process_frame
 	for i in 10:
 		if not is_inside_tree() or bluem.position.x < 40.0:
 			return
+		_szol = 1 - i % 2
 		await mond(_arnyak[[1, 0, 1, 0, 1, 0, 1, 0, 1, 0][i]], "uj_%d" % (i + 1), {"auto": 1.6, "vele": _arnyak[[1, 0, 1, 0, 1, 0, 1, 0, 1, 0][i]]})
+		_szol = -1
 		await var_(0.35)

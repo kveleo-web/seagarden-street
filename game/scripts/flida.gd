@@ -85,10 +85,6 @@ func _ready() -> void:
 	for h in helyek:
 		h["menet"] = true
 	hely(545, 672, _vitrin, false, false, Vector2(632, 132))
-	hely(250, 270, _orhoz, false, false, Vector2(258, 140))      # az őr; vele együtt mozog (_kovet_or)
-	_orhely = helyek[-1]
-	_orhely.fo = false
-	rejtett(684, 712, _magatol_talal, Rect2(688, 166, 30, 46))
 	Rajz.uj(self, -3, _allvany)
 	Mutatvany.flida(self)
 	diszlet(334, 356, _kosarban, Rect2(334, 166, 22, 42), Vector2(344, 166))
@@ -231,9 +227,9 @@ func _keznel(n: Rajz) -> void:
 
 # az őr az ajtónál áll, néha körbenéz
 func _or_all() -> void:
-	while _el and is_instance_valid(orseg) and orseg.position.x < 262:
+	while _el and not _kiser and is_instance_valid(orseg) and orseg.position.x < 262:
 		await var_(randf_range(2.5, 5.0))
-		if _el and orseg.position.x < 262:
+		if _el and not _kiser and orseg.position.x < 262:
 			orseg.flip_h = not orseg.flip_h
 
 # --- megkérdezi (Virág, 2026-12-29: hadd tapasztalja meg, milyen ügyesnek lenni) ---
@@ -254,7 +250,7 @@ func _orhoz() -> void:
 	bluem.flip_h = not bal
 	orseg.flip_h = bal
 	bluem.play("nyul")      # a kézfején mutatja
-	await mond(bluem, "f_k1")
+	await mond(bluem, "f_k1", {"auto": 1.6})
 	allj(bluem)
 	orseg.flip_h = false
 	orseg.play("nyul")
@@ -421,8 +417,13 @@ func _indul() -> void:
 	await mond(anyu, "f_a1", {"auto": 1.8})
 	if _el:
 		await mond(anyu, "f_a1b", {"auto": 2.4})
+	if _el:      # innentől meg lehet kérdezni az őrt; vele együtt mozog (_kovet_or). A teszterek asztalát senki nem említi.
+		hely(250, 270, _orhoz, false, false, Vector2(258, 140))
+		_orhely = helyek[-1]
+		_orhely.fo = false
+		rejtett(684, 712, _magatol_talal, Rect2(688, 166, 30, 46))
 	await var_(16.0)
-	if _el and jatekos and bluem.position.x < 480:
+	if _el and not _kiser and jatekos and bluem.position.x < 480:
 		mond(anyu, "f_hivas", {"auto": 1.8})
 
 func _vitrin() -> void:

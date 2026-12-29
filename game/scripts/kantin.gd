@@ -28,6 +28,7 @@ func _ready() -> void:
 	Rajz.uj(self, 0, _level_rajz)
 	_osztas()
 	Rajz.uj(self, 0, _palatabla)
+	_kijelzo()
 	_apro()
 	var s := ColorRect.new()
 	s.size = Vector2(480, 270)
@@ -42,6 +43,7 @@ func _ready() -> void:
 	_bluem = _kep(KEP_F[0], Vector2(180, 150))
 	fenyforras([[Vector2(246, 90), 190.0, Color(1.0, 0.78, 0.46, 1.0)], [Vector2(175, 110), 220.0, Color(0.7, 0.82, 1.0, 0.4)]])      # Bluem lámpája, az esős ablak
 	_bluem.material = elfeny_anyag
+	Rajz.uj(self, 0, func(r: Rajz): Hatizsak.fold(r, Vector2(158, 184)))      # a széke mellett
 	var asz := _kep(preload("res://art/kantin/kantin_asztal.png"), Vector2.ZERO)
 	_szekek(asz)
 	_tukor = ColorRect.new()
@@ -267,6 +269,25 @@ var _hol := 0.0
 const SZLOGEN := {
 	"duo_": [[0.0, ["Húszmillió önrész.", "Bleibe verbunden."], ["Twenty million down.", "Bleibe verbunden."]], [0.11, ["Tízes Apgar.", "Jó kezdés."], ["Apgar: ten.", "A good start."]], [0.22, ["Nem saját lakás.", "Saját gyerekszoba."], ["Not your own flat.", "Your own nursery."]], [0.34, ["Három év otthon.", "Így beszéltük meg."], ["Three years at home.", "That's the deal."]], [0.44, ["Kati jól van.", "Persze."], ["Kati is fine.", "Sure."]], [0.52, ["Kertes ház,", "vagy keressen mást."], ["House with a yard,", "or somebody else."]], [0.6, ["Tízet futunk.", "Na jó, ötöt."], ["We run ten.", "All right, five."]], [0.68, ["Ha nem vagyunk ott,", "nem csinálnak semmit."], ["If we're not there,", "nothing gets done."]], [0.8, ["Éjjel nem kelünk.", "Másnap munka."], ["We don't do nights.", "Work tomorrow."]], [0.87, ["Kétszer?", "Kétszer."], ["Twice?", "Twice."]], [0.93, ["A motor marad.", "beliBE"], ["The bike stays.", "beliBE"]]],
 	"alfredo_": [[0.0, ["Ötvenezer. Húsz perc.", "Legalább ránk néz."], ["Fifty thousand.", "At least he looks at us."]], [0.13, ["Ez most alfredo?", "Ki van írva."], ["Is this alfredo?", "It's on the sign."]], [0.3, ["Selymes.", "Majonézzel."], ["Silky.", "With mayo."]], [0.5, ["Zsolti főz.", "Öt doboz cukkini."], ["Zsolti cooks.", "Five boxes of zucchini."]], [0.72, ["Nem rossz ember.", "Hát, ő..."], ["Not a bad person.", "He's just..."]], [0.88, ["A pogácsa jó volt.", "Egy kicsit sós."], ["The biscuits were good.", "A bit salty."]]]}
+# A mennyezetre szerelt céges kijelző, majdnem falig ér; ugyanaz a reklám fut rajta, mint a nyitó snitten (Virág, 2026-12-29).
+const LED := Rect2(14, 5, 452, 50)
+func _kijelzo() -> void:
+	Rajz.uj(self, 0, func(r: Rajz):
+		for x in [40, 150, 320, 430]:      # konzolok a mennyezetig
+			r.p(x, 0, 6, 4, Color("3a4058"))
+		r.p(LED.position.x - 3, LED.position.y - 3, LED.size.x + 6, LED.size.y + 6, Color("0c0e18"))
+		r.p(LED.position.x - 3, LED.end.y + 2, LED.size.x + 6, 1, Color("4a5472"))
+		var h := fmod(r.t + 8.8, 15.0)
+		var meleg := h >= 8.0 and h < 13.2      # a fénye a gerendán a képpel változik
+		r.p(14, 60, 452, 2, Color(0.95, 0.7, 0.35, 0.2) if meleg else Color(0.55, 0.66, 0.95, 0.12)))
+	var c := Control.new()
+	c.position = LED.position
+	c.size = LED.size
+	c.clip_contents = true
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(c)
+	Rajz.uj(c, 0, func(r: Rajz): Reklam.szeles(r, r.t + 8.8))      # a nyitó snitt után elölről
+
 var _szl := -1
 var _szlt := 0.0
 func _palatabla(r: Rajz) -> void:
@@ -328,13 +349,22 @@ func _asztal() -> void:      # a szomszéd asztal, egyben felvéve; újra beülv
 				return
 			var dt := get_process_delta_time()
 			if is_instance_valid(p):      # ha mindenki elhallgat, ők is; onnan folytatják, ahol abbahagyták
-				p.volume_db = move_toward(p.volume_db, -50.0 if _csend else _hangos() + _figy("duo"), dt * (130.0 if _csend else 26.0))
+				# az Apgar-rész közelebbről szól, utána valaki a másik asztalnál megkérdezi, mikorra tervezik a másodikat (Virág, 2026-12-29)
+				p.volume_db = move_toward(p.volume_db, -50.0 if _csend else _hangos() + _figy("duo") + (4.5 if b == "duo_" and _hol > 0.09 and _hol < 0.22 else 0.0), dt * (130.0 if _csend else 26.0))
 				p.stream_paused = _csend and p.volume_db <= -49.0
 			if _csend:
 				continue
 			ido += dt
 			_most = b
 			_hol = ido / Beall.hossz(n)
+			if b == "duo_" and _hol > 0.115 and not _tizes:      # a tízes
+				_tizes = true
+				if _hallja_oket() and not _nyel and _figyel:
+					Snitt.fut(self, "hatulrol", 2.2)
+			if b == "duo_" and _hol > 0.225 and not _masodik:
+				_masodik = true
+				if Beall.nyelv != "en" and not _fuleben:
+					_beszel.append(Beall.szol(self, "kn_18", _hangos() + 2.5))
 			if b == "duo_" and _nyi < NYELES.size() and _hol > NYELES[_nyi][0] and _figyel and _falat < FALATOK.size() - 1:
 				if _hallja_oket():      # ami nem jutott el hozzá, az nem is jön föl benne
 					_feljon(NYELES[_nyi][1])
@@ -346,8 +376,17 @@ func _asztal() -> void:      # a szomszéd asztal, egyben felvéve; újra beülv
 				lok = 0.0
 				_lok = 0.5
 
+var _tizes := false
+var _masodik := false
+# tányérok, evőeszközök: hol itt, hol ott, egyre sűrűbben
+func _csorgas() -> void:
+	while is_inside_tree():
+		await var_(randf_range(0.7, 2.6) * lerpf(1.2, 0.6, _falat / 5.0))
+		if _figyel and not _csend:
+			Beall.hang("tany_%d" % randi_range(1, 5), randf_range(-24.0, -13.0) - (16.0 if _fuleben else 0.0), randf_range(0.85, 1.2))
+
 func _tavoli() -> void:      # a távolabbi asztalok, alattuk
-	for i in range(17, 23):
+	for i in [17, 19, 20, 21, 22]:
 		while _csend:
 			await get_tree().process_frame
 		if not _figyel and _falat > 0:
@@ -564,11 +603,18 @@ func _run() -> void:
 		if _figyel:
 			_dal.play())
 	get_tree().create_timer(4.4, false).timeout.connect(_jon)      # előbb Terrence üzenete
-	await var_(0.3)
+	await Snitt.fut(self, "focista", 6.2)
 	_figyel = true
+	_csorgas()
 	_uzenet()
 	_elviszi()
 	for i in FALATOK.size():
+		if i == 4:      # a széke mellett a hátizsák, benne a könyv
+			while _nyel or _csend:
+				await get_tree().process_frame
+			_foglal = true
+			await Snitt.fut(self, "konyv", 2.6)
+			_foglal = false
 		# Minden kattintás egy falat, csak a második húzza magával a harmadikat; aki siet, az lemarad a beszélgetésről (átnézés, 2026-12-29).
 		while true:
 			var ehet := _ehet()

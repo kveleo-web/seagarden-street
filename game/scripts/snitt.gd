@@ -52,26 +52,31 @@ static func ivek(ci: CanvasItem, o: Vector2, t: float, r0: float, lep: float, ha
 				if x1 > x0:
 					ci.draw_rect(Rect2(x0, y, x1 - x0, 1), c)
 
+# a céges logó: buborékban egy kis b
+static func logo(ci: CanvasItem, x: float, y: float, alap: Color, jel: Color) -> void:
+	for q in [[1, 0, 9, 1], [0, 1, 11, 8], [1, 9, 9, 1], [1, 10, 3, 1], [1, 11, 1, 1]]:
+		ci.draw_rect(Rect2(x + q[0], y + q[1], q[2], q[3]), alap)
+	for q in [[3, 2, 2, 6], [5, 4, 3, 1], [7, 5, 2, 2], [5, 7, 3, 1]]:
+		ci.draw_rect(Rect2(x + q[0], y + q[1], q[2], q[3]), jel)
+
 func _draw() -> void:
 	match nev:
 		"focista":
-			_p(0, 0, 160, 90, KEK)
-			ivek(self, Vector2(113, 42), _t + 1.0, 34.0, 13.0, Rect2(0, 0, 160, 90))
-			draw_texture(_kep, Vector2(63, -3))
-			if _t > 1.15 and _t < 1.27:      # pislog
-				_p(107, 30, 3, 2, Color("d8a07c"))
-				_p(117, 30, 3, 2, Color("b47e60"))
-			_p(0, 60, 62, 30, KEK)
-			Iras.rajzol(self, Beall.t("sn_grat"), Vector2(6, 63), Color("f4ecd8"))
-			Iras.rajzol(self, Beall.t("sn_nev"), Vector2(6, 76), Color("f8c468"))
+			Reklam.kicsi(self, _t)
 		"hatulrol":
 			_p(0, 0, 160, 90, KEK)
 			ivek(self, Vector2(80, 40), _t, 40.0, 13.0, Rect2(0, 0, 160, 90))
 			draw_texture(_kep, Vector2(30, 0))
 		"konyv":
 			draw_texture(_kep, Vector2.ZERO)
-			Iras.rajzol(self, "gudrun flibs", Vector2(58, 11), Color("2a2624"))
-			Iras.rajzol(self, Beall.t("sn_konyv"), Vector2(58, 21), Color("b43a2c"))
+			Iras.rajzol(self, "Gudrun Flibs", Vector2(57, 9), Color("2a2624"))
+			Iras.rajzol(self, Beall.t("sn_konyv"), Vector2(57, 18), Color("b43a2c"))
+			Iras.rajzol(self, "Core Memories", Vector2(57, 27), Color("8a7450"))
+		"hatul":      # az üvegiroda előtt: esik; a homlokzaton egyetlen b
+			draw_texture(_kep, Vector2.ZERO)
+			for i in 34:
+				var y := fposmod(_t * (150.0 + i % 5 * 14.0) + i * 37.0, 100.0) - 8.0
+				_p(fposmod(i * 47.0 - y * 0.12, 160.0), y, 1, 4, Color(0.82, 0.88, 0.96, 0.4))
 		"teszter":
 			draw_texture(_kep, Vector2.ZERO)
 			var sz := Iras.szeles("TESTER")
