@@ -264,7 +264,7 @@ func _megszolal(ki: String) -> void:
 				if _radio.be:
 					_volt["halk"] = true
 	# nagyi akkor is kínál, amikor Bluem mást néz
-	if ki != "nagyi" and not evett and _kinalt < 4:
+	if ki != "nagyi" and not evett and _kinalt < 2:
 		await var_(0.5)
 		await _kinal()
 	if _volt.has("anyu") and (evett or _kinalt >= 2):
@@ -308,12 +308,16 @@ func _kep(ki: String) -> Sprite2D:
 		_kepfeny.append([f, sz])
 	return s
 
+var _kez_tw: Tween
 func _kez_megy(p: Vector2, t: float, nagy := 0.0) -> void:
+	if _kez_tw:      # egyszerre egy mozdulat; az új a látható állásból indul
+		_kez_tw.kill()
 	var tw := create_tween().set_parallel()
+	_kez_tw = tw
 	tw.tween_property(_kez, "nagy", nagy if nagy > 0.0 else Kar.MERET[0], t).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(_kez, "hova", p, t).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	await tw.finished
-	_kez.hova = p
+	while tw.is_valid() and tw.is_running():
+		await get_tree().process_frame
 
 func _kinal() -> void:
 	if evett:
@@ -324,19 +328,19 @@ func _kinal() -> void:
 		else:
 			await var_(1.0)
 		return
-	if _kinalt >= 4:
+	if _kinalt >= 2:
 		await var_(1.3)      # megsértődött
 		return
 	_kinalt += 1
 	_volt["nagyi"] = true
 	var arc: Sprite2D = null
-	var egy := 0 if _kinalt in [1, 3] else 2      # szemből két kézzel nyújtja, oldalról eggyel
+	var egy := 0 if _kinalt == 1 else 2      # először szemből két kézzel nyújtja, oldalról eggyel
 	_kez.valtozat = egy
 	_kez.modulate = Color(1, 1, 1, 0)
 	_kez.visible = true
 	var be := Kar.ELOL
 	var ki := Kar.ELOL + Vector2(0, 32)
-	if _kinalt in [1, 3]:
+	if _kinalt == 1:
 		# szemből: a szendvics már ott van a kezében, az ölében; onnan emeli fel
 		_kez.beallit(Vector2.ZERO, ki, true)
 		arc = _kep("nagyi")
@@ -368,7 +372,7 @@ func _kinal() -> void:
 	else:
 		# elfordul: a kéz megáll, aztán még egyszer utána nyúl
 		var hol := _kez.hova
-		await _kez_megy(hol.lerp(ki, 0.16), 0.3, _kez.nagy)
+		await _kez_megy(hol.lerp(ki, 0.16), 0.3, maxf(Kar.MERET[0], _kez.nagy - 0.1))
 		await var_(0.25)
 		await _kez_megy(hol + Vector2(0 if arc else 12, -10), 0.5, minf(_kez.nagy + 0.12, 1.4))
 		await mond(null, "a_bluem%d" % mini(_kinalt, 3), {"hol": Vector2(240, 250), "auto": 0.9})
@@ -386,11 +390,12 @@ func _kinal() -> void:
 
 # ha Bluem nem dönt, a szendvics egyre közelebb jön, és egyre több helyet foglal; nagyi maga nem mozdul
 func _siet(be: Vector2) -> void:
+	var en := _kinalt
 	for i in 4:
 		await var_(2.2)
-		if not _var_dontes:
+		if not _var_dontes or en != _kinalt:
 			return
-		await _kez_megy(be + (Vector2(8, -2) if _kinalt in [2, 4] else Vector2(0, -3)) * (i + 1), 0.9, Kar.MERET[i + 1])
+		await _kez_megy(be + (Vector2(8, -2) if _kinalt == 2 else Vector2(0, -3)) * (i + 1), 0.9, Kar.MERET[i + 1])
 
 func _mond(ki: String, kulcs: String, idegen := false) -> void:
 	await mond(null, kulcs, {"hol": FEJ[ki], "auto": 1.5, "idegen": idegen})

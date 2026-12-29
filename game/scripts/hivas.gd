@@ -285,6 +285,9 @@ func _menet() -> void:
 		if not await Nyel.fut(self, _ul, "hv_egy_b", 6.0, Vector2(272, 187), 1):
 			await _r("hv_ra")
 		await var_(1.6)
+	else:      # ha semmit nem nyelt le, akkor megkérdezik, és a választ nem várják meg
+		await _r("hv_egy2", 0, 0.4)
+		await _r("hv_egy3")
 	await _szun()
 	await _r("hv_6")
 	await _kereses()

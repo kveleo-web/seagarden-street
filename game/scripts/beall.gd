@@ -47,6 +47,11 @@ var dalhol := 0.0      # hol tart a dal
 var kati := 0          # mit mondott a liftben az apukának: 1 a számot, 2 Kati felől kérdezett, 3 mellélőtt
 var illat := 0          # hányszor fújta magára a tesztereket a BOMIDO-ban; négy fölött később is érzik (Virág, 2026-12-27)
 var szavak := {}       # a gyerekkori szombaton hallott szavak sorsa: kinek mondta ki, vagy „nyelt” (szo.gd, haz.gd, hazateres.gd)
+
+# Van-e bárki, akibe kapaszkodhat a hétfők közt. Hogy megtalálta Käthe levelét, az nem számít, csak ha meg is mutatta valakinek (külső átnézés, 2026-12-29).
+func van_kivel() -> bool:
+	return zsolti or kati == 2 or levele == 3
+
 var koszont := false   # ovi_kint.gd: köszönt a sarki néninek; a liftben visszaköszönnek neki (kor_lift.gd)
 var homok := 0         # hány homoksütit csinált az ovi előtt; a kertben ott vannak (kert.gd)
 var zsolti := false    # Zsolti megköszönte (lakas.gd); a kör végén mellé áll

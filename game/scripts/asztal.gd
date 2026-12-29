@@ -368,6 +368,7 @@ func _felmeres() -> void:
 var _kesz := -1.0      # hány darab van meg Bluem ablakából (0–5); -1: nincs nyitva
 var _hatra := 493.0
 var _gomb := false     # Bluem ablakában is ott a frissítés gomb
+var _iksz := false     # a saját ablaka bezárható
 var _siet := false     # gombnyomásra jön a következő darab
 func _ketapp() -> void:
 	var v := figura("vevo_b", 452, TALP + 2)
@@ -405,12 +406,26 @@ func _ketapp() -> void:
 			_gomb = false
 		Beall.hang("kattan", -20.0, 1.3)
 	bemenet = Callable()
-	await var_(3.2)
-	await mond(null, "as_ja", {"hol": Vector2(240, 246), "auto": 2.2})
-	await var_(0.8)
-	Beall.hang("kattan", -14.0, 0.9)
-	_kesz = -1.0      # bezárja a sajátját
-	await var_(1.3)
+	await var_(1.6)
+	# a sajátját a játékos zárja be; ha nem teszi, a két szám együtt ketyeg egyet, és mindkettő nyitva marad
+	var zar := {"b": false}
+	_iksz = true
+	bemenet = func(e: InputEvent):
+		if e.is_action_pressed("ok") or e.is_action_pressed("megse") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and Rect2(428, 30, 24, 20).has_point(e.position)):
+			zar.b = true
+	var meddig := 14.0
+	while not zar.b and meddig > 0.0:
+		await get_tree().process_frame
+		meddig -= get_process_delta_time()
+	bemenet = Callable()
+	_iksz = false
+	if zar.b:
+		Beall.hang("kattan", -14.0, 0.9)
+		_kesz = -1.0
+	else:
+		_hatra -= 1.0
+		Beall.hang("koppan", -24.0, 1.8)
+	await var_(2.0)
 	var tw := create_tween()
 	tw.tween_property(lap, "modulate:a", 0.0, 0.5)
 	await tw.finished
@@ -441,6 +456,8 @@ func _ketapp_rajz(r: Rajz) -> void:
 	_ablak(r, 34, 5.0, true)
 	if _kesz >= 0.0:
 		_ablak(r, 252, _kesz, false)
+		if _iksz:
+			Jelzo.pont(r, Vector2(439, 40), true, 1.0, _t, true)
 
 func _ablak(r: Rajz, x: float, db: float, ove: bool) -> void:
 	r.p(x + 3, 37, 194, 160, Color(0.05, 0.05, 0.1, 0.45))

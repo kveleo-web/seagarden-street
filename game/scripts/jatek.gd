@@ -58,8 +58,6 @@ func _ready() -> void:
 			if p.size() > 1:
 				if p[1] == "csendes":
 					n.csendes = true
-				elif p[1] == "nemkoszont":
-					n.koszont = false
 				elif p[1] in ["fogat", "vissza", "gyorsan", "evek", "patkos", "tuzes", "halas", "nappal", "osszeall", "indul", "ejjel", "masodik", "harmadik", "babaval", "hatul", "allomas", "bent", "targyalo", "este", "robogos"]:
 					n.set(p[1], true)
 				elif p[1] in ["naplok", "lama", "macska", "ora"]:
@@ -229,7 +227,6 @@ func _lepes(nev: String) -> void:
 		"otthon":
 			var h = _uj("otthon")
 			h.szavak = _ut.get("szavak", [])
-			h.koszont = _ut.get("koszont", true)
 			h.szenya = _ut.get("szenya", false)
 			h.csendes = _ut.get("ovi") == "jo"
 			var e = await _jelenet(h)
@@ -305,7 +302,7 @@ func _kor() -> void:
 		match k.hol:
 			"reggel":
 				k.visel = await _jelenet(_uj("kor_lakas"))
-				k.hol = "lift" if k.get("este", 0) < (2 if Beall.zsolti or Beall.kati == 2 or Beall.kathe else 3) else "letesz"
+				k.hol = "lift" if k.get("este", 0) < (2 if Beall.van_kivel() else 3) else "letesz"
 			"lift":
 				var l = _uj("kor_lift")
 				l.visel = k.visel
@@ -439,7 +436,9 @@ func _kozjatek() -> void:
 func _nyaralo() -> void:
 	var hova: String = _ut.get("hova", "marad")
 	if _resz == 0:
-		hova = await _jelenet(_uj("nyaralo"))
+		var ny = _uj("nyaralo")
+		ny.koszont = _ut.get("koszont", true)
+		hova = await _jelenet(ny)
 		_ut["hova"] = hova
 		Beall.pont(1)
 	if hova != "marad" and _resz < 2:

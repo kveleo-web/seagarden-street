@@ -51,8 +51,8 @@ func _rak() -> void:
 		return
 	var harap := valtozat % 2
 	if szembol:
-		var n := 8 + int(round(_arany() * 15.0)) if hova.y <= ELOL.y + 1.0 or _arany() > 0.0 else clampi(int(round(8.0 - (hova.y - ELOL.y) / 4.0)), 0, 8)
-		n = clampi(n, 0, 23)
+		# az emelés és a közelítés egy sorban van: félbehagyva is a látható állásból megy tovább
+		var n := clampi(int(round(8.0 + _arany() * 15.0 - maxf(0.0, hova.y - ELOL.y) / 4.0)), 0, 23)
 		kez.texture = load("res://art/auto/nagyi_szemben.png")
 		kez.region_rect = Rect2(n % 6 * 240, (n / 6 + harap * 4) * 135, 240, 135)
 		kez.position = Vector2.ZERO

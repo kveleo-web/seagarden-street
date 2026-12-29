@@ -444,6 +444,7 @@ func _viszi() -> void:
 
 # egy nyomás előre is eltárolódik, így lehet kapkodni
 var _kert := false
+var _eheto := false
 var _figyel := false
 var _zaj: AudioStreamPlayer
 
@@ -473,20 +474,24 @@ func _run() -> void:
 	_figyel = true
 	_uzenet()
 	_elviszi()
-	sugo("sug_falat")
 	for i in FALATOK.size():
+		# A kis kéz akkor van kint, amikor tényleg lehet enni; ami közben (szék, lenyelt mondat) kattintás volt, nem falat.
+		# Minden kattintás egy falat, csak a második húzza magával a harmadikat; aki siet, az lemarad a beszélgetésről (átnézés, 2026-12-29).
 		while true:
-			while not _kert or _foglal or _nyel:
-				if _foglal or _nyel:
-					_kert = false
-				await get_tree().process_frame
-			_kert = false
-			# Minden kattintás egy falat; aki siet, az lemarad a beszélgetésről, aki figyel, többet hall (átnézés, 2026-12-29).
-			if i < 1 or not _fuleben:
+			var eheto: bool = (i < 1 or not _fuleben) and not _foglal and not _nyel
+			if eheto != _eheto:
+				_eheto = eheto
+				if eheto:
+					sugo("sug_falat")
+				elif not _nyel:
+					sugo("")
+			if eheto and (_kert or i == 2):
 				break
-			_kert = false
-		if i == 0:
-			sugo("")
+			if not eheto:
+				_kert = false
+			await get_tree().process_frame
+		_kert = false
+		sugo("")
 		_rag = true
 		if not _fuleben:
 			create_tween().tween_property(_zaj, "volume_db", lerpf(-25.0, -13.0, i / 5.0), 0.6)

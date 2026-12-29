@@ -11,7 +11,6 @@ var arnyek_nagy := 1.45
 
 var _kiirt := ""
 var szenya := false     # nagyi szendvicse kimaradt
-var koszont := true      # köszönt-e reggel a sarki néninek
 var csendes := false     # az oviban már sikerült elmondania: itt nincs mit helyre tenni
 var szavak: Array = []   # amit Bluem a FLIDA-ban észrevett
 
@@ -281,12 +280,6 @@ func _beszelget() -> void:
 	sugo("")
 	bluem.flip_h = true
 	bluem.set_meta("buborek_x", 34.0)
-	if not koszont:
-		_odafordul()
-		demon(arnyek)
-		await mond(anyu, "h_neni")
-		_mosogat()
-		await var_(0.6)
 	await mond(anyu, "h_1")
 	if csendes:
 		await mond(bluem, "h_semmi")

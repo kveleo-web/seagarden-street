@@ -2,6 +2,25 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29 – A GPT forráskritikája nyomán
+
+- **Mit:**
+  - A köszönés következménye eddig sosem szólalt meg (a konyha előbb jön, mint a sarki néni). Átkerült a nyaralásra: „Otthon a sarki néninek se köszön.”
+  - A hétfőket a megtalált levél már nem rövidíti, csak az, ha Bluem megmutatta, vagy van kihez fordulnia (Zsolti, Kati).
+  - Aki otthon hallgat Terrence-ről, az is hallja: „Abba a lakásba már annyi mindent vettünk.” A veszekedés továbbra is csak a kimondás után jön.
+  - Ha a levél eltéve marad, az orgona a kapuból akkor is szóba kerül (tüsszögött tőle, mégis kitette).
+  - A demó végén a telefon a párnán van (eddig a lábuknál világított). Ha hozzányúl, Bluem lefelé fordítja; ha kivár, a kijelző magától alszik el, és senki nem mozdul.
+  - Nagyi kétszer kínál, nem négyszer, és a kezét egyszerre csak egy mozgás viszi; a „kidobom” mondat kikerült.
+  - A hívásban az is megkapja a „jó így, ugye?” kérdést, aki addig semmit nem nyelt le; a választ nem várják meg.
+  - A kétappos résznél a játékos zárja be Bluem ablakát, vagy hagyja nyitva. A kolléga szövege szerényebb lett, a „Ja.” kikerült.
+  - A filmes estén Terrence arra felel, amit a játékos választott; ha hallgat, elindítja a filmet.
+  - A kantinban a súgókéz csak akkor van kint, amikor enni lehet; a harmadik falat a másodikkal együtt megy.
+  - Angol és magyar szövegjavítások (nagyi, szék, kontrollersúgó).
+- **Nem vettük át:** a hívás vicceinek megritkítását (Virág: „a hívásos rész geci jó”), és a medencében ülős mondatot (Virág döntése: az élményről Bluemnek sosem mesélnek).
+- **Nyitva:** az „Az a lakás a miénk is” cseréje; ez hangfelvétel is.
+- **Nyom:** `beall.gd` (`van_kivel`), `jatek.gd`, `otthon.gd`, `nyaralo.gd`, `hazateres.gd`, `lakas.gd`, `hatul.gd`, `kar.gd`, `hivas.gd`, `asztal.gd`, `kantin.gd`, `kor_lakas.gd`, `szovegek.gd`.
+- **Ellenőrzés:** a hazatérés mindkét útja és a hívás robottal végigjátszva, a mondatok kiírva; nagyi elutasítása három időpontban, képkockánként legfeljebb egy állás; a telefonos zárás képekről.
+
 ## 2026-12-29 – Vágás az átúszás helyett, és egy ajtó, amin a játékos megy át
 
 - **Mit:** Két hely között nincs többé hullámzó elmosódás és elsötétülés: a régi kép 0,4 másodpercig áll, alatta már a következő hely szól, aztán egy kockában ott vagyunk. Ugyanez a házon, a szobán, a gépen, a táboron, a vendégségen, a vonaton és a híváson belül is. A hétfők képszéli hullámzása is megszűnt, csak a hűvösebb szín maradt.

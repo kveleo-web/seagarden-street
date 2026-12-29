@@ -25,6 +25,7 @@ var _levego: ShaderMaterial
 var _pezsma: Array = []
 var _lampa := 0.0            # az induló autó fényszórója a falon (0–1)
 
+var koszont := true      # köszönt-e ősszel a sarki néninek (ovi_kint.gd); ha nem, anyu most is felhozza
 func _ready() -> void:
 	super._ready()
 	anyuzaj("anyu_konyha", -26.0)
@@ -422,6 +423,8 @@ func _indulas() -> void:
 	await var_(0.9)
 	await mond(anyu, "n_g3", {"idegen": true, "auto": 1.0})
 	kovetkezo_arny(1.7, 2.0)
+	if not koszont:
+		await mond(anyu, "n_neni", {"auto": 1.2})
 	await mond(anyu, {"csend": "n_a5c", "nem": "n_a5n"}.get(Beall.otthon, "n_a5"), {"auto": 1.3})
 	await mond(anyu, "n_a1")
 	Beall.hatterhang("", 0)

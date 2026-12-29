@@ -143,7 +143,7 @@ func _kovetkezo() -> String:
 	return "parfum"
 
 func _nyilt() -> bool:      # van-e bárki vagy bármi, amibe kapaszkodhat
-	return Beall.zsolti or Beall.kati == 2 or Beall.kathe
+	return Beall.van_kivel()
 
 func _telefonos() -> void:
 	bluem.play("nyul")

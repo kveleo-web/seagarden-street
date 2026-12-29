@@ -110,7 +110,7 @@
 
 ## Új fájlok (2026-12-29)
 
-- `game/scripts/feny.gd` lámpaudvar és vetett árnyék (`shaders/udvar.gdshader`, `shaders/vetett.gdshader`); átmenet és emlék: `shaders/atmenet.gdshader`, `shaders/emlek.gdshader`
+- `game/scripts/feny.gd` lámpaudvar és vetett árnyék (`shaders/udvar.gdshader`, `shaders/vetett.gdshader`); emlék: `shaders/emlek.gdshader`; vágás két hely között: `beall.gd` (`kimerevit`, `elvag`)
 - `game/scripts/cselekves.gd` a mellékszereplők mozdulatai; a képek: `game/tools/tartasok.py` → `game/art/tartas/`, `game/scripts/tartas_adat.gd` (gép írja, kézzel ne)
 - `game/tools/reszletek.py` rárajzolt részletek a kész hátterekre; `game/tools/csaladi.py` a családi fotók
 - `game/tools/tetlen_robot.gd` hozzá sem nyúlva végigvárja a jelenetet

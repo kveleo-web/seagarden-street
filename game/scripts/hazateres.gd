@@ -183,6 +183,10 @@ func _latogatas() -> void:
 	sugo("")
 	if _ev == 0 and _nagyi:
 		await mond(_nagyi, "ht_a9", {"auto": 1.6})
+	if _ev == 1 and Beall.kathe and Beall.levele != 3:      # nem mutatta meg a levelet: az orgona akkor is szóba kerül, a kapuból hallja
+		await _szolal("anyu", "kt_2", 1.4)
+		await _szolal("apu_", "kt_5", 1.3)
+		await _szolal("anyu", "kt_6", 1.5)
 	await _at(Vector2(46, 266 if _ev == 1 else 262))
 	if _terr:
 		_terr.position = Vector2(66, 262)
@@ -398,6 +402,8 @@ func _kimondja() -> void:
 		if m.size() == 2:
 			await _mondta(m)
 			await _szolal("anyu", {"ht_e1a": "ht_v1", "ht_e1b": "ht_v2", "ht_e2a": "ht_v3"}[m[1]], 1.4)
+			if m[1] == "ht_e2a":
+				await _lakasba()
 		else:
 			await _szolal("apu_", "ht_v4", 1.2)
 		n += 1
@@ -410,6 +416,8 @@ func _kimondja() -> void:
 		_hangs[1].volume_db = -30.0
 		await get_tree().create_timer(1.8, false).timeout
 		await _veszekszenek()
+	else:
+		await _lakasba()
 	Beall.hang("kattan", -14.0, 0.8)      # apu felhangosítja
 	_fal = 9.0
 	await get_tree().create_timer(1.4, false).timeout
@@ -419,6 +427,12 @@ func _kimondja() -> void:
 	Beall.hang("koppan", -8.0, 0.8)
 	await get_tree().create_timer(1.6, false).timeout
 	_volt["kesz"] = true
+
+# Aki hallgat, az is hallja egyszer, miért kockázat kimondani (külső átnézés, 2026-12-29).
+func _lakasba() -> void:
+	if not _volt.has("lakasba"):
+		_volt["lakasba"] = true
+		await _szolal("anyu", "ht_v3b", 1.5)
 
 # Apu lehalkítja a tévét. Senki nem kiabál, mégis összevesznek; nagyi vet véget neki, lentről.
 func _veszekszenek() -> void:

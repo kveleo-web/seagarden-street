@@ -2,7 +2,7 @@ extends Jelenet
 # Másnap reggel, a panelovi előtt. Szürke, szitáló eső, lakótelep a ködben. Anyu megy elöl,
 # Bluem utána, el a rakétás mászóka mellett, be az egyetlen világos ajtón.
 # Az úton tócsák: bele lehet lépni.
-# A sarki néni ott áll az úton, és mindent lát. Ha Bluem nem köszön neki, este anyu már tudja (otthon.gd).
+# A sarki néni ott áll az úton, és mindent lát. Ha Bluem nem köszön neki, anyu a nyaraláson is felhozza (nyaralo.gd).
 
 const TALP := 212.0
 const HIDEG := Color(0.66, 0.72, 0.9)

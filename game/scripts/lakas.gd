@@ -192,6 +192,8 @@ func _szintre(n: int) -> void:
 
 # --- mit lehet csinálni ezen a szinten ---
 func _helyek() -> void:
+	if _agyban:
+		return
 	helyek.clear()
 	for d in _dob:
 		if d.sz == _szint and not d.nyit:
@@ -637,16 +639,16 @@ func _filmes() -> void:
 	var m: Array = await Mondat.fut(self, _bl_ul, [["fi_a", ["fi_a1", "fi_a2"]]], 14.0)
 	if m.size() == 2:
 		await mond_szoveg(_bl_ul, Mondat.szoveg(m), {"auto": 1.2})
-	await get_tree().create_timer(0.9, false).timeout
-	_melegcel = 0.55
-	await mond(_teri, "fi_t2", {"auto": 1.2})
-	await mond(_bl_ul, "fi_b1", {"auto": 1.4})
-	_teri.frame = 1
+		await get_tree().create_timer(0.7, false).timeout
+		_melegcel = 0.55
+		await mond(_teri, "fi_r1" if m[1] == "fi_a1" else "fi_r2", {"auto": 1.5})      # emlékszik rá, ki mit csinált közben
+		await mond(_bl_ul, "fi_b1", {"auto": 1.4})
+		_teri.frame = 1
+		await get_tree().create_timer(0.8, false).timeout
+		await mond(_teri, "fi_t3", {"auto": 1.3})
+		_teri.frame = 0
 	_melegcel = 1.0
-	await get_tree().create_timer(1.3, false).timeout
-	await mond(_teri, "fi_t3", {"auto": 1.3})
-	_teri.frame = 0
-	await get_tree().create_timer(1.0, false).timeout
+	await get_tree().create_timer(0.9, false).timeout
 	await mond(_teri, "fi_t4", {"auto": 1.2})
 	await mond(_bl_ul, "fi_b2", {"auto": 1.6})
 	_teri.position.x = 180.0
@@ -1147,6 +1149,9 @@ func _fules_esik(r: Rajz) -> void:
 # A demó vége: a sötétben két fény ég, a telefon és Bluem gépe, rajta egy félbehagyott rajz. A játékos dönti el, melyikhez nyúl; egyikhez sem kötelező.
 var _feny_sel := -1          # 0: a gép, 1: a telefon
 var _feny_kesz := false
+var _telki := 0.0            # elalszik a kijelző
+var _nyulka := 0.0           # Bluem karja a takaró alól
+var _fordit := false         # lefelé fordítva
 func _ketfeny() -> void:
 	await get_tree().create_timer(1.6, false).timeout
 	bemenet = _fenyre
@@ -1154,13 +1159,21 @@ func _ketfeny() -> void:
 	while not _feny_kesz and Beall.tetlen < 18.0:      # amíg az egér mozog, gondolkodik
 		await get_tree().process_frame
 	bemenet = Callable()
-	if not _feny_kesz:
-		return
-	if _feny_sel == 1:      # mire odaér, elalszik a kijelző
-		Beall.hang("dobban", -26.0, 1.3)
-		await var_(0.5)
-		_ejjel = -1.0
+	if not _feny_kesz:      # kivárja: a kijelző magától alszik el, senki nem mozdul
+		create_tween().tween_property(self, "_telki", 1.0, 0.25)
 		await get_tree().create_timer(2.6, false).timeout
+		return
+	if _feny_sel == 1:      # odanyúl, és lefelé fordítja; kétszer látta már ezt a mozdulatot, a kantinban a sajátján, a kanapénál Terrence-én
+		kovet = null
+		ugrik(kamera, kamera.zoom.x * 2.0, Vector2(312, 104), 1.2)
+		await get_tree().create_timer(1.4, false).timeout
+		await create_tween().tween_property(self, "_nyulka", 1.0, 0.9).set_trans(Tween.TRANS_SINE).finished
+		await get_tree().create_timer(0.9, false).timeout
+		_fordit = true
+		Beall.hang("koppan", -16.0, 1.5)
+		await get_tree().create_timer(1.0, false).timeout
+		await create_tween().tween_property(self, "_nyulka", 0.0, 1.1).set_trans(Tween.TRANS_SINE).finished
+		await get_tree().create_timer(2.2, false).timeout
 	else:
 		Beall.hang("dobban", -22.0, 1.1)
 		await _ejjelrajz()
@@ -1472,14 +1485,29 @@ func _fent(r: Rajz) -> void:
 		Ragyogas.fenyfolt(r, Vector2(31, 188), 100, 84, Color(0.66, 0.74, 1.0, 0.3))
 		if bemenet.is_valid():
 			Jelzo.pont(r, Vector2(31, 172), _feny_sel == 0, 1.0, _t, true)
-			Jelzo.pont(r, Vector2(362, 113), _feny_sel == 1, 1.0, _t)
+			Jelzo.pont(r, Vector2(299, 107), _feny_sel == 1, 1.0, _t)
 	if _ejjel >= 0.0:      # a párna mellett, a sötétben
 		_ejjel += r.dt
-		var e := minf(1.0, _ejjel * 4.0)
-		r.p(359, 121, 7, 5, Color("16121a"))
-		r.p(360, 122, 5, 3, Color(Color("cfe6f4"), e))
-		Ragyogas.fenyfolt(r, Vector2(360, 116), 120, 84, Color(0.62, 0.82, 1.0, 0.34 * e))
-		Ragyogas.fenyfolt(r, Vector2(361, 121), 30, 24, Color(0.8, 0.92, 1.0, 0.4 * e))
+		var e := minf(1.0, _ejjel * 4.0) * (1.0 - _telki)
+		# a párna sarkán, Bluem feje előtt, a korlát mögött
+		r.p(296, 115, 7, 5, Color("16121a"))
+		if _fordit:      # csak a széle alól szivárog
+			e *= 0.22
+			r.p(296, 115, 7, 1, Color("2c2834"))
+			r.p(296, 120, 7, 1, Color(Color("cfe6f4"), e * 2.0))
+		else:
+			r.p(297, 116, 5, 3, Color(Color("cfe6f4"), e))
+		if _nyulka > 0.0:      # a takaró alól
+			var kx := roundf(lerpf(313.0, 301.0, _nyulka))
+			r.p(kx + 4, 116, 317 - kx - 4, 4, Color("3a3a5a"))
+			r.p(kx + 4, 116, 317 - kx - 4, 1, Color("5c6488"))
+			r.p(kx, 116, 4, 4, Color("8d6c78"))
+			r.p(kx, 116, 4, 1, Color("b8a0a8"))
+			r.p(kx - 1, 117, 1, 2, Color("8d6c78"))
+		for x in [294, 306, 318]:
+			r.p(x, 109, 1, 13, Color("241c26"))
+		Ragyogas.fenyfolt(r, Vector2(299, 111), 120, 84, Color(0.62, 0.82, 1.0, 0.34 * e))
+		Ragyogas.fenyfolt(r, Vector2(299, 117), 30, 24, Color(0.8, 0.92, 1.0, 0.4 * e))
 
 # --- nyugalomszigete (Virág, 2026-12-27) ---
 # Fülessel a fülén a saját dala szól, az eső alig, nem csönget senki, és addig marad így, ameddig jólesik. A lakás vele lélegzik.
