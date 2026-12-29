@@ -57,6 +57,7 @@ func _ready() -> void:
 	bluem.z_index = 2
 	Rajz.uj(self, 5, _elol)
 	Parafuggony.uj(self, VARRAT + 4.0, 460.0, [Color("3a3f60"), Color("6e6486"), Color("44445c")])
+	Rajz.uj(self, 7, _motor)
 	kamerat(1.0, 135.0, bluem, int(VARRAT) + 480)
 	Beall.hatterhang("eso", -14.0)
 	_indul()
@@ -149,8 +150,13 @@ func _plakat(r: Rajz) -> void:
 
 func _process(dt: float) -> void:
 	super._process(dt)
+	if _mt >= 0.0:
+		_mt += dt
 	if bluem == null or not _halad:
 		return
+	if _mt < 0.0 and _kor == 4 and bluem.position.x < LANGOS - 96.0:
+		_mt = 0.0
+		Beall.szol(self, "chopper", -9.0)
 	var x := bluem.position.x
 	bluem.position.y = lerpf(206.0, 212.0, smoothstep(VARRAT - 50.0, VARRAT + 50.0, x))
 	if _kor < 4 and x < KOROK[_kor][0]:
@@ -197,6 +203,18 @@ func _indul() -> void:
 	await Snitt.fut(self, "hatul", 3.6)      # a kamera Bluem háta mögött: az üvegiroda
 	vege.emit(_szoba)
 signal _bent
+
+# a motoros, háta mögött a nővel: elhúznak előtte a vízben, a nő odaszól, és röhög
+var _mt := -1.0
+func _motor(r: Rajz) -> void:
+	if _mt < 0.0 or _mt > Chopper.ATER + 0.6:
+		return
+	var bal := get_viewport().get_canvas_transform().affine_inverse().origin.x
+	var x := roundf(bal + 194.0 + (_mt - Chopper.ATER / 2.0) * 330.0)
+	if _mt > Chopper.ATER / 2.0 - 0.5:
+		Radio.felirat(r, Beall.t("mt_4"), Vector2(roundf(bal) + clampf(x - bal + 10.0, 70.0, 350.0), 258), 1.0 - smoothstep(Chopper.ATER, Chopper.ATER + 0.6, _mt), Color("f0e0c8"))
+	if x > bal - 140.0 and x < bal + 560.0:
+		Chopper.rajz(r, x, 196.0, _mt, 1 if _mt < Chopper.ATER / 2.0 + 0.2 else 2)
 
 # anyu megy elöl, ő mutatja az irányt; a párából már nem jön ki
 func _anyu_el() -> void:

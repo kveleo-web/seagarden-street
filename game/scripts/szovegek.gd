@@ -1747,6 +1747,11 @@ const T := {
 	"nn_11": ["Félreértés volt.", "It was a misunderstanding."],
 	"nn_12": ["Hát persze. Én is mondtam neki.", "Well, of course. That's what I told her."],
 	"uj_1": ["Képzeld, a faszim nagyobb cickókkal játszana.", "So, get this, my boyfriend wants bigger boobs to play with."],
+	# a nő a motoros háta mögött (chopper.gd): a címképen felváltva az első három, az utcán a negyedik
+	"mt_1": ["Basszus, hétfő van! Ezek meg mennek dolgozni!", "Holy shit, it's Monday! They're all going to work!"],
+	"mt_2": ["Ne integess nekik, bazmeg, nem is ismerjük őket!", "Don't wave at them, dumbass, we don't even know them!"],
+	"mt_3": ["Nézd már azt a kocsit! Szétrohad alattuk!", "Look at that car! It's rotting out from under them!"],
+	"mt_4": ["Esernyő, baszd meg! Hallottál már róla?", "It's called a fucking umbrella, hon! Look it up!"],
 	"uj_2": ["És te?", "And you?"],
 	"uj_3": ["Én meg cikinek érezném. Hogy mű.", "I'd feel weird about it. Them being fake."],
 	"uj_4": ["Hát, azt meg lehet szokni.", "Well, you can get used to that."],

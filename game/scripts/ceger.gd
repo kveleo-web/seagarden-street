@@ -4,7 +4,6 @@ extends Node2D
 # Egy betű csöve rossz: hol elalszik, hol visszajön. A cégér fénye a tetőn és az úton is ott van.
 
 const KEP := preload("res://art/cim/ceger.png")
-const MOTOR := preload("res://art/cim/chopper.png")
 const H := 76
 const HOL := Vector2(172, -5)
 const BETUK := [[20, 34], [46, 58], [71, 86], [111, 126], [139, 154], [167, 181], [193, 208], [221, 233], [246, 261]]
@@ -19,7 +18,7 @@ var _zug: AudioStreamPlayer
 const CORE := preload("res://art/cim/core.png")
 const COREHOL := Vector2(256, 47)
 # egy motoros árnyképe húz át a vizes úton, időnként, amíg a játékos el nem indítja a játékot (Virág, 2026-12-29; tools/chopper.py)
-const ATER := 5.2      # a hang hossza; a közepén ér a kép közepére
+const ATER := Chopper.ATER
 var _mt := -4.0
 
 func _ready() -> void:
@@ -35,6 +34,7 @@ func _process(dt: float) -> void:
 	_mt += dt
 	if _mt > ATER:
 		_mt = -randf_range(11.0, 19.0)
+		_kor += 1
 	for i in BETUK.size():
 		var cel := 1.0 if _t > 0.9 + 0.16 * ((i * 5) % 9) else 0.0      # nem sorban gyulladnak
 		var u := _t - (0.9 + 0.16 * ((i * 5) % 9))
@@ -98,33 +98,18 @@ func _draw() -> void:
 		var x := fposmod(i * 131.0 + floorf(_t * 1.5 + i * 0.37) * 79.0, 480.0)
 		draw_rect(Rect2(x - 1 - q * 2.0, 214 + (i * 29) % 48, 2 + q * 4.0, 1), Color("93a4c8", 0.4 * (1.0 - q)))
 
+# minden második alkalommal nő ül mögötte: menet közben odamond valamit, és nevet; a mondata még ott lóg egy kicsit, amikor ők már elmentek
+var _kor := 0
 func _motoros() -> void:
 	if _mt < 0.0:
 		return
 	var x := roundf(194.0 + (_mt - ATER / 2.0) * 330.0)
-	if x < -260.0 or x > 560.0:
-		return
-	var y := 190.0 + (1.0 if int(_mt * 14.0) % 2 == 0 else 0.0)
-	for i in 5:      # a lámpa fénye a vizes aszfalton: elhaló csíkok előtte
-		var w := 96.0 - i * 13.0
-		for k in 8:
-			draw_rect(Rect2(roundf(x + 88 + i * 7 + k * w / 8.0), 246 + i * 3, ceilf(w / 8.0), 1), Color("ffe9b8", 0.5 * (1.0 - k / 8.0) * (1.0 - i * 0.14)))
-	for r in [7, 5, 3]:
-		draw_circle(Vector2(x + 63, y + 26), r, Color("ffe9b8", 0.16))
-	for i in 6:      # tükörkép
-		draw_rect(Rect2(x + 10 + (i * 5) % 9, 252 + i * 2, 66 - i * 8, 1), Color(0.03, 0.03, 0.06, 0.55 - i * 0.07))
-	draw_texture(MOTOR, Vector2(x, y))
-	draw_rect(Rect2(x + 61, y + 24, 3, 4), Color("fff4d0"))
-	draw_rect(Rect2(x + 4, y + 38, 3, 2), Color("ff4a4a"))
-	draw_rect(Rect2(x - 26, y + 38, 30, 1), Color("ff4a4a", 0.35))
-	for q in [Vector2(17, 47), Vector2(76, 48)]:      # a küllők forognak
-		var sz := _mt * 26.0
-		for a in 3:
-			var e := Vector2(cos(sz + a * 2.09), sin(sz + a * 2.09)) * 5.0
-			draw_rect(Rect2((Vector2(x, y) + q + e).round(), Vector2.ONE), Color("5c607a"))
-	for i in 12:      # a kerék mögött fölvert víz
-		var u := fposmod(_mt * 4.0 + i * 0.173, 1.0)
-		draw_rect(Rect2(roundf(x + 6 - u * (22 + i * 2)), roundf(y + 56 - sin(u * PI) * (6 + i % 4 * 3)), 2 if i % 3 == 0 else 1, 1), Color("93a4c8", 0.6 * (1.0 - u)))
+	var no := _kor % 2 == 1
+	if no and _mt > ATER / 2.0 - 0.35:
+		var a := 1.0 - smoothstep(ATER - 0.5, ATER, _mt)
+		Radio.felirat(self, Beall.t("mt_%d" % (_kor / 2 % 3 + 1)), Vector2(clampf(x + 10.0, 210.0, 306.0), 262), a, Color("f0e0c8"))
+	if x > -260.0 and x < 560.0:
+		Chopper.rajz(self, x, 190.0, _mt, -1 if not no else 1 if _mt < ATER / 2.0 + 0.15 else 2)
 
 func _core() -> void:
 	var w := CORE.get_width()

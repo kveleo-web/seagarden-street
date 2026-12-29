@@ -74,7 +74,7 @@ func _draw() -> void:
 		felirat(self, Beall.t(_s), hol)
 
 # egy vagy két sorban, középre
-static func felirat(ci: CanvasItem, s: String, also: Vector2, a := 1.0) -> void:
+static func felirat(ci: CanvasItem, s: String, also: Vector2, a := 1.0, szin := Color("d9e2a4")) -> void:
 	var sorok := [""]
 	for szo in s.split(" "):
 		var u: String = (sorok[-1] + " " + szo).strip_edges()
@@ -89,4 +89,4 @@ static func felirat(ci: CanvasItem, s: String, also: Vector2, a := 1.0) -> void:
 	var y := also.y - 12.0 * sorok.size() - 2.0
 	ci.draw_rect(Rect2(x - 5, y, w + 10, 12 * sorok.size() + 2), Color(0.05, 0.05, 0.09, 0.82 * a))
 	for i in sorok.size():
-		Iras.rajzol(ci, sorok[i], Vector2(x, y + 3 + i * 12), Color("d9e2a4", a), 1)
+		Iras.rajzol(ci, sorok[i], Vector2(x, y + 3 + i * 12), Color(szin, a), 1)
