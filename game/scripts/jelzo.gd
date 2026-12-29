@@ -51,16 +51,12 @@ func _draw() -> void:
 			var hol := j.kepernyo(h.jel).round()
 			if h.fo and _all > 5.0 and (hol.x < 4.0 or hol.x > 476.0):
 				szele[0 if hol.x < 4.0 else 1] = true
-			if h.fo and _all > 12.0 and not rajta:      # lassan táguló, halvány gyűrű
-				var q := fposmod(_t * 0.45 + hol.x * 0.01, 1.0)
-				for i in 20:
-					var v := Vector2.from_angle(i * TAU / 20.0) * (4.0 + 9.0 * q)
-					draw_rect(Rect2((hol + v).round(), Vector2.ONE), Color("ffd27a", a * 0.85 * (1.0 - q)))
+			var rala := _rajta_all(hol)      # Bluem arcára, hajára, kezére nem kerül jel; ott a tárgy fénye elég
 			var m := latszik(rajta, h.fo, _all)
-			if m > 0.0:
+			if m > 0.0 and not rala:
 				pont(self, hol, rajta, a * m, _t, h.fo)
 			if h.has("mit") and h.fo and _all > 7.0:
-				nyil(self, hol, _t, _a)
+				nyil(self, Vector2(hol.x, j.kepernyo(j.jatekos.position).y - 62.0 * z) if rala else hol, _t, _a)
 			if h.has("mit") and (is_same(h, alatta) if Beall.eger else is_same(h, itt)):
 				cimke(self, hol - Vector2(0, 22 if h.fo else 12), h.mit.call() if h.mit is Callable else h.mit)
 	for i in 2:
@@ -94,9 +90,15 @@ static func aura(n: CanvasItem, ter: Rect2, rajta: bool, a: float, t: float) -> 
 	var ero := (0.8 + 0.08 * sin(t * 3.0)) if rajta else (0.38 + 0.06 * sin(t * 1.7 + ter.position.x * 0.05))
 	Derites.be(n, ter, ero * a)
 
-# mennyire látszik a pont: rajta állva teljesen; magától csak annak, aki elakadt, előbb az, ami továbbvisz
-static func latszik(rajta: bool, fo: bool, all: float) -> float:
-	return 1.0 if rajta else smoothstep(4.0, 6.0, all) if fo else 0.6 * smoothstep(12.0, 15.0, all)
+func _rajta_all(p: Vector2) -> bool:
+	var z: float = j.get_viewport().get_canvas_transform().x.x
+	var b := j.kepernyo(j.jatekos.position)
+	return Rect2(b - Vector2(12, 58) * z, Vector2(24, 60) * z).has_point(p)
+
+# Egyféle jel van: a fénypont, és csak azon, amin az egér van, vagy ahol Bluem áll (önkritika, 2026-12-29).
+# Aki elakad, annak egyetlen nyíl mutatja, mi visz tovább.
+static func latszik(rajta: bool, _fo: bool, _mp: float) -> float:
+	return 1.0 if rajta else 0.0
 
 # Apró, éles fehér fénypont (Virág, 2026-12-25): egy képpontnyi mag, tűhegyes sugarakkal. Ha rajta az egér,
 # vagy Bluem ott áll, a sugarak kinyúlnak.

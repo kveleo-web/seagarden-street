@@ -118,7 +118,7 @@ func _menet() -> void:
 		await var_(0.5)
 		iranyit(_bl, 20, 222, 44)
 		sugo("sug_szobam")
-		get_tree().create_timer(50.0, false).timeout.connect(func(): _eleg = true)      # akkor is este lesz, ha csak az ajtót csukogatja (Virág, 2026-12-27: „ne ejtsen foglyul”)
+		get_tree().create_timer(26.0, false).timeout.connect(func(): _eleg = true)      # akkor is este lesz, ha csak az ajtót csukogatja (Virág, 2026-12-27: „ne ejtsen foglyul”)
 		while not _eleg or _latogat or _gond >= 0:
 			helyek[0].fo = _ajtocel < 0.5      # nyitott ajtónál az ajtó a dolga, csukottnál a gondolatai
 			for i in 3:
@@ -139,7 +139,7 @@ func _menet() -> void:
 	targy(28, 70, func(): _elbujt.emit(), Rect2(8, 74, 76, 44), Vector2(46, 94))
 	helyek[-1].fo = true
 	helyek[-1]["mit"] = "paplan"
-	get_tree().create_timer(26.0, false).timeout.connect(func(): if not _paplan: _elbujt.emit())
+	get_tree().create_timer(11.0, false).timeout.connect(func(): if not _paplan: _elbujt.emit())
 	await _sotet(false, 1.2)
 	await _szol("anyu", "szob_ej", 1.6)
 	iranyit(_bl, 20, 222, 40)
@@ -151,8 +151,8 @@ func _menet() -> void:
 	_paplan = true
 	Beall.hang("lepes", -18.0, 0.7)
 	await var_(1.2)
-	for i in 2:
-		await _kis_alom(i, 1.5 - i * 0.4)
+	for i in [1]:
+		await _kis_alom(i, 1.0)
 		if i == 1:      # valaki elmegy az ajtó előtt, megáll, továbbmegy
 			var a := figura("anyu", 236, 107, true)
 			a.z_index = -9
@@ -213,7 +213,7 @@ func _benyit() -> void:
 	_vendeg.queue_free()
 	_vendeg = null
 	_latogat = false
-	if _kesz_.max() or _hanyadik >= 4:      # egy végiggondolt gondolat elég, és nélküle is este lesz
+	if _kesz_.max() or _hanyadik >= 3:      # egy végiggondolt gondolat elég, és nélküle is este lesz
 		_eleg = true
 
 # aki benyit, csak az ajtónyílásban látszik: a tok és a fal eltakarja
@@ -516,8 +516,8 @@ func _becs() -> void:
 	_bl.flip_h = false
 	_k.position.x = 120.0
 	var z := Beall.zene(self, "stille", -12.0, true)
-	await _sotet(false, 1.8)
-	await setal(_bl, 54, 30)
+	await _sotet(false, 1.0)
+	await setal(_bl, 54, 40)
 	iranyit(_bl, 16, 440, 42)
 	sugo("sug_szobam")
 	targy(92, 130, func():
@@ -539,7 +539,7 @@ func _becs() -> void:
 	for q in [[50, _puncs], [316, _hogomb], [376, _kisvonat], [434, _harang]]:
 		targy(q[0] - 18, q[0] + 20, q[1], Rect2(q[0] - 24, 70, 50, 42), Vector2(q[0], 80), true)
 		helyek[-1]["mit"] = "stand"
-	get_tree().create_timer(80.0, false).timeout.connect(func(): _reggel.emit())
+	get_tree().create_timer(32.0, false).timeout.connect(func(): _reggel.emit())
 	_fara()
 	await _reggel
 	_fut_ = maxf(_fut_, 0.01)
@@ -714,7 +714,7 @@ func _fara() -> void:
 	var magatol := false
 	while _becsben and _csillag < 2:
 		await get_tree().process_frame
-		if not magatol and _elakadt(33.0):
+		if not magatol and _elakadt(16.0):
 			magatol = true
 			if _csillag == 0:
 				_csh = _bl.position + Vector2(0, -58)
@@ -729,9 +729,9 @@ func _fara() -> void:
 					await get_tree().process_frame
 				_csillag = 2
 				Beall.hang("ding", -12.0, 1.3)
-				await create_tween().tween_property(self, "_fut_", 1.0, 3.2).finished
+				await create_tween().tween_property(self, "_fut_", 1.0, 2.0).finished
 				var t := 0.0      # ha maradt még valami, körbejárhatja a kivilágított teret
-				while t < (4.0 if _fenyek >= 4 else 12.0):
+				while t < (2.5 if _fenyek >= 4 else 5.0):
 					t += get_process_delta_time()
 					await get_tree().process_frame
 				_reggel.emit()
@@ -772,7 +772,7 @@ func _tini() -> void:
 	for i in 5:
 		helyek[i]["mit"] = ["ki", "puszi", "radio", "tukor", "tanc"][i]
 	_tetlen = 0.0
-	while not _indul and not _elakadt(33.0):
+	while not _indul and not _elakadt(20.0):
 		await get_tree().process_frame
 	elenged()
 	sugo("")

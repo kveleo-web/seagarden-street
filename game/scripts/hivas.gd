@@ -256,7 +256,7 @@ func _hivas() -> void:
 		_van[i] = true
 	_menet()
 
-func _r(kulcs: String, ki := 0, auto := 1.5) -> void:      # valaki beszél: a szöveg a dia alján
+func _r(kulcs: String, ki := 0, auto := 1.0) -> void:      # valaki beszél: a szöveg a dia alján
 	_beszel = ki
 	await mond(null, kulcs, {"hol": Vector2(272, 187), "auto": auto})
 	_beszel = -1
@@ -264,7 +264,7 @@ func _r(kulcs: String, ki := 0, auto := 1.5) -> void:      # valaki beszél: a s
 func _menet() -> void:
 	_dia = "var"
 	var var_ta := 0.0
-	while _hallatszik and var_ta < 6.0:      # aki rögtön bejött, ne a várakozó képernyőt nézze
+	while _hallatszik and var_ta < 2.5:      # aki rögtön bejött, ne a várakozó képernyőt nézze
 		await get_tree().process_frame
 		var_ta += get_process_delta_time()
 	for p in get_children():
@@ -306,36 +306,34 @@ func _menet() -> void:
 	await _r("hv_8")
 	await _atrendez(1)
 	await var_(1.6)
-	await _r("hv_9")
-	await _szun()
 	await _r("hv_10")
 	_baba = true
 	await _atrendez(2)
-	await _kereses()
-	await var_(1.0)
+	await var_(1.6)
 	await _r("hv_11")
 	_beszel = VENDEG
 	await get_tree().create_timer(2.2, false).timeout
 	_pislog = 0.2
-	await get_tree().create_timer(2.0, false).timeout
+	await get_tree().create_timer(1.6, false).timeout
 	_beszel = -1
 	await _r("hv_12")
 	await _taps()
 	_kez = 0.0
 	await _szun()
 	await _r("hv_13")
-	await get_tree().create_timer(3.0, false).timeout
+	await get_tree().create_timer(1.6, false).timeout
 	await _szun()
-	await _r("hv_14", 0, 1.8)
+	await _r("hv_14", 0, 1.4)
 	Beall.hatterhang("", 0, true)
 	for i in [0, 3, 1, 7, 2, 5, 4]:
 		_van[i] = false
 		Beall.hang("csippan", -24.0, 0.7)
-		await get_tree().create_timer(0.35 if i != 5 else 1.4, false).timeout
+		await get_tree().create_timer(0.2 if i != 5 else 1.0, false).timeout
 	_dia = ""
 	_kilephet = true
 	_val = _ki_gomb().get_center()
 	sugo("sug_kilep")
+	get_tree().create_timer(9.0, false).timeout.connect(func(): if _kilephet: _kilepett.emit())
 	await _kilepett
 	_kilephet = false
 	sugo("")
@@ -347,6 +345,7 @@ func _menet() -> void:
 	Beall.hang("ding", -12.0, 1.7)
 	_kartya = 1
 	_val = _igen().get_center()
+	get_tree().create_timer(9.0, false).timeout.connect(func(): if _kartya > 0: _elfogadta.emit())
 	await _elfogadta
 	_kartya = 0
 	Beall.hang("csippan", -14.0, 1.2)
@@ -355,10 +354,10 @@ func _menet() -> void:
 
 # „Senkinek nem kell aggódnia”: a fekete kockák egyenként bekapcsolódnak
 func _csend() -> void:
-	await get_tree().create_timer(0.8, false).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	_bev["mind"] = true
 	Beall.hang("csippan", -24.0, 1.5)
-	await get_tree().create_timer(1.6, false).timeout
+	await get_tree().create_timer(0.8, false).timeout
 
 func _kereses() -> void:
 	await _szun()
@@ -368,8 +367,12 @@ func _kereses() -> void:
 		_val = _doboz(8).get_center()
 		_van["volt"] = true
 	sugo("sug_integet" if _sotet else "sug_abra")
+	var ido := 0.0
 	while not _megvan:
 		await get_tree().process_frame
+		ido += get_process_delta_time()
+		if ido > 16.0 and not _jel:      # aki nem találja, annak is megy tovább a hívás
+			_ez(OV)
 		if _jel:
 			_keres = false
 			await _szun()
@@ -453,7 +456,7 @@ func _taps() -> void:
 	_tapsol = true
 	sugo("sug_taps")
 	var ido := 0.0
-	while ido < (6.0 if _tapsok == 0 else 4.6):
+	while ido < (4.0 if _tapsok == 0 else 3.4):
 		await get_tree().process_frame
 		var dt := get_process_delta_time()
 		ido += dt
@@ -465,7 +468,7 @@ func _taps() -> void:
 	_tapsol = false
 	sugo("")
 	_ul.frame = 0
-	await get_tree().create_timer(2.1, false).timeout      # mindenki abbahagyta
+	await get_tree().create_timer(1.4, false).timeout      # mindenki abbahagyta
 	_ul.frame = 2
 	await get_tree().create_timer(0.3, false).timeout
 	_ul.frame = 1
@@ -731,9 +734,9 @@ func _targyal() -> void:
 	Beall.hatterhang("eso", -24.0)
 	if _mo:
 		_mo.stop()
-	await get_tree().create_timer(3.4, false).timeout
+	await get_tree().create_timer(1.6, false).timeout
 	_pislog = 0.18
-	await get_tree().create_timer(1.8, false).timeout
+	await get_tree().create_timer(1.2, false).timeout
 	Beall.hang("dobban", -18.0, 1.4)
 	var v := figura("vezeto", 460, 200, true)
 	v.modulate.a = 0.0
@@ -746,14 +749,14 @@ func _targyal() -> void:
 	await setal(v, 460, 34)
 	_figurak.erase(v)
 	v.queue_free()
-	await get_tree().create_timer(3.6, false).timeout
+	await get_tree().create_timer(1.8, false).timeout
 	_sotet = true
 	Beall.hang("kattan", -10.0, 0.6)
-	await get_tree().create_timer(4.2, false).timeout
+	await get_tree().create_timer(2.4, false).timeout
 	_baba_kez = true
 	_sotet = false
 	Beall.hang("kattan", -10.0, 0.9)
-	await get_tree().create_timer(3.2, false).timeout
+	await get_tree().create_timer(2.2, false).timeout
 	vege.emit(true)
 
 # --- rajz ---

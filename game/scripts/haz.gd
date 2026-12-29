@@ -21,6 +21,7 @@ var indul := false          # próbához: az utolsó évtől
 var innen := 0               # mentésből: 1 hétvége, 2 a szobája, 3–5 a későbbi évek
 var evek := false            # próbához: a kész padlástól
 var _resz := 1
+var csak := 0                # melyik darabja kell: 1 a péntek és a szombat, 2 a szobája és a robogós fiú, 0 a többi
 var _bl: AnimatedSprite2D
 var _s := 0.0                # hol tart az úton
 var _celpontja := -1.0
@@ -1001,7 +1002,12 @@ func _forog() -> void:
 		Beall.pont(1)
 	if _resz == 2:
 		await _hetvege()
-		await _sotet(true, 1.6)
+		await _sotet(true, 1.0)
+		if csak == 1:
+			for p in _hangs + _hos:
+				p.stop()
+			vege.emit(true)
+			return
 		_resz = 3
 		Beall.pont(2)
 	await _kesobb()
@@ -1064,8 +1070,10 @@ func _csond(t: float) -> void:      # egy pillanatra mindenki elhallgat
 	await get_tree().create_timer(t, false).timeout
 
 var _kerdezte := {}
+var _felelt := 0
 func _felel(ki: String, k: String) -> void:
 	var fent := ki in ["anyu", "apu"]
+	_felelt += 1
 	if _kerdezte.has(ki + k):      # ugyanazt másodszor: rá se néz
 		await _csond(1.0)
 		create_tween().tween_property(self, "_fal", 0.0, 0.8)
@@ -1255,11 +1263,11 @@ func _pentek() -> void:
 	var ott := 0.0
 	while true:      # aki egyszer leült és felállt, annak lassan vége az estének
 		await get_tree().process_frame
-		if _elakadt():
+		if _elakadt(20.0):
 			break
 		if _ult > 0 and not _ul and not _fog:
 			ott += get_process_delta_time()
-			if ott > 11.0:
+			if ott > 5.0:
 				break
 	_szabad = false
 	allj(_bl)
@@ -1306,7 +1314,7 @@ func _hetvege() -> void:
 				_szolal("nagy", "haz_hiv3", 1.5)
 			else:
 				_szolal("apu_", "haz_hiv4", 1.5)
-		if ott > 75.0 or (_szok.zseb.is_empty() and ((_ult >= 2 and ott > 14.0) or ott > 34.0)):      # amíg van mit mondania, van rá ideje
+		if ott > 34.0 or _felelt >= 2 or (_szok.zseb.is_empty() and ((_ult >= 2 and ott > 8.0) or ott > 20.0)):      # két felelet elég; a harmadik már ugyanaz
 			break
 	_szavas(false)
 	_szabad = false
@@ -1444,6 +1452,8 @@ func _kesobb() -> void:
 		_fal = 0.0
 	if robogos or (not indul and innen < 3):
 		await _robogos()
+	if csak == 2:
+		return
 	for kor in range(2 if indul else clampi(innen - 3, 0, 2), 3):
 		_kor = kor
 		Beall.pont(3 + kor)

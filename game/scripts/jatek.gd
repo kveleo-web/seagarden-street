@@ -169,7 +169,7 @@ func _indit() -> void:
 		allt = await _fejezet()
 	elif _menu.honnan == 3:
 		_ut = {"robogos": true} if _menu.jelenet == 8 else {}
-		allt = await _innentol(["level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "berlin", "haz", "panel"][_menu.jelenet])
+		allt = await _innentol(["level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "berlin", "szobam", "panel"][_menu.jelenet])
 	else:
 		allt = await _innentol({2: "nemet", 4: "haz", 5: "hazateres", 6: "asztal", 7: "vonat", 8: "hivas", 9: "utca"}[_menu.honnan])
 	while allt:      # a demó határa: a képeslapról egyenesen folytatható
@@ -185,12 +185,13 @@ func _indit() -> void:
 # A játék sorrendje. Minden állomásnál ment, onnan folytatható (Beall.allas_ki).
 # Az elejétől az „este” állomásig tart a demó: Terrence üzenete a kantinban, a gyerekkor, Karl, a hazalátogatás, aztán az az este (szerkesztés, 2026-12-29).
 # Ami utána jön, a képeslapról folytatható; onnan ugyanaz a hétfő megy tovább, a kihagyott emlékekkel.
-const SORREND := ["auto", "flida", "ovi_kint", "ovi", "otthon", "gep", "haz", "hazateres", "este",
-	"jelen", "bolt", "lift", "nemet", "nyaralo", "level", "ora", "vendeg", "tabor", "szolo", "pc", "evek", "berlin", "vonat", "panel", "asztal", "hivas", "utca", "lepcsohaz", "lakas", "kor"]
+# A gyerekkor és a mostani hétfő váltakozik, a ház nem jön egy tömbben (átrendezés a külső átnézések nyomán, 2026-12-29).
+const SORREND := ["auto", "flida", "ovi", "otthon", "haz", "hivas", "gep", "szobam", "hazateres", "este",
+	"jelen", "bolt", "lift", "nemet", "ovi_kint", "nyaralo", "level", "ora", "vendeg", "tabor", "szolo", "hazevek", "pc", "evek", "berlin", "vonat", "haz41", "panel", "asztal", "utca", "lepcsohaz", "lakas", "kor"]
 const DEMO_VEGE := "este"
 # Bluem hány éves a jelenet elején és a végén. Ami nincs itt, az a jelen (42). Ahol nagyot ugrik az idő, a haja mutatja (hajido.gd).
-const KORA := {"auto": [4, 4], "flida": [4, 4], "ovi_kint": [4, 4], "ovi": [4, 4], "otthon": [4, 4], "nyaralo": [5, 42], "haz": [5, 18], "level": [42, 17], "ora": [17, 17], "panel": [37, 42], "vendeg": [9, 9], "gep": [10, 10], "tabor": [11, 11],
-	"szolo": [15, 17], "pc": [18, 18], "evek": [18, 26], "berlin": [24, 24], "vonat": [26, 26], "hazateres": [30, 41]}
+const KORA := {"auto": [4, 4], "flida": [4, 4], "ovi_kint": [4, 4], "ovi": [4, 4], "otthon": [4, 4], "nyaralo": [5, 42], "haz": [5, 5], "szobam": [12, 16], "hazevek": [16, 18], "level": [42, 17], "ora": [17, 17], "panel": [37, 42], "vendeg": [9, 9], "gep": [10, 10], "tabor": [11, 11],
+	"szolo": [15, 17], "pc": [18, 18], "evek": [18, 26], "berlin": [24, 24], "vonat": [26, 26], "hazateres": [30, 37], "haz41": [41, 41]}
 var _kora := -1
 var _ment := false
 var _resz := 0
@@ -254,14 +255,29 @@ func _lepes(nev: String) -> void:
 			await _nyaralo()
 		"haz":
 			var ha = _uj("haz")
-			ha.innen = _resz
+			ha.innen = mini(_resz, 1)
+			ha.csak = 1
+			await _jelenet(ha)
+		"hazevek":      # a babák évei és az indulás
+			var hv = _uj("haz")
+			hv.innen = maxi(_resz, 3)
+			await _jelenet(hv)
+		"szobam":      # a saját szobája, a tükör, a robogós fiú
+			var ha = _uj("haz")
+			ha.innen = 2
+			ha.csak = 2
 			ha.robogos = _ut.get("robogos", false)
 			_ut.erase("robogos")
 			await _jelenet(ha)
 		"hazateres":
 			var ht = _uj("hazateres")
+			ht.rovid = true
 			ht.honnan = _resz
 			await _jelenet(ht)
+		"haz41":
+			var hn = _uj("hazateres")
+			hn.honnan = 2
+			await _jelenet(hn)
 		"level":
 			await _level()
 		"este":
@@ -327,11 +343,11 @@ func _kor() -> void:
 # Időfelirat a jelenet elején: a jelenben mindig ugyanaz a hétfő. Ahol nem tudni, mikor vagyunk, ott nincs (a tábornál szándékosan).
 # ahol Bluem még gyerek, vagy közelkép van: ott nem jön elő a robogós érzés
 const GYEREK := ["haz.gd", "nyaralo.gd", "puszta.gd", "vendeg.gd", "gep.gd", "tabor.gd", "szolo.gd", "kert.gd", "ovi.gd", "ovi_kint.gd", "otthon.gd", "flida.gd", "hatul.gd", "kor_lift.gd"]
-const MIKOR := {"berlin": "berlin", "kantin": "hetfo", "auto": "1988", "ovi_kint": "masnap", "jelen": "hetfo", "nemet": "hetfo", "nyaralo": "nyar", "haz": "pentek", "level": "hetfo", "asztal": "hetfo", "hivas": "hetfo", "lepcsohaz": "hetfo", "kor_lakas": "hetfo"}
+const MIKOR := {"berlin": "berlin", "kantin": "hetfo", "auto": "1988", "ovi": "masnap", "jelen": "hetfo", "nemet": "hetfo", "nyaralo": "nyar", "haz": "pentek", "level": "hetfo", "asztal": "hetfo", "hivas": "hetfo", "lepcsohaz": "hetfo", "kor_lakas": "hetfo"}
 var _mikor: Sprite2D
 func _idofelirat(n: Node) -> void:
 	var nev: String = n.get_script().resource_path.get_file().get_basename()
-	if not MIKOR.has(nev):
+	if not MIKOR.has(nev) or (n.get("innen") is int and n.innen > 1):      # a ház későbbi részei nem azon a pénteken vannak
 		return
 	var f: String = "res://art/cim/%s.png" % MIKOR[nev]
 	if not ResourceLoader.exists(f):
@@ -354,7 +370,7 @@ func _idofelirat(n: Node) -> void:
 func _jelenet(n: Node) -> Variant:
 	_szin.add_child(n)
 	if Beall.robogo and n is Jelenet and not n is Robogo and not n.get_script().resource_path.get_file() in GYEREK:
-		Jelek.magatol(n)
+		Jelek.elore(n)
 	_idofelirat(n)
 	var v := {}      # ha már kivilágosodás közben véget ér, az se vesszen el
 	n.vege.connect(func(e = null): v["e"] = e, CONNECT_ONE_SHOT)

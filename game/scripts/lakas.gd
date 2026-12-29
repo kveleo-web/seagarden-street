@@ -62,6 +62,7 @@ func _ready() -> void:
 	_keszlet()
 	fenyforras([[Vector2(248, 90), 230.0, Color(1.0, 0.85, 0.6, 0.6)], [Vector2(345, 160), 120.0, Color(1.0, 0.8, 0.5, 0.5)], [Vector2(50, 185), 110.0, Color(1.0, 0.8, 0.5, 0.5)]])
 	legkor({"feny": Vector2(248, 110), "sugar": Vector2(330, 190), "sotet": 0.35, "por": 0.15}, 480.0)
+	_estifeny()
 	Beall.hatterhang("eso", -26.0)
 	_teri = _ulo("terrence", 178, 235, false)
 	Rajz.uj(self, 3, _tel_rajz)
@@ -71,6 +72,8 @@ func _ready() -> void:
 	_nyomoz.set_meta("szorny", 0.0)
 	add_child(_nyomoz)
 	szorny(_nyomoz)
+	if demo:
+		_film = true      # a filmes este: ezért szeretnek együtt lakni
 	if _este():
 		_pakol()
 	if este:
@@ -80,6 +83,32 @@ func _ready() -> void:
 	_latott = Beall.vett.size()
 	Telefon.setalva(self, 41, func(): return {"u": 0.0, "le": false, "ido": "tf_itthon", "jel": 4})
 	_futas()
+
+# Egy meleg fény a kanapé fölött, egy kicsi az íróasztalnál, egy a konyhában; a többi hátrébb húzódik (önkritika, 2026-12-29).
+var _estif: ShaderMaterial
+func _estifeny() -> void:
+	var r := ColorRect.new()
+	r.position = Vector2(-40, -40)
+	r.size = Vector2(560, 350)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.z_index = -6
+	_estif = ShaderMaterial.new()
+	_estif.shader = load("res://shaders/szobafeny.gdshader")
+	_estif.set_shader_parameter("lampa", [Vector4(206, 176, 118, 128), Vector4(44, 186, 58, 52), Vector4(350, 166, 58, 66), Vector4(248, 80, 62, 58), Vector4(0, 0, 1, 1)])
+	_estif.set_shader_parameter("ero", [1.0, 0.8, 0.62, 0.7, 0.0])
+	_estif.set_shader_parameter("sotet", 0.58)
+	r.material = _estif
+	add_child(r)
+
+# ugyanaz a fény azokra, akik a sötétítés előtt vannak (a csukott dobozok)
+func _fenyben(p: Vector2) -> Color:
+	var f := 0.0
+	var l: Array = _estif.get_shader_parameter("lampa")
+	var e: Array = _estif.get_shader_parameter("ero")
+	for i in l.size():
+		var d := Vector2((p.x - l[i].x) / l[i].z, (p.y - l[i].y) / l[i].w).length()
+		f = maxf(f, e[i] * (1.0 - smoothstep(0.25, 1.0, d)))
+	return Color.WHITE.lerp(Color(0.46, 0.45, 0.58), 1.0 - f)
 
 # amit régebben rendelt, az már a helyén van; az idei még dobozban
 func _keszlet() -> void:
@@ -186,6 +215,7 @@ func _helyek() -> void:
 			targy(106, 127, _fotok, Rect2(110, 146, 30, 20), Vector2(125, 142))
 			diszlet(148, 156, _kopog, Rect2(146, 100, 8, 60), Vector2(150, 140))
 			targy(176, 214, _kanape, Rect2(158, 196, 60, 40), Vector2(200, 186))
+			helyek[-1].fo = demo and not _tanyer      # ma Terrence főzött (kantin, első perc): előbb együtt esznek
 			diszlet(160, 174, _ablak, Rect2(168, 46, 46, 134), Vector2(190, 110))
 			targy(280, 296, _fuleset, Rect2(280, 186, 14, 18), Vector2(287, 184))      # a fogason, az ajtó mellett
 			helyek[-1]["mit"] = func(): return "fules_le" if _fules else "fules"
@@ -199,7 +229,7 @@ func _helyek() -> void:
 			diszlet(16, 40, _fuzer_, Rect2(10, 38, 78, 14), Vector2(28, 54))
 		2:
 			hely(290, 298, _maszik.bind(0), false, false, Vector2(292, 84))
-			if _dob.is_empty() or _dob[0].nyit:
+			if (_dob.is_empty() or _dob[0].nyit) and (_tanyer or not demo):
 				targy(308, 344, _lefekszik, Rect2(294, 104, 58, 24), Vector2(326, 98))
 				helyek[-1].fo = true
 			if Beall.levele == 1:
@@ -1015,6 +1045,8 @@ func _melle() -> void:
 	ugrik(kamera, z.x, h, 0.7)
 	await var_(0.5)
 	kovet = k
+	if demo:
+		_helyek()      # most már le lehet feküdni
 	Beall.hatterhang("eso", -26.0)
 	_bl_ul.queue_free()
 	_bl_ul = null
@@ -1371,7 +1403,7 @@ func _hatul(r: Rajz) -> void:
 func _elol(r: Rajz) -> void:
 	for d in _dob:
 		if not d.nyit:
-			r.draw_texture_rect_region(T, Rect2(d.x - 20, d.y - 40, 40, 40), Rect2(d.k * 40, 0, 40, 40))
+			r.draw_texture_rect_region(T, Rect2(d.x - 20, d.y - 40, 40, 40), Rect2(d.k * 40, 0, 40, 40), _fenyben(Vector2(d.x, d.y - 12)))
 	# a korlátok a galérián járó Bluem előtt
 	for x in [14, 26, 38, 50, 62, 74]:
 		r.draw_texture_rect_region(KEP, Rect2(x, 110, 1, 18), Rect2(x, 110, 1, 18))
@@ -1416,7 +1448,7 @@ func _fent(r: Rajz) -> void:
 				r.p(296, 107, 60, 2, Color("2a2028"))
 			if demo and _ketten:
 				_fules_esik(r)
-			if 19 in _kint:
+			if 19 in _kint and not demo:      # a demó végén csak a két választható fény ég
 				for k in 3:
 					Kocka.kor(r, Vector2(226, 232), 34.0 - k * 9.0, Color(1.0, 0.95, 0.7, 0.07 * _sotet))
 				_db(r, 19, HOLMI[19][1])
@@ -1525,7 +1557,11 @@ func magatol() -> bool:
 # este: föl a hálóba, az ágyon álló dobozt kibontja, lefekszik
 func _magacel() -> Dictionary:
 	if _szint == 2:
+		if demo and not _tanyer:
+			return _keres_hely("_maszik")
 		return _keres_hely("_lefekszik") if _dob.is_empty() or _dob[0].nyit else helyek[0]
+	if demo and not _tanyer and _szint == 0:
+		return _keres_hely("_kanape")
 	return _keres_hely("_maszik", _szint == 0)
 
 func _keres_hely(nev: String, utolso := false) -> Dictionary:

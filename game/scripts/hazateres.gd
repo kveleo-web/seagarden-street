@@ -17,6 +17,7 @@ const BABAK := [[262, 138], [274, 138], [310, 138], [320, 138], [172, 134], [184
 const BDB := [0, 14, 42]
 
 var masodik := false         # próbához: a 37 éves látogatástól
+var rovid := false            # a harmadik látogatás később, külön jön (jatek.gd, haz41)
 var honnan := 0               # mentésből: hányadik látogatás; +3, ha az előzőn nem mondta ki, hogy Terrence-szel él
 var harmadik := false        # próbához: az utolsó látogatástól
 var _ev := 0
@@ -74,7 +75,7 @@ func _forog() -> void:
 	_sotet(false, 1.2)
 	while true:
 		await _latogatas()
-		if _ev == 2:
+		if _ev == 2 or (rovid and _ev == 1):
 			break
 		await _evek()
 		Beall.pont(_ev + (0 if _kimondta else 3))
@@ -301,7 +302,8 @@ func _leulok() -> void:
 		await var_(1.4)
 		_volt["kesz"] = true
 	await var_(0.8)
-	if _ev == 0:
+	if _ev == 0 and not _volt.get("ej", false):      # egyszer aludtak ott
+		_volt["ej"] = true
 		await _ejszaka()
 	elif _ev == 1:
 		await _estere()
@@ -337,8 +339,8 @@ func _ejszaka() -> void:
 	_kozelit(1.0, Vector2(240, 135))
 	var nappal_ := _szint
 	var tw := create_tween().set_parallel()
-	tw.tween_property(_eg2, "modulate:a", 1.0, 2.2)
-	tw.tween_property(self, "_szint", nappal_ * 0.6, 2.2)
+	tw.tween_property(_eg2, "modulate:a", 1.0, 1.2)
+	tw.tween_property(self, "_szint", nappal_ * 0.6, 1.2)
 	await tw.finished
 	await var_(1.0)
 	await _szolal("anyu", "ht_a6", 1.4)
@@ -351,11 +353,11 @@ func _ejszaka() -> void:
 		await tw.finished
 		await var_(0.7)
 	_hangs[0].volume_db = -60.0
-	await get_tree().create_timer(2.4, false).timeout
+	await get_tree().create_timer(1.4, false).timeout
 	tw = create_tween().set_parallel()
-	tw.tween_property(_eg2, "modulate:a", 0.0, 2.4)
-	tw.tween_property(self, "_szint", nappal_, 2.4)
-	tw.tween_method(func(v): _tvbe = [v, v], 0.0, 1.0, 2.4)
+	tw.tween_property(_eg2, "modulate:a", 0.0, 1.5)
+	tw.tween_property(self, "_szint", nappal_, 1.5)
+	tw.tween_method(func(v): _tvbe = [v, v], 0.0, 1.0, 1.5)
 	await tw.finished
 	await _szolal("anyu", "ht_a7", 1.4)
 
@@ -406,13 +408,13 @@ func _kimondja() -> void:
 	if kimondta:      # ha nem jött ki belőle, nincs min összeveszni
 		_volt["mondta"] = true
 		_hangs[1].volume_db = -30.0
-		await get_tree().create_timer(3.4, false).timeout
+		await get_tree().create_timer(1.8, false).timeout
 		await _veszekszenek()
 	Beall.hang("kattan", -14.0, 0.8)      # apu felhangosítja
 	_fal = 9.0
-	await get_tree().create_timer(2.2, false).timeout
-	await _szolal("anyu", "ht_a5", 1.8)
 	await get_tree().create_timer(1.4, false).timeout
+	await _szolal("anyu", "ht_a5", 1.6)
+	await get_tree().create_timer(0.7, false).timeout
 	_kep = 1.0
 	Beall.hang("koppan", -8.0, 0.8)
 	await get_tree().create_timer(1.6, false).timeout

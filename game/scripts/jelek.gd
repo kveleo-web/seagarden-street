@@ -15,7 +15,7 @@ var _tomeg: Node2D
 var _hol: Array = []
 
 # egyszer, valamikor magától, ha már Bluemé az irányítás
-static func magatol(jel: Jelenet) -> void:
+static func elore(jel: Jelenet) -> void:
 	var n := _uj(jel)
 	n._var = randf_range(28.0, 60.0)
 

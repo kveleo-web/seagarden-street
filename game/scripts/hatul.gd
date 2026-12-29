@@ -404,7 +404,7 @@ func _ablakhoz() -> void:
 		if not tett and not evett and ido > 4.0:
 			tett = true
 			_letesz()
-		if not volt_or and (ido > 8.0 or (_para.rajzolt > 420.0 and ido > 5.0)):
+		if not volt_or and (ido > 5.5 or (_para.rajzolt > 420.0 and ido > 4.0)):
 			volt_or = true
 			await _megallnak()
 		var kesz: bool = jobb or Input.is_action_just_pressed("ok")
@@ -412,7 +412,7 @@ func _ablakhoz() -> void:
 		if volt_or:
 			utana = 0.0 if _para.rajzolt > vonal else utana + minf(get_process_delta_time(), 0.1)
 			vonal = _para.rajzolt
-		if volt_or and (kesz or utana > 14.0):      # magától is elalszik
+		if volt_or and (kesz or utana > 6.0):      # magától is elalszik
 			break
 		if not volt_or and kesz:
 			ido = 100.0
