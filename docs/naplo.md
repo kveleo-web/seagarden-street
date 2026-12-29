@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29: Terrence anyukája, csattanó nélkül
+
+**Mit:** a három mondata a családi képeknél új (`cs_m0`–`cs_m2`, hang nem volt hozzájuk). A teraszon felvett mondatai még a régiek.
+
+**Miért:** Virág: „egyszerű ember konzervatív szarkazmusa legyen”.
+
+**Nyom:** `docs/szereplok.md`, Terrence anyukája.
+
+**Ellenőrzés:** a képek magyarul és angolul megnézve.
+
 ## 2026-12-29: külső átnézések (Codex, Gemini) hibái javítva
 
 **Mit:**

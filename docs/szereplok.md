@@ -58,6 +58,12 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 
 ## Terrence anyukája (Virág, 2026-12-28)
 
+**Hogyan szarkasztikus (Virág, 2026-12-29):** egyszerű ember konzervatív szarkazmusa. Nem viccel, nem csattanóra beszél: ami neki idegen, azt a maga világa szerint érti, és így mondja ki.
+- A veje laktózérzékeny; ő úgy tudja, „nem szereti”, és „anélkül kell neki csinálni”. Hogy baja is lehet tőle, az nem jut eszébe.
+- Bluem negyven fölött van, szóval szerinte ami eddig nem lett meg, az már nem is kell. Hogy Bluemnek még tervei vannak, és nem gyereken át akar kiteljesedni, hanem ő maga akar szép, okos és megdicsérhető lenni, az neki idegen.
+- Ő tizenévesen szerelmes volt, és legkésőbb tizennyolc évesen keményen dolgozott. Bluem huszonnyolc évesen kezdett teljes munkaidőben, és belül legfeljebb harminc-harminckettő.
+- Ezt a játék nem mondja ki és nem magyarázza. Csak a mondatai látszanak, és hogy Bluem nem felel rájuk.
+
 Egy lakótelepi panel ötödikén laknak, a terasz tele az ő növényeivel; ajándékba is mindig növényt kér. Bluemet csak a parfümök és a kozmetikumok érdeklik, élőlényről nem tud gondoskodni: a kapott növény két hét múlva elpusztul. Az anyuka eleinte lelkesen magyarázott neki a növényekről és a főzésről, de pár év alatt föladták.
 
 Rövid, hullámos, féloldalt elválasztott szőke haj, kicsit irodai „karen”. Fix elképzelései vannak arról, ki hány évesen milyen: 35 fölött mindenki hízik, a negyvenet el kell fogadni. Bluem ezért szereti: nem lehet elvárni tőle, hogy megválogassa a szavait, vagy kivárja a jobb fényt. Nem tartozik a mosolyogva marók közé. A családjukban mindenkinek szabályos a feje. A fotókon (`csaladi.gd`) és a teraszon (`panel.gd`) szerepel. Hangjának jelölt: Mária, angolul Eryn (Virág még nem hallotta).
@@ -98,4 +104,4 @@ Rajz: `game/tools/tartasok.py`, a játékban `cselekves.gd`. A rajzokhoz a figur
 - **Nyaraló:** Ute szívószállal iszik, Uwe nyújt, Ingrid labdát pattogtat, Heidi jégkrémet eszik. **Berlin:** a bácsi térképet néz.
 - **Állatok a városban:** csöves krokodil kartonon, takaróban (körút, a kiadó üzlet előtt), sálas, poharas galamb (lángosos, pláza, peron), hosszú kabátos, napszemüveges zsiráf, aki fölülről nézi a kirakatot (presszó, pláza). Senki nem nézi meg őket, és szöveg nincs róluk.
 
-**Terrence anyukája** szárazabb lett: „Én reggel velük kávézom. Ők legalább végighallgatnak.” Nem gonosz, magán is nevet („Ezt nem lehet elpusztítani. Én már próbáltam.”). A családi képeken Bluem nagyjából Terrence-korú, sima arcú, átlagos; ami torzít, az az ő szeme, és Terrence ugyanazt a képet rendesnek látja.
+**Terrence anyukája** nem csattanóra beszél, lásd a saját részét. Nem gonosz. A családi képeken Bluem nagyjából Terrence-korú, sima arcú, átlagos; ami torzít, az az ő szeme, és Terrence ugyanazt a képet rendesnek látja.

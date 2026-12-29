@@ -104,7 +104,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - Ha a játékos nem nyúl hozzá, a játék legfeljebb 35 mp után magától továbblép (`Beall.MAGATOL`). Kivétel a tábori színház.
   - A homokvárat egyedül, próbálgatva építi föl; hogyan kell, azt semmi nem súgja. Ha kész, anyu nem mondja, hogy majd apu megcsinálja, és a siker később is érződik.
   - A családi fotókon Bluem átlagos, sima arcú, nagyjából Terrence-korú; sosem néz ki idősebbnek Terrence anyukájánál. Mi, a készítők józanul és jóindulattal nézünk Bluemre; a rémület a játéké.
-  - Terrence anyukája árnyalt és szarkasztikus, a maga egyszerű módján.
+  - Terrence anyukája árnyalt és szarkasztikus, a maga egyszerű módján: egy egyszerű ember konzervatív szarkazmusa, csattanó nélkül. A veje laktózérzékenysége neki annyi, hogy „nem szereti”; Bluem negyven fölötti tervei idegenek neki (`docs/szereplok.md`).
   - Az egész játék felváltva nosztalgikus (gyerekkor) és álomszerű (hétfők). A lámpák udvara és az árnyék lehet nem pixeles, ha visszafogottan keveredik a rajzzal.
   - A strandon rap szól.
 - A Plum Street Eleven külön, élő projekt (`kveleo-web/PaprikaCombat-Repo`). Ehhez a repóhoz nem nyúlsz, csak olvashatod.
