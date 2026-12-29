@@ -73,7 +73,7 @@ ALAK.bluem_tini = { ...ALAK.bluem_kamasz, haj: 'tupir', k: R('kruha', 0, 1, 2, 3
 Object.assign(ALAK.bluem_ovis_ul, { ules: 18, comb: 12.5 });      // a samlin: gyerekláb, nem felnőtt székhez
 // rózsaszín napszemüveg (Virág, 2026-12-28): a robogós nyáron, és felnőttként, ha mentoráltnak érzi magát, fölveheti
 const NAPSZ = ['8a2a58', 'e0609a', 'ffb4d0'];
-ALAK.bluem_top = { ...ALAK.bluem_kamasz, csupa: 1, top: 1, cipzar: 0, vallpatt: 1, pattanas: 1, alja: 35, v: 12.4, c_: 11.8 };      // nyári top, csupasz, pattanásos váll
+ALAK.bluem_top = { ...ALAK.bluem_kamasz, csupa: 1, top: 1, cipzar: 0, vallpatt: 1, pattanas: 1, alja: 35, v: 12.4, d: 8.4, c_: 11.8 };      // nyári top, csupasz, pattanásos váll
 ALAK.bluem_napsz = { ...ALAK.bluem_top, napszemuveg: NAPSZ };
 ALAK.bluem_felnott_napsz = { ...ALAK.bluem_felnott, frufru: 3, napszemuveg: NAPSZ };
 ALAK.bluem_kamasz_ul = { ...ALAK.bluem_kamasz, ul: 1 };
@@ -267,7 +267,7 @@ function kep(A, F) {
     : [[-nw - .6, a0 - 1.8], [nw, a0 - 2.4], [v - 1.6, sh + .4], [v + .2, sh - 4], [v - .3 + has * .5, mix(sh, dr, .6)], [d + has, dr - 1], [Math.max(c, d + has * .7), hp + 1], [mix(c, jobb, .6), mix(hp, al, .5)], [jobb, al], [bal, al], [mix(-c, bal, .6), mix(hp, al, .5)], [-c, hp + 1], [-d, dr], [-v + .6, mix(sh, dr, .6)], [-v - .2, sh - 4], [-v + 1.4, sh + .5]];
   const torzs = new Set(); folt(tor.map(P), (x, y, a, b) => { torzs.add(x + ',' + y); return ru(x, y, a, b); });
   // rövidnadrág dereka, illetve az egyrészes fürdőruha pántja: fölötte bőr van
-  if (A.gatya || A.dressz) { const yd = P([0, 47])[1], ym = P([0, sh - (kid ? 4 : 7)])[1], g = A.gatya, pant = CX + (dol(sh) + (kid ? .6 : 1)) * s; for (const [q, c0] of [...px]) { const [x, y] = q.split(',').map(Number), i = k.indexOf(c0); if (i < 1 || !torzs.has(q)) continue; if (g && y > yd) px.set(q, g[Math.min(2, i - 1)]); if (A.dressz && y < ym && Math.round(x) !== Math.round(pant)) px.set(q, BOR[i]); } }
+  if (A.gatya || A.dressz) { const yd = P([0, 47])[1], ym = P([0, sh - (kid ? 4 : 7)])[1], g = A.gatya, pant = CX + (dol(sh) + (kid ? .6 : 1)) * s; for (const [q, c0] of [...px]) { const [x, y] = q.split(',').map(Number), i = k.indexOf(c0); if (i < 1 || !torzs.has(q)) continue; if (g && y > yd) px.set(q, g[Math.min(2, i - 1)]); if (A.dressz && y < ym && Math.abs(x - pant) > .8) px.set(q, BOR[i]); } }
   // a ruha alja (szegély) és a nagy ráncok: a ruhán belül maradnak
   const ks = [k[1], k[2], k[3]], sor = (h, col, x0 = -99, x1 = 99) => { const y = Math.round(P([0, h])[1]), cs = CX + (dol(h) + SX) * s; for (let x = 0; x < W; x++) if (x >= cs + x0 * s && x <= cs + x1 * s && ks.includes(get(x, y))) put(x, y, typeof col === 'function' ? col(x) : col); };
   const vonal = (a, b, col) => { const A1 = P(a), B1 = P(b), n = Math.ceil(Math.hypot(B1[0] - A1[0], B1[1] - A1[1])) || 1; for (let i = 0; i <= n; i++) { const x = mix(A1[0], B1[0], i / n), y = mix(A1[1], B1[1], i / n); if (ks.includes(get(x, y))) put(x, y, col); } };
@@ -287,7 +287,8 @@ function kep(A, F) {
     if (A.minta === 'smiley') { const r = kid ? 3.4 : 4.4; for (let y = -5; y <= 5; y++) for (let x = -5; x <= 5; x++) if (Math.hypot(x, y) <= r) f(x, y, x > 1.5 && y > 0 ? 'e08a2a' : 'f2c14e'); f(-1, -1, '2a2a30'); f(-1, -2, '2a2a30'); f(2, -1, '2a2a30'); f(2, -2, '2a2a30'); for (const [x, y] of [[-2, 1], [-1, 2], [0, 2], [1, 2], [2, 2], [3, 1]]) f(x, y, '2a2a30'); f(-2, 5, 'f2c14e'); f(-2, 6, 'f2c14e'); f(1, 5, 'e08a2a'); }
     else { for (const [x, y, w] of [[0, -4, 1], [-1, -3, 3], [-4, -2, 9], [-3, -1, 7], [-2, 0, 5], [-2, 1, 5], [-3, 2, 2], [2, 2, 2]]) for (let i = 0; i < w; i++) f(x + i, y, PAL['kruha.2']); for (const [x, y] of [[-3, 5], [-2, 5], [-1, 6], [0, 5], [1, 5], [2, 6], [3, 5]]) f(x, y, PAL['viz.4']); } }
   // top: a mellkas felső része és a váll csupasz, a pánt a ruha színe; csak a ruhára esik
-  if (A.top) { folt([[-v - 1, a0 + 1], [v + 1, a0 + 1], [v + 1, sh - 3.4], [.6, sh - 5], [-v - 1, sh - 4]].map(P), (x, y, a, b) => x > b - 1.6 ? BOR[3] : BOR[2], ks); vonal([-1.4, sh - 5], [-.6, a0 - .4], k[1]); vonal([-.6, sh - 5], [.2, a0 - .4], k[2]); }
+  // trikó: kerek, kis kivágás a nyak tövében; a váll és a kar csupasz (a kar foltja adja)
+  if (A.top) folt([[-1.8, a0 + 1], [v - 2, a0 + 1], [v - 2.2, sh - 1.6], [1.8, sh - 3], [-.4, sh - 2.2]].map(P), (x, y, a, b) => BOR[2], ks);
   // gallér
   if (!A.hajtoka && !A.csupa) folt((kid ? [[-nw - 1, a0 - 1.4], [0, a0 - 2.6], [nw + .8, a0 - 2], [nw + .6, a0 - 4], [0, a0 - 4.6], [-nw - 1, a0 - 3.6]] : [[-nw - 1.2, a0 - .6], [0, a0 - 2.8], [nw + 1, a0 - 2], [nw + 1, a0 - 4.6], [0, a0 - 5.4], [-nw - 1.6, a0 - 3.6]]).map(P), A.dem ? k[1] : A.rov && !kid ? k[1] : k[3]);
 

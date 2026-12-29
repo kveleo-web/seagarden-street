@@ -169,7 +169,7 @@ def poszter():
     v.s_([(112, 150), (111, 138), (115, 131), (122, 127), (136, 127), (143, 131), (147, 138), (146, 150), (142, 148), (141, 141), (134, 135), (129, 131), (124, 135), (117, 141), (116, 148)], 'd8bc74'); v.s_([(112, 150), (111, 138), (115, 131), (119, 129), (116, 137), (115, 148)], 'b0904e')
     for p0, p1 in (((130, 129), (139, 136)), ((134, 128), (143, 138)), ((126, 129), (119, 136))): v.v(p0, p1, 'ecd898')
     v.v((129, 128), (129, 131), 'b0904e')
-    for x in (120, 132): v.t(x, 145, 7, 2, '8a6a3a'); v.t(x + 1, 149, 5, 2, 'f0ece0'); v.t(x + 2, 149, 2, 2, '286e82'); v.t(x + 1, 148, 5, 1, '4a3426')
+    for x in (120, 132): v.t(x, 145, 7, 2, '8a6a3a'); v.t(x + 1, 148, 5, 2, '7a5440'); v.t(x + 2, 149, 3, 1, '3a4a5c')
     v.s_([(130, 149), (132, 156), (127, 157)], 'c08a68'); v.t(127, 157, 5, 1, 'a86e50'); v.t(125, 161, 9, 1, '9a4a44'); v.t(127, 162, 5, 1, 'c07a68'); v.t(127, 166, 5, 1, 'c08a68')
     for x, y in ((104, 127), (147, 129), (147, 160), (104, 160)): v.t(x, y, 3, 3, 'c23446'); v.t(x + 4, y, 3, 3, 'c23446'); v.t(x, y + 2, 7, 2, 'c23446'); v.t(x + 1, y + 4, 5, 1, 'c23446'); v.t(x + 3, y + 5, 1, 1, 'c23446')
     # köré gyűjtve, ami tőle van: jegy, újságcsík, celluxszal
@@ -243,7 +243,42 @@ def fenyo():
         x = 64 - w + 1
         while x < 64 + w - 4: b = r.randint(5, 11); y = al - 7 + int(4 * (1 - abs(x - 64) / w)) ; v.o(x, y - 2, b, 5, 'e4e8f4'); v.t(x + 1, y + 2, b - 3, 1, 'a8b0d4'); x += b + r.randint(4, 9)
     return v.im
+# --- egyetlen fény: az ablak (Virág, 2026-12-29, a „drapp, fénytelen szoba” után). A fal hűvös, lila félárnyék; az ablak körül egy
+# lépcsővel világosabb, a padlón, a szőnyegen és az ágy szélén ott a napfolt, benne az ablakosztó árnyéka. Éles szélű síkok, raszter nélkül.
+def benne(x, y, q):
+    k = False
+    for (x0, y0), (x1, y1) in zip(q, q[1:] + q[:1]):
+        if (y0 > y) != (y1 > y) and x < (x1 - x0) * (y - y0) / (y1 - y0) + x0: k = not k
+    return k
+def fenyben(x, y):      # 0 mély árnyék, 1 félárnyék, 2 visszavert fény, 3 nap
+    if 178 <= x < 258 and 42 <= y < 142: return 4 if 180 <= x < 256 else 3
+    if 160 <= x < 272 and 36 <= y < 152: return 3
+    if 384 <= x < 460 and 60 <= y < 216: return 2      # a folyosó
+    if y >= 228 + (x > 330) * 0:
+        u = (x - 196 - (y - 228) * 1.05) / (108 + (y - 228) * .5)
+        if 0 < u < 1 and not .47 < u < .54 and not 243 <= y < 246: return 3
+    if 206 <= y < 228 and 178 + (y - 206) * .8 < x < 286 + (y - 206) * 1.1: return 2
+    if 150 < x < 170 and 188 < y < 222: return 3 if x > 163 else 2      # az ágy vége az ablak felé
+    if 136 - (y - 194) * .4 < x < 168 and 194 < y < 229: return 2
+    if 276 < x < 332 and 134 < y < 176: return 2      # az asztal ablak felőli fele
+    if 276 < x < 372 and 168 <= y < 174: return 2
+    return derit(x, y)
+def derit(x, y):      # a fal az ablaktól távolodva halkan sötétedik
+    d = math.hypot((x - 216) / 230, (y - 112) / 150); return round(max(0, min(1, 1.12 - d * 1.05)) * 14) / 14
+FAL = {C(c) for c in ('b8a272', 'a08a5c', 'c8b484')}; VIRAG = {C(c) for c in ('a83a70', 'e07aa8', '7e8a4c', 'fff0b8')}
+FENY = [(.40, .35, .56, 10, 6, 22), (.60, .52, .68, 12, 7, 18), (.86, .76, .76, 8, 4, 8), (1.12, 1.03, .84, 6, 2, 0), (1.06, 1.04, .96, 6, 4, 0)]
+def feny(im, legf=9):
+    q = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            c = q[x, y]
+            if c[3]:
+                k = min(legf, fenyben(x, y)) if not 180 <= x < 256 else fenyben(x, y)
+                if c in FAL or c in VIRAG and not 162 < x < 270: k = derit(x, y)
+                a, b = FENY[int(k)], FENY[min(4, int(k) + 1)]; m = [a[i] + (b[i] - a[i]) * (k - int(k)) for i in range(6)]
+                q[x, y] = tuple(min(255, int(c[i] * m[i] + m[3 + i])) for i in range(3)) + (c[3],)
+    return im
 if __name__ == '__main__':
     o = Image.new('RGBA', (2400, 270), (0, 0, 0, 0))
-    for i, f in enumerate((szoba, butor, hid, tenger, szinpad)): o.paste(f(), (i * 480, 0))
-    o.save('art/dupla/szobam.png'); poszter().save('art/dupla/kamasz_poszter.png'); becs().save('art/dupla/becs_alom.png'); fenyo().save('art/dupla/becs_fenyo.png')
+    for i, f in enumerate((szoba, butor, hid, tenger, szinpad)): o.paste(feny(f()) if i < 2 else f(), (i * 480, 0))
+    o.save('art/dupla/szobam.png'); feny(poszter(), 1).save('art/dupla/kamasz_poszter.png'); becs().save('art/dupla/becs_alom.png'); fenyo().save('art/dupla/becs_fenyo.png')

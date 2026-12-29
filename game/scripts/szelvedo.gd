@@ -19,7 +19,7 @@ const HELY := {
 
 # amit ránézésre a szélvédő rajzából világosítunk ki: a rádió, apunál a tükör is
 const TARGY := {"radio": Rect2(206, 198, 68, 30), "tukor": Rect2(213, 36, 55, 16)}
-const SZEMEK := [Rect2(228, 42, 8, 7), Rect2(246, 42, 8, 7)]
+const SZEMEK := [Rect2(229, 45, 7, 2), Rect2(247, 45, 7, 2)]
 var _pislog := 0.0
 var _kov := 3.0
 
@@ -63,8 +63,8 @@ func _ready() -> void:
 	sz.draw.connect(func():
 		if _pislog > 0.0:
 			for r in SZEMEK:
-				sz.draw_rect(r, Color("b07a5e"))
-				sz.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 2), Vector2(r.size.x, 1)), Color("6b4636")))
+				sz.draw_rect(r, Color("7c5048"))
+				sz.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 2), Vector2(r.size.x, 1)), Color("4a3034")))
 	add_child(sz)
 	_szemek = sz
 	var tex: Texture2D = load("res://art/auto/alakok.png")

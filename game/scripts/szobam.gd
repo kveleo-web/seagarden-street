@@ -133,7 +133,7 @@ func _menet() -> void:
 	helyek.clear()
 	_ajtocel = 0.0
 	_ajto = 0.0
-	_ej.color.a = 0.66
+	_ej.color.a = 0.5
 	_lampa = 1.0
 	_bl.position = Vector2(150, TALP)
 	targy(28, 70, func(): _elbujt.emit(), Rect2(8, 74, 76, 44), Vector2(46, 94))
@@ -313,6 +313,9 @@ func _process(dt: float) -> void:
 	_ajto = move_toward(_ajto, _ajtocel, dt * 3.2)
 	if _becsben:
 		_k.position.x = lerpf(_k.position.x, clampf(_bl.position.x, 120.0, 360.0), minf(1.0, dt * 3.0))
+	if is_instance_valid(_bl) and not _becsben:      # a napfoltban világosabb, a falnál hűvösebb
+		var nap := 1.0 - smoothstep(24.0, 46.0, absf(_bl.position.x - 138.0))
+		_bl.self_modulate = Color(0.8, 0.74, 0.88).lerp(Color(1.06, 1.0, 0.92), nap if _ej.color.a < 0.1 else 0.0)
 	if _resz_tini:
 		return
 	if _paplan or ejjel or _ej.color.a > 0.0:
@@ -379,22 +382,22 @@ func _ajto_rajz(r: Rajz) -> void:
 		Dupla.rajz(r, _tex, Rect2(192, 30, 38, 4), Rect2(192, 30, 38, 4))
 	var w := roundf(lerpf(4.0, 30.0, _ajto))
 	var x := 226.0 - w      # jobbra nyílik
-	r.p(x, 34, w, 73, Color("ece6da"))
-	r.p(x, 34, 1, 73, Color("c8c0b4"))
+	r.p(x, 34, w, 73, Color("a386a4"))
+	r.p(x, 34, 1, 73, Color("8c718a"))
 	if w > 12:
 		for y in [40, 74]:
-			r.p(x + 4, y, w - 8, 26, Color("d4ccc0"))
-			r.p(x + 5, y + 1, w - 9, 25, Color("e2dace"))
+			r.p(x + 4, y, w - 8, 26, Color("937892"))
+			r.p(x + 5, y + 1, w - 9, 25, Color("9d809c"))
 	if w > 12:      # a kazetták éle
 		for y in [40.0, 74.0]:
-			r.f(x + 4, y, w - 8, 0.5, Color("a8a298"))
-			r.f(x + 4, y, 0.5, 26, Color("b8b0a4"))
-			r.f(x + 4.5, y + 25.5, w - 8.5, 0.5, Color("fffbef"))
-			r.f(x + w - 4.5, y, 0.5, 26, Color("fffbef"))
-	r.f(x + w - 0.5, 34, 0.5, 73, Color("fffbef"))
-	r.p(x + 2, 70, 2, 3, Color("c8a05a"))
-	r.f(x + 2, 70, 1, 0.5, Color("fff0b8"))
-	r.f(x + 2, 72.5, 2, 0.5, Color("8a6430"))
+			r.f(x + 4, y, w - 8, 0.5, Color("766076"))
+			r.f(x + 4, y, 0.5, 26, Color("81687e"))
+			r.f(x + 4.5, y + 25.5, w - 8.5, 0.5, Color("b092b3"))
+			r.f(x + w - 4.5, y, 0.5, 26, Color("b092b3"))
+	r.f(x + w - 0.5, 34, 0.5, 73, Color("b092b3"))
+	r.p(x + 2, 70, 2, 3, Color("8c5f4b"))
+	r.f(x + 2, 70, 1, 0.5, Color("b08c8c"))
+	r.f(x + 2, 72.5, 2, 0.5, Color("633e2d"))
 	if _ajto > 0.95:      # fény az ajtó alatt, és aki épp odaért
 		r.p(196, 106, 30, 2, Color("f6d890"))
 		var hatra: float = JON[mini(_hanyadik, JON.size() - 1)] - _csukva
@@ -798,12 +801,12 @@ func _rajong(r: Rajz) -> void:
 	Ragyogas.fenyfolt(r, Vector2(65, 76), 60, 66, Color(1.0, 0.72, 0.62, 0.3 * _nez))
 	if _nez > 0.5:      # a szeme felé fordul, a szája sarka fölmegy
 		for x in [60.5, 66.5]:
-			r.f(x, 74.5, 2.5, 1, Color("f0ece0"))
-			r.f(x + 1.5, 74.5, 1, 1, Color("286e82"))
+			r.f(x, 74.5, 2.5, 1, Color("8a6a74"))
+			r.f(x + 1.5, 74.5, 1, 1, Color("34506c"))
 		r.f(62, 80, 5.5, 0.5, Color("9a4a44"))
 		r.f(61.5, 79.5, 0.5, 0.5, Color("9a4a44"))
 		r.f(67.5, 79.5, 0.5, 0.5, Color("9a4a44"))
-		r.f(63, 80.5, 3.5, 0.5, Color("f0ece0"))
+		r.f(63, 80.5, 3.5, 0.5, Color("a88a90"))
 		r.f(63, 81, 3.5, 0.5, Color("c07a68"))
 
 func _puszi() -> void:
