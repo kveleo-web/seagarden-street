@@ -888,7 +888,24 @@ func hely_itt(v: Vector2) -> Dictionary:
 			return h
 	return {}
 
+# Amihez elég a szeme és a szája, attól nem áll meg: a „menet” jelű helyeknél közben tovább lehet sétálni.
+var _menetben := false
+var _menetkov := {}
 func _hely(h: Dictionary) -> void:
+	if h.has("menet"):
+		_menetkov = h      # ha még az előzőnél tart, ez jön utána
+		if _menetben:
+			return
+		_menetben = true
+		while not _menetkov.is_empty():
+			var m := _menetkov
+			_menetkov = {}
+			m.volt = true
+			await m.fn.call()
+			if not is_inside_tree() or jatekos == null:
+				_menetkov = {}
+		_menetben = false
+		return
 	_foglalt = true
 	_cel = -1.0
 	_celhely = {}
@@ -968,6 +985,8 @@ const ITT := ["sug_uborka", "sug_krem", "sug_para", "sug_vitrin"]
 const SZUNET_HELY := Rect2(458, 0, 22, 20)
 var jobb := false      # jobb kattintás volt
 func _input(e: InputEvent) -> void:
+	if e.is_pressed() and not e.is_echo() and not e.has_meta("magatol"):
+		Beall.tetlen = 0.0      # a közelképek elnyelik a gombot, mielőtt a Beall látná; enélkül 35 mp után a játékos keze alól is továbblépne
 	if e is InputEventMouseButton and e.pressed:
 		if e.button_index == MOUSE_BUTTON_RIGHT:
 			jobb = true

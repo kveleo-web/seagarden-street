@@ -42,7 +42,7 @@ func _input(e: InputEvent) -> void:
 		return
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		for i in dolgok.size():
-			if _hol(dolgok[i].r).grow(2).has_point(e.position):
+			if not dolgok[i].has("bill") and _hol(dolgok[i].r).grow(2).has_point(e.position):
 				_tesz(i)
 				get_viewport().set_input_as_handled()
 				return
@@ -50,7 +50,7 @@ func _input(e: InputEvent) -> void:
 	elif e.is_action_pressed("balra") or e.is_action_pressed("jobbra"):
 		_sel = posmod(_sel + 1 + (1 if e.is_action_pressed("jobbra") else -1), dolgok.size() + 1) - 1
 		get_viewport().set_input_as_handled()
-	elif e.is_action_pressed("ok") and _sel >= 0:
+	elif e.is_action_pressed("ok") and _sel >= 0 and not dolgok[_sel].has("bill"):
 		_tesz(_sel)
 		_sel = -1      # a következő Space megint a jeleneté
 		get_viewport().set_input_as_handled()

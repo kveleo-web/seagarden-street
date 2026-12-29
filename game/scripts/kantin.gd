@@ -58,6 +58,7 @@ func _ready() -> void:
 	_run()
 
 func _process(dt: float) -> void:
+	_figyelem(dt)
 	_levego(dt)
 	super._process(dt)
 	# közelítéskor a tükörvonal együtt mozog a képpel
@@ -74,17 +75,87 @@ func _kep(t: Texture2D, p: Vector2) -> Sprite2D:
 	add_child(s)
 	return s
 
+# --- figyelem (Virág, 2026-12-29: mi nem játékszerű) ---
+# Amerre a játékos néz, azt hallani: a szomszéd asztalt, a hátsót, az esőt vagy a pult rádióját; a többi hátrébb húzódik.
+# A fülest a férfi után bármikor visszaveheti. Amit így nem hallott, azt senki nem mondja el még egyszer, és Bluemben sem jön föl.
+const HOVA := {"duo": Rect2(92, 128, 100, 74), "tav": Rect2(0, 128, 92, 74), "eso": Rect2(0, 60, 350, 68), "pult": Rect2(352, 60, 128, 140)}
+const FEJ := Rect2(202, 150, 26, 24)
+var _nezi := ""
+var _egerrel := false
+var _es: AudioStreamPlayer
+var _radio: AudioStreamPlayer
+var _tav_p: AudioStreamPlayer
+var _kozep := Vector2(239, 186)
+var _jart := false      # a férfi már elment
+var _levette := 0.0
+func _hova_nez() -> String:
+	if _piszka and _piszka._sel >= 0:
+		return _piszka.dolgok[_piszka._sel].get("hova", "")
+	if not _egerrel:
+		return ""
+	var p := vilag(get_viewport().get_mouse_position())
+	for k in HOVA:
+		if HOVA[k].has_point(p):
+			return k
+	return ""
+
+func _figy(k: String) -> float:      # ennyivel hangosabb vagy halkabb, ahogy Bluem figyel
+	if _fuleben:
+		return -30.0
+	return 0.0 if _nezi == "" else 4.0 if _nezi == k else -15.0
+
+func _hallja_oket() -> bool:
+	return not _fuleben and _nezi in ["", "duo"]
+
+func _figyelem(dt: float) -> void:
+	if _es == null:
+		return
+	var uj := _hova_nez()
+	if uj != _nezi:
+		_nezi = uj
+		Beall.tetlen = 0.0
+	var seb := dt * 26.0
+	if _figyel:
+		_es.volume_db = move_toward(_es.volume_db, -60.0 if _fuleben else -11.0 if _nezi == "eso" else -34.0, seb)
+		_radio.volume_db = move_toward(_radio.volume_db, -60.0 if _fuleben else -15.0 if _nezi == "pult" else -48.0, seb)
+		_zaj.volume_db = move_toward(_zaj.volume_db, -46.0 if _fuleben else lerpf(-24.0, -13.0, _falat / 5.0) - (0.0 if _nezi == "" else 7.0), seb)
+	if is_instance_valid(_tav_p) and not _csend:
+		_tav_p.volume_db = move_toward(_tav_p.volume_db, _hangos() - 3.0 + _figy("tav"), seb)
+	_levette = 0.0 if _fuleben else _levette + dt
+	if _fuleben and _jart:      # aki visszatette, az most zenét hallgat, nem elakadt
+		Beall.tetlen -= dt * 0.66
+	_dal.volume_db = move_toward(_dal.volume_db, -9.0 if _fuleben else -32.0 if _levette < 4.0 else -60.0, dt * (60.0 if _fuleben or _levette < 1.0 else 6.0))
+	# a sötétedő terem világos foltja kicsit arra húz, amerre néz
+	var cel := Vector2(239, 186)
+	if HOVA.has(_nezi):
+		cel = cel.lerp(HOVA[_nezi].get_center(), 0.32)
+	_kozep = _kozep.lerp(cel, 1.0 - exp(-dt * 3.0))
+	sotet.set_shader_parameter("kozep", _kozep)
+
+func _fulest() -> void:
+	if _foglal or _nyel or _rag:
+		return
+	_fuleben = not _fuleben
+	_bk(0)
+	Beall.hang("nesz_dzseki1", -12.0, 1.3)
+
 # megpiszkálható apróság: a fák az ablakon túl
 var _level: Array = []
 var _piszka: Piszka
 const HATTER := "res://art/kantin/kantin_uj.png"
 func _apro() -> void:
 	_piszka = Piszka.uj(self)
+	_piszka.be(FEJ, _fulest, 0.3)
+	for q in [["duo", Rect2(136, 150, 16, 16)], ["tav", Rect2(42, 150, 16, 16)], ["pult", Rect2(414, 150, 16, 16)]]:      # billentyűvel ezekre is rá lehet állni; egérrel elég odanézni
+		_piszka.be(q[1], func(): pass)
+		_piszka.dolgok[-1]["bill"] = true
+		_piszka.dolgok[-1]["hova"] = q[0]
 	for a in [Rect2(18, 106, 44, 34), Rect2(84, 118, 30, 28), Rect2(174, 98, 44, 36), Rect2(304, 106, 40, 36)]:
 		_piszka.be(a, func():      # széllökés kint: levél szakad le a fáról
 			Beall.hang("eso", -9.0, 0.7)
 			for i in 34:
 				_level.append({"p": Vector2(randf_range(a.position.x, a.end.x), randf_range(a.position.y, a.end.y)), "v": Vector2(randf_range(8, 30), randf_range(4, 16)), "f": randf() * TAU, "c": Color(["c25e36", "e08a2a", "802c1e"].pick_random())}))
+		_piszka.dolgok[-1]["hova"] = "eso"
 
 func _level_rajz(r: Rajz) -> void:
 	for l in _level:
@@ -257,7 +328,7 @@ func _asztal() -> void:      # a szomszéd asztal, egyben felvéve; újra beülv
 				return
 			var dt := get_process_delta_time()
 			if is_instance_valid(p):      # ha mindenki elhallgat, ők is; onnan folytatják, ahol abbahagyták
-				p.volume_db = move_toward(p.volume_db, -50.0 if _csend else _hangos(), dt * (130.0 if _csend or p.volume_db < -12.0 else 6.0))
+				p.volume_db = move_toward(p.volume_db, -50.0 if _csend else _hangos() + _figy("duo"), dt * (130.0 if _csend else 26.0))
 				p.stream_paused = _csend and p.volume_db <= -49.0
 			if _csend:
 				continue
@@ -265,7 +336,8 @@ func _asztal() -> void:      # a szomszéd asztal, egyben felvéve; újra beülv
 			_most = b
 			_hol = ido / Beall.hossz(n)
 			if b == "duo_" and _nyi < NYELES.size() and _hol > NYELES[_nyi][0] and _figyel and _falat < FALATOK.size() - 1:
-				_feljon(NYELES[_nyi][1])
+				if _hallja_oket():      # ami nem jutott el hozzá, az nem is jön föl benne
+					_feljon(NYELES[_nyi][1])
 				_nyi += 1
 			if b == t[0]:
 				_hallva = minf(1.0, ido / Beall.hossz(n))
@@ -281,7 +353,8 @@ func _tavoli() -> void:      # a távolabbi asztalok, alattuk
 		if not _figyel and _falat > 0:
 			return
 		var n := "kn_%d" % i
-		_beszel.append(Beall.szol(self, n, _hangos() - 3.0))
+		_tav_p = Beall.szol(self, n, _hangos() - 3.0 + _figy("tav"))
+		_beszel.append(_tav_p)
 		await var_(Beall.hossz(n) + 3.0)
 
 # Ahogy a többiek beszélnek, megtelik a levegő (Virág, 2026-12-27): ugyanaz az erőtér, mint a szörnyek körül, csak itt nincs szörny.
@@ -314,13 +387,16 @@ var _feszult: Node2D
 var _regota := 0.0
 var _lok := 0.0
 func _levego(dt: float) -> void:
-	if _feszult == null or _fuleben:
+	if _feszult == null:
+		return
+	if _fuleben:
+		_feszult.set_meta("szorny", 0.0)
 		return
 	_lok = move_toward(_lok, 0.0, dt * 0.35)
 	if not _csend:
 		_regota += dt
 	var cel := 0.3 + 0.32 * _falat + minf(0.8, _regota / 45.0) + _lok
-	if _unalmas():
+	if _unalmas() or _nezi in ["eso", "pult"]:
 		cel *= 0.25
 	_feszult.set_meta("szorny", 0.25 if _csend else minf(2.4, cel))
 
@@ -406,19 +482,26 @@ func _uzenet() -> void:
 func _elviszi() -> void:
 	while not _elment or _rag or _irt < 5.0:
 		await get_tree().process_frame
-	_foglal = true
-	sugo("")
-	_bk(1)
-	await mond_szoveg(_ember, "…", {"auto": 0.5, "neman": true})
+	if _fuleben:
+		await mond_szoveg(_ember, "…", {"auto": 0.5, "neman": true})
 	await mond(_ember, "kn_hiv", {"auto": 0.7})      # az első percben kiderül, hogy ő Bluem (Virág, 2026-12-28)
-	_fuleben = false
-	_bk(1)
-	Beall.hang("nesz_dzseki1", -10.0, 1.3)
-	create_tween().tween_property(_dal, "volume_db", -32.0, 0.25)      # a kezéből még ciripel
-	create_tween().tween_property(_zaj, "volume_db", -16.0, 0.3)
-	await var_(0.5)
-	await mond(_ember, "kn_szek", {"auto": 0.9})
-	if await Nyel.fut(self, _bluem, "kn_szek_b", 5.0, Vector2(238, 142)):
+	while _rag:
+		await get_tree().process_frame
+	if _fuleben:
+		_foglal = true
+		_fuleben = false
+		_bk(1)
+		Beall.hang("nesz_dzseki1", -10.0, 1.3)
+		await var_(0.5)
+		_foglal = false
+	_piszka.dolgok[0].v = 999.0      # amíg vele beszél, nem veszi vissza
+	await mond(_ember, "kn_szek", {"auto": 0.9})      # közben ehet
+	while _rag:
+		await get_tree().process_frame
+	_nyel = true
+	var lenyelte: bool = await Nyel.fut(self, _bluem, "kn_szek_b", 5.0, Vector2(238, 142))
+	_nyel = false
+	if lenyelte:
 		_ember.play("nyul")
 		await var_(0.35)
 		Beall.hang("dobban", -10.0, 1.5)
@@ -427,13 +510,12 @@ func _elviszi() -> void:
 	else:
 		await mond(_ember, "kn_szek_c", {"auto": 0.7})
 	_viszi()
-	create_tween().tween_property(_dal, "volume_db", -60.0, 5.0)
-	create_tween().tween_property(_zaj, "volume_db", -25.0, 1.5)
+	_jart = true
+	_piszka.dolgok[0].v = 0.0
 	await var_(0.5)
 	_asztal()
 	if Beall.nyelv != "en":
 		_tavoli()
-	_foglal = false
 
 func _viszi() -> void:
 	await setal(_ember, -30.0, 62.0)
@@ -447,24 +529,28 @@ var _kert := false
 var _kez := false      # kint van-e a súgókéz
 var _kov := 0          # hányadik falat jön
 func _ehet() -> bool:
-	return _figyel and not _rag and not _foglal and not _nyel and (_kov < 1 or not _fuleben)
+	return _figyel and not _rag and not _foglal and not _nyel and (_kov < 3 or _jart)
 
 var _figyel := false
 var _zaj: AudioStreamPlayer
 
 func _input(e: InputEvent) -> void:
+	if e is InputEventMouseMotion:
+		_egerrel = true
+		_piszka._sel = -1
 	super._input(e)      # szünet ikon, súgósáv
 	if get_viewport().is_input_handled():
 		return
 	if _figyel and not _nyel and not e.is_echo() and (e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)):
 		_kert = _kert or _ehet()
-		if not e.has_meta("magatol"):
-			Beall.tetlen = 0.0      # itt elnyeljük a kattintást, a Beall nem látja; enélkül evés közben is lelépne magától
 		get_viewport().set_input_as_handled()
 
 func _run() -> void:
 	_zaj = Beall.hurok(self, "kantin_moraj")
 	_zaj.volume_db = -44.0
+	_es = Beall.hurok(self, "eso")
+	_radio = Beall.hurok(self, "radio")
+	_radio.pitch_scale = 0.96
 	_feszult = Node2D.new()
 	add_child(_feszult)
 	_feszult.set_meta("szorny", 0.0)      # amíg a dal szól, tiszta a levegő
@@ -474,7 +560,9 @@ func _run() -> void:
 	_dal.volume_db = -30.0
 	add_child(_dal)
 	_dal.play()
-	create_tween().tween_property(_dal, "volume_db", -9.0, 0.8)
+	_dal.finished.connect(func():
+		if _figyel:
+			_dal.play())
 	get_tree().create_timer(4.4, false).timeout.connect(_jon)      # előbb Terrence üzenete
 	await var_(0.3)
 	_figyel = true
@@ -499,8 +587,6 @@ func _run() -> void:
 		_kert = false
 		_kez = false
 		sugo("")
-		if not _fuleben:
-			create_tween().tween_property(_zaj, "volume_db", lerpf(-25.0, -13.0, i / 5.0), 0.6)
 		_falat = i
 		var f: Array = FALATOK[i]
 		var lep := 0.52 / FALATOK.size()
@@ -513,6 +599,9 @@ func _run() -> void:
 		_bk(2)
 		if i == FALATOK.size() - 1:
 			_zaj.stop()
+			_es.stop()
+			_dal.stop()
+			_radio.stop()
 			_figyel = false
 			_piszka.el = false
 			await var_(0.25)
