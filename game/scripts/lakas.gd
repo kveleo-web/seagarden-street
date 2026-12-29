@@ -22,6 +22,7 @@ const HOLMI := [
 const HELY := [[326.0, 116.0, 2], [252.0, 240.0, 0], [462.0, 228.0, 0], [44.0, 128.0, 1], [106.0, 240.0, 0], [252.0, 222.0, 0], [336.0, 240.0, 0], [122.0, 240.0, 0]]
 const KESIK := [7.0, 4.0, 2.2, 1.0]
 
+var demo := false            # a demó utolsó estéje: a végén, sötétben, felvillan Terrence telefonja
 var este := false            # próbához: a doboz már lekerült az ágyról
 var bluem: AnimatedSprite2D
 var _szint := 0
@@ -826,22 +827,73 @@ func _blog(n: Node2D, p: Vector2) -> void:
 # Terrence telefonja néha felvillan, ő mosolyogva odanéz, aztán lefelé fordítja. Hogy ki ír, nem derül ki.
 # Aki látta Käthe levelét vagy a greti.msg-ot, az a szoba másik végéből is odafordul.
 var _teltel := 99.0
+const TELFENY := 9.0
 var _telkov := 16.0
 var _ki_irt := false
+var _telnel := false         # megnézte-e, amíg világított
+var _ejjel := -1.0
+# Amíg világít, a játékos dönt: megkérdezi, odahajol, vagy csinálja tovább, amit addig (átnézés, 2026-12-29). Eredmény egyik úton sincs kimondva.
+func _telhez(be: bool) -> void:
+	helyek = helyek.filter(func(h): return not h.has("tel"))
+	if not be or _szint != 0:
+		return
+	var t := _teri.position
+	targy(205, 216, _telre_hajol, Rect2(t + Vector2(10, -27), Vector2(16, 14)), t + Vector2(17, -26))
+	helyek[-1]["mit"] = func(): return "tel_szem"
+	helyek[-1]["tel"] = true
+	if not _ki_irt:
+		targy(217, 229, _ki_irtad, Rect2(t + Vector2(-12, -60), Vector2(22, 32)), t + Vector2(-2, -62))
+		helyek[-1]["mit"] = func(): return "tel_szol"
+		helyek[-1]["tel"] = true
+	var uj := helyek.filter(func(h): return h.has("tel"))      # a kanapé elé: egérrel is ezek jönnek előbb
+	helyek = uj + helyek.filter(func(h): return not h.has("tel"))
+
+func _ki_irtad() -> void:
+	if not _teri.visible:
+		return
+	_ki_irt = true
+	_teltel = 90.0
+	bluem.flip_h = _teri.position.x < bluem.position.x
+	await mond(bluem, "tn_1", {"auto": 1.2})
+	await var_(0.7)
+	await mond(_teri, "tn_2", {"auto": 1.4})
+	await mond(bluem, "tn_3", {"auto": 1.0})
+	_helyek()
+
+func _telre_hajol() -> void:      # mire odaér, lefelé fordítja
+	if not _teri.visible:
+		return
+	_telnel = true
+	bluem.flip_h = true
+	await _nyul(0.5)
+	_teltel = 90.0
+	Beall.hang("koppan", -18.0, 1.2)
+	await var_(1.6)
+	_helyek()
+
 func _tel_rajz(r: Rajz) -> void:
 	if not _teri.visible or _agyban:
+		if _teltel < TELFENY:      # fölállt, viszi magával
+			_teltel = 90.0
+			_telhez(false)
 		return
 	_teltel += r.dt
 	_telkov -= r.dt
-	if _telkov < 0.0 and not _foglalt:
+	if _telkov < 0.0 and not _foglalt and jatekos != null:
 		_telkov = randf_range(28.0, 55.0)
 		_teltel = 0.0
 	if _teltel < r.dt * 1.5:
 		Beall.hang("ertesites", -24.0, 0.8)
 		Jelek.most(self)
+		_telhez(true)
 		_telre()
-	if _teltel < 3.2:
-		var e := minf(1.0, _teltel * 5.0) * clampf((3.2 - _teltel) * 6.0, 0.0, 1.0)
+	if _teltel >= TELFENY and _teltel - r.dt < TELFENY:
+		_telhez(false)
+		if bluem and bluem.position.x > 320.0 and _szint == 0 and not _foglalt:      # a konyhából csak hallani, hogy visszaír
+			for i in 7:
+				get_tree().create_timer(0.8 + i * randf_range(0.16, 0.24), false).timeout.connect(Beall.hang.bind("betu", -27.0, 1.5))
+	if _teltel < TELFENY:
+		var e := minf(1.0, _teltel * 5.0) * clampf((TELFENY - _teltel) * 6.0, 0.0, 1.0)
 		var p := _teri.position + Vector2(17, -21)
 		r.p(p.x - 2, p.y - 1, 6, 4, Color("16121a"))
 		r.p(p.x - 1, p.y, 4, 2, Color(Color("cfe6f4"), e))
@@ -857,15 +909,6 @@ func _telre() -> void:
 	if jatekos == null or _foglalt or _v != 0.0:
 		return
 	bluem.flip_h = _teri.position.x < bluem.position.x
-	if kozel and not _ki_irt:
-		_ki_irt = true
-		_foglalt = true
-		await var_(2.6)
-		await mond(bluem, "tn_1", {"auto": 1.2})
-		await var_(0.7)
-		await mond(_teri, "tn_2", {"auto": 1.4})
-		await mond(bluem, "tn_3", {"auto": 1.0})
-		_foglalt = false
 
 func _szekreny() -> void:      # nem nyílik rendesen, tele van
 	await _nyul(0.3)
@@ -1019,8 +1062,81 @@ func _lefekszik() -> void:
 	await get_tree().create_timer(4.0, false).timeout
 	_macska = 0.0
 	await get_tree().create_timer(4.5, false).timeout
+	if demo:
+		_ejjel = 0.0
+		Beall.hang("ertesites", -20.0, 0.8)
+		await _ketfeny()
 	Beall.fulesben = false
 	vege.emit(true)
+
+# A demó vége: a sötétben két fény ég, a telefon és Bluem gépe, rajta egy félbehagyott rajz. A játékos dönti el, melyikhez nyúl; egyikhez sem kötelező.
+var _feny_sel := -1          # 0: a gép, 1: a telefon
+var _feny_kesz := false
+func _ketfeny() -> void:
+	await get_tree().create_timer(1.6, false).timeout
+	bemenet = _fenyre
+	var t := 0.0
+	while not _feny_kesz and t < 22.0:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	bemenet = Callable()
+	if not _feny_kesz:
+		return
+	if _feny_sel == 1:      # mire odaér, elalszik a kijelző
+		Beall.hang("dobban", -26.0, 1.3)
+		await var_(0.5)
+		_ejjel = -1.0
+		await get_tree().create_timer(2.6, false).timeout
+	else:
+		Beall.hang("dobban", -22.0, 1.1)
+		await _ejjelrajz()
+
+func _fenyre(e: InputEvent) -> void:
+	if e.is_action_pressed("balra") or e.is_action_pressed("le"):
+		_feny_sel = 0
+	elif e.is_action_pressed("jobbra") or e.is_action_pressed("fel"):
+		_feny_sel = 1
+	elif e is InputEventMouse:
+		_feny_sel = 0 if Rect2(4, 160, 66, 60).has_point(e.position) else 1 if Rect2(290, 90, 90, 44).has_point(e.position) else -1
+	var katt: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
+	if _feny_sel >= 0 and (katt or e.is_action_pressed("ok")):
+		_feny_kesz = true
+
+# Ugyanaz a kép, amit gyerekkorában kezdett (gep.gd); addig rajzol, amíg akar, és ez kerül a képeslapra.
+func _ejjelrajz() -> void:
+	var lap := Rajz.uj(ui, 18, func(r: Rajz):
+		r.p(0, 0, 480, 270, Color("0b0a14"))
+		Ragyogas.fenyfolt(r, Vector2(240, 120), 460, 300, Color(0.5, 0.62, 0.9, 0.2))
+		r.p(112, 26, 256, 168, Color("16121a"))
+		r.p(112, 26, 256, 1, Color("52628a"))
+		r.p(112, 194, 256, 4, Color("2a2c3c"))
+		r.p(98, 198, 284, 5, Color("38333f"))
+		r.p(98, 198, 284, 1, Color("675d86"))
+		r.p(354, 185, 6, 5, Color("e0a83c")))
+	var prog := RajzProg.new()
+	prog.cim = ""
+	prog.position = Vector2(120, 32)
+	if Beall.rajz.size() == RajzProg.W * RajzProg.H:
+		prog.kep = Beall.rajz.duplicate()
+	lap.add_child(prog)
+	lap.modulate.a = 0.0
+	var tw := create_tween()
+	tw.tween_property(lap, "modulate:a", 1.0, 0.9)
+	await tw.finished
+	sugo("sug_ejrajz")
+	var ki := {"b": false}
+	bemenet = func(e: InputEvent):
+		if e.is_action_pressed("megse") or e.is_action_pressed("vissza") or (e is InputEventMouseButton and e.pressed and Rect2(342, 178, 30, 24).has_point(e.position)):
+			ki.b = true
+	while not ki.b and Beall.tetlen < Beall.MAGATOL - 2.0:
+		if Input.is_action_pressed("ok") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			Beall.tetlen = 0.0      # hosszan húzott vonal közben se lépjen tovább
+		await get_tree().process_frame
+	bemenet = Callable()
+	sugo("")
+	if prog.huzott > 0:
+		Beall.rajz = prog.kep.duplicate()
+	await var_(1.4)
 
 # Terrence is fölmegy; ő oltja le a lámpát, aztán Bluem mellé fekszik (Virág, 2026-12-26)
 func _terrence_jon() -> void:
@@ -1267,6 +1383,27 @@ func _fent(r: Rajz) -> void:
 					r.p(290 + (i * 37) % 112, 34 + (i * 23) % 70, 1, 1, Color(0.95, 0.92, 0.7, _sotet * (0.5 + 0.3 * sin(_t + i))))
 		else:
 			r.p(0, 0, 480, 270, s)
+	if demo and _agyban and _sotet > 0.5:      # a gépe is ég, rajta a félkész kép
+		r.p(21, 179, 20, 12, Color("2b2d41"))
+		if Beall.rajz.size() == RajzProg.W * RajzProg.H:
+			for y in 10:
+				for x in 18:
+					r.p(22 + x, 180 + y, 1, 1, RajzProg.SZINEK[Beall.rajz[(y * 3 + 1) * RajzProg.W + x * 3 + 1]])
+		else:
+			r.p(22, 180, 18, 10, Color("16122c"))
+			if fposmod(_t, 1.0) < 0.6:
+				r.p(30, 184, 2, 2, Color("eef2ee"))
+		Ragyogas.fenyfolt(r, Vector2(31, 188), 100, 84, Color(0.66, 0.74, 1.0, 0.3))
+		if bemenet.is_valid():
+			Jelzo.pont(r, Vector2(31, 172), _feny_sel == 0, 1.0, _t, true)
+			Jelzo.pont(r, Vector2(362, 113), _feny_sel == 1, 1.0, _t)
+	if _ejjel >= 0.0:      # a párna mellett, a sötétben
+		_ejjel += r.dt
+		var e := minf(1.0, _ejjel * 4.0)
+		r.p(359, 121, 7, 5, Color("16121a"))
+		r.p(360, 122, 5, 3, Color(Color("cfe6f4"), e))
+		Ragyogas.fenyfolt(r, Vector2(360, 116), 120, 84, Color(0.62, 0.82, 1.0, 0.34 * e))
+		Ragyogas.fenyfolt(r, Vector2(361, 121), 30, 24, Color(0.8, 0.92, 1.0, 0.4 * e))
 
 # --- nyugalomszigete (Virág, 2026-12-27) ---
 # Fülessel a fülén a saját dala szól, az eső alig, nem csönget senki, és addig marad így, ameddig jólesik. A lakás vele lélegzik.
@@ -1274,6 +1411,7 @@ var _fules := false
 var _sz := 0.0
 var _dal: AudioStreamPlayer
 var _ablakok := 0.0
+
 func _fuleset() -> void:
 	bluem.flip_h = true
 	bluem.play("nyul")

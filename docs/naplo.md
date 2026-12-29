@@ -2,6 +2,25 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-29: a demó új íve, rövidítések, két fény a végén
+
+**Mit:**
+- *A demó:* kantin, az út, FLIDA, ovi, otthon, a gyerekkori gép, a ház, a hazalátogatás, aztán az az este (`SORREND`, `DEMO_VEGE` a `jatek.gd`-ben). Ami kimaradt, az a képeslap „Játszom tovább” gombja után jön, törölve semmi nincs. A panel a lakás elé került.
+- *A demó vége:* a sötétben két fény ég, Terrence telefonja és Bluem gépe, rajta a gyerekkori rajzával. Folytathatja; amit rajzol, a képeslapra kerül.
+- *Terrence telefonja:* amíg világít, a játékos kérdezhet, odahajolhat, vagy csinálja tovább, amit addig. A kérdés nem indul el magától; a konyhából hallani, hogy visszaír.
+- *Hazalátogatás:* két kitérés után apu fölhangosítja a tévét. Legközelebb Terrence szó nélkül ott áll, és csend lesz. Apu gombot kér a dobozból, így Käthe levele nem marad ki.
+- *Hétfők köre:* a rendelés nem dobja vissza az elejére. Amit megvett, az első nap tényleg jó, aztán megszokják.
+- *Rövidebb:* az ovi és a konyha egy-egy mondattal, a táncóra és az évek harmadára, a hívás egy kereséssel.
+- *Kantin:* minden kattintás egy falat. Ez eltér a 2026-12-27-i döntéstől, hogy a beszélgetés nem veszhet el.
+- *Terrence anyukája:* a három családi mondata egyszerűbb, aforizma nélkül.
+- *Technika:* jelenetvégi jelzés nem veszhet el kivilágosodás közben; a fejezetválasztás sosem ír mentést.
+
+**Miért:** Virág továbbküldte a második külső átnézést.
+
+**Nyom:** `docs/fejezetek/11-fokusz.md`, `docs/szereplok.md`.
+
+**Ellenőrzés:** minden érintett jelenet végigér hozzányúlás nélkül is; a két fény mindhárom ága és a gomb útja robottal kipróbálva.
+
 ## 2026-12-29: Terrence anyukája, csattanó nélkül
 
 **Mit:** a három mondata a családi képeknél új (`cs_m0`–`cs_m2`, hang nem volt hozzájuk). A teraszon felvett mondatai még a régiek.

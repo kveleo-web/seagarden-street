@@ -19,6 +19,8 @@ const BDB := [0, 14, 42]
 var masodik := false         # próbához: a 37 éves látogatástól
 var harmadik := false        # próbához: az utolsó látogatástól
 var _ev := 0
+var _kimondta := true        # megmondta-e, hogy Terrence-szel él
+var _gombert := false        # apu gombért küldte
 var _lapok: Array = []
 var _kacat: Texture2D = load("res://art/haz/haz_kacat.png")
 var _esik: Array = []        # [{k, x, y, t}]
@@ -96,7 +98,7 @@ func _mit(d: Dictionary) -> String:
 	return "vissza" if _kezben and d.get("mit", "") == "doboz" else super._mit(d)
 
 func _fodolog(d: Dictionary) -> bool:
-	return d.get("mit", "") in ["ul", "kapu"]
+	return d.get("mit", "") in ["ul", "kapu"] or (_gombert and d.get("mit", "") == "doboz")
 
 # látogatásról látogatásra messzebb áll a kanapétól, annál inkább, mennyi mindent hagyott rá másokra; szóba nem hozza senki
 func _samlix() -> float:
@@ -158,6 +160,12 @@ func _latogatas() -> void:
 		_szolal("anyu", "ht_c1", 1.6)
 	while not _volt.get("kesz", false):
 		await get_tree().process_frame
+	if _ev == 1 and not Beall.kathe:      # Käthe levele a gombok közt van
+		await _szolal("apu_", "ht_gomb", 1.8)
+		_gombert = true
+		while not Beall.kathe:
+			await get_tree().process_frame
+		_gombert = false
 	_dolgok[0].s = _itt(0, 108)      # a kapunál már indulás van; a kutyához még ki lehet menni
 	_dolgok[0].r = Rect2(8, 240, 34, 28)
 	var ki := {"b": false}
@@ -256,6 +264,14 @@ func _leulok() -> void:
 	if _ev == 0 and not _volt.get("mondta", false):
 		await _kimondja()
 	elif _ev == 1:
+		if not _kimondta:      # amit nem mondott el, az most ott áll a kanapé mellett; senki nem szól
+			_kimondta = true
+			Beall.hang("kattan", -14.0, 0.8)
+			_fal = -40.0
+			await get_tree().create_timer(4.0, false).timeout
+			Beall.hang("kattan", -12.0, 1.0)
+			_fal = 9.0
+			await var_(1.2)
 		await _szolal("anyu", "ht_t1", 1.6)
 		await mond(_terr, "ht_t2", {"auto": 1.3})
 		await _szolal("anyu", "ht_b2", 1.6)
@@ -369,8 +385,6 @@ func _kimondja() -> void:
 	var kimondta := false
 	while true:
 		var m: Array = await Mondat.fut(self, _ulo, [["ht_e1", ["ht_e1a", "ht_e1b"]], ["ht_e2", ["ht_e2a", "ht_e2b"]]], 26.0)
-		if (m.size() < 2 or Beall.tetlen > Beall.MAGATOL - 8.0) and n >= 2:      # nem jön ki belőle; apu hangosítja vissza a tévét
-			break
 		if m.size() == 2 and m[1] == "ht_e2b":
 			kimondta = true
 			await _mondta(m)
@@ -381,7 +395,10 @@ func _kimondja() -> void:
 		else:
 			await _szolal("apu_", "ht_v4", 1.2)
 		n += 1
+		if n >= 2:      # két kitérés után nem kérdezik többet; apu hangosítja vissza a tévét
+			break
 		await _szolal("anyu", "ht_a3" if n % 2 == 1 else "ht_a4", 1.2)
+	_kimondta = kimondta
 	if kimondta:      # ha nem jött ki belőle, nincs min összeveszni
 		_volt["mondta"] = true
 		_hangs[1].volume_db = -30.0
@@ -854,7 +871,7 @@ func magatol() -> bool:
 	if not _szabad or _ul or _fog or _beszel or _celpontja >= 0.0:
 		return false
 	for d in _dolgok:
-		if d.get("mit", "") == ("kapu" if _volt.get("kesz", false) else "ul"):
+		if d.get("mit", "") == ("doboz" if _gombert else "kapu" if _volt.get("kesz", false) else "ul"):
 			_celdolog = d
 			_celpontja = d.s
 			return true

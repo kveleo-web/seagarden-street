@@ -40,3 +40,7 @@ Mindig a háziállataikat, a családtagokat és hasonlókat kellett rajzolgatnia
 **Kimarad (Virág, 2026-12-28):** a Márk-szál. „Így is, úgy is ez a jövő.”
 
 **Miért hétfő (Virág, 2026-12-28):** heti négy nap otthoni munka, egy nap iroda: ez a hétfő. Emiatt hétfőnként számít, mi van rajta, és ki mit szól hozzá; a többi napon senki nem látja.
+
+## Szerkesztés (2026-12-29)
+
+A kör két este után ér véget (három után, ha Bluemnek nincs kibe kapaszkodnia), attól függetlenül, hogy rendelt-e. Amit megvett, az első nap tényleg jó: senki nem húzódik el, meleg a fény. Másodszorra már megszokták. Nincs helyes válasz.

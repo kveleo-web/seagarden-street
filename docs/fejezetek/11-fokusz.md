@@ -145,12 +145,15 @@ Négy érzés váltja egymást, és mindegyiknek megvan a saját eszköze. Kett�
 
 **Mindkettő ezt mondja:** a demó véget ér, mielőtt kiderül, mitől fél Bluem. Mindkettő rövidítené a kantin, a táncóra, a hívás és az ovi ismétlődő részeit.
 
-**Döntésre vár:**
-- A demó íve: üzenet Terrence-től, gyerekkor, Karl neve, Käthe levele, este, felvillanó telefon.
-- Ugyanaz a mozdulat három generációban (nagyi, anyu, Bluem lefordít vagy eltesz valamit).
-- Húzások: a hívás második keresése, az ovi és a konyha középső mondata, két céges oktatás, a táncóra évei, a szóló hossza, a lift eleje.
-- A panel a lakás elé, Berlin az évek közé.
-- Käthe levele ne legyen véletlenül kihagyható. Apu jelszavához legyen nyom a házban is.
-- Terrence anyukájánál kevesebb csattanó (a hangokat újra kell venni).
+**Megépült (2026-12-29):** a demó új íve, a telefonnál a játékos dönt, a húzások, a panel a lakás előtt, Käthe levele nem hagyható ki.
 
-**Nem vesszük át:** az olajkutas mondat (Virágnak tetszett), „Mostantól Huba a Kati” és a „filé, savé” (szándékos).
+**Mi lesz még Bluemből:** a játék nem kezeli jó végnek azt, ha lemond arról, amit akar. A vágyai nem tévedések, a tervei valódiak, a gyermektelenség nem hiány. A féltékenység ennek az egyik következménye, nem a fő kérdés.
+
+**Még nyitott:**
+- Ugyanaz a mozdulat három generációban.
+- Családi ebéd: valaki a kislánya rajzait mutogatja, Bluem előveheti a sajátját.
+- Valaki használja, amit Bluem készített (a macskás minta).
+- Terrence anyukájának terasz-mondatai új hanggal.
+
+**Nem vesszük át, mert művi:** egymás mellett lapozható életkor-album, szembeállított mondatpárok az irodában, a blog érzelmi megfejtése.
+**Szándékos marad:** az olajkutas mondat, „Mostantól Huba a Kati”, „filé, savé”.

@@ -62,6 +62,7 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 - A veje laktózérzékeny; ő úgy tudja, „nem szereti”, és „anélkül kell neki csinálni”. Hogy baja is lehet tőle, az nem jut eszébe.
 - Bluem negyven fölött van, szóval szerinte ami eddig nem lett meg, az már nem is kell. Hogy Bluemnek még tervei vannak, és nem gyereken át akar kiteljesedni, hanem ő maga akar szép, okos és megdicsérhető lenni, az neki idegen.
 - Ő tizenévesen szerelmes volt, és legkésőbb tizennyolc évesen keményen dolgozott. Bluem huszonnyolc évesen kezdett teljes munkaidőben, és belül legfeljebb harminc-harminckettő.
+- Gondoskodik, miközben nem érti: külön szed annak, aki „nem szereti”. Ha Bluem azt kérdezi, szép-e, ő azt feleli, mi a praktikus.
 - Ezt a játék nem mondja ki és nem magyarázza. Csak a mondatai látszanak, és hogy Bluem nem felel rájuk.
 
 Egy lakótelepi panel ötödikén laknak, a terasz tele az ő növényeivel; ajándékba is mindig növényt kér. Bluemet csak a parfümök és a kozmetikumok érdeklik, élőlényről nem tud gondoskodni: a kapott növény két hét múlva elpusztul. Az anyuka eleinte lelkesen magyarázott neki a növényekről és a főzésről, de pár év alatt föladták.

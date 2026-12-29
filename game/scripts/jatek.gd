@@ -2,6 +2,7 @@ extends Node
 # A demó gyökere: címkép, menü, szünet, és az 1. fejezet sorrendje.
 # kantin -> átcsúszás -> hátul az autóban -> a határ -> FLIDA -> az ovi előtt -> ovi -> otthon -> ma, a plázában (és a boltban)
 # -> intermezzo: lift, halasbódé 1987 (a végén a homokvár), folyosó
+# (a mostani sorrend: SORREND, lejjebb)
 # -> 2. fejezet: német telefon, nyaraló, puszta, a hívás -> a ház (kisiskolás, a rendszerváltás után) -> 3. fejezet: a levél, az óra, a fiús ház, az otthoni gép, a tábor, a szóló, a betárcsázós gép, az évek -> vége.
 # Esc / B: szünetmenü. „Vissza a címképhez”: újratölti a jelenetet.
 
@@ -149,7 +150,7 @@ func _indit() -> void:
 	_cim.queue_free()
 	await _hangsor()
 	# Fejezetválasztásnál a rendes mentés érintetlen marad, és a döntések tiszta lappal indulnak (átnézés, 2026-12-29).
-	_ment = _menu.honnan <= 1 or not Beall.van_allas()
+	_ment = _menu.honnan <= 1
 	if _menu.honnan > 1:
 		Beall.uj_jatek()
 		Beall.mentes_nelkul()
@@ -175,14 +176,18 @@ func _indit() -> void:
 		if not await _vege(true):
 			get_tree().reload_current_scene()
 			return
-		allt = await _innentol(SORREND[SORREND.find("haz") + 1])
+		allt = await _innentol(SORREND[SORREND.find(DEMO_VEGE) + 1])
 	if _ment:
 		Beall.allas_torol()
 	await _vege()
 	get_tree().reload_current_scene()      # vissza a főcímre
 
 # A játék sorrendje. Minden állomásnál ment, onnan folytatható (Beall.allas_ki).
-const SORREND := ["auto", "flida", "ovi_kint", "ovi", "otthon", "jelen", "bolt", "lift", "nemet", "nyaralo", "haz", "level", "ora", "vendeg", "gep", "tabor", "szolo", "pc", "evek", "berlin", "vonat", "hazateres", "asztal", "hivas", "utca", "lepcsohaz", "lakas", "panel", "kor"]
+# Az elejétől az „este” állomásig tart a demó: Terrence üzenete a kantinban, a gyerekkor, Karl, a hazalátogatás, aztán az az este (szerkesztés, 2026-12-29).
+# Ami utána jön, a képeslapról folytatható; onnan ugyanaz a hétfő megy tovább, a kihagyott emlékekkel.
+const SORREND := ["auto", "flida", "ovi_kint", "ovi", "otthon", "gep", "haz", "hazateres", "este",
+	"jelen", "bolt", "lift", "nemet", "nyaralo", "level", "ora", "vendeg", "tabor", "szolo", "pc", "evek", "berlin", "vonat", "panel", "asztal", "hivas", "utca", "lepcsohaz", "lakas", "kor"]
+const DEMO_VEGE := "este"
 # Bluem hány éves a jelenet elején és a végén. Ami nincs itt, az a jelen (42). Ahol nagyot ugrik az idő, a haja mutatja (hajido.gd).
 const KORA := {"auto": [4, 4], "flida": [4, 4], "ovi_kint": [4, 4], "ovi": [4, 4], "otthon": [4, 4], "nyaralo": [5, 42], "haz": [5, 18], "level": [42, 17], "ora": [17, 17], "panel": [37, 42], "vendeg": [9, 9], "gep": [10, 10], "tabor": [11, 11],
 	"szolo": [15, 17], "pc": [18, 18], "evek": [18, 26], "berlin": [24, 24], "vonat": [26, 26], "hazateres": [30, 41]}
@@ -200,7 +205,6 @@ func _innentol(nev: String) -> bool:      # igaz, ha a demó végénél megállt
 	while i < SORREND.size():
 		_ut["resz"] = _resz
 		_allomas(SORREND[i])
-		var robogos: bool = _ut.get("robogos", false)      # a menüből indított robogós rész nem a demó vége
 		var most: Array = KORA.get(SORREND[i], [42, 42])
 		if _resz == 0 and _kora >= 0 and absi(_kora - most[0]) >= 2 and HajIdo.szin(_kora) != HajIdo.szin(most[0]):
 			await HajIdo.fut(_menu.get_parent(), _kora, most[0])
@@ -208,7 +212,7 @@ func _innentol(nev: String) -> bool:      # igaz, ha a demó végénél megállt
 		_kora = most[1]
 		_resz = 0
 		_ut["resz"] = 0
-		if SORREND[i] == "haz" and not robogos:      # itt zárul a demó, amikor Bluem elköltözik (a folyosó fejezetzárás); a címlapon a Folytatás innen visz tovább
+		if SORREND[i] == DEMO_VEGE:      # Terrence telefonja felvillan a sötétben; a címlapon a Folytatás innen visz tovább
 			_allomas(SORREND[i + 1])
 			return true
 		i += 2 if SORREND[i] == "level" else 1      # a levélből az óra elsötétülés nélkül nyílik
@@ -256,6 +260,10 @@ func _lepes(nev: String) -> void:
 			await _jelenet(ha)
 		"level":
 			await _level()
+		"este":
+			var es = _uj("lakas")
+			es.demo = true
+			await _jelenet(es)
 		"kor":
 			await _kor()
 		"berlin":
@@ -269,20 +277,24 @@ func _lepes(nev: String) -> void:
 			await _jelenet(_uj(nev))
 
 # A hétfők köre (Virág, 2026-12-28): reggel fölvesz valamit, a liftben elhúzódnak tőle, az oviban összezárul a kör, este rendel vagy leteszi a telefont.
-# Megszakad, ha gyerekként egyedül is örül a kertben, vagy ha két egymás utáni este leteszi; ha nincs kibe kapaszkodnia, ahhoz három este kell. Egy rendelés után elölről kezdi.
+# Megszakad, ha gyerekként egyedül is örül a kertben; különben két este után, vagy ha nincs kibe kapaszkodnia, három után. Hogy rendelt-e, az nem számít bele:
+# amit megvett, az első nap tényleg jó (kor_lift.gd), aztán megszokják. Nincs helyes válasz (átnézés, 2026-12-29).
 func _kor() -> void:
 	var k: Dictionary = Beall.kor
 	if k.is_empty():
-		k.merge({"hol": "reggel", "van": ["kabat"], "visel": "zold", "doboz": 1, "letett": 0})
+		k.merge({"hol": "reggel", "van": ["kabat"], "visel": "zold", "doboz": 1, "este": 0})
 	while true:
 		_allomas("kor")
 		match k.hol:
 			"reggel":
 				k.visel = await _jelenet(_uj("kor_lakas"))
-				k.hol = "lift" if k.letett < (2 if Beall.zsolti or Beall.kati == 2 or Beall.kathe else 3) else "letesz"
+				k.hol = "lift" if k.get("este", 0) < (2 if Beall.zsolti or Beall.kati == 2 or Beall.kathe else 3) else "letesz"
 			"lift":
 				var l = _uj("kor_lift")
 				l.visel = k.visel
+				l.friss = k.get("friss", "") == k.visel
+				if l.friss:
+					k.friss = ""
 				await _jelenet(l)
 				k.hol = "kert"
 			"kert":
@@ -294,12 +306,11 @@ func _kor() -> void:
 				h.vege.connect(func(_v): d.merge({"mit": h._dontott, "uj": h._megjon}))      # a jelenet utána megszűnik
 				await _jelenet(h)
 				if d.mit == "rendel":
-					k.letett = 0
+					k.friss = d.uj
 					k.doboz += 1
 					if not d.uj in k.van:
 						k.van.append(d.uj)
-				else:
-					k.letett += 1
+				k["este"] = k.get("este", 0) + 1
 				k.hol = "reggel"
 			_:      # a vége: ugyanaz a lift
 				var v = _uj("kor_lift")
@@ -341,8 +352,12 @@ func _jelenet(n: Node) -> Variant:
 	if Beall.robogo and n is Jelenet and not n is Robogo and not n.get_script().resource_path.get_file() in GYEREK:
 		Jelek.magatol(n)
 	_idofelirat(n)
+	var v := {}      # ha már kivilágosodás közben véget ér, az se vesszen el
+	n.vege.connect(func(e = null): v["e"] = e, CONNECT_ONE_SHOT)
 	await _vilagosit(0.9)
-	var e = await n.vege
+	while not v.has("e"):
+		await get_tree().process_frame
+	var e = v.e
 	await _sotetit(0.9)
 	Beall.csend()
 	n.queue_free()

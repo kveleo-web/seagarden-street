@@ -165,7 +165,7 @@ func _fut() -> void:
 	bemenet = _bem
 	_szabad = true
 	sugo("sug_ora")
-	await _varj(7)
+	await _varj(3)
 	_szabad = false
 	sugo("")
 	await var_(1.2)
@@ -180,7 +180,7 @@ func _fut() -> void:
 	bemenet = _bem
 	_szabad = true
 	sugo("sug_ora")
-	await _varj(_db + 4)
+	await _varj(_db + 2, 20.0)
 	sugo("")
 	# anyu kimegy
 	_anyu_ott = 0.0
@@ -194,7 +194,7 @@ func _fut() -> void:
 		await var_(0.75)
 	_nez = 0.0
 	sugo("sug_ora")
-	await _varj(_db + 4, 14.0)
+	await _varj(_db + 2, 12.0)
 	sugo("")
 	_repulo = 0.0
 	await var_(2.6)
@@ -240,8 +240,9 @@ func _evek() -> void:
 	sugo("sug_ora")
 	for n in 4:
 		if n < 2:      # két évad alatt kopik le a színház
-			create_tween().tween_method(func(v: float): _szinhaz.material.set_shader_parameter("k", v), n * 0.5, n * 0.5 + 0.5, 7.0)
-		await _varj((n + 1) * 3, 16.0)
+			create_tween().tween_method(func(v: float): _szinhaz.material.set_shader_parameter("k", v), n * 0.5, n * 0.5 + 0.5, 3.0)
+		await _varj(_db + (2 if n == 0 else 1), 8.0)
+		await var_(1.6)
 		sugo("")
 		if n == 3:
 			break
@@ -264,7 +265,7 @@ func _evek() -> void:
 		_mit[i] = ["all", "ul", "gumi", "all", "ul"][i]
 		await var_(0.5)
 	_nez = 0.0
-	await _varj(_db + 3, 9.0)
+	await _varj(_db + 1, 6.0)
 	_szabad = false
 	bemenet = func(_e): pass
 	await var_(1.2)

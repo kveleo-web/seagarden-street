@@ -292,17 +292,13 @@ func _beszelget() -> void:
 		vege.emit("jo")
 		return
 	var m1 := await Mondat.fut(self, bluem, [
-		["s_elmeseltem", ["v_hogyor", "v_kosarat"]],
+		["s_aztmondtak", ["v_loptunk", "v_tolvajok"]],
 		["s_semmi", ["v_csakbolt", "v_mindenki"]],
 	], 20.0)
 	await _mondja(m1)
-	await mond(anyu, "h_3")
-	var m2 := await Mondat.fut(self, bluem, [
-		["s_hogymi", ["v_lopniakartunk", "v_nemislop"]],
-		["s_hogymagy", ["v_lopni", "v_kremet_ak"]],
-		["s_aztmondtak", ["v_loptunk", "v_tolvajok"]],
-	], 18.0)
-	await _mondja(m2)
+	if m1.size() < 2 or m1[0] == "s_semmi":      # aki kitér, azt még egyszer megkérdezi
+		await mond(anyu, "h_3")
+		await _mondja(await Mondat.fut(self, bluem, [["s_aztmondtak", ["v_loptunk", "v_tolvajok"]], ["s_hogymi", ["v_lopniakartunk", "v_nemislop"]]], 18.0))
 	await var_(0.4)
 	_odafordul()          # elzárja a csapot, és odafordul
 	_arnyek_no(1.75)

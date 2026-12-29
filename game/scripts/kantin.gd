@@ -416,14 +416,9 @@ func _run() -> void:
 					_kert = false
 				await get_tree().process_frame
 			_kert = false
-			# A beszélgetés nem veszhet el (Virág, 2026-12-27): aki előreszalad a kattintással, annál Bluem csak piszkálja az ételt.
-			if i < 1 or (not _fuleben and _hallva >= [0.0, 0.0, 0.08, 0.2, 0.36, 0.52][mini(i, 5)]):
+			# Minden kattintás egy falat; aki siet, az lemarad a beszélgetésről, aki figyel, többet hall (átnézés, 2026-12-29).
+			if i < 1 or not _fuleben:
 				break
-			for k in [1, 0, 1, 0]:
-				_bk(k)
-				if k == 1:
-					Beall.hang("koppan", -20.0, randf_range(1.5, 1.9))
-				await var_(0.16)
 			_kert = false
 		if i == 0:
 			sugo("")

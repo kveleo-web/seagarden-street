@@ -305,7 +305,7 @@ func _menet() -> void:
 	await var_(0.6)
 	await _r("hv_8")
 	await _atrendez(1)
-	await _kereses()
+	await var_(1.6)
 	await _r("hv_9")
 	await _szun()
 	await _r("hv_10")

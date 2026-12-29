@@ -80,7 +80,7 @@ static func nyil(n: CanvasItem, p: Vector2, t: float, a := 1.0) -> void:
 
 # mit fog csinálni, mielőtt megnyomja: [gomb] ige. Az első kettőnél, utána csak annak, aki tanácstalanul áll fölötte (Virág, 2026-12-27: „túl szájbarágós”)
 static func cimke(n: CanvasItem, p: Vector2, mit: String) -> void:
-	if Beall.cimkek >= 2 and Beall.tetlen < 6.0:
+	if Beall.cimkek >= 2 and Beall.tetlen < 6.0 and not mit.begins_with("tel_"):      # a telefon csak addig kérdés, amíg világít
 		return
 	var s := "%s: %s" % [Beall.sugo("do_gomb"), Sz.T["do_" + mit][0]]
 	var w := Iras.sugo_szeles(s)

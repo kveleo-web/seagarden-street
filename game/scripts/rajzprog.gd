@@ -41,6 +41,7 @@ var _t := 0.0
 var _ism := 0.0
 var _regi := Vector2i(-1, -1)
 var huzott := 0
+var cim := "TEKENEN"
 
 func _ready() -> void:
 	if kep.is_empty():
@@ -125,7 +126,7 @@ func _draw() -> void:
 		if i == szin:
 			draw_rect(r.grow(2), Color("fff4c4"))
 		draw_rect(r, SZINEK[i])
-	Iras.rajzol(self, "TEKENEN", Vector2(184, 137), Color("8594af"))
+	Iras.rajzol(self, cim, Vector2(184, 137), Color("8594af"))
 	var h := HOL + Vector2(cx, minf(cy, H - 1)) * 4.0
 	if cy < H and int(_t * 3.0) % 3 != 2:
 		var k := Color("fff4c4") if szin != 1 else Color("6cbcb8")

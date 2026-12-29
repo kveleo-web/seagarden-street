@@ -111,21 +111,11 @@ func _fut() -> void:
 		await mond(bluem, "o_5")
 	b.flip_h = false
 	await mond(b, "o_6")
-	# 2. mondat: miért jött oda az őr
-	var m2 := await Mondat.fut(self, bluem, [
-		["s_mert_m", ["v_lopni", "v_kremet_ak"]],
-		["s_mert_a", ["v_kremet", "v_tetejet"]],
-		["s_nemtudom", ["v_nemetul", "v_merges"]],
-	], 30.0, [[14.0, b, "o_na2", -1]])
-	await _mondja(m2)
 	c.flip_h = true
-	if "v_lopni" in m2:
-		await mond(c, "o_8")
-	else:
-		await mond(a, "o_8b")
+	await mond(a, "o_8b")
 	b.flip_h = false
 	a.flip_h = false
-	# 3. mondat: a pillanat. Amit a boltban nem vett észre, az itt sincs meg.
+	# 2. mondat: a pillanat. Amit a boltban nem vett észre, az itt sincs meg.
 	var sajat: Array = MAGYARAZAT.filter(func(k): return k in szavak).map(func(k): return VEG[k])
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(self, "_arny_nagy", 2.1, 9.0)
 	_vadolnak(true)

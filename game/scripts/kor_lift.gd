@@ -5,6 +5,7 @@ extends "res://scripts/lift.gd"
 
 var veg := ""                # "" a kör közepe, "kert": az oviban örült, "letesz": este letette a telefont
 var visel := "zold"
+var friss := false          # először van rajta: aznap senki nem húzódik el
 const TAV := {"zold": 21.0, "kabat": 44.0, "csizma": 40.0, "parfum": 62.0}
 var _otthon := {}            # ki hol állna
 var _melle: AnimatedSprite2D      # aki mellette marad
@@ -35,7 +36,7 @@ func _process(dt: float) -> void:
 		if f == _melle:
 			continue
 		var hatul: bool = f in _mogott
-		var t: float = TAV[visel] * (0.8 if hatul else 1.0) + (26.0 if f == _emberek[3] or f == _emberek[1] else 0.0)
+		var t: float = (24.0 if friss else TAV[visel]) * (0.8 if hatul else 1.0) + (26.0 if f == _emberek[3] or f == _emberek[1] else 0.0)
 		var h: float = _otthon[f]
 		var ir := 1.0 if h > 300.0 else -1.0
 		var cel := h
@@ -127,7 +128,9 @@ func _fut() -> void:
 	hely(250, 372, _koszon)
 	sugo("sug_szolj")
 	await var_(2.0)
-	for q in [[_emberek[2], "kl_%s1" % visel], [_emberek[4], "kl_%s2" % visel]]:
+	if friss:      # az első nap tényleg jó
+		create_tween().tween_property(_meleg, "color", _meleg.color * Color(1.12, 1.05, 0.94), 2.0)
+	for q in [[_emberek[2], "kl_%s1" % visel]] if friss else [[_emberek[2], "kl_%s1" % visel], [_emberek[4], "kl_%s2" % visel]]:
 		while not _szolhat:
 			await get_tree().process_frame
 		_szolhat = false
