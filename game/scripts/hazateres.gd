@@ -109,6 +109,7 @@ func _samlix() -> float:
 
 # --- egy látogatás ---
 func _latogatas() -> void:
+	_tavol()
 	_volt = {}
 	_kezben = false
 	_viszi = -1
@@ -304,7 +305,7 @@ func _leulok() -> void:
 		await _ejszaka()
 	elif _ev == 1:
 		await _estere()
-	_kozelit(1.0, Vector2(240, 135))
+	_nagyc = 2.0
 	_ulo.queue_free()
 	_ulo = null
 	_bl.visible = true
@@ -643,6 +644,7 @@ func _baba(i: int, le: float) -> void:
 
 # --- az évek: nappalok és éjszakák, közben jönnek a holmik és a babák ---
 func _evek() -> void:
+	_tavol()
 	var uj := _ev + 1
 	if _nagyi:
 		_figurak.erase(_nagyi)

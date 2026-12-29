@@ -318,7 +318,6 @@ func _mozog(dt: float) -> void:
 		Beall.hang("lepes", -22.0, 0.5)
 
 # közelebb: Z, vagy az egér görgője; a kép Bluemet követi (Virág, 2026-12-27)
-var _nagy := 1.0
 func _dupla() -> void:
 	var d: bool = _kam != null and _kam.is_current() and _kam.zoom.x > 1.5
 	Dupla.rendez(self, d)
@@ -328,24 +327,36 @@ func _dupla() -> void:
 func _exit_tree() -> void:
 	Dupla.be = false
 
+# A ház csak érkezéskor látszik egészben; utána közelről, szobáról szobára megyünk Bluemmel (Virág, 2026-12-29: a sok perc ugyanabban a metszetben).
+# A nagyító gomb és a görgő bármikor visszahozza az egészet. Az antennánál a két tévé miatt a teljes ház kell.
 var _nagyc := 1.0
 var _kovp := Vector2.ZERO
+var _egeszben := 3.0         # ennyi ideig marad még távol a kép; negatív: már közel ment
 func _nagyitas(dt: float) -> void:
-	if _ul or _fog or _beszel or _bl == null or _kam == null or not _kam.is_current():
+	if _kam == null or not _kam.is_current() or _ul or _beszel or _bl == null or not _bl.visible:
 		return
-	if not _szabad:      # jelenet közben a teljes ház látszik
-		_nagyc = 1.0
-	if _nagy == 1.0 and _nagyc == 1.0:
-		return
+	if _egeszben > 0.0 and _szabad and not _fog and not (_resz == 1 and not _forgatta):
+		_egeszben -= dt
+		if _egeszben <= 0.0:
+			_nagyc = 2.0
+	var kell := 1.0 if _fog else _nagyc
 	var hova := _bl.position - Vector2(0, 26)
-	if _nagy != _nagyc:      # egész nagyítás, áttűnéssel: menet közben sem torzulnak a képpontok
-		_nagy = _nagyc
+	if _kam.zoom.x != kell:      # egész nagyítás, rövid sötéttel: menet közben sem torzulnak a képpontok
 		_kovp = hova
-		ugrik(_kam, _nagy, hova if _nagy > 1.0 else Vector2(240, 135))
+		ugrik(_kam, kell, hova if kell > 1.0 else Vector2(240, 135))
+		return
+	if kell == 1.0:
 		return
 	_kovp = _kovp.lerp(hova, minf(1.0, dt * 5.0))
-	var fel := Vector2(240, 135) / _nagy
-	_kam.position = (_kovp.clamp(fel, Vector2(480, 270) - fel) * _nagy).round() / _nagy
+	var fel := Vector2(240, 135) / kell
+	_kam.position = (_kovp.clamp(fel, Vector2(480, 270) - fel) * kell).round() / kell
+
+func _tavol() -> void:      # új rész, új év: előbb az egész ház
+	_nagyc = 1.0
+	_egeszben = 3.0
+	if _kam and _kam.zoom.x != 1.0:
+		_kam.zoom = Vector2.ONE
+		_kam.position = Vector2(240, 135)
 
 func _unhandled_input(e: InputEvent) -> void:
 	if _szabad and not _ul and not _fog and _bl != null:
@@ -648,9 +659,7 @@ func _samli(szint: int) -> void:
 	await _allj_fel
 	levego.kezi = 0.0
 	_ult += 1
-	ugrik(_kam, 1.0, Vector2(240, 135), 0.6)
-	_nagy = 1.0
-	_nagyc = 1.0
+	_nagyc = 2.0
 	_ulo.queue_free()
 	_ulo = null
 	_bl.visible = true
@@ -963,6 +972,7 @@ func _sotet(be_: bool, t := 1.0) -> void:
 	await tw.finished
 
 func _uj_bluem(nev: String, szint: int, x: float) -> void:
+	_tavol()
 	if _bl:
 		_figurak.erase(_bl)
 		_bl.queue_free()
@@ -1015,7 +1025,6 @@ func _szolit(ki: String) -> void:
 	_bl.flip_h = _csalad[ki].position.x < _bl.position.x
 	sugo("sug_szo")
 	ugrik(_kam, 2.0, Vector2(clampf(_bl.position.x + 20.0, 130.0, 350.0), _bl.position.y - 40.0), 0.6)
-	_nagy = 2.0
 	_nagyc = 2.0
 	await get_tree().create_timer(0.62, false).timeout
 	var k := await _szok.valaszt(kepernyo(_bl.position - Vector2(0, 44)))
@@ -1030,10 +1039,6 @@ func _szolit(ki: String) -> void:
 	levego.kezi = 0.0
 	if _bl:
 		allj(_bl)
-	ugrik(_kam, 1.0, Vector2(240, 135), 0.6)
-	await get_tree().create_timer(0.62, false).timeout
-	_nagy = 1.0
-	_nagyc = 1.0
 	_szabad = true
 	_beszel = false
 	sugo("sug_haz")

@@ -427,6 +427,11 @@ const ALL = {
 for (const n in ALAK) { const a = ALAK[n]; if (!a.all || a.tart || a.telefon || a.visz || a.csupa || a.keret) continue;
   const t = ALL[/^bluem_(kamasz|tini|top)/.test(n) ? 'kamasz' : /^bluem/.test(n) && a.kid ? 'gyerek' : /^bluem_(samli|int)/.test(n) ? 0 : /^bluem/.test(n) ? 'bluem' : /^terrence/.test(n) ? 'terrence' : /^anyu/.test(n) ? 'anyu' : /^apu/.test(n) ? 'apu' : /^(nagyi|neni)/.test(n) ? 'nagyi' : 0];
   if (t) a.tart = { 16: t[0], 17: { ...t[0], fejd: t[0].fejd + .03 }, 24: t[1], 25: t[2], 26: { ...t[2], fejd: t[2].fejd + .04 } }; }
+// a tévé előtt sem egyforma sor: anyu előrehajol, apu hátradől, papa besüpped, nagyi a kezére néz (Virág, 2026-12-29)
+const ULT = { anyu: [4, .1, [-.1, 1.3], [-.06, 1.2]], apu: [-5, -.06, [-.62, .7], [-.1, .9]], papa: [8, .24, [0, .9], [-.1, .9]], nagyi: [2.5, .3, [-.3, 1.75], [-.2, 1.5]], bluem: [4.5, .16, [-.5, 1.75], [-.4, 1.4]], kamasz: [7, .28, [.4, 2.75], [-.2, 1.3]], kicsi: [-1, -.12, [-.3, .5], [-.2, .5]] };
+for (const n in ALAK) { const a = ALAK[n]; if (!/_ul$/.test(n) || a.tart || a.dem || /^(robogos|haver)/.test(n)) continue;
+  const u = ULT[/^bluem_ovis/.test(n) ? 'kicsi' : /^bluem_kamasz/.test(n) ? 'kamasz' : (n.match(/^(anyu|apu|papa|nagyi|bluem)/) || [])[1]]; if (!u) continue;
+  const g = /oreg|lev/.test(n) ? 3 : 0; a.tart = [0, 1, 2].map(i => ({ gorny: u[0] + g, fejd: u[1] * (i ? .3 : 1), kf: u[3], ...(i ? {} : { kp: u[2] }) })); }
 const ki = {}; for (const n in ALAK) if (!CSAK.length || CSAK.includes(n)) {
   const a = ALAK[n], db = a.orias ? 150 : a.ul ? 3 : n === 'bluem_ovis' ? 34 : n === 'anyu_nagy' || a.dem ? 28 : a.all ? 27 : 24; BOR = a.bor || FEHERBOR;
   ki[n] = Array.from({ length: db }, (_, F) => { const q = kep(a, a.orias ? F / 3 : F); if (process.env.KEZ && a.visz) console.log(F, utolso); return q; });      // az óriás háromszor annyi képkockából: 0-47 séta, 48-149 összehúzódik

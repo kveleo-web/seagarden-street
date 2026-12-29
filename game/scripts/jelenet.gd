@@ -520,8 +520,18 @@ func ugrik(kam: Camera2D, z: float, p: Vector2, ido := 0.4) -> void:
 	var fel := Vector2(240, 135) / z
 	kam.zoom = Vector2(z, z)
 	kam.position = p.clamp(fel, Vector2(480, 270) - fel).round()
+	# előbb elsötétül, aztán nyílik: két különböző nagyítás sosem látszik egymáson (2026-12-29, a „kettős expozíció” után)
 	var tw := l.create_tween()
-	tw.tween_property(k, "modulate:a", 0.0, ido)
+	tw.tween_property(k, "modulate", Color(0.03, 0.03, 0.05), minf(0.2, ido * 0.4))
+	tw.tween_callback(func(): k.texture = null)
+	tw.tween_callback(func():
+		var f := ColorRect.new()
+		f.color = Color(0.03, 0.03, 0.05)
+		f.size = Vector2(480, 270)
+		f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.add_child(f)
+		create_tween().tween_property(f, "color:a", 0.0, ido * 0.6))
+	tw.tween_interval(ido * 0.6 + 0.05)
 	tw.tween_callback(l.queue_free)
 
 func kepernyo(v: Vector2) -> Vector2:
