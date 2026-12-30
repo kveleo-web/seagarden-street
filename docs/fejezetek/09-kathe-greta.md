@@ -52,3 +52,11 @@ Aki a levelet vagy a `greti.msg`-ot megtalálta (`Beall.kathe`, `Beall.greti`), 
 | (volt) téeszelnök | nevetnek, becsukják az ablakot, tőle van a krumpli | ugyanaz | „Most már odakint is mondhatod.” – „Azért csak ne mondja. Tegnap hozott nyulat.” | ugyanaz |
 
 Amit nem mond ki, az a kamaszszobában a párnája alatt van. A nyomok továbbra sem döntenek el semmit.
+
+## Papa és a foci (Virág, 2026-12-30, megélt családi tény)
+
+- Papa a második világháború után költözött a kisvárosba. Akkoriban a futballt egy tehetős ember támogatta, papa a csapatnál edzősködött, és talán játszott is. A csapat neve talán a támogatóé volt. Virág sem biztos benne: a „talán” maradjon talán.
+- A valódi név és papa valódi keresztneve nem kerül be. A játékban, ha kell, kitalált csapatnév.
+- Illik ahhoz, ami már megvan: 1945-ben valaki Badenbe várta vissza Karlt, ő pedig itt lett Karcsi, akinek csapata van. Hogy emiatt maradt-e, nem derül ki.
+- Kép hozzá: beton lelátó oldalról, világoskék korláttal, kopott sárga székek, óriási reflektoroszlop, előtte rozsdás tetejű zöld konténer drótkerítés mögött.
+- Ötlet, döntés nincs róla: egy régi csapatkép papánál, ahol ő a sor szélén áll civilben, és apu (tesitanár) a pálya mellett elhaladva megjegyzi, hogy papa itt valaki volt.

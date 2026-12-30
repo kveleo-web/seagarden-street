@@ -46,6 +46,7 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 ## Család
 
 - **Papa** (Karcsi, Käthénél Karl) és nagyi: anyu szülei.
+- **Papa (Karcsi) és a foci:** a háború után költözött a kisvárosba, ott egy helyi csapatnál edzősködött, talán játszott is (Virág, 2026-12-30). Lásd `docs/fejezetek/09-kathe-greta.md`.
 - **A festő nagypapa:** apu apukája. Az ő el nem ért sikerét aggatták rá Bluem rajztudására (Virág, 2026-12-28).
 - Virág: a család elég rasszista volt, aztán szépen lassan leszoktak róla.
 
