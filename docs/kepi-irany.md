@@ -294,3 +294,7 @@ A város valódi nevét sehol nem írjuk le; a játékban Seagarden. A képek ne
   - *Ütközőbak:* a vágány fűben ér véget egy kopott, fekete-sárga baknál, közvetlenül az út mellett; mögötte egyenesen az állomásig látni.
   - *Állomás:* rozsdás vízdaru, széles, üres vágánymező, alacsony házak, egyetlen piros-sárga motorkocsi. A blog szerint a járatot megszüntették, majd 2010-ben napi három pár vonattal újraindították.
   - *Hova való:* a 26 éves Bluem vonatos hazaérkezéséhez (apu itt várja kocsival), Seagarden névtáblával. A vasúttársaság neve, színe és szignálja nem kerül be.
+  - *Az állomás belülről (Virág, 2026-12-30):* sárgára márványozott fal, fehér lécpadok öntöttvas karfával, rácsos, üres árusablak, fölötte ép kék tábla: „Ajándék, Dohányáru”; parafatábla két papírral. A „Büfé, Étterem” tábla is kint van, mögötte sötét, üres helyiség, fali óra, színes, törtcsempés mozaikcsík és mozaikoszlop, a pulton régi italplakátok. Kék indulótábla három nyelvű fejléccel, a sorok fele üres; sárga nyomtatott menetrend.
+  - *Peron és parkoló:* térköves peron, kék névtábla vasoszlopon, tuja faládában, a motorkocsi az ütközőbaknál; a parkolóban a kétezres évek kisautói, mögötte tornyos, sárga ház. Kihalt környék, csak gyerekek hangja a túloldalról és az aluljáróból.
+  - *Raktár:* hosszú, alacsony, palatetős teherraktár, farönkök, elöl hullámos tetejű, kivágott mintás betonkerítés, tüskés hajtások.
+  - Tanulság: a táblák épek és tiszták, csak az nincs meg, amit hirdetnek.
