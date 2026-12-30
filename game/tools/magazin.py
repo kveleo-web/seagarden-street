@@ -98,9 +98,14 @@ def kep(k):
     G, G2, G3 = h('e8b040'), h('b87828'), h('fce08c')      # szőke, feltűzve
     d.polygon([(102, 20), (105, 17), (109, 18), (111, 21), (110, 23), (106, 23), (105, 26), (103, 28), (101, 25)], fill=G); d.polygon([(99, 18), (102, 16), (104, 18), (103, 23), (100, 23)], fill=G2); d.line((105, 18, 109, 19), fill=G3); d.line((103, 20, 104, 19), fill=G3)
     d.polygon([(102, 34), (107, 32), (110, 35), (107, 38), (102, 37)], fill=h('2038b0')); d.line((103, 34, 108, 34), fill=h('7c9cf4'))      # a fátyol a vállán átvetve
-    # az üveg: toronyház alakú, benne kék parfüm
-    d.rectangle((138, 62, 145, 80), fill=h('9cd0f0')); d.rectangle((138, 67, 145, 80), fill=h('3c6ce0')); d.rectangle((138, 62, 139, 80), fill=h('e4f4ff')); d.rectangle((140, 58, 143, 61), fill=h('e0e4f0')); d.line((141, 52, 141, 57), fill=h('e0e4f0')); d.line((145, 63, 145, 80), fill=h('2444a8'))
-    for y in range(69, 80, 3): d.line((141, y, 143, y), fill=h('9cc0ff'))
+    # az üveg (Virág, 2026-12-30): kék csillag, de ferdén dől, és a jobb ágai szárnyként megnyúlnak; a kupakján glória
+    c = (133, 69); AG = [(-1.72, 13), (-.42, 17), (.62, 14), (2.08, 12), (2.95, 11)]; hegy = [(c[0] + r_ * math.cos(a), c[1] + r_ * math.sin(a)) for a, r_ in AG]
+    SZOG = [a for a, _ in AG] + [AG[0][0] + 2 * math.pi]; volgy = [(c[0] + 5 * math.cos((SZOG[i] + SZOG[i + 1]) / 2), c[1] + 5 * math.sin((SZOG[i] + SZOG[i + 1]) / 2)) for i in range(5)]
+    VIL, SOT = ('e4f4ff', '9cd0f0', '5c94ec', '7cb4f4', 'c4e4fc'), ('7cb4f4', '3c6ce0', '2444a8', '2c54c4', '5c94ec')
+    for i in range(5): d.polygon([c, volgy[i - 1], hegy[i]], fill=h(VIL[i])); d.polygon([c, hegy[i], volgy[i]], fill=h(SOT[i]))      # minden ág két lapra csiszolva
+    x, y = round(hegy[0][0]), round(hegy[0][1]); d.rectangle((x - 2, y - 1, x + 2, y + 3), fill=h('c8ccdc')); d.rectangle((x - 2, y - 1, x - 1, y + 3), fill=h('f4f4fc')); d.line((x + 2, y - 1, x + 2, y + 3), fill=h('8488a8'))
+    d.line((x - 2, y - 4, x + 2, y - 4), fill=h('fce08c')); P[x - 3, y - 3] = P[x + 3, y - 3] = h('e8b040'); d.line((x - 2, y - 2, x + 2, y - 2), fill=h('e8b040'))
+    P[c[0] - 1, c[1] - 1] = h('ffffff')
     return im
 for k in range(N): lap.paste(kep(k), (k * 160, 0))
 lap.save('art/snitt/magazin.png')

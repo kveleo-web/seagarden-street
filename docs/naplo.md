@@ -7,6 +7,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 - **Szándék:** Virág: legyen érthető, minek mi az értelme a szobákban, hol vagyunk, mit lehet csinálni; Bluem és Terrence szólaljon meg otthon; a könyv legyen szürreálisabb és játékosabb.
 - **Hívás, FLIDA, határ:** a babás megbeszélés neve 121; a FLIDA-ban anyu megvárja Bluemet, elcsitul a bolt, és világos a kérése; a határnál csak német lecke szól, hazaérve magyar nyolcvanas évek.
 - **Szoba, bécsi vásár:** egyértelmű a jóéjt, a takaró ugyanaz Bluemmel és nélküle; az újság bal oldalán egy kitalált francia színész, „Vaudry”.
+- **Bécsi újság:** a parfüm neve ENGEL, az üvege dőlt, szárnyasan megnyúlt kék csillag, a kupakján glóriával (Virág kérésére, átalakítva).
 - **Ovi, utcák:** kacsa vezet; a néni előbb kedves, aztán kibeszél (angolul is hallani); a sétálóutca kirakatai megmozdulnak, billentyűvel is.
 - **Gang (`tools/gang.py`):** a lakásba a folyosóról érkezünk. Névtábla fekete-fehér arcképekkel, „Player One: B / Player Two: T” (Virág ötlete; kicsi, rá lehet nagyítani), csengő, bekopogható ablak, Terrence visszainteget.
 - **Lakás:** vacsora az első dolog, utána az ágy; szekrény, hűtő, tea, zuhany, csomag halandzsanémet rímeket hoz. Bluem és Terrence hangja: `tools/csalad_hang.py` (lakas_*).
