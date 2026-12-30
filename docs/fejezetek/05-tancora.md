@@ -20,6 +20,10 @@ Ami lent „javaslat”, az Claude ötlete, nem Virág élménye.
 
 - Virág, 2026-12-26: délutánonként az alkotótáboros csoportok együtt voltak. A kézműves és a szobrásztáboros gyerekek kívülről fújták az Ovizsaru sorait. A színházterem mozivászonnal alakult mozivá.
 
+- Virág, 2026-12-30: „sportcsarnok, itt is voltak táncpróbáink, meg kezdetleges pomponlánycsapatunk, sosem csináltunk semmi akrobatikusat, mert én sosem tudtam volna, és csak olyan lányok jöttek, akik szintén nem XD”
+  - Miért fontos: itt senki nem tud többet a másiknál, senkihez nem kell fölnézni, és mégis működik. A balettos lány fényének ellenpontja, és Virág nevetve meséli. Ne legyen belőle kudarcjelenet.
+  - *Javaslat (Claude), döntés nincs róla:* nagy, visszhangtalan sportcsarnok, kevés lány, házilag készült pomponok. A gúla sosem épül meg: ketten letérdelnek, a harmadik ránéz, és inkább pomponoznak tovább. Hány évesek voltak, mire léptek föl, milyen színű volt a pompon: nem tudjuk.
+
 A játékban: a balettiskola városa nem hangzik el. Filmcím, filmkép és az eredeti zene nem kerül be; a szólóhoz saját, lassú zene készül.
 
 ## Szerkezet: visszafelé a rétegekben (javaslat)
