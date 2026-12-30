@@ -2,6 +2,15 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – A családi ház és a patak
+
+- **Szándék (Virág, „ha tudod :)”):** a játékbeli ház hasonlítson a valódira, és folyjon mellette a patak. Név, cím, házszám nem kerül be.
+- **Megvalósítva:** bézs, kétszintes ház barna kontytetővel, üvegtéglás lépcsőházzal, félig leengedett fa redőnyökkel, terméskő lábazattal, garázskapuval; fehér kovácsoltvas kerítés és kapu; balra patak a két fás part között, csőkorláttal (`tools/robogo.py`). Jobbra fehér kerítésfal és egy kis vegyesbolt (Virág: „régen kis furaszagú mindenesbolt”), odébb hosszú, fehér sarokház sárga párkánnyal és barackszínű ház (`tools/setaut.py`). A kapu a helyén maradt, a séta és a párbeszédek nem változtak.
+- **Este:** az üvegtégla mögött ég a villany, és ha valaki fölmegy, csak kockákra esett folt látszik belőle (`haz_feny.gd`, közös a hazasétának és az autóútnak). Az autóút végén a kocsi úgy áll meg, hogy a kapu és a ház egyszerre látszik.
+- **Eltérés:** a ház belseje nem változott. A kirakat árui, a bolt táblája és légyfüggönye Claude-é. Virág szerint a képek arra valók, hogy megismerjük, nem történelmi hűségre.
+- **Futó játékban ellenőrizve:** képek mindhárom jelenetről nappal és este, betöltés 133/0, véletlen nyomkodás elakadás nélkül.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – A sétálóutca és a Seagarden Áruház
 
 - **Szándék:** „mehet a főutca az áruházzal és a két toronnyal”; az áruház a sétálóutcán volt, „de mindegy, mert nem valós várost építünk, hanem core memoryt”. A `haza.gd` fordítottja: ott a felnőttből lesz kislány, itt a kislányból felnőtt.

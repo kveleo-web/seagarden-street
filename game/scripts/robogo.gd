@@ -36,7 +36,7 @@ func _ready() -> void:
 	for q in [["res://art/robogo/eg.png", -13], ["res://art/hazaut/domb.png", -12], ["res://art/hazaut/fak.png", -11]]:
 		_tavol.append(hatter(load(q[0]), 1, q[1]))
 	hatter(load("res://art/robogo/ut.png"))
-	anyu = figura("anyu_nyar", 300, 200)
+	anyu = figura("anyu_nyar", 300, 196)
 	anyu.z_index = -4
 	var ke := hatter(load("res://art/robogo/kerites.png"), 1, -2)      # a ház kerítése: anyu mögötte jön
 	ke.region_enabled = true
@@ -318,7 +318,7 @@ func _elhuznak() -> void:      # vissza egyikük sem néz
 # --- az első séta: egyszer szól oda neki ---
 func _elso() -> void:
 	iranyit(bluem, 16, 1880, 52)
-	for x in [372.0, 1264.0, 1758.0]:      # kapuoszlop, lámpaoszlopok
+	for x in [372.0, 798.0, 1264.0, 1758.0]:      # kapuoszlop, a krumplisláda a bolt előtt, lámpaoszlopok
 		rejtett(x - 24, x + 24, _szagol, Rect2(x - 8, 140, 18, 62), true)
 	sugo("sug_seta")
 	_hivta = true
@@ -497,9 +497,9 @@ func _aura_rajz(r: Rajz) -> void:
 	Ragyogas.szirmok(r, p, Vector2(26, 34), int(9 * _aura), SZIN, 0.8 * _aura)
 
 func _levelek(r: Rajz) -> void:
-	for i in 7:      # pihe és egy-egy levél a diófáról
+	for i in 7:      # pihe és egy-egy levél a fákról a patak mellett
 		var u := fposmod(r.t * (0.05 + i * 0.006) + i * 0.37, 1.0)
-		r.p([436, 540, 566, 1812, 1200, 30, 1884][i] - u * 70.0 + sin(r.t * 1.4 + i) * 8.0, [130, 96, 70, 80, 150, 140, 100][i] + u * 125.0, 2, 1, Color(["f0ead8", "dce4c0", "94ac5c"][i % 3], sin(minf(1.0, u * 1.1) * PI)))
+		r.p([150, 96, 238, 1812, 1200, 30, 1884][i] - u * 70.0 + sin(r.t * 1.4 + i) * 8.0, [130, 96, 70, 80, 150, 140, 100][i] + u * 125.0, 2, 1, Color(["f0ead8", "dce4c0", "94ac5c"][i % 3], sin(minf(1.0, u * 1.1) * PI)))
 	for i in 5:      # lepkék a parkban
 		var p := Vector2(1960 + i * 118 + sin(r.t * 0.5 + i * 2.0) * 34.0, 182 + sin(r.t * 1.3 + i) * 9.0).round()
 		var f := int(r.t * 9.0 + i) % 2

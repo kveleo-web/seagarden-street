@@ -5,6 +5,7 @@ extends Jelenet
 
 const UT := 7000.0
 const HA := 4400.0        # a határ
+const VEG := 215.0        # itt áll meg: a kapu és a ház egyszerre a képen
 const SEB := {"messze": 0.06, "domb": 0.15, "fak": 0.4, "kozel": 1.0}      # ugyanaz: tools/hazaut.py
 const KOCSI := Vector2(150, 176)
 const ALKONY := Color(0.94, 0.82, 0.86)
@@ -75,7 +76,7 @@ func _eg(nev: String, z: int) -> Sprite2D:
 
 func _fut() -> void:
 	sugo("sug_hazaut")
-	while u > 0.0:
+	while u > VEG:
 		await get_tree().process_frame
 	sugo("")
 	_all = true
@@ -88,6 +89,7 @@ func _fut() -> void:
 	Beall.hatterhang("tucsok", -26.0)
 	await var_(0.8)
 	await _kiszall()
+	create_tween().tween_property(self, "_lep", 1.0, 3.2).from(0.0)
 	for k in 2:      # bent sorra villanyt gyújtanak
 		_kigyult = k + 2.0
 		Beall.hang("kattan", -26.0, 1.2)
@@ -100,10 +102,11 @@ func _kiszall() -> void:
 	var k := Sprite2D.new()
 	k.texture = load("res://art/robogo/kerites.png")
 	k.centered = false
+	k.position.x = -VEG
 	k.z_index = -13
 	k.modulate = EST
 	add_child(k)
-	_kapu = 0.0
+	_nyilik = true
 	Rajz.uj(k, 1, func(r: Rajz): r.draw_texture_rect_region(KAPU, Rect2(326, 159, 42.0 - 30.0 * _kapu, 40), Rect2(0, 0, 42, 40)))
 	_kocsi.texture = load("res://art/hazaut/kocsi_ures.png")
 	Beall.hang("dobban", -15.0, 1.25)
@@ -114,6 +117,8 @@ func _kiszall() -> void:
 
 const KAPU := preload("res://art/robogo/kapu.png")
 var _kapu := 0.0
+var _nyilik := false
+var _lep := -1.0          # valaki fölfelé tart a lépcsőházban
 var _bent := 0
 func _bemegy(nev: String, x: float, mikor: float) -> void:
 	var f := figura(nev, x, 236.0)
@@ -124,15 +129,17 @@ func _bemegy(nev: String, x: float, mikor: float) -> void:
 	await var_(mikor)
 	if nev == "apu_dzseki":
 		Beall.hang("dobban", -15.0, 1.2)
-	await setal(f, 347.0, 40.0)
+	await setal(f, 347.0 - VEG, 40.0)
 	if _kapu == 0.0:
 		_kapu = 0.01
 		Beall.hang("var_kapu", -24.0, 1.4)
 		create_tween().tween_property(self, "_kapu", 1.0, 0.4)
 	await create_tween().tween_property(f, "position:y", 196.0, 0.3).finished
 	f.z_index = -15
-	await setal(f, 225.0, 42.0)
-	_kigyult = maxf(_kigyult, 1.0)
+	await setal(f, 386.0 - VEG, 42.0)
+	if _kigyult < 1.0:
+		_kigyult = 1.0
+		Beall.hang("kattan", -26.0, 1.2)
 	await create_tween().tween_property(f, "modulate:a", 0.0, 0.18).finished
 	_bent += 1
 	if _bent == 5:
@@ -149,9 +156,9 @@ func _process(dt: float) -> void:
 	if absf(u - (HA - 160.0)) < 420.0:
 		cel = minf(cel, 150.0)      # a határon mindenki lassít
 	_menet = move_toward(_menet, cel, dt * 90.0)
-	_menet = minf(_menet, sqrt(2.0 * FEK * maxf(u, 0.0)) + 3.0)
-	if u > 0.0:
-		u = maxf(0.0, u - _menet * dt)
+	_menet = minf(_menet, sqrt(2.0 * FEK * maxf(u - VEG, 0.0)) + 3.0)
+	if u > VEG:
+		u = maxf(VEG, u - _menet * dt)
 		_ut += _menet * dt
 	else:
 		_menet = 0.0
@@ -170,7 +177,7 @@ func _process(dt: float) -> void:
 		n.modulate = c
 	_kocsi.modulate = ALKONY.lerp(EST.lightened(0.12), _nap)
 	for ci in _ej.get_parent().get_children():
-		if ci is Sprite2D and ci != _kocsi:
+		if ci is Sprite2D and ci.z_index < -28:      # csak az ég
 			ci.position.x = -20.0 - u * 0.012
 	var h := _menet / 235.0
 	_kerek.volume_db = lerpf(-46.0, -18.0, clampf(h, 0.0, 1.0))
@@ -241,21 +248,15 @@ func _kozel_fenyek(r: Rajz) -> void:
 		r.p(x + 121, 148, 8, 3, o)
 		Ragyogas.fenyfolt(r, Vector2(x + 134, 160), 90, 50, Color(1.0, 0.76, 0.45, 0.24))
 	if _kigyult >= 1.0:
-		var ab := [[215, 125, 0, 0], [134, 122, 30, 10], [56, 58, 34, 11]]
-		for i in int(_kigyult):
-			var q: Array = ab[i]
-			if i == 0:
-				r.p(215, 125, 9, 18, _vil(Color("e8b060"), "kozel"))
-				r.p(226, 125, 9, 18, _vil(Color("e8b060"), "kozel"))
-				Ragyogas.fenyfolt(r, Vector2(225, 194), 70, 14, Color(1.0, 0.72, 0.4, 0.3))
-				continue
-			r.p(q[0], q[1], 30, q[2], _vil(Color("e8a850"), "kozel"))
-			r.p(q[0], q[1], 30, 9, _vil(Color("f6cc7c"), "kozel"))
-			r.p(q[0], q[1], 7, q[2], _vil(Color("c47c3c"), "kozel"))
-			r.p(q[0] + 24, q[1], 6, q[2], _vil(Color("c47c3c"), "kozel"))
-			r.p(q[0] + 14, q[1], 2, q[2], Color("6a4630"))
-			r.p(q[0], q[1] + q[3], 30, 2, Color("6a4630"))
-			Ragyogas.fenyfolt(r, Vector2(q[0] + 15, q[1] + 18), 66, 46, Color(1.0, 0.75, 0.42, 0.34))
+		var m := func(c: Color) -> Color: return _vil(c, "kozel")
+		HazFeny.lampa(r, m)
+		HazFeny.lepcso(r, m, _lep if _lep < 1.0 else -1.0)
+		for i in int(_kigyult) - 1:
+			var q: Array = [HazFeny.LENT, HazFeny.FENT][i]
+			HazFeny.ablak(r, q, m)
+			Ragyogas.fenyfolt(r, Vector2(q[0] + q[2] / 2, q[1] + 20), 70, 46, Color(1.0, 0.75, 0.42, 0.34))
+	if u < 700.0 and not _nyilik:
+		r.draw_texture(KAPU, Vector2(326, 159))
 
 func _madarak(r: Rajz) -> void:      # varjak húznak haza
 	var x := 520.0 - (UT - u) * 0.17

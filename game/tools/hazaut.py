@@ -8,7 +8,7 @@ b0 = open('tools/berlin.py').read(); exec(b0[:b0.index('W = 1120')].replace("os.
 src = open('tools/robogo.py').read(); r = random.Random(88); os.makedirs('art/hazaut', exist_ok=True)
 UT = 7000; HA = 4400; SEB = {'messze': .06, 'domb': .15, 'fak': .4, 'kozel': 1.0}      # ugyanez: hazaut.gd
 def resz(a, b): return src[src.index(a):src.index(b)]
-JEG, LOMB = resz('def jegenye', 'for x, h in ((468'), resz('def lomb', '# a villanyvezeték')
+JEG, LOMB = resz('def jegenye', 'for x, h in ((848'), resz('def lomb', '# a villanyvezeték')
 def lap(nev): return Lap(480 + math.ceil(UT * SEB[nev]), 270)
 def eszkoz(L):      # a robogo.py fái erre a lapra
     g = dict(L=L, t=L.t, r=r, math=math, random=random); exec(JEG, g); exec(LOMB, g); return g['jegenye'], g['lomb']
@@ -148,21 +148,12 @@ for x, w in ((2660, 26), (2704, 30), (2726, 24)):      # szalmabálák
 x = 930
 while x < HA - 420: lomb(x, 201, r.randrange(18, 30), r.randrange(8, 13), ('46643e', '5a7a4a', '8c9c50', 'a8a858'), 130); x += r.randrange(110, 260)
 # a ház utcája: az ég és a mögötte lévő dombok kiszedve
-u = np.array(Image.open('art/robogo/utca.png').convert('RGB')); hx = {tuple(H(c)[:3]) for c in ('5a94c0 6ca2c8 82b0ce 9abed2 b6ccd2 d0d6cc e6dcc0 8ebcd4 b4d0dc dce4e0 f0ead8 c4d6da 8ea69a a8a458').split()}
-eg = np.zeros(u.shape[:2], bool)
-for c in hx: eg |= (u == c).all(2)
-eg[182:] = False; volt = np.zeros_like(eg); sor = [(i, 40) for i in range(306, 880) if eg[40, i]] + [(2, 100)]
-for i, j in sor: volt[j, i] = True
-while sor:
-    i, j = sor.pop()
-    for a, b in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
-        if 0 <= a < 880 and 0 <= b < 182 and eg[b, a] and not volt[b, a]: volt[b, a] = True; sor.append((a, b))
-volt |= eg & (np.arange(270)[:, None] < 182) & (np.arange(880) < 60) | eg & (np.arange(270)[:, None] < 182) & (np.arange(880) > 300) & (np.arange(880) < 610) & (np.arange(270)[:, None] < 122) | eg & ((np.arange(880) > 812) | (np.arange(880) > 582) & (np.arange(880) < 614))      # a lomb rései
+u = np.array(Image.open('art/robogo/utca.png').convert('RGB')); volt = np.array(Image.open('tools/forras/utca_maszk.png')) == 0      # a maszkot a robogo.py adja: ég és domb
 k = Image.fromarray(np.dstack([u, np.where(volt, 0, 255).astype('uint8')])); L.im.paste((0, 0, 0, 0), (0, 0, 880, 270)); L.im.paste(k, (0, 0))
 for y in range(198, 270):      # a falu burkolata szabálytalan széllel fogy el
     q = 880 + 26 + 18 * math.sin(y / 5) + 9 * math.sin(y / 2.3) + (y - 224) * .5
     for i in range(870, int(q)): L.p[i, y] = L.p[869, y]
-ker = Image.open('art/robogo/kerites.png').convert('RGBA'); L.im.alpha_composite(ker); kp = Image.open('art/robogo/kapu.png').convert('RGBA'); L.im.alpha_composite(kp, (326, 159))
+ker = Image.open('art/robogo/kerites.png').convert('RGBA'); L.im.alpha_composite(ker)      # a kaput a jelenet rajzolja, mert kinyílik
 for k in range(2): L.im.crop((k * 3740, 0, (k + 1) * 3740, 270)).save(f'art/hazaut/kozel_{k}.png', optimize=True)
 k = Image.open('art/auto/franchia.png').convert('RGBA'); q = k.load()      # a kocsi, miután kiszálltak
 for x in range(36, 114):

@@ -88,36 +88,27 @@ func _no() -> void:
 func _fenyek(r: Rajz) -> void:
 	# lent papáék, fönt anyuék: hol az egyik kép tiszta, hol a másik
 	var fent := fmod(r.t, 7.4) < 3.9
-	for q in [[134, 58, 34, 11, "tv", fent], [56, 58, 34, 11, "lampa", true], [134, 122, 30, 10, "tv", not fent], [56, 122, 30, 10, "lampa", true]]:
-		var x: int = q[0]
-		var y: int = q[1]
-		var m: int = q[2]
-		if q[4] == "lampa":
-			r.p(x, y, 30, m, Color("e8a850"))
-			r.p(x, y, 30, 9, Color("f6cc7c"))
-			r.p(x, y, 7, m, Color("c47c3c"))
-			r.p(x + 24, y, 6, m, Color("c47c3c"))
-			r.p(x + 11, y + m - 12, 6, 12, Color("7a4628"))      # valaki áll bent
-			r.p(x + 12, y + m - 17, 4, 5, Color("7a4628"))
+	var m := func(c: Color) -> Color: return c
+	HazFeny.lampa(r, m)
+	HazFeny.lepcso(r, m, fmod(r.t, 11.0) / 4.0 if fmod(r.t, 11.0) < 4.0 else -1.0)
+	HazFeny.ablak(r, HazFeny.FENT_JOBB, m)
+	for q in [[HazFeny.FENT, fent], [HazFeny.LENT, not fent]]:
+		var u := int(r.t * (3.0 if q[1] else 11.0))
+		var sz := [Color("5c7cc4"), Color("6c90cc"), Color("5070b4"), Color("8098c0")] if q[1] else [Color("8c92a4"), Color("a8aebc"), Color("747a90"), Color("9aa0b0")]
+		var f: Color = sz[(u * 7 + u / 3) % 4]
+		HazFeny.ablak(r, q[0], m, f.darkened(0.3), f.darkened(0.12))
+		var x: int = q[0][0] + q[0][2] / 2 - 5
+		var y: int = q[0][1] + q[0][3] - 10
+		r.p(x - 1, y - 1, 11, 9, Color("20202c"))      # a készülék a középső szárnyban
+		r.p(x, y, 9, 7, sz[u % 4])
+		if q[1]:
+			r.p(x, y + 4, 9, 3, Color("3c8a54"))
+			r.p(x + 2 + u % 5, y + 2, 1, 4, Color("e8d8b0"))
 		else:
-			var u := int(r.t * (3.0 if q[5] else 11.0))
-			var sz := [Color("5c7cc4"), Color("6c90cc"), Color("5070b4"), Color("8098c0")] if q[5] else [Color("8c92a4"), Color("a8aebc"), Color("747a90"), Color("9aa0b0")]
-			r.p(x, y, 30, m, (sz[(u * 7 + u / 3) % 4] as Color).darkened(0.35))
-			r.p(x + 4, y + m - 17, 17, 14, Color("20202c"))
-			r.p(x + 5, y + m - 16, 15, 11, sz[u % 4])
-			if q[5]:
-				r.p(x + 5, y + m - 9, 15, 4, Color("3c8a54"))
-				r.p(x + 9 + u % 5, y + m - 12, 2, 5, Color("e8d8b0"))
-			else:
-				for i in 12:
-					r.p(x + 5 + (i * 7 + u * 5) % 15, y + m - 16 + (i * 5 + u * 3) % 11, 1, 1, Color("e8ecf4") if i % 2 else Color("4c5064"))
-		r.p(x + 14, y, 2, m, Color("3a2838"))
-		r.p(x, y + q[3], 30, 2, Color("3a2838"))
-	r.p(215, 125, 9, 18, Color("e8b060"))
-	r.p(226, 125, 9, 18, Color("e8b060"))
-	for q in [[71, 78, 0.22], [71, 140, 0.24], [149, 78, 0.12], [149, 140, 0.12]]:
-		Ragyogas.fenyfolt(r, Vector2(q[0], q[1]), 60, 34, Color(1.0, 0.75, 0.42, q[2]) if q[0] < 100 else Color(0.55, 0.7, 1.0, q[2]))
-	Ragyogas.fenyfolt(r, Vector2(225, 194), 70, 14, Color(1.0, 0.72, 0.4, 0.2))
+			for i in 8:
+				r.p(x + (i * 7 + u * 5) % 9, y + (i * 5 + u * 3) % 7, 1, 1, Color("e8ecf4") if i % 2 else Color("4c5064"))
+		Ragyogas.fenyfolt(r, Vector2(x + 5, y), 66, 42, Color(0.55, 0.7, 1.0, 0.13))
+	Ragyogas.fenyfolt(r, Vector2(597, 94), 66, 42, Color(1.0, 0.75, 0.42, 0.24))
 	for x in [231, 639]:      # a körút lámpái
 		Ragyogas.fenyfolt(r, Vector2(VARRAT + x - 12, 66), 40, 24, Color(1.0, 0.9, 0.65, 0.4))
 		Ragyogas.fenyfolt(r, Vector2(VARRAT + x - 12, 196), 110, 28, Color(1.0, 0.85, 0.6, 0.18))

@@ -50,6 +50,7 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 - **Papa (Karcsi) és a foci:** a háború után költözött a kisvárosba, ott egy helyi csapatnál edzősködött, talán játszott is (Virág, 2026-12-30). Lásd `docs/fejezetek/09-kathe-greta.md`.
 - **A festő nagypapa:** apu apukája. Az ő el nem ért sikerét aggatták rá Bluem rajztudására (Virág, 2026-12-28).
 - Virág: a család elég rasszista volt, aztán szépen lassan leszoktak róla.
+- **A szülők kocsijai (Virág, 2026-12-30; márkanév nem kerül be):** apunak ma egy nagyjából hatéves, korszerű kocsija van. Anyunak egy kis piros, régies formájú autója volt, de a karbantartása drága lett, úgyhogy elcserélték egy másik, gagyibb pirosra. Csak a felnőttkori hazalátogatásokra érvényes.
 
 ## Hallott mellékszereplők (Virág, 2026-12-27)
 - **A sárkány és az apuka** (Bleibe): házhiteles, harmincas, főnökösködő nő, és tökéletes, vagánykodó férfi. Kiárusításon vett székek, kimosott céges pulcsi 2016-ból. Ebédlő, lift, folyosó; az irodában is visszatérnek, ugyanazzal a két hanggal, előbb hallani őket, mint látni. A sárkány az irodában a fehér pulcsis nő, aki a babát köszönti (Virág, 2026-12-27).
