@@ -59,4 +59,5 @@ Amit nem mond ki, az a kamaszszobában a párnája alatt van. A nyomok továbbra
 - A valódi név és papa valódi keresztneve nem kerül be. A játékban, ha kell, kitalált csapatnév.
 - Illik ahhoz, ami már megvan: 1945-ben valaki Badenbe várta vissza Karlt, ő pedig itt lett Karcsi, akinek csapata van. Hogy emiatt maradt-e, nem derül ki.
 - Kép hozzá: beton lelátó oldalról, világoskék korláttal, kopott sárga székek, óriási reflektoroszlop, előtte rozsdás tetejű zöld konténer drótkerítés mögött.
+- A stadion ma is a régi támogató nevét viseli (fotó, 2026-12-30): kétszintes, fehér, lapos tetejű épület, kék betűk két kis címer között, oszlopos bejárat, előtte üres parkoló és nagy fenyők, oldalt kék keretes, sárga drótkerítés. A név a játékban kitalált.
 - Ötlet, döntés nincs róla: egy régi csapatkép papánál, ahol ő a sor szélén áll civilben, és apu (tesitanár) a pálya mellett elhaladva megjegyzi, hogy papa itt valaki volt.
