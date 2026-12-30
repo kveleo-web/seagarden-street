@@ -271,3 +271,5 @@ A város valódi nevét sehol nem írjuk le; a játékban Seagarden. A képek ne
   - *Panel:* négyemeletes, nyeregtetővel, mustársárga erkélyek kis zöld napellenzőkkel, lent végig garázsajtók. A lakótelephez ez is minta.
   - *Körforgalom:* rózsaszín kő, a tetején kovácsolt korona, amelynek a pántjai rácsorognak a kőre.
   - *Iskola:* hosszú, halványzöld, kétemeletes, régi épület, íves ablakok sorban, piros cseréptető, a közepén tornyos bejárat. Hogy Bluem ide járt-e, kérdezni kell.
+- **A víztorony (Virág, 2026-12-30: „ettől a víztoronytól szabályosan rettegtem kiskoromban”):** vaskos henger alakú törzs, rajta szélesebb, fehéresszürke, bordás, felfelé kissé kiszélesedő tartály, a tetején antennák, mint a rövid szőrszálak. Alacsony cseréptetők mögül emelkedik ki, az utca végén, és mindig ott van. Halványzöld, háromszintes házsor kis erkélyekkel, elöl gömbkoronájú fa.
+  - Megélt félelem, a játékba való. Napfényben, tiszta égen ijesztő, nem éjjel. Hogy mitől félt pontosan (a magasságtól, a hangjától, attól, hogy nézi vagy hogy ledől), kérdezni kell, nem kitalálni.
