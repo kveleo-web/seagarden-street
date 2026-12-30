@@ -103,6 +103,15 @@ os.makedirs(F, exist_ok=True)
 # Terrence angolul (Virág, 2026-12-30: az első „túl mély, túl színészes”): új hang, játékmód nélkül, minden angol sora külön; a nyávogása marad
 HANG['en']['T'] = 'QCOsaFukRxK1IUh7WVlM'; CICA = ('mi_2', 'mi_3', 'mi_5', 'mi_7')
 TS = [('T', x[1], '[calling out] ' if x[1] == 'lk_ny' else '[quietly] ' if x[1] in ('tn_4', 'ej_1', 'ej_1b') else '') for n in J if n.startswith(('lakas_', 'este_', 'torz_mi')) for x in J[n][1] if x[0] == 'T' and x[1] not in CICA and not re.match(r'kb\d', x[1])]
+# Az otthoni állatnyelvük (Virág, 2026-12-30: „hülyébben nyávogunk… speciális fejhangú állatnyelv”): csúcsra vitt fejhang, vidéki papagáj módjára. A dorombolás (mi_3) a régi
+FEJ, FEJH = '[absurdly high falsetto, silly talking parrot voice] ', '[tiny high falsetto, whispering, silly parrot voice] '
+J |= {'torz_fej': ('haz', [('B', 'mi_1', FEJ), ('T', 'mi_2', FEJ), ('B', 'mi_6', FEJ), ('T', 'mi_7', FEJ), ('B', 'mi_10', '[ridiculous high-pitched cat meowing] '), ('T', 'mi_11', '[ridiculous high-pitched cat meowing] '), ('B', 'mi_8', FEJ), ('T', 'mi_9', '[deadpan] '), ('B', 'mi_4', FEJH), ('T', 'mi_5', FEJH)])}
+TORZ |= {'mi_1': 1.22, 'mi_2': 1.5, 'mi_4': 1.22, 'mi_5': 1.45, 'mi_6': 1.25, 'mi_7': 1.5, 'mi_8': 1.22, 'mi_10': 1.25, 'mi_11': 1.5}
+# Terrence magyarul jákópapagájként, vidékiesen (Virág, 2026-12-30); eleven_v3, stability 0
+PAPF = '[in a shrill, squeaky falsetto, imitating a talking parrot, rural village accent] '
+J |= {'torz_pap': ('haz', [('T', 'mi_2', PAPF), ('T', 'mi_7', PAPF), ('T', 'mi_5', PAPF), ('T', 'mi_11', PAPF)])}
+PAP = {'mi_2': 1.5, 'mi_7': 1.35, 'mi_5': 1.8, 'mi_11': 1.15}
+MOND = {'mi_1': 'Húsikááá?', 'mi_2': 'Mingyá jön Mónikaaa!', 'mi_7': 'Jön má Mónikaaa!', 'mi_5': 'Mónika má alszik.', 'mi_11': 'Mraúúú! Mraú! Mraúúú!', 'mi_4': '…húsika?', 'mi_6': 'Húsikááááá!'}      # így ejtik magyarul
 # nagyi magyarul (Virág választása, 2026-12-30; előtte „Fake Nagyi”, Virág saját hangja): minden magyar sora külön, a halasbódé asztala is
 HANG['hu']['n'] = 'SAOUP5N5SWWofScPAMW1'
 NM = list({x[1]: x for n in J if n != 'baba_en' for x in J[n][1] if x[0] == 'n'}.values())
@@ -113,12 +122,12 @@ BE = [x for n in ('este_baba', 'este_hivas', 'este_kek', 'este_doboz') for x in 
 BM = [x for n in J if n.startswith('lakas_') for x in J[n][1] if x[0] == 'B' and not re.match(r'kb\d', x[1])]
 J |= {f'magb{i}': ('haz', BM[i::4]) for i in range(4)} | {'magb_este': ('haz', BE), 'magb_u': ('haz', [('B', k, '[calm, clearly spoken] ') for k in ('tn_1', 'tn_3')]), 'torz_magb': ('haz', [x for x in J['torz_rim'][1] + J['torz_mi'][1] if x[0] == 'B'])}
 J |= {f'angt{i}': ('haz', TS[i::4]) for i in range(4)} | {'torz_angt': ('haz', [x for x in J['torz_rim'][1] if x[0] == 'T'])}
-munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) not in (('baba_en', 'hu'), ('utca3', 'en'), ('torz_angt', 'hu'), *((f'angt{i}', 'hu') for i in range(4)), ('lakasb0', 'hu'), ('lakasb1', 'hu')) and not (('magb' in n or 'magn' in n) and ny == 'en') and not (n.startswith(('lekt_', 'apu_v4', 'motoros3')) and ny == 'en')]
+munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) not in (('baba_en', 'hu'), ('torz_pap', 'en'), ('utca3', 'en'), ('torz_angt', 'hu'), *((f'angt{i}', 'hu') for i in range(4)), ('lakasb0', 'hu'), ('lakasb1', 'hu')) and not (('magb' in n or 'magn' in n) and ny == 'en') and not (n.startswith(('lekt_', 'apu_v4', 'motoros3')) and ny == 'en')]
 def kiejt(x): return re.sub('|'.join(KIEJT), lambda m: KIEJT[m[0]], x)
 def felvesz(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'
     if os.path.exists(ki): return n, ny, 'megvan'
-    inp = [{'text': (s[2] if len(s) > 2 else '') + (kiejt(T[s[1]][1]) if ny == 'en' else T[s[1]][0].replace('Hell nah', 'Hel ná')), 'voice_id': HANG[ny][s[0]]} for s in J[n][1]]
+    inp = [{'text': (s[2] if len(s) > 2 else '') + (kiejt(T[s[1]][1]) if ny == 'en' else MOND.get(s[1], T[s[1]][0]).replace('Hell nah', 'Hel ná')), 'voice_id': HANG[ny][s[0]]} for s in J[n][1]]
     r = urllib.request.Request('https://api.elevenlabs.io/v1/text-to-dialogue/with-timestamps?output_format=mp3_44100_128', json.dumps({'model_id': 'eleven_v3', 'language_code': ny, 'settings': {'stability': 1.0 if n in ('motoros2', 'motoros3', 'utca2', 'baba121') else .5}, 'inputs': inp}).encode(), {'xi-api-key': 'kornyezet', 'content-type': 'application/json'})
     try: v = urllib.request.urlopen(r, timeout=110)
     except urllib.error.HTTPError as e: return n, ny, e.code, e.read()[:300]
@@ -163,7 +172,8 @@ def vag(q):
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; ref.setdefault(s[0], []).append(x[int(min(q[1] for q in sz if q[0] == i) * R):int(max(q[2] for q in sz if q[0] == i) * R)])
     ref = {k: np.sqrt(np.mean(np.concatenate(v)[abs(np.concatenate(v)) > .02] ** 2)) for k, v in ref.items()}
     for i, s in enumerate(sor):
-        if (s[0] == 'a' and not n.startswith('apu_')) or (s[0] == 'B' and ny == 'en' and n.startswith('lakas_')) or (n == 'lakas_rim' and i < 12) or (s[0] == 'n' and ny == 'hu' and 'magn' not in n) or (s[0] == 'B' and ny == 'hu' and 'magb' not in n) or (n.startswith('magb') and n != 'magb_u' and s[1] == 'tn_1') or (n == 'magb_u' and s[1] == 'tn_3') or (s[0] == 'T' and ny == 'en' and 'angt' not in n and s[1] not in CICA): continue
+        if n == 'torz_fej' and ny == 'hu' and s[0] == 'T' and s[1] != 'mi_9': continue
+        if n not in ('torz_fej', 'torz_pap') and (((s[0] == 'a' and not n.startswith('apu_')) or (s[0] == 'B' and ny == 'en' and n.startswith('lakas_')) or (n == 'lakas_rim' and i < 12) or (s[0] == 'n' and ny == 'hu' and 'magn' not in n) or (s[0] == 'B' and ny == 'hu' and 'magb' not in n) or (n.startswith('magb') and n != 'magb_u' and s[1] == 'tn_1') or (n == 'magb_u' and s[1] == 'tn_3') or (s[0] == 'T' and ny == 'en' and 'angt' not in n and s[1] not in CICA)) or (s[1].startswith('mi_') and s[1] != 'mi_3')): continue
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; a, b = min(q[1] for q in sz if q[0] == i), max(q[2] for q in sz if q[0] == i)
         el = max([q[2] for q in sz if q[0] < i], default=0); ko = min([q[1] for q in sz if q[0] > i], default=len(x) / R)
         x = x[int(max((el + a) / 2, a - .12) * R):int(min((ko + b) / 2, b + .3) * R)].copy()
@@ -178,7 +188,7 @@ def vag(q):
         if terem == 'telefon': y = sosfilt(butter(4, [320, 3300], 'band', fs=R, output='sos'), y) * 1.25      # a kagylóból szól
         z = np.flatnonzero(np.sqrt(np.convolve(y ** 2, np.ones(640) / 640, 'same')) > .009); y = y[max(0, z[0] - 900):z[-1] + 3000]
         y[:300] *= np.linspace(0, 1, 300); y[-1800:] *= np.linspace(1, 0, 1800); y *= min(1, .85 / abs(y).max())
-        if n.startswith('torz_') and s[1] in TORZ: y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 's16le', '-ar', str(R), '-ac', '1', '-i', '-', '-af', f'rubberband=pitch={TORZ[s[1]]}', '-f', 's16le', '-'], input=(y * 32767).astype('<i2').tobytes(), capture_output=True, check=True).stdout, '<i2') / 32768
+        if n.startswith('torz_') and s[1] in TORZ: y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 's16le', '-ar', str(R), '-ac', '1', '-i', '-', '-af', f'rubberband=pitch={PAP[s[1]] if n == "torz_pap" else TORZ[s[1]]}', '-f', 's16le', '-'], input=(y * 32767).astype('<i2').tobytes(), capture_output=True, check=True).stdout, '<i2') / 32768
         nev = s[1]; e0.append(round(len(y) / R, 1))
         with wave.open(f'hang/sz_{nev}{"_en" if ny == "en" else ""}.wav', 'w') as w: w.setparams((1, 2, R, len(y), 'NONE', '')); w.writeframes((y * 32767).astype('<i2').tobytes())
     return n, ny, e0

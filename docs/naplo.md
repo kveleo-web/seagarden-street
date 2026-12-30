@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30: otthoni állatnyelv
+- **Szándék (Virág):** a nyávogásuk sokkal hülyébb: fejhangú állatnyelv, papagájvideót utánozva („Huschikaaa? Mindjárt jön Mónika!”).
+- **Megvalósítva:** így köszönnek, így szólnak le a galériáról (három váltás forog, a harmadikra Terrence emberül felel: „Nem jön.”), és ez az utolsó szavuk a sötétben. Magyarul és angolul fölvéve (`torz_fej`); Terrence magyarul jákópapagájként, vidékiesen (`torz_pap`). A dorombolás maradt.
+- **Futó játékban ellenőrizve:** a sorok sorban lefutnak; a hang füllel nem ítélhető meg.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30: Bluem végleges magyar hangja
 - **Szándék (Virág):** „ez hasonlít a leginkább az én hangomra”: Bluem minden magyar mondata ezen a hangon szóljon.
 - **Megvalósítva:** minden magyar mondata, a rímek és a nyávogás is ezen a hangon szól, emelés nélkül, kb. 208 Hz (`magb*`, `torz_magb`).

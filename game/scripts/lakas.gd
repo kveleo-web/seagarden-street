@@ -282,11 +282,12 @@ func _gang_rajz(r: Rajz) -> void:
 # Fentről, a korlátról lenyávog (Virág, 2026-12-30: „macskahangon is szoktunk kommunikálni”). Terrence válaszol; harmadszorra már emberül.
 var _nyavok := 0
 func _nyavog() -> void:
+	var k: Array = [["mi_6", "mi_7", 0.3], ["mi_10", "mi_11", 0.3], ["mi_8", "mi_9", 1.1]][_nyavok % 3]
 	_nyavok += 1
-	await mond(bluem, "mi_6" if _nyavok % 3 else "mi_8", {"auto": 0.4})
+	await mond(bluem, k[0], {"auto": 0.4})
 	if _teri.visible or _jar:
-		await var_(0.3 if _nyavok % 3 else 1.1)
-		await mond(_jar if _jar else _teri, "mi_7" if _nyavok % 3 else "mi_9", {"auto": 0.9})
+		await var_(k[2])
+		await mond(_jar if _jar else _teri, k[1], {"auto": 0.9})
 
 # --- a halandzsanémet (Virág, 2026-12-30: „hülyéskedve beszéljenek”) ---
 # Amihez Bluem hozzányúl, arra Terrence rákezd, és Bluem pléhpofával befejezi. Mindegyik egyszer; a saját rímeik, nem egy létező mém.
