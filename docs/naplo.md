@@ -2,6 +2,14 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – A sétálóutca és a Seagarden Áruház
+
+- **Szándék:** „mehet a főutca az áruházzal és a két toronnyal”; az áruház a sétálóutcán volt, „de mindegy, mert nem valós várost építünk, hanem core memoryt”. A `haza.gd` fordítottja: ott a felnőttből lesz kislány, itt a kislányból felnőtt.
+- **Megvalósítva:** új jelenet (`setalo.gd`, `tools/setalo.py`), a kamaszszoba és a 41 évesen tett látogatás között. Tér két egyforma toronnyal és kúttal, boltíves átjáró, bolti utca (minden cégérnek saját betűje van), Seagarden ÁRUHÁZ. Anyu elöl megy, az átjáró pillére mögül nem jön elő. Bluem a pillér és az oszlopok takarásában öt lépésben felnő. Vele megy az idő: este helyett borult nappal; az áruházban öblönként kialszik a fény, és a mostani üzletsor lesz ott, a cégér betűnként alszik ki. Saját harangszó.
+- **Eltérés az ajánlattól:** nem az átjáró után van egyből a mai áruház. Így az esti, kivilágított állapotot is látni, és a kettő nem külön kép.
+- **Futó játékban ellenőrizve:** képek az egész útról, betöltés 132/0, véletlen nyomkodás elakadás nélkül, magától is végigér. A hangot nem hallgattuk meg.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – Kisváros, park, videotéka, új betűk
 
 - **Szándék (Virág):** „ez egy kisváros”, nem falu; „park van mellettünk”, és a park később fontos helyszín lehet; videotéka neonos-csemegés vagy a „congratulations” betűjével, Bleibe nélkül, dőlten; nagyobb súly a tipográfiára az egész játékban; szebb dialóguspanel.

@@ -82,7 +82,7 @@ func _ready() -> void:
 			n.bus = &"Vilag")
 	Input.joy_connection_changed.connect(func(_d, van): _eszkoz(van))
 	_betolt()
-	for n in ["harmonika", "hullam", "tucsok", "siraly", "arboc", "suttog", "only4you", "varos", "varos_t", "villamos", "villcseng", "szirena", "nesz_dzseki1", "nesz_dzseki2", "nesz_papir", "nesz_dobol", "nesz_sohaj", "nesz_taska", "betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "babak", "eroter", "ero_bzz", "ero_brrt", "ero_shh", "robogo", "robogo_duda", "robogo_cseng", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "varo", "busz_el", "chopper", "tany_1", "tany_2", "tany_3", "tany_4", "tany_5", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj", "anyu_konyha", "anyu_szoba", "feszultseg"] + BESZED + ANYU:
+	for n in ["harmonika", "hullam", "tucsok", "siraly", "arboc", "suttog", "only4you", "varos", "varos_t", "villamos", "villcseng", "szirena", "nesz_dzseki1", "nesz_dzseki2", "nesz_papir", "nesz_dobol", "nesz_sohaj", "nesz_taska", "betu", "taps", "lepes", "harsanas", "eso", "ora", "zsongas", "motor", "csepp", "plaza", "kattan", "csippan", "ding", "radio", "dobban", "meghajto", "morajlas", "uzenet", "koppan", "pinty", "dorom", "kerek", "ertesites", "cica", "kutya_nyusz", "kutya_orul", "szendvics", "hal", "sor", "salata", "uborka", "as", "omlik", "vodor", "tegely_le", "tegely_ra", "krem", "uveg", "babak", "eroter", "ero_bzz", "ero_brrt", "ero_shh", "robogo", "robogo_duda", "robogo_cseng", "flida_bolt", "flida_radio", "var_kulcs", "var_szorny", "var_elmerul", "kvak", "varo", "busz_el", "harang", "chopper", "tany_1", "tany_2", "tany_3", "tany_4", "tany_5", "var_kapu", "vo_p1", "vo_p2", "vo_h1", "vo_h2", "vo_h3", "vo_h4", "vo_h5", "kantin_moraj", "iroda_moraj", "anyu_konyha", "anyu_szoba", "feszultseg"] + BESZED + ANYU:
 		if ResourceLoader.exists(hangut(n)):      # ami még nincs felvéve, kimarad
 			_hangok[n] = hangut(n)
 	for f in ResourceLoader.list_directory("res://hang"):      # minden kimondott mondat, ami fel van véve; kézi lista nem kell hozzá
@@ -430,13 +430,13 @@ func _hangulat_be() -> void:
 	_mely.pitch_scale = 0.7
 
 # A levegő jelenetenként (Virág, 2026-12-29): [nosztalgia, álom]. Ami nincs itt, az a mostani, józan kép (hívás, étkező, BOMIDO, gép).
-const LEVEGO := {"flida": [0.6, 0.0], "hazaut": [0.6, 0.2], "ovi_kint": [0.7, 0.0], "ovi": [0.45, 0.3], "otthon": [0.9, 0.0], "nyaralo": [0.9, 0.0], "puszta": [0.8, 0.35],
+const LEVEGO := {"flida": [0.6, 0.0], "hazaut": [0.6, 0.2], "setalo": [0.35, 0.0], "ovi_kint": [0.7, 0.0], "ovi": [0.45, 0.3], "otthon": [0.9, 0.0], "nyaralo": [0.9, 0.0], "puszta": [0.8, 0.35],
 	"halasbode": [1.0, 0.0], "homokvar": [1.0, 0.0], "haz": [0.75, 0.0], "ora": [0.55, 0.0], "vendeg": [0.7, 0.0], "tabor": [0.6, 0.4], "szolo": [0.3, 0.7], "robogo": [0.9, 0.0],
 	"hatul": [0.35, 0.8], "folyoso": [0.0, 0.9], "nemet": [0.0, 0.7], "lift": [0.0, 0.6], "kor_lift": [0.0, 0.9], "kert": [0.4, 1.0], "berlin_utca": [0.0, 0.8],
 	"vonat": [0.25, 0.7], "hazateres": [0.55, 0.0], "utca": [0.0, 0.6], "lepcsohaz": [0.0, 0.7], "lakas": [0.0, 0.5], "kor_lakas": [0.0, 0.6], "panel": [0.4, 0.0]}
 # az általános derengés: ahol nincs megadva, 0,75; ahol a gép, a bolt vagy a cég világa van, ott józan fény (Virág, 2026-12-29)
 const DERENG := {"hivas": 0.0, "konyv": 0.0, "gep": 0.0, "ketapp": 0.0, "cim": 0.0, "bolt": 0.0, "kantin": 0.0, "asztal": 0.0, "oktatas": 0.0, "pc": 0.0, "jelen": 0.0, "csocso": 0.0, "auto": 0.7, "flida": 0.8, "hazaut": 0.8,
-	"szobam": 0.7, "este": 1.0, "seta": 1.0, "haza": 1.0, "haz": 0.9, "hazateres": 0.9}
+	"szobam": 0.7, "este": 1.0, "seta": 1.0, "setalo": 0.3, "haza": 1.0, "haz": 0.9, "hazateres": 0.9}
 var _der := 0.0
 var _der_cel := 0.0
 var _parna: AudioStreamPlayer      # az álom hangja: egy nagyon halk, lassan lélegző akkord
