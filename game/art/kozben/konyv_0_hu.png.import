@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbxawjv1ay3pa"
-path="res://.godot/imported/konyv_2b.png-1716e557b1ccc803818661cd3fe3dad3.ctex"
+uid="uid://dmsno5rufixch"
+path="res://.godot/imported/konyv_0_hu.png-4fc8a9c75a0f14a6bb9fbe93492f97a2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/kozben/konyv_2b.png"
-dest_files=["res://.godot/imported/konyv_2b.png-1716e557b1ccc803818661cd3fe3dad3.ctex"]
+source_file="res://art/kozben/konyv_0_hu.png"
+dest_files=["res://.godot/imported/konyv_0_hu.png-4fc8a9c75a0f14a6bb9fbe93492f97a2.ctex"]
 
 [params]
 

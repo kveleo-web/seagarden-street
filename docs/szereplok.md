@@ -119,6 +119,6 @@ Rajz: `game/tools/tartasok.py`, a játékban `cselekves.gd`. A rajzokhoz a figur
 **Terrence anyukája** nem csattanóra beszél, lásd a saját részét. Nem gonosz. A családi képeken Bluem nagyjából Terrence-korú, sima arcú, átlagos; ami torzít, az az ő szeme, és Terrence ugyanazt a képet rendesnek látja.
 
 - **Vadkerti Ákos** (kitalált focista): a Bleibe reklámarca. Csak plakáton és kijelzőn látszik, bleibés mezben.
-- **Gudrun Flibs** (kitalált pszichoanalitikus): a „Mentális test. Core Memories” szerzője. Bluem hátizsákjából lóg ki a könyv. Visszatérő páciense G. kisasszony.
+- **Gudrun Flibs** (kitalált pszichoanalitikus): a „Mentális test. Core Memories” szerzője. Bluem hátizsákjából lóg ki a könyv. Visszatérő páciense G. kisasszony. „Flibs doktornő”, húsz évig a Magánpavilon vendégeit hallgatta. Visszatérő alakjai: B. gróf (tizenegy éve menőben van), a budai kolléga (huzat), K. úr (a levelek), a két sakkozó a harmadikon. Magabiztos, és elég gyakran téved.
 - **A két ismeretlen a margón:** egy magánpavilon várójában leveleznek a könyvben, az egyik ceruzával, a másik lila tintával. Soha nem derül ki, kik.
 - **Az utcai pár a lángosnál:** csak árnyak, a BOMIDO későbbi eladójának és őrének hangján.

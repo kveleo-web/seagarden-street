@@ -1,65 +1,95 @@
-"""A „Mentális test” nyitott lapjai (art/kozben/konyv_1a … 3b.png), ferdén, 960x540-es rácson, svájci tördeléssel (Virág, 2026-12-29). A betűket a konyv.gd írja rá ugyanerre a rácsra.
-Egy oldal: külső margó 36, számhasáb 56, köz 12, szöveghasáb 236. Futtatás a game/ mappából: python3 tools/konyv.py"""
-import math, random
-from PIL import Image, ImageDraw
-from felirat import H, B, iv, vonal
-W, HH = 800, 472; KX, KY = 480, 266
-def ferden(im):
-    a = math.radians(-2.6); u, v = -math.tan(a / 2), math.sin(a); p = im.load(); ki = Image.new('RGBA', (960, 540), (0, 0, 0, 0)); o = ki.load()
-    for y in range(HH):
-        for x in range(W):
-            if p[x, y][3]:
-                X, Y = x - W // 2, y - HH // 2; X += round(u * Y); Y += round(v * X); X += round(u * Y); X += KX; Y += KY
-                if 0 <= X < 960 and 0 <= Y < 540: o[X, Y] = p[x, y]
-    return ki
-P, P2, P3, T, V, K, S = 'e4d6b0', 'd2c096', 'bca677', '2a2624', 'b43a2c', '2c3c6c', 'd8a03a'
-B['3'] = (10, [[(0, 0), (10, 0), (4, 10), *iv(4, 17, 6, 7, -90, 150)]]); B['6'] = (10, [[*iv(5, 6, 5, 6, -20, -180), (0, 17), *iv(5, 17, 5, 7, 180, -180, 28)]]); B['0'] = B['O']
-def lapok(bal, jobb, fej, mag):
-    im = Image.new('RGBA', (W, HH)); d = ImageDraw.Draw(im); r = random.Random(mag); t = lambda x, y, w, h, c: d.rectangle((x, y, x + w - 1, y + h - 1), fill=H(c) + (255,))
-    t(18, 16, 764, 444, '7e2a22'); t(18, 457, 764, 3, '561a18'); t(18, 16, 764, 1, 'a04032')
-    for i in range(6): t(24 + i, 455 - i, 752 - 2 * i, 1, P3 if i % 2 else P2); t(23 - i // 2, 20 + i, 1, 432 - i, P3 if i % 2 else P2); t(776 + i // 2, 20 + i, 1, 432 - i, P3 if i % 2 else P2)
-    t(24, 20, 752, 430, P); t(24, 449, 752, 1, P2)
-    for w, c in ((22, 'dccca4'), (13, 'cfbe92'), (6, 'b8a678'), (2, '8a7852')): t(400 - w, 20, w, 430, c); t(400, 20, max(1, w - 5), 430, c)
-    for i in range(16):      # megsárgult szélek
-        x, w = r.randrange(24, 700), r.randrange(10, 40); y = r.choice((20, 446)); t(x, y, w, r.randrange(1, 4), 'd8c89c')
-    for _ in range(9): t(r.choice((r.randrange(40, 340), r.randrange(440, 740))), r.randrange(330, 440), 2, 1, 'cdb988')
-    e = lambda x, y, q, c: d.ellipse((x - q, y - q, x + q, y + q), fill=H(c) + (255,)); pg = lambda L, c: d.polygon(L, fill=H(c) + (255,))
-    if mag < 7:
-        for x in (60, 436): t(x, 56, 304, 1, T)      # élőfej alatti vonal
-    X, Y = 128, 100      # az ábra a szöveghasábban, 236x236-os négyzeten
-    if bal == 1:
-        e(X + 118, Y + 118, 118, V); e(X + 118, Y + 118, 112, P); e(X + 82, Y + 86, 28, K); e(X + 150, Y + 74, 18, S); e(X + 158, Y + 150, 37, T); e(X + 88, Y + 160, 11, V); t(X + 195, Y + 148, 41, 4, T)
-    if bal == 2:
-        t(X, Y, 236, 236, K); t(X + 12, Y + 12, 212, 212, P); t(X + 150, Y + 12, 3, 92, K); t(X + 12, Y + 104, 141, 3, K); t(X + 36, Y + 36, 70, 46, K); t(X + 40, Y + 40, 62, 38, P); t(X + 48, Y + 48, 28, 18, K); t(X + 51, Y + 51, 22, 12, S); pg([(X + 224, Y + 224), (X + 130, Y + 224), (X + 224, Y + 130)], V); t(X + 40, Y + 190, 14, 6, T); t(X + 60, Y + 192, 14, 6, T)
-    if bal == 3:
-        t(X, Y + 235, 236, 1, T); e(X + 180, Y + 56, 56, S); pg([(X + 60, Y + 234), (X + 84, Y + 234), (X + 72, Y + 176)], V); e(X + 72, Y + 168, 7, V); t(X, Y, 96, 12, K); t(X, Y + 24, 48, 12, K); t(X, Y + 48, 24, 12, K)
-    if fej:      # fejezetnyitó: nagy vékony szám a szöveghasáb tetején
-        q = set(); x = 504
-        for c in fej:
-            w, vv = B[c]
-            for L in vv:
-                for a, b in zip(L, L[1:]): vonal(q, (x + a[0] * 5, 100 + a[1] * 5), (x + b[0] * 5, 100 + b[1] * 5), [(i, j) for i in range(8) for j in range(8)])
-            x += w * 5 + 26
-        for a in q: im.putpixel(a, H(V) + (255,))
-        t(504, 330, 236, 1, T)
-    def pecset(cx, cy):      # ovális gumibélyegző: kopott, egyenetlen nyomás
+"""A „Mentális test” nyitott lapjai (art/kozben/konyv_<oldal>_<nyelv>.png), ferdén, 960x540-es rácson (Virág, 2026-12-30, a küldött régi pszichológiakönyvek után): zöld vászonkötés, sűrű antikva
+félkövér kezdőszavakkal, vastag groteszk fejezetnyitó, raszteres műtermi fényképek (tools/konyv_abra.py), és elöl a védőborító füle meg a régi gazda ceruzás sora. A szöveg a szovegek.gd-ből jön (kv_*);
+a bekezdések helyét a scripts/konyv_adat.gd-be írja, onnan tudja a játék, mibe lehet belenagyítani. Futtatás a game/ mappából: python3 tools/konyv.py"""
+import json, math, random, re
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+H = lambda s: tuple(int(s[i:i + 2], 16) for i in (0, 2, 4)); W, HH, KX, KY, DOL = 960, 540, 480, 266, -0.0454
+T = {k: [json.loads('"%s"' % x) for x in (a, b)] for k, a, b in re.findall(r'^\s*"(kv_\w+)":\s*\["((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"\]', open('scripts/szovegek.gd').read(), re.M)}
+LIB = '/usr/share/fonts/truetype/liberation/Liberation'; F = lambda n, z, _c={}: _c.setdefault((n, z), ImageFont.truetype(f'{LIB}{n}.ttf', z))
+R, B, D, G = 'Serif-Regular', 'Serif-Bold', 'Serif-Italic', 'Sans-Bold'
+PAP, PAP2, TINTA, PIROS, VASZON = 'e8dcba', 'd6c79e', '2a2220', 'b43a2c', '2f4c38'
+YY, XX = np.mgrid[:HH, :W]; dx, dy = XX - KX, YY - KY; LX = np.round(dx + dy * DOL).astype(int); LY = np.round(dy - LX * DOL).astype(int)      # minden képernyőpont helye a lapon
+lapon = lambda x, y: (KX + round(x - y * DOL), KY + round(y + x * DOL))
+class Lapok:
+    def __init__(s, mag, zold=False):
+        s.a = np.zeros((HH, W, 4), 'uint8'); s.r = random.Random(mag); s.reg = []; g = np.random.default_rng(mag)
+        def t(x, y, w, h, c): m = (LX >= x) & (LX < x + w) & (LY >= y) & (LY < y + h); s.a[m] = H(c) + (255,); return m
+        s.t = t; t(-384, -222, 768, 446, VASZON); t(-384, -222, 768, 1, '4c7054'); t(-384, 221, 768, 3, '1c3024')
+        for i in range(7): t(-378 + i // 2, -218 + i, 756 - i // 2 * 2, 434 - i, PAP2 if i % 2 else 'bfae84')      # a lapok éle
+        t(-375, -216, 750, 430, PAP)
+        for w, c in ((26, 'e0d2ae'), (17, 'd3c39b'), (9, 'bba97f'), (3, '8f7c58')): t(-w, -216, w, 430, c); t(0, -216, max(1, w - 6), 430, c)
+        for _ in range(26): x = s.r.choice((s.r.randrange(-372, -40), s.r.randrange(30, 310))); t(x, s.r.choice((-216, -215, 211, 212)), s.r.randrange(14, 60), 2, 'dccda4')
+    def betuk(s, sz, x, y, n, z, c=TINTA, koz=0, meddig=9999):      # betűnként, hogy a sor kövesse a lap dőlését; y az alapvonal
+        f = F(n, z); d = 0
+        for ch in sz[:meddig]:
+            if ch != ' ':
+                m = f.getmask(ch, mode='1'); l, tt, _, _ = f.getbbox(ch, anchor='ls'); X, Y = lapon(x + d, y); q = np.array(m).reshape(m.size[1], m.size[0]) > 0 if m.size[0] else np.zeros((0, 0), bool)
+                if q.size: s.a[Y + tt:Y + tt + q.shape[0], X + l:X + l + q.shape[1]][q] = H(c) + (255,)
+            d += round(f.getlength(ch)) + koz
+        return d
+    szel = staticmethod(lambda sz, n, z, koz=0: sum(round(F(n, z).getlength(c)) + koz for c in sz) - koz)
+    def kozep(s, sz, x, y, n, z, c=TINTA, koz=0): s.betuk(sz, x - s.szel(sz, n, z, koz) // 2, y, n, z, c, koz)
+    def bekezdes(s, k, ny, x, y, w, z=13, sor=16, beh=14, fej=True, c=TINTA, szoveg=None):
+        v = szoveg or T[k][ny]; fo, _, to = v.partition('|') if fej else ('', '', v); szavak = [(q, B) for q in fo.split()] + [(q, R) for q in to.split()]; sorok, most, h = [], [], beh; y0 = y
+        for q, f in szavak:
+            l = s.szel(q, f, z)
+            if most and h + l > w: sorok.append((most, h - 4)); most, h = [], 0
+            most.append((q, f, l)); h += l + 4
+        sorok.append((most, 0))
+        for i, (S, hh) in enumerate(sorok):
+            xx = x + (beh if i == 0 else 0); res = w - (beh if i == 0 else 0) - sum(q[2] for q in S); n = len(S) - 1; laza = i == len(sorok) - 1 or res > n * 9
+            for j, (q, f, l) in enumerate(S): s.betuk(q, xx, y, f, z, c); xx += l + (4 if laza else res // max(n, 1) + (j < res % max(n, 1)))
+            y += sor
+        s.reg.append([k, x - 5, y0 - sor + 2, x + w + 5, y - sor + 6]); return y
+    def foto(s, n, x, y):      # a szürke kép négy tónusban, a ferde lap rácsán pöttyözve
+        im = np.array(Image.open(f'tools/forras/flibs_{n}.png')).astype(float) / 255; h, w = im.shape[:2]; m = (LX >= x) & (LX < x + w) & (LY >= y) & (LY < y + h); v = im[(LY[m] - y), (LX[m] - x)]
+        K = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]); suru = (K[YY[m] % 4, XX[m] % 4] + .5) / 16; q = np.clip((v[:, 0] - .06) / .82, 0, .999) * 3; i = np.clip(np.floor(q + suru), 0, 3).astype(int)
+        TON = np.array([H(TINTA), H('6a5c50'), H('ab9c82'), H('efe6cc')]); VOR = np.array([H('4a1c1a'), H('8e2c26'), H('c8402f'), H('e0604a')]); o = np.where(v[:, 1:2] > .5, VOR[i], TON[i]); s.a[m] = np.concatenate([o, np.full((len(o), 1), 255)], 1).astype('uint8')
+        s.reg.append([f'kv_c{n}', x, y, x + w, y + h + 20])
+    def pecset(s, x, y, nyelv):
         for q in (0, 5):
             for i in range(900):
-                a = i / 900 * 2 * math.pi; x, y = round(cx + (74 - q) * math.cos(a)), round(cy + (34 - q) * math.sin(a))
-                if r.random() > .16 + .3 * (math.sin(a * 2 + 1) > .75): im.putpixel((x, y), H('5a5f9c' if r.random() > .3 else '8486a8') + (255,))
-    if mag == 1: pecset(612, 406)
-    if mag == 6: pecset(612, 406)
-    if mag == 2:      # szivar égette lyuk, hamu
-        e(352, 400, 6, '6a4a2c'); e(352, 400, 4, '1c1210'); t(340, 412, 5, 1, 'a89c84'); t(330, 408, 3, 1, 'b8ac90'); t(346, 418, 2, 1, 'a89c84')
-    if mag == 4: d.arc((250, 356, 326, 432), 20, 330, fill=H('b98a86') + (255,), width=2); e(300, 440, 2, 'b98a86'); e(309, 434, 1, 'b98a86')      # borospohár talpa
-    if mag == 6:      # préselt pipacs
-        s_ = [(300, 330), (296, 360), (301, 392), (298, 428)]; d.line(s_, fill=H('7c7a4a') + (255,), width=2); pg([(298, 392), (282, 384), (276, 390), (290, 396)], '7c7a4a')
-        for P_ in ([(300, 330), (276, 322), (272, 304), (288, 296), (300, 310)], [(300, 330), (324, 320), (328, 302), (310, 294), (300, 310)], [(286, 298), (300, 290), (314, 298), (300, 318)]): pg(P_, 'a8443c')
-        pg([(300, 330), (276, 322), (274, 312), (296, 322)], 'c2685a'); pg([(300, 330), (322, 320), (326, 308), (304, 322)], '8a342e'); e(300, 316, 4, '3a2a2c')
-    if mag == 5: d.ellipse((620, 356, 700, 436), outline=H('cbb283') + (255,), width=3); t(630, 352, 26, 6, P)      # kávé
-    if mag in (1, 3, 5) and mag != 5: pg([(752, 20), (776, 20), (776, 44)], P); d.polygon([(753, 20), (776, 20), (776, 43)], fill=(0, 0, 0, 0)); pg([(752, 20), (752, 44), (776, 44)], P3)
-    if mag == 2: t(676, 4, 44, 60, 'c86a5a'); t(676, 4, 2, 60, 'e08a78'); t(684, 24, 28, 2, 'f0dcc0'); t(684, 30, 20, 2, 'f0dcc0'); t(684, 40, 28, 14, '9c4a40'); t(688, 44, 12, 6, 'f0dcc0')      # villamosjegy könyvjelzőnek
-    return ferden(im)
+                a = i / 900 * 2 * math.pi; X, Y = lapon(x + (74 - q) * math.cos(a), y + (32 - q) * math.sin(a))
+                if s.r.random() > .16 + .3 * (math.sin(a * 2 + 1) > .75): s.a[Y, X] = H('5a5f9c' if s.r.random() > .3 else '8486a8') + (255,)
+        for i, z in enumerate(T['kv_p1'][nyelv].split('|')): s.kozep(z, x, y + 14 * i - 2, B, 12, '5a5f9c', 1)
+    def fej(s, bal, lap, cim): s.betuk(str(lap), -350 if bal else 350 - s.szel(str(lap), R, 13), -190, R, 13); s.kozep(cim.upper(), -198 if bal else 196, -190, R, 12, koz=1)
+    def rezkez(s, y):      # a lapot egy kis réz kéz fogja: négy ujj a papíron, a kézelő a könyvön kívül
+        im = Image.new('RGBA', (62, 40)); d = ImageDraw.Draw(im); C = lambda q: H(q) + (255,); S_, K_, V_, F_ = map(C, ('6e4a1c', 'a87828', 'd8aa48', 'f6dc8c'))
+        d.polygon([(0, 8), (12, 6), (12, 32), (0, 30)], fill=K_); d.polygon([(0, 8), (12, 6), (12, 12), (0, 13)], fill=V_); d.rectangle((12, 4, 15, 34), fill=V_); d.rectangle((14, 4, 15, 34), fill=S_)
+        d.polygon([(16, 9), (30, 6), (38, 8), (38, 31), (28, 33), (16, 29)], fill=K_); d.polygon([(16, 9), (30, 6), (38, 8), (38, 13), (18, 15)], fill=V_)
+        d.polygon([(24, 8), (33, 1), (42, 0), (44, 3), (36, 7), (31, 11)], fill=V_)      # hüvelykujj
+        for i, l in enumerate((58, 61, 59, 53)): y = 8 + i * 6; d.rectangle((32, y, l - 2, y + 4), fill=K_); d.rectangle((32, y, l - 2, y + 1), fill=V_); d.rectangle((l - 1, y + 1, l, y + 3), fill=K_); d.line((l - 7, y, l - 3, y), fill=F_); d.line((34, y + 5, l - 2, y + 5), fill=S_)
+        q = np.array(im); X, Y = lapon(-402, y); m = q[..., 3] > 0; arny = s.a[Y + 3:Y + 43, X + 2:X + 64]; f = m & (arny[..., 3] > 0); arny[f, :3] = (arny[f, :3] * .62).astype('uint8'); s.a[Y:Y + 40, X:X + 62][m] = q[m]
+    def ment(s, nev): s.rezkez(102 if nev[0] == '0' else 66 if 'a' in nev else 148); Image.fromarray(s.a).save(f'art/kozben/konyv_{nev}.png', optimize=True); return s.reg
+def ful(ny):
+    s = Lapok(3); t = s.t; t(-375, -216, 296, 430, '6f9478'); t(-375, -216, 296, 1, '94b498'); t(-81, -216, 2, 430, '4c6c54'); t(-79, -216, 3, 430, 'c2b48c')
+    c = '1c2a20'; cx = -228; s.t(-346, -186, 236, 2, c); cim = {0: 'MENTÁLIS TEST', 1: 'THE MENTAL BODY'}[ny]; s.kozep(cim, cx, -160, G, 22 if ny == 0 else 20, c); s.kozep('Core Memories', cx, -138, D, 15, c); s.t(-346, -124, 236, 1, c); s.kozep('GUDRUN FLIBS', cx, -104, B, 13, c, 2)
+    fo, *bek = T['kv_h0'][ny].split('|'); y = -72; k0 = len(s.reg)
+    for b in bek: y = s.bekezdes('kv_h0', ny, -346, y, 236, 14, 18, 0, False, c, b) + 9
+    arak = {0: ('Kötve 18 pengő', 'Fűzve 12', 'Elmesélve ingyen'), 1: ('Cloth, 18 pengő', 'Paper, 12', 'By word of mouth, free')}[ny]; s.t(-346, 152, 236, 1, c)
+    for i, q in enumerate(arak): s.betuk(q, -346, 170 + i * 15, D, 13, c)
+    s.reg = [['kv_h0', -350, -190, -100, 206], ['kv_n1', 60, -190, 340, -70]]; s.pecset(250, 150, ny); return s
+def lap_a(n, ny, mag, o):
+    s = Lapok(mag); s.foto(n, -350, -178); s.betuk(T[f'kv_c{n}'][ny], -350, 189, D, 14); return szoveg(s, f'{n}a', ny, False, o + 1, n)
+def szoveg(s, k, ny, bal, lap, n):
+    x = -350 if bal else 46; cim = {0: 'Mentális test', 1: 'The Mental Body'}[ny]; s.fej(bal, lap, cim); y = -158; s.kozep(T[f'kv_t{k}'][ny].upper(), x + 152, y, B, 15, koz=2); s.t(x + 137, y + 9, 30, 1, TINTA); y += 32; i = 1
+    while f'kv_{k}{i}' in T: y = s.bekezdes(f'kv_{k}{i}', ny, x, y, 304) + 4; i += 1
+    s.veg = y; return s
+def lap_b(n, ny, mag, o, fej):
+    s = szoveg(Lapok(mag), f'{n}b', ny, True, o + 2, n); f = T[f'kv_f{n}'][ny]; x = 40; y = -150; sor = []; z = 34      # a túloldalon a következő fejezet, vastag groteszk címmel
+    for q in f.split():
+        if sor and s.szel(' '.join(sor + [q]), G, z, -1) > 306: s.betuk(' '.join(sor), x, y, G, z, koz=-1); y += 37; sor = []
+        sor.append(q)
+    s.betuk(' '.join(sor), x, y, G, z, koz=-1); s.reg.append([f'kv_f{n}', x - 4, -186, 350, y + 12]); s.betuk(fej, x - 4, 92, G, 128, PIROS, -4); t = T[f'kv_k{n}'][ny].split('|'); y = 126; s.t(x, 108, 306, 1, TINTA)
+    for i in range(0, len(t), 2):
+        s.betuk(t[i], x, y, R, 14); s.betuk(t[i + 1], x + 306 - s.szel(t[i + 1], R, 14), y, R, 14); y += 20
+    s.reg.append([f'kv_k{n}', x - 4, 112, 350, y - 12]); return s
 if __name__ == '__main__':
-    for i, (n, b, j, f) in enumerate((('1a', 1, 0, ''), ('1b', 0, 0, '3'), ('2a', 2, 0, ''), ('2b', 0, 0, '6'), ('3a', 3, 0, ''), ('3b', 0, 0, '10'))): lapok(b, j, f, i + 1).save(f'art/kozben/konyv_{n}.png', optimize=True)
-    for i in range(3): lapok(0, 0, '', 7 + i).save(f'art/kozben/konyv_ures{i + 1}.png', optimize=True)      # üres lapok a végén: ide ír Bluem
+    ADAT = {}
+    for ny, l in enumerate(('hu', 'en')):
+        for nev, s in [('0', ful(ny))] + [(f'{n}a', lap_a(n, ny, n * 2 + 10, o)) for n, o in ((1, 40), (2, 96), (3, 170))] + [(f'{n}b', lap_b(n, ny, n * 2 + 11, o, f)) for n, o, f in ((1, 40, '3'), (2, 96, '6'), (3, 170, '10'))]:
+            ADAT[f'{nev}_{l}'] = s.ment(f'{nev}_{l}')
+            if hasattr(s, 'veg'): print(nev, l, s.veg)
+    for i in range(3): Lapok(40 + i).ment(f'ures{i + 1}')      # üres lapok a végén: ide ír Bluem
+    open('scripts/konyv_adat.gd', 'w').write('class_name KonyvAdat\n# A könyv bekezdéseinek helye a lapon: [kulcs, bal, felső, jobb, alsó], a gerinctől és a lap közepétől mérve. A tools/konyv.py írja ki.\nconst R := {\n' + ''.join('\t"%s": %s,\n' % (k, json.dumps(v)) for k, v in ADAT.items()) + '}\n')

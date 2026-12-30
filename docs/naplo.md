@@ -2,6 +2,15 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – A Flibs-könyv újra
+
+- **Szándék (Virág):** a könyv „tartalma és kinézete nekem nem elég menő”; írjak „jó sok kamu pszichoszöveget”, lehessen belenagyítani, a szöveg a szokásos szövegdobozban jelenjen meg, lehessen jelenetekhez kötni, és félre is vezethessen. Hozzá régi könyvek képei.
+- **Megvalósítva:** zöld vászonkötésű antikváriumi példány. Elöl a védőborító füle, szemben a régi gazda ceruzás sora, alatta valakié, aki utána jött. Három műtermi fénykép (`tools/konyv_abra.py`), 25 bekezdés, három fejezetnyitó tartalomjegyzékkel. Bármelyik bekezdésbe bele lehet nagyítani egérrel vagy a föl-le gombbal: a lap kétszeres lesz, a szöveg a szokásos dobozban olvasható.
+- **Melyik mire illik, és melyik visz félre:** a nyomozólapon áll, a játékban sehol.
+- **Nem változott:** a két ismeretlen levelezése a margón, és Bluem kézírásos lapjai a végén.
+- **Futó játékban ellenőrizve:** képek magyarul és angolul, nagyítás, lapozás, érintetlenül végigér (63 mp), véletlen nyomkodás hiba nélkül, betöltés 134/0.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – Szabályos árnyékok
 
 - **Szándék (Virág):** „az árnyékok legyenek matematikailag szabályosak az egész játékban, ne esetlegesek”, „álomszerűvé váláskor hullámosodhatnak”, „ez a vetületező ma az egész játékon menjen át”.
