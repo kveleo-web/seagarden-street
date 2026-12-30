@@ -1967,6 +1967,33 @@ func _szamol(dt: float) -> void:
 		cel = -26.0
 	for i in 2:
 		_szolnak[i].volume_db = move_toward(_szolnak[i].volume_db, cel if i == _szam else -60.0, dt * 26.0)
+	_belekever()
+
+# Amiket Bluem a gépén próbálgatott, azok a triphopba kerülnek: ütemenként egy, a dob közé. Hogy ki tette bele, nem derül ki.
+const UTEM := [[10], [6, 14], [3], [7, 11, 14]]
+var _tizenhatod := -1
+func _belekever() -> void:
+	if HangProba.probalta.is_empty() or HangProba.most or _szam != 0 or _szolnak[0].volume_db < -45.0:
+		_tizenhatod = -1
+		return
+	var n := int(_szolnak[0].get_playback_position() / 0.1875)
+	if n == _tizenhatod:
+		return
+	_tizenhatod = n
+	var u := n / 16
+	if u % 8 == 7 or not n % 16 in UTEM[u % 4]:
+		return
+	var h: Array = HangProba.probalta[u % HangProba.probalta.size()]
+	var p := AudioStreamPlayer.new()
+	p.stream = Beall.hangja(h[0])
+	p.volume_db = _szolnak[0].volume_db + h[2] + 3.0
+	p.pitch_scale = [1.0, 0.75, 1.0, 1.5][u % 4] if not str(h[0]).begins_with("sz_") else 1.0
+	add_child(p)
+	p.play()
+	var t := p.create_tween()
+	t.tween_interval(0.5 if not str(h[0]).begins_with("sz_") else 1.4)
+	t.tween_property(p, "volume_db", -60.0, 0.3)
+	t.tween_callback(p.queue_free)
 
 func _hifi() -> void:
 	bluem.flip_h = false

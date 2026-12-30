@@ -2,6 +2,18 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30: csiszolás és két ajándék a lakásban
+- **Szándék (Virág):** „az eddigieket folyamatosan imprúvold, lepj meg jól”. Új jelenet nem készült, csak a meglévők javultak.
+- **Meglepetés, a játékból senki nem beszél róla:**
+  - *KUMOROM GT* (`autosjatek.gd`): a rácsos, félkész részen egyetlen lámpa ég, és alatta egyetlen készen megrajzolt alak áll: Bluem. Terrence kocsija fölveszi. Onnantól ketten ülnek benne, Bluem átteszi az adót, és Libibest végre fogyni kezd (12, 11, 10…).
+  - *A triphop* (`lakas.gd`, `_belekever`): amit Bluem a hangpróbán megszólaltatott, az utána ott szól a hangfalból a dob között (az utolsó négy hang, ütemre). Hogy ki tette bele, nem derül ki.
+- **Javítva:**
+  - A saját pixelbetűben a kettőspont pontosvesszőnek látszott („8;47”), a pont a sor fölött lebegett, az angol aposztróf és nyitó idézőjel helyén kérdőjel állt. Az egész játékban jó (`betuk.gd`, `panelbetu.gd`).
+  - A kamera, ha mást kezd követni, lassan indul és lassan ér oda. A robogós fiúnál eddig egy kockában 2700 képpont/mp sebességre rándult. Megálláskor a kép ott marad, nem csúszik vissza (`jelenet.gd`; minden kamerás jelenetre érvényes).
+  - Főmenü: a virágok és a WIEN tábla nem olvadnak a feliratokba (`menu.gd`).
+- **Futó játékban ellenőrizve:** a fölvétel minden mozzanata képenként; a kamera sebessége mérve, előtte és utána; tizenkét jelenet próbajátékossal, elakadás nélkül; a lakás, a gang és a sétálóutca magától is végigmegy.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30: a lakás zenéje, hangpróba a gépen, Terrence autós játéka
 - **Szándék (Virág):** progmetál és triphop szóljon a lakásban, legyen autós játék; Bluem ennek a játéknak a hangjait próbálgatja a gépén, Terrence a saját autós játékát („ez megint lehet nagyon meta”).
 - **Megvalósítva:**

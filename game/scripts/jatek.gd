@@ -140,6 +140,8 @@ func _indit() -> void:
 	_menu.visible = false
 	_fut = true
 	Beall.fulesben = false
+	AutosJatek.ketten = false
+	HangProba.probalta.clear()
 	Beall.csend()
 	await _sotetit(0.6)
 	_cim.queue_free()

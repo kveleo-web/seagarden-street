@@ -545,6 +545,9 @@ func vilag(v: Vector2) -> Vector2:
 var kamera: Camera2D
 var kovet: Node2D
 var _kam_y := 135.0
+var _kam_kit: Node2D
+var _kam_ut := 0.0
+var _kam_ido := 9.0
 func kamerat(zoom: float, y: float, kit: Node2D, w := 480) -> void:
 	kamera = Camera2D.new()
 	kamera.zoom = Vector2(zoom, zoom)
@@ -757,8 +760,20 @@ func _process(delta: float) -> void:
 	_melyseg()
 	if kamera and kovet:
 		# menet közben kicsit előrenéz, arra, amerre Bluem tart
-		_kam_elore = move_toward(_kam_elore, 34.0 * signf(_v) if absf(_v) > 20.0 else 0.0, delta * (46.0 if _v != 0.0 else 18.0))
-		kamera.position = Vector2(kovet.position.x + _kam_elore, _kam_y)
+		# ha megáll, a kép is ott marad: nem csúszik vissza utána magától
+		if absf(_v) > 20.0:
+			_kam_elore = move_toward(_kam_elore, 34.0 * signf(_v), delta * 46.0)
+		elif _foglalt:
+			_kam_elore = move_toward(_kam_elore, 0.0, delta * 9.0)
+		# ha mást kezd követni, lassan indul és lassan ér oda, nem rántja át a képet
+		if kovet != _kam_kit:
+			if _kam_kit != null:
+				_kam_ut = kamera.position.x - _kam_elore - kovet.position.x
+				_kam_ido = 0.0
+			_kam_kit = kovet
+		_kam_ido += delta
+		var ut := _kam_ut * (1.0 - smoothstep(0.0, 0.7 + minf(0.9, absf(_kam_ut) / 260.0), _kam_ido))
+		kamera.position = Vector2(kovet.position.x + _kam_elore + ut, _kam_y)
 	if jatekos == null or _foglalt:
 		_v = 0.0
 		return

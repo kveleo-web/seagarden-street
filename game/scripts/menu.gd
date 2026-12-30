@@ -200,12 +200,18 @@ func _bal() -> bool:
 	return mod in ["cim", "fejezetek", "jelenetek"]
 
 func _draw() -> void:
+	if _bal():      # a főmenü alatt sima sötétedés: a virágok és a kövek ne olvadjanak a betűkbe
+		for i in 40:
+			var a := 0.78 * (1.0 - smoothstep(18.0, 40.0, i))
+			for k in 16:
+				draw_rect(Rect2(i * 3, 184 + k, 3, 1), Color(0.05, 0.05, 0.1, a * k / 16.0))
+			draw_rect(Rect2(i * 3, 200, 3, 70), Color(0.05, 0.05, 0.1, a))
 	if mod == "szunet" or (mod == "beall" and _elozo == "szunet"):
 		draw_rect(Rect2(0, 0, 480, 270), Color(0.04, 0.04, 0.07, 0.72))
 	if mod == "fejezetek":      # tíz sor az autó fölött: sötétebb háttér kell mögé
-		draw_rect(Rect2(0, 0, 480, 270), Color(0.03, 0.04, 0.08, 0.6))
+		draw_rect(Rect2(0, 0, 480, 270), Color(0.03, 0.04, 0.08, 0.8))
 	if mod == "jelenetek" or (mod == "beall" and _elozo == "cim"):
-		draw_rect(Rect2(0, 0, 480, 270), Color(0.03, 0.04, 0.08, 0.6))
+		draw_rect(Rect2(0, 0, 480, 270), Color(0.03, 0.04, 0.08, 0.8))
 	if mod == "cim":
 		var al := Beall.t("alcim")
 		Iras.rajzol(self, al, Vector2(462 - Iras.szeles(al), 252), Color("8e887c"), 1, ARNYEK)

@@ -38,6 +38,15 @@ var _be := 0.0
 var _zar := false
 signal kesz
 static var most: AutosJatek
+# A rácsos részen egyetlen lámpa ég, és alatta egyetlen alak áll, készen megrajzolva: Bluem. Fölveszi, és onnantól ketten ülnek a kocsiban;
+# Bluem átteszi az adót, Libibest pedig végre fogyni kezd. Szöveg és magyarázat nincs róla (Claude meglepetése, 2026-12-30).
+const NALA := 2612.0
+const ALLJ := NALA - 27.0
+static var ketten := false
+var _alak: SpriteFrames = load("res://art/fejezet1/bluem_felnott.tres")
+var _fel := 0                # 0: még messze, 1: áll és megvárja, 2: továbbmentek
+var _ft := 0.0
+var _lib := 12
 
 static func fut(j: Jelenet, szam := 0) -> int:
 	var n := AutosJatek.new()
@@ -96,7 +105,11 @@ func _ready() -> void:
 		_zene.append(Beall.zene(self, n, -60.0, true))
 	_motor = Beall.hurok(self, "autos_motor")
 	_seb = 40.0
+	if ketten:
+		_fel = 2
+		_lib = 11
 
+const BESZALL := 2.6
 func _bem(e: InputEvent) -> void:
 	if _zar or _be < 0.7:
 		return
@@ -151,12 +164,38 @@ func _process(dt: float) -> void:
 		cel = 20.0
 		_seb = minf(_seb, 34.0)
 	_seb = move_toward(_seb, cel, dt * (26.0 if cel > _seb else 70.0))
+	if _fel == 0 and _s > ALLJ - 90.0 and _s < ALLJ + 1.0:      # lassít, és megáll mellette
+		_korm = lerpf(_korm, clampf((0.5 - _x) * 3.0, -0.8, 0.8), 1.0 - exp(-dt * 9.0))
+		_seb = minf(_seb, sqrt(maxf(0.0, ALLJ - _s) * 110.0) + 1.5)
+		if _s > ALLJ - 0.4:
+			_fel = 1
+	if _fel == 1:
+		_seb = 0.0
+		_korm = 0.0
+		var ftk := _ft
+		_ft += dt
+		if ftk < BESZALL and _ft >= BESZALL:
+			Beall.hang("dobban", -10.0, 1.35)
+		if _ft > BESZALL + 0.9:
+			_fel = 2
+			_lib = 11
+			ketten = true
+	elif _fel == 2 and _ft > 0.0:
+		var ftk := _ft
+		_ft += dt
+		if ftk < BESZALL + 3.6 and _ft >= BESZALL + 3.6:      # átteszi az adót
+			_szam = 1 - _szam
+			Beall.hang("kattan", -14.0, 1.5)
 	_x = clampf(_x + (_korm * 1.5 - iv * 0.32) * dt * _seb / 58.0 + (iv * 0.32 * dt * _seb / 58.0 if _kezben > 3.0 else 0.0), -1.7, 1.7)
 	var elozo := _s
 	_s = fposmod(_s + _seb * dt, HOSSZ)
 	_irany += iv * _seb * dt
 	_trak = fposmod(_trak + 20.0 * dt, HOSSZ)
 	_dob = maxf(0.0, _dob - dt * 3.0)
+	if ketten:
+		for q in TABLA:
+			if q[1] == "Libibest 12" and elozo + 16.0 <= q[0] and _s + 16.0 > q[0] and _s > elozo:
+				_lib = maxi(1, _lib - 1)
 	for q in _katyuk:
 		if elozo + 26.0 <= q[0] and _s + 26.0 > q[0] and absf(_x - q[1]) < 0.26 and _s > elozo:
 			_dob = 1.0
@@ -169,7 +208,7 @@ func _process(dt: float) -> void:
 		_zene[i].volume_db = move_toward(_zene[i].volume_db, (-7.0 if i == _szam else -60.0) if not _zar else -60.0, dt * (60.0 if i == _szam else 45.0))
 	_motor.pitch_scale = 0.55 + _seb / 110.0
 	_motor.volume_db = -24.0 if not _zar else -60.0
-	if Beall.tetlen > 40.0 and not _zar:
+	if Beall.tetlen > (40.0 if _fel == 2 and _ft == 0.0 else 75.0) and not _zar:
 		_zarul()
 	_v.queue_redraw()
 	queue_redraw()
@@ -236,6 +275,11 @@ func _vilag() -> void:
 	var td := fposmod(_trak - _s, HOSSZ)
 	if td > 15.0 and td < 640.0:
 		sor.append([td, [_trak, 0.45, "traktor", 0.0]])
+	var nd := fposmod(NALA - _s, HOSSZ)
+	if nd > 15.0 and nd < 640.0:
+		sor.append([nd + 0.5, [NALA, 1.36, "lampa", 0.0]])
+		if _fel < 2 and _ft < BESZALL:
+			sor.append([nd, [NALA, 1.17, "alak", 0.0]])
 	sor.sort_custom(func(a, b): return a[0] > b[0])
 	var kocsi := false
 	for q in sor:
@@ -264,7 +308,8 @@ func _targy(dz: float, q: Array) -> void:
 	var tav := Color.WHITE.lerp(Color(0.86, 0.62, 0.78), clampf((dz - 80.0) / 400.0, 0.0, 1.0))
 	match q[2]:
 		"tabla":      # nyíl alakú útjelző
-			var sz := Iras.szeles(q[4])
+			var fel: String = q[4] if not q[4].begins_with("Lib") else "Libibest %d" % _lib
+			var sz := Iras.szeles(fel)
 			var w: float = (sz + 16) * m * 1.25
 			var h: float = 20.0 * m * 1.25
 			var y0: float = y - 68.0 * m
@@ -276,8 +321,32 @@ func _targy(dz: float, q: Array) -> void:
 			if p > 0.06:
 				var k := m * 1.25
 				_v.draw_set_transform(Vector2(roundf(x - w / 2.0 + 7 * k), roundf(y0 + 5.5 * k)), 0.0, Vector2(k, k))
-				Iras.rajzol(_v, q[4], Vector2.ZERO, Color("f4efe2"))
+				Iras.rajzol(_v, fel, Vector2.ZERO, Color("f4efe2"))
 				_v.draw_set_transform(Vector2.ZERO)
+		"lampa":      # az egyetlen lámpa, ami már ég
+			for i in 3:
+				var fw := (92.0 - i * 26.0) * m
+				var fh := maxf(1.0, roundf((13.0 - i * 4.0) * m))
+				for j in int(fh):
+					var u := (j + 0.5) / fh * 2.0 - 1.0
+					var hw := fw * sqrt(1.0 - u * u)
+					_r(x - 20 * m - hw, y - fh / 2.0 + j, hw * 2.0, 1, Color(0.95, 0.62, 0.36, 0.17))
+			_r(x, y - 92 * m, maxf(1.0, 3 * m), 92 * m, Color("8a6a6e"))
+			_r(x - 16 * m, y - 94 * m, 19 * m, maxf(1.0, 3 * m), Color("8a6a6e"))
+			_r(x - 19 * m, y - 92 * m, 13 * m, maxf(1.0, roundf(4 * m)), Color("ffe2a0"))
+		"alak":
+			var kk := m if m < 0.86 else 1.0
+			var moz := "idle"
+			var kocka := int(_t * 1.6) % 2
+			if _fel == 0 and dz < 170.0 and dz > 40.0:      # int
+				moz = "nyul"
+				kocka = [6, 7, 8, 7][int(_t * 5.0) % 4]
+			elif _ft > 0.5:
+				moz = "walk"
+				kocka = int(_ft * 9.0)
+				x -= (_ft - 0.5) * 34.0
+			var tx := _alak.get_frame_texture(moz, kocka % _alak.get_frame_count(moz))
+			_v.draw_texture_rect(tx, Rect2(roundf(x - 32 * kk), roundf(y - 61 * kk), -roundf(64 * kk), roundf(64 * kk)), false, Color(1.0, 0.93, 0.86) if dz < 200.0 else tav)
 		"drot":      # ide még kerül valami
 			var w := roundf(46.0 * m)
 			var h := roundf(70.0 * m)
@@ -303,6 +372,13 @@ func _kocsi() -> void:
 	_r(x - 30, y - 3, 60, 4, Color(0.05, 0.04, 0.1, 0.5))
 	var k := 1 + (1 if _korm > 0.3 else -1 if _korm < -0.3 else 0)
 	_v.draw_texture_rect_region(kep, Rect2(roundf(x) - 36, roundf(y) - 47 - ug, 72, 48), Rect2(136 + k * 72, 0, 72, 48))
+	var fx := roundf(x) - 36 + (k - 1) * 2
+	var fy := roundf(y) - 47 - ug
+	for q in [[27.0, Color("3a2a2c"), Color("5a4038")]] + ([[39.0, Color("a83a24"), Color("d4603a")]] if ketten or _ft >= BESZALL else []):      # ahogy hátulról látszanak: raszta és vörös haj
+		_r(fx + q[0], fy + 10, 6, 9, q[1])
+		_r(fx + q[0] + 1, fy + 9, 4, 1, q[1])
+		_r(fx + q[0] + 1, fy + 11, 1, 6, q[2])
+		_r(fx + q[0] + 4, fy + 13, 1, 5, q[2])
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 480, 270), Color(0.04, 0.03, 0.06, 0.88 * _be))

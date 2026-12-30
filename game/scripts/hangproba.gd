@@ -19,9 +19,12 @@ var _hang: AudioStreamPlayer
 var _hull: Texture2D = load("res://art/lakas/hullam.png")
 var felel := Callable()      # (név): a szoba válasza
 signal kesz
+static var most: HangProba
+static var probalta: Array = []      # amit megszólaltatott; ezekből lesz később a lakás triphopja (lakas.gd, _belekever)
 
 static func fut(j: Jelenet, f: Callable) -> void:
 	var n := HangProba.new()
+	most = n
 	n.felel = f
 	n.z_index = 18
 	j.ui.add_child(n)
@@ -30,6 +33,7 @@ static func fut(j: Jelenet, f: Callable) -> void:
 	await n.kesz
 	j.bemenet = Callable()
 	j.sugo("")
+	most = null
 	n.queue_free()
 
 static func hely(i: int) -> Rect2:
@@ -76,6 +80,11 @@ func _szolj(i: int) -> void:
 	_hang.volume_db = h[2]
 	add_child(_hang)
 	_hang.play()
+	if not h[0] in ["morajlas", "sz_h_1"]:
+		probalta.erase(h)
+		probalta.append(h)
+		if probalta.size() > 4:
+			probalta.pop_front()
 	if felel.is_valid():
 		felel.call(h[0])
 
