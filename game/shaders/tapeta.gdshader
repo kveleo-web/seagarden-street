@@ -1,5 +1,5 @@
 shader_type canvas_item;
-// A mesetapéta a világ mögül bukkan elő: a kép a „kozep” körül nyílik föl, tépett szélű papírként (scripts/mesetapeta.gd). Képpontra pontos, nem mos össze semmit.
+// A mesetapéta a világ mögül bukkan elő: a kép a „kozep” körül nyílik föl, pöttyösen beszivárogva (scripts/mesetapeta.gd). Képpontra pontos, nem mos össze semmit.
 uniform float nyit = 0.0;
 uniform vec2 kozep = vec2(240.0, 150.0);
 uniform float halvany = 0.0;      // mennyire húzódik háttérbe a minta, ha valaki áll előtte
@@ -15,6 +15,11 @@ float bayer(vec2 p) {
 	return (4.0 * (2.0 * abs(a.x - a.y) + a.y) + 2.0 * abs(b.x - b.y) + b.y) / 16.0;
 }
 
+float bayer8(vec2 p) {
+	vec2 c = mod(floor(p / 4.0), 2.0);
+	return bayer(p) + (2.0 * abs(c.x - c.y) + c.y) / 64.0;
+}
+
 float zaj(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = smoothstep(0.0, 1.0, fract(p));
@@ -23,12 +28,11 @@ float zaj(vec2 p) {
 
 void fragment() {
 	vec2 p = floor(UV * vec2(480.0, 270.0));
-	float d = length((p - kozep) * vec2(1.0, 1.35)) + zaj(p / 34.0) * 74.0 + zaj(p / 9.0) * 16.0;
-	float r = nyit * 560.0;
-	if (d > r) {
+	// nincs széle: a „kozep”-től kifelé képpontonként szivárog be, előbb ritkás pöttyökben, aztán egyre sűrűbben (Virág, 2026-12-30: „ne ilyen kontúros legyen, hanem pixelartosabb”)
+	float d = length((p - kozep) * vec2(1.0, 1.35)) + zaj(p / 46.0) * 60.0;
+	float suru = (nyit * 740.0 - d) / 150.0;
+	if (suru <= bayer8(p) + 0.008) {
 		COLOR = vec4(0.0);
-	} else if (d > r - 5.0) {      // a papír tépett, világos széle
-		COLOR = vec4(0.957, 0.925, 0.847, 1.0);
 	} else {
 		vec3 c = texture(TEXTURE, UV).rgb;
 		c = mix(c, c * c, 0.62) * 0.96;      // mélyebb színek, mert a jelenet fénye fölötte világosít

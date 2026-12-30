@@ -75,7 +75,7 @@ func _kamx() -> float:
 	return c.get_screen_center_position().x - 240.0 if c else 0.0
 
 func _process(dt: float) -> void:
-	_nyit = move_toward(_nyit, _cel, dt * (0.62 if _cel > _nyit else 0.85))
+	_nyit = move_toward(_nyit, _cel, dt * (0.5 if _cel > _nyit else 0.85))
 	visible = _nyit > 0.0
 	_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS if visible else SubViewport.UPDATE_DISABLED
 	if not visible:

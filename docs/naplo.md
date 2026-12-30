@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – A mesetapéta kontúr nélkül szivárog be
+
+- **Szándék (Virág):** az áttűnés „ne ilyen kontúros legyen, hanem pixelartosabb”.
+- **Megvalósítva:** a tépett papír fehér széle elmaradt. A tapéta Bluem mellől kifelé képpontonként, pöttyösen sűrűsödik be az utcába, és ugyanígy ritkul ki (`shaders/tapeta.gdshader`).
+- **Futó játékban ellenőrizve:** nyílás és csukódás.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – A háztartási bolt kirakodása a járdán
 
 - **Szándék (Virág):** a mosógép és a dobozok lógjanak rá a járdára.
