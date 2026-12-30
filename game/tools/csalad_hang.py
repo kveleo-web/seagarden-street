@@ -70,7 +70,7 @@ HANG['hu']['N'] = '6nzWVLaMJ6ggJVvvtJdE'; HANG['en']['N'] = 'InPfT8SCsBWmxrEUIkk
 J |= {'sarki1': ('utca', [('N', 'nn_0', '[warm] '), ('y', 'nn_0b'), ('N', 'nn_1', '[warm] '), ('N', 'nn_2'), ('y', 'nn_3'), ('N', 'nn_4', '[warm, sympathetic] '), ('N', 'nn_5'), ('y', 'nn_6')]),
  'sarki2': ('utca', [('N', 'nn_7', '[warm] '), ('y', 'nn_8'), ('N', 'nn_9', '[warm] '), ('N', 'nn_10'), ('y', 'nn_11'), ('N', 'nn_12', '[warm] ')])}
 # Bluem és Terrence otthon (Virág, 2026-12-30). B: a „mikorra tervezitek” nőhöz és az ebédlőbeli nőhöz hasonló, picit mélyebb az előbbinél, nem modoros; T: fiatal férfi, nem bemondó, nem színész
-HANG['hu'] |= {'B': 'Dme3o25EiC1DfrBQd73f', 'T': '3DRcczmb3qwp5aVD9M9E'}; HANG['en'] |= {'B': 'az2Mp58wQOuqO5SHlCwL', 'T': 'LOo9Bth4vwKVICRwk2QF'}; MAG |= {'B': .93, 'T': 1.09}
+HANG['hu'] |= {'B': 'Dme3o25EiC1DfrBQd73f', 'T': '3DRcczmb3qwp5aVD9M9E'}; HANG['en'] |= {'B': 'az2Mp58wQOuqO5SHlCwL', 'T': 'LOo9Bth4vwKVICRwk2QF'}; MAG |= {'B': 1.13, 'T': 1.09}      # Bluem: 190 Hz körül, a „mikorra tervezitek” nő (208) alatt; az első, .93-as túl mély volt (Virág, 2026-12-30)
 for k_, m_ in [('fi_a', 'fi_a'), ('va_a', 'va_a')] + [(f'lm{i}_{x}', f'lm{i}_{x}') for i in range(3) for x in 'ab']:
     for n_ in '12': T[f'{k_}{n_}h'] = tuple(f'{T[k_][l]} {T[m_ + n_][l]}' for l in (0, 1))      # az összerakott mondatok egyben
 OT = '[casual, talking at home, relaxed] '; HU_ = '[deadpan, playful] '
@@ -138,6 +138,7 @@ def hatarok(ki, sz, betuk):
     H = [e] + [x for k in ut for x in cs[k]] + [v]; return [(H[2 * i], H[2 * i + 1]) for i in range(n)]
 def vag(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'; terem, sor = J[n]
+    if n.startswith('torz_'): MAG['B'] = .93      # az elváltoztatott hangjai maradnak
     if not os.path.exists(ki): return n, ny, 'nincs felvétel'
     sz = json.load(open(ki + '.json')); h = [(x[1], x[2]) for x in json.load(open(ki + '.hatar.json'))] if os.path.exists(ki + '.hatar.json') else hatarok(ki, sz, [len(re.sub(r'\W', '', T[x[1]][ny == 'en'])) for x in sor]); sz = [[i, a, b] for i, (a, b) in enumerate(h)]
     def be(m): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', ki] + ((['-af', ZAJ] if zajos(ki) else []) if m == 1 else ['-af', f'rubberband=pitch={m}:formant=preserved:pitchq=quality']) + ['-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768
