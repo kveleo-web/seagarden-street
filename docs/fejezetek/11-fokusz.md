@@ -84,3 +84,11 @@ Virág, 2026-12-29: a gyerekes, unalmas feladatmegoldás és a meglepetés nélk
 - **Szörnyárnyékok, köd, morajlás, mentoros aura és szupererő.** Az új irány realista, ezek viszont korábbi döntések, és egy részük kész. Maradnak, halkulnak, vagy kikerülnek a kötelező útból? Döntésig nem nyúlunk hozzájuk.
 - **Sorrend és rövidítések.** A szerkesztési táblázat után. Addig nem épül új jelenet, mechanika vagy hang, és a kétappos jelenet is áll.
 - **Kíváncsiság.** A korábbi terv (a kantinos nő kertje) áll, amíg a meglévő anyag sorrendje el nem dől.
+
+## A könyvtár (Virág, 2026-12-30)
+
+**Virág szavai:** „brainy kid akartam lenni, bár sosem volt meg hozzá a hogyan”.
+
+- **Mire való:** ugyanaz a kérdés gyerekkorban, mint a lap elején: valaki készül valamivé válni, és senki nem mutatja meg, hogyan kell. A mondatot a játék nem mondja ki.
+- **Ötlet, nincs megépítve:** Bluem az olvasóteremben ül, a lába nem ér le. A könyv nagyobb nála. A játékos lapozhat, de a sorok nem állnak össze olvasható szöveggé; ami összeáll, az a terem: a lámpa, a madár, a mennyezet képei. Kudarcjelzés, csúfolódó felnőtt, tanulság nincs, és a hely jó neki.
+- **Kérdezni kell:** hány éves volt, mit vett ki, egyedül járt-e oda.
