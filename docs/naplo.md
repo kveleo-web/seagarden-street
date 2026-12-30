@@ -2,9 +2,10 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
-## 2026-12-30: Bluem hangja, félúton
+## 2026-12-30: Bluem végleges magyar hangja
 - **Szándék (Virág):** „ez hasonlít a leginkább az én hangomra”: Bluem minden magyar mondata ezen a hangon szóljon.
-- **Megvalósítva:** a vacsora, a rímek, a nyávogás és további nyolc mondat föl van véve (`magb_este`, `torz_magb`, `magb0`). A `magb1`–`magb3` hiányzik, mert betelt a kulcs kerete. Amíg nincs meg mind, a játékban az előző hang szól, hogy ne keveredjen. Folytatás: `csalad_hang.py felvesz magb`, szóhatárok, `vag magb`, `vag torz_magb`, `hang_tomorit.py`.
+- **Megvalósítva:** minden magyar mondata, a rímek és a nyávogás is ezen a hangon szól, emelés nélkül, kb. 208 Hz (`magb*`, `torz_magb`).
+- **Futó játékban ellenőrizve:** a hangok betöltődnek, a gépi leirat érti őket; füllel nem ítélhető meg.
 - **Kívülálló:** nem tudjuk.
 
 ## 2026-12-30: nagyi hangja
