@@ -265,3 +265,9 @@ A város valódi nevét sehol nem írjuk le; a játékban Seagarden. A képek ne
   - *Pénztárak:* két fehér műanyag ablak, 2-es és 3-as, zöld táblácskával, mindkettő besötétítve, körülöttük tele A4-es lapokkal.
   - *Bolti utca:* sárga házsor, lakattal lezárt söröző, zöld ponyva, faládás növények, kovácsoltvas lámpák, messze az áruház fehér doboza az utca végén.
   - *Járókelő:* rövid, szőke haj, fehér steppelt dzseki, bordó alj, fekete harisnya, magas sarkú, nagy fekete táska, siet. A sétálóutca mai felére való típus; senkit nem rajzolunk le fotó után, és a játék nem nevet rajta.
+- **Tűzoltóság, panel, körforgalom, iskola (Virág, 2026-12-30; nevek nélkül):**
+  - *Fej az oszlopon:* csak egy bronzfej, váll nélkül, magas, karcsú kőoszlop tetején, derékmagasságban nemzetiszín szalag; két faláda, mindegyikben egy kis papírzászló, körben elterülő boróka és lecsüngő ágú fa, mellette az áruház üvegfala.
+  - *Tűzoltóság:* három sáv egymás fölött (tégla, halványzöld, foltosan lekopott barack), három piros kapu, kicsi piros betűk, előtte kőtűzoltó, aki határozottan elmutat valahová, a kapukkal ellentétes irányba.
+  - *Panel:* négyemeletes, nyeregtetővel, mustársárga erkélyek kis zöld napellenzőkkel, lent végig garázsajtók. A lakótelephez ez is minta.
+  - *Körforgalom:* rózsaszín kő, a tetején kovácsolt korona, amelynek a pántjai rácsorognak a kőre.
+  - *Iskola:* hosszú, halványzöld, kétemeletes, régi épület, íves ablakok sorban, piros cseréptető, a közepén tornyos bejárat. Hogy Bluem ide járt-e, kérdezni kell.
