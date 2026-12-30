@@ -287,3 +287,10 @@ A város valódi nevét sehol nem írjuk le; a játékban Seagarden. A képek ne
   - *Fasor:* egyemeletes, hosszú sárga ház rózsaszín lábazattal, előtte sűrű, kopasz fasor, egy járókelő piros szatyorral.
   - *Volt tejbolt:* fehér fal, sárga keretezés, bordó lábazat és kétszárnyú ajtó, két ablak belülről lefehérítve, rajtuk ottmaradt kék tehenes matricák. Cégér nincs, csak ezekből derül ki, mi volt.
   - *Befalazott épület:* kétemeletes, bézs, minden nagy ablaka befalazva, egy-két helyen kilátszik a tégla; előtte csonkolt fa és ferde villanyoszlopok.
+- **Régi gyár, vasúti átjáró, állomás (Virág, 2026-12-30; nevek nélkül):**
+  - *Gyár a résen át:* rozsdás gerendák és szögesdrót közt belátni: magas téglakémény abroncsokkal, a teteje piros-fehér, rajta antennák; betonmederben patak, kis híd korláttal, sárga csövek keretként átvezetve, üres épületek.
+  - *Textilgyár:* mályvarózsaszín homlokzat, félig betéglázott ablakok, tuják. A felirat vastag, talpas, vadnyugatias, különálló világosszürke betűkből áll, árnyékot vetnek a falra. Tipográfiának az egyik legjobb minta az egész sorozatból.
+  - *Átjáró:* nyitott, égnek álló piros-fehér sorompók, zöld rácsos lámpaoszlopok, kétszintes fehér őrház piros erkéllyel, rajta az állomás névtáblája, fehér léckerítés.
+  - *Ütközőbak:* a vágány fűben ér véget egy kopott, fekete-sárga baknál, közvetlenül az út mellett; mögötte egyenesen az állomásig látni.
+  - *Állomás:* rozsdás vízdaru, széles, üres vágánymező, alacsony házak, egyetlen piros-sárga motorkocsi. A blog szerint a járatot megszüntették, majd 2010-ben napi három pár vonattal újraindították.
+  - *Hova való:* a 26 éves Bluem vonatos hazaérkezéséhez (apu itt várja kocsival), Seagarden névtáblával. A vasúttársaság neve, színe és szignálja nem kerül be.
