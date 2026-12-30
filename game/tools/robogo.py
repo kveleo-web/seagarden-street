@@ -151,7 +151,7 @@ for k in range(9): c = ('c86058', 'e8dcc0', '5c8c94')[k % 3]; q = 57 - (k * 5 % 
 t(BX + 80, 188, 36, 6, 'a89a8c'); t(BX + 80, 188, 36, 1, 'c8bca8')
 t(BX + 48, 184, 26, 14, '8a6242'); [t(BX + 48, 184 + k * 5, 26, 1, '5a3e2c') for k in range(3)]; [t(BX + 50 + k * 4, 181 + k % 2, 5, 4, ('b08e5c', '94744a')[k % 2]) for k in range(6)]      # láda krumpli
 t(BX + 118, 158, 2, 38, 'b08658'); t(BX + 115, 190, 8, 8, 'd0a850'); t(BX + 115, 190, 8, 1, 'c23a44')      # seprű a falnak támasztva
-t(862, 180, 18, 18, '6a7a44'); t(HV, 196, 210, 2, '8c7c7a')
+[t(862 + k, 187 + k * .3 + math.sin(k), 1, 11 - k * .3 - math.sin(k), '6a7a44') for k in range(18)]; t(HV, 196, 210, 2, '8c7c7a')
 # --- járda, fű, út ---
 t(0, 198, W, 18, 'c8b08e')
 arny = lambda i, j: i < 236 - (j - 198) * .9 + 5 * math.sin(j / 3) or (384 - (j - 198) * .9 < i < 474 - (j - 198) * .9) or (734 - (j - 198) * .9 < i < 790 - (j - 198) * .9)
