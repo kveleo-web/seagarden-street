@@ -11,9 +11,10 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 - **Futó játékban ellenőrizve:** a képek végignézve, a lakás beavatkozás nélkül is végigmegy, a próbajátékosok nem akadtak el. A zene füllel nem ítélhető meg.
 - **Kívülálló:** nem tudjuk.
 
-## 2026-12-30: anyu új hangja, félúton
+## 2026-12-30: anyu új hangja mindenhol
 - **Szándék (Virág):** „legyen ez anyué mindenhol”.
-- **Megvalósítva:** a `may_*` felvételek kétharmada megvan. Hiányzik: `may_ido1`, `may_ido2`, `may_sot1`, `may_sot2`, `mayde`, és minden szóhatár, mert betelt a kulcs kerete. Amíg nincs meg mind, a játékban az előző hang szól. Folytatás: `csalad_hang.py felvesz may`, szóhatárok, `vag may`, `hang_tomorit.py`; utána az `anyu_hang.py` és a `flida_hang.py` magyar és német anyu-sorai érvénytelenek, és az `anyusorok.gd` listájába bekerül a `szob_mita` és az `nn_*` öt sora.
+- **Megvalósítva:** mind a 137 magyar és német mondata az új hangon szól (`csalad_hang.py`, `may*`), az idős anyué mélyebben. A sötét változatok (`_d`) magyarul először kaptak hangot. Az angol anyu marad. A régi felvételek a `tools/forras/anyu/` mappában vannak, de semmi nem vágja be őket újra.
+- **Ellenőrizve:** a visszahallgató gép mind a 137-et szó szerint érti. Füllel nem ítélhető meg.
 
 ## 2026-12-30: otthoni állatnyelv
 - **Szándék (Virág):** a nyávogásuk sokkal hülyébb: fejhangú állatnyelv, papagájvideót utánozva („Huschikaaa? Mindjárt jön Mónika!”).

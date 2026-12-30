@@ -114,7 +114,7 @@ MG = {'may_ovi': ('konyha', 'h_1a h_3 h_5 h_jo3 h_r1 h_r2'), 'may_puszta': ('kon
  'may_flida': ('bolt', 'f_a1b f_a2 f_a3 f_a3b f_a3c f_hivas'), 'may_nyar1': ('haz', 'n_a0 n_a5 n_a1 n_a2 n_a3 n_a5c n_a5n'), 'may_nyar2': ('haz', 'n_r0 n_r1 n_r2 n_r3 n_r4'),
  'may_ido1': ('haz', 'ht_a1 ht_t1 ht_b2 ht_c0 ht_c2 ht_a6 ht_a7 ht_b4 ht_c4'), 'may_ido2': ('haz', 'ht_a2 ht_a3 ht_a5 ht_k1 ht_jo2 ht_szep ht_tz1 ht_tz4 ht_tz5 ht_tz7'),
  'may_sot1': ('haz', 'h_r1_d h_puszta2_d hp_majd_d hr_tilt_d szob_v1_d szob_haz_d haz_b2_d haz_k6_d'), 'may_sot2': ('haz', 'n_a5_d n_a1_d n_a3_d n_r0_d n_r3_d n_r4_d ht_a7_d ht_k4_d'),
- 'may_proba': ('haz', 'h_1 haz_b1 haz_s3 hr_tilt haz_k6 f_a1 ht_c1 ht_k4'), 'mayde': ('auto', 'n_g1 n_g2 n_g3 a_anyu2 f_a4 f_a5'), 'mayde_p': ('auto', 'a_anyu1')}
+ 'may_szoval': ('haz', 'n_r0 haz_fogmosas'), 'may_proba': ('haz', 'h_1 haz_b1 haz_s3 hr_tilt haz_k6 f_a1 ht_c1 ht_k4'), 'mayde': ('auto', 'n_g1 n_g2 n_g3 a_anyu2 f_a4 f_a5'), 'mayde_p': ('auto', 'a_anyu1')}
 J |= {n: (h, [('W' if k.startswith('ht_') else 'V', k, '[slight Hungarian accent] ' if n.startswith('mayde') else HA if k.endswith('_d') else MJ.get(k, '')) for k in q.split()]) for n, (h, q) in MG.items()}
 # Az otthoni állatnyelvük (Virág, 2026-12-30: „hülyébben nyávogunk… speciális fejhangú állatnyelv”): csúcsra vitt fejhang, vidéki papagáj módjára. A dorombolás (mi_3) a régi
 FEJ, FEJH = '[absurdly high falsetto, silly talking parrot voice] ', '[tiny high falsetto, whispering, silly parrot voice] '

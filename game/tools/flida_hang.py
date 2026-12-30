@@ -52,5 +52,5 @@ def anyu(f, reszek):
     a = sav(be(f), 90, 9000, 1); a = np.tanh(a / np.sqrt(np.mean(a[abs(a) > .02] ** 2)) * .19 * 1.1) / 1.1
     for nev, tol, ig in reszek:
         x = a[max(0, int((tol - .07) * R)):int((ig + .16) * R)].copy(); n = int(.05 * R); x[:200] *= np.linspace(0, 1, 200); x[-n:] *= np.linspace(1, 0, n); ki('sz_' + nev, x, min(.85, abs(x).max()))
-anyu('tools/forras/flida_anyu_de.mp3', (('f_a4', .08, 2.7), ('f_a5', 3.34, 5.88)))
-anyu('tools/forras/flida_anyu_hu.mp3', (('f_a1', .1, 1.94), ('f_a1b', 2.42, 4.18), ('f_hivas', 4.88, 5.86), ('f_a2', 6.4, 7.88), ('f_a3', 8.28, 10.76), ('f_a3b', 11.24, 12.68), ('f_a3c', 12.86, 14.88)))
+# régi hang, a csalad_hang.py may_flida és mayde váltja (2026-12-30): anyu('tools/forras/flida_anyu_de.mp3', (('f_a4', .08, 2.7), ('f_a5', 3.34, 5.88)))
+# régi hang, a csalad_hang.py may_flida és mayde váltja (2026-12-30): anyu('tools/forras/flida_anyu_hu.mp3', (('f_a1', .1, 1.94), ('f_a1b', 2.42, 4.18), ('f_hivas', 4.88, 5.86), ('f_a2', 6.4, 7.88), ('f_a3', 8.28, 10.76), ('f_a3b', 11.24, 12.68), ('f_a3c', 12.86, 14.88)))

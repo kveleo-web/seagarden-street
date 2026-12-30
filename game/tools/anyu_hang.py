@@ -33,7 +33,7 @@ def terben(a, hol):
 def lista():
     for nev, (m, k) in CS.items():
         if len(sys.argv) > 2 and not nev.startswith(sys.argv[2]): continue
-        for ny in (['de'] if 'nemet' in nev else ['hu'] if nev in KIE or nev == 'asztal_anyu' else ['hu', 'en']): yield nev, m, k.split(), ny
+        for ny in (['hu'] if nev in KIE else [] if 'nemet' in nev or nev == 'asztal_anyu' else ['en']): yield nev, m, k.split(), ny      # anyu magyarul és németül: csalad_hang.py, may* (2026-12-30)
 os.makedirs(F, exist_ok=True)
 if sys.argv[1] == 'felvesz':
     from concurrent.futures import ThreadPoolExecutor
