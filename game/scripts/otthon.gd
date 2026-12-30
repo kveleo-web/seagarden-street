@@ -40,8 +40,10 @@ func _ready() -> void:
 	Beall.hatterhang("csepp", -8.0)
 	Beall.hatterhang("eso", -22.0, true)
 	hely(362, 412, _huto, false, false, Vector2(388, 126))
+	helyek[-1].fo = false
 	rejtett(298, 342, _konyv, Rect2(294, 172, 40, 20), true)
 	hely(238, 290, _salata, false, false, Vector2(264, 152))
+	helyek[-1].fo = false
 	if "w_piros" in szavak:
 		rejtett(196, 211, func(): await mond(bluem, "h_labas"), Rect2(160, 126, 40, 22))
 	radio = Radio.new()
@@ -55,6 +57,7 @@ func _ready() -> void:
 		sz.position = Vector2(227, 179)
 		sz.modulate = Color(0.95, 0.88, 0.8)
 	hely(180, 195, _beszelget, true, true, Vector2(124, 114))
+	helyek[-1].fo = true
 	Mutatvany.otthon(self, lk)
 	_indul()
 

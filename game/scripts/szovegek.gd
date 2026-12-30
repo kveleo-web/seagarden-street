@@ -1099,7 +1099,7 @@ const T := {
 	"fi_b2": ["Jó. Úgysem tudom, mi a vége.", "Sure. I don't know how it ends anyway."],
 	"lk_t1": ["Hagytam neked.", "I saved you some."],
 	"lk_t0": ["Na, végre! Ülj le, még meleg.", "There she is! Sit down, it's still warm."],
-	"lk_ny": ["Nyitva van!", "It's open!"],
+	"lk_ny": ["Gyere be, nyitva van!", "Come in, it's open!"],
 	"lk_t3": ["Kösz.", "Thanks."],
 	"kb1_t": ["Paprika Monika…", "Paprika Monika…"],
 	"kb1_b": ["…spielt Harmonika.", "…spielt Harmonika."],

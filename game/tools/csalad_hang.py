@@ -82,6 +82,7 @@ J |= {'lakas_ny': ('haz', [('T', 'lk_ny', '[calling out from inside] ')]), 'laka
 J |= {f'lakas_m{i}': ('haz', [('T', f'lm{i}_t1', OT)] + [('B', f'lm{i}_{x}h', OT) for x in ('a1', 'a2', 'b1', 'b2')] + [('T', f'lm{i}_t2', OT), ('B', f'lm{i}_v1'), ('B' if i == 1 else 'T', f'lm{i}_k1'), ('T' if i == 1 else 'B', f'lm{i}_k2')]) for i in range(3)}
 BS = [x for n in J if n.startswith('lakas_') for x in J[n][1] if x[0] == 'B']      # angolul Bluem külön, egy mélyebb hangon (az első túl magas volt); a párbeszédekből a sorai ezért kimaradnak
 J |= {f'lakasb{i}': ('haz', BS[i::2]) for i in (0, 1)}
+J |= {'ujra_be': ('haz', [('T', 'lk_ny', OT)]), 'ujra_gu': ('haz', [('T', 'kb2_t', '[playful] ')])}      # amit elsőre nem lehetett érteni
 TEREM = {'utca': ([], 11000), 'telefon': ([], 3300), 'terasz': ([(5, .12), (8, .08)], 10500), 'lent': ([(12, .2), (23, .12)], 2600), 'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
 os.makedirs(F, exist_ok=True)
 munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) not in (('baba_en', 'hu'), ('lakasb0', 'hu'), ('lakasb1', 'hu')) and not (n.startswith(('lekt_', 'apu_v4', 'motoros3')) and ny == 'en')]

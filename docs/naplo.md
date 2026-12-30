@@ -2,6 +2,19 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – 121 a babával, FLIDA, gang és lakás hanggal, elszabaduló könyv
+
+- **Szándék:** Virág: legyen érthető, minek mi az értelme a szobákban, hol vagyunk, mit lehet csinálni; Bluem és Terrence szólaljon meg otthon; a könyv legyen szürreálisabb és játékosabb.
+- **Hívás, FLIDA, határ:** a babás megbeszélés neve 121; a FLIDA-ban anyu megvárja Bluemet, elcsitul a bolt, és világos a kérése; a határnál csak német lecke szól, hazaérve magyar nyolcvanas évek.
+- **Szoba, bécsi vásár:** egyértelmű a jóéjt, a takaró ugyanaz Bluemmel és nélküle; az újság bal oldalán egy kitalált francia színész, „Vaudry”.
+- **Ovi, utcák:** kacsa vezet; a néni előbb kedves, aztán kibeszél (angolul is hallani); a sétálóutca kirakatai megmozdulnak, billentyűvel is.
+- **Gang (`tools/gang.py`):** a lakásba a folyosóról érkezünk. Névtábla fekete-fehér arcképekkel, „Player One: B / Player Two: T” (Virág ötlete), csengő, bekopogható ablak, Terrence visszainteget.
+- **Lakás:** vacsora az első dolog, utána az ágy; szekrény, hűtő, tea, zuhany, csomag halandzsanémet rímeket hoz. Bluem és Terrence hangja: `tools/csalad_hang.py` (lakas_*).
+- **A könyv:** hét új bekezdés (kacsa, D. kisasszony és S. úr, értekezlet, Günther, bontás…), és tizenkettő, amely második megnyitásra mást ír (`…x` kulcsok). Günther a következő jelenetben tényleg előkerül.
+- **Hol nem tudtam volna, mi a dolgom:** az oviban, az ovi előtt, a konyhában és a telefonfülkéknél sosem jelent meg a hívogató nyíl, mert csak ikonos helyre rajzolódott. Most hét másodperc után mindenhol látszik.
+- **Ellenőrizve:** 137 jelenet hibátlanul betölt, ikonok, képpontrács, magára hagyott játék hatféle szakaszon és a gangon (38 mp), próbajátékosok a lakásban és az utcán. A hangok géppel visszaírva; füllel nem hallgattam meg.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – Huntázia rádió, Libibest
 
 - **Szándék:** Virág: Budapest a játékban Libibest, és a rádió hazai helynevei is huntáziaiak legyenek („Patyvamos – Nagymaros, stb.”).

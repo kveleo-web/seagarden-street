@@ -55,7 +55,7 @@ func _draw() -> void:
 			var m := latszik(rajta, h.fo, _all)
 			if m > 0.0 and not rala:
 				pont(self, hol, rajta, a * m, _t, h.fo)
-			if h.has("mit") and h.fo and _all > 7.0:
+			if h.fo and _all > 7.0:
 				nyil(self, Vector2(hol.x, j.kepernyo(j.jatekos.position).y - 62.0 * z) if rala else hol, _t, _a)
 			if h.has("mit") and (is_same(h, alatta) if Beall.eger else is_same(h, itt)):
 				cimke(self, hol - Vector2(0, 22 if h.fo else 12), h.mit.call() if h.mit is Callable else h.mit)
