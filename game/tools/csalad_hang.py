@@ -71,7 +71,7 @@ J |= {'sarki1': ('utca', [('N', 'nn_0', '[warm] '), ('y', 'nn_0b'), ('N', 'nn_1'
  'sarki2': ('utca', [('N', 'nn_7', '[warm] '), ('y', 'nn_8'), ('N', 'nn_9', '[warm] '), ('N', 'nn_10'), ('y', 'nn_11'), ('N', 'nn_12', '[warm] ')])}
 # Bluem és Terrence otthon (Virág, 2026-12-30). B: a „mikorra tervezitek” nőhöz és az ebédlőbeli nőhöz hasonló, picit mélyebb az előbbinél, nem modoros; T: fiatal férfi, nem bemondó, nem színész
 HANG['hu'] |= {'B': 'Dme3o25EiC1DfrBQd73f', 'T': '3DRcczmb3qwp5aVD9M9E'}; HANG['en'] |= {'B': 'az2Mp58wQOuqO5SHlCwL', 'T': 'LOo9Bth4vwKVICRwk2QF'}; MAG |= {'B': .93, 'T': 1.09}
-for k_, m_ in [('fi_a', 'fi_a')] + [(f'lm{i}_{x}', f'lm{i}_{x}') for i in range(3) for x in 'ab']:
+for k_, m_ in [('fi_a', 'fi_a'), ('va_a', 'va_a')] + [(f'lm{i}_{x}', f'lm{i}_{x}') for i in range(3) for x in 'ab']:
     for n_ in '12': T[f'{k_}{n_}h'] = tuple(f'{T[k_][l]} {T[m_ + n_][l]}' for l in (0, 1))      # az összerakott mondatok egyben
 OT = '[casual, talking at home, relaxed] '; HU_ = '[deadpan, playful] '
 J |= {'lakas_ny': ('haz', [('T', 'lk_ny', '[calling out from inside] ')]), 'lakas_be': ('haz', [('T', 'lk_t0', OT), ('T', 'lk_t3'), ('T', 'lk_t1'), ('T', 'pk_t', OT), ('T', 'ge_t'), ('T', 'cs_t1', OT), ('B', 'cs_b1', OT), ('T', 'cs_t2')]),
@@ -89,6 +89,11 @@ KOM = {'T': ['[silly high squeaky voice] ', '[goofy pompous deep voice] ', '[sil
 J |= {'torz_rim': ('haz', [(w, f'kb{i}_{w.lower()}', KOM[w][i - 1]) for i in range(1, 7) for w in 'TB']),
  'torz_mi': ('haz', [('B', 'mi_1', '[imitating a cat, questioning meow] '), ('T', 'mi_2', '[imitating a grumpy cat, short meow] '), ('T', 'mi_3', '[purring like a cat] '), ('B', 'mi_4', '[tiny quiet cat meow] '), ('T', 'mi_5', '[tiny quiet cat meow] '),
   ('B', 'mi_6', '[imitating a cat, long demanding meow] '), ('T', 'mi_7', '[imitating an offended cat, long yowl] '), ('B', 'mi_8', '[tiny hopeful cat meow] '), ('T', 'mi_9', '[deadpan] ')])}
+# vacsora: mi volt ma; és a második doboz (Virág, 2026-12-30)
+J |= {'este_baba': ('haz', [('T', 'va_t1', OT), ('B', 'va_a1h', OT), ('T', 'va_1t1'), ('B', 'va_1b1', OT), ('T', 'va_1t2'), ('B', 'va_1b2', '[dry, matter-of-fact] '), ('T', 'va_1t3', '[warm, quiet] ')]),
+ 'este_hivas': ('haz', [('B', 'va_a2h', OT), ('T', 'va_2t1', '[amused] '), ('B', 'va_2b1', '[dry] '), ('T', 'va_2t2'), ('B', 'va_2b2', '[dry, holding back a laugh] ')]),
+ 'este_kek': ('haz', [('T', 'va_t2', OT), ('B', 'va_b2', OT), ('T', 'va_t3', '[amused] '), ('T', 'va_t4', OT), ('B', 'va_b4', '[dry, evasive] ')]),
+ 'este_doboz': ('haz', [('T', 'db_t1', OT), ('B', 'db_b1', '[honest, a little puzzled] ')])}
 TORZ = {'kb1_t': 1.22, 'kb1_b': .8, 'kb2_t': .84, 'kb2_b': 1.2, 'kb3_t': 1.12, 'kb3_b': .86, 'kb5_t': 1.25, 'kb5_b': .8, 'kb6_t': .82, 'kb6_b': 1.22, 'mi_1': 1.12, 'mi_4': 1.2, 'mi_5': 1.25, 'mi_8': 1.2}
 TEREM = {'utca': ([], 11000), 'telefon': ([], 3300), 'terasz': ([(5, .12), (8, .08)], 10500), 'lent': ([(12, .2), (23, .12)], 2600), 'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
 os.makedirs(F, exist_ok=True)
