@@ -251,8 +251,8 @@ func _gang_rajz(r: Rajz) -> void:
 	arny.visible = u > 0.0 or (jar > 0.0 and jar < 2.6)
 	if arny.visible:
 		var tex: Texture2D = preload("res://art/lakas/gang_terrence.png")
-		var hol := Rect2(30.0 * (int(_ablaknal * 4.0) % 2), 0, 30, 44)
-		var x := 190.0
+		var hol := Rect2(26.0 * (int(_ablaknal * 4.0) % 2), 0, 26, 44)
+		var x := 191.0
 		var y := roundf(180.0 - 42.0 * u)
 		if u <= 0.0:
 			var kep: AtlasTexture = (load(ALAK["terrence"][0]) as SpriteFrames).get_frame_texture("walk", int(jar * 7.0) % 8)
@@ -271,14 +271,8 @@ func _gang_rajz(r: Rajz) -> void:
 	r.p(190, 136, 3, 44, Color("8c8084"))
 	if jatekos != null and not _foglalt:      # az ajtó a dolga: a nyíl az első pillanattól ott van
 		Jelzo.nyil(r, Vector2(311, 140), r.t)
-	r.p(334, 150, 34, 12, Color("8a7040"))      # az övé sárgaréz; a Terrence-é ragasztott cetli, utólag került alá
-	r.p(334, 150, 34, 1, Color("d8b870"))
-	Iras.rajzol(r, "Bluem", Vector2(338, 151), Color("2a1c14"))
-	r.p(333, 164, 47, 12, Color("e4dcc8"))
-	r.p(333, 175, 47, 1, Color("a89c88"))
-	r.p(330, 163, 6, 3, Color("c8b888"))
-	r.p(377, 163, 6, 3, Color("c8b888"))
-	Iras.rajzol(r, "Terrence", Vector2(336, 165), Color("3a4a7a"))
+	Iras.rajzol(r, "Player One: B", Vector2(337, 146), Color("143c42"))      # a tábla képe: tools/gang.py
+	Iras.rajzol(r, "Player Two: T", Vector2(337, 159), Color("642c10"))
 
 # --- a halandzsanémet (Virág, 2026-12-30: „hülyéskedve beszéljenek”) ---
 # Amihez Bluem hozzányúl, arra Terrence rákezd, és Bluem pléhpofával befejezi. Mindegyik egyszer; a saját rímeik, nem egy létező mém.

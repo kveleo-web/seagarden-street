@@ -27,7 +27,7 @@ for cx, cy, w, v in ((36, 60, 24, 12), (440, 78, 30, 16), (252, 206, 18, 8)):
 f(0, 0, W, 22, '1a151f'); f(0, 12, W, 8, '3a3440'); f(0, 12, W, 1, '5c5460'); f(0, 20, W, 2, '100c14')
 for x in range(20, W, 92):
     for k in range(16): f(x, 22 + k, 2, 1, '14101a'); f(x + 2, 22 + k, max(0, 16 - k), 1, '241d28' if k % 5 else '14101a')
-f(386, 22, 5, 217, '2a2630'); f(386, 22, 1, 217, '4c4654'); f(384, 96, 9, 4, '3a3440'); f(384, 180, 9, 4, '3a3440')
+f(405, 22, 5, 217, '2a2630'); f(405, 22, 1, 217, '4c4654'); f(403, 96, 9, 4, '3a3440'); f(403, 180, 9, 4, '3a3440')
 def ablak(x, y, w, v, fug):      # keret, párkány, meleg üveg, osztás
     f(x - 5, y - 5, w + 10, v + 7, '7c7078'); f(x - 5, y - 5, w + 10, 1, 'a89c9e'); f(x - 5, y - 5, 1, v + 7, '94888c'); f(x + w + 4, y - 5, 1, v + 7, '4c434c'); f(x - 2, y - 2, w + 4, v + 4, '4a4048')
     for b in range(v):
@@ -70,13 +70,78 @@ f(0, 249, W, 21, '17121d')
 for x in range(20, W, 92):
     for k in range(14): f(x, 249 + k, 2, 1, '0e0b13'); f(x + 2, 249 + k, max(0, 14 - k), 1, '241d28')
 im.save('art/lakas/gang.png')
-# Terrence az ablakban, szemből: fej, hosszú raszta, váll, törzs egyben; az egyik karja fölemelve integet (2 kép, 30x44)
-im = Image.new('RGBA', (60, 44)); d = ImageDraw.Draw(im); A = h('5c3026') + (255,); S_ = h('442220') + (255,)
+# a névtábla (Virág, 2026-12-30): Terrence házilag nyomtatott lapja kettejükről, régi játékok figuráival; a feliratot a lakas.gd írja alá
+TAB = {'p': 'efe4c8', 'k': 'b8a888', 'a': '2f8f8a', 'A': '23706e', 'o': 'e39a3c', 'O': 'c07a28', 'v': 'd24a26', 'V': '9c2f1c', 'b': 'f0b48c', 'g': '7c9a4a', 'd': 'c89458', 'D': '98683a', 's': 'f2dcae', 'f': '3c5a94', 'c': '1e1a26', 'h': '6a4430', 'H': '4a2c20', 'w': '4a4458'}
+B_ = """
+....dddsddd...
+....dddsddd...
+....DDDsDDD...
+...ddddsdddd..
+...ddddsdddd..
+...DDDDsDDDD..
+....vvvvvv....
+...vvvvvvvv...
+...vVvvvvVv...
+..vvbbbbbbvv..
+..vvbbbbbbvv..
+..vvVbbbbVvv..
+..vggddsddggv.
+..vgdddsdddgv.
+...bdddsdddb..
+...bdddsdddb..
+....DDDsDDD...
+....ff..ff....
+....ff..ff....
+...ccc..ccc...
+""".split()
+TAB = {k: "%02x%02x%02x" % tuple(int(c * m) for c, m in zip(h(v), (.72, .68, .7))) for k, v in TAB.items()}      # este van: a papír nem világít
+T_ = """
+...................
+.bb.............bb.
+.bb....hhhhh....bb.
+..bb..hhhhhhh..bb..
+hh.bbhhbbbbbhhbb.hh
+.hhhhhhbbbbbhhhhhh.
+...hhhhHHHHHhhhh...
+hhh..ccHHHHHcc..hhh
+.hhhhcccHHHccchhhh.
+......ccccccc......
+......ccccccc......
+......ccccccc......
+......wwwwwww......
+.....www...www.....
+....www.....www....
+....cc.......cc....
+...................
+...................
+.....OOOOOOOOO.....
+...................
+""".split()
+im = Image.open('art/lakas/gang.png').convert('RGBA'); q = lambda x, y, w, hh, c: im.paste(h(TAB[c]) + (255,), (x, y, x + w, y + hh))
+q(334, 118, 66, 55, 'p'); q(334, 172, 66, 1, 'k'); q(399, 118, 1, 55, 'k')
+q(336, 120, 30, 25, 'a'); q(336, 143, 30, 2, 'A'); q(368, 120, 30, 25, 'o'); q(368, 143, 30, 2, 'O')
+for rajz, x, y in ((B_, 344, 123), (T_, 374, 122)):
+    for j, sor in enumerate(rajz):
+        for i_, c in enumerate(sor):
+            if c != '.': im.putpixel((x + i_, y + j), h(TAB[c]) + (255,))
+for x in (331, 397):      # ragasztószalag
+    q(x, 116, 6, 4, 's')
+im.save('art/lakas/gang.png')
+# Terrence az ablakban, szemből, a saját színeiben: a feje a bal ablakszemben, a vállból induló karja a jobban integet (2 kép, 26x44; a bal széle a függöny)
+im = Image.new('RGBA', (52, 44)); d = ImageDraw.Draw(im); C = lambda q: h(q) + (255,)
+HAJ, HAJ2, BOR, BOR2, SZAK, POLO, POLO2 = map(C, ('4e3228', '6e4a36', 'cf946e', 'a46a52', '3c2620', '262038', '38305a'))
+KAR = C('9a6048')      # az ablak világos, a kar előtte árnyékban
 for k in range(2):
-    o = k * 30; pl = lambda q, c=A: d.polygon([(o + a, b) for a, b in q], fill=c)
-    pl([(2, 43), (2, 27), (5, 21), (11, 18), (17, 18), (22, 21), (24, 26), (24, 43)])      # váll és törzs
-    pl([(11, 12), (17, 12), (18, 20), (10, 20)]); pl([(10, 3), (12, 1), (16, 1), (18, 3), (18, 11), (16, 15), (12, 15), (10, 11)])      # nyak, fej
-    pl([(8, 5), (10, 1), (13, 0), (16, 0), (19, 2), (20, 6), (21, 18), (21, 27), (18, 28), (18, 14), (17, 6), (11, 6), (10, 14), (10, 28), (7, 27), (7, 16)], S_)      # raszták a vállán
-    q = [(20, 21), (24, 24), (26, 19), (26, 12), (23, 12), (22, 17)] if k == 0 else [(20, 21), (24, 24), (28, 19), (29, 13), (26, 11), (24, 17)]      # fölkar és alkar a vállból
-    pl(q); x = 22 if k == 0 else 25; d.rectangle((o + x, 8, o + x + 4, 12), fill=A); [d.line((o + x + a, 6 if a % 4 else 7, o + x + a, 8), fill=A) for a in (0, 2, 4)]
+    o = k * 26; pl = lambda q, c: d.polygon([(o + a, b) for a, b in q], fill=c); r = lambda x, y, x1, y1, c: d.rectangle((o + x, y, o + x1, y1), fill=c)
+    pl([(1, 3), (4, 0), (9, 0), (12, 3), (13, 9), (13, 24), (0, 24), (0, 9)], HAJ)      # haj a fej mögött
+    r(4, 15, 9, 21, BOR2)      # nyak a pólóba fut
+    pl([(0, 20), (4, 19), (6, 21), (8, 21), (10, 19), (14, 20), (18, 23), (17, 30), (15, 31), (15, 43), (0, 43)], POLO)      # póló, váll és ujj egyben
+    pl([(3, 5), (5, 3), (9, 3), (10, 5), (10, 12), (8, 16), (5, 16), (3, 12)], BOR); r(3, 5, 4, 12, BOR2)
+    pl([(3, 10), (5, 11), (8, 11), (10, 10), (10, 14), (8, 18), (5, 18), (3, 14)], SZAK)      # szakáll
+    pl([(2, 6), (3, 2), (6, 1), (10, 2), (11, 6), (9, 4), (5, 4)], HAJ)
+    for x, y in ((0, 27), (2, 24), (11, 25), (13, 22)): r(x, 6 if x in (0, 13) else 8, x, y, HAJ2); r(x + (1 if x < 6 else -1), 8, x + (1 if x < 6 else -1), y - 2, HAJ)      # raszták a vállon
+    h_ = 0 if k == 0 else 2      # alkar a ruhaujjból föl, tenyér
+    pl([(15, 26), (18, 24), (19, 25), (19 + h_, 13), (22 + h_, 13), (22, 28), (19, 30), (16, 30)], KAR); d.line([(o + 16, 30), (o + 19, 30), (o + 22, 28)], fill=BOR2)
+    pl([(11, 20), (15, 21), (19, 25), (18, 31), (14, 31)], POLO2)
+    r(18 + h_, 9, 22 + h_, 13, KAR); [r(18 + a + h_, 6 if a else 7, 18 + a + h_, 9, KAR) for a in (0, 2)]; r(22 + h_, 7, 22 + h_, 9, KAR); r(17 + h_, 11, 17 + h_, 12, KAR)
 im.save('art/lakas/gang_terrence.png')

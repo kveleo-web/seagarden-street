@@ -12,6 +12,7 @@ var hanyadik := 1
 var _kep: Array = []
 var _lapok: Array = []
 var _ny := 2              # ennyi oldalpár nyomtatott
+var _latta := {}
 var _olv := -1            # hányadik bekezdésbe nagyít bele
 var _betuk := 0.0
 var _doboz: Node2D
@@ -110,7 +111,10 @@ func _belenagyit(n: int) -> void:
 	_olv = n
 	_betuk = 0.0
 	Beall.hang("nesz_papir", -22.0, 1.4)
-	_tartalom(_reszek()[n][0])
+	var k: String = _reszek()[n][0]
+	var mas := k + "x"      # másodszorra egy-egy bekezdés mást ír (Virág, 2026-12-30: „elhet sokkal szürreálisabb”)
+	_tartalom(mas if _latta.has(k) and Sz.T.has(mas) else k)
+	_latta[k] = true
 	if _doboz == null:
 		_doboz = Node2D.new()
 		_doboz.z_index = 5
@@ -280,8 +284,8 @@ static func _lapon(x: float, y: float) -> Vector2:
 # két ismeretlen a margón levelez: az egyik ceruzával, a másik lila tintával; elöl a régi gazda sora, meg valakié, aki utána jött
 const JEGY := {
 	"0": [[false, "kv_n1", 84, -140, "5a524c"], [false, "kv_n2", 150, -104, "6a4a86"]],
-	"1b": [[true, "kv_l1", -290, 172, "5a524c"]], "2a": [[false, "kv_l2", 120, 176, "6a4a86"]], "2b": [[true, "kv_l3", -290, 160, "5a524c"]],
-	"3a": [[false, "kv_l4", 70, 170, "6a4a86"]], "3b": [[true, "kv_l5", -290, 164, "5a524c"]]}
+	"1b": [[false, "kv_l1", 140, 44, "5a524c"]], "2a": [[false, "kv_l2", 120, 188, "6a4a86"]], "2b": [[false, "kv_l3", 140, 36, "5a524c"]],
+	"3a": [[false, "kv_l4", 70, 184, "6a4a86"]], "3b": [[false, "kv_l5", 206, 36, "5a524c"]]}
 func _jegy(r: Rajz, nev: String, bal: bool) -> void:
 	for q in JEGY.get(nev, []):
 		if q[0] != bal:

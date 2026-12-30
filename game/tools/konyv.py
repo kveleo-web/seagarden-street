@@ -74,14 +74,14 @@ def lap_a(n, ny, mag, o):
     s = Lapok(mag); s.foto(n, -350, -178); s.betuk(T[f'kv_c{n}'][ny], -350, 189, D, 14); return szoveg(s, f'{n}a', ny, False, o + 1, n)
 def szoveg(s, k, ny, bal, lap, n):
     x = -350 if bal else 46; cim = {0: 'Mentális test', 1: 'The Mental Body'}[ny]; s.fej(bal, lap, cim); y = -158; s.kozep(T[f'kv_t{k}'][ny].upper(), x + 152, y, B, 15, koz=2); s.t(x + 137, y + 9, 30, 1, TINTA); y += 32; i = 1
-    while f'kv_{k}{i}' in T: y = s.bekezdes(f'kv_{k}{i}', ny, x, y, 304) + 4; i += 1
+    while f'kv_{k}{i}' in T: y = s.bekezdes(f'kv_{k}{i}', ny, x, y, 304, 12 if ny else 13, 14 if ny else 16) + 4; i += 1
     s.veg = y; return s
 def lap_b(n, ny, mag, o, fej):
     s = szoveg(Lapok(mag), f'{n}b', ny, True, o + 2, n); f = T[f'kv_f{n}'][ny]; x = 40; y = -150; sor = []; z = 34      # a túloldalon a következő fejezet, vastag groteszk címmel
     for q in f.split():
         if sor and s.szel(' '.join(sor + [q]), G, z, -1) > 306: s.betuk(' '.join(sor), x, y, G, z, koz=-1); y += 37; sor = []
         sor.append(q)
-    s.betuk(' '.join(sor), x, y, G, z, koz=-1); s.reg.append([f'kv_f{n}', x - 4, -186, 350, y + 12]); s.betuk(fej, x - 4, 92, G, 128, PIROS, -4); t = T[f'kv_k{n}'][ny].split('|'); y = 126; s.t(x, 108, 306, 1, TINTA)
+    s.betuk(' '.join(sor), x, y, G, z, koz=-1); s.reg.append([f'kv_f{n}', x - 4, -186, 350, y + 12]); s.bekezdes(f'kv_e{n}', ny, x, y + 34, 306, beh=0); s.betuk(fej, x - 4, 92, G, 128, PIROS, -4); t = T[f'kv_k{n}'][ny].split('|'); y = 126; s.t(x, 108, 306, 1, TINTA)
     for i in range(0, len(t), 2):
         s.betuk(t[i], x, y, R, 14); s.betuk(t[i + 1], x + 306 - s.szel(t[i + 1], R, 14), y, R, 14); y += 20
     s.reg.append([f'kv_k{n}', x - 4, 112, 350, y - 12]); return s
