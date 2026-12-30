@@ -37,3 +37,14 @@ Virág kérése: hol érthetetlen a sztori, és hol túl lassú vagy akadós. A 
 3. Legyen rend az években a levél után.
 
 **Kész (2026-12-28):** mindhárom. Az időrendet nem átrendezés oldja meg, hanem a hajátmenet (`hajido.gd`).
+
+## Tanácsok (GPT Dot, 2026-12-30)
+
+Virág küldte tovább. Fölírva, építeni csak az ő „mehet”-jére.
+
+1. **Elmulasztható felfedezések:** elkapott félmondat, fiókban hagyott tárgy, régi gépen talált fájl. Kiegészítés: amit el lehet mulasztani, arról a játék ne is szóljon; se jel, se számláló.
+2. **Jelenetek, amelyek egyszerűen csak jólesnek:** nézelődni egy boltban, régi zenét hallgatni, szépen elrendezni valamit. Nem kell minden öröm mögé tragédia vagy rejtvény. Claude szerint ebből van a legkevesebb.
+3. **Ugyanaz a hely két életkorban, ugyanabból a nézőpontból**, magyarázat nélkül. A sétálóutca már ilyen.
+4. **Független kritikus**, aki nem ismeri Claude indokait: mi eredeti, mi túlmagyarázott, hol unatkozna.
+
+A legfontosabb: ne legyen belőle feladatgyűjtemény.
