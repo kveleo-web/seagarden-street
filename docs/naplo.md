@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – „Áruház” neonból, és választási plakátok
+
+- **Szándék:** Virág: legyen fantasztikus „Áruház” neon, az Á a régi városi cégér kezdőbetűjére hajazzon; és legyenek 1990-es választási plakátok, „Huntázia 1990”, az átjáró falán.
+- **Cégér (`tools/setalo.py`):** a tömbbetűs ÁRUHÁZ helyett rózsaszín kézírás: szív alakú hurok, benne egyenes szár, lent hegyben futnak össze. A Seagarden maradt. A betűk ugyanúgy, egyenként alszanak ki, ahogy Bluem felnő.
+- **Plakátok:** bajszos „DR” zöld alapon, „HUNTÁZIA 1990” magas betűkkel, narancs fametszet (valaki széket emel), daueros jelölt kék alapon. Az átjáró pillérén, az ív alatt és a tér új hirdetőoszlopán vannak. Az utca végén, a redőnyön a zöldnek egy kifakult, letépett darabja maradt.
+- **Átjáró pillére:** kőlábazatot kapott, mert a lába kilátszott, amikor Bluem mögé ért.
+- **Libibest = Budapest:** a világ szabálya, kiírva nincs.
+- **Ellenőrizve a futó játékban:** négy ponton megnézve, este és nappal.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – A tér régi aszfaltja
 
 - **Szándék:** Virág: kiskorában a tér repedezett, toldozott aszfalt volt, a térkő később jött.

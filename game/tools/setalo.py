@@ -32,7 +32,7 @@ def tomb(T, s, x, y, w, h, sv, b, koz, c, dol=0):      # vastag nagybetű; dol: 
         if ch in 'ŐŰ': [T(x + q + 1 - j // 2 + (h // dol if dol else 0), y - 4 + j, 2, 1, c) for q in (2, ww - 3) for j in range(3)]
         x += ww + koz
     return x
-IR = {'S': (15, [(-1, 2), (3, 0), (9, 1), (12, 5), (9, 9), (4, 13), (4, 17), (8, 19), (12, 17), (12, 13), (7, 14), (7, 6), (11, 1), (15, 3)]),
+IR = {'h': (10, [(0, 3), (3, 10), (3.6, 13), (2.4, 13.8), (1.8, 10), (1.8, .2), (3.2, 6), (5.4, 8.8), (7, 7), (6.6, 1.6), (8, 0), (10, 3)]), 'S': (15, [(-1, 2), (3, 0), (9, 1), (12, 5), (9, 9), (4, 13), (4, 17), (8, 19), (12, 17), (12, 13), (7, 14), (7, 6), (11, 1), (15, 3)]),
  'e': (9, [(0, 3), (4, 4.6), (6, 7.4), (4, 9), (1.4, 6), (1.4, 2), (4, 0), (7, 1.4), (9, 3.4)]), 'a': (10, [(0, 3), (3, 8.4), (6.4, 8.4), (3, 9), (.8, 4.6), (2.2, .2), (5, 1.4), (6.8, 8.6), (6.8, 2), (8, 0), (10, 3)]),
  'g': (10, [(0, 3), (3, 8.4), (6.4, 8.4), (3, 9), (.8, 4.6), (2.2, .4), (5, 1.6), (6.8, 8.6), (6.8, -3), (4, -7), (1.6, -5), (5, -1), (10, 3)]), 'r': (9, [(0, 3), (1.5, 9.4), (2.5, 8.6), (5.5, 8.2), (5, 3), (5.5, .2), (7.5, .4), (9, 3)]),
  'd': (10, [(0, 3), (3, 8.4), (6.4, 8.6), (3, 9), (.8, 4.6), (2.4, .2), (5.6, 1.6), (7.4, 9), (8.2, 18), (7.2, 9), (7, 2), (8.2, 0), (10, 3)]), 'n': (12, [(0, 3), (1.6, 8), (2.8, 9), (3.4, 7), (3.2, 0), (4.4, 5), (7, 9), (8.6, 7), (8.4, 1.6), (9.6, 0), (12, 3)]),
@@ -198,7 +198,7 @@ for a, b in ((790, 866), (920, 996)):      # két nyílás, vastag kávával
     for i in range(a - 5, b + 5):
         u = (i + .5 - m); ho = lambda R2, y: y - .62 * math.sqrt(max(0, R2 * R2 - u * u)); y1 = ho(R + 5, 152) if abs(u) < R + 5 else F; e(i, y1, 1, F - y1, 'e8c878' if u < 0 else 'c8a050')
         if a <= i < b: y2 = round(ho(R, 154)); [EL.p.__setitem__((i, j), (0, 0, 0, 0)) for j in range(y2, F + 12)]
-e(X0 - 4, 190, 17, 8, 'b4b0b8'); e(871, 190, 44, 8, 'b4b0b8'); e(1001, 190, 15, 8, 'b4b0b8'); e(884, 150, 18, 24, 'e8dcc0'); [e(887, 154 + z * 4, 12 - z % 3 * 3, 1, '6a6a78') for z in range(4)]; e(1007, 60, 4, 138, 'a85a3c'); e(1007, 60, 1, 138, 'd08a64'); e(1006, 180, 6, 18, '7c8894')
+e(X0 - 4, 190, 17, 8, 'b4b0b8'); e(871, 190, 44, 8, 'b4b0b8'); e(1001, 190, 15, 8, 'b4b0b8'); e(1007, 60, 4, 138, 'a85a3c'); e(1007, 60, 1, 138, 'd08a64'); e(1006, 180, 6, 18, '7c8894')
 # --- bolti utca ---
 haz(1016, 88, 84, 'b8c8a0', '8ca080', 'f0ecd8', 3, tim=True); haz(1104, 112, 66, 'e8d49c', 'c0a870', 'fbf2d8', 4, teto='8a5a48', kemeny=(20,)); haz(1216, 98, 88, 'c89cb0', 'a07890', 'f4e6e4', 3, spal='4c7c64', kemeny=(70,)); haz(1314, 120, 74, 'f0dcc0', 'c8ac90', 'fffaf0', 4, tim=True); haz(1434, 92, 90, 'd87c5c', 'ac5a44', 'f4e0c8', 3, teto='7a4a40'); haz(1526, 104, 70, 'a8c0c4', '7c98a4', 'f0f0ea', 3, kemeny=(60,), tim=True)
 kirakat(1026, 44, '3c5c48', 'f0d080', mit=virag); kirakat(1116, 60, '6a4a3c', 'f0b860', mit=ora); kirakat(1226, 50, '8a4a5c', 'f4c884', mit=suti); kirakat(1330, 62, '3a4a6a', 'f0dca0', mit=foto); kirakat(1444, 46, '5a3a30', 'e8a858', mit=cipo); kirakat(1540, 52, '3c5a64', 'f0c878', mit=konyv)
@@ -253,6 +253,44 @@ e(OSZL[1] - 8, 168, 16, 22, 'e8dcc0'); [e(OSZL[1] - 6, 171 + z * 4, 12 - z % 2 *
 t(2290, 74, 20, F - 74, 'a09484')
 haz(2310, 96, 90, 'd0c4b0', 'a89c8c', 'e8e0d0', 3, teto='7a5448', feny=0); haz(2406, 214, 72, 'c0b49c', '9c907c', 'dcd4c0', 6, teto='84604e', feny=0, kemeny=(40, 150)); [t(x, 156, 40, 36, '6c6a70') or [t(x, 156 + j, 40, 1, '7c7a80') for j in range(0, 36, 3)] for x in (2322, 2424, 2500, 2560)]
 [kandelaber(x) for x in (1310, 1630, 2402)]
+# --- választási plakátok, 1990 (Virág, 2026-12-30): a kor formái, kitalált jelöltek; párt, jelszó, térkép nincs, csak Huntázia és az évszám ---
+def magas(T, s, x, y, h, c, b=3, koz=1):      # keskeny, magas betű: a sorai nyúlnak
+    M = {'H': '5575555', 'U': '5555557', 'N': '6555555', 'T': '7222222', 'Á': '2025755', 'Z': '7112447', 'I': '1111111', 'A': '2557555', 'L': '4444447', 'B': '6556556', 'E': '7446447', 'S': '7447117', '1': '2622227', '9': '7557117', '0': '7555557', 'D': '6555556', 'R': '6556655', 'O': '7555557'}
+    for ch in s:
+        m = M[ch]; w = 1 if ch == 'I' else 3
+        for j in range(h):
+            v = int(m[min(6, j * 7 // h)]); [T(x + i, y + j, 1, 1, c) for i in range(w) if v >> (w - 1 - i) & 1]
+        x += w + koz
+    return x
+hos = lambda s: sum((1 if q == 'I' else 3) + 1 for q in s) - 1
+def fejes(T, x, y, haj, bor, arny, ruha, ing, tipus):      # mellkép: 16 széles, 17 magas; lapos foltok
+    T(x + 1, y + 13, 14, 4, ruha); T(x + 3, y + 12, 10, 1, ruha); T(x + 6, y + 12, 4, 3, ing); T(x + 7, y + 15, 2, 2, ing); T(x + 6, y + 10, 4, 3, arny)
+    T(x + 5, y + 2, 7, 9, bor); T(x + 4, y + 5, 1, 3, bor); T(x + 5, y + 11, 6, 1, arny); T(x + 10, y + 4, 2, 6, arny)
+    T(x + 4, y + 1, 8, 2, haj); T(x + 5, y, 6, 1, haj); T(x + 11, y + 2, 1, 4, haj); T(x + 4, y + 2, 1, 3, haj)
+    T(x + 6, y + 5, 1, 1, haj); T(x + 9, y + 5, 1, 1, haj)
+    if tipus == 'bajusz': T(x + 5, y + 8, 6, 1, haj); T(x + 5, y + 9, 1, 1, haj); T(x + 10, y + 9, 1, 1, haj)
+    elif tipus == 'dauer': T(x + 3, y + 1, 2, 9, haj); T(x + 11, y + 2, 2, 8, haj); T(x + 4, y, 8, 2, haj); T(x + 2, y + 4, 1, 4, haj); T(x + 13, y + 4, 1, 4, haj); T(x + 7, y + 9, 2, 1, 'a84a50')
+    else: T(x + 5, y + 5, 3, 1, '2c2a34'); T(x + 9, y + 5, 2, 1, '2c2a34'); T(x + 7, y + 9, 2, 1, arny)
+def lap_(T, x, y, w, h, c, szel=None):
+    T(x + 1, y + 1, w, h, '6a6478'); T(x, y, w, h, c)
+    if szel: T(x, y, w, 1, szel); T(x, y + h - 1, w, 1, szel); T(x, y, 1, h, szel); T(x + w - 1, y, 1, h, szel)
+def zold(T, x, y): lap_(T, x, y, 21, 31, '3a7454', 'e8dcc0'); fejes(T, x + 3, y + 2, '2c2a34', 'd8d0c4', 'a09a94', '45424e', 'f0ece0', 'bajusz'); T(x + 1, y + 19, 19, 11, 'e8dcc0'); magas(T, 'DR', x + 3, y + 21, 7, '3a7454'); T(x + 10, y + 27, 1, 1, '3a7454'); [T(x + 12, y + 21 + z * 3, 7 - z, 1, '7a9a84') for z in range(3)]
+def krem(T, x, y): lap_(T, x, y, 21, 34, 'f0e6cc'); [magas(T, w, x + (21 - hos(w)) // 2, y + 3 + z * 10, 8, c) for z, (w, c) in enumerate((('HUN', '2c2a34'), ('TÁZIA', '2c2a34'), ('1990', 'c0483c')))]
+def narancs(T, x, y):      # fametszet: valaki egy széket visz a hátán
+    lap_(T, x, y, 21, 31, 'dc7c34'); K = '2c2430'
+    T(x + 9, y + 10, 4, 4, K); T(x + 10, y + 14, 2, 1, K); T(x + 7, y + 15, 8, 2, K); T(x + 8, y + 17, 6, 4, K); T(x + 5, y + 9, 2, 6, K); T(x + 6, y + 14, 2, 2, K); T(x + 15, y + 9, 2, 6, K); T(x + 14, y + 14, 2, 2, K)
+    T(x + 7, y + 21, 3, 3, K); T(x + 6, y + 23, 3, 3, K); T(x + 5, y + 25, 3, 1, K); T(x + 12, y + 21, 3, 3, K); T(x + 13, y + 23, 3, 3, K); T(x + 14, y + 25, 3, 1, K)
+    T(x + 4, y + 7, 14, 2, 'f0d8a0'); T(x + 4, y + 2, 2, 6, 'f0d8a0'); T(x + 16, y + 2, 2, 6, 'f0d8a0'); T(x + 6, y + 4, 10, 1, 'f0d8a0'); T(x + 8, y + 17, 1, 4, '8a4a34'); T(x + 2, y + 27, 17, 1, K)
+def kek(T, x, y): lap_(T, x, y, 21, 31, '88acc8'); fejes(T, x + 3, y + 3, '8a5a34', 'e0b498', 'b88870', 'a84a5c', 'f4ece0', 'dauer'); T(x, y + 20, 21, 11, 'f4ece0'); magas(T, '1990', x + 3, y + 22, 7, '3c5c84')
+def tep(T, x, y, q, c): [T(x + a, y + b, w, 1, c) for a, b, w in q]      # letépett csík: a papír rostja látszik
+# az átjáró pillérén, egymásra ragasztva
+e(868, 188, 50, 26, 'a8a4b0'); e(868, 188, 50, 2, 'c8c4cc'); e(868, 190, 5, 24, '8a8698'); e(913, 190, 5, 24, 'bcb8c4'); e(866, 211, 54, 4, '8a8698'); [e(x, y, 1, 10, '948fa0') for x, y in ((889, 190), (902, 201), (880, 201))]; e(873, 200, 40, 1, '948fa0')      # előreálló kőlábazat: aki mögé ér, annak a lába sem látszik
+zold(e, 870, 139); krem(e, 893, 137); tep(e, 870, 167, ((0, 0, 3), (0, 1, 5), (0, 2, 4), (0, 3, 7)), 'c8c4d0'); narancs(t, 843, 156)
+# hirdetőoszlop a lámpa alatt
+t(409, 142, 34, 3, '4c6e64'); t(413, 138, 26, 4, '5c8074'); t(419, 135, 14, 3, '4c6e64'); t(410, 145, 32, 59, 'b8ae9c'); t(410, 145, 4, 59, '948a80'); t(438, 145, 4, 59, 'ccc4b2'); t(408, 200, 36, 6, '6a6470'); t(408, 200, 36, 1, '8a8490')
+kek(t, 411, 147); narancs(t, 420, 169); tep(t, 412, 176, ((0, 0, 6), (0, 1, 7), (0, 2, 4)), 'd8d0c0'); [t(410, y, 2, 1, '7c746c') for y in range(150, 198, 9)]
+# az utca végén, a redőnyön ennyi maradt a zöldből
+t(2432, 160, 21, 24, '708078'); fejes(t, 2435, 162, '5c5a62', '9c968e', '86807c', '64626a', 'a8a49c', 'bajusz'); tep(t, 2432, 178, ((0, 0, 21), (0, 1, 21), (0, 2, 21), (0, 3, 21), (0, 4, 21), (0, 5, 21)), '6c6a70'); tep(t, 2432, 177, ((0, 0, 4), (9, 0, 5), (18, 0, 3)), 'a8a49c'); tep(t, 2446, 160, ((0, 0, 7), (2, 1, 5), (3, 2, 4), (5, 3, 2)), '6c6a70')
 A.im.save('art/setalo/utca.png', optimize=True); FE.im.save('art/setalo/feny.png', optimize=True); KO.im.crop((AX, 0, AV, 270)).save('art/setalo/kopas.png', optimize=True); EL.im.save('art/setalo/elol.png', optimize=True)
 # --- a cégér: betűnként [x, szélesség]; sorok: kialudt, égő, fényudvar ---
 SM = 72; B = Lap(AW, SM * 3); b = B.t; HOL = []; szk = '3c3440'
@@ -271,11 +309,9 @@ def fest(pts, px, tel, off, on, udv, n):
             if 0 < d < 49 and 0 <= a < AW: h = tuple(int(udv[i:i + 2], 16) for i in (0, 2, 4)); al = round(90 * (1 - d ** .5 / 7) ** 1.4); o = B.p[a, c + 2 * SM]; al > o[3] and B.p.__setitem__((a, c + 2 * SM), h + (al,))
 n = 0
 for pts, px in betuk(S1, 2.6, 0, 0, 0): fest(pts, px, {(math.floor(a + i), math.floor(c + j)) for a, c in pts for i in (0, 1) for j in (0, 1)}, ('6a6470', '9c969c'), ('e8b8a0', 'fffaf0'), 'ffd0b0', n); n += 1
-V = {'A': [[(0, 26), (3, 8), (9, 0), (17, 0), (22, 8), (24, 26)], [(2, 16), (23, 16)]], 'R': [[(0, 26), (0, 0), (17, 0), (22, 4), (22, 9), (17, 13), (2, 13)], [(13, 13), (23, 26)]], 'U': [[(0, 0), (0, 19), (6, 26), (17, 26), (23, 19), (23, 0)]], 'H': [[(0, 0), (0, 26)], [(23, 0), (23, 26)], [(0, 13), (23, 13)]], 'Z': [[(0, 0), (23, 0), (1, 26), (24, 26)]]}
-x = 330
-for ch in 'ÁRUHÁZ':
-    pts = [(x + a0 + (a1 - a0) * z / 60, 20 + b0 + (b1 - b0) * z / 60) for l in V['A' if ch == 'Á' else ch] for (a0, b0), (a1, b1) in zip(l, l[1:]) for z in range(61)] + ([(x + 11 + z * .12, 11 - z * .1) for z in range(60)] if ch == 'Á' else [])
-    for pts, px in betuk([pts], 4.6, 0, 0, 0):
-        D = {q: min((q[0] - a) ** 2 + (q[1] - c) ** 2 for a, c in pts) ** .5 for q in px}; fest(pts, px, {q for q, d in D.items() if d < .75 or 2.4 < d < 3.5}, ('4e4454', '8a7484'), ('8a2c6c', 'ff9cd4'), 'ff60b8', n)
-    n += 1; x += 44
+# Áruház: ugyanaz a kézírás, rózsaszínben. Az Á a régi városi cégér nagy kezdőbetűjére hajaz (Virág, 2026-12-30): szív alakú hurok, benne egyenes szár, lent hegyben futnak össze.
+AK = 2.75; AX0 = 324; AA = 48
+Ah = sima([(24, 58), (12, 42), (2, 25), (3, 12), (14, 4), (28, 3), (39, 9), (44, 22), (47, 36), (51, 44), (57, 45), (64, 38)]); Asz = [(26 - 2 * z / 80, 4 + 54 * z / 80) for z in range(81)]; Ak = sima([(25, 33), (34, 29), (44, 29)]); Ae = [(49 + z * .15, 9 - z * .17) for z in range(40)]
+S2 = [[(AX0 + a, b + 3) for a, b in Ah + Asz + Ak + Ae]] + irott('ruház', AX0 + 64, AA, AK)
+for pts, px in betuk(S2, 2.9, 0, 0, 0): fest(pts, px, {(math.floor(a + i), math.floor(c + j)) for a, c in pts for i in (0, 1) for j in (0, 1)}, ('4e4454', '8a7484'), ('e0508c', 'ffe4f2'), 'ff60b8', n); n += 1
 B.im.save('art/setalo/betuk.png', optimize=True); print('HOL', HOL, 'OSZL', OSZL)
