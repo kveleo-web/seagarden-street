@@ -20,8 +20,9 @@ def sejt(k):
     if re.match(r'[vswx]_', k): return 'Bluem, félmondat'
     return {'kv': 'Könyv', 'kj': 'Kijelző', 'sn': 'Felirat', 'nn_b': 'Bluem'}.get(k.split('_')[0], '')
 def olvas(f):
+    sok = 12 if f and '/duo3' in f else 999      # a duo3 többi sora nem szól a játékban, helyette a zsolti2
     if not f: return []
-    return [(m[1], m[2]) if (m := re.match(r'(\w{1,12}):\s*(.*)', s)) else ('', s) for s in open(f'tools/forras/{f}.txt').read().split('\n') if s.strip()]
+    return [(m[1], m[2]) if (m := re.match(r'(\w{1,12}):\s*(.*)', s)) else ('', s) for s in open(f'tools/forras/{f}.txt').read().split('\n') if s.strip()][:sok]
 volt, ki = set(), []
 for nev, mikor, scr in JEL:
     sorok = []

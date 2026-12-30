@@ -8,14 +8,14 @@ A többi asztal felől jön, tompán, evőeszközcsörgés közt. Egyszerre egy 
 **A szomszéd asztal, Bluem mellett: a főnökösködő harmincas nő és a vagánykodó apuka**
 Egyben felvett párbeszéd, rendezői utasítás nélkül (`game/tools/parbeszed.py`), hogy ne legyen színészes.
 - Nő: Hát húszmillió az önrész, a többi meg... hitel. Harminc év. Na és.
-- Férfi: (evés közben) Mm. Nekünk meg az Apgarja, figyelj, tízes lett. Tízes. Hát, az apja lánya.
+- Férfi: (evés közben) Mm. Nekünk meg az Apgarja, figyelj, tízes lett. Tízes. Az apja lánya, hehe.
 - Nő: A húgomnak is van lakása, de hát... a szüleink haszonélvezetével. Az nem saját lakás, az... az gyerekszoba.
 - Férfi: Ja, ja. Na, Kati meg most, öö, három évig otthon lesz vele. Így beszéltük meg.
 - Nő: És Kati hogy van?
 - Férfi: Kati? (evés közben) Jól van, persze. Fáradt.
 - Nő: Én mondtam neki, hogy figyelj, vagy kertes ház, vagy...
 - Férfi: Vagy keressen mást.
-- Nő: Vagy keressen mást, igen.
+- Nő: Vagy végeztünk, igen.
 - Férfi: Én meg futok reggelente. Tízet. Babakocsival. Na jó, hát, ötöt.
 - Nő: (evés közben) Nekem meg ott kell állnom, érted, az építkezésen, mindennap, mert ha nem vagyok ott, nem csinálnak semmit. Semmit.
 - Férfi: Éjjel én nem kelek. Hát nekem másnap dolgozni kell.
@@ -81,11 +81,11 @@ Minden második beüléskor ezzel kezdik. Zsoltit mosolyogva marják.
 - Nő: A gyerekeknek azzal csinálom.
 - Férfi: Az olaszok is így csinálják. Csak ott más a tejszín.
 - Nő: A Zsolti meg hozza a kis dobozait. Öt napra megfőzve.
-- Férfi: Food prepping. Öt doboz cukkini.
+- Férfi: Meal prepping. Öt doboz cukkini.
 - Nő: Imádom. Olyan kis... rendes.
 - Férfi: Nagyon rendes. Bement a főnökhöz, hogy ő szívesen marad tovább. Ingyen.
 - Nő: Jaj. És mit mondtak neki?
-- Férfi: Megköszönték. Azóta minden szombaton bent van.
+- Férfi: Megköszönték. Azóta minden este bent van még egy órát.
 - Nő: De cuki.
 - Férfi: Mondtam is neki, hogy Zsolti, te vagy itt a legfontosabb ember.
 - Nő: És elhitte?
@@ -142,14 +142,14 @@ Rezzenéstelen arccal; senki nem nevet rajta.
 - Nő: Ja. Oké. Azt a sót ideadod?
 
 ### Angol játék (2026-12-27-től amerikai hangokkal, akcentus nélkül)
-- Nő: So it's twenty million down, and the rest is... mortgage. Thirty years. So what.
-- Férfi: (evés közben) Mm. Ours got a ten on the Apgar. A ten. I mean, that's her dad right there.
+- Nő: So it's twenty million down, and the rest is... mortgage. Thirty years.
+- Férfi: (evés közben) Mm. Ours got a ten on the Apgar. A ten. I mean, one look at me and you'd believe it.
 - Nő: My sister's got a place too, but, like... our parents have the right to live in it. That's not owning a home, that's... that's a bedroom.
 - Férfi: Yeah, yeah. So Kati's, uh, staying home with her for three years. That's what we agreed on.
 - Nő: And how's Kati?
 - Férfi: Kati? (evés közben) Good, yeah. Tired.
 - Nő: I told him, look, it's either a house with a yard, or...
-- Férfi: Or find somebody else.
+- Férfi: Or look for somebody else.
 - Nő: Or find somebody else, yeah.
 - Férfi: I run in the mornings, though. Ten K. With the stroller. Okay, five.
 - Nő: I have to be at the site every single day, because if I'm not standing there, they do nothing. Nothing.
@@ -199,31 +199,31 @@ Rezzenéstelen arccal; senki nem nevet rajta.
 - Nő: Oh. Okay. Can you pass the salt?
 
 - Nő: So the gynecologist was, uh, fifty thousand. Twenty minutes.
-- Férfi: Kati goes private too. That's not where you save money.
+- Férfi: Kati goes private too. You shouldn't skimp on that.
 - Nő: At least mine looks at me when she's talking.
 - Férfi: (evés közben) Hey, is this, uh... is this supposed to be alfredo?
 - Nő: That's what the sign says. Chicken alfredo.
 - Férfi: There's no mayo in it, though.
 - Nő: Because it doesn't need mayo. It needs cream. And cream cheese.
-- Férfi: I finish it with mayo. One big spoon, right at the end. It gets so silky.
-- Nő: Silky? I do bouillon powder. And a little sugar.
+- Férfi: I finish it with mayo. One big spoon, right at the end. It gets so smooth.
+- Nő: Smooth? I put bouillon powder in it. And a little sugar.
 - Férfi: Sugar? Okay, but then you might as well do ketchup.
 - Nő: That's how I make it for the kids.
 - Férfi: That's how the Italians do it. They just have different cream.
 - Nő: And Zsolti with his little containers. Cooked for the whole week.
 - Férfi: Meal prep. Five boxes of zucchini.
-- Nő: I love him. He's just so... nice.
+- Nő: I like him. He's just so... nice.
 - Férfi: So nice. He went to the boss and said he's happy to stay late. For free.
 - Nő: Oh no. And what did they say?
-- Férfi: They said thank you. He's been in every Saturday since.
-- Nő: That's adorable.
+- Férfi: They said thank you. He's stayed an extra hour every day since.
+- Nő: That's cute.
 - Férfi: I told him, Zsolti, you're the most important person here.
 - Nő: And he bought it?
 - Férfi: He stood up straighter.
-- Nő: And the biscuits? For his birthday. His mommy made them.
-- Férfi: Just standing there with the tray. Thirty-eight years old.
-- Nő: I said, give your mom a kiss from me. He called her. Right there, in front of me.
-- Férfi: Bless him. The biscuits were good, though.
+- Nő: And the scones? For his birthday. His mommy made them.
+- Férfi: Just standing there with the plate. Thirty-eight years old.
+- Nő: I said, give your mom a kiss from me. He called Mom. Right there, in front of me.
+- Férfi: Bless him. The scones were good, though.
 - Nő: They were good. With a little mayo.
 
 ## Jóváhagyott nyomasztó jelenetek, sorrendben (Virág, 2026-12-27)
@@ -303,14 +303,14 @@ Mosolyogva marják, és közben kiderül, hogy ő az egyetlen rendes ember közt
 - Nő: A Zsolti meg hozza a kis dobozait. Öt napra megfőzve.
 - Férfi: Öt doboz cukkini. Föl is címkézi.
 - Nő: Imádom. Olyan kis... rendes.
-- Férfi: Nagyon rendes. Nekem is ő csinálja a hó végi táblázatot.
+- Férfi: Nagyon rendes. Nekem is ő csinálja a hó végi riportot.
 - Nő: Nekem is.
 - Férfi: Mondtam is neki, hogy Zsolti, te vagy itt a legfontosabb ember.
 - Nő: És elhitte?
-- Férfi: Kihúzta magát. Azóta szombaton is bejön.
+- Férfi: Kihúzta magát. Azóta minden este bent van még egy órát.
 - Nő: De cuki. A csoportból meg ki kellett tennünk, szegényt.
 - Férfi: Melyikből?
-- Nő: Az ebédesből. Mindenre rátette azt a kis szívecskét. Mindenre.
+- Nő: Az ebédesből. Mindent szívecskézett. Mindent.
 - Férfi: Észrevette?
 - Nő: Megkérdezte, hogy nem romlott-e el nála valami.
 - Férfi: Mit mondtál?
@@ -318,7 +318,7 @@ Mosolyogva marják, és közben kiderül, hogy ő az egyetlen rendes ember közt
 - Férfi: Drága.
 - Nő: Erre elkérte az én telefonomat is, hogy megnézi. Fél órát ült vele.
 - Férfi: És?
-- Nő: Hát, azóta gyorsabb.
+- Nő: Hát, azóta gyorsabb a telóm.
 - Férfi: A pogácsája mondjuk jó volt.
 - Nő: Jó volt. Az anyukája sütötte. Harmincnyolc éves.
 - Férfi: Az anyukája?
@@ -327,15 +327,15 @@ Mosolyogva marják, és közben kiderül, hogy ő az egyetlen rendes ember közt
 Angolul:
 - Nő: And Zsolti with his little containers. Cooked for the whole week.
 - Férfi: Five boxes of zucchini. He puts labels on them.
-- Nő: I love him. He's just so... nice.
-- Férfi: So nice. He does my month-end spreadsheet too.
+- Nő: I like him. He's just so... nice.
+- Férfi: So nice. He does my month-end reports too.
 - Nő: Mine too.
 - Férfi: I told him, Zsolti, you're the most important person here.
 - Nő: And he bought it?
-- Férfi: He stood up straighter. He's been coming in Saturdays ever since.
-- Nő: That's adorable. We had to take him out of the group, though, poor thing.
+- Férfi: He stood up straighter. He's stayed an extra hour every day since.
+- Nő: That's cute. We had to take him out of the group, though, poor thing.
 - Férfi: Which one?
-- Nő: The lunch one. He kept putting that little heart on everything. Everything.
+- Nő: The lunch one. He kept putting heart emojis on everything. Everything.
 - Férfi: Did he notice?
 - Nő: He asked if maybe something was broken on his end.
 - Férfi: What did you say?
@@ -343,8 +343,8 @@ Angolul:
 - Férfi: Bless him.
 - Nő: So then he asked for my phone, so he could take a look. Sat there with it for half an hour.
 - Férfi: And?
-- Nő: Well, it's faster now.
-- Férfi: His biscuits were good, though.
+- Nő: Well, the phone is faster now.
+- Férfi: His scones were good, though.
 - Nő: They were good. His mom made them. Thirty-eight years old.
 - Férfi: His mom?
 - Nő: Zsolti.
@@ -540,3 +540,5 @@ Angolul (`lepcso_en.txt`):
 ## Hangjáték a rádióban (`tools/forras/radio/harmadik*.txt`)
 
 A néni mondatai később mind visszajönnek: „Ez már az övé”, „Nagyon jó kérdés. Felírom.”, „Az a lakás a miénk is”, „Hagyja csak nyitva”, „És egyébként?”, „Magától is rájött”.
+
+**Változás (Virág javításai a párbeszédlapon, 2026-12-30):** a fenti sorok már az új szöveget mutatják; a hangfelvétel még a régi. Az új fölvételnél a „Vagy keressen mást.” visszakerül a férfihoz mindkét nyelven, mert a nő válasza már „Vagy végeztünk, igen.” (`iroda_hang.py`: a `d.pop(7)` törlendő). A duo3 13. sorától a zsolti2 szól a játékban, ezért a javítások oda is átkerültek.

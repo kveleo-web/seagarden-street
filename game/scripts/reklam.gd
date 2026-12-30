@@ -106,7 +106,8 @@ static func szeles(ci: CanvasItem, ido: float) -> void:
 			Snitt.logo(ci, 395, 37, Color("18264a"), Color("f8c468"))
 		_kep(ci, _b("grat_l"), 12 - 220.0 * (1.0 - _be(t, 0.2)), 8)
 		_kep(ci, _b("nev_l"), 212, 18 + 40.0 * (1.0 - _be(t, 0.4)))
-		Iras.rajzol(ci, "%d %s" % [int(clampf((t - 0.9) / 1.4, 0.0, 1.0) * 31.0), Beall.t("kj_gol").get_slice(" ", 0)], Vector2(219, 7), Color("a8b8d8"))
+		var gol := Beall.t("kj_gol").split(" ", true, 1)      # előbb a szám, aztán hogy ki állja
+		Iras.rajzol(ci, "%d %s" % [int(clampf((t - 0.9) / 1.4, 0.0, 1.0) * 31.0), gol[0].trim_suffix(",")] if t < 3.3 else gol[1], Vector2(219, 7), Color("a8b8d8"))
 		var u := (t - 1.6) / 2.2
 		if u > 0.0 and u < 1.0:      # a labda végigpattog a kijelzőn
 			_labda(ci, Vector2(lerpf(-6.0, 460.0, u), 45.0 - absf(sin(u * PI * 3.0)) * 38.0), t * 14.0)

@@ -6,10 +6,11 @@ extends Node2D
 const MINTA := preload("res://art/tapeta/minta.png")
 const KEPEK := {"agy": preload("res://art/tapeta/agy.png"), "ludak": preload("res://art/tapeta/ludak.png"), "torpe": preload("res://art/tapeta/torpe.png"),
 	"varkocs": preload("res://art/tapeta/varkocs.png"), "macska": preload("res://art/tapeta/macska.png"), "sun": preload("res://art/tapeta/sun.png")}
+const SZELES := 360.0
 const KOCKA := {"agy": 60, "ludak": 16, "torpe": 30, "varkocs": 12, "macska": 22, "sun": 22}
 # alak, képkocka, hely a mintán: így vannak rányomtatva
-const NYOMAT := [["varkocs", 0, 21, 46], ["agy", 0, 76, 16], ["ludak", 0, 60, 74], ["ludak", 1, 76, 68], ["ludak", 2, 92, 72], ["macska", 0, 190, 216], ["sun", 0, 92, 227],
-	["torpe", 0, 134, 230], ["torpe", 2, 156, 229], ["torpe", 1, 178, 230]]
+const NYOMAT := [["varkocs", 0, 21, 46], ["agy", 0, 118, 12], ["ludak", 0, 60, 60], ["ludak", 1, 74, 54], ["ludak", 2, 88, 48], ["ludak", 1, 74, 66], ["ludak", 0, 88, 72], ["macska", 0, 262, 224], ["sun", 0, 92, 227],
+	["torpe", 0, 136, 228], ["torpe", 2, 156, 230], ["torpe", 1, 176, 229], ["torpe", 3, 196, 231]]
 var kik := KEPEK.keys()      # melyik alakok mozdulnak meg; jelenetenként más lehet
 var _nyit := 0.0
 var _cel := 0.0
@@ -45,11 +46,11 @@ func _ready() -> void:
 	add_child(_lap)
 	visible = false
 
-func nyilj(hely: Vector2, balra := false) -> void:
+func nyilj(hely: Vector2, masik := false) -> void:
 	_cel = 1.0
 	_t = 0.0
 	_x0 = _kamx()
-	_elo = 0 if balra else 1
+	_elo = 1 if masik else 0
 	_anyag.set_shader_parameter("kozep", hely)
 	Beall.hang("nesz_papir", -15.0, 0.7)
 	Beall.hang("csillam", -20.0, 0.8)
@@ -82,14 +83,14 @@ func _tegy(k: String, kocka: int, x: float, y: float) -> void:
 
 func _rajz() -> void:
 	var tol := roundf((_kamx() - _x0) * 0.3)      # a tapéta messzebb van, lassabban csúszik el
-	var elso := floori(tol / 240.0)
+	var elso := floori(tol / SZELES)
 	for i in range(elso, elso + 3):
-		_vaszon.draw_texture(MINTA, Vector2(i * 240.0 - tol, 0))
+		_vaszon.draw_texture(MINTA, Vector2(i * SZELES - tol, 0))
 	for i in range(elso - 1, elso + 3):
 		if i != _elo:
 			for q in NYOMAT:
-				_tegy(q[0], q[1], i * 240.0 - tol + q[2], q[3])
-	var x := _elo * 240.0 - tol
+				_tegy(q[0], q[1], i * SZELES - tol + q[2], q[3])
+	var x := _elo * SZELES - tol
 	for n in NYOMAT.size():
 		var q: Array = NYOMAT[n]
 		if q[0] in kik:
@@ -100,7 +101,7 @@ func _rajz() -> void:
 		var u := fposmod(_t * 0.22 + i / 6.0, 1.0)
 		if _t * 0.22 + i / 6.0 >= 1.0:
 			var s := roundf(3.0 + u * 5.0)
-			var p := Vector2(x + 191.0 + sin(u * 5.0 + i) * 4.0 + u * 44.0, 128.0 - u * 40.0).round()
+			var p := Vector2(x + 335.0 + sin(u * 5.0 + i) * 4.0 + u * 44.0, 128.0 - u * 40.0).round()
 			_vaszon.draw_rect(Rect2(p - Vector2(s / 2.0, s / 2.0 - 1.0).floor(), Vector2(s, s - 2.0)), Color("f4f0e2"))
 			_vaszon.draw_rect(Rect2(p - Vector2(s / 2.0 - 1.0, s / 2.0).floor(), Vector2(s - 2.0, s)), Color("f4f0e2"))
 

@@ -2,6 +2,15 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – Sűrűbb mesetapéta, Virág szövegjavításai
+
+- **Szándék (Virág):** a tapéta „ennél legyen komplexebb”; és 24 átírt sor a párbeszédlapról.
+- **Tapéta:** a minta 240 helyett 360 képpont széles. Új lakói: vár és lovas, felhőház létrával, malom, odvas tölgy bagollyal, tó hattyúval és csónakkal, hálóinges medve, egymás hátán álló állatok, tökhintó, két gyerek, juhok, gombaházak, kút. Az elöl látszó példány él.
+- **Szövegek:** bekerültek az ebédlő kijelzőjére, palatáblájára, Terrence üzenetébe és a hallott beszélgetések szövegébe. Négy angol mondatot a jelentését megtartva simítottunk, mert szó szerint nem angolos. A duo3 vége nem szól a játékban, ezért a javításai a zsolti2-be is átkerültek, a párbeszédlapról pedig lekerültek a nem hallható sorok.
+- **Még a régi szól:** a hallott beszélgetések hangja; új fölvétel kell hozzájuk.
+- **Futó játékban ellenőrizve:** képek a tapétáról és a kijelzőről, érintetlenül végigér, betöltés 135/0, egyforma képpontok.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – Mesetapéta: amikor beindul a képzelete
 
 - **Szándék (Virág):** a gyerekszobájának német mesetapétája „mehetne teljes képernyős akárhova, pixelesen szépen átdolgozva, szimbolizálva a fantáziám triggerelődését”; a helye még nyitott.
