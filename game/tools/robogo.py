@@ -154,13 +154,11 @@ t(BX + 118, 158, 2, 38, 'b08658'); t(BX + 115, 190, 8, 8, 'd0a850'); t(BX + 115,
 [t(862 + k, 187 + k * .3 + math.sin(k), 1, 11 - k * .3 - math.sin(k), '6a7a44') for k in range(18)]; t(HV, 196, 210, 2, '8c7c7a')
 # --- járda, fű, út ---
 t(0, 198, W, 18, 'c8b08e')
-arny = lambda i, j: i < 236 - (j - 198) * .9 + 5 * math.sin(j / 3) or (384 - (j - 198) * .9 < i < 474 - (j - 198) * .9) or (734 - (j - 198) * .9 < i < 790 - (j - 198) * .9)
-sik(0, 198, W, 18, '8e7c80', lambda i, j: arny(i, j) or j < 203 + (i // 8 % 3)); t(0, 198, W, 1, '6e6068')
-for x in range(-6, W, 26): t(x + r.randrange(3), 199, 1, 17, '7e6e72')
-t(0, 215, W, 2, '6e6068'); t(0, 217, W, 7, '8c9a4c'); sik(0, 217, W, 7, '4c5e44', arny); [t(r.randrange(W), 217 + r.randrange(6), 4, 1, r.choice(['8a9650', '54663c', 'a8a858'])) for _ in range(70)]
-t(0, 224, W, 46, '8c7e7c'); sik(0, 224, W, 46, '625c6c', lambda i, j: arny(i, j) and j < 246 + 5 * math.sin(i / 19) + 3 * math.sin(i / 7)); t(0, 224, W, 1, '4e4854')
+t(0, 198, W, 1, '6e6068')      # az árnyékot a végén a vetulet.py számolja
+for x in range(-6, W, 26): t(x, 199, 1, 17, '7e6e72')
+t(0, 215, W, 2, '6e6068'); t(0, 217, W, 7, '8c9a4c'); [t(r.randrange(W), 217 + r.randrange(6), 4, 1, r.choice(['8a9650', '54663c', 'a8a858'])) for _ in range(70)]
+t(0, 224, W, 46, '8c7e7c'); t(0, 224, W, 1, '4e4854')
 for _ in range(0): L.folt(r.randrange(-20, W), r.randrange(227, 266), r.randrange(24, 80), r.randrange(2, 5), r.choice(['68646e', '86807e', '746e76']), 6)
-for x in (120, 700): L.folt(x, 240, 70, 14, '5c5862', 5)      # régi folt az aszfalton
 # a kátyú: tört perem, sár, égszínű víz
 def katyu(cx, cy):
     for rx, ry, c in ((25, 9, '4c4852'), (22, 7, '5e4a40'), (18, 5, '3e3a48'), (16, 4, '82b0ce')): 
@@ -169,9 +167,8 @@ def katyu(cx, cy):
 katyu(538, 243)
 for x in range(72, 158, 14): t(x, 176, 2, 24, 'c8c4bc'); t(x + 1, 176, 1, 24, '8c8890')      # csőkorlát a patak fölött
 t(70, 175, 90, 2, 'e0dcd0'); t(70, 177, 90, 1, '8c8890'); t(70, 186, 90, 1, 'c8c4bc'); t(66, 197, 98, 4, 'a49c94'); t(66, 197, 98, 1, 'ccc4b4')
-L.im.convert('RGB').save('art/robogo/utca.png')
 import numpy as np
-a, b = np.array(HATTER.convert('RGB')), np.array(L.im.convert('RGB')); m = np.where((a == b).all(2), 0, 255).astype('uint8'); m[182:] = 255; Image.fromarray(m).save('tools/forras/utca_maszk.png')
+a, b = np.array(HATTER.convert('RGB')), np.array(L.im.convert('RGB')); UTCA = L.im; m = np.where((a == b).all(2), 0, 255).astype('uint8'); m[182:] = 255; Image.fromarray(m).save('tools/forras/utca_maszk.png')
 # --- a kerítés, külön réteg; a kapu külön ---
 K = Lap(W, 270); t = K.t
 def kerites(a, b):
@@ -188,6 +185,12 @@ for x in (220, 316, 366, 464): termesko(x, 157, 9, 42, lambda i, j, x=x: i > x +
 t(377, 172, 10, 7, 'f0ece0'); t(377, 178, 10, 1, 'a8a4a4'); t(379, 174, 6, 1, '7a7480'); t(379, 176, 4, 1, '7a7480')      # levélszekrény, olvashatatlan névvel
 K.im.save('art/robogo/kerites.png')
 G = Lap(42, 40); kovacs(lambda x, y, w, h, c: G.t(x, y - 159, w, h, c), 0, 41, 4); G.t(20, 1, 2, 37, 'c8c4bc'); G.t(23, 20, 4, 2, '3a3a44'); G.im.save('art/robogo/kapu.png')
+import sys; sys.path.insert(0, 'tools'); import vetulet      # az árnyék: a ház, a fák, a kerítés és a kapu valódi körvonala elfektetve
+sz = (a != b).any(2) | (np.array(K.im)[..., 3] > 0); sz[159:199, 326:368] |= np.array(G.im)[..., 3] > 0
+e = np.array(UTCA)      # este nincs nap: a házon sem és a földön sem (haza.gd, hazaut.py)
+for q, z in (('a69588', 'dcc8a2'), ('94857c', 'cdb994'), ('aaa09c', 'dcd4c4'), ('aca29e', 'e4dccc')): s_ = (e[:198, :, :3] == vetulet.H(q)).all(2); e[:198][s_, :3] = vetulet.H(z)
+Image.fromarray(e).convert('RGB').save('art/robogo/utca_este.png')
+vetulet.vet(UTCA, vetulet.maszk(sz, 270)).convert('RGB').save('art/robogo/utca.png')
 # --- a robogó, 62×46, jobbra néz; 0: a fiúé, 1: a haveré ---
 def robogo(c):
     q = Lap(62, 46); t, ell = q.t, q.ell; a, b, e, f = c; V = '1c1a26'

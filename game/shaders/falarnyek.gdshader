@@ -11,7 +11,7 @@ global uniform float demon_ero;      // a hangulat beállítása (beall.gd)
 uniform vec2 fej = vec2(48.0, 6.0);          // a fejtető a textúrán, képpontban
 uniform vec2 kez = vec2(-99.0, 0.0);         // a kéz ugyanott
 uniform float meret = 1.0;                   // a figura mérete: 1 = 64 képpontos cella
-uniform float racs = 2.0;                    // ekkora egy képpontja a jelenetben
+uniform float racs = 1.0;                    // ekkora egy képpontja a jelenetben: ugyanakkora, mint a figuráé (Virág, 2026-12-30)
 varying vec2 hol;
 varying flat vec2 nagy;
 const float FENT = 28.0;                     // ennyi hely kell a szarvnak a cella fölött

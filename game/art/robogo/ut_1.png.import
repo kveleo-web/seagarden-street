@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cir2sd0smvkju"
-path="res://.godot/imported/ut.png-734a3ff077ae577a04a16f9cc68fa817.ctex"
+uid="uid://b0a571d5pwwfx"
+path="res://.godot/imported/ut_1.png-885cca0998bf8817721dc4db55ff033f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/robogo/ut.png"
-dest_files=["res://.godot/imported/ut.png-734a3ff077ae577a04a16f9cc68fa817.ctex"]
+source_file="res://art/robogo/ut_1.png"
+dest_files=["res://.godot/imported/ut_1.png-885cca0998bf8817721dc4db55ff033f.ctex"]
 
 [params]
 

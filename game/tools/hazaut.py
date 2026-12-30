@@ -190,7 +190,7 @@ for x, w in ((2660, 26), (2704, 30), (2726, 24)):      # szalmabálák
 x = 930
 while x < HA - 420: lomb(x, 201, r.randrange(18, 30), r.randrange(8, 13), ('46643e', '5a7a4a', '8c9c50', 'a8a858'), 130); x += r.randrange(110, 260)
 # a ház utcája: az ég és a mögötte lévő dombok kiszedve
-u = np.array(Image.open('art/robogo/utca.png').convert('RGB')); volt = np.array(Image.open('tools/forras/utca_maszk.png')) == 0      # a maszkot a robogo.py adja: ég és domb
+u = np.array(Image.open('art/robogo/utca_este.png').convert('RGB')); volt = np.array(Image.open('tools/forras/utca_maszk.png')) == 0      # a maszkot a robogo.py adja: ég és domb
 k = Image.fromarray(np.dstack([u, np.where(volt, 0, 255).astype('uint8')])); L.im.paste((0, 0, 0, 0), (0, 0, 880, 270)); L.im.paste(k, (0, 0))
 for y in range(198, 270):      # a falu burkolata szabálytalan széllel fogy el
     q = 880 + 26 + 18 * math.sin(y / 5) + 9 * math.sin(y / 2.3) + (y - 224) * .5

@@ -414,6 +414,7 @@ func _fut() -> void:
 	if csak_homok:
 		await var_(0.5)
 		await Homokvar.nyit(self)
+	_feny_be().vet = [[Vector2(166, 92), 620.0, Color(1.0, 0.84, 0.6, 1.0)]]      # a nap a víz fölött: mindenkinek tőle elfelé, felénk esik az árnyéka
 	Beall.hatterhang("plaza", -26.0)
 	_radio = Beall.zene(self, "halas", -16.0, true)
 	_arny = falarnyek({"szin": Color(0.12, 0.04, 0.12), "ero": 0.62, "suru": 1.02, "demon": 0.0, "fogy": Vector2(260, 420)}, 0)

@@ -67,7 +67,7 @@ for k, (a, b2) in enumerate((('6a7c5c', '53644a'), ('8a4a3c', '6c3830'), ('5c789
     x = X + 7 + k * 50; t(x, 148, 43, 50, b2); t(x + 2, 150, 39, 48, a); t(x + 21, 150, 1, 48, b2); [t(x + 2, 160 + q * 11, 39, 1, b2) for q in range(4)]; t(x + 18, 173, 2, 4, 'c8c4b8')
 t(X + 62, 189, 16, 6, '9a5a44'); t(X + 111, 192, 24, 6, '4c6478')      # rozsda, lekopott festék
 # --- a park: lámpák, fák, telefonfülke, betonpingpong, kapu a füvön ---
-def lampa(x): t(x, 92, 4, 116, '6c7074'); t(x, 92, 1, 116, '9ca0a0'); t(x - 1, 196, 6, 12, '54585c'); t(x - 16, 90, 20, 2, '6c7074'); t(x - 22, 90, 14, 4, 'd8d8cc'); t(x - 22, 89, 14, 1, '54585c')
+sz_lampa = '''def lampa(x): t(x, 92, 4, 116, '6c7074'); t(x, 92, 1, 116, '9ca0a0'); t(x - 1, 196, 6, 12, '54585c'); t(x - 16, 90, 20, 2, '6c7074'); t(x - 22, 90, 14, 4, 'd8d8cc'); t(x - 22, 89, 14, 1, '54585c')'''
 # a park a garázssor mellett kezdődik (Virág, 2026-12-30: „park van mellettünk”); később önálló helyszín lehet, ezért itt minden a PARK-tól jobbra van
 PARK = 1764; ZARNY = ('3e5a40', '527048', '7a9450', '9caa58'); LOMBZ = ('46643e', '5a7a4a', '8c9c50', 'a8a858')
 def nagyfa(x, y, m, q):      # öreg parkfa: vastag törzs, széles korona
@@ -93,25 +93,17 @@ def v(i, j): return W + 99
 for j in range(198, 224):
     for i in range(868, W):
         if j < 217:
-            if i < v(i, j): c = '6e6068' if j in (198, 215, 216) else '8e7c80' if (i % 26 == 9 and j < 216) or j < 203 + (i // 8 % 3) else 'c8b08e'
+            if i < v(i, j): c = '6e6068' if j in (198, 215, 216) else '7e6e72' if i % 26 == 9 else 'c8b08e'
             elif 204 + 1.5 * math.sin(i / 23) < j < 215 + 1.5 * math.sin(i / 17): c = 'b49c74' if (i // 7 + j) % 9 else '9a8462'
             else: continue
             t(i, j, 1, 1, c)
-ar = lambda i, j: any(a - (j - 198) * .9 < i < b - (j - 198) * .9 for a, b in ((900, 1150), (1290, 1552), (1580, 1726), (1762, 1850), (1884, 1954), (2094, 2180), (2236, 2308), (2534, 2618)))
-sot = {H(a): H(b) for a, b in (('c8b08e', '8e7c80'), ('b49c74', '7c6e68'), ('9a8462', '6a5e5c'), ('7a8a4c', '54663c'), ('6a7a44', '4c5e44'), ('8a9650', '5a7048'), ('a8a858', '66764a'))}
 t(868, 224, W, 46, '8c7e7c'); t(868, 224, W, 1, '4e4854')
-for i in range(868, W):
-    for j in range(198, 270):
-        if ar(i, j + 3 * math.sin(i / 5)):
-            if j < 224: L.p[i, j] = sot.get(L.p[i, j], L.p[i, j])
-            elif j < 246 + 5 * math.sin(i / 19) + 3 * math.sin(i / 7): L.p[i, j] = H('625c6c')
 for _ in range(46): L.folt(r.randrange(880, W), r.randrange(250, 266), r.randrange(24, 80), r.randrange(2, 4), r.choice(['86807e', '827674']), 6)
-for x in (980, 1560, 2210): L.folt(x, 240, 70, 14, '6c6468', 5)
+for x in (980, 1560, 2210): None
 def katyu(cx, cy):
     for rx, ry, c in ((25, 9, '4c4852'), (22, 7, '5e4a40'), (18, 5, '3e3a48'), (16, 4, '82b0ce')):
         for j in range(-ry, ry + 1): w = rx * math.sqrt(max(0, 1 - (j / (ry + .5)) ** 2)) + r.uniform(-1.5, 1.5); t(cx - w, cy + j, 2 * w, 1, c)
     t(cx - 6, cy - 2, 12, 1, 'e6dcc0'); t(cx + 2, cy + 1, 7, 1, 'c4b8b0'); [t(cx + q, cy + s, 3, 2, '86807e') for q, s in ((-30, 3), (28, -4), (24, 7), (-22, -8))]
-for x in (1262, 1756, 2036, 2492): lampa(x)
 t(1966, 138, 32, 62, '4c5058'); t(1968, 146, 28, 52, '8ca4b0'); t(1968, 146, 9, 52, 'a8bcc4'); t(1981, 146, 2, 52, '4c5058'); t(1957, 137, 50, 10, 'd8a83e'); t(1957, 146, 50, 1, 'a87c2c'); t(1984, 156, 9, 15, '3a4450'); t(1986, 158, 5, 3, 'a8b0b0'); t(1984, 173, 9, 1, '3a4450')      # telefonfülke
 megallo(2060)
 # hinta: két láncos ülés, piros-kék csövek
@@ -128,7 +120,8 @@ for x in (1946, 2016, 2350, 2612): lomb(x, 192, 13, 6, ('46643e', '5a7a4a', '8c9
 L.im.paste((0, 0, 0, 0), (0, 0, 866, 270)); b = u.crop((0, 0, 866, 270)); L.im.paste(b, (0, 0)); 
 for i in range(502, 576):
     for j in range(230, 258): L.p[i, j] = H('8c7e7c')
-0; L.folt(500, 233, 74, 18, '6c6468', 5)      # a régi kátyú helyén folt van
+REGIF = 866      # eddig a ház utcája
+0; None      # a régi kátyú helyén folt van
 t(858, 184, 16, 14, '6a7a44'); lomb(868, 180, 14, 17, ('33482e', '476038', '667c42', '9aa050'), 160, (868, 197))      # bokor a bolt sarkánál
 # a varrat: a régi kép járdája és kertje fut tovább
 for y in range(198, 270):
@@ -228,11 +221,10 @@ def oszlop(x):      # betonoszlop lámpával
     t(x, 62, 5, 148, '9c948c'); t(x, 62, 2, 148, '787070'); [t(x + 1, y, 3, 5, '6c6464') for y in range(80, 190, 16)]; t(x - 6, 66, 17, 2, '6a625c'); [t(x + a, 63, 2, 3, 'd8d8d0') for a in (-6, 9)]; t(x + 2, 50, 2, 13, '7c7c80'); [t(x + 2 - k, 50 - k // 3, 1, 2, '7c7c80') for k in range(18)]; t(x - 26, 43, 11, 4, 'c8c8c0'); t(x - 26, 43, 11, 1, '6c6c70')
 OSZ = (1590, 1806, 2024, 2236, 2486)
 # járda, murvás, poros padka, út
-def arnyas(i, j): i2 = i + (j - 198) * .9; return any(a < i2 < b for a, b in ((1290, 1492), (1520, 1548), (1590, 1784), (1800, 2000), (2016, 2222), (2240, 2492), (2612, 2860)))
 for j in range(198, 270):
     for i in range(HV, VE):
-        s2 = arnyas(i, j + 3 * math.sin(i / 5)); k = 219 + 2 * math.sin(i / 31) + math.sin(i / 7); sz2 = min(1, (i - HV) / 40, (VE - i) / 40); m = 224 + sz2 * 6 + sz2 * 3 * math.sin(i / 43) + 2 * math.sin(i / 13)
-        if j < k: c = '6e6068' if j in (198, 215, 216) else '8e7c80' if s2 or i % 26 == 9 else 'c8b08e'
+        s2 = False; k = 219 + 2 * math.sin(i / 31) + math.sin(i / 7); sz2 = min(1, (i - HV) / 40, (VE - i) / 40); m = 224 + sz2 * 6 + sz2 * 3 * math.sin(i / 43) + 2 * math.sin(i / 13)
+        if j < k: c = '6e6068' if j in (198, 215, 216) else '7e6e72' if i % 26 == 9 else 'c8b08e'
         elif j < m and min(i - HV, VE - i) < 16 + 7 * math.sin(j * 1.3): c = '4c5e44' if s2 else '7a8a4c'
         elif j < m: c = '8c7a72' if s2 else 'd4bc94'
         else: c = '625c6c' if s2 and j < 248 + 5 * math.sin(i / 19) + 3 * math.sin(i / 7) else '8c7e7c'
@@ -240,12 +232,22 @@ for j in range(198, 270):
 for _ in range(420): x = r.randrange(HV, VE - 4); y = r.randrange(221, 229); t(x, y, r.randrange(1, 4), 1, r.choice(['a08c7c', '7c6c68', 'b8a484']))
 for _ in range(60): x = r.randrange(HV, VE - 9); t(x, r.randrange(219, 224), r.randrange(3, 9), 2, r.choice(['7a8a4c', '5a7048', '8a9650']))
 for _ in range(26): L.folt(r.randrange(HV, VE - 70), r.randrange(252, 266), r.randrange(24, 70), r.randrange(2, 4), r.choice(['86807e', '827674']), 6)
+import sys; sys.path.insert(0, 'tools'); import vetulet, numpy as np
+L.im = vetulet.fenybe(L.im, 0, 874); SZ = np.array(L.im)[..., 3] > 0; SZ[:, :0] = False; AM = vetulet.maszk(SZ, 270)      # az oszlopok és lámpák nélkül: azoknak a saját talpuktól indul az árnyéka
+LA = (1262, 1756 + N, 2036 + N, 2492 + N)
+for x in LA: vetulet.rud(AM, x, 4, 208, 116)
+for x in OSZ: vetulet.rud(AM, x, 5, 210, 148)
+FENYES = L.im.copy(); SOTET = vetulet.vet(L.im, np.ones_like(AM)); L.im = vetulet.vet(L.im, AM); L.p = L.im.load(); EDDIG = np.array(L.im)
+exec(sz_lampa)
+for x in LA: lampa(x)
 for x in OSZ: oszlop(x); t(x - 3, 209, 12, 2, '5e5460')
 for a, b in zip((1262,) + OSZ, OSZ + (2790,)):      # vezetékek
     for q, d in ((0, 0), (5, 1)): [t(x, (64 if a != 1262 else 78 - 14 * (x - a) / (b - a)) + q + 26 * ((x - a) / (b - a)) * (1 - (x - a) / (b - a)) * 1.4, 1, 1, '5a4a48') for x in range(max(a, HV) + 6 * (a != 1262), b) if L.p[x, 40][3] == 0 or x % 1 == 0]
 t(1480, 186, 7, 18, 'b83c34'); t(1481, 183, 5, 3, 'd85c4c'); t(1478, 191, 11, 4, 'd85c4c'); t(1480, 186, 2, 18, '842c2c'); t(1478, 204, 11, 1, '5e5460')      # tűzcsap
 katyu(1660, 243)
-L.im.save('art/robogo/ut.png', optimize=True)
+u = np.array(L.im); m = (u == EDDIG).all(2, keepdims=True); K2 = u.shape[1] // 2      # két fél: van böngésző, amelyik 4096 képpontnál szélesebb képet nem bír
+fold = np.concatenate([np.where(m, np.array(q), u)[198:] for q in (FENYES, SOTET)])      # a föld napfényben és árnyékban: ebből rakja össze a shaders/vetulet.gdshader a hullámzó szélűt
+for k in (0, 1): Image.fromarray(u[:, k * K2:(k + 1) * K2].copy()).save(f'art/robogo/ut_{k}.png', optimize=True); Image.fromarray(fold[:, k * K2:(k + 1) * K2].copy()).save(f'art/robogo/ut_fold_{k}.png', optimize=True)
 
 # --- Argosz: skótjuhász, 52x36, jobbra néz. 0-7 üget, 8-9 áll, 10-11 szimatol, 12 ül, 13-18 vágtázik ---
 NYE = '46302a'; BUN, SOT, VIL, FEH, FAR, OR = 'b4682e', '84451f', 'd68e48', 'f4ead8', 'cbb9b0', '2a1c20'

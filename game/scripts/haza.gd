@@ -15,7 +15,7 @@ signal _itthon
 
 func _ready() -> void:
 	super._ready()
-	var h := hatter(load("res://art/robogo/utca.png"))
+	var h := hatter(load("res://art/robogo/utca_este.png"))
 	h.modulate = EST
 	h.z_index = -10
 	var u := Sprite2D.new()

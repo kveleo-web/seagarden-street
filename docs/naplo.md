@@ -2,6 +2,15 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – Szabályos árnyékok
+
+- **Szándék (Virág):** „az árnyékok legyenek matematikailag szabályosak az egész játékban, ne esetlegesek”, „álomszerűvé váláskor hullámosodhatnak”, „ez a vetületező ma az egész játékon menjen át”.
+- **Megvalósítva:** `tools/vetulet.py`: a házak, fák, kerítések, oszlopok körvonala elfektetve, ugyanazzal a dőléssel, amit a házfalak árnyékhatára is követ. Kész a kutyaséta teljes utcája. A figurák árnyéka ott a naptól esik (eddig lámpapontokból számolt, ezért házanként másfelé dőlt). A halasbódénál a nap a képen van: az asztalok, a bódé és az emberek árnyéka tőle elfelé, legyezőben esik (`tools/halas_arny.py`); a két senkihez nem tartozó folt kikerült. A családi ház esti utcáján (hazaút, séta haza) nincs többé napárnyék (`utca_este.png`). A szörnyárnyék képpontja kétszer akkora volt, mint a figuráé, most egyforma.
+- **Hullámzás:** a kutyaséta második felében, ahogy Bluem egyre inkább figyelve érzi magát, az utca árnyékainak széle lassan hullámozni kezd.
+- **Nem változott:** ahol a lámpák vetnek árnyékot (konyha, óvoda, bolt, iroda), ott ez eddig is a lámpából számolt; a homokvárnál is; a sétálóutca este és borult időben játszódik.
+- **Futó játékban ellenőrizve:** képek az érintett jelenetekről, betöltés 133/0, rácsmérés tiszta.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – A kutyaséta a hosszú, egyenes utcában
 
 - **Szándék (Virág, „Mehet a kutyaséta”):** „robogós köcsög vhol itt lakott, néha itt mentem el tehát a kutyával”, „a betonépületek, társasházak egyikében”. A játék ezt nem mondja ki.

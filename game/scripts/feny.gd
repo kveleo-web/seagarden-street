@@ -8,6 +8,8 @@ const FLIP := Transform2D(Vector2(-1, 0), Vector2(0, 1), Vector2.ZERO)
 const METSZET := ["lakas", "lepcsohaz", "panel", "lift", "kor_lift", "kor_lakas", "haz", "hazateres", "kantin", "puszta"]
 var lista: Array = []
 var kulon: Array = []      # csak udvar, árnyék nélkül: [hely, sugár, szín]
+var nap := Vector3.ZERO      # a nap: merre dől és mennyire lapos az árnyék fejenként egy képpontnyi magasságra, és mennyire erős; ha van, a lámpák nem vetnek árnyékot
+var vet: Array = []      # csak árnyékot vet, udvara és élfénye nincs
 var _t := 0.0
 static var _pont: ImageTexture
 
@@ -55,7 +57,13 @@ class Vetett:
 		var mag := float(f.get_meta("mag", 40.0))
 		var talp := f.global_position
 		var r := Rect2(f.offset - tex.get_size() / 2.0, tex.get_size())
-		for l in feny.lista:
+		if feny.nap.z > 0.0:
+			var n := Transform2D(Vector2(1, 0), Vector2(-feny.nap.x, -feny.nap.y), Vector2.ZERO)
+			draw_set_transform_matrix(n * FLIP if f.flip_h else n)
+			draw_texture_rect(tex, r, false, Color(1, 1, 1, feny.nap.z))
+			draw_set_transform_matrix(Transform2D.IDENTITY)
+			return
+		for l in feny.lista + feny.vet:
 			var c: Color = l[2]
 			var d: Vector2 = talp - l[0]
 			var tav := d.length()
