@@ -316,7 +316,7 @@ func _kiiras(n: Node2D, p: Vector2) -> void:
 	Iras.rajzol(n, "3. Stock, ab 11 Uhr", p + Vector2(28, 64), TINTA)
 	Iras.rajzol(n, "Das Buffet ist ausschließlich für die", p + Vector2(28, 100), TINTA)
 	Iras.rajzol(n, "Kolleginnen und Kollegen am Standort Berlin.", p + Vector2(28, 116), TINTA)
-	Iras.rajzol(n, "Wir bitten um Ihr Verständnis.", p + Vector2(28, 150), TINTA)
+	Iras.rajzol(n, "Wir bitten um euer Verständnis.", p + Vector2(28, 150), TINTA)
 	n.draw_rect(Rect2(p + Vector2(28, 138), Vector2(260, 1)), Color("c4ccd8"))
 
 func _kviz(n: Node2D, p: Vector2) -> void:
@@ -333,7 +333,7 @@ func _kviz(n: Node2D, p: Vector2) -> void:
 		var q := p + Vector2(34, 122 + i * 15)
 		n.draw_rect(Rect2(q, Vector2(9, 9)), Color("7e8aa4"))
 		n.draw_rect(Rect2(q + Vector2(1, 1), Vector2(7, 7)), Color("ffffff"))
-		Iras.rajzol(n, ["Gut", "Das ist mir egal", "Nicht so gut"][i], q + Vector2(16, 0), TINTA)
+		Iras.rajzol(n, ["Gut", "Das ist mir egal", "Das würde mich sehr stören"][i], q + Vector2(16, 0), TINTA)
 	n.draw_rect(Rect2(p + Vector2(206, 164), Vector2(92, 18)), Color("e08a2a"))
 	Iras.rajzol(n, "Abstimmen", p + Vector2(224, 168), Color("ffffff"))
 

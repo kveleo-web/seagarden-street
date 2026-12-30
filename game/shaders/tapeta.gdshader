@@ -2,6 +2,8 @@ shader_type canvas_item;
 // A mesetapéta a világ mögül bukkan elő: a kép a „kozep” körül nyílik föl, tépett szélű papírként (scripts/mesetapeta.gd). Képpontra pontos, nem mos össze semmit.
 uniform float nyit = 0.0;
 uniform vec2 kozep = vec2(240.0, 150.0);
+uniform float halvany = 0.0;      // mennyire húzódik háttérbe a minta, ha valaki áll előtte
+uniform vec3 alak[4];               // xy: ki áll előtte, z: milyen széles; 0: senki
 
 float veletlen(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
@@ -23,6 +25,16 @@ void fragment() {
 		COLOR = vec4(0.957, 0.925, 0.847, 1.0);
 	} else {
 		vec3 c = texture(TEXTURE, UV).rgb;
-		COLOR = vec4(mix(c, c * c, 0.62) * 0.96, 1.0);      // mélyebb színek, mert a jelenet fénye fölötte világosít
+		c = mix(c, c * c, 0.62) * 0.96;      // mélyebb színek, mert a jelenet fénye fölötte világosít
+		float k = 0.12;
+		for (int i = 0; i < 4; i++) {      // aki előtte áll, a körül a minta halvány, kifakult papír
+			if (alak[i].z > 0.0) {
+				float e = length((p - alak[i].xy) / vec2(alak[i].z, 62.0));
+				k = max(k, mix(0.12, 0.76, 1.0 - smoothstep(0.5, 1.6, e)));
+			}
+		}
+		k *= halvany;
+		c = mix(c, vec3(dot(c, vec3(0.3, 0.59, 0.11))), k * 0.45);
+		COLOR = vec4(mix(c, vec3(0.70, 0.735, 0.655), k), 1.0);
 	}
 }

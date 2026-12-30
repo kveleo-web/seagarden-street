@@ -2,6 +2,15 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – Berlini, vonatos és hazatérős szövegek; kerek fejtetők
+
+- **Szándék (Virág):** új szövegek a berlini jeleneteknek, a vonatos néniknek és anyu üzeneteinek; a családi fotókon senki ne legyen csúcsfejű.
+- **Megvalósítva:** a szövegek bent vannak. A berlini kollégák tegeznek, a képernyőn lévő német is. A kérdőív első magyar válasza „Nem.”, hogy illjen a „Zavarná…?” kérdéshez. A fotókon a haj kerek boltozatra ül (`kobak`).
+- **Még nem:** a vonatos nénik felvétele a régi szöveget mondja.
+- **Mesetapéta (Virág: „azért váljak el a mesetapétától”):** aki előtte áll (Bluem, a kutya, a fiú, a mosógépen ülő), a körül a minta kifakul. Új jelenetben az `elottuk` listába kell tenni az alakokat.
+- **Szövegkönyv lapja:** az átvezetett sorok eltűnnek az átírtak közül.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – Mesetapéta a poszterfiú szabályai szerint; családi fotók; könyvszövegek
 
 - **Szándék (Virág):** az arcok és az épületek kövessék a poszterfiú szabályait, az árnyék vetületes legyen, a növények olyanok, „mint az életben”. A felhőházban Holle anyó lakik, a lánnyal rázza a dunyhát, abból hull a hó. A törpék dudorásznak, állva föl-le ringanak. Hófehérke haja ébenfekete. A ludak lúdszerűek. A hósapka a hegy része, a csúcsok szögletesek. Ahol máshol bábuszerű vagy rajzos a kép, ott is eszerint javítunk.

@@ -419,7 +419,7 @@ Angolul:
 - Óvoda előtt, 1988: két anyuka a kapunál, a másik gyerek uzsonnájáról.
 - Táncóra: anyukák a padon, valaki más lányának a lábáról.
 
-## Vonat: a két néni (`vonat.txt`), KÉSZ
+## Vonat: a két néni (`vonat.txt`), KÉSZ (a felvétel még a régi szöveget mondja, 2026-12-30)
 - Idős néni: A Judit lánya is ezzel szokott hazajönni. Minden pénteken.
 - Zöld kabátos: Még mindig egyedül?
 - Idős néni: Még mindig. Egy táskával.
@@ -428,7 +428,7 @@ Angolul:
 - Zöld kabátos: Az én Krisztám harmincra már a másodikkal volt.
 - Idős néni: Kérdeztem is az anyját, hogy te Judit, nincs ezzel a lánnyal valami?
 - Zöld kabátos: És?
-- Idős néni: Azt mondta, boldog.
+- Idős néni: Azt mondta, nincs, boldog.
 - Zöld kabátos: Hát, mit mondjon szegény.
 - Idős néni: A múltkor föltette a bőröndömet. Még teát is hozott.
 - Zöld kabátos: Van ideje.
@@ -453,16 +453,16 @@ Angolul:
 - Idős néni: Still on her own. With one bag.
 - Zöld kabátos: Oh, poor thing. And she's not even ugly.
 - Idős néni: No, no, not ugly. It's just, well, thirty.
-- Zöld kabátos: My Kriszta was on her second by thirty.
-- Idős néni: I did ask her mother. I said, Judit, is there something the matter with that girl?
+- Zöld kabátos: My Kriszta was on her second pregnancy by thirty.
+- Idős néni: I did ask her mother. I said, Judit, is there something wrong with that girl?
 - Zöld kabátos: And?
-- Idős néni: She said she's happy.
+- Idős néni: She said no, she's doing fine.
 - Zöld kabátos: Well, what else can she say, poor woman.
 - Idős néni: Last time she put my suitcase up for me. Even brought me a tea.
 - Zöld kabátos: She's got the time.
 - Idős néni: I told her, you're such a sweetheart, what a waste.
 - Zöld kabátos: You said that to her?
-- Idős néni: Well, with love.
+- Idős néni: Well, I meant it nicely.
 - Zöld kabátos: And what did she say?
 - Idős néni: She said thank you.
 - Zöld kabátos: Bless her.

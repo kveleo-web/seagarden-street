@@ -12,6 +12,7 @@ const KOCKA := {"agy": 60, "dunyha": 44, "ludak": 34, "torpe": 46, "varkocs": 12
 const NYOMAT := [["varkocs", 0, 21, 49], ["agy", 0, 118, 12], ["dunyha", 0, 254, 6], ["ludak", 0, 112, 40], ["ludak", 1, 88, 33], ["ludak", 3, 64, 26], ["ludak", 2, 88, 51], ["ludak", 3, 62, 60], ["macska", 0, 254, 224], ["sun", 0, 92, 227],
 	["torpe", 1, 206, 230], ["torpe", 3, 189, 229], ["torpe", 0, 172, 231], ["torpe", 2, 155, 229], ["torpe", 1, 138, 230], ["torpe", 3, 121, 231], ["torpe", 0, 104, 229]]
 var kik := KEPEK.keys()      # melyik alakok mozdulnak meg; jelenetenként más lehet
+var elottuk: Array = []         # [alak, középpont eltolása, félszélesség]: akik a tapéta előtt állnak; körülöttük kifakul, hogy elváljanak tőle (Virág, 2026-12-30)
 var _nyit := 0.0
 var _cel := 0.0
 var _t := 0.0                # mióta van teljesen nyitva
@@ -83,6 +84,15 @@ func _process(dt: float) -> void:
 		_t += dt
 	global_position = Vector2(_kamx(), 0.0)
 	_anyag.set_shader_parameter("nyit", smoothstep(0.0, 1.0, _nyit) * 1.02)
+	var hol := PackedVector3Array()
+	for e in elottuk:
+		if is_instance_valid(e[0]) and e[0].is_visible_in_tree() and hol.size() < 4:
+			var p: Vector2 = e[0].get_global_transform_with_canvas().origin + e[1]
+			hol.append(Vector3(p.x, p.y, e[2]))
+	_anyag.set_shader_parameter("halvany", 0.0 if hol.is_empty() else 1.0)
+	while hol.size() < 4:
+		hol.append(Vector3.ZERO)
+	_anyag.set_shader_parameter("alak", hol)
 	_vaszon.queue_redraw()
 
 func _tegy(k: String, kocka: int, x: float, y: float) -> void:

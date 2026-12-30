@@ -71,6 +71,12 @@ func _ready() -> void:
 	Rajz.uj(self, 0, _galambok)
 	Rajz.uj(self, -5, _utca_rajz)
 	_mese = MeseTapeta.uj(self, -1)      # a második sétán, amikor a fiú közeledik: a képzelete fölszakítja az utcát
+	_kutyahol = Node2D.new()
+	add_child(_kutyahol)
+	var ulo := Node2D.new()      # a mosógépen ülő helye
+	ulo.position = Vector2(1453, 204)
+	add_child(ulo)
+	_mese.elottuk = [[bluem, Vector2(0, -34), 34.0], [_kutyahol, Vector2(0, -20), 36.0], [_fiu, Vector2(0, -28), 42.0], [ulo, Vector2(0, -32), 34.0]]
 	Cselekves.allat(self, "mosogepes", 1453.0, 204.0, true, -1)      # a bolt előtt, a kirakott mosógépen szotyizik
 	fenyforras([[Vector2(560, 110), 420.0, Color(1.0, 0.84, 0.6, 0.55)], [Vector2(1600, 110), 460.0, Color(1.0, 0.84, 0.6, 0.5)], [Vector2(2600, 120), 460.0, Color(1.0, 0.84, 0.6, 0.5)], [Vector2(3700, 120), 460.0, Color(1.0, 0.84, 0.6, 0.55)]])
 	_feny_be().nap = Vector3(-0.42, 0.28, 0.4)      # ugyanaz a nap, mint a házakon (tools/vetulet.py)
@@ -112,6 +118,7 @@ func _sotetul(be: bool, _t := 0.6) -> void:
 
 # a kutya mindig egy lépéssel előbbre jár, a póráz a kezétől a nyakörvéig lóg
 const ARGOSZ := preload("res://art/robogo/argosz.png")
+var _kutyahol: Node2D
 var _kx := 390.0
 var _ky := 0.0
 var _kv := 0.0
@@ -148,6 +155,7 @@ func _kutya_rajz(r: Rajz) -> void:
 	elif _kall > 6.0:
 		k = 12
 	var y := bluem.position.y + 2.0 + _ky
+	_kutyahol.position = Vector2(_kx, y)
 	r.p(_kx - 17, y - 1, 32, 2, Color(0.2, 0.18, 0.26, 0.4))
 	r.draw_set_transform(Vector2(_kx, y), 0.0, Vector2(-1 if _kbal else 1, 1))
 	r.draw_texture_rect_region(ARGOSZ, Rect2(-25, -35, 52, 36), Rect2(k * 52, 0, 52, 36))

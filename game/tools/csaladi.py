@@ -44,9 +44,13 @@ def arc(k, x, y, f, bor, szemold, szem, q, kor, felulrol, atlag, szak):      # y
         m = 25 + q * 1.6; p(-4, m, 9, 1.2, '94504a'); p(-2, m + 2, 5, 1, bor[1])
         if q < .3: p(-5, m - 1, 1, 1, '94504a'); p(5, m - 1, 1, 1, '94504a')
         elif q > .5: p(-5, m + 1, 1, 1.4, '7c4442'); p(5, m + 1, 1, 1.4, '7c4442')
+def kobak(p):      # a fejtető kerek boltozat: ami fölötte vagy kívüle lenne, visszaül rá
+    a, b = p
+    if b > -36: return p
+    b = max(-50, -36 + (b + 36) * .7); w = 22.5 * math.sqrt(max(0, 1 - ((-32 - b) / 20) ** 2)); return max(-w, min(w, a * (1 + (-36 - b) * .035))), b
 def alak(k, x, y, m, bor, haj, ruha, faj='', dol=0, t=None, szakall=None, szem='3a2c2c', reteg=2, felulrol=False, fru=0, kor=0):
     """x, y: az áll alja; m: a fej magassága / 50. t: 0–1, mennyire csúnyának látja magát."""
-    P = lambda q: [(x + (a - b * dol) * m, y + b * m) for a, b in q]; TEST = lambda q: [(x + a * m * .9, y + b * m) for a, b in q]; P = lambda q: [(x + a * m * .8, y + b * m * .8) for a, b in q]
+    P = lambda q: [(x + (a - b * dol) * m, y + b * m) for a, b in q]; TEST = lambda q: [(x + a * m * .9, y + b * m) for a, b in q]; P = lambda q: [(x + a * m * .8, y + b * m * .8) for a, b in map(kobak, q)]      # senki nem csúcsfejű (Virág, 2026-12-30)
     R = random.Random(int(x * 7 + y))
     if reteg == 0 or reteg == 2:
         if faj == 'hosszu': k.f(P([(0, -55), (-15, -51), (-23, -36), (-24, -14), (-28, 14), (-25, 40), (-10, 34), (10, 34), (24, 42), (27, 12), (23, -14), (22, -36), (14, -51)]), haj[0]); k.f(P([(-13, -50), (-21, -36), (-22, -12), (-26, 14), (-22, 34), (-15, 10), (-14, -20)]), haj[1])
@@ -70,7 +74,7 @@ def alak(k, x, y, m, bor, haj, ruha, faj='', dol=0, t=None, szakall=None, szem='
     elif fru == 2:      # középen kettévált, az egyik tincs elszabadult
         k.f(P([(0, -52), (-11, -48), (-17, -38), (-17.6, -29), (-13, -30), (-8, -35), (-2, -43)]), haj[1]); k.f(P([(1, -52), (12, -48), (17.4, -38), (18, -30), (14, -32), (11, -37), (5, -44)]), haj[0]); k.v(P([(-3, -49), (-11, -42), (-14, -33)]), haj[2], 2); k.v(P([(2, -48), (4, -41), (2.4, -35)]), haj[1], 2)
     elif fru == 3:      # letapadt, tincsekben, a közepe fölcsapódva
-        k.f(P([(-16, -43), (-9, -50), (3, -52), (13, -47), (17, -39), (16, -31), (12.6, -36), (10, -32), (7, -38), (3, -42), (-1, -39), (-4, -33.6), (-7, -37), (-10, -31.6), (-13, -36), (-17, -29)]), haj[1]); k.f(P([(5, -51), (13, -47), (17, -39), (16, -31), (12.6, -36), (10, -32), (8, -40)]), haj[0]); k.f(P([(0, -46), (5, -55), (10, -57), (7, -52), (6, -45)]), haj[1]); k.v(P([(1, -48), (5, -54), (9, -56)]), haj[2]); k.v(P([(-9, -47), (-10, -34)]), haj[2]); k.v(P([(-4, -48), (-4.4, -36)]), haj[2])
+        k.f(P([(-16, -43), (-9, -50), (3, -52), (13, -47), (17, -39), (16, -31), (12.6, -36), (10, -32), (7, -38), (3, -42), (-1, -39), (-4, -33.6), (-7, -37), (-10, -31.6), (-13, -36), (-17, -29)]), haj[1]); k.f(P([(5, -51), (13, -47), (17, -39), (16, -31), (12.6, -36), (10, -32), (8, -40)]), haj[0]);  k.v(P([(-9, -47), (-10, -34)]), haj[2]); k.v(P([(-4, -48), (-4.4, -36)]), haj[2])
     if faj == 'raszta': k.f(P([(0, -56), (-13, -52), (-19, -38), (-17, -28), (-11, -36), (0, -38), (11, -36), (17, -28), (19, -38), (13, -52)]), haj[1]); [k.v(P([(a * .3, -54), (a * .8, -48), (a, -39)]), haj[0]) for a in (-16, -9, 9, 16)]; k.v(P([(-4, -53), (-11, -48), (-15, -40)]), haj[2])
     if faj in ('rovid', 'konty'): k.f(P([(2, -57), (-13, -53), (-21, -40), (-19, -24), (-15, -34), (-5, -43), (8, -44), (16, -33), (19, -24), (21, -40), (14, -53)]), haj[1]); k.v(P([(-2, -54), (-12, -49), (-17, -38)]), haj[2], 2); k.v(P([(6, -53), (13, -47), (17, -36)]), haj[0])
     if faj == 'hullam':      # féloldalt elválasztva, a homlokon átfésült, hullámos frufru; hátul magasabb
