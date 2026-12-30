@@ -2,6 +2,11 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30: Bluem hangja, félúton
+- **Szándék (Virág):** „ez hasonlít a leginkább az én hangomra”: Bluem minden magyar mondata ezen a hangon szóljon.
+- **Megvalósítva:** a vacsora, a rímek, a nyávogás és további nyolc mondat föl van véve (`magb_este`, `torz_magb`, `magb0`). A `magb1`–`magb3` hiányzik, mert betelt a kulcs kerete. Amíg nincs meg mind, a játékban az előző hang szól, hogy ne keveredjen. Folytatás: `csalad_hang.py felvesz magb`, szóhatárok, `vag magb`, `vag torz_magb`, `hang_tomorit.py`.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30: nagyi hangja
 - **Szándék (Virág):** talált nagyihoz egy hangot; eddig „Fake Nagyi”, Virág saját helyettesítő hangja szólt.
 - **Megvalósítva:** nagyi mind a tizenöt magyar mondata az új hangon szól, a házban és a halasbódé asztalánál is (`csalad_hang.py`, `magn_*`). Az angol nagyi maradt.

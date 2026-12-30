@@ -107,11 +107,11 @@ TS = [('T', x[1], '[calling out] ' if x[1] == 'lk_ny' else '[quietly] ' if x[1] 
 HANG['hu']['n'] = 'SAOUP5N5SWWofScPAMW1'
 NM = list({x[1]: x for n in J if n != 'baba_en' for x in J[n][1] if x[0] == 'n'}.values())
 J |= {'magn_haz': ('haz', NM), 'magn_asztal': ('utca', [('n', k) for k in ('i_n1', 'i_n2', 'i_n3', 'i_s2', 'i_h4')])}
-# Bluem magyarul (Virág, 2026-12-30: „az új hang legyen Bluem”): minden magyar sora külön, a vacsora a próbafelvételből; emelés nélkül kb. 193 Hz, mint az angol
-HANG['hu']['B'] = '86V9x9hrQds83qf7zaGn'; MAG['B'] = 1
+# Bluem magyarul (Virág, 2026-12-30: „ez hasonlít a leginkább az én hangomra”): minden magyar sora külön, a vacsora a próbafelvételből; emelés nélkül kb. 208 Hz
+HANG['hu']['B'] = 'RjgBjNgGkuZd49zyCxIq'; MAG['B'] = 1
 BE = [x for n in ('este_baba', 'este_hivas', 'este_kek', 'este_doboz') for x in J[n][1] if x[0] == 'B']
 BM = [x for n in J if n.startswith('lakas_') for x in J[n][1] if x[0] == 'B' and not re.match(r'kb\d', x[1])]
-J |= {f'magb{i}': ('haz', BM[i::4]) for i in range(4)} | {'magb_este': ('haz', BE), 'magb_u': ('haz', [('B', k, '[calm, clearly spoken] ') for k in ('va_b2', 'tn_3', 'kt_d2', 'cs_b1')]), 'torz_magb': ('haz', [x for x in J['torz_rim'][1] + J['torz_mi'][1] if x[0] == 'B'])}
+J |= {f'magb{i}': ('haz', BM[i::4]) for i in range(4)} | {'magb_este': ('haz', BE), 'torz_magb': ('haz', [x for x in J['torz_rim'][1] + J['torz_mi'][1] if x[0] == 'B'])}
 J |= {f'angt{i}': ('haz', TS[i::4]) for i in range(4)} | {'torz_angt': ('haz', [x for x in J['torz_rim'][1] if x[0] == 'T'])}
 munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) not in (('baba_en', 'hu'), ('utca3', 'en'), ('torz_angt', 'hu'), *((f'angt{i}', 'hu') for i in range(4)), ('lakasb0', 'hu'), ('lakasb1', 'hu')) and not (('magb' in n or 'magn' in n) and ny == 'en') and not (n.startswith(('lekt_', 'apu_v4', 'motoros3')) and ny == 'en')]
 def kiejt(x): return re.sub('|'.join(KIEJT), lambda m: KIEJT[m[0]], x)
@@ -163,7 +163,7 @@ def vag(q):
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; ref.setdefault(s[0], []).append(x[int(min(q[1] for q in sz if q[0] == i) * R):int(max(q[2] for q in sz if q[0] == i) * R)])
     ref = {k: np.sqrt(np.mean(np.concatenate(v)[abs(np.concatenate(v)) > .02] ** 2)) for k, v in ref.items()}
     for i, s in enumerate(sor):
-        if (s[0] == 'a' and not n.startswith('apu_')) or (s[0] == 'B' and ny == 'en' and n.startswith('lakas_')) or (n == 'lakas_rim' and i < 12) or (s[0] == 'n' and ny == 'hu' and 'magn' not in n) or (s[0] == 'B' and ny == 'hu' and 'magb' not in n) or (n.startswith('magb') and n != 'magb_u' and s[1] in ('va_b2', 'tn_3', 'kt_d2', 'cs_b1')) or (s[0] == 'T' and ny == 'en' and 'angt' not in n and s[1] not in CICA): continue
+        if (s[0] == 'a' and not n.startswith('apu_')) or (s[0] == 'B' and ny == 'en' and n.startswith('lakas_')) or (n == 'lakas_rim' and i < 12) or (s[0] == 'n' and ny == 'hu' and 'magn' not in n) or (s[0] == 'B' and ny == 'hu' and 'magb' not in n) or (s[0] == 'T' and ny == 'en' and 'angt' not in n and s[1] not in CICA): continue
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; a, b = min(q[1] for q in sz if q[0] == i), max(q[2] for q in sz if q[0] == i)
         el = max([q[2] for q in sz if q[0] < i], default=0); ko = min([q[1] for q in sz if q[0] > i], default=len(x) / R)
         x = x[int(max((el + a) / 2, a - .12) * R):int(min((ko + b) / 2, b + .3) * R)].copy()
