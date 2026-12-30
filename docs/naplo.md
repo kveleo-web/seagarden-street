@@ -2,6 +2,15 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – Mesetapéta: amikor beindul a képzelete
+
+- **Szándék (Virág):** a gyerekszobájának német mesetapétája „mehetne teljes képernyős akárhova, pixelesen szépen átdolgozva, szimbolizálva a fantáziám triggerelődését”; a helye még nyitott.
+- **Megvalósítva:** saját alakokkal rajzolt, ismétlődő minta (`tools/mesetapeta.py`), és egy bármelyik jelenetből hívható darab (`scripts/mesetapeta.gd`). A világ Bluem körül tépett szélű papírként nyílik föl. A minta egyik példánya életre kel (ágy, ludak, törpék, varkocs, macska, sün, füst), a mellette lévő nyomtatott marad. Az alakok, akik ott voltak, elöl maradnak.
+- **Első helye:** a második kutyaséta, amikor a robogós fiú közeledik. Mire a fiú a kátyúhoz ér, megint csak egy utca van.
+- **Futó játékban ellenőrizve:** képek nyílás, mozgás és csukódás közben; érintetlenül végigér; véletlen nyomkodás elakadás nélkül; betöltés 135/0; egyforma képpontok. A hangját nem hallgattuk meg.
+- **Nyitott:** hol jöjjön még elő, és legyen-e jelenet a gyerekszobában, ahol sima tapétaként látszik.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – A Flibs-könyv újra
 
 - **Szándék (Virág):** a könyv „tartalma és kinézete nekem nem elég menő”; írjak „jó sok kamu pszichoszöveget”, lehessen belenagyítani, a szöveg a szokásos szövegdobozban jelenjen meg, lehessen jelenetekhez kötni, és félre is vezethessen. Hozzá régi könyvek képei.

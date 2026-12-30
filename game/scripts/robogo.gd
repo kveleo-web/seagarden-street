@@ -29,6 +29,7 @@ var _alom := 0.0
 var _auracel := 0.0
 var _ures := 0.0             # a színek kimennek a képből
 var _fiu: Node2D
+var _mese: MeseTapeta
 var _tavol: Array[Sprite2D] = []
 var _haver: Node2D
 var _v_fiu := 0.0
@@ -69,6 +70,7 @@ func _ready() -> void:
 	Rajz.uj(self, -4, _felirat)
 	Rajz.uj(self, 0, _galambok)
 	Rajz.uj(self, -5, _utca_rajz)
+	_mese = MeseTapeta.uj(self, -1)      # a második sétán, amikor a fiú közeledik: a képzelete fölszakítja az utcát
 	Cselekves.allat(self, "mosogepes", 1453.0, 204.0, true, -1)      # a bolt előtt, a kirakott mosógépen szotyizik
 	fenyforras([[Vector2(560, 110), 420.0, Color(1.0, 0.84, 0.6, 0.55)], [Vector2(1600, 110), 460.0, Color(1.0, 0.84, 0.6, 0.5)], [Vector2(2600, 120), 460.0, Color(1.0, 0.84, 0.6, 0.5)], [Vector2(3700, 120), 460.0, Color(1.0, 0.84, 0.6, 0.55)]])
 	_feny_be().nap = Vector3(-0.42, 0.28, 0.4)      # ugyanaz a nap, mint a házakon (tools/vetulet.py)
@@ -430,6 +432,8 @@ func _masodik() -> void:
 	await var_(0.8)
 	_auracel = 1.0
 	_dudal(-22.0)
+	_mese.nyilj(Vector2(bluem.position.x - kamx(), 165))
+	await var_(1.6)
 	_jon()
 	while _v_fiu > 0.0 and _fiu.position.x < bluem.position.x - 70.0:
 		await get_tree().process_frame
@@ -440,6 +444,9 @@ func _masodik() -> void:
 	while _v_fiu > 0.0 and _fiu.position.x < bluem.position.x + 4.0:
 		await get_tree().process_frame
 	bluem.flip_h = false      # utánafordul
+	while _v_fiu > 0.0 and _fiu.position.x < _hx - 190.0:
+		await get_tree().process_frame
+	_mese.csukodj()      # mire a kátyúhoz ér, megint csak egy utca van
 	while _v_fiu > 0.0:
 		await get_tree().process_frame
 	kovet = _fiu

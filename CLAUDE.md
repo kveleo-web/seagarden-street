@@ -139,6 +139,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - A könyvbe Bluem magától írja be a családi emlékeit, kézírással; ehhez nem kell semmit csinálni.
   - Trágárság indokolatlanul nincs. Csak természetesen, ahogy élőben kicsúszik: „cickók” a vapelős nőnél, egy kedélyes „bazeg”, és néha a magyarban is „not gonna lie”, „WTF”, „hell nah”. Ritkán, jelenetenként legfeljebb egy-kettő.
   - Egy rajzon belül mindennek ugyanakkora a képpontlépcsője (takaró, apróságok is); új rajznál a teljes képet végig kell mérni.
+- **Mesetapéta és a Flibs-könyv (Virág, 2026-12-30):** a gyerekszoba német mesetapétája teljes képernyőn bárhol előjöhet, amikor Bluem fantáziája beindul (`mesetapeta.gd`); saját mesealakokkal, felirat nélkül. Flibs szövegei jelenetekre utalhatnak, és félre is vezethetnek; hogy melyik melyik, az csak a nyomozólapon áll.
 - A Plum Street Eleven külön, élő projekt (`kveleo-web/PaprikaCombat-Repo`). Ehhez a repóhoz nem nyúlsz, csak olvashatod.
 
 - A `docs/` lapjai (fejezetlapok, jegyzetek) munkajegyzetek Claude-nak, nem játékszöveg. A játékban a legtöbb dolog látványban és cselekvésben jelenik meg. A jegyzet abban segít, hogy a vizuál pontos legyen (például milyen cégér kerüljön egy boltra, mi legyen a keretben).
