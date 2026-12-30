@@ -36,6 +36,9 @@ const T := {
 	"vissza": ["Vissza", "Back"],
 	"vazlat": ["vázlat", "draft"],
 	# súgók (billentyű / kontroller)
+	"sug_hazaut_k": ["Balra: gyorsít    Jobbra: lassít    Space: keres valamit a rádióban", "Left: faster    Right: slower    Space: radio"],
+	"sug_hazaut_p": ["Kar: gyorsít    A: keres valamit a rádióban", "Stick: speed    A: radio"],
+	"sug_hazaut_e": ["Kattints: keres valamit a rádióban", "Click: radio"],
 	"sug_seta_k": ["WASD, nyilak: séta    Space: megnéz", "WASD, arrows: walk    Space: look"],
 	"sug_seta_p": ["Kar: séta    A: megnéz", "Stick: walk    A: look"],
 	"sug_seta_e": ["Kattints: odamegy, megnézi", "Click the arrows: walk there, look"],

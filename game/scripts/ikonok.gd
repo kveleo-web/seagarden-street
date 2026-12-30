@@ -93,7 +93,7 @@ const SZAVAK := {
 	"lapoz": ["lapoz"],
 	"valaszt": ["választ", "válogat", "melyik", "melyiket", "lapoz", "hogyan kezdi", "melyik folt", "mit teszel", "az asztal"],
 	"pipa": ["megrendeli", "ezzel", "ezt", "kész", "ez az", "ezt írja", "elküldi"],
-	"telefon": ["tartva a telefonját nézi", "fölveszi a telefont"],
+	"telefon": ["tartva a telefonját nézi", "fölveszi a telefont", "felveszi a telefont"],
 	"ugrik": ["ugrik", "ugrat"],
 	"forog": ["elfordul", "forgatja", "tekeri", "megforgatja az antennát"],
 	"nyel": ["lenyeli"],

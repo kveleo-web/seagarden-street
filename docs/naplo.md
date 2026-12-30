@@ -2,6 +2,18 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – Autóút haza, hosszú kutyasétáltatás, élő fák
+
+- **Szándék (Virág):** a helyek közt maga az út legyen az átmenet; „mehet az autóút haza a határról”; a kutyasétáltatás legyen „kevésbé gagyi”, nagyobb besétálható távval; a GRENZE és a FLIDA táblája nyíl legyen; a fa és a bokor „nem elég természetes”.
+- **Megvalósítva:**
+  - `hazaut.gd`, új jelenet a FLIDA és a másnap reggeli ovi közé, mert az zárja le az 1988-as napot. A kocsi áll a képen, négy réteg megy mögötte: fenyves és hegyek, határ, jegenyék és akácok, falu, a családi ház. Közben besötétedik. A végén kiszállnak a túloldalon, bemennek a kapun, és kigyúlnak az ablakok. Balra gyorsít, jobbra lassít, Space: a rádió. Magától is hazaér, kb. 38 mp.
+  - `robogo.gd`: 880 helyett 2620 képpontos út a falu széléig (kockaház, parasztház, gólyafészek, tyúkok, megálló, kőkereszt, szalmabálák), mögötte rétegekben mozduló táj. A haver nem áll végig a képben. A fiúk után tovább lehet sétálni, és a báláknál el lehet ereszteni Argoszt. A második sétán a jelek messzebb vannak egymástól, és hazáig végig kell menni.
+  - Argosz új rajza skótjuhász, külön ügetés, vágta, szimatolás, ülés.
+  - Lomb: ágvégeken ülő levélcsomók, lyukak, látszó ágak, az egyforma gombócok helyett.
+- **Futó játékban ellenőrizve:** képsorok mindkét jelenetről (tartott gombbal, tétlenül, a házból indulva), a fényesség fél másodpercenként mérve: 96-ról 62-re, a legnagyobb lépés 6; minden jelenet betölt, böngészős futás hiba nélkül.
+- **Nyitva:** a házban (`haz.gd`) Argosz még a régi, kisebb rajz. Ez az autóút a minta: ha Virágnak jó, a vonat és az ovi → konyha is így készül.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-29 – Nyelvi lektorálás, új felvételek
 
 **Szándék (Virág):** a könyvbe tűzött emlékek és az egész szöveg szigorú lektorálása (döccenők, nyelvi rétegek, erőltetett magyar), és a jóváhagyott mondatok fölvétele.

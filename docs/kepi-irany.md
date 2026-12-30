@@ -198,3 +198,9 @@ Virág a mostani figurák két idegen átdolgozását küldte el. **Átvenni sem
 
 - **Mozisabb snitt:** a kocsi közelképei és a poszterfiú a minta. 160×90 képpont háromszorosan, nagy lapos foltok, kevés tónus, 2–6 mp, utána vissza a játékba. Mindig olyat mutat, ami a jelenetben ott van.
 - **Emlékek összekötése:** Bluem sétál, és valami eltakarja (oszlop, plakát, busz). Mire előjön, más korú, és más helyen jár. Nincs áttűnés, a két hely egymás mellett áll egy világban. Az oszlop oda- és visszafelé ugyanaz.
+
+## Lomb és utazás (Virág, 2026-12-30)
+
+- **Fa, bokor:** nem egyforma gombócok. Az ágak végén különböző nagyságú levélcsomók ülnek, hátul sötétebbek, a napos oldalon világosabbak; a körvonal szabálytalan, itt-ott átlátszik az ég, és látszanak az ágak. A bokor a földnél több szárból indul. Minta: a diófa az utcán.
+- **Utazás:** az út maga az átmenet. A jármű a helyén marad, a táj több rétegben, különböző sebességgel megy mögötte, közben lassan változik a napszak, és az új hely beúszik a kép széléről. Minta: `hazaut.gd`.
+- **Útjelző:** nyíl alakú tábla, a valódi irányba mutat.
