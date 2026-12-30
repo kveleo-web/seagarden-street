@@ -92,3 +92,11 @@ Virág, 2026-12-29: a gyerekes, unalmas feladatmegoldás és a meglepetés nélk
 - **Mire való:** ugyanaz a kérdés gyerekkorban, mint a lap elején: valaki készül valamivé válni, és senki nem mutatja meg, hogyan kell. A mondatot a játék nem mondja ki.
 - **Ötlet, nincs megépítve:** Bluem az olvasóteremben ül, a lába nem ér le. A könyv nagyobb nála. A játékos lapozhat, de a sorok nem állnak össze olvasható szöveggé; ami összeáll, az a terem: a lámpa, a madár, a mennyezet képei. Kudarcjelzés, csúfolódó felnőtt, tanulság nincs, és a hely jó neki.
 - **Kérdezni kell:** hány éves volt, mit vett ki, egyedül járt-e oda.
+
+## A város, ahová kimész (Virág, 2026-12-30)
+
+**Virág szavai:** „nekem fontos, hogy ahova kimegyek, ne legyen gigadepresszív, nem hiszek a saját portádon tarts rendet, és akkor jó kedved lesz-bullshitben”.
+
+- A környezet számít, és Bluemnek joga van hozzá, hogy bántsa. Ez nem irigység és nem finnyásság: van szeme hozzá és van elképzelése, mi lehetne.
+- **Így ne:** olyan jelenet, amelyik azt tanítja, hogy hozzáállás kérdése az egész, vagy hogy a romosban kell meglátni a szépet. Gyerekként lehet gyönyörű az utca, mert akkor az volt neki; ez nem ítélet a mostaniról.
+- Ha valaki a játékban azt mondja neki, hogy nézze a jó oldalát, az ugyanolyan mosolyogva maró mondat, mint a többi.
