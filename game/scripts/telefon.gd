@@ -303,7 +303,7 @@ func _draw() -> void:
 		p(448, 6, 6, 8, Color(0.13, 0.16, 0.24, 0.9))
 		p(450, 15, 2, 1, Color(0.13, 0.16, 0.24, 0.9))
 		if not Beall.eger:
-			ir("Y" if Beall.pad else "T", 438, 7, f)
+			ir("Y" if Beall.pad else "Q", 438, 7, f)
 	if not _repul.is_empty():
 		var u: float = _repul.t
 		var h: Vector2 = (_repul.p as Vector2).lerp(Vector2(200, 120), u * u)

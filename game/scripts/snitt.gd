@@ -6,12 +6,14 @@ extends Node2D
 const NAGY := 3.0
 const KEK := Color("1c2a4a")
 var nev := ""
+var ejjel := false
 var _t := 0.0
 var _kep: Texture2D
 var _ki := false
 
-static func fut(j: Jelenet, melyik: String, mp := 2.6) -> void:
+static func fut(j: Jelenet, melyik: String, mp := 2.6, sotet := false) -> void:
 	var s := Snitt.new()
+	s.ejjel = sotet
 	s.nev = melyik
 	s._kep = load("res://art/snitt/%s.png" % melyik)
 	s.z_index = 70
@@ -86,6 +88,14 @@ func _draw() -> void:
 			draw_texture(_kep, Vector2.ZERO)
 			Iras.rajzol(self, "Player One: B", Vector2(50, 45), Color("1c1820"))
 			Iras.rajzol(self, "Player Two: T", Vector2(50, 57), Color("1c1820"))
+		"telefon_t":      # Terrence telefonja (tools/telefon_t.py): fölül az üzenet, aztán lefelé fordítja; hátul az arcképe, mint a névtáblán
+			var ford := _t > 2.6
+			draw_texture_rect_region(_kep, Rect2(0, 0, 160, 90), Rect2((320 if ejjel else 0) + (160 if ford else 0), 0, 160, 90))
+			if not ford:
+				Iras.rajzol(self, "M.", Vector2(47, 29), Color("2a2430"))
+				var so := Beall.t("te_ej" if ejjel else "te_ma").split("\n")
+				for i in so.size():
+					Iras.rajzol(self, so[i], Vector2(36, 39 + i * 11), Color("2a2430"))
 		"teszter":
 			draw_texture(_kep, Vector2.ZERO)
 			var sz := Iras.szeles("TESTER")

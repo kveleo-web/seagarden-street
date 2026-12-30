@@ -9,16 +9,23 @@ var _t := 0.0
 var _a := 0.0
 var _sz: Array = []
 
-static func indul(j: Jelenet, m: String, mp: float) -> void:
+var kint: AnimatedSprite2D      # akit elvisz: ott áll a tenger előtt, ahogy a szobában
+var _mas: AnimatedSprite2D
+static func indul(j: Jelenet, m: String, mp: float, ki: AnimatedSprite2D = null) -> void:
 	for n in j.get_tree().get_nodes_in_group("menekules"):
 		n.hossz = minf(n.hossz, n._t + 1.0)
 	var n := Menekules.new()
 	n.mod = m
 	n.hossz = mp
+	n.kint = ki
 	var l := CanvasLayer.new()
 	l.layer = 8
 	j.add_child(l)
 	l.add_child(n)
+	if ki:
+		n._mas = AnimatedSprite2D.new()
+		l.add_child(n._mas)
+		n._koveti()
 	n.add_to_group("menekules")
 
 func _ready() -> void:
@@ -31,9 +38,24 @@ func _ready() -> void:
 func _process(dt: float) -> void:
 	_t += dt
 	_a = smoothstep(0.0, 1.6, _t) * (1.0 - smoothstep(hossz - 1.6, hossz, _t))
+	_koveti()
 	if _t > hossz:
 		get_parent().queue_free()
 	queue_redraw()
+
+func _koveti() -> void:
+	if _mas == null or not is_instance_valid(kint):
+		return
+	_mas.sprite_frames = kint.sprite_frames
+	_mas.animation = kint.animation
+	_mas.frame = kint.frame
+	_mas.flip_h = kint.flip_h
+	_mas.centered = kint.centered
+	_mas.offset = kint.offset
+	_mas.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_mas.transform = kint.get_viewport().get_canvas_transform() * kint.global_transform
+	_mas.visible = kint.visible
+	_mas.modulate.a = _a
 
 func p(x: float, y: float, w: float, h: float, c: Color) -> void:
 	c.a *= _a

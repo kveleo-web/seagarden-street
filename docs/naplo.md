@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30: a lakás ötöse (beszélgetés, dobozok, telefon, fotók, fülhallgató)
+- **Szándék (Virág):** a kanapés beszélgetés legyen tartalmasabb; értse a játékos a dobozokat, a bizalmatlanságot és azt, kié a telefon; elő lehessen hívni a fotókat; legyen ok fölvenni a fülhallgatót.
+- **Megvalósítva:**
+  - Vacsora közben elmondják a napjukat (`_mesel`, `va_*`): Bluem a babát vagy a harminc kikapcsolt kamerát, Terrence a kéket. A végén szóba kerülnek a képek a lépcső alatt, és onnantól a képkeret hív. Eddig a jobb szélét a lépcső nyelte el.
+  - Dobozok: eddig minden új doboz a teljes hosszon indult. Most az este folyamán egyre rövidebb (9, 4,5, 1,8 mp, aztán semmi), a fedél alól egyre kevesebb fény jön, közben elhallgat az eső, és Bluem ott áll a tájban. A másodiknál Terrence megkérdezi, mi jött; Bluem már nem emlékszik.
+  - Telefon: narancs tok, a hátán ugyanaz az arckép, mint a névtáblán (`telefon_t.py`, `snitt.gd`). A demóban is megnyílik a régi blog (M., kék pulóver), rögtön utána villan föl a telefon: „M. Megnéznéd ma a ké…”. Terrence munkája is egy kék, úgyhogy mindkettő lehet; nem dől el. A „T” gombjel „Q” lett, mert Terrence telefonjának látszott (a T továbbra is működik).
+  - Fülhallgató: vacsora után átszűrődik a gangról a két szomszéd, sűrűsödik tőlük a levegő; ha fölveszi, elhallgatnak. A lépcsők nyila a demóban csak lefekvéskor hív.
+- **Futó játékban ellenőrizve:** mindegyik végigjátszva, képen megnézve. Az új mondatoknak még nincs hangja. A szomszédok hangerejét füllel nem ellenőriztem.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – 121 a babával, FLIDA, gang és lakás hanggal, elszabaduló könyv
 
 - **Szándék:** Virág: legyen érthető, minek mi az értelme a szobákban, hol vagyunk, mit lehet csinálni; Bluem és Terrence szólaljon meg otthon; a könyv legyen szürreálisabb és játékosabb.

@@ -279,7 +279,7 @@ func _akciok() -> void:
 		"nagyit": [KEY_Z, [JOY_BUTTON_LEFT_SHOULDER]],
 		"szunet": [KEY_ESCAPE, [JOY_BUTTON_START]],
 		"fules": [KEY_F, [JOY_BUTTON_RIGHT_SHOULDER]],
-		"telefon": [KEY_T, [JOY_BUTTON_Y]],
+		"telefon": [KEY_Q, KEY_T, [JOY_BUTTON_Y]],
 		"megse": [KEY_BACKSPACE, KEY_X, [JOY_BUTTON_B]],
 	}
 	for a in def:
