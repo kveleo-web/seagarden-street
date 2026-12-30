@@ -3,7 +3,7 @@ extends Jelenet
 # A robogós fiú (Virág, 2026-12-28): Bluem tizenöt, Argoszt sétáltatja. A fiú egyszer odaszól neki, aztán egy nap brahiból fölhívja a vezetékest
 # (haz.gd, _robogos), és anyu nagy feneket kerít neki, mert örül, hogy a pattanásos lányra ránézett valaki.
 # resz 1: az első séta. resz 2: a második, már anyu meséjével: minden jelnek látszik. A jelek tévesek: a kátyú miatt lassít, a haverjának dudál.
-# Hosszú út (Virág, 2026-12-30: „legyen nagyobb a besétálható táv”): a kaputól a falu széléig, a szalmabálákig (tools/setaut.py); mögötte a táj rétegekben mozdul.
+# Hosszú út (Virág, 2026-12-30: „legyen nagyobb a besétálható táv”): a kaputól a parkig, egy kisvárosban (tools/setaut.py); mögötte a táj rétegekben mozdul.
 # Senki nem mondja ki. Ami itt marad belőle: jelek.gd. Kitalált: a mondatok, a kátyú, a haver. Virágé: a séta, a beszólás, a telefon, anyu öröme.
 
 const TALP := 209.0
@@ -11,8 +11,9 @@ const KAPU := 346.0
 const UT := 252.0
 const KATYU := 1330.0
 const VILAG := 2620.0
-const BALA := 2396.0
-const FESZEK := Vector2(1653, 64)
+const FU := 2396.0
+const PARK := 1764.0      # innen park (Virág, 2026-12-30); később önálló helyszín lehet
+const VIDEO := preload("res://art/robogo/video.png")
 var _hx := 1504.0           # hol vár a haver: mindig a képen kívül
 const SZIN := ["f08a9c", "f4b87a", "f0e08a", "9cd8a4", "8ac4e8", "b8a0e8"]
 var bluem: AnimatedSprite2D
@@ -53,8 +54,8 @@ func _ready() -> void:
 	bluem.z_index = 1
 	Rajz.uj(self, 2, _kutya_rajz)
 	Rajz.uj(self, 3, _levelek)
-	Rajz.uj(self, -4, _golyak)
-	Rajz.uj(self, 0, _tyukok)
+	Rajz.uj(self, -4, _felirat)
+	Rajz.uj(self, 0, _galambok)
 	fenyforras([[Vector2(560, 110), 420.0, Color(1.0, 0.84, 0.6, 0.55)], [Vector2(1240, 110), 420.0, Color(1.0, 0.84, 0.6, 0.5)], [Vector2(1950, 120), 460.0, Color(1.0, 0.84, 0.6, 0.5)], [Vector2(2450, 120), 380.0, Color(1.0, 0.84, 0.6, 0.55)]])
 	legkor({"feny": Vector2(420, 120), "sugar": Vector2(520, 260), "sotet": 0.12, "por": 0.35}, VILAG)
 	kamerat(1.0, 135.0, bluem, int(VILAG))
@@ -144,7 +145,7 @@ func _kutya_rajz(r: Rajz) -> void:
 		var q := kez.lerp(nyak, u) + Vector2(0, sin(u * PI) * clampf(14.0 - absf(kez.x - nyak.x) * 0.25, 2.0, 11.0) * clampf(absf(kez.x - nyak.x) / 14.0, 0.0, 1.0))
 		r.p(q.x, q.y, 1, 1, Color("6e2430"))
 
-# A bálánál leveszi a pórázt: Argosz körbe-körbe rohan, aztán visszajön és leül mellé.
+# A park füvén leveszi a pórázt: Argosz körbe-körbe rohan, aztán visszajön és leül mellé.
 var _elengedve := false
 func _elereszti() -> void:
 	allj(bluem)
@@ -176,77 +177,65 @@ func _szagol() -> void:
 	_szimat = 1.7
 	await var_(1.7)
 
-# gólyák az oszlopon: a közelben kelepelnek, hátravetett fejjel
-var _kelep := 0.0
-var _kelep_var := 0.0
-func _golyak(r: Rajz) -> void:
-	_kelep_var -= r.dt
-	if absf(bluem.position.x - FESZEK.x) < 150.0 and _kelep_var <= 0.0:
-		_kelep_var = 9.0
-		_kelep = 1.8
-	var volt := int(_kelep * 11.0)
-	_kelep = maxf(0.0, _kelep - r.dt)
-	if int(_kelep * 11.0) != volt:
-		Beall.hang("koppan", -25.0, 1.9)
-	for i in 2:
-		var p := FESZEK + Vector2(-9 + i * 14, 0)
-		var s := 1 if i == 0 else -1
-		var fel := _kelep > 0.0 and (i == 0 or _kelep < 1.2)
-		for l in 2:
-			r.p(p.x + l * 3, p.y - 7, 1, 7, Color("c8503c"))
-		r.p(p.x - 3, p.y - 14, 9, 7, Color("f0ece0"))
-		r.p(p.x - 3, p.y - 9, 9, 2, Color("c4b8b4"))
-		r.p(p.x - 6 if s > 0 else p.x + 3, p.y - 11, 6, 4, Color("2a2630"))
-		var nx := p.x + (5 if s > 0 else -3)
-		r.p(nx, p.y - 21, 2, 8, Color("f0ece0"))
-		var nyit := int(_kelep * 22.0) % 2 if fel else 0
-		if fel:
-			r.p(nx - s, p.y - 23, 3, 3, Color("f0ece0"))
-			r.p(nx - s, p.y - 31, 1, 8, Color("d85a40"))
-			r.p(nx - s * (1 + nyit), p.y - 31, 1, 7, Color("d85a40"))
-		else:
-			r.p(nx, p.y - 23, 3, 3, Color("f0ece0"))
-			r.p(nx + (3 if s > 0 else -7), p.y - 22, 7, 1, Color("d85a40"))
+func _felirat(r: Rajz) -> void:
+	var m := VIDEO.get_size() / Vector2(1, 3)      # bádogtest, világító lap, fényudvar; egyenletesen ég (tools/cegres.py)
+	var p := Vector2(1379 - roundf(m.x / 2), 133 - roundf(m.y / 2))
+	for q in [[0, 1.0], [2, 0.55], [1, 0.95]]:
+		r.draw_texture_rect_region(VIDEO, Rect2(p, m), Rect2(Vector2(0, m.y * q[0]), m), Color(1, 1, 1, q[1]))
+	Iras.rajzol(r, "TELEFON", Vector2(1982 - Iras.szeles("TELEFON") / 2, 139), Color("4a3420"))
 
-# tyúkok a kerítés előtt; ha Argosz odaér, szétszaladnak
-var _tyuk := []
-func _tyukok(r: Rajz) -> void:
-	if _tyuk.is_empty():
-		for i in 4:
-			_tyuk.append({"x": 1540.0 + i * 19.0, "y": 206.0 + (i * 5) % 9, "c": [Color("f0e8d8"), Color("a8562e"), Color("c87a3c"), Color("5a3a34")][i], "v": 0.0, "bal": i % 2 == 0, "f": randf() * 3.0})
-	for q in _tyuk:
+# galambok a járdán; ha Argosz vagy a robogó odaér, fölrebbennek, és arrébb leszállnak
+var _galamb := []
+func _galambok(r: Rajz) -> void:
+	if _galamb.is_empty():
+		for i in 6:
+			_galamb.append({"x": 1600.0 + i * 17.0 + i % 2 * 6, "y": 205.0 + (i * 5) % 9, "h": 0.0, "u": -1.0, "x0": 0.0, "x1": 0.0, "bal": i % 2 == 0, "f": i * 0.7, "c": [Color("8c94a8"), Color("a4a8b4"), Color("747c94")][i % 3]})
+	for q in _galamb:
+		q.f += r.dt
 		var tav: float = q.x - _kx
-		if _haver.visible and absf(q.x - _haver.position.x) < absf(tav):
-			tav = q.x - _haver.position.x - 30.0      # a robogó elől is
-		if absf(tav) < 46.0 and absf(q.v) < 8.0 and (_kv > 0.0 or _v_fiu > 0.0):
-			q.v = 95.0 * (1.0 if tav > 0.0 else -1.0) * randf_range(0.7, 1.1)
-			if randf() < 0.4:
-				Beall.hang("pinty", -24.0, 0.55)
-		q.v = move_toward(q.v, 0.0, r.dt * 60.0)
-		q.f += r.dt * (1.0 + absf(q.v) * 0.14)
-		q.x = clampf(q.x + q.v * r.dt, 1430.0, 1890.0)
-		if absf(q.v) > 4.0:
-			q.bal = q.v < 0.0
-		elif fmod(q.f, 5.0) < r.dt:
-			q.bal = not q.bal
-		var s := -1 if q.bal else 1
+		if _haver.visible and _v_fiu > 0.0 and absf(q.x - _haver.position.x) < absf(tav):
+			tav = q.x - _haver.position.x
+		if q.u < 0.0 and absf(tav) < 40.0 and (_kv > 0.0 or _v_fiu > 0.0):
+			q.u = 0.0
+			q.x0 = q.x
+			q.x1 = clampf(q.x + randf_range(130.0, 210.0) * (1.0 if tav > 0.0 else -1.0), 1280.0, 2330.0)
+			if absf(q.x1 - q.x) < 60.0:
+				q.x1 = q.x - signf(tav) * 170.0
+			Beall.hang("nesz_papir", -24.0, randf_range(1.5, 1.9))
 		var x := roundf(q.x)
-		var y: float = q.y - (int(q.f * 3.0) % 2 * 2 if absf(q.v) > 20.0 else 0)
-		var csip := absf(q.v) < 4.0 and fmod(q.f, 2.4) < 0.9 and int(q.f * 5.0) % 2 == 0
-		r.p(x - 5, q.y, 10, 1, Color(0.2, 0.18, 0.26, 0.35))
-		r.p(x - 1, y - 2, 1, 2, Color("d8a03c"))
-		r.p(x + 1, y - 2, 1, 2, Color("d8a03c"))
-		r.p(x - 4, y - 7, 8, 5, q.c)
-		r.p(x - 4, y - 3, 7, 1, (q.c as Color).darkened(0.25))
-		r.p(x - s * 5 - (1 if s < 0 else 0), y - 10, 3, 5, (q.c as Color).darkened(0.15))
-		var fx := x + s * 4 - (1 if s < 0 else 0)
+		if q.u >= 0.0:
+			q.u += r.dt / 1.9
+			q.x = lerpf(q.x0, q.x1, smoothstep(0.0, 1.0, q.u))
+			q.h = sin(minf(q.u, 1.0) * PI) * 78.0
+			q.bal = q.x1 < q.x0
+			if q.u >= 1.0:
+				q.u = -1.0
+				q.h = 0.0
+		var y: float = roundf(q.y - q.h)
+		var s := -1 if q.bal else 1
+		var c: Color = q.c
+		var elore := func(a: int, w: int) -> float: return x + a if s > 0 else x - a - w      # a: távolság a közepétől a haladás irányában
+		if q.h > 1.0:
+			var f := int(q.f * 14.0) % 3
+			r.p(elore.call(-4, 8), y - 5, 8, 3, c)
+			r.p(elore.call(4, 2), y - 6, 2, 2, c.darkened(0.2))
+			r.p(elore.call(-6, 2), y - 5, 2, 2, Color("e4e4e4"))
+			r.p(elore.call(-2, 4), y - 5 + [-4, 0, 3][f], 4, [4, 1, 3][f], c.lightened(0.18))
+			continue
+		r.p(x - 4, q.y, 8, 1, Color(0.2, 0.18, 0.26, 0.35))
+		var csip := fmod(q.f, 2.6) < 1.0 and int(q.f * 5.0) % 2 == 0
+		r.p(x - 1, y - 1, 1, 1, Color("c86458"))
+		r.p(x + 1, y - 1, 1, 1, Color("c86458"))
+		r.p(elore.call(-4, 7), y - 5, 7, 4, c)
+		r.p(elore.call(-4, 5), y - 4, 5, 1, c.darkened(0.3))
+		r.p(elore.call(-6, 2), y - 4, 2, 2, c.darkened(0.3))
 		if csip:
-			r.p(fx, y - 5, 3, 3, q.c)
-			r.p(fx + s * 2, y - 2, 1, 2, Color("e0a83c"))
+			r.p(elore.call(3, 2), y - 3, 2, 2, Color("5a7470"))
+			r.p(elore.call(4, 1), y - 1, 1, 1, Color("d8b490"))
 		else:
-			r.p(fx - s, y - 11, 3, 6, q.c)
-			r.p(fx - s, y - 13, 3, 2, Color("d0383c"))
-			r.p(fx - s + (3 if s > 0 else -2), y - 10, 2, 1, Color("e0a83c"))
+			r.p(elore.call(2, 2), y - 7, 2, 3, Color("5a7470"))
+			r.p(elore.call(2, 2), y - 8, 2, 2, c.darkened(0.15))
+			r.p(elore.call(4, 1), y - 7, 1, 1, Color("d8b490"))
 
 func _kutyat() -> void:
 	if not _hivta:
@@ -329,7 +318,7 @@ func _elhuznak() -> void:      # vissza egyikük sem néz
 # --- az első séta: egyszer szól oda neki ---
 func _elso() -> void:
 	iranyit(bluem, 16, 1880, 52)
-	for x in [372.0, 1186.0, 1652.0]:      # kapuoszlop, vaskapu, villanyoszlop
+	for x in [372.0, 1264.0, 1758.0]:      # kapuoszlop, lámpaoszlopok
 		rejtett(x - 24, x + 24, _szagol, Rect2(x - 8, 140, 18, 62), true)
 	sugo("sug_seta")
 	_hivta = true
@@ -354,12 +343,12 @@ func _elso() -> void:
 	_auracel = 0.3
 	await var_(0.8)
 	helyek = helyek.filter(func(h): return h.has("rejtett") or h.has("kutya"))
-	var kesz := {"b": false}      # innen a falu széléig szabad az út, a báláknál leveheti a pórázt
+	var kesz := {"b": false}      # innen a parkig szabad az út, a füvön leveheti a pórázt
 	iranyit(bluem, 16, 2560, 52)
 	sugo("sug_seta")
-	targy(BALA - 60, BALA + 40, func():
+	targy(FU - 60, FU + 40, func():
 		await _elereszti()
-		kesz.b = true, Rect2(BALA - 40, 156, 80, 52), Vector2(BALA - 30, 170))
+		kesz.b = true, Rect2(FU - 40, 150, 90, 58), Vector2(FU + 8, 144))
 	helyek[-1].fo = true
 	await _varj(func(): return kesz.b, 14.0)
 	elenged()
@@ -458,7 +447,7 @@ func _process(dt: float) -> void:
 	super._process(dt)
 	var kx := kamx() if get_viewport().get_camera_2d() else 0.0
 	for i in _tavol.size():
-		_tavol[i].position.x = kx * [1.0, 0.85, 0.6][i] - (kx * 0.02 if i == 0 else 0.0)
+		_tavol[i].position.x = kx * [1.0, 0.85, 0.6][i] - (60.0 + kx * 0.02 if i == 0 else 0.0)      # a 60 tartalék: gyors kameramozgásnál se fogyjon el az ég
 	_aura = move_toward(_aura, _auracel, dt * (0.3 if _auracel > _aura else 0.16))
 	if _fiu == null:
 		return
@@ -510,8 +499,8 @@ func _aura_rajz(r: Rajz) -> void:
 func _levelek(r: Rajz) -> void:
 	for i in 7:      # pihe és egy-egy levél a diófáról
 		var u := fposmod(r.t * (0.05 + i * 0.006) + i * 0.37, 1.0)
-		r.p([436, 540, 566, 1800, 1200, 30, 1750][i] - u * 70.0 + sin(r.t * 1.4 + i) * 8.0, [130, 96, 70, 80, 150, 140, 100][i] + u * 125.0, 2, 1, Color(["f0ead8", "dce4c0", "94ac5c"][i % 3], sin(minf(1.0, u * 1.1) * PI)))
-	for i in 5:      # lepkék a falu szélén
+		r.p([436, 540, 566, 1812, 1200, 30, 1884][i] - u * 70.0 + sin(r.t * 1.4 + i) * 8.0, [130, 96, 70, 80, 150, 140, 100][i] + u * 125.0, 2, 1, Color(["f0ead8", "dce4c0", "94ac5c"][i % 3], sin(minf(1.0, u * 1.1) * PI)))
+	for i in 5:      # lepkék a parkban
 		var p := Vector2(1960 + i * 118 + sin(r.t * 0.5 + i * 2.0) * 34.0, 182 + sin(r.t * 1.3 + i) * 9.0).round()
 		var f := int(r.t * 9.0 + i) % 2
 		r.p(p.x - 1 - f, p.y, 1 + f, 2, [Color("f4ecd0"), Color("e8a040"), Color("9cc0e8")][i % 3])

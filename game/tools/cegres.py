@@ -67,6 +67,10 @@ def kis(c, x, s):
     w = x; f = x // 2
     if c in 'aá': kor(); t(x - s, 0, s, x)
     if c == 'o': kor()
+    if c in 'eé': kor(felt=lambda i, j: not (i >= f and x * .6 < j + .5 < x * .76)); t(1, f - (s - 1) // 2, x - 1, s - 1)
+    if c == 'd': kor(); t(x - s, asc, s, x - asc)
+    if c == 'i': t(0, 0, s, x); t(0, -s - 1, s, s - 1); w = s
+    if c == 'v': [t(round((x / 2 - s / 2) * j / (x - 1)), j, s, 1) or t(round(x - s - (x / 2 - s / 2) * j / (x - 1)), j, s, 1) for j in range(x)]
     if c == 'c': kor(felt=lambda i, j: not (i > x * .62 and abs(j + .5 - R) < x * .17)); w = x - 1
     if c == 'g': kor(); t(x - s, 0, s, x + le - s); kor(0, le, lambda i, j: j >= f and (i >= f or i > 1)); 
     if c == 'n': kor(felt=lambda i, j: j < f); t(0, 0, s, x); t(x - s, f, s, x - f)
@@ -108,3 +112,20 @@ for ny, gr, n1, n2, a, b in (('hu', 'GRATULÁLUNK', 'VADKERTI', 'ÁKOS', 'NYERJ 
     kisor((gr.lower(),), 19, 5, 2, 0, f'{ny}_grat_l'); sor(n1 + ' ' + n2, 9, 16, 3, 3, 2, N, f'{ny}_nev_l'); sor(a, 8, 13, 3, 2, 1, K, f'{ny}_ny1'); sor(b, 8, 13, 3, 2, 1, 'f4ecd8', f'{ny}_ny2')
 for ny, a, b, c in (('hu', 'TAVASZ', 'ÉBREDÉSE', 'LAPOSABB'), ('en', 'SPRING', 'AWAKENING', 'FLATTER')):      # a hívás diái: a Tavasz ébredése projekt
     sor(a, 13, 24, 4, 4, 3, K, f'{ny}_tav1'); sor(b, 13, 24, 4, 4, 3, K, f'{ny}_tav2'); sor(c, 9, 16, 3, 3, 2, K, f'{ny}_lapos')
+# a kisvárosi videotéka cégére (Virág, 2026-12-30): ugyanez a kerek kisbetű dőlten, a Bleibe jelei nélkül. 0. sor: bádogtest, 1. sor: világító lap, 2. sor: fényudvar
+def ceger(szo, x, s, koz, ki):
+    P = set(); a = 0; ek = round(x * .42) + 2
+    for c in szo:
+        q, w = kis(c, x, s); P |= {(a + i, ek + j) for i, j in q}
+        if c == 'é': P |= {(a + x // 2 + 2 - j + i, ek - 2 - s + 1 + j) for j in range(s - 1) for i in range(s)}
+        a += w + koz
+    m = max(j for _, j in P); P = {(i + (m - j) // 3 + 7, j + 7) for i, j in P}; W = max(i for i, _ in P) + 9; H = m + 17; im = Image.new('RGBA', (W, H * 3)); o = im.load(); h = lambda z: tuple(int(z[i:i + 2], 16) for i in (0, 2, 4))
+    for n in (2, 1):
+        for i, j in P: o[i + n, j + n] = h('5c2430' if n == 1 else '16121c') + (255,)
+    for i, j in P: o[i, j] = h('9a6a50') + (255,); o[i, j + H] = h('fff0c0' if (i, j - 1) not in P else 'ffc860' if j - 7 < ek + x * .5 else 'f59a48') + (255,)
+    for j in range(H):
+        for i in range(W):
+            d = min(((i - a) ** 2 + (j - b) ** 2) ** .5 for a, b in P)
+            if 0 < d < 7: o[i, j + 2 * H] = h('ff9a50') + (round(70 * (1 - d / 7) ** 1.5),)
+    im.save(ki); print(ki, W, H)
+ceger('videotéka', 13, 4, 2, 'art/robogo/video.png')
