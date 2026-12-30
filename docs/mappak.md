@@ -137,3 +137,4 @@
 - Terrence telefonja közelről: `game/tools/telefon_t.py`. A bécsi újság: `game/tools/magazin.py`. Pletyka az utcán: `pletyka_hang.py`. Német rádiólecke: `lecke_hang.py`. Régi filmzene: `regi_film_zene.py`. Meccs és tévé: `tv_foci.py`, `teve_hang.py`.
 - Átmenet két hely között: `game/shaders/atvalt.gdshader` (pöttyös átsejlés). A `vetulet.gdshader` megszűnt.
 - A könyvben az `x` végű kulcsok (`kv_…x`) a bekezdések második olvasatai (`konyv.gd`, `_latta`).
+- `scripts/hangproba.gd`, `scripts/autosjatek.gd`, `tools/autos.py`, `tools/lakas_zene.py`: a lakás hangpróbája, Terrence autós játéka és a lakás két száma (2026-12-30).

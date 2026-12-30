@@ -2,6 +2,19 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30: a lakás zenéje, hangpróba a gépen, Terrence autós játéka
+- **Szándék (Virág):** progmetál és triphop szóljon a lakásban, legyen autós játék; Bluem ennek a játéknak a hangjait próbálgatja a gépén, Terrence a saját autós játékát („ez megint lehet nagyon meta”).
+- **Megvalósítva:**
+  - *Zene:* két saját szám (`tools/lakas_zene.py`: `lakas_triphop`, `lakas_progmetal`) a szekrény melletti hangfalból; megérintve triphop, progmetál, csend. A gangon az ajtón át hallani. Beszéd közben halkul, fülessel és ágyban elhallgat. Hogy melyik kié, nem derül ki.
+  - *Hangpróba* (`hangproba.gd`): amikor Bluem először ül a géphez, tizenkét valódi hang a játékból, a valódi hullámformájukkal. A lakás néha felel: a „huschika 3”-ra Terrence a szobából visszaszól, anyu mondatára elhallgat az eső és a zene, a „?” (a morajlás) pedig akkor sem áll le, ha a felvétel véget ért.
+  - *KUMOROM GT* (`autosjatek.gd`, `tools/autos.py`): vacsora után Terrence a laptopján a saját, félkész játékát csinálja; ha Bluem visszaül mellé, kipróbálhatja. Nincs cél, pont, vége. Van két rádióadó, kátyú, traktor, buszmegállóban váró zsiráf, víztorony, ami sosem jön közelebb, és egy szakasz, ahol még csak rács és üres doboz van. Libibest mindig 12.
+- **Futó játékban ellenőrizve:** a képek végignézve, a lakás beavatkozás nélkül is végigmegy, a próbajátékosok nem akadtak el. A zene füllel nem ítélhető meg.
+- **Kívülálló:** nem tudjuk.
+
+## 2026-12-30: anyu új hangja, félúton
+- **Szándék (Virág):** „legyen ez anyué mindenhol”.
+- **Megvalósítva:** a `may_*` felvételek kétharmada megvan. Hiányzik: `may_ido1`, `may_ido2`, `may_sot1`, `may_sot2`, `mayde`, és minden szóhatár, mert betelt a kulcs kerete. Amíg nincs meg mind, a játékban az előző hang szól. Folytatás: `csalad_hang.py felvesz may`, szóhatárok, `vag may`, `hang_tomorit.py`; utána az `anyu_hang.py` és a `flida_hang.py` magyar és német anyu-sorai érvénytelenek, és az `anyusorok.gd` listájába bekerül a `szob_mita` és az `nn_*` öt sora.
+
 ## 2026-12-30: otthoni állatnyelv
 - **Szándék (Virág):** a nyávogásuk sokkal hülyébb: fejhangú állatnyelv, papagájvideót utánozva („Huschikaaa? Mindjárt jön Mónika!”).
 - **Megvalósítva:** így köszönnek, így szólnak le a galériáról (három váltás forog, a harmadikra Terrence emberül felel: „Nem jön.”), és ez az utolsó szavuk a sötétben. Magyarul és angolul fölvéve (`torz_fej`); Terrence magyarul jákópapagájként, vidékiesen (`torz_pap`). A dorombolás maradt.

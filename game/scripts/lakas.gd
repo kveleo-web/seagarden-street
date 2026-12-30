@@ -372,6 +372,10 @@ func _helyek() -> void:
 			helyek[-1].fo = demo and not _tanyer      # ma Terrence főzött (kantin, első perc): előbb együtt esznek
 			if demo and not _tanyer:
 				helyek[-1]["mit"] = "eszik"
+			elif _gepez:
+				helyek[-1]["mit"] = "autos"
+			targy(86, 101, _hifi, Rect2(86, 212, 16, 28), Vector2(94, 208))
+			helyek[-1]["mit"] = "hifi"
 			targy(160, 174, _ablak, Rect2(168, 46, 46, 134), Vector2(190, 110))
 			targy(280, 296, _fuleset, Rect2(280, 186, 14, 18), Vector2(287, 184))      # a fogason, az ajtó mellett
 			helyek[-1]["mit"] = func(): return "fules_le" if _fules else "fules"
@@ -622,6 +626,9 @@ func _gep() -> void:
 		_teltel = 0.0
 
 func _blogot() -> void:
+	if not _probalt:
+		_probalt = true
+		await HangProba.fut(self, _hangra)
 	await LevelOlvas.fut(self, [{"kep": load("res://art/fejezet3/blog_lap.png"), "p": Vector2(80, 24), "rajz": _blog}], true)
 
 func _keres() -> void:
@@ -1329,10 +1336,14 @@ func _konyv() -> void:
 func _kanape() -> void:
 	while _jar:
 		await get_tree().process_frame
+	if _gepez and _teri.visible and not _film:
+		await _jatszik()
+		return
 	await _melle()
 
 var _lepcsosugo := false
 func _melle() -> void:
+	_gepez = false
 	bluem.visible = false
 	_bl_ul = _ulo(("bluem_f%d" % Beall.fules) if _fules else "bluem_felnott", 203, 235, true)
 	Beall.hang("dobban", -24.0, 1.3)
@@ -1366,6 +1377,7 @@ func _melle() -> void:
 	await var_nyomas()
 	_melegcel = 0.0
 	_vetit = false
+	_gepez = _teri.visible      # vacsora után előveszi a laptopját, és a saját játékát csinálja
 	ugrik(kamera, z.x, h, 0.7)
 	await var_(0.5)
 	kovet = k
@@ -1605,6 +1617,7 @@ func _process(dt: float) -> void:
 		_repul.t = minf(1.0, _repul.t + dt * 0.45)
 	_sziget(dt)
 	_zajong(dt)
+	_szamol(dt)
 	if _mashol > 0.0:
 		_mashol -= dt
 		if _mashol <= 0.0:      # megint a szoba
@@ -1701,6 +1714,7 @@ func _emlekek(r: Rajz) -> void:
 func _hatul(r: Rajz) -> void:
 	_holmik(r)
 	_szekreny_rajz(r)
+	_hifi_rajz(r)
 	_teas_rajz(r)
 	_emlekek(r)
 	_sziget_rajz(r)
@@ -1773,6 +1787,7 @@ func _elol(r: Rajz) -> void:
 			var fe: float = [0.5, 0.26, 0.1, 0.0][mini(_bontva, 3)]      # ami a fedél alól kiszűrődik: dobozról dobozra kevesebb
 			if fe > 0.0 and demo:
 				Ragyogas.fenyfolt(r, Vector2(d.x, d.y - 20), 46, 34, Color(1.0, 0.86, 0.55, fe * (0.8 + 0.2 * sin(_t * 1.7))))
+	_laptop_rajz(r)
 	# a korlátok a galérián járó Bluem előtt
 	for x in [14, 26, 38, 50, 62, 74]:
 		r.draw_texture_rect_region(KEP, Rect2(x, 110, 1, 18), Rect2(x, 110, 1, 18))
@@ -1787,7 +1802,7 @@ func _elol(r: Rajz) -> void:
 		for i in 3:
 			var u := fposmod(_t * 0.5 + i / 3.0, 1.0)
 			r.p(202 + i * 3 + roundf(sin(_t * 1.7 + i * 2.0) * 1.5), roundf(212 - u * 14.0), 1, 3, Color(1, 1, 1, 0.5 * (1.0 - u)))
-	if _tanyer:
+	if _tanyer and not _gepez:
 		r.draw_texture_rect_region(T, Rect2(183, 215, 26, 9), Rect2(440, 14, 28, 9))
 	if _huto:
 		r.draw_texture_rect_region(T, Rect2(403, 158, 18, 82), Rect2(337, 0, 18, 82))
@@ -1926,6 +1941,100 @@ func _sziget_rajz(r: Rajz) -> void:
 			r.p(p.x, p.y, 2, 2, Color(1.0, 0.86, 0.5, 0.9 * u))
 			r.p(p.x - 1, p.y, 4, 2, Color(1.0, 0.75, 0.4, 0.28 * u))
 			r.p(p.x, p.y - 1, 2, 4, Color(1.0, 0.75, 0.4, 0.28 * u))
+
+# --- a lakás zenéje, Bluem hangjai, Terrence játéka (Virág, 2026-12-30) ---
+# A szekrény mellett álló hangfalból triphop vagy progmetál szól. Hogy melyik kié, nem derül ki.
+const SZAMOK := ["lakas_triphop", "lakas_progmetal"]
+var _szam := 0               # 2: ki van kapcsolva
+var _szolnak: Array = []
+var _probalt := false
+var _gepez := false
+var _elnemul := 0.0
+var _zugas: AudioStreamPlayer
+func _szamol(dt: float) -> void:
+	if _szolnak.is_empty():
+		for n in SZAMOK:
+			_szolnak.append(Beall.zene(self, n, -60.0, true))
+	_elnemul = maxf(0.0, _elnemul - dt)
+	var cel := -21.0
+	if AutosJatek.most or _fules or _agyban or _mashol > 0.0 or _elnemul > 0.0:
+		cel = -60.0
+	elif _gangon:      # az ajtón át
+		cel = -34.0
+	elif _zaj and _zaj.playing:
+		cel = -31.0
+	elif _foglalt or _szint:
+		cel = -26.0
+	for i in 2:
+		_szolnak[i].volume_db = move_toward(_szolnak[i].volume_db, cel if i == _szam else -60.0, dt * 26.0)
+
+func _hifi() -> void:
+	bluem.flip_h = false
+	bluem.play("nyul")
+	await var_(0.3)
+	Beall.hang("kattan", -14.0, 1.3)
+	_szam = (_szam + 1) % 3
+	if _szam < 2:
+		_szolnak[_szam].play(0.0 if _szam == 0 else 17.5)      # a metálból a riff előtt száll be
+	await var_(0.4)
+	allj(bluem)
+
+func _hifi_rajz(r: Rajz) -> void:
+	r.p(87, 213, 14, 27, Color("4a2f2c"))
+	r.p(87, 213, 14, 1, Color("7a5044"))
+	r.p(87, 214, 1, 26, Color("64403a"))
+	r.p(89, 216, 10, 22, Color("241c28"))
+	var l := 1.0 if _szam < 2 and _szolnak.size() and fposmod(_szolnak[_szam].get_playback_position(), [0.75, 0.42][_szam]) < 0.12 else 0.0
+	for q in [[94.0, 220.0, 3.0], [94.0, 231.0, 4.0]]:
+		Kocka.kor(r, Vector2(q[0], q[1]), q[2], Color("463c50"))
+		Kocka.kor(r, Vector2(q[0], q[1]), q[2] - 2.0 + l * 0.6, Color("8a7c92"))
+	r.p(97, 236, 1, 1, Color("ffb45a") if _szam < 2 else Color("4a3a3c"))
+
+# Amit Bluem a gépén megszólaltat, arra a lakás felel: Terrence a papagájára, az eső anyu hangjára elhallgat, a morajlás pedig nem áll le vele.
+func _hangra(nev: String) -> void:
+	match nev:
+		"sz_mi_1":
+			await var_(1.7)
+			Beall.szol(self, "sz_mi_2" + ("_en" if Beall.nyelv == "en" else ""), -13.0)
+		"sz_h_1":
+			_elnemul = 5.0
+			Beall.hatterhang("eso", -50.0)
+			await var_(4.5)
+			Beall.hatterhang("eso", -26.0)
+		"morajlas":
+			_elnemul = 9.0
+			if _zugas == null:
+				_zugas = Beall.hurok(self, "morajlas")
+				var t := _zugas.create_tween()
+				t.tween_property(_zugas, "volume_db", -22.0, 3.0)
+				t.tween_interval(6.0)
+				t.tween_property(_zugas, "volume_db", -60.0, 5.0)
+				t.tween_callback(func():
+					_zugas.queue_free()
+					_zugas = null)
+
+func _jatszik() -> void:
+	bluem.visible = false
+	_bl_ul = _ulo(("bluem_f%d" % Beall.fules) if _fules else "bluem_felnott", 203, 235, true)
+	Beall.hang("dobban", -24.0, 1.3)
+	await var_(0.9)
+	_szam = await AutosJatek.fut(self, _szam % 2)      # amelyik adót hagyták, az szól tovább
+	await var_(0.6)
+	_bl_ul.queue_free()
+	_bl_ul = null
+	bluem.position.x = 214.0
+	bluem.visible = true
+
+func _laptop_rajz(r: Rajz) -> void:
+	if not _gepez or not _teri.visible:
+		return
+	r.p(187, 213, 11, 1, Color("5a566e"))
+	r.p(187, 214, 11, 1, Color("2b2938"))
+	for i in 9:
+		r.p(198 + i / 3, 213 - i, 1, 1, Color("2b2938"))
+		if i > 0:
+			r.p(197 + i / 3, 213 - i, 1, 1, Color("e8a06a") if i > 4 else Color("7a7296"))
+	Ragyogas.fenyfolt(r, Vector2(190, 206), 34, 30, Color(1.0, 0.72, 0.5, 0.2 + 0.05 * sin(_t * 1.3)))
 
 # Ha a játékos sokáig nem nyúl hozzá (Beall.MAGATOL): a jelenet magától lép tovább.
 func magatol() -> bool:
