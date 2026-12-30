@@ -294,7 +294,7 @@ func _jon() -> void:
 				_szolt = true
 				allj(bluem)
 				bluem.flip_h = _fiu.position.x < bluem.position.x
-				mond(_fiu, "rb_f1", {"auto": 1.2})
+				mond(_fiu, "rb_f1", {"vele": _fiu, "auto": 1.2})
 		_v_fiu = move_toward(_v_fiu, cel, dt * 95.0)
 		_fiu.position.x += _v_fiu * dt
 		await get_tree().process_frame
@@ -335,7 +335,7 @@ func _elso() -> void:
 	kovet = _fiu      # a kép velük marad: Bluem ezt nem hallja
 	await var_(1.0)
 	await mond(_haver, "rb_f2", {"auto": 0.9})
-	await mond(_fiu, "rb_f3", {"auto": 1.1})
+	await mond(_fiu, "rb_f3", {"vele": _fiu, "auto": 1.1})
 	Beall.hang("suttog", -17.0, 1.35)
 	await var_(0.7)
 	await _elhuznak()

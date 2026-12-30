@@ -2,12 +2,20 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – Kisváros, park, videotéka, új betűk
+
+- **Szándék (Virág):** „ez egy kisváros”, nem falu; „park van mellettünk”, és a park később fontos helyszín lehet; videotéka neonos-csemegés vagy a „congratulations” betűjével, Bleibe nélkül, dőlten; nagyobb súly a tipográfiára az egész játékban; szebb dialóguspanel.
+- **Megvalósítva:** a gólya, a tyúkok, a parasztház, a kőkereszt és a bálák kikerültek. Helyettük emeletes ház videotékával, garázssor, galambok, park (fasor, korlát, kapu, hinta, betonpad, focikapu, telefonfülke, megálló), a távolban panelek, ezek az autóút végén is. A park a `PARK` vonaltól jobbra van (`setaut.py`, `robogo.gd`), hogy önálló hely lehessen belőle. A cégér betűje: `cegres.py`, `ceger()`. A robogós fiú buboréka vele megy.
+- **Félkész, szándékosan kikapcsolva:** új dialóguspanel és betű (`panelbetu.gd`, `Buborek.stilus`: 1 tinta, 2 papír). A játékban a régi van, amíg Virág nem választ.
+- **Futó játékban ellenőrizve:** képsorok az egész sétáról és az autóút végéről, a panel két jelenetben (nappali utca, FLIDA).
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – Autóút haza, hosszú kutyasétáltatás, élő fák
 
 - **Szándék (Virág):** a helyek közt maga az út legyen az átmenet; „mehet az autóút haza a határról”; a kutyasétáltatás legyen „kevésbé gagyi”, nagyobb besétálható távval; a GRENZE és a FLIDA táblája nyíl legyen; a fa és a bokor „nem elég természetes”.
 - **Megvalósítva:**
   - `hazaut.gd`, új jelenet a FLIDA és a másnap reggeli ovi közé, mert az zárja le az 1988-as napot. A kocsi áll a képen, négy réteg megy mögötte: fenyves és hegyek, határ, jegenyék és akácok, falu, a családi ház. Közben besötétedik. A végén kiszállnak a túloldalon, bemennek a kapun, és kigyúlnak az ablakok. Balra gyorsít, jobbra lassít, Space: a rádió. Magától is hazaér, kb. 38 mp.
-  - `robogo.gd`: 880 helyett 2620 képpontos út a falu széléig (kockaház, parasztház, gólyafészek, tyúkok, megálló, kőkereszt, szalmabálák), mögötte rétegekben mozduló táj. A haver nem áll végig a képben. A fiúk után tovább lehet sétálni, és a báláknál el lehet ereszteni Argoszt. A második sétán a jelek messzebb vannak egymástól, és hazáig végig kell menni.
+  - `robogo.gd`: 880 helyett 2620 képpontos út (először falusi volt, lásd a fölötte lévő bejegyzést), mögötte rétegekben mozduló táj. A haver nem áll végig a képben. A fiúk után tovább lehet sétálni, és a végén el lehet ereszteni Argoszt. A második sétán a jelek messzebb vannak egymástól, és hazáig végig kell menni.
   - Argosz új rajza skótjuhász, külön ügetés, vágta, szimatolás, ülés.
   - Lomb: ágvégeken ülő levélcsomók, lyukak, látszó ágak, az egyforma gombócok helyett.
 - **Futó játékban ellenőrizve:** képsorok mindkét jelenetről (tartott gombbal, tétlenül, a házból indulva), a fényesség fél másodpercenként mérve: 96-ról 62-re, a legnagyobb lépés 6; minden jelenet betölt, böngészős futás hiba nélkül.
