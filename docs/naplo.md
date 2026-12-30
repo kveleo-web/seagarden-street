@@ -2,6 +2,14 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – Huntázia rádió, Libibest
+
+- **Szándék:** Virág: Budapest a játékban Libibest, és a rádió hazai helynevei is huntáziaiak legyenek („Patyvamos – Nagymaros, stb.”).
+- **Vízállásjelentés (`tools/vizallas_hang.py`, `radio.gd`):** újra fölvéve ugyanazzal a hanggal, Andriséval, ugyanazon a kopott kazettán át: „Itt a Huntázia Rádió, Libibest.”; Dunyha, Ticska, Kumorom, Eszterpom, Patyvamos, Dömpös, Szottyok, Szöszöd. A felirat az új sorokkal együtt vált.
+- **Anyu hazatéréskor:** „Na, mi újság Libibesten?” / „So, what's new in Libibest?”, mindkét nyelven újra fölvéve.
+- **Ellenőrizve:** beszédfelismerővel visszaíratva, hangerő a régihez mérve. Füllel nem ellenőriztem.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – „Áruház” neonból, és választási plakátok
 
 - **Szándék:** Virág: legyen fantasztikus „Áruház” neon, az Á a régi városi cégér kezdőbetűjére hajazzon; és legyenek 1990-es választási plakátok, „Huntázia 1990”, az átjáró falán.

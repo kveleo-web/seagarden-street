@@ -4,8 +4,8 @@ extends Node2D
 # Az elsőn a vízállásjelentés szól (tools/vizallas_hang.py), ott a felirat a hanggal együtt vált; a többi: adok.gd.
 
 const SOROK := ["r_1", "r_2", "r_3", "r_4", "r_5", "r_6", "r_7", "r_8"]
-const KEZD := [1.4, 2.92, 4.96, 9.27, 12.52, 15.8, 19.64, 24.07]      # mikor kezdődik a sor a felvételen (mp)
-const VEGE := 27.0
+const KEZD := [1.4, 4.7, 7.4, 11.6, 15.37, 18.8, 23.14, 27.19]      # mikor kezdődik a sor a felvételen (mp)
+const VEGE := 29.9
 
 var be := false
 var ado := -1
