@@ -298,3 +298,4 @@ A város valódi nevét sehol nem írjuk le; a játékban Seagarden. A képek ne
   - *Peron és parkoló:* térköves peron, kék névtábla vasoszlopon, tuja faládában, a motorkocsi az ütközőbaknál; a parkolóban a kétezres évek kisautói, mögötte tornyos, sárga ház. Kihalt környék, csak gyerekek hangja a túloldalról és az aluljáróból.
   - *Raktár:* hosszú, alacsony, palatetős teherraktár, farönkök, elöl hullámos tetejű, kivágott mintás betonkerítés, tüskés hajtások.
   - Tanulság: a táblák épek és tiszták, csak az nincs meg, amit hirdetnek.
+  - *Az állomás mellett (Virág, 2026-12-30):* málló, vörös-fehér téglafal, mögötte kopasz gyümölcsfák, kis fehér templom hagymás, cserépsapkás toronnyal, mellette kőből rakott, ablaktalan építmény, tetején ferdén levágott, fehér, íves toronnyal, mint egy kémény vagy hajókürtő. Távoli sziluettnek jó a kisállomás mögé.
