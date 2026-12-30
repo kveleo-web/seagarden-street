@@ -49,7 +49,7 @@ for x in (297, 312):
 f(313, 196, 2, 5, 'd8a848'); f(313, 196, 1, 2, 'f4d488'); f(292, 236, 38, 3, '3a3038')
 f(300, 239, 24, 2, '6a4a3a'); f(300, 239, 24, 1, '8c6448')      # lábtörlő
 # a csengő és a két névtábla helye (a betűt a játék írja rá)
-f(336, 208, 5, 5, '8a7040'); f(337, 209, 3, 3, 'e8d8a8')
+f(337, 200, 5, 5, '8a7040'); f(338, 201, 3, 3, 'e8d8a8')
 # egy kiszáradt virág, két hete még élt
 f(352, 226, 13, 13, '7a3c30'); f(350, 224, 17, 3, '94503c'); f(350, 224, 17, 1, 'b06a4c'); f(352, 238, 13, 1, '4c241f')
 for x, y, w, v in ((358, 208, 1, 16), (356, 213, 2, 1), (354, 214, 2, 4), (359, 210, 3, 1), (362, 211, 1, 5), (357, 207, 1, 1)): f(x, y, w, v, '7a6440')
@@ -90,14 +90,46 @@ def arckep(ki):      # 30x30, két szín
         K([(9, 17), (11, 19), (13, 18), (16, 18), (18, 19), (20, 17), (20, 22), (17, 26), (12, 26), (9, 22)]); R(13, 21, 16, 21, 1); e.point([(12, 20), (17, 20)], fill=1)      # szakáll, mosoly
         K([(10, 27), (19, 27), (26, 29), (3, 29)])
     return m
+# távolról rendes kis névtábla a csengő fölött: két folt-arc, két sor
 im = Image.open('art/lakas/gang.png').convert('RGBA'); q = lambda x, y, w, hh, c: im.paste(h(c) + (255,), (x, y, x + w, y + hh))
-q(334, 142, 66, 61, PAP_); q(334, 202, 66, 1, SZEL); q(399, 142, 1, 61, SZEL)      # a teteje egy vonalban az ajtókerettel
-for ki, x in (('B', 336), ('T', 368)):
-    m = arckep(ki); q(x - 1, 143, 32, 32, FEK)
-    for j in range(30):
-        for i_ in range(30): im.putpixel((x + i_, 144 + j), h(PAP_ if m.getpixel((i_, j)) else FEK) + (255,))
-for x in (331, 397): q(x, 140, 6, 4, RAG)      # ragasztószalag
+KICSI = (""".#####.
+#######
+##..###
+#.....#
+#.#.#.#
+#.....#
+##...##
+##.#.##""", """.#####.
+###.###
+#######
+#.....#
+#.#.#.#
+#.###.#
+#.###.#
+#.###.#""")
+X0, Y0 = 336, 178; q(X0, Y0, 21, 18, PAP_); q(X0, Y0 + 17, 21, 1, SZEL); q(X0 + 20, Y0, 1, 18, SZEL)
+for k, r_ in enumerate(KICSI):
+    for j, sor in enumerate(r_.split()):
+        for i_, c in enumerate(sor):
+            if c == '#': im.putpixel((X0 + 2 + k * 9 + i_, Y0 + 2 + j), h(FEK) + (255,))
+for y, w in ((12, 14), (14, 15)): q(X0 + 2, Y0 + y, w, 1, '6a6268')
+q(X0 - 2, Y0 - 1, 4, 2, RAG); q(X0 + 19, Y0 - 1, 4, 2, RAG)
 im.save('art/lakas/gang.png')
+# közelről (Virág: „lehessen ránagyítani”): snitt.gd, 160x90-es rács háromszorosan
+im = Image.new('RGBA', (160, 90)); P2 = im.load()
+for y in range(90):
+    for x in range(160):
+        u = 1.2 + 1.9 * max(0, 1 - math.hypot((x - 44) / 120, (y - 18) / 90)) + .3 * math.sin(x / 23) * math.sin(y / 17); i = max(0, min(3, int(u))); P2[x, y] = F[i + (1 if dit(x, y, u - i) else 0)] + (255,)
+q(0, 0, 22, 90, '2a1c1e'); q(0, 0, 15, 90, '6a4030'); q(14, 0, 1, 90, '452820'); q(0, 6, 9, 50, '4e2e26'); q(0, 7, 8, 49, '7a4c38'); q(0, 55, 8, 1, '8e5c44'); q(0, 64, 9, 26, '4e2e26'); q(0, 65, 8, 25, '7a4c38')      # az ajtó széle
+q(18, 0, 12, 90, '5a4e54'); q(18, 0, 1, 90, '7c7078'); q(29, 0, 1, 90, '3a3038')
+q(49, 11, 68, 63, '241c24'); q(47, 8, 68, 64, PAP_); q(47, 71, 68, 1, SZEL); q(114, 8, 1, 64, SZEL)
+for ki, x in (('B', 50), ('T', 82)):
+    m = arckep(ki); q(x - 1, 10, 32, 32, FEK)
+    for j in range(30):
+        for i_ in range(30): im.putpixel((x + i_, 11 + j), h(PAP_ if m.getpixel((i_, j)) else FEK) + (255,))
+for x in (43, 111): q(x, 6, 8, 5, RAG); q(x, 10, 8, 1, '8a7c5c')
+q(49, 79, 9, 9, '8a7040'); q(49, 79, 9, 1, 'c0a060'); q(51, 81, 5, 5, 'e8d8a8'); q(51, 85, 5, 1, 'b8a878')      # csengő
+im.save('art/snitt/nevtabla.png')
 # Terrence az ablakban, szemből, a saját színeiben: a feje a bal ablakszemben, a vállból induló karja a jobban integet (2 kép, 26x44; a bal széle a függöny)
 im = Image.new('RGBA', (52, 44)); d = ImageDraw.Draw(im); C = lambda q: h(q) + (255,)
 HAJ, HAJ2, BOR, BOR2, SZAK, POLO, POLO2 = map(C, ('4e3228', '6e4a36', 'cf946e', 'a46a52', '3c2620', '262038', '38305a'))

@@ -82,6 +82,10 @@ func _draw() -> void:
 			Iras.rajzol(self, "HÖHE", Vector2(114, 46), Color("f4f0ff"))
 			for i in 14:
 				_p(fposmod(i * 53.0 + sin(_t * 0.8 + i) * 5.0, 160.0), fposmod(i * 31.0 + _t * (7.0 + i % 3 * 3.0), 92.0) - 2.0, 1, 1, Color(1, 1, 1, 0.8))
+		"nevtabla":      # a lakás névtáblája közelről (tools/gang.py)
+			draw_texture(_kep, Vector2.ZERO)
+			Iras.rajzol(self, "Player One: B", Vector2(50, 45), Color("1c1820"))
+			Iras.rajzol(self, "Player Two: T", Vector2(50, 57), Color("1c1820"))
 		"teszter":
 			draw_texture(_kep, Vector2.ZERO)
 			var sz := Iras.szeles("TESTER")

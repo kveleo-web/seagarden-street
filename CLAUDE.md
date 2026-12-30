@@ -148,7 +148,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - **Döntések (Virág, 2026-12-30 este):**
   - **Bluem és Terrence otthon hallható.** Bluem hangja kicsit mélyebb a „mikorra tervezitek” nőénél, de nem mély, nem modoros. Terrence fiatal, nem meglett, nem dj- és nem színészhang. Otthon hülyéskednek: saját halandzsanémet rímek a háztartás tárgyairól, létező mém szövege nélkül.
   - **A lakásban mindennek legyen értelme**, és elsőre látszódjon, hogy ez a közös otthonuk. A gangon is derüljön ki, mi mire való.
-  - **Névtábla:** Terrence házi nyomata, fekete-fehér arcképek egyforma szemmel: Bluem félrefésült frufruval, Terrence fullcapben, egyenes rasztatincsekkel; „Player One: B / Player Two: T”, az ajtóval egy vonalban. A sapkán nincs márka.
+  - **Névtábla:** Terrence házi nyomata, fekete-fehér arcképek egyforma szemmel: Bluem félrefésült frufruval, Terrence fullcapben, egyenes rasztatincsekkel; „Player One: B / Player Two: T”, az ajtó mellett. Távolról rendes névtábla-méretű, közelről kitölti a képet. A sapkán nincs márka.
   - **Figurák:** a fal előtt vannak, sosem áttetszők; váll, törzs és hát egyben.
   - **A Flibs-könyv** saját, abszurd hangja a mérce, és könyvről könyvre szürreálisabb, játékosabb. Tud a játékban történtekről és a szereplőkről (monogrammal), de sosem magyarázza meg.
   - **A babás megbeszélés neve 121.** Az osztrák határon csak német lecke szól, Seagardenhez érve magyar nyolcvanas évekbeli zene.

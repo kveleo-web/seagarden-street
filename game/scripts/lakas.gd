@@ -204,8 +204,12 @@ func _gang() -> void:
 		Beall.hang("ding", -10.0, 0.8)
 		allj(bluem)
 		await var_(0.5)
-		await mond(null, "lk_ny", {"auto": 0.8, "hol": Vector2(196, 150)}), Rect2(332, 204, 12, 12), Vector2(338, 208))
+		await mond(null, "lk_ny", {"auto": 0.8, "hol": Vector2(196, 150)}), Rect2(333, 197, 12, 11), Vector2(339, 198))
 	helyek[-1]["mit"] = "csenget"
+	targy(346, 372, func():
+		Beall.hang("nesz_papir", -18.0, 1.1)
+		await Snitt.fut(self, "nevtabla", 12.0), Rect2(333, 175, 28, 22), Vector2(347, 172))
+	helyek[-1]["mit"] = "egyeb"
 	sugo("sug_seta")
 	while not benyit.b:
 		await get_tree().process_frame
@@ -271,8 +275,6 @@ func _gang_rajz(r: Rajz) -> void:
 	r.p(190, 136, 3, 44, Color("8c8084"))
 	if jatekos != null and not _foglalt:      # az ajtó a dolga: a nyíl az első pillanattól ott van
 		Jelzo.nyil(r, Vector2(311, 140), r.t)
-	Iras.rajzol(r, "Player One: B", Vector2(336, 177), Color("1c1820"))      # a tábla képe: tools/gang.py
-	Iras.rajzol(r, "Player Two: T", Vector2(336, 189), Color("1c1820"))
 
 # --- a halandzsanémet (Virág, 2026-12-30: „hülyéskedve beszéljenek”) ---
 # Amihez Bluem hozzányúl, arra Terrence rákezd, és Bluem pléhpofával befejezi. Mindegyik egyszer; a saját rímeik, nem egy létező mém.
