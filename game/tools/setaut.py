@@ -149,8 +149,6 @@ for x, y, w, c, d in ((20, 170, 18, 'c84a44', '8c3434'), (22, 164, 15, '4c8cb0',
 for x, w, y in ((44, 11, 171), (57, 13, 169)): t(X + x, y, w, 181 - y, 'b8bcc0'); t(X + x, y, 3, 181 - y, '84888e'); t(X + x - 1, y, w + 2, 1, 'dce0e0'); t(X + x + w // 2, y - 2, 2, 2, '3a3640')
 t(X + 50, 153, 2, 16, 'a87c4c'); t(X + 47, 163, 8, 5, 'c8a45c')
 t(X + 88, 146, 30, 52, 'e8e4d4'); t(X + 91, 149, 24, 49, '34363e'); t(X + 93, 160, 9, 26, '4a4c50'); t(X + 104, 154, 9, 12, 'c8b890'); t(X + 86, 196, 34, 3, 'a89a8c')      # nyitott ajtó
-t(X + 128, 178, 23, 25, 'f0eee4'); t(X + 128, 178, 4, 25, 'b8b8b8'); t(X + 128, 178, 23, 5, 'd8d8d0'); t(X + 144, 180, 4, 2, 'b03a34'); L.ell(X + 141, 193, 7, 7, 'a8acb0'); L.ell(X + 141, 193, 5, 5, '4c5868'); t(X + 138, 190, 3, 2, '8ca4b0'); t(X + 126, 203, 26, 1, '5c5058')      # mosógép
-t(X + 153, 186, 22, 17, 'b88a58'); t(X + 153, 186, 5, 17, '8c6440'); t(X + 162, 186, 3, 17, 'd0a878'); t(X + 151, 203, 25, 1, '5c5058'); t(X + 155, 176, 17, 10, 'c89a68'); t(X + 155, 176, 4, 10, '9c7448')      # dobozok
 # sarok: az óriási kék fenyő, alatta a kert, a kerítésen a molinó
 lomb(1566, 158, 30, 22, ('3a5a3a', '527848', '7a9450', 'a8ac58'), 420, (1566, 198)); fa(1532, 172, KEK)
 termesko(1494, 188, 92, 10, lambda i, j: i < 1512); t(1494, 187, 92, 1, 'e8d8b4')
@@ -237,13 +235,17 @@ L.im = vetulet.fenybe(L.im, 0, 874); SZ = np.array(L.im)[..., 3] > 0; SZ[:, :0] 
 LA = (1262, 1756 + N, 2036 + N, 2492 + N)
 for x in LA: vetulet.rud(AM, x, 4, 208, 116)
 for x in OSZ: vetulet.rud(AM, x, 5, 210, 148)
+vetulet.rud(AM, 1318 + 128, 23, 208, 183); vetulet.rud(AM, 1318 + 153, 22, 208, 181); vetulet.rud(AM, 1480, 7, 210, 189)      # mosógép, dobozok, tűzcsap
 FENYES = L.im.copy(); SOTET = vetulet.vet(L.im, np.ones_like(AM)); L.im = vetulet.vet(L.im, AM); L.p = L.im.load(); EDDIG = np.array(L.im)
 exec(sz_lampa)
 for x in LA: lampa(x)
 for x in OSZ: oszlop(x); t(x - 3, 209, 12, 2, '5e5460')
 for a, b in zip((1262,) + OSZ, OSZ + (2790,)):      # vezetékek
     for q, d in ((0, 0), (5, 1)): [t(x, (64 if a != 1262 else 78 - 14 * (x - a) / (b - a)) + q + 26 * ((x - a) / (b - a)) * (1 - (x - a) / (b - a)) * 1.4, 1, 1, '5a4a48') for x in range(max(a, HV) + 6 * (a != 1262), b) if L.p[x, 40][3] == 0 or x % 1 == 0]
-t(1480, 186, 7, 18, 'b83c34'); t(1481, 183, 5, 3, 'd85c4c'); t(1478, 191, 11, 4, 'd85c4c'); t(1480, 186, 2, 18, '842c2c'); t(1478, 204, 11, 1, '5e5460')      # tűzcsap
+X = 1318
+t(X + 128, 183, 23, 25, 'f0eee4'); t(X + 128, 183, 4, 25, 'b8b8b8'); t(X + 128, 183, 23, 5, 'd8d8d0'); t(X + 144, 185, 4, 2, 'b03a34'); L.ell(X + 141, 198, 7, 7, 'a8acb0'); L.ell(X + 141, 198, 5, 5, '4c5868'); t(X + 138, 195, 3, 2, '8ca4b0'); t(X + 126, 208, 26, 1, '5c5058')      # mosógép (kint, a járdán)
+t(X + 153, 191, 22, 17, 'b88a58'); t(X + 153, 191, 5, 17, '8c6440'); t(X + 162, 191, 3, 17, 'd0a878'); t(X + 151, 208, 25, 1, '5c5058'); t(X + 155, 181, 17, 10, 'c89a68'); t(X + 155, 181, 4, 10, '9c7448')      # dobozok (kint, a járdán)
+t(1480, 192, 7, 18, 'b83c34'); t(1481, 189, 5, 3, 'd85c4c'); t(1478, 197, 11, 4, 'd85c4c'); t(1480, 192, 2, 18, '842c2c'); t(1478, 210, 11, 1, '5e5460')      # tűzcsap
 katyu(1660, 243)
 u = np.array(L.im); m = (u == EDDIG).all(2, keepdims=True); K2 = u.shape[1] // 2      # két fél: van böngésző, amelyik 4096 képpontnál szélesebb képet nem bír
 fold = np.concatenate([np.where(m, np.array(q), u)[198:] for q in (FENYES, SOTET)])      # a föld napfényben és árnyékban: ebből rakja össze a shaders/vetulet.gdshader a hullámzó szélűt

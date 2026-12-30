@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – A háztartási bolt kirakodása a járdán
+
+- **Szándék (Virág):** a mosógép és a dobozok lógjanak rá a járdára.
+- **Megvalósítva:** a mosógép, a dobozok és a rajta ülő bácsi öt képponttal lejjebb, a járdán állnak, a járda után rajzolva; a tűzcsap eléjük került. Az árnyékuk a talpuktól indul.
+- **Futó játékban ellenőrizve:** Bluem előttük megy el.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – Családi fotók: új fejek a poszterfiú rácsán
 
 - **Szándék (Virág):** „ezek még mindig durva fejek a poszterfiúhoz képest”.

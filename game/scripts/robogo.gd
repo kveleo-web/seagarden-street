@@ -74,10 +74,10 @@ func _ready() -> void:
 	_kutyahol = Node2D.new()
 	add_child(_kutyahol)
 	var ulo := Node2D.new()      # a mosógépen ülő helye
-	ulo.position = Vector2(1453, 204)
+	ulo.position = Vector2(1453, 209)
 	add_child(ulo)
 	_mese.elottuk = [[bluem, Vector2(0, -34), 34.0], [_kutyahol, Vector2(0, -20), 36.0], [_fiu, Vector2(0, -28), 42.0], [ulo, Vector2(0, -32), 34.0]]
-	Cselekves.allat(self, "mosogepes", 1453.0, 204.0, true, -1)      # a bolt előtt, a kirakott mosógépen szotyizik
+	Cselekves.allat(self, "mosogepes", 1453.0, 209.0, true, -1)      # a bolt előtt, a kirakott mosógépen szotyizik
 	fenyforras([[Vector2(560, 110), 420.0, Color(1.0, 0.84, 0.6, 0.55)], [Vector2(1600, 110), 460.0, Color(1.0, 0.84, 0.6, 0.5)], [Vector2(2600, 120), 460.0, Color(1.0, 0.84, 0.6, 0.5)], [Vector2(3700, 120), 460.0, Color(1.0, 0.84, 0.6, 0.55)]])
 	_feny_be().nap = Vector3(-0.42, 0.28, 0.4)      # ugyanaz a nap, mint a házakon (tools/vetulet.py)
 	legkor({"feny": Vector2(420, 120), "sugar": Vector2(520, 260), "sotet": 0.12, "por": 0.35}, VILAG)
