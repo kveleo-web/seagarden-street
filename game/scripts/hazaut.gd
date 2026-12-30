@@ -61,6 +61,8 @@ func _ready() -> void:
 	_radio.z_index = 6
 	add_child(_radio)
 	Beall.hatterhang("motor", -17.0)
+	_moraj = Beall.hurok(self, "morajlas")
+	_moraj.volume_db = -60.0
 	_kerek = Beall.hurok(self, "kerek")
 	_kerek.volume_db = -22.0
 	bemenet = Callable()
@@ -179,6 +181,9 @@ func _process(dt: float) -> void:
 	for ci in _ej.get_parent().get_children():
 		if ci is Sprite2D and ci.z_index < -28:      # csak az ég
 			ci.position.x = -20.0 - u * 0.012
+	var kozel := _torony_kozel()
+	_radio.zavar = kozel
+	_moraj.volume_db = lerpf(-60.0, -15.0, sqrt(kozel))
 	var h := _menet / 235.0
 	_kerek.volume_db = lerpf(-46.0, -18.0, clampf(h, 0.0, 1.0))
 	_kerek.pitch_scale = 0.75 + 0.3 * clampf(h, 0.0, 1.5)
@@ -220,7 +225,16 @@ func _domb_fenyek(r: Rajz) -> void:
 			r.p(x0 + 3 + j * 4, 176, 3, 2, _vil(Color("f6cc7c"), "domb", a))
 
 const TANYA := [2480, 3010]
+const TORONY := 760.0      # a víztorony közepe a „fak” rétegen (tools/hazaut.py: WT)
+var _moraj: AudioStreamPlayer
+func _torony_kozel() -> float:      # 0..1, ahogy elmennek mellette
+	return smoothstep(330.0, 60.0, absf(TORONY - u * SEB.fak - 230.0))
+
 func _fak_fenyek(r: Rajz) -> void:
+	var e := pow(maxf(0.0, sin(r.t * 1.5)), 2.0) * smoothstep(0.1, 0.5, _nap)      # lassú piros lámpa az árbocon
+	if e > 0.02:
+		r.p(TORONY - 1, 2, 3, 3, _vil(Color("ff4a3c").lerp(Color("5a2830"), 1.0 - e), "fak"))
+		Ragyogas.fenyfolt(r, Vector2(TORONY, 5), 80, 56, Color(1.0, 0.2, 0.16, 0.42 * e))
 	for x in TANYA:
 		for q in [[42, 130], [70, 156]]:
 			r.p(x + q[0], q[1], 12, 11, _vil(Color("e8a850"), "fak"))

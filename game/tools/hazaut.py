@@ -98,30 +98,36 @@ def akac(x, y, m):      # magas, féloldalas törzs, laza, lapos lombfoltok, kö
 for x in range(1130, 1610, 26): jegenye(x + r.randrange(-3, 4), 184, r.randrange(74, 104), ('3e5a40', '587a4c', '8ca45c'))      # jegenyesor
 for x, m in ((560, 84), (660, 72), (690, 92), (820, 80), (1010, 88), (1046, 70), (1700, 84), (1760, 74), (1880, 88), (2060, 66)): akac(x, 190, m)
 for x in (330, 344, 370, 860, 878, 890): jegenye(x, 184, r.randrange(66, 90), ('3e5a40', '587a4c', '8ca45c'))
-# a víztorony, gyerekszemmel (Virág, 2026-12-30: „ettől szabályosan rettegtem kiskoromban”): fölfelé szélesedő szár, fölötte a tartály, alulról sötét bordák; félig a lomb mögött.
-# Az antennák Virág emléke miatt vannak rajta („mintha mindig ott lettek volna”), nem az évszám szerint.
-WT = 748
-def sav(y, w, c):      # egy sor, balról jobbra világosodik: négy tömör sáv
-    for a, b, k in ((0, .2, 0), (.2, .52, 1), (.52, .86, 2), (.86, 1, 1)): x0, x1 = round(WT - w + 2 * w * a), round(WT - w + 2 * w * b); t(x0, y, x1 - x0, 1, c[k])
-iv = lambda x: math.sqrt(max(0, 1 - ((x + .5) / 28) ** 2))
-for x in range(-28, 28):      # a kiugrás alja: lapos ellipszis, sugárban futó bordákkal
-    a, b = 71 - round(4 * iv(x)), 71 + round(9 * iv(x)); t(WT + x, a, 1, b - a + 1, '4e4a56' if x % 5 == 2 else '34323f'); t(WT + x, b, 1, 1, '66626e')
-for y in range(70, 188): sav(y, 13 + round(5 * (188 - y) / 118), ('6e6a76', '86828a', '9c9894'))      # a szár fölfelé szélesedik
-sav(70, 18, ('4a4654', '56525e', '625e66')); [sav(y, 18, ('565260', '66626c', '74706f')) for y in range(71, 75)]      # a perem árnyéka a száron
-for x, m in ((-13, 7), (-6, 4), (1, 9), (9, 5)): t(WT + x, 75, 3, m, '726e76')      # lefolyt, sötétebb beázás
-for y in range(26, 71):
-    w = 28 if y < 40 else 27 if y < 56 else 26
+# a víztorony, gyerekszemmel (Virág, 2026-12-30: „ettől szabályosan rettegtem kiskoromban”, „lehet még brutálisabb”, „szélesebb és jobban fenyegető”): az út fölé tornyosul, fölfelé egyre szélesebb, alulról látni a sötét hasát; a fák a derekáig sem érnek.
+# Az antennák Virág emléke miatt vannak rajta („mintha mindig ott lettek volna”), nem az évszám szerint. A piros lámpa és a hang: hazaut.gd (TORONY).
+WT, PE, FEL, TA = 760, 102, 76, 20      # közép, a perem magassága, a tartály fél szélessége, a teteje
+def sav(y, w, c):      # egy sor, balról jobbra világosodik: öt tömör sáv
+    for a, b, k in ((0, .13, 0), (.13, .36, 1), (.36, .66, 2), (.66, .9, 3), (.9, 1, 2)): x0, x1 = round(WT - w + 2 * w * a), round(WT - w + 2 * w * b); t(x0, y, x1 - x0, 1, c[k])
+iv = lambda x: math.sqrt(max(0, 1 - ((x + .5) / FEL) ** 2)); fent = lambda x: PE - round(11 * iv(x)); lent = lambda x: PE + round(27 * iv(x))
+for x in range(-FEL, FEL): t(WT + x, fent(x), 1, lent(x) - fent(x) + 1, '1c1a28'); t(WT + x, lent(x) - 1, 1, 2, '4a4654')      # a has: lapos ellipszis
+for q in range(-15, 16):      # sugárban futó, vastag bordák
+    a = q * .1; x0, x1 = FEL * math.sin(a), 46 * math.sin(a)
+    for k in range(28): x = x0 + (x1 - x0) * k / 27; y = PE + 26 * math.cos(a) * (1 - k / 27 * .9); t(WT + x, y, 3, 1, '363341' if q < 3 else '45414e')
+for y in range(PE - 5, 189): sav(y, 36 + round(14 * ((189 - y) / 95) ** 1.3), ('464252', '57535f', '6a666e', '7c7878'))      # a szár fölfelé szélesedik
+for y in range(PE - 8, PE + 15): sav(y, 36 + round(14 * ((189 - y) / 95) ** 1.3), ('201e2c', '262432', '2c2937', '322f3c') if y < PE + 7 else ('353240', '3e3a48', '474351', '504c58'))      # a perem árnyéka
+for x, w, m in ((-42, 5, 13), (-29, 7, 24), (-17, 4, 9), (-7, 5, 33), (5, 8, 14), (18, 4, 27), (37, 5, 11)): t(WT + x, PE + 15, w, m, '4a4654'); t(WT + x + 1, PE + 15 + m, max(1, w - 2), 6, '4a4654')      # lefolyt, sötét beázás
+for y in range(PE + 15, 186): t(WT + 27, y, 1, 1, '2c2937'); t(WT + 31, y, 1, 1, '2c2937'); y % 4 == 0 and t(WT + 28, y, 3, 1, '3c3947')      # vaslétra
+for y in range(TA, PE):
+    w = FEL + round(7 * (1 - (y - TA) / (PE - TA)) ** 1.5)
     for x in range(-w, w):
-        if y <= 71 - round(4 * iv(x)): t(WT + x, y, 1, 1, '8e9490' if x < -17 else 'b4b6a8' if x < 2 and 30 < y < 62 else 'c4c6b8' if x > 16 and y > 29 else 'a2aca2')      # nagy, más-más árnyalatú festett mezők
-for x in range(-28, 28): y = 71 - round(4 * iv(x)); t(WT + x, y - 1, 1, 2, '7a807e' if x < 6 else '8c9490')
-t(WT - 29, 25, 58, 2, '8a8c8e'); t(WT + 4, 25, 25, 1, 'd4d4c6'); t(WT + 9, 50, 2, 5, '4a4856'); t(WT + 13, 50, 2, 5, '4a4856'); t(WT - 4, 172, 8, 15, '4a4856')
-AN = '4e4a58'
-t(WT - 1, 9, 2, 16, AN); t(WT, 3, 1, 6, AN); [t(WT + d, 9, 1, 6, 'a8aaa8') for d in (-3, 2)]; t(WT - 3, 12, 6, 1, AN)      # középső árboc
-for d in (-1, 1): [t(WT + d * (2 + k), 14 + k * .8, 1, 1, '7c7a88') for k in range(14)]      # kikötő drótok
-for x, m in ((-27, 9), (-21, 6), (-15, 8), (10, 7), (20, 5), (26, 10)): t(WT + x, 25 - m, 1, m + (6 if abs(x) > 25 else 3), AN)
-for x, y, q in ((-26, 19, 4), (-20, 21, 3), (-14, 18, 3), (11, 20, 3), (21, 21, 3)): t(WT + x, y, q, q, 'c0c2bc'); t(WT + x, y + q - 1, q, 1, '8a8c8e')      # tányérok
-t(WT + 27, 16, 2, 8, 'a8aaa8')
-for x, y, a, b, n in ((WT - 38, 100, 32, 34, 900), (WT + 32, 134, 25, 24, 620)):      # két öreg fa előtte
+        if y < fent(max(-FEL, min(FEL - 1, x))): t(WT + x, y, 1, 1, '565c60' if x < -62 else '6a7072' if x < -50 else '8c8e84' if x < 0 and TA + 8 < y < PE - 18 else 'a2a498' if x > 46 and y > TA + 7 else '7c8680')      # nagy, más-más árnyalatú festett mezők
+for x in range(-FEL + 2, FEL - 2): t(WT + x, fent(x) - 4, 1, 4, '464a50' if x < 10 else '5a6062')
+for x, m in ((-44, 26), (-33, 12), (-12, 34), (8, 16), (33, 23), (58, 14)): t(WT + x, TA + 2, 3, m, '6e7674'); t(WT + x + 1, TA + 2 + m, 1, 7, '6e7674')      # rozsdás csík a tetejéről
+t(WT - FEL - 8, TA - 1, 2 * FEL + 16, 3, '4e5458'); t(WT + 10, TA - 1, FEL - 2, 1, 'a8aaa0')
+for x in (15, 30): t(WT + x, 56, 8, 15, '14121e'); t(WT + x, 56, 8, 2, '3a3e44'); t(WT + x, 71, 8, 1, 'a2a498')      # két szellőző
+t(WT - 8, 164, 16, 25, '14121e'); t(WT - 8, 164, 16, 1, '3c3947')
+AN = '3a3745'
+t(WT - 1, 5, 3, TA - 5, AN); [t(WT - 4, y, 9, 1, AN) for y in (8, 13)]; [t(WT + d, 6, 2, 8, '7c7e84') for d in (-5, 4)]      # középső árboc
+for d in (-1, 1): [t(WT + d * (3 + k), 10 + k * .3, 1, 1, '5c5a68') for k in range(30)]      # kikötő drótok
+for x, m in ((-80, 18), (-70, 11), (-58, 15), (-43, 8), (-31, 12), (28, 10), (42, 14), (55, 8), (66, 13), (80, 19)): t(WT + x, TA - m, 1, m + (16 if abs(x) > 75 else 6), AN); t(WT + x - 2, TA - m + 3, 5, 1, AN)
+for x, y, q in ((-79, 6, 7), (-69, 13, 5), (-57, 8, 6), (29, 13, 5), (43, 9, 6), (67, 12, 6)): t(WT + x, y + 1, q, q - 2, '9ea0a0'); t(WT + x + 1, y, q - 2, q, '9ea0a0'); t(WT + x + 1, y + q - 1, q - 2, 1, '6a6c74')      # tányérok
+t(WT + 81, 3, 2, 13, '7c7e84')
+for x, y, a, b, n in ((WT - 72, 150, 27, 21, 620), (WT + 70, 156, 22, 16, 420)):      # két öreg fa a tövénél
     for q in range(int(188 - y)): w = 3 + (q > 188 - y - 5); t(x - w + math.sin(q / 11), y + q, 2 * w, 1, '5a4636'); t(x - w + math.sin(q / 11), y + q, 2, 1, '7a5e48')
     lomb(x, y, a, b, ('33502f', '4a6a40', '64864e', '94a054'), n, (x, y + b * .55))
 for x in (200, 250, 392, 545, 640, 780, 930, 1080, 1260, 1450, 1650, 1820, 1910, 1990): lomb(x, 188, r.randrange(16, 26), 8, ('46643e', '5a7a4a', '8c9c50', 'a8a858'), 100)

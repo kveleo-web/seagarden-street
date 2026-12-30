@@ -12,6 +12,7 @@ var ado := -1
 var skala := Rect2()        # a világító skála
 var hol := Vector2.ZERO     # a szöveg alsó közepe
 var ero := -12.0
+var zavar := 0.0           # 0..1: valami elnyomja az adást (hazaut.gd, a víztorony)
 var _hang: AudioStreamPlayer
 var _zaj: AudioStreamPlayer
 var _s := ""
@@ -51,6 +52,9 @@ func _process(dt: float) -> void:
 	if not be:
 		return
 	_t += dt      # saját óra: a böngészőben a hang helye nem kérdezhető le megbízhatóan
+	if _t > 0.9:      # a bekapcsolás átmenete után
+		_hang.volume_db = ero - (0.0 if ado == 0 else 5.0) - 16.0 * zavar
+		_zaj.volume_db = lerpf(-60.0, -19.0, sqrt(zavar)) if zavar > 0.0 else -60.0
 	_mutato = lerpf(_mutato, float(ado) / (Adok.AUTO.size() - 1), minf(1.0, dt * 7.0))
 	_s = ""
 	if ado == 0:
