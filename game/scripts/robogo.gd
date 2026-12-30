@@ -126,9 +126,20 @@ var _kbal := false
 var _kall := 0.0
 var _szimat := 0.0
 var _szabad := []         # merre szalad, amíg nincs pórázon
+var _balra := false       # merre sétálnak: attól, hogy Bluem hátranéz, a kutya nem vált oldalt
+var _bx := -1.0
+func _merre() -> void:
+	var x := bluem.position.x
+	if _bx < 0.0 or absf(x - _bx) > 60.0:
+		_bx = x
+	_bx = maxf(_bx, x) if not _balra else minf(_bx, x)      # a legmesszebb, ameddig arra jutottak
+	if absf(x - _bx) > 12.0:
+		_balra = not _balra
+		_bx = x
 func _kutya_rajz(r: Rajz) -> void:
+	_merre()
 	var fut := not _szabad.is_empty()
-	var cel: float = _szabad[0] if fut else bluem.position.x + (-40.0 if bluem.flip_h else 42.0)
+	var cel: float = _szabad[0] if fut else bluem.position.x + (-40.0 if _balra else 42.0)
 	var regi := _kx
 	_szimat = maxf(0.0, _szimat - r.dt)
 	if absf(cel - _kx) > 5.0 and _szimat <= 0.0:
@@ -162,7 +173,8 @@ func _kutya_rajz(r: Rajz) -> void:
 	r.draw_set_transform(Vector2.ZERO)
 	if fut or _elengedve:
 		return
-	var kez := bluem.position + Vector2(-8 if bluem.flip_h else 8, -23)
+	var old := clampf((_kx - bluem.position.x) / 20.0, -1.0, 1.0)      # abban a kezében, amelyik a kutya felé esik; ha hátranéz, az a teste mellett lóg
+	var kez := bluem.position + Vector2(roundf(old * (8.0 if (old < 0.0) == bluem.flip_h else 2.0)), -23)
 	var nyak := Vector2(_kx + (-6 if _kbal else 6), y - (13 if k in [10, 11] else 19))
 	var n := int(maxf(absf(kez.x - nyak.x), absf(kez.y - nyak.y)))
 	for i in n:

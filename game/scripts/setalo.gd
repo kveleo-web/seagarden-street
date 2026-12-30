@@ -7,7 +7,8 @@ extends Jelenet
 const PILLER := 893.0                 # az átjáró két íve között
 const OSZLOPOK := [1682.0, 1810.0, 1938.0, 2066.0]
 const KIK := ["bluem_tini", "bluem_kamasz", "bluem_24", "bluem_30", "felnott"]      # a pilléren, aztán az oszlopokon túl
-const GYORS := [46.0, 42.0, 38.0, 35.0, 32.0]
+const TEMPO := [[78.0, 0.44], [73.0, 0.4], [68.0, 0.34], [63.0, 0.27], [58.0, 0.18]]      # lépés és belelendülés: koronként egy kicsivel lassabb, törés nélkül
+const BELUL := 201.0                 # anyu a házak felőli sávban megy, a kislány előtte elfér
 const AX := 1650.0
 const OBOL := 64.0
 const VEGE := 2420.0
@@ -51,7 +52,7 @@ func _ready() -> void:
 	Rajz.uj(self, -8, _madarak)
 	Rajz.uj(self, 5, _elol)
 	bluem = figura("bluem", 96.0, TALP)
-	anyu = figura("anyu", 134.0, TALP - 1.0)
+	anyu = figura("anyu", 134.0, BELUL)
 	if kezd > 0.0:
 		bluem.position.x = kezd
 		anyu.position.x = PILLER
@@ -126,7 +127,9 @@ func _no() -> void:
 	var fut := _lendul
 	bluem = uj
 	kovet = uj
-	iranyit(uj, regi.position.x, VEGE + 20.0, GYORS[_kor])
+	iranyit(uj, regi.position.x, VEGE + 20.0)
+	_seb = TEMPO[_kor][0]
+	_futam = TEMPO[_kor][1]
 	_cel = cel
 	_lendul = fut
 	_kor += 1

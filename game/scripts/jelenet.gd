@@ -110,6 +110,7 @@ var alak_feny := Color.WHITE   # a jelenet fényéhez igazítja a figurákat (es
 var _xmin := 0.0
 var _xmax := 480.0
 var _seb := 40.0
+var _futam := 0.45      # hosszabb úton ennyivel gyorsul bele
 var _cel := -1.0
 var _v := 0.0                  # a játékos pillanatnyi sebessége
 var _lendul := 0.0             # mióta megy megállás nélkül
@@ -701,6 +702,7 @@ func iranyit(f: AnimatedSprite2D, xmin: float, xmax: float, seb := 40.0) -> void
 	_xmin = xmin
 	_xmax = xmax
 	_seb = seb * (1.8 if seb >= 40.0 else 1.55)      # a szándékosan lassú séta marad lassú
+	_futam = 0.45 if _seb > 60.0 else 0.0
 	_lendul = 0.0
 	_cel = -1.0
 	_terhang(f)
@@ -796,7 +798,7 @@ func _process(delta: float) -> void:
 			_lendul = 0.0
 		# hosszabb úton, vagy ha nyomva tartják, belelendül (a szándékosan lassú séta marad lassú)
 		_lendul = minf(_lendul + delta, 1.0)
-		var gyors := 1.0 + (0.45 * smoothstep(0.25, 0.7, _lendul) if _seb > 60.0 and (_cel < 0.0 or absf(_cel - jatekos.position.x) > 30.0) else 0.0)
+		var gyors := 1.0 + (_futam * smoothstep(0.25, 0.7, _lendul) if _futam > 0.0 and (_cel < 0.0 or absf(_cel - jatekos.position.x) > 30.0) else 0.0)
 		_v = move_toward(_v, irany * _seb * gyors, 700.0 * delta)
 		_megy(delta)
 	elif _v != 0.0:

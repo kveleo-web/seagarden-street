@@ -2,6 +2,14 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – Sétálóutca és kutyaséta: ki hol megy, ki merre néz
+
+- **Szándék:** a GPT mozgásnaplójának két megfigyelése (Virág: „Mehet az utca és a kutya”). Új rajz és hang nincs.
+- **Sétálóutca (`setalo.gd`):** anyu nyolc képponttal beljebb, a házak felőli sávban megy, a kislány előtte fut el, a lábuk nem ér össze. A tempó koronként egy kicsit lassul: a futás csúcsa eddig 110-ről 59-re esett egyetlen oszlopnál, most 120, 112, 102, 91, 80, és onnan áll be 68-ra (képpont/másodperc).
+- **Kutyaséta (`robogo.gd`):** Argosz azon az oldalon marad, amerre sétálnak. Ha Bluem csak hátranéz, a helyén marad (eddig átszaladt a túloldalra); ha tényleg visszafordulnak, vele fordul. A póráz abból a kezéből indul, amelyik a kutya felé esik.
+- **Ellenőrizve a futó játékban:** régi és új egymás mellett, lemérve.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – GPT mozgásnaplója: az első három pont
 
 - **Szándék:** a b738c70-es változathoz írt mozgáskritika első három pontja; a többi megfigyelés, azokhoz most nem nyúltunk.
