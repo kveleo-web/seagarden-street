@@ -388,7 +388,7 @@ Angolul:
 - Férfi: Meg az a kérdés, a végén. Amikor már mindenki menne.
 - Nő: Csak egy gyors kérdés.
 - Férfi: És fölteszi a kezét. Kamerába. Integet, hogy lássák.
-- Nő: Nekem ilyenkor szekunder szégyenem van. (új szöveg, a felvétel még a régi)
+- Nő: Nekem ilyenkor szekunder szégyenem van.
 - Férfi: Én lehalkítom. De mosolygok.
 - Nő: Mondtam is neki, hogy nagyon jó kérdés volt, Zsolti.
 - Férfi: És mi volt a kérdés?
@@ -405,7 +405,7 @@ Angolul:
 - Férfi: And then the question, at the end. When everybody's trying to leave.
 - Nő: Just one quick question.
 - Férfi: And he puts his hand up. On camera. Waves it, so they'll see him.
-- Nő: I get second-hand embarrassment every time. (új szöveg, a felvétel még a régi)
+- Nő: I get second-hand embarrassment every time.
 - Férfi: I turn the sound down. But I smile.
 - Nő: I did tell him, that was a very good question, Zsolti.
 - Férfi: What was the question?
@@ -419,7 +419,7 @@ Angolul:
 - Óvoda előtt, 1988: két anyuka a kapunál, a másik gyerek uzsonnájáról.
 - Táncóra: anyukák a padon, valaki más lányának a lábáról.
 
-## Vonat: a két néni (`vonat.txt`), KÉSZ (a felvétel még a régi szöveget mondja, 2026-12-30)
+## Vonat: a két néni (`vonat.txt`), KÉSZ (új felvétel: 2026-12-30)
 - Idős néni: A Judit lánya is ezzel szokott hazajönni. Minden pénteken.
 - Zöld kabátos: Még mindig egyedül?
 - Idős néni: Még mindig. Egy táskával.
@@ -541,4 +541,4 @@ Angolul (`lepcso_en.txt`):
 
 A néni mondatai később mind visszajönnek: „Ez már az övé”, „Nagyon jó kérdés. Felírom.”, „Az a lakás a miénk is”, „Hagyja csak nyitva”, „És egyébként?”, „Magától is rájött”.
 
-**Változás (Virág javításai a párbeszédlapon, 2026-12-30):** a fenti sorok már az új szöveget mutatják; a hangfelvétel még a régi. Az új fölvételnél a „Vagy keressen mást.” visszakerül a férfihoz mindkét nyelven, mert a nő válasza már „Vagy végeztünk, igen.” (`iroda_hang.py`: a `d.pop(7)` törlendő). A duo3 13. sorától a zsolti2 szól a játékban, ezért a javítások oda is átkerültek.
+**Változás (Virág javításai a párbeszédlapon, 2026-12-30):** a fenti sorok az új szöveget mutatják, és a felvétel is ezt mondja (`duo_uj`, `duo_en`, `duo3_en_uj`, `zsolti2`, `zsolti2_en`, `vonat`, `vonat_en`). A „Vagy keressen mást.” visszakerült a férfihoz. A duo3 13. sorától a zsolti2 szól a játékban, ezért a javítások oda is átkerültek.

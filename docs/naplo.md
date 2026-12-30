@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – Az ebédlő és a vonat új felvételei
+
+- **Szándék (Virág):** „Vedd föl mindet”: a hangok is a javított szöveget mondják.
+- **Megvalósítva:** öt ebédlői és két vonatos beszélgetés, ugyanazokkal a hangokkal (3529 kredit; a magyar szomszéd asztal háromszor készült, az „Apgarja” miatt). A férfi megint kimondja, hogy „Vagy keressen mást.” A palatábla szlogenjei az új időkhöz és szöveghez igazodnak, a két néni mozgása is (`vonat.gd`: SOROK).
+- **Ellenőrizve:** a felvételeket gépi leirat vetette össze a szöveggel; emberi fül még nem hallotta. A két jelenet lefut.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – A mesetapéta kontúr nélkül szivárog be
 
 - **Szándék (Virág):** az áttűnés „ne ilyen kontúros legyen, hanem pixelartosabb”.

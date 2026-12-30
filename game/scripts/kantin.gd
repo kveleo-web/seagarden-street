@@ -267,8 +267,8 @@ func _hangos() -> float:      # falatról falatra közelebb
 var _most := ""
 var _hol := 0.0
 const SZLOGEN := {
-	"duo_": [[0.0, ["Húszmillió önrész.", "Bleibe verbunden."], ["Twenty million down.", "Bleibe verbunden."]], [0.11, ["Tízes Apgar.", "Jó kezdés."], ["Apgar: ten.", "A good start."]], [0.22, ["Nem saját lakás.", "Saját gyerekszoba."], ["Not your own flat.", "Your own nursery."]], [0.34, ["Három év otthon.", "Így beszéltük meg."], ["Three years at home.", "That's the deal."]], [0.44, ["Kati jól van.", "Persze."], ["Kati is fine.", "Sure."]], [0.52, ["Kertes ház,", "vagy végeztünk."], ["House with a yard,", "or we're done."]], [0.6, ["Tízet futunk.", "Na jó, ötöt."], ["We run ten.", "All right, five."]], [0.68, ["Ha nem vagyunk ott,", "nem csinálnak semmit."], ["If we're not there,", "nothing gets done."]], [0.8, ["Éjjel nem kelünk.", "Másnap munka."], ["We don't do nights.", "Work tomorrow."]], [0.87, ["Kétszer?", "Kétszer."], ["Twice?", "Twice."]], [0.93, ["A motor marad.", "beliBE"], ["The bike stays.", "beliBE"]]],
-	"alfredo_": [[0.0, ["Ötvenezer. Húsz perc.", "Legalább ránk néz."], ["Fifty thousand.", "At least he looks at us."]], [0.13, ["Ez most alfredo?", "Ki van írva."], ["Is this alfredo?", "It's on the sign."]], [0.3, ["Selymes.", "Majonézzel."], ["Smooth.", "With mayo."]], [0.5, ["Zsolti főz.", "Öt doboz cukkini."], ["Zsolti cooks.", "Five boxes of zucchini."]], [0.72, ["Nem rossz ember.", "Hát, ő..."], ["Not a bad person.", "He's just..."]], [0.88, ["A pogácsa jó volt.", "Egy kicsit sós."], ["The scones were good.", "A bit salty."]]]}
+	"duo_": [[0.0, ["Húszmillió önrész.", "Bleibe verbunden."], ["Twenty million down.", "Bleibe verbunden."]], [0.13, ["Tízes Apgar.", "Jó kezdés."], ["Apgar: ten.", "A good start."]], [0.27, ["Nem saját lakás.", "Saját gyerekszoba."], ["Not your own home.", "Your own bedroom."]], [0.37, ["Három év otthon.", "Így beszéltük meg."], ["Three years at home.", "That's the deal."]], [0.45, ["Kati jól van.", "Persze."], ["Kati is fine.", "Sure."]], [0.57, ["Kertes ház,", "vagy végeztünk."], ["House with a yard,", "or somebody else."]], [0.63, ["Tízet futunk.", "Na jó, ötöt."], ["We run ten.", "All right, five."]], [0.71, ["Ha nem vagyunk ott,", "nem csinálnak semmit."], ["If we're not there,", "nothing gets done."]], [0.8, ["Éjjel nem kelünk.", "Másnap munka."], ["We don't do nights.", "Work tomorrow."]], [0.89, ["Kétszer?", "Kétszer."], ["Twice?", "Twice."]], [0.93, ["A motor marad.", "beliBE"], ["The bike stays.", "beliBE"]]],
+	"alfredo_": [[0.0, ["Ötvenezer. Húsz perc.", "Legalább ránk néz."], ["Fifty thousand.", "At least she looks at us."]], [0.11, ["Ez most alfredo?", "Ki van írva."], ["Is this alfredo?", "It's on the sign."]], [0.3, ["Selymes.", "Majonézzel."], ["Smooth.", "With mayo."]], [0.44, ["Zsolti főz.", "Öt doboz cukkini."], ["Zsolti cooks.", "Five boxes of zucchini."]], [0.64, ["Te vagy a legfontosabb.", "Még egy órát."], ["You matter most.", "One more hour."]], [0.93, ["A pogácsa jó volt.", "Anyuka sütötte."], ["The scones were good.", "Mom made them."]]]}
 # A mennyezetre szerelt céges kijelző, majdnem falig ér; ugyanaz a reklám fut rajta, mint a nyitó snitten (Virág, 2026-12-29).
 const LED := Rect2(14, 5, 452, 50)
 func _kijelzo() -> void:
@@ -357,7 +357,7 @@ func _asztal() -> void:      # a szomszéd asztal, egyben felvéve; újra beülv
 			ido += dt
 			_most = b
 			_hol = ido / Beall.hossz(n)
-			if b == "duo_" and _hol > 0.115 and not _tizes:      # a tízes
+			if b == "duo_" and _hol > 0.14 and not _tizes:      # a tízes
 				_tizes = true
 				if _hallja_oket() and not _nyel and _figyel:
 					Snitt.fut(self, "hatulrol", 2.2)
