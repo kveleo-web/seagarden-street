@@ -58,6 +58,7 @@ func _ready() -> void:
 		anyu.position.x = PILLER
 	kamerat(1.0, 135.0, bluem, int(UTCA.get_width()))
 	Beall.hatterhang("zsongas", -25.0)
+	Mutatvany.setalo(self)
 	_szinez()
 	_indul()
 

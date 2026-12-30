@@ -1,0 +1,82 @@
+"""A körfolyosó Bluem ajtaja előtt (Virág, 2026-12-30: „azt sem tudom, hol vagyok”). Ugyanazon a rácson, mint a lakás belseje: az ajtó és a két ablak
+ugyanott van, ezért amikor a fal lepereg, minden a helyén marad. A formák a lépcsőház képéé (art/lepcsohaz). -> art/lakas/gang.png. A korlát nincs előtte: metszetben látjuk, és nem vágja ketté Bluemet
+python3 tools/gang.py"""
+import random, math
+from PIL import Image, ImageDraw
+r = random.Random(12); W, H = 480, 270
+def h(s): return tuple(int(s[i:i + 2], 16) for i in (0, 2, 4))
+B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+def dit(x, y, u): return u > (B[y % 4 * 4 + x % 4] + .5) / 16
+im = Image.new('RGB', (W, H), h('16121c')); P = im.load(); d = ImageDraw.Draw(im); f = lambda x, y, w, v, c: d.rectangle((x, y, x + w - 1, y + v - 1), fill=h(c)) if w > 0 and v > 0 else None
+# fal: sötét vakolat, a két lámpa és az ablakok körül fölmelegszik
+F = [h(c) for c in ('2c232b', '392d31', '4c3b38', '655043', '80684e')]
+LAMPA = [(262, 44, 118, 150), (311, 170, 74, 96)]
+for y in range(22, 239):
+    for x in range(W):
+        u = .7 + max(2.9 * max(0, 1 - math.hypot((x - a) / c, (y - b) / e)) for a, b, c, e in LAMPA) + .5 * max(0, 1 - math.hypot((x - 191) / 90, (y - 120) / 120)) + .35 * math.sin(x / 47 + 1) * math.sin(y / 39)
+        u = max(0, min(3.99, u)); i = int(u); P[x, y] = F[i + (1 if dit(x, y, u - i) else 0)]
+# lepergett vakolat: téglák
+for cx, cy, w, v in ((36, 60, 24, 12), (440, 78, 30, 16), (252, 206, 18, 8)):
+    for y in range(-v, v):
+        for x in range(-w, w):
+            q = (x / w) ** 2 + (y / v) ** 2 + .22 * math.sin((x + cx) // 4 * 1.9) * math.cos((y + cy) // 3 * 2.3)
+            if q < .72:
+                s = (cy + y) // 6; fuga = (cy + y) % 6 == 0 or (cx + x + s % 2 * 6) % 12 == 0
+                P[cx + x, cy + y] = h('2a1c22' if fuga else ('6a3a38', '7a4540', '5a3034')[(s * 5 + (cx + x + s % 2 * 6) // 12 * 3) % 3])
+# a fölső gang alja, konzolok, esővízcsatorna
+f(0, 0, W, 22, '1a151f'); f(0, 12, W, 8, '3a3440'); f(0, 12, W, 1, '5c5460'); f(0, 20, W, 2, '100c14')
+for x in range(20, W, 92):
+    for k in range(16): f(x, 22 + k, 2, 1, '14101a'); f(x + 2, 22 + k, max(0, 16 - k), 1, '241d28' if k % 5 else '14101a')
+f(386, 22, 5, 217, '2a2630'); f(386, 22, 1, 217, '4c4654'); f(384, 96, 9, 4, '3a3440'); f(384, 180, 9, 4, '3a3440')
+def ablak(x, y, w, v, fug):      # keret, párkány, meleg üveg, osztás
+    f(x - 5, y - 5, w + 10, v + 7, '7c7078'); f(x - 5, y - 5, w + 10, 1, 'a89c9e'); f(x - 5, y - 5, 1, v + 7, '94888c'); f(x + w + 4, y - 5, 1, v + 7, '4c434c'); f(x - 2, y - 2, w + 4, v + 4, '4a4048')
+    for b in range(v):
+        for a in range(w):
+            u = 1.1 * max(0, 1 - math.hypot((a - w * .62) / w / .9, (b - v * .42) / v / .75)); i = int(u * 3.2); P[x + a, y + b] = [h(c) for c in ('b87438', 'd89a48', 'ecb85c', 'f8d484')][min(3, i + (dit(x + a, y + b, u * 3.2 - i) if i < 3 else 0))]
+    for a in range(fug):      # a függöny két széle, redőkkel
+        for q in (x + a, x + w - 1 - a): f(q, y, 1, v, ('8a2438', '6e1c32', 'a83444')[(a // 2) % 3])
+def osztas(x, y, w, v, k):
+    f(x + w // 2 - 1, y, 3, v, '8c8084'); f(x + w // 2 - 1, y, 1, v, 'b0a4a4')
+    for b in k: f(x, y + b, w, 2, '8c8084'); f(x, y + b, w, 1, 'b0a4a4')
+    f(x - 8, y + v + 2, w + 16, 5, '8c8084'); f(x - 8, y + v + 2, w + 16, 1, 'b8acac'); f(x - 6, y + v + 7, w + 12, 2, '221a22')
+ablak(170, 48, 42, 132, 8); osztas(170, 48, 42, 132, (40, 86)); ablak(98, 48, 40, 58, 0); osztas(98, 48, 40, 58, (18,))
+# az ajtó: fölül világító felülvilágító, kétszárnyú, kopott barna
+f(292, 142, 38, 97, '5a4e54'); f(292, 142, 38, 1, '94888c'); f(292, 142, 1, 97, '7c7078'); f(296, 146, 30, 93, '2a1c1e')
+f(298, 148, 26, 11, 'f0b45c'); f(298, 148, 26, 3, 'f8d484'); f(310, 148, 2, 11, '4a3028'); f(296, 159, 30, 3, '4a3028')
+for x in (297, 312):
+    f(x, 162, 14, 77, '6a4030'); f(x, 162, 1, 77, '8a5a40'); f(x + 13, 162, 1, 77, '452820')
+    for y, v in ((167, 26), (199, 32)): f(x + 3, y, 8, v, '4e2e26'); f(x + 4, y + 1, 7, v - 1, '7a4c38'); f(x + 4, y + v - 1, 7, 1, '8e5c44')
+f(313, 196, 2, 5, 'd8a848'); f(313, 196, 1, 2, 'f4d488'); f(292, 236, 38, 3, '3a3038')
+f(300, 239, 24, 2, '6a4a3a'); f(300, 239, 24, 1, '8c6448')      # lábtörlő
+# a csengő és a két névtábla helye (a betűt a játék írja rá)
+f(336, 180, 5, 5, '8a7040'); f(337, 181, 3, 3, 'e8d8a8')
+# egy kiszáradt virág, két hete még élt
+f(352, 226, 13, 13, '7a3c30'); f(350, 224, 17, 3, '94503c'); f(350, 224, 17, 1, 'b06a4c'); f(352, 238, 13, 1, '4c241f')
+for x, y, w, v in ((358, 208, 1, 16), (356, 213, 2, 1), (354, 214, 2, 4), (359, 210, 3, 1), (362, 211, 1, 5), (357, 207, 1, 1)): f(x, y, w, v, '7a6440')
+f(353, 218, 2, 1, '94784a'); f(361, 216, 2, 1, '94784a'); f(369, 238, 3, 1, '94784a')
+# a szomszéd sötét ajtaja és egy babakocsi helyett: bicikli nélkül, csak egy söprű
+f(416, 142, 34, 97, '3c343c'); f(420, 146, 26, 93, '1c1620'); f(422, 148, 22, 11, '28263a'); f(420, 159, 26, 3, '2c2028')
+for x in (421, 434): f(x, 162, 12, 77, '33303a'); f(x, 162, 1, 77, '4a4652'); f(x + 2, 167, 8, 26, '28252e'); f(x + 2, 199, 8, 32, '28252e')
+f(405, 176, 2, 52, '6a5238'); f(402, 226, 8, 12, '8a6c40'); f(402, 226, 8, 2, '5a4428'); f(404, 230, 1, 8, '6a5230'); f(407, 230, 1, 8, '6a5230')
+# lámpa a mennyezeten
+f(260, 22, 4, 14, '2a2630'); f(253, 36, 18, 3, '4c4654'); f(256, 39, 12, 5, 'f8e8b0'); f(258, 44, 8, 1, 'e8c070')
+# a gang kőlapja és ami alatta van
+f(0, 239, W, 1, '7c7076'); f(0, 240, W, 7, '5a5058'); f(0, 247, W, 2, '2a232c')
+for x in range(-6, W, 40): f(x, 240, 1, 7, '3e363f')
+for x in range(296, 326): 
+    for y in range(240, 247):
+        if dit(x, y, .55 * (1 - abs(x - 311) / 15)): P[x, y] = h('a87c50')
+f(0, 249, W, 21, '17121d')
+for x in range(20, W, 92):
+    for k in range(14): f(x, 249 + k, 2, 1, '0e0b13'); f(x + 2, 249 + k, max(0, 14 - k), 1, '241d28')
+im.save('art/lakas/gang.png')
+# Terrence az ablakban, szemből: fej, hosszú raszta, váll, törzs egyben; az egyik karja fölemelve integet (2 kép, 30x44)
+im = Image.new('RGBA', (60, 44)); d = ImageDraw.Draw(im); A = h('5c3026') + (255,); S_ = h('442220') + (255,)
+for k in range(2):
+    o = k * 30; pl = lambda q, c=A: d.polygon([(o + a, b) for a, b in q], fill=c)
+    pl([(2, 43), (2, 27), (5, 21), (11, 18), (17, 18), (22, 21), (24, 26), (24, 43)])      # váll és törzs
+    pl([(11, 12), (17, 12), (18, 20), (10, 20)]); pl([(10, 3), (12, 1), (16, 1), (18, 3), (18, 11), (16, 15), (12, 15), (10, 11)])      # nyak, fej
+    pl([(8, 5), (10, 1), (13, 0), (16, 0), (19, 2), (20, 6), (21, 18), (21, 27), (18, 28), (18, 14), (17, 6), (11, 6), (10, 14), (10, 28), (7, 27), (7, 16)], S_)      # raszták a vállán
+    q = [(20, 21), (24, 24), (26, 19), (26, 12), (23, 12), (22, 17)] if k == 0 else [(20, 21), (24, 24), (28, 19), (29, 13), (26, 11), (24, 17)]      # fölkar és alkar a vállból
+    pl(q); x = 22 if k == 0 else 25; d.rectangle((o + x, 8, o + x + 4, 12), fill=A); [d.line((o + x + a, 6 if a % 4 else 7, o + x + a, 8), fill=A) for a in (0, 2, 4)]
+im.save('art/lakas/gang_terrence.png')

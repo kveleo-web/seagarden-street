@@ -164,9 +164,144 @@ func _zsolti() -> void:
 	Beall.kiallt = false
 	Beall.zsolti = true
 
+# --- a gangon, az ajtajuk előtt (Virág, 2026-12-30: „azt sem tudom, hol vagyok”). A két névtábla és az égő ablak mondja meg.
+# Amikor benyit, a fal képpontonként lepereg, és ott a lakás: az ajtó és az ablakok ugyanott vannak.
+var _gangon := false
+var _ablaknal := 0.0      # Terrence az ablakban, ha bekopog hozzá
+var _megerkezett := false
+func _gang() -> void:
+	_gangon = true
+	_sotet = 0.0
+	var fal := Sprite2D.new()
+	fal.texture = load("res://art/lakas/gang.png")
+	fal.centered = false
+	fal.z_index = 13
+	fal.material = ShaderMaterial.new()
+	fal.material.shader = preload("res://shaders/atvalt.gdshader")
+	add_child(fal)
+	var rajz := Rajz.uj(self, 13, _gang_rajz)
+	bluem = figura("felnott", 470, 240)
+	bluem.z_index = 14
+	iranyit(bluem, 16, 466, 50)
+	helyek.clear()
+	var benyit := {"b": false}
+	targy(300, 324, func(): benyit.b = true, Rect2(292, 142, 38, 97), Vector2(311, 138))
+	helyek[-1].fo = true
+	helyek[-1]["mit"] = "bemegy"
+	targy(172, 210, func():
+		bluem.play("nyul")
+		await var_(0.35)
+		for i in 3:
+			Beall.hang("koppan", -14.0, 1.9)
+			await var_(0.16)
+		_ablaknal = 3.2
+		allj(bluem)
+		await var_(1.2), Rect2(166, 44, 52, 140), Vector2(191, 112))
+	helyek[-1]["mit"] = "kopog"
+	targy(328, 344, func():
+		bluem.play("nyul")
+		await var_(0.35)
+		Beall.hang("ding", -10.0, 0.8)
+		allj(bluem)
+		await var_(0.5)
+		await mond(null, "lk_ny", {"auto": 0.8, "hol": Vector2(196, 150)}), Rect2(332, 176, 12, 12), Vector2(346, 176))
+	helyek[-1]["mit"] = "csenget"
+	sugo("sug_seta")
+	while not benyit.b:
+		await get_tree().process_frame
+	sugo("")
+	jatekos = null
+	helyek.clear()
+	_ablaknal = 0.0
+	await setal(bluem, 311, 50)
+	Beall.hang("kattan", -10.0, 0.8)
+	await var_(0.45)
+	_ajto = 1.0
+	Beall.hang("dobban", -18.0, 1.3)
+	rajz.queue_free()
+	var tw := create_tween().set_parallel()
+	tw.tween_method(func(v: float): fal.material.set_shader_parameter("u", v), 0.0, 1.0, 1.5)
+	await tw.finished
+	fal.queue_free()
+	bluem.z_index = 2
+	_ajto = 0.0
+	Beall.hang("kattan", -12.0, 1.2)
+	_gangon = false
+	_megerkezett = true
+	bluem.flip_h = true
+	_teri.frame = 1
+	await mond(_teri, "lk_t0", {"auto": 1.0})
+	_teri.frame = 0
+	_szintre(0)
+
+func _gang_rajz(r: Rajz) -> void:
+	# Terrence árnyéka a függönyök közt: néha elmegy az ablak előtt, a kopogásra megáll és integet. Innen tudni, hogy itthon van.
+	_ablaknal = maxf(0.0, _ablaknal - r.dt)
+	var jar := fposmod(r.t, 9.0) - 2.0
+	var u := minf(smoothstep(3.2, 2.8, _ablaknal), smoothstep(0.0, 0.4, _ablaknal))
+	var arny: Sprite2D = r.d.get("arny")
+	if arny == null:
+		arny = Sprite2D.new()
+		arny.centered = false
+		arny.region_enabled = true
+		arny.show_behind_parent = true
+		arny.modulate = Color(0.42, 0.24, 0.2)
+		r.add_child(arny)
+		r.d["arny"] = arny
+	arny.visible = u > 0.0 or (jar > 0.0 and jar < 2.6)
+	if arny.visible:
+		var tex: Texture2D = preload("res://art/lakas/gang_terrence.png")
+		var hol := Rect2(30.0 * (int(_ablaknal * 4.0) % 2), 0, 30, 44)
+		var x := 190.0
+		var y := roundf(180.0 - 42.0 * u)
+		if u <= 0.0:
+			var kep: AtlasTexture = (load(ALAK["terrence"][0]) as SpriteFrames).get_frame_texture("walk", int(jar * 7.0) % 8)
+			tex = kep.atlas
+			hol = kep.region
+			x = roundf(lerpf(146.0, 236.0, jar / 2.6))
+			y = 138.0
+		var w := hol.size.x
+		var x0 := maxf(178.0, x - w / 2.0)
+		var x1 := minf(204.0, x + w / 2.0)
+		arny.visible = x1 > x0
+		arny.texture = tex
+		arny.modulate = Color(0.42, 0.24, 0.2) if u <= 0.0 else Color.WHITE
+		arny.position = Vector2(x0, y)
+		arny.region_rect = Rect2(hol.position + Vector2(x0 - (x - w / 2.0), 0), Vector2(maxf(0.0, x1 - x0), minf(hol.size.y, 180.0 - y)))
+	r.p(190, 136, 3, 44, Color("8c8084"))
+	if jatekos != null and not _foglalt:      # az ajtó a dolga: a nyíl az első pillanattól ott van
+		Jelzo.nyil(r, Vector2(311, 140), r.t)
+	r.p(334, 150, 34, 12, Color("8a7040"))      # az övé sárgaréz; a Terrence-é ragasztott cetli, utólag került alá
+	r.p(334, 150, 34, 1, Color("d8b870"))
+	Iras.rajzol(r, "Bluem", Vector2(338, 151), Color("2a1c14"))
+	r.p(333, 164, 47, 12, Color("e4dcc8"))
+	r.p(333, 175, 47, 1, Color("a89c88"))
+	r.p(330, 163, 6, 3, Color("c8b888"))
+	r.p(377, 163, 6, 3, Color("c8b888"))
+	Iras.rajzol(r, "Terrence", Vector2(336, 165), Color("3a4a7a"))
+
+# --- a halandzsanémet (Virág, 2026-12-30: „hülyéskedve beszéljenek”) ---
+# Amihez Bluem hozzányúl, arra Terrence rákezd, és Bluem pléhpofával befejezi. Mindegyik egyszer; a saját rímeik, nem egy létező mém.
+var _rimelt := []
+func _rimel(n: int) -> void:
+	if not demo or n in _rimelt or _agyban or (_fules and n != 1):
+		return
+	_rimelt.append(n)
+	var t: Node2D = _jar if _jar else _teri
+	var b: Node2D = _bl_ul if _bl_ul else bluem
+	await mond(t, "kb%d_t" % n, {"auto": 0.5})
+	await mond(b, "kb%d_b" % n, {"auto": 0.9})
+	if _rimelt.size() == 3:
+		await var_(0.5)
+		await mond(_jar if _jar else _teri, "kb_v1", {"auto": 0.7})
+		await mond(_bl_ul if _bl_ul else bluem, "kb_v2", {"auto": 1.2})
+
 func _futas() -> void:
 	if Beall.kiallt:
 		_zsolti()
+	if demo and not este:
+		await _gang()
+		return
 	_ajto = 1.0
 	bluem = figura("felnott", 311, 238)
 	bluem.z_index = 2
@@ -209,33 +344,41 @@ func _helyek() -> void:
 		0:
 			hely(130, 146, _maszik.bind(1), false, false, Vector2(136, 196))
 			hely(230, 243, _maszik.bind(2), false, false, Vector2(240, 196))
+			if demo and _tanyer:      # megvacsoráztak: innen az ágy a dolga
+				helyek[-1].fo = true
+				helyek[-1]["mit"] = "felmegy"
 			if not _gep_ki:
 				targy(18, 44, _gep, Rect2(19, 177, 24, 17), Vector2(31, 172))
 			if Beall.patko:
 				targy(228, 246, _patko_szol, Rect2(227, 98, 20, 22), Vector2(237, 100))
 			if Beall.rajza == 2:
 				targy(228, 246, _rajzat, Rect2(229, 64, 60, 36), Vector2(259, 78))
-			diszlet(66, 82, _szekreny, Rect2(64, 152, 18, 88), Vector2(73, 160))
+			targy(66, 82, _szekreny, Rect2(64, 152, 18, 88), Vector2(73, 160))
 			targy(106, 127, _fotok, Rect2(110, 146, 30, 20), Vector2(125, 142))
-			diszlet(148, 156, _kopog, Rect2(146, 100, 8, 60), Vector2(150, 140))
+			targy(148, 156, _kopog, Rect2(146, 100, 8, 60), Vector2(150, 140))
 			targy(176, 214, _kanape, Rect2(158, 196, 60, 40), Vector2(200, 186))
 			helyek[-1].fo = demo and not _tanyer      # ma Terrence főzött (kantin, első perc): előbb együtt esznek
-			diszlet(160, 174, _ablak, Rect2(168, 46, 46, 134), Vector2(190, 110))
+			if demo and not _tanyer:
+				helyek[-1]["mit"] = "eszik"
+			targy(160, 174, _ablak, Rect2(168, 46, 46, 134), Vector2(190, 110))
 			targy(280, 296, _fuleset, Rect2(280, 186, 14, 18), Vector2(287, 184))      # a fogason, az ajtó mellett
 			helyek[-1]["mit"] = func(): return "fules_le" if _fules else "fules"
 			targy(302, 322, _bejarat, Rect2(296, 146, 30, 94), Vector2(311, 150))
 			targy(352, 370, _tea, Rect2(350, 184, 16, 16), Vector2(358, 180))
-			diszlet(384, 402, _huto_nyit, Rect2(386, 158, 17, 82), Vector2(394, 172))
-			diszlet(411, 432, _tukor, Rect2(413, 150, 20, 26), Vector2(422, 158))
+			targy(384, 402, _huto_nyit, Rect2(386, 158, 17, 82), Vector2(394, 172))
+			targy(411, 432, _tukor, Rect2(413, 150, 20, 26), Vector2(422, 158))
 			targy(450, 466, _zuhanyoz, Rect2(446, 142, 24, 90), Vector2(456, 150))
 		1:
 			hely(82, 92, _maszik.bind(0), false, false, Vector2(88, 84))
 			diszlet(16, 40, _fuzer_, Rect2(10, 38, 78, 14), Vector2(28, 54))
 		2:
 			hely(290, 298, _maszik.bind(0), false, false, Vector2(292, 84))
-			if (_dob.is_empty() or _dob[0].nyit) and (_tanyer or not demo):
-				targy(308, 344, _lefekszik, Rect2(294, 104, 58, 24), Vector2(326, 98))
+			if _tanyer or not demo:      # ha doboz áll rajta, előbb azt bontja ki
+				if not _dob.is_empty() and not _dob[0].nyit:
+					helyek.pop_front()
+				targy(308, 344, _agyhoz, Rect2(294, 104, 58, 24), Vector2(326, 98))
 				helyek[-1].fo = true
+				helyek[-1]["mit"] = "fekszik"
 			if Beall.levele == 1:
 				targy(290, 306, _parnaalatt, Rect2(294, 106, 14, 20), Vector2(303, 104))
 			elif Beall.levele == 3:
@@ -312,7 +455,7 @@ func _kattint(v: Vector2) -> void:
 		_cel = clampf(v.x, maxf(_xmin, _celhely.x0 + 1.0), minf(_xmax, _celhely.x1 - 1.0))
 
 func _unhandled_input(e: InputEvent) -> void:
-	if jatekos != null and not _foglalt:
+	if jatekos != null and not _foglalt and not _gangon:
 		var katt: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
 		if _lepcso >= 0:
 			if katt:
@@ -333,6 +476,7 @@ func _unhandled_input(e: InputEvent) -> void:
 # --- a csomagok ---
 func _kibont(d: Dictionary) -> void:
 	bluem.flip_h = d.x < bluem.position.x
+	await _rimel(4)
 	bluem.play("nyul")
 	await var_(0.45)
 	Beall.hang("lepes", -8.0, 1.8)
@@ -522,7 +666,7 @@ func _pakol() -> void:
 		if _agyban:
 			return
 		var x: float = PAKOL[_elrakva][0]
-		if jatekos == null or _foglalt or _jar or _gep_ki or (_szint == 0 and absf(bluem.position.x - x) < 100.0):
+		if jatekos == null or _foglalt or _gangon or _jar or _gep_ki or (_szint == 0 and absf(bluem.position.x - x) < 100.0):
 			continue
 		var_ido -= get_process_delta_time()
 		if var_ido > 0.0:
@@ -634,11 +778,22 @@ func _fotok() -> void:
 var _film := false
 var _meleg := 0.0
 var _melegcel := 0.0
+# az összerakott mondata, a saját hangján (a kulcs: a választott vége + „h”)
+func _kimondja(m: Array, mp: float) -> void:
+	var k: String = "sz_%sh" % m[1]
+	if Beall.nyelv == "en" and ResourceLoader.exists("res://hang/%s_en.ogg" % k):
+		k += "_en"
+	var o := {"auto": mp}
+	if ResourceLoader.exists("res://hang/%s.ogg" % k):
+		Beall.szol(self, k, -5.0)
+		o = {"neman": true, "auto": maxf(mp, Beall.hossz(k) - Mondat.szoveg(m).length() / Beall.betutempo())}
+	await mond_szoveg(_bl_ul, Mondat.szoveg(m), o)
+
 func _filmes() -> void:
 	await mond(_teri, "fi_t1", {"auto": 1.8})
 	var m: Array = await Mondat.fut(self, _bl_ul, [["fi_a", ["fi_a1", "fi_a2"]]], 7.0)      # alap türelemmel 14 mp
 	if m.size() == 2:
-		await mond_szoveg(_bl_ul, Mondat.szoveg(m), {"auto": 1.2})
+		await _kimondja(m, 1.2)
 		await get_tree().create_timer(0.7, false).timeout
 		_melegcel = 0.55
 		if m[1] == "fi_a1":
@@ -835,7 +990,7 @@ func _gomb_rajz(r: Rajz) -> void:
 
 # ha megáll egy üres hely előtt, Terrence felé néz
 func _uresre_nez(dt: float) -> void:
-	if jatekos == null or _foglalt or _szint != 0 or not _este():
+	if jatekos == null or _foglalt or _gangon or _szint != 0 or not _este():
 		_uresnel = 0.0
 		return
 	var ott := false
@@ -911,7 +1066,7 @@ func _telre_hajol() -> void:      # mire odaér, lefelé fordítja
 	_helyek()
 
 func _tel_rajz(r: Rajz) -> void:
-	if not _teri.visible or _agyban:
+	if not _teri.visible or _agyban or _gangon:
 		if _teltel < TELFENY:      # fölállt, viszi magával
 			_teltel = 90.0
 			_telhez(false)
@@ -949,10 +1104,51 @@ func _telre() -> void:
 		return
 	bluem.flip_h = _teri.position.x < bluem.position.x
 
-func _szekreny() -> void:      # nem nyílik rendesen, tele van
+var _szekr := 0.0      # nyitva
+var _szekrujj := false
+func _szekreny() -> void:      # tele van a ruháival; Terrence négy fekete pólója is ott van közte. Becsukni már nehezebb
 	await _nyul(0.3)
+	Beall.hang("kattan", -14.0, 0.7)
+	_szekr = 1.0
+	await _rimel(3)
+	await var_(1.6)
+	bluem.play("nyul")
+	await var_(0.35)
 	Beall.hang("dobban", -14.0, 1.3)
+	_szekr = 0.5
 	await var_(0.5)
+	Beall.hang("dobban", -10.0, 1.0)
+	_szekr = 0.0
+	_szekrujj = true
+	allj(bluem)
+
+func _szekreny_rajz(r: Rajz) -> void:
+	if _szekrujj and _szekr <= 0.0:      # odacsípte
+		r.p(72, 214, 3, 9, Color("d8603a"))
+		r.p(72, 214, 1, 9, Color("f08a58"))
+		r.p(72, 222, 4, 2, Color("a83c24"))
+	if _szekr <= 0.0:
+		return
+	var ny := 16 if _szekr > 0.6 else 7
+	var x0 := 72 - ny / 2
+	r.p(x0, 154, ny, 84, Color("241a26"))
+	r.p(x0, 156, ny, 1, Color("8c7a88"))
+	var i := 0
+	var x := x0
+	while x < x0 + ny:      # vállfán, szorosan
+		var c: Color = [Color("d8603a"), Color("3a8a7a"), Color("16141c"), Color("e0b84a"), Color("b04a78"), Color("16141c"), Color("4a6ab0"), Color("16141c")][i % 8]
+		var h: int = [46, 38, 30, 52, 41, 30, 48, 30][i % 8]
+		r.p(x, 157, 2, h, c)
+		r.p(x, 157, 1, h, c.lightened(0.18))
+		x += 2
+		i += 1
+	for k in 6:      # alul, halomban
+		r.p(x0, 238 - (k + 1) * 4, ny, 4, [Color("7a5a9a"), Color("c8c0b0"), Color("a83c50"), Color("3a6a8a"), Color("d89a48"), Color("5a7a4a")][k])
+		r.p(x0, 238 - (k + 1) * 4, ny - 2 - k % 3, 1, Color(1, 1, 1, 0.22))
+	var w := 5 if _szekr > 0.6 else 3      # a két kitárt szárny, élben
+	r.p(x0 - w, 153, w, 86, Color("7a5266"))
+	r.p(x0 - w, 153, 1, 86, Color("9c6e80"))
+	r.p(x0 + ny, 153, w, 86, Color("523a4a"))
 
 func _kopog() -> void:         # a fal túloldaláról visszakopognak, eggyel többet
 	bluem.flip_h = true
@@ -978,6 +1174,35 @@ func _tea() -> void:
 	await _nyul(0.4)
 	Beall.hang("kattan", -14.0, 1.1)
 	_teak = 9.0
+	if not demo or _teanal != 0 or _jar or not _teri.visible:
+		return
+	await _rimel(5)
+	await var_(1.0)
+	Beall.hang("csepp", -14.0, 0.8)
+	_teanal = 1
+	await setal(bluem, 214, 50)      # viszi a kanapéhoz
+	bluem.flip_h = true
+	bluem.play("nyul")
+	await var_(0.4)
+	_teanal = 2
+	Beall.hang("koppan", -18.0, 1.4)
+	allj(bluem)
+	if _teri.visible:
+		_teri.frame = 1
+		await mond(_teri, "lk_t3", {"auto": 0.8})
+		_teri.frame = 0
+
+var _teanal := 0      # 0: nincs; 1: Bluem kezében; 2: a kanapé karfáján és a pulton a sajátja
+func _teas_rajz(r: Rajz) -> void:
+	if _teanal == 0:
+		return
+	_bogret(r, Vector2(352, 195))
+	if _teanal == 2:
+		_bogret(r, Vector2(217, 203))
+	for i in 3:
+		var u := fposmod(_t * 0.6 + i / 3.0, 1.0)
+		var h := Vector2(217, 201) if _teanal == 2 else bluem.position + Vector2(-11, -40)
+		r.p(roundf(h.x + sin(_t * 2.0 + i * 2.0) * 1.5), roundf(h.y - u * 11.0), 1, 2, Color(1, 1, 1, 0.45 * (1.0 - u)))
 
 func _huto_nyit() -> void:
 	bluem.flip_h = false
@@ -985,7 +1210,8 @@ func _huto_nyit() -> void:
 	bluem.flip_h = false
 	Beall.hang("kattan", -14.0, 0.7)
 	_huto = true
-	await var_(2.4)
+	await _rimel(2)
+	await var_(1.6)
 	_huto = false
 	Beall.hang("dobban", -18.0, 1.3)
 
@@ -999,6 +1225,8 @@ func _zuhanyoz() -> void:
 	await _nyul(0.4)
 	_zuhany = not _zuhany
 	Beall.hang("csepp", -12.0, 1.1)
+	if _zuhany:
+		await _rimel(6)
 
 func _fuzer_() -> void:
 	await _nyul(0.4)
@@ -1023,6 +1251,7 @@ func _kanape() -> void:
 		await get_tree().process_frame
 	await _melle()
 
+var _lepcsosugo := false
 func _melle() -> void:
 	bluem.visible = false
 	_bl_ul = _ulo(("bluem_f%d" % Beall.fules) if _fules else "bluem_felnott", 203, 235, true)
@@ -1032,7 +1261,11 @@ func _melle() -> void:
 		_teri.frame = 1
 		_tanyer = true
 		Beall.hang("koppan", -20.0, 1.1)
-		await mond(_teri, "lk_t1", {"auto": 1.2})
+		if demo:
+			await get_tree().create_timer(0.9, false).timeout
+			await _rimel(1)
+		else:
+			await mond(_teri, "lk_t1", {"auto": 1.2})
 		_teri.frame = 0
 	var beszel := not _melo_volt
 	_melo_volt = true
@@ -1056,6 +1289,9 @@ func _melle() -> void:
 	kovet = k
 	if demo:
 		_helyek()      # most már le lehet feküdni
+		if not _lepcsosugo:
+			_lepcsosugo = true
+			sugo("sug_letra")
 	Beall.hatterhang("eso", -26.0)
 	_bl_ul.queue_free()
 	_bl_ul = null
@@ -1069,7 +1305,7 @@ func _melo() -> void:
 	await mond(_teri, "lm%s_t1" % e, {"auto": 1.4})
 	var m: Array = await Mondat.fut(self, _bl_ul, [["lm%s_a" % e, ["lm%s_a1" % e, "lm%s_a2" % e]], ["lm%s_b" % e, ["lm%s_b1" % e, "lm%s_b2" % e]]], 20.0)
 	if m.size() == 2:
-		await mond_szoveg(_bl_ul, Mondat.szoveg(m), {"auto": 1.3})
+		await _kimondja(m, 1.3)
 	await get_tree().create_timer(0.7, false).timeout
 	_teri.frame = 1
 	await mond(_teri, "lm%s_t2" % e, {"auto": 1.4})
@@ -1079,6 +1315,12 @@ func _melo() -> void:
 	await mond(_teri if e != "1" else _bl_ul, "lm%s_k1" % e, {"auto": 1.3})
 	await mond(_bl_ul if e != "1" else _teri, "lm%s_k2" % e, {"auto": 1.3})
 	await get_tree().create_timer(0.8, false).timeout
+
+func _agyhoz() -> void:
+	if not _dob.is_empty() and not _dob[0].nyit:
+		await _kibont(_dob[0])
+		return
+	await _lefekszik()
 
 func _lefekszik() -> void:
 	jatekos = null
@@ -1274,7 +1516,7 @@ func _process(dt: float) -> void:
 	if not _repul.is_empty():
 		_repul.t = minf(1.0, _repul.t + dt * 0.45)
 	_sziget(dt)
-	if _csenget > 0.0 and not _fules and jatekos != null and not _foglalt and _lepcso < 0:
+	if _csenget > 0.0 and not _gangon and not _fules and jatekos != null and not _foglalt and _lepcso < 0:
 		_csenget = maxf(0.0, _csenget - dt)
 		if _csenget == 0.0:
 			Beall.hang("ding", -8.0, 0.7)
@@ -1365,6 +1607,8 @@ func _emlekek(r: Rajz) -> void:
 
 func _hatul(r: Rajz) -> void:
 	_holmik(r)
+	_szekreny_rajz(r)
+	_teas_rajz(r)
 	_emlekek(r)
 	_sziget_rajz(r)
 	if _szomszed:      # szemben eloltják a villanyt, máshol fölgyullad
@@ -1440,6 +1684,13 @@ func _elol(r: Rajz) -> void:
 	for x in [294, 306, 318, 330, 342, 354, 366, 378, 390, 402]:
 		r.draw_texture_rect_region(KEP, Rect2(x, 108, 1, 20), Rect2(x, 108, 1, 20))
 	r.draw_texture_rect_region(KEP, Rect2(291, 107, 113, 2), Rect2(291, 107, 113, 2))
+	if _teanal == 1:
+		_bogret(r, (bluem.position + Vector2(-11, -38)).round())
+	if demo and not _tanyer and _megerkezett:      # a vacsorája a helyén vár, és gőzölög
+		r.draw_texture_rect_region(T, Rect2(192, 214, 26, 9), Rect2(440, 14, 28, 9))
+		for i in 3:
+			var u := fposmod(_t * 0.5 + i / 3.0, 1.0)
+			r.p(202 + i * 3 + roundf(sin(_t * 1.7 + i * 2.0) * 1.5), roundf(212 - u * 14.0), 1, 3, Color(1, 1, 1, 0.5 * (1.0 - u)))
 	if _tanyer:
 		r.draw_texture_rect_region(T, Rect2(183, 215, 26, 9), Rect2(440, 14, 28, 9))
 	if _huto:
@@ -1600,10 +1851,12 @@ func magatol() -> bool:
 
 # este: föl a hálóba, az ágyon álló dobozt kibontja, lefekszik
 func _magacel() -> Dictionary:
+	if _gangon:
+		return helyek[0] if not helyek.is_empty() else {}
 	if _szint == 2:
 		if demo and not _tanyer:
 			return _keres_hely("_maszik")
-		return _keres_hely("_lefekszik") if _dob.is_empty() or _dob[0].nyit else helyek[0]
+		return _keres_hely("_agyhoz")
 	if demo and not _tanyer and _szint == 0:
 		return _keres_hely("_kanape")
 	return _keres_hely("_maszik", _szint == 0)

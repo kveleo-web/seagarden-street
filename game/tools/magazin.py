@@ -5,16 +5,54 @@ from PIL import Image, ImageDraw
 h = lambda s: tuple(int(s[i:i + 2], 16) for i in (0, 2, 4))
 N = 6; lap = Image.new('RGB', (160 * N, 90)); BAY = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 X0, Y0, X1, Y1 = 81, 4, 150, 85      # a reklám oldala
+TALPAS = {'V': '###...###|.#.....#.|.#.....#.|.##....#.|..#...#..|..#...#..|..##..#..|...#.#...|...#.#...|...##....|....#....',
+ 'A': '....#....|....##...|...#.#...|...#.#...|..#..##..|..#...#..|..#####..|.#....##.|.#.....#.|.#.....##|###...###',
+ 'U': '###..###|.#....#.|.#....#.|.#....#.|.#....#.|.#....#.|.#....#.|.#....#.|.#....#.|.##..#..|..###...',
+ 'D': '######..|.#...##.|.#....#.|.#....##|.#....##|.#....##|.#....##|.#....##|.#....#.|.#...##.|######..',
+ 'R': '######..|.#...##.|.#....#.|.#....#.|.#...##.|.#####..|.#.##...|.#..#...|.#..##..|.#...#..|###..###',
+ 'Y': '###..###|.#....#.|.##..#..|..#..#..|..##.#..|...##...|...#....|...#....|...#....|...#....|..###...'}
+TALPAS = {c: v.split('|') for c, v in TALPAS.items()}
+def szinesz():      # az ablaknál áll, a fekete blézer a vállára vetve; a fény balról jön
+    im = Image.new('RGB', (50, 57), h('8a867f')); d = ImageDraw.Draw(im); K, S, G, Z, V, F = map(h, ('161517', '323034', '5c5958', 'aaa59c', 'cfcac0', 'f2eee4')); P = im.load()
+    d.rectangle((0, 0, 49, 3), fill=h('9c978f')); d.line((0, 4, 49, 4), fill=G)      # stukkó
+    d.rectangle((0, 47, 49, 56), fill=S); d.line((0, 46, 49, 46), fill=V); d.rectangle((0, 43, 49, 45), fill=h('9c978f'))
+    d.polygon([(0, 47), (18, 47), (30, 56), (4, 56)], fill=Z); d.polygon([(8, 47), (10, 47), (19, 56), (16, 56)], fill=S)      # az ablak fénye a parkettán
+    d.rectangle((0, 6, 13, 42), fill=F); d.rectangle((5, 6, 6, 42), fill=Z); d.line((0, 18, 13, 18), fill=Z); d.line((0, 30, 13, 30), fill=Z); d.rectangle((13, 5, 14, 43), fill=G)
+    d.polygon([(0, 5), (5, 5), (4, 20), (2, 34), (3, 46), (0, 46)], fill=V); d.line((2, 6, 1, 45), fill=Z)      # függöny
+    d.rectangle((38, 9, 47, 22), fill=S); d.rectangle((39, 10, 46, 21), fill=F); d.line((41, 18, 44, 13), fill=G); d.line((42, 13, 45, 17), fill=S)      # egy rajz a falon
+    d.polygon([(40, 36), (49, 35), (49, 52), (39, 52), (38, 43)], fill=K); d.polygon([(41, 37), (49, 36), (49, 42), (42, 43)], fill=S); d.rectangle((40, 53, 41, 55), fill=K)      # fotel
+    d.polygon([(22, 54), (38, 54), (48, 56), (28, 56)], fill=K)      # árnyéka
+    # nadrág: egyik láb a másik előtt
+    d.polygon([(22, 32), (32, 32), (33, 42), (33, 53), (29, 53), (28, 42), (26, 40), (24, 46), (22, 53), (18, 53), (20, 43)], fill=G); d.polygon([(29, 33), (32, 33), (33, 42), (33, 53), (31, 53), (31, 43)], fill=S); d.line((22, 34, 20, 44), fill=h('7c7872'))
+    d.polygon([(17, 53), (22, 53), (22, 55), (14, 55)], fill=K); d.polygon([(28, 53), (33, 53), (33, 55), (25, 55)], fill=K); d.line((15, 54, 17, 53), fill=Z)
+    # ing, nyitott gallér
+    d.polygon([(22, 18), (30, 18), (32, 33), (22, 33)], fill=F); d.polygon([(28, 19), (30, 19), (32, 33), (28, 33)], fill=Z); d.line((25, 22, 25, 32), fill=V); d.line((22, 31, 31, 31), fill=K)
+    # a blézer a vállán, az ujja üresen lóg
+    d.polygon([(23, 16), (19, 18), (17, 22), (16, 38), (20, 39), (22, 34), (23, 26)], fill=K); d.polygon([(30, 16), (35, 18), (37, 22), (38, 39), (33, 40), (31, 34), (30, 25)], fill=K)
+    d.line((19, 19, 17, 28), fill=G); d.line((22, 20, 21, 33), fill=S); d.line((35, 21, 35, 39), fill=S); d.line((31, 19, 31, 30), fill=S)
+    d.polygon([(21, 27), (23, 26), (23, 33), (20, 34)], fill=F); d.rectangle((20, 33, 22, 35), fill=V)      # az inge ujja, keze a zsebben
+    # nyak, fej: az ablak felé néz
+    d.polygon([(25, 12), (29, 12), (30, 17), (27, 21), (24, 17)], fill=V); d.polygon([(28, 12), (29, 12), (30, 17), (28, 19)], fill=G); d.line((23, 17, 25, 19), fill=F); d.line((30, 17, 28, 20), fill=Z)
+    d.polygon([(23, 4), (29, 4), (30, 11), (28, 13), (25, 14), (23, 13), (23, 10), (22, 9), (23, 7)], fill=F); d.polygon([(27, 6), (30, 6), (30, 11), (28, 13), (26, 13), (27, 10)], fill=Z)
+    P[23, 7] = S; P[24, 7] = S; P[23, 6] = G; P[24, 6] = G; P[23, 11] = G; P[24, 11] = G; P[25, 13] = V
+    d.polygon([(22, 3), (24, 1), (28, 0), (31, 2), (32, 6), (31, 10), (29, 9), (28, 6), (25, 5), (23, 5)], fill=K); d.line((24, 2, 28, 1), fill=G); d.line((25, 3, 29, 3), fill=S)
+    return im
+SZINESZ = szinesz()
 def kep(k):
     im = Image.new('RGB', (160, 90), h('b9b6dc')); d = ImageDraw.Draw(im); r = random.Random(4)
     for x, y, w in ((0, 12, 30), (120, 0, 40), (0, 60, 22), (140, 70, 20)): d.polygon([(x, y), (x + w, y - 3), (x + w + 8, y + 5), (x + 6, y + 8)], fill=h('dcd8f0'))
     d.polygon([(6, 7), (154, 7), (157, 88), (9, 89)], fill=h('7c78ac'))      # vetett árnyék a havon
     d.rectangle((6, 3, 79, 85), fill=h('f2ead8')); d.rectangle((80, 3, 152, 85), fill=h('e4dac4')); d.rectangle((76, 3, 79, 85), fill=h('d2c6ae')); d.line((80, 3, 80, 85), fill=h('9c8e80')); d.line((6, 86, 152, 86), fill=h('b4a894'))
-    # bal oldal: a recept, kiflik egy tányéron
-    d.rectangle((11, 17, 70, 40), fill=h('9c3a48')); d.ellipse((20, 19, 61, 39), fill=h('e8e2d8')); d.ellipse((24, 21, 57, 37), fill=h('c8c0bc'))
-    for x, y in ((29, 24), (41, 23), (35, 29), (47, 29), (30, 32)): d.arc((x, y, x + 8, y + 6), 180, 360, fill=h('e8b468'), width=2); d.line((x + 2, y, x + 5, y), fill=h('fff4dc'))
-    for i in range(9):
-        for x0 in (11, 42): d.line((x0, 56 + i * 3, x0 + r.randint(19, 27), 56 + i * 3), fill=h('a89c94'))
+    # bal oldal: cikk egy kitalált francia színészről, otthon (Virág, 2026-12-30: „a fotó fekete-fehér és marha elegáns, meg a tördelés is marha editorial”)
+    im.paste(SZINESZ, (25, 25)); x = 10
+    for c in 'VAUDRY':      # nagy, vékony talpas betűk
+        for b, sor in enumerate(TALPAS[c]):
+            for a, q in enumerate(sor):
+                if q == '#': im.putpixel((x + a, 7 + b), h('1c1a1e'))
+        x += len(TALPAS[c][0]) + 2
+    for k_, w in enumerate((11, 12, 10, 12, 11, 12, 9, 0, 12, 11, 12, 6)):
+        if w: d.line((9, 47 + k_ * 3, 8 + w, 47 + k_ * 3), fill=h('8c8480'))
+    d.line((9, 42, 20, 42), fill=h('1c1a1e'))
     # az ég: négy sáv, köztük pöttyös átmenet
     P = d.im and im.load(); E = [h(c) for c in ('10205a', '183884', '2458b0', '5c8cd0')]
     for y in range(Y0, Y1 + 1):

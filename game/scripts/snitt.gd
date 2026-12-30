@@ -79,8 +79,6 @@ func _draw() -> void:
 				_p(fposmod(i * 47.0 - y * 0.12, 160.0), y, 1, 4, Color(0.82, 0.88, 0.96, 0.4))
 		"magazin":      # a bécsi vásárban talált újság (szobam.gd, tools/magazin.py); a reklámban lobog a fátyol, a lapra hull a hó
 			draw_texture_rect_region(_kep, Rect2(0, 0, 160, 90), Rect2(int(_t * 5.0) % 6 * 160, 0, 160, 90))
-			Iras.rajzol(self, "DIE GERLINDE", Vector2(41 - Iras.szeles("DIE GERLINDE") / 2, 7), Color("9c3a48"))
-			Iras.rajzol(self, "Vanillekipferl", Vector2(41 - Iras.szeles("Vanillekipferl") / 2, 44), Color("2a2624"))
 			Iras.rajzol(self, "HÖHE", Vector2(114, 46), Color("f4f0ff"))
 			for i in 14:
 				_p(fposmod(i * 53.0 + sin(_t * 0.8 + i) * 5.0, 160.0), fposmod(i * 31.0 + _t * (7.0 + i % 3 * 3.0), 92.0) - 2.0, 1, 1, Color(1, 1, 1, 0.8))

@@ -975,6 +975,10 @@ func hely_kozel() -> Dictionary:
 			if q < 9.0 and q < d:
 				d = q
 				jo = h
+	if jo.is_empty():      # végül a jelöletlen apróságok: billentyűvel is megmozdulnak, ha épp ott áll (Virág, 2026-12-30)
+		for h in helyek:
+			if h.has("rejtett") and not (h.egyszer and h.volt) and x >= h.x0 and x <= h.x1:
+				return h
 	return jo
 
 # Rejtett lehetőség: nincs nyíl, nincs súgó, nincs gomb Bluem feje fölött (Virág, 2026-12-25: „csomó minden ne legyen obvious”).

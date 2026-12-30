@@ -495,6 +495,133 @@ static func ovi_bent(j: Jelenet, e: String) -> void:
 		tw.tween_property(j.bluem, "position:x", x + 4.0, 0.08)
 		tw.tween_property(j.bluem, "position:x", x, 0.2)), Rect2(60, 142, 16, 28), Vector2(67, 146))
 
+# --- a sétálóutca (Virág, 2026-12-30: „lehessen további dolgokat csinálni séta közben akár”). Bármelyiket ki lehet hagyni; semmi nem magyarázza őket. ---
+static func setalo(j: Jelenet) -> void:
+	var m := {"kut": 99.0, "konyv": 99.0, "cipo": 99.0, "ajto": 99.0, "rozsa": 99.0, "ora": 99.0, "suti": 99.0, "foto": 0.0, "kalap": 99.0, "baba": 99.0}
+	var f: Texture2D = load("res://art/setalo/feny.png")
+	Rajz.uj(j, -8, func(n: Rajz):
+		if j.bluem == null:
+			return
+		var bx: float = j.bluem.position.x
+		var a: float = 1.0 - j._nap
+		for q in m:
+			if q != "foto":
+				m[q] += n.dt
+		if m.kut < 2.4:      # a kavics karikái a medencében
+			for i in 3:
+				var u: float = m.kut - 0.35 - i * 0.3
+				if u > 0.0 and u < 1.4:
+					var w := roundf(4.0 + u * 24.0)
+					n.p(250 - w, 183, 3, 1, Color(0.85, 0.94, 1.0, 1.0 - u / 1.4))
+					n.p(247 + w, 183, 3, 1, Color(0.85, 0.94, 1.0, 1.0 - u / 1.4))
+			if m.kut > 0.3 and m.kut < 0.8:
+				var h := sin((m.kut - 0.3) * TAU) * 9.0
+				n.p(247, 181 - h, 1, 2, Color("d8ecf4")); n.p(250, 179 - h, 1, 3, Color("d8ecf4")); n.p(253, 181 - h, 1, 2, Color("d8ecf4"))
+		if m.konyv < 9.0:      # rálehel az üvegre, és belerajzol egy hullámot
+			var pa: float = 0.55 * smoothstep(0.0, 0.8, m.konyv) * (1.0 - smoothstep(5.0, 9.0, m.konyv))
+			for y in 13:
+				var w := roundf(sqrt(maxf(0.0, 42.0 - (y - 6) * (y - 6))) * 1.9)
+				n.p(606 - w, 165 + y, w * 2, 1, Color(0.92, 0.95, 1.0, pa))
+			for i in int(clampf((m.konyv - 1.0) * 11.0, 0.0, 17.0)):
+				n.p(598 + i, 171 + roundf(sin(i * 0.75) * 2.0), 1, 2, Color("8a5a3c", pa * 1.5))
+		if m.cipo < 3.4:      # a kirakati cipők kopognak: egy, kettő, egy-kettő-három
+			n.p(683, 172, 44, 9, Color("f0c070", a))
+			for i in 3:
+				var u: float = fposmod(m.cipo * 2.4 + i * 0.33, 1.0)
+				n.draw_texture_rect_region(f, Rect2(686 + i * 13, 173 - roundf(sin(u * PI) * 5.0), 8, 8), Rect2(686 + i * 13, 173, 8, 8), Color(1, 1, 1, a))
+		if m.ajto > 1.6 and m.ajto < 5.0:      # valaki fényt gyújt a kapu mögött, visszakopog, és leoltja
+			var u: float = smoothstep(1.6, 1.8, m.ajto) * (1.0 - smoothstep(4.4, 4.6, m.ajto))
+			n.p(818, 195, 26, 1, Color(1.0, 0.8, 0.45, 0.9 * u))
+			Ragyogas.fenyfolt(n, Vector2(831, 199), 44, 12, Color(1.0, 0.8, 0.45, 0.4 * u))
+		if m.rozsa < 5.0 or absf(bx - 1040.0) < 56.0:      # a virágok utána fordulnak
+			n.p(1028, 166, 34, 16, Color("f0d080", a))
+			for i in 5:
+				var x := 1029.0 + i * 6.0
+				var fej: int = [165, 168, 166, 164, 167][i]
+				var d := roundf(clampf((bx - x) / 14.0, -2.0, 2.0) + (sin(m.rozsa * 9.0 + i) * 2.0 * exp(-m.rozsa) if m.rozsa < 5.0 else 0.0))
+				for y in range(fej + 4, 182, 4):
+					n.draw_texture_rect_region(f, Rect2(x + roundf(d * (182.0 - y) / 14.0), y, 5, mini(4, 182 - y)), Rect2(x, y, 5, mini(4, 182 - y)), Color(1, 1, 1, a))
+				n.draw_texture_rect_region(f, Rect2(x + d, fej, 5, 4), Rect2(x, fej, 5, 4), Color(1, 1, 1, a))
+		if m.ora < 4.0:      # a mutatók körbeszaladnak: ha most nézi, este lesz, ha tovább, reggel
+			for i in 4:
+				var o := Vector2([1124, 1135, 1146, 1157][i], [163, 169, 163, 169][i])
+				n.p(o.x - 3, o.y - 3, 7, 7, Color("fff6e0", a))
+				var e: float = m.ora * m.ora * (2.2 + i * 0.5)
+				for r in 3:
+					n.p(o.x + sin(e) * r, o.y - cos(e) * r, 1, 1, Color("3a2c30", a))
+				n.p(o.x + sin(e / 12.0) * 2.0, o.y - cos(e / 12.0) * 2.0, 1, 1, Color("3a2c30", a))
+		if m.suti < 6.0:      # egy kéz elveszi a tortát, aztán visszateszi, egy szelet híján
+			var h: float = smoothstep(0.2, 0.9, m.suti) - smoothstep(1.4, 2.1, m.suti) + smoothstep(3.0, 3.6, m.suti) - smoothstep(3.9, 4.5, m.suti)
+			var van: bool = m.suti < 0.9 or m.suti > 3.6
+			if not van or m.suti > 3.6:
+				n.p(1240, 170, 6, 7, Color("f4c884", a))
+			if m.suti > 3.6:
+				n.p(1240, 172, 4, 5, Color("8a5a3c", a)); n.p(1241, 170, 3, 2, Color("fff6e0", a))
+			n.p(1242, 154, 5, 17.0 * h, Color("fff6e0", a)); n.p(1242, 154 + 17.0 * h, 4, 3 if h > 0.05 else 0, Color("d8a078", a))
+		if absf(bx - 1354.0) < 66.0:      # az arcképek utánanéznek
+			for i in 3:
+				var x := 1334.0 + i * 15.0
+				var d := clampf(roundf((bx - x - 5.0) / 16.0), -1.0, 1.0)
+				n.p(x + 2, 161, 7, 9, [Color("8a9cb8"), Color("b89a80"), Color("7a8c7c")][i] * Color(1, 1, 1, a))
+				n.p(x + 4 + d, 163, 3, 3, Color("f0c8a8", a)); n.p(x + 3, 166, 5, 4, Color("5a4a60", a))
+			if m.foto > 0.0:
+				m.foto = maxf(0.0, m.foto - n.dt * 1.6)
+				n.p(1330, 156, 62, 36, Color(1, 1, 1, m.foto))
+		if m.kalap < 2.6:      # a középső kalap megemeli magát
+			var u: float = sin(clampf(m.kalap / 2.6, 0.0, 1.0) * PI)
+			n.p(1460, 173, 12, 7, Color("e8a858", a))
+			n.draw_texture_rect_region(f, Rect2(1460, 173 - roundf(u * 7.0), 12, 7), Rect2(1460, 173, 12, 7), Color(1, 1, 1, a))
+		if m.baba < 4.0 and j._obol[1] <= 0.0:      # a papírbabák pukedliznek
+			for i in 2:
+				var x: int = [1719, 1743][i]
+				var u: float = roundf(maxf(0.0, sin((m.baba - i * 0.5) * 3.2)) * 3.0)
+				n.p(x, 157, 22, 32, Color("f0d070", a))
+				n.draw_texture_rect_region(f, Rect2(x, 157 + u, 22, 27), Rect2(x, 157, 22, 27), Color(1, 1, 1, a))
+				n.draw_texture_rect_region(f, Rect2(x, 184 + u, 22, 5 - u), Rect2(x, 184, 22, 5 - u), Color(1, 1, 1, a)), m)
+	var tesz := func(x0: float, x1: float, r: Rect2, jel: Vector2, fn: Callable) -> void: j.targy(x0, x1, func(): await _nyul(j, fn), r, jel)
+	tesz.call(226, 278, Rect2(210, 150, 80, 44), Vector2(250, 176), func():
+		m.kut = 0.0
+		await j.var_(0.35)
+		Beall.hang("csepp", -8.0, 0.7))
+	tesz.call(562, 590, Rect2(577, 154, 56, 36), Vector2(606, 160), func():
+		m.konyv = 0.0
+		Beall.hang("nesz_sohaj", -18.0, 1.3))
+	tesz.call(656, 684, Rect2(680, 154, 54, 36), Vector2(706, 166), func():
+		m.cipo = 0.0
+		for t in [0.21, 0.42, 0.42, 0.21, 0.21, 0.42, 0.21, 0.21, 0.42]:
+			Beall.hang("koppan", -20.0, 1.7 + randf() * 0.2)
+			await j.var_(t))
+	tesz.call(814, 850, Rect2(815, 144, 32, 54), Vector2(831, 160), func():
+		if m.ajto < 6.0:
+			return
+		m.ajto = 0.0
+		for i in 2:
+			Beall.hang("koppan", -10.0, 0.8)
+			await j.var_(0.24)
+		await j.var_(1.9)
+		for i in 3:
+			Beall.hang("koppan", -17.0, 0.55)
+			await j.var_(0.3))
+	tesz.call(1004, 1032, Rect2(1026, 154, 44, 36), Vector2(1047, 160), func():
+		m.rozsa = 0.0
+		szor(j, 3, 8, Rect2(1034, 164, 26, 4), Vector2(-8, 8), Vector2(2, 8), 14.0, 3.0, [Color("e05a70"), Color("f4ecf4"), Color("f0c84c")]))
+	tesz.call(1094, 1118, Rect2(1116, 154, 60, 36), Vector2(1146, 160), func():
+		m.ora = 0.0
+		for i in 16:
+			Beall.hang("kattan", -24.0, 1.4 + i * 0.05)
+			await j.var_(0.2 - i * 0.008))
+	tesz.call(1204, 1230, Rect2(1226, 154, 50, 36), Vector2(1250, 164), func():
+		m.suti = 0.0
+		await j.var_(3.6)
+		Beall.hang("koppan", -18.0, 1.5))
+	tesz.call(1306, 1332, Rect2(1330, 154, 62, 36), Vector2(1360, 158), func():
+		m.foto = 1.0
+		Beall.hang("kattan", -8.0, 1.5))
+	tesz.call(1420, 1448, Rect2(1444, 154, 46, 36), Vector2(1466, 164), func(): m.kalap = 0.0)
+	tesz.call(1696, 1718, Rect2(1718, 154, 48, 40), Vector2(1742, 158), func():
+		m.baba = 0.0
+		Beall.hang("ding", -22.0, 1.6))
+
 # --- otthon, a konyha ---
 static func otthon(j: Jelenet, lk: ShaderMaterial) -> void:
 	const P := "res://art/fejezet1/konyha_lampa.png"

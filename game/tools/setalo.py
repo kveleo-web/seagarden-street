@@ -157,6 +157,7 @@ def ora(x, w): [([f(x + 3 + z * 11 - 0, 164 + z % 2 * 6 + j, 7, 1, 'fff8e0') for
 def konyv(x, w): [f(x + v, 176 - (v * 5 % 7), 3, 8 + (v * 5 % 7), r.choice(['b84a44', '3c6c8c', '4c7c5c', 'e8d8b0', '7a4a6c'])) for v in range(0, w - 2, 4)]
 def virag(x, w): [(f(x + v, 172, 2, 12, '4c7c4c'), f(x + v - 1, 168 + v * 3 % 5, 5, 4, r.choice(['e05a6c', 'f0c850', 'f4e8f0', 'c87ab8']))) for v in range(2, w - 4, 6)]
 def foto(x, w): [(f(x + 2 + v, 163, 11, 14, 'fff4e0'), f(x + 4 + v, 165, 7, 9, r.choice(['8a9ab0', 'b89a80', '7c8c7c'])), f(x + 6 + v, 167, 3, 3, 'e8c8a8'), f(x + 5 + v, 170, 5, 4, '5a4a60')) for v in range(0, w - 11, 15)]
+def kalap(x, w): [(f(x + 2 + v, 178, 12, 2, c), f(x + 4 + v, 173, 8, 5, c), f(x + 4 + v, 176, 8, 2, sz), f(x + 7 + v, 180, 2, 3, '6a4a3c')) for v, c, sz in ((0, '7a3a3a', 'f0dcb8'), (14, '3a3444', 'b84a4c'), (28, '6a5a3a', '3a2c30'))]
 def cipo(x, w): [(f(x + 3 + v, 178, 8, 3, c), f(x + 3 + v, 174, 4, 4, c)) for v, c in zip(range(0, w - 10, 13), ('7a3a3a', '3a3444', '8a5a3c', 'c8a070'))]; f(x, 181, w, 2, 'd8a868')
 kirakat(456, 62, '6a3a34', 'f0b860', mit=suti); kirakat(576, 56, '4c7c64', 'f0b860', mit=konyv); kirakat(680, 54, '5a4a40', 'f0c070', mit=cipo)
 for j in range(12): t(452 - j * .4, 143 + j, 92 + j * .8, 1, 'c8383c')
@@ -201,7 +202,7 @@ for a, b in ((790, 866), (920, 996)):      # két nyílás, vastag kávával
 e(X0 - 4, 190, 17, 8, 'b4b0b8'); e(871, 190, 44, 8, 'b4b0b8'); e(1001, 190, 15, 8, 'b4b0b8'); e(1007, 60, 4, 138, 'a85a3c'); e(1007, 60, 1, 138, 'd08a64'); e(1006, 180, 6, 18, '7c8894')
 # --- bolti utca ---
 haz(1016, 88, 84, 'b8c8a0', '8ca080', 'f0ecd8', 3, tim=True); haz(1104, 112, 66, 'e8d49c', 'c0a870', 'fbf2d8', 4, teto='8a5a48', kemeny=(20,)); haz(1216, 98, 88, 'c89cb0', 'a07890', 'f4e6e4', 3, spal='4c7c64', kemeny=(70,)); haz(1314, 120, 74, 'f0dcc0', 'c8ac90', 'fffaf0', 4, tim=True); haz(1434, 92, 90, 'd87c5c', 'ac5a44', 'f4e0c8', 3, teto='7a4a40'); haz(1526, 104, 70, 'a8c0c4', '7c98a4', 'f0f0ea', 3, kemeny=(60,), tim=True)
-kirakat(1026, 44, '3c5c48', 'f0d080', mit=virag); kirakat(1116, 60, '6a4a3c', 'f0b860', mit=ora); kirakat(1226, 50, '8a4a5c', 'f4c884', mit=suti); kirakat(1330, 62, '3a4a6a', 'f0dca0', mit=foto); kirakat(1444, 46, '5a3a30', 'e8a858', mit=cipo); kirakat(1540, 52, '3c5a64', 'f0c878', mit=konyv)
+kirakat(1026, 44, '3c5c48', 'f0d080', mit=virag); kirakat(1116, 60, '6a4a3c', 'f0b860', mit=ora); kirakat(1226, 50, '8a4a5c', 'f4c884', mit=suti); kirakat(1330, 62, '3a4a6a', 'f0dca0', mit=foto); kirakat(1444, 46, '5a3a30', 'e8a858', mit=kalap); kirakat(1540, 52, '3c5a64', 'f0c878', mit=konyv)
 def cegt(x, w, alap): t(x, 141, w, 12, alap); f(x, 141, w, 12, alap); t(x, 152, w, 1, '2a2430')
 def ket(fn, *a, c, l): fn(t, *a[:-1], c, a[-1]) if isinstance(a[-1], tuple) else None
 def felir(s, x, y, w, h, sv, b, koz, c, l, dol=0): tomb(t, s, x, y, w, h, sv, b, koz, c, dol); tomb(f, s, x, y, w, h, sv, b, koz, l, dol)

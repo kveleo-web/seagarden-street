@@ -69,9 +69,22 @@ J |= {'motoros2': ('utca', [('q', f'mt_{i}', '[hoarse, low voice, calling back o
 HANG['hu']['N'] = '6nzWVLaMJ6ggJVvvtJdE'; HANG['en']['N'] = 'InPfT8SCsBWmxrEUIkkQ'; MAG['N'] = .93
 J |= {'sarki1': ('utca', [('N', 'nn_0', '[warm] '), ('y', 'nn_0b'), ('N', 'nn_1', '[warm] '), ('N', 'nn_2'), ('y', 'nn_3'), ('N', 'nn_4', '[warm, sympathetic] '), ('N', 'nn_5'), ('y', 'nn_6')]),
  'sarki2': ('utca', [('N', 'nn_7', '[warm] '), ('y', 'nn_8'), ('N', 'nn_9', '[warm] '), ('N', 'nn_10'), ('y', 'nn_11'), ('N', 'nn_12', '[warm] ')])}
+# Bluem és Terrence otthon (Virág, 2026-12-30). B: a „mikorra tervezitek” nőhöz és az ebédlőbeli nőhöz hasonló, picit mélyebb az előbbinél, nem modoros; T: fiatal férfi, nem bemondó, nem színész
+HANG['hu'] |= {'B': 'Dme3o25EiC1DfrBQd73f', 'T': '3DRcczmb3qwp5aVD9M9E'}; HANG['en'] |= {'B': 'az2Mp58wQOuqO5SHlCwL', 'T': 'LOo9Bth4vwKVICRwk2QF'}; MAG |= {'B': .93, 'T': 1.09}
+for k_, m_ in [('fi_a', 'fi_a')] + [(f'lm{i}_{x}', f'lm{i}_{x}') for i in range(3) for x in 'ab']:
+    for n_ in '12': T[f'{k_}{n_}h'] = tuple(f'{T[k_][l]} {T[m_ + n_][l]}' for l in (0, 1))      # az összerakott mondatok egyben
+OT = '[casual, talking at home, relaxed] '; HU_ = '[deadpan, playful] '
+J |= {'lakas_ny': ('haz', [('T', 'lk_ny', '[calling out from inside] ')]), 'lakas_be': ('haz', [('T', 'lk_t0', OT), ('T', 'lk_t3'), ('T', 'lk_t1'), ('T', 'pk_t', OT), ('T', 'ge_t'), ('T', 'cs_t1', OT), ('B', 'cs_b1', OT), ('T', 'cs_t2')]),
+ 'lakas_rim': ('haz', [(w, f'kb{i}_{w.lower()}', HU_ if i in (1, 4) else '') for i in range(1, 7) for w in 'TB'] + [('T', 'kb_v1', OT), ('B', 'kb_v2', OT)]),
+ 'lakas_film': ('haz', [('T', 'fi_t1', '[casually quoting a movie] '), ('B', 'fi_a1h', OT), ('T', 'fi_r1', OT), ('B', 'fi_b1'), ('T', 'fi_t3'), ('T', 'fi_t4'), ('B', 'fi_b2', OT), ('B', 'fi_a2h'), ('T', 'fi_r2', OT)]),
+ 'lakas_tel': ('haz', [('B', 'tn_1', OT), ('T', 'tn_2', OT), ('B', 'tn_3'), ('T', 'tn_4', '[quietly] '), ('B', 'tn_5', '[quietly] '), ('T', 'ej_1', '[quietly, deadpan] '), ('T', 'ej_1b', '[quietly, deadpan] '), ('B', 'ej_2', '[quietly, holding back a laugh] ')]),
+ 'lakas_kathe': ('haz', [('T', 'kt_p1', OT), ('B', 'kt_p2', OT), ('T', 'kt_p3'), ('T', 'kt_d1', OT), ('B', 'kt_d2', OT), ('T', 'kt_d3'), ('B', 'kt_d4'), ('T', 'kt_o1', OT), ('B', 'kt_o2', OT)])}
+J |= {f'lakas_m{i}': ('haz', [('T', f'lm{i}_t1', OT)] + [('B', f'lm{i}_{x}h', OT) for x in ('a1', 'a2', 'b1', 'b2')] + [('T', f'lm{i}_t2', OT), ('B', f'lm{i}_v1'), ('B' if i == 1 else 'T', f'lm{i}_k1'), ('T' if i == 1 else 'B', f'lm{i}_k2')]) for i in range(3)}
+BS = [x for n in J if n.startswith('lakas_') for x in J[n][1] if x[0] == 'B']      # angolul Bluem külön, egy mélyebb hangon (az első túl magas volt); a párbeszédekből a sorai ezért kimaradnak
+J |= {f'lakasb{i}': ('haz', BS[i::2]) for i in (0, 1)}
 TEREM = {'utca': ([], 11000), 'telefon': ([], 3300), 'terasz': ([(5, .12), (8, .08)], 10500), 'lent': ([(12, .2), (23, .12)], 2600), 'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
 os.makedirs(F, exist_ok=True)
-munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) != ('baba_en', 'hu') and not (n.startswith(('lekt_', 'apu_v4', 'motoros3')) and ny == 'en')]
+munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) not in (('baba_en', 'hu'), ('lakasb0', 'hu'), ('lakasb1', 'hu')) and not (n.startswith(('lekt_', 'apu_v4', 'motoros3')) and ny == 'en')]
 def kiejt(x): return re.sub('|'.join(KIEJT), lambda m: KIEJT[m[0]], x)
 def felvesz(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'
@@ -121,7 +134,7 @@ def vag(q):
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; ref.setdefault(s[0], []).append(x[int(min(q[1] for q in sz if q[0] == i) * R):int(max(q[2] for q in sz if q[0] == i) * R)])
     ref = {k: np.sqrt(np.mean(np.concatenate(v)[abs(np.concatenate(v)) > .02] ** 2)) for k, v in ref.items()}
     for i, s in enumerate(sor):
-        if s[0] == 'a' and not n.startswith('apu_'): continue
+        if (s[0] == 'a' and not n.startswith('apu_')) or (s[0] == 'B' and ny == 'en' and n.startswith('lakas_')): continue
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; a, b = min(q[1] for q in sz if q[0] == i), max(q[2] for q in sz if q[0] == i)
         el = max([q[2] for q in sz if q[0] < i], default=0); ko = min([q[1] for q in sz if q[0] > i], default=len(x) / R)
         x = x[int(max((el + a) / 2, a - .12) * R):int(min((ko + b) / 2, b + .3) * R)].copy()
