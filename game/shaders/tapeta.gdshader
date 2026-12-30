@@ -9,6 +9,12 @@ float veletlen(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
 }
 
+float bayer(vec2 p) {
+	vec2 a = mod(p, 2.0);
+	vec2 b = mod(floor(p / 2.0), 2.0);
+	return (4.0 * (2.0 * abs(a.x - a.y) + a.y) + 2.0 * abs(b.x - b.y) + b.y) / 16.0;
+}
+
 float zaj(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = smoothstep(0.0, 1.0, fract(p));
@@ -33,6 +39,9 @@ void fragment() {
 				k = max(k, mix(0.12, 0.76, 1.0 - smoothstep(0.5, 1.6, e)));
 			}
 		}
+		// pixeles átsejlés, elmosás nélkül: négy fokozat, köztük pöttyös (Bayer) átmenet (Virág, 2026-12-30: a blur a fényudvaroké)
+		float l = (k - 0.12) / 0.64 * 3.0;
+		k = 0.12 + (floor(l) + step(bayer(p) + 0.03, fract(l))) / 3.0 * 0.64;
 		k *= halvany;
 		c = mix(c, vec3(dot(c, vec3(0.3, 0.59, 0.11))), k * 0.45);
 		COLOR = vec4(mix(c, vec3(0.70, 0.735, 0.655), k), 1.0);

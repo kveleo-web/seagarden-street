@@ -144,10 +144,10 @@ func _mozog(q: Array, n: int, x: float) -> void:
 		"ludak":
 			_tegy("ludak", (q[1] + int(t * 4.2)) % 4 if t > 0.0 else q[1], x + q[2] + ind * 30.0, q[3] - ind * 3.0 + sin(t * 2.0 + n) * 1.5)
 		"torpe":
-			# mennek egy darabot, aztán megállnak dudorászni; állva is ringanak föl-le, mindenki egy kicsit máskor
-			var kor := fposmod(t, 8.0)
-			var m := (floorf(t / 8.0) + smoothstep(0.0, 1.0, minf(kor / 3.4, 1.0))) * 40.0
-			var all := kor > 3.4 or t <= 0.0
+			# előbb állnak és dudorásznak, aztán mennek egy darabot; állva is ringanak föl-le, mindenki egy kicsit máskor
+			var kor := fposmod(t + 3.4, 8.0)
+			var m := (floorf((t + 3.4) / 8.0) - 1.0 + smoothstep(0.0, 1.0, minf(kor / 3.4, 1.0))) * 40.0
+			var all := kor >= 3.4 or t <= 0.0
 			var ring := roundf(maxf(0.0, sin(_t * 3.9 - n * 0.8)) * 1.6) if all and t > 0.0 else 0.0
 			_tegy("torpe", (1 if t > 0.0 else q[1]) if all else (q[1] + int(m / 4.0)) % 4, x + q[2] + m, q[3] - ring)
 		"varkocs":      # fölhúzza magához

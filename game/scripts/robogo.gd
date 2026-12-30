@@ -452,7 +452,7 @@ func _masodik() -> void:
 	while _v_fiu > 0.0 and _fiu.position.x < bluem.position.x + 4.0:
 		await get_tree().process_frame
 	bluem.flip_h = false      # utánafordul
-	while _v_fiu > 0.0 and _fiu.position.x < bluem.position.x + 40.0:
+	while _v_fiu > 0.0 and _fiu.position.x < bluem.position.x + 80.0:
 		await get_tree().process_frame
 	_mese.csukodj()      # elment mellette: mire távolodik, megint csak egy utca van, akármerre járt Bluem
 	while _v_fiu > 0.0:

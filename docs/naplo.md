@@ -14,7 +14,8 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 
 - **Szándék:** a GPT-kritika hibáit javítani, a jól működő részekhez nem nyúlni (kantin → autó átmenet, két alkalmazás, a tapéta gazdagsága, a könyv firkái).
 - **Visszavillanó könyv:** a haj alatt a korábbi hely állóképe maradt fönn. Most a hajból készül az új állókép (`kimerevit(true)`). Mérve képkockánként, előre, visszafelé és átugorva: régen 9 kocka villant vissza, most egy sem.
-- **Robogós fiú:** a tapéta akkor kezd csukódni, amikor a fiú 40 képponttal elhagyta Bluemet; ez minden útvonalon megtörténik. A zökkenés az első, majd a hátsó keréknél van. A motor rezgése folyamatosan lép.
+- **Robogós fiú:** a tapéta akkor kezd csukódni, amikor a fiú 80 képponttal elhagyta Bluemet; ez minden útvonalon megtörténik. A zökkenés az első, majd a hátsó keréknél van. A motor rezgése folyamatosan lép.
+- **Fakulás (Virág: „pixeles átsejlés blur helyett, a bluröket a fényudvaroknak hagynám”):** négy fokozat, köztük pöttyös átmenet. A törpék előbb dudorásznak, aztán indulnak.
 - **Lapozás:** a forduló lapon rajta van a saját nyomata.
 - **Uborka:** hét szelet tizenhárom helyett, kerek, magházzal, háromféle dőléssel.
 - **Kívülálló:** a kritika néma részletekből és a kódból készült, nem a teljes demóból. Hogy rájönnek-e a könyv nagyítására, nem tudjuk.
