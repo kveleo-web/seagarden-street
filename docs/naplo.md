@@ -2,6 +2,14 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – GPT mozgásnaplója: az első három pont
+
+- **Szándék:** a b738c70-es változathoz írt mozgáskritika első három pontja; a többi megfigyelés, azokhoz most nem nyúltunk.
+- **1. Felállás a tévé elől (`haz.gd`):** a követőpont nulláról indult, a kamera egy kockában 152 képpontot ugrott a padlásra. Amíg más mozgatja a képet, a követőpont vele tart. A legnagyobb lépés most 3,6 képpont, mindkét szinten, az első és a második felálláskor is.
+- **2. Visszavillanás a haj után:** az előző körben javítva (`kimerevit(true)`); most az óvodánál, a gépcserénél és a könyv–konyha váltásnál is lemérve, normál és átugrott lejátszással: nulla régi kocka. Az időfelirat megvárja az új képet. A két appnál a „Hétfő” az ablak szövegére esett, most a monitor alatt van.
+- **3. Futási hibák:** a vonaton a két néni ciklusa a várakozás után újra ellenőrzi a lejátszót, és rendesen takarít (`vonat.gd`). A recept fénye gyenge hivatkozással figyeli a képet (`otthon.gd`): 470 hibasorból nulla lett.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – Az ebédlő és a vonat új felvételei
 
 - **Szándék (Virág):** „Vedd föl mindet”: a hangok is a javított szöveget mondják.

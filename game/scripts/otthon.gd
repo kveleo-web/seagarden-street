@@ -187,10 +187,12 @@ const LANGOK := [Vector2(134, 116), Vector2(152, 105), Vector2(170, 116)]
 const CUKOR := [Vector2(282, 101), Vector2(297, 96), Vector2(312, 101), Vector2(289, 110), Vector2(304, 110), Vector2(269, 81), Vector2(277, 87), Vector2(325, 83), Vector2(319, 93), Vector2(195, 75), Vector2(205, 83), Vector2(189, 97), Vector2(201, 103), Vector2(211, 115), Vector2(187, 121), Vector2(197, 131), Vector2(201, 62)]
 # amíg a receptet olvassák, meleg fény veszi körbe, és fahéjas csillagok keringenek benne; becsukás után még egy darabig Bluemmel marad
 func _aura(s: Sprite2D) -> void:
+	var kep: WeakRef = weakref(s)      # a fény túléli a képet: erősen befogva minden kockában hibát írna
 	var n := Node2D.new()
 	ui.add_child(n)
 	Rajz.uj(n, 0, func(r: Rajz):
-		var nyitva := is_instance_valid(s) and s.modulate.a > 0.5
+		var lap: Sprite2D = kep.get_ref()
+		var nyitva := lap != null and lap.modulate.a > 0.5
 		r.d.e = move_toward(r.d.e, 1.0 if nyitva else 0.55, r.dt * 0.3)
 		if not nyitva:
 			r.d.v += r.dt
@@ -215,13 +217,15 @@ func _aura(s: Sprite2D) -> void:
 func _karacsony(s: Sprite2D) -> void:
 	var z := Beall.zene(s, "stille", -11.0, true)
 	if ResourceLoader.exists("res://hang/zimtsterne.ogg"):
+		var kep: WeakRef = weakref(s)
 		z.create_tween().tween_property(z, "volume_db", -17.0, 1.0).set_delay(3.4)
 		s.get_tree().create_timer(3.2, false).timeout.connect(func():
-			if is_instance_valid(s):
+			var lap: Sprite2D = kep.get_ref()
+			if lap:
 				var p := AudioStreamPlayer.new()
 				p.stream = load("res://hang/zimtsterne.ogg")
 				p.volume_db = -4.0
-				s.add_child(p)
+				lap.add_child(p)
 				p.play())
 	_aura(s)
 	var cs: Array = []

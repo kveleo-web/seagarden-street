@@ -338,6 +338,8 @@ func _ketten() -> void:
 	var hossz := Beall.hossz(n)
 	while ido < hossz and _fazis == "kocsi" and _ut < 63.0 and is_instance_valid(p):
 		await get_tree().process_frame
+		if not is_instance_valid(p):      # a várakozás közben is megszűnhet
+			break
 		var dt := get_process_delta_time()
 		var csend := _feny < 0.5
 		var hol: float = _ulhely if _ulo else bluem.position.x

@@ -342,6 +342,8 @@ var _kovp := Vector2.ZERO
 var _egeszben := 3.0         # ennyi ideig marad még távol a kép; negatív: már közel ment
 func _nagyitas(dt: float) -> void:
 	if _kam == null or not _kam.is_current() or _ul or _beszel or _bl == null or not _bl.visible:
+		if _kam:      # amíg más mozgatja a képet (ülés, beszéd), a követés onnan folytatja majd, ahol a kép éppen áll
+			_kovp = _kam.position
 		return
 	if _egeszben > 0.0 and _szabad and not _fog and not (_resz == 1 and not _forgatta):
 		_egeszben -= dt

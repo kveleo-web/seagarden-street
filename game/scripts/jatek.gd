@@ -371,8 +371,14 @@ func _idofelirat(n: Node) -> void:
 	s.texture = load(f)
 	s.centered = false
 	s.position = Vector2(20, 20) if MIKOR[nev] != "elso" else Vector2(0, 234)      # a focista alatt, sötét sávon
+	if nev == "delelott":      # a monitor alatt, különben az ablak szövegére esik
+		s.position.y = 228
 	_menu.get_parent().add_child(s)
 	s.modulate.a = 0.0
+	while Beall.allokep():      # amíg az előző hely képe áll, a felirat vár
+		await get_tree().process_frame
+	if not is_instance_valid(s):
+		return
 	var tw := s.create_tween()
 	tw.tween_property(s, "modulate:a", 1.0, 0.5)
 	tw.tween_interval(2.4)
