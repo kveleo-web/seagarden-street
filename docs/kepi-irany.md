@@ -214,3 +214,12 @@ A város valódi nevét sehol nem írjuk le; a játékban Seagarden. A képek ne
 - **Tér és kastély:** széles, üres, kövezett tér; fehér, U alakú kastély vörös manzárdtetővel, előtte nagy gesztenyefák.
 - **Áruház (a tipográfia mintája):** a hatvanas-hetvenes évekből való, bordás alumíniumdoboz egy üvegezett földszint fölött, emeleti ablaksávval. A felirat fele hatalmas kezdőbetűs folyóírás, a másik fele széles, csíkos nyomtatott nagybetű, és este fehéren és rózsaszínen világít. Lent sárgán kivilágított, festett kirakat. A játékban a folyóírásos rész „Seagarden”, a nyomtatott „ÁRUHÁZ”.
 - **Két kor:** a gyerekkorban működik, este ragyog; a jelenben kopott, a betűk sötétek, a földszinten vegyes üzletek.
+
+**További részletek (Virág második képsora, 2026-12-30; mind referencia, utca-, cég- és személynév nélkül):**
+
+- **Boltíves átjáró:** fehér ház alatt széles, sárgára festett, több ívből álló kapualj, középen egyetlen lámpa. A tér napos, bent árnyék van, a túloldalon keskeny bolti utca és egymás mögött lógó kis cégérek. Kész átmenet két hely vagy két kor között: Bluem átmegy alatta, és máshol jön ki, vágás nélkül.
+- **Főtér:** sárgás kőlap, lépcsős talapzatú kút szoborral, zöld kandeláberek virággal. Körben sárga, rózsaszín, mályva és nyers téglás ház, zöld ablakkeret, zöld spaletta, piros ponyva. A kéttornyú templom szemből: homokszínű kő, oromzat, magas, sötétzöld órás sisakok.
+- **Lakótelep:** négyemeletes, homokszínű panel, látszó illesztésekkel; a lépcsőház függőleges üvegsávja a ház közepén; vegyes ablakok, kevés erkély, lapos tetőn kis kémények. Előtte kopár nyírfák, füves sáv, sorban parkoló autók, betonoszlop egymásra kötözött plakátokkal, biciklis.
+- **Szocreál főút:** négyemeletes, homokszínű ház beugró erkélyekkel, muskátlival, a földszinten végig üzletsor egyetlen cégérsávval. Sárga városi busz, fehér távolsági busz, régi kis autók, foltozott aszfalt, frissen festett sávok, borult ég.
+- **Városhatár-tábla:** nagy, fehér lap több lábon, három nyelven köszönt, alatta testvérvárosok címerrel és zászlóval. A játékban csak Seagarden lehet rajta, kitalált testvérvárosokkal.
+- **Fürdő:** hosszú, alacsony, modern épület lapos tetővel, üvegfallal, kopár park szélén, ködös, szürke időben. Csak a jelenben létezik.
