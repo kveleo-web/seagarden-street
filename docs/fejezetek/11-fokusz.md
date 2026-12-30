@@ -103,6 +103,6 @@ Virág, 2026-12-29: a gyerekes, unalmas feladatmegoldás és a meglepetés nélk
 
 **Akik ezt elképzelték (Virág, 2026-12-30):** „lennének szép építészeti megoldások, amik azt sugallják, hogy sokan egykoron ide virágzó kultúrát és boldogan korzózó embereket képzeltek el”.
 
-- A város maga is készült valamivé válni. Ugyanaz a kérdés, mint Bluemnél, csak kőből; a játék ezt nem mondja ki.
+- **Bluem nem a város (Virág, 2026-12-30):** „én nem vagyok olyan, belőlem még igenis lesz”. A várost elképzelték, aztán abbahagyták; Bluem nem hagyta abba. A kettőt a játék nem állítja párhuzamba, a romlás sosem az ő képe. A korzó azt mutatja, hogy ő látja, mi lehetne, és továbbmegy.
 - **Ötlet, nincs megépítve:** táncpróba előtt a terasz üres. Próba után, egyetlen séta erejéig, ott korzóznak az emberek, ahogy az építész elképzelte: ég a lámpa, nyílik a rózsa, valaki a díszkapun jön ki. Nem múlt és nem álom, hanem a terv. Mire Bluem a lépcső aljára ér, megint üres.
 - Virág hozzátette: „nem pedig főzős, szomorú, belenyugvó, meglottyant anyukákat és rákos nagyikat”. Ettől fél Bluem is, amikor hazajár: hogy ide ez az élet jut. A korzón ezért ugyanazok a nők sétálnak, akiket előtte a szatyorral, köpenyben láttunk, csak kiöltözve, jókedvűen, a maguk kedvéért, idősen is. Nem ők a gúny tárgya: nekik is ezt ígérték. Betegséget a játék nem mond ki.
