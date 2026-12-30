@@ -73,7 +73,7 @@ HANG['hu']['N'] = '6nzWVLaMJ6ggJVvvtJdE'; HANG['en']['N'] = 'InPfT8SCsBWmxrEUIkk
 J |= {'sarki1': ('utca', [('N', 'nn_0', '[warm] '), ('y', 'nn_0b'), ('N', 'nn_1', '[warm] '), ('N', 'nn_2'), ('y', 'nn_3'), ('N', 'nn_4', '[warm, sympathetic] '), ('N', 'nn_5'), ('y', 'nn_6')]),
  'sarki2': ('utca', [('N', 'nn_7', '[warm] '), ('y', 'nn_8'), ('N', 'nn_9', '[warm] '), ('N', 'nn_10'), ('y', 'nn_11'), ('N', 'nn_12', '[warm] ')])}
 # Bluem és Terrence otthon (Virág, 2026-12-30). B: a „mikorra tervezitek” nőhöz és az ebédlőbeli nőhöz hasonló, picit mélyebb az előbbinél, nem modoros; T: fiatal férfi, nem bemondó, nem színész
-HANG['hu'] |= {'B': 'Dme3o25EiC1DfrBQd73f', 'T': '3DRcczmb3qwp5aVD9M9E'}; HANG['en'] |= {'B': 'az2Mp58wQOuqO5SHlCwL', 'T': 'LOo9Bth4vwKVICRwk2QF'}; MAG |= {'B': 1.13, 'T': 1.09}      # Bluem: 190 Hz körül, a „mikorra tervezitek” nő (208) alatt; az első, .93-as túl mély volt (Virág, 2026-12-30)
+HANG['hu'] |= {'B': 'Dme3o25EiC1DfrBQd73f', 'T': '3DRcczmb3qwp5aVD9M9E'}; HANG['en'] |= {'B': 'az2Mp58wQOuqO5SHlCwL', 'T': 'LOo9Bth4vwKVICRwk2QF'}; MAG |= {'B': 1.13, 'T': 1.09}
 for k_, m_ in [('fi_a', 'fi_a'), ('va_a', 'va_a')] + [(f'lm{i}_{x}', f'lm{i}_{x}') for i in range(3) for x in 'ab']:
     for n_ in '12': T[f'{k_}{n_}h'] = tuple(f'{T[k_][l]} {T[m_ + n_][l]}' for l in (0, 1))      # az összerakott mondatok egyben
 OT = '[casual, talking at home, relaxed] '; HU_ = '[deadpan, playful] '
@@ -103,8 +103,13 @@ os.makedirs(F, exist_ok=True)
 # Terrence angolul (Virág, 2026-12-30: az első „túl mély, túl színészes”): új hang, játékmód nélkül, minden angol sora külön; a nyávogása marad
 HANG['en']['T'] = 'QCOsaFukRxK1IUh7WVlM'; CICA = ('mi_2', 'mi_3', 'mi_5', 'mi_7')
 TS = [('T', x[1], '[calling out] ' if x[1] == 'lk_ny' else '[quietly] ' if x[1] in ('tn_4', 'ej_1', 'ej_1b') else '') for n in J if n.startswith(('lakas_', 'este_', 'torz_mi')) for x in J[n][1] if x[0] == 'T' and x[1] not in CICA and not re.match(r'kb\d', x[1])]
+# Bluem magyarul (Virág, 2026-12-30: „az új hang legyen Bluem”): minden magyar sora külön, a vacsora a próbafelvételből; emelés nélkül kb. 193 Hz, mint az angol
+HANG['hu']['B'] = '86V9x9hrQds83qf7zaGn'; MAG['B'] = 1
+BE = [x for n in ('este_baba', 'este_hivas', 'este_kek', 'este_doboz') for x in J[n][1] if x[0] == 'B']
+BM = [x for n in J if n.startswith('lakas_') for x in J[n][1] if x[0] == 'B' and not re.match(r'kb\d', x[1])]
+J |= {f'magb{i}': ('haz', BM[i::4]) for i in range(4)} | {'magb_este': ('haz', BE), 'magb_u': ('haz', [('B', k, '[calm, clearly spoken] ') for k in ('va_b2', 'tn_3', 'kt_d2', 'cs_b1')]), 'torz_magb': ('haz', [x for x in J['torz_rim'][1] + J['torz_mi'][1] if x[0] == 'B'])}
 J |= {f'angt{i}': ('haz', TS[i::4]) for i in range(4)} | {'torz_angt': ('haz', [x for x in J['torz_rim'][1] if x[0] == 'T'])}
-munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) not in (('baba_en', 'hu'), ('utca3', 'en'), ('torz_angt', 'hu'), *((f'angt{i}', 'hu') for i in range(4)), ('lakasb0', 'hu'), ('lakasb1', 'hu')) and not (n.startswith(('lekt_', 'apu_v4', 'motoros3')) and ny == 'en')]
+munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) not in (('baba_en', 'hu'), ('utca3', 'en'), ('torz_angt', 'hu'), *((f'angt{i}', 'hu') for i in range(4)), ('lakasb0', 'hu'), ('lakasb1', 'hu')) and not ('magb' in n and ny == 'en') and not (n.startswith(('lekt_', 'apu_v4', 'motoros3')) and ny == 'en')]
 def kiejt(x): return re.sub('|'.join(KIEJT), lambda m: KIEJT[m[0]], x)
 def felvesz(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'
@@ -145,7 +150,6 @@ def hatarok(ki, sz, betuk):
     H = [e] + [x for k in ut for x in cs[k]] + [v]; return [(H[2 * i], H[2 * i + 1]) for i in range(n)]
 def vag(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'; terem, sor = J[n]
-    if n.startswith('torz_'): MAG['B'] = .93      # az elváltoztatott hangjai maradnak
     if not os.path.exists(ki): return n, ny, 'nincs felvétel'
     sz = json.load(open(ki + '.json')); h = [(x[1], x[2]) for x in json.load(open(ki + '.hatar.json'))] if os.path.exists(ki + '.hatar.json') else hatarok(ki, sz, [len(re.sub(r'\W', '', T[x[1]][ny == 'en'])) for x in sor]); sz = [[i, a, b] for i, (a, b) in enumerate(h)]
     def be(m): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', ki] + ((['-af', ZAJ] if zajos(ki) else []) if m == 1 else ['-af', f'rubberband=pitch={m}:formant=preserved:pitchq=quality']) + ['-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2') / 32768
@@ -155,7 +159,7 @@ def vag(q):
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; ref.setdefault(s[0], []).append(x[int(min(q[1] for q in sz if q[0] == i) * R):int(max(q[2] for q in sz if q[0] == i) * R)])
     ref = {k: np.sqrt(np.mean(np.concatenate(v)[abs(np.concatenate(v)) > .02] ** 2)) for k, v in ref.items()}
     for i, s in enumerate(sor):
-        if (s[0] == 'a' and not n.startswith('apu_')) or (s[0] == 'B' and ny == 'en' and n.startswith('lakas_')) or (n == 'lakas_rim' and i < 12) or (s[0] == 'T' and ny == 'en' and 'angt' not in n and s[1] not in CICA): continue
+        if (s[0] == 'a' and not n.startswith('apu_')) or (s[0] == 'B' and ny == 'en' and n.startswith('lakas_')) or (n == 'lakas_rim' and i < 12) or (s[0] == 'B' and ny == 'hu' and 'magb' not in n) or (n.startswith('magb') and n != 'magb_u' and s[1] in ('va_b2', 'tn_3', 'kt_d2', 'cs_b1')) or (s[0] == 'T' and ny == 'en' and 'angt' not in n and s[1] not in CICA): continue
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; a, b = min(q[1] for q in sz if q[0] == i), max(q[2] for q in sz if q[0] == i)
         el = max([q[2] for q in sz if q[0] < i], default=0); ko = min([q[1] for q in sz if q[0] > i], default=len(x) / R)
         x = x[int(max((el + a) / 2, a - .12) * R):int(min((ko + b) / 2, b + .3) * R)].copy()

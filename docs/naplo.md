@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30: Bluem új magyar hangja
+- **Szándék (Virág):** „az új hang legyen Bluem”.
+- **Megvalósítva:** minden magyar mondata, a rímek és a nyávogás is az új hangon szól, emelés nélkül, kb. 193 Hz (az angol 195). A csoportok: `magb*`, `torz_magb` (`csalad_hang.py`).
+- **Futó játékban ellenőrizve:** a hangok betöltődnek, a gépi leirat érti őket; füllel nem ítélhető meg.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30: Bluem magyar hangja följebb
 - **Szándék (Virág):** a hangja magasabb legyen, közelebb a „mikorra tervezitek a másodikat” nőhöz, de ne annyira; az angol jobban hasonlít. Terrence angolul túl mély és túl színészes.
 - **Megvalósítva:** Bluem magyar mondatai 150 helyett kb. 190 Hz-en szólnak (az angol 195, a kantinos nő 208), új fölvétel nélkül (`csalad_hang.py`, `MAG['B']`). Az elváltoztatott rímek és a nyávogás maradt. Terrence minden angol mondata új hangon szól, játékmód nélkül (Virág a 2-es jelöltet választotta; `angt*`); 125 helyett kb. 150 Hz. A tetkós, vapelős nő öt magyar mondata a Virág választotta új hangon szól (`utca3`); Bluemre Vica a jelölt, minta ment.
