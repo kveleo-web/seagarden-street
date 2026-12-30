@@ -317,3 +317,6 @@ A város valódi nevét sehol nem írjuk le; a játékban Seagarden. A képek ne
   - *Ötlet, döntés nincs róla:* az oroszlán az álomszerű részekben mozdulhat meg. Nem fenyeget, nem beszél, nem magyarázza semmi. Nappal kő.
   - *Szín:* a blog szerint a kastély régi képeken még sárga volt. A gyerekkori jelenetekben tehát lehet sárga, felnőttként fehér; Virággal egyeztetni.
   - Az oszlop 1989-es, tehát Bluem ötéves korától ott állhatott.
+  - *A kastély udvara szemből:* legyező alakban rakott vörös kockakő út vezet be az U közepébe, kétoldalt világos murva; a bal szélen egy másik oroszlán, címerpajzzsal.
+  - *Sárga tornyos villa a kanyarban:* vékony, nyolcszögletű torony hegyes pléhsisakkal, széles, kalapszerű eresszel. Messziről fölismerhető sziluett.
+  - *A régi szálló főbejárata:* sövények közt fölvezető út, középen kőkeretes, íves kapu, kétszárnyú, forgácslappal foltozott ajtó. Az íveken külön szerelt, talpas, kék oldalú világos betűk: balra HOTEL, jobbra a név. A félkör ablakokban zöld alapon a későbbi kaszinó piros-fehér, íves felirata: két korszak cégére egymáson. Az üveg mögött ottmaradt cserepes növények, egy részük kiszáradt, egy részük még zöld. Tipográfiának kiváló, kitalált névvel.
