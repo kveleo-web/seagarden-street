@@ -65,6 +65,9 @@ J |= {'motoros2': ('utca', [('q', f'mt_{i}', '[hoarse, low voice, calling back o
  'baba121': ('haz', [('b', f'bb_{i}', '[calm, pleasant, even tone] ') for i in range(1, 9)]),
  'motoros3': ('utca', [('q', 'mt_1', '[hoarse, low voice, calling back over an engine] ')]),      # magyarul a „hell nah” kiejtése miatt újra
  'terr_anyu': ('haz', [('Y', f'ht_tz{i}', '[friendly, matter-of-fact] ') for i in (1, 4, 5, 7)])}
+# a tetkós, vapelős nő magyarul Virág választotta hangon (2026-12-30); csak az ő sorai, a barátnőé marad az utca2-ből
+HANG['hu']['L'] = 'LHd1o0sXDSOHnsdcjLbM'; HANG['en']['L'] = HANG['en']['c']; MAG['L'] = .85
+J |= {'utca3': ('utca', [('L', f'uj_{i}', RE) for i in range(1, 11, 2)])}
 # a sarki néni szemtől szembe kedves (Virág, 2026-12-30); a pletykája: tools/pletyka_hang.py, ugyanezzel a hanggal
 HANG['hu']['N'] = '6nzWVLaMJ6ggJVvvtJdE'; HANG['en']['N'] = 'InPfT8SCsBWmxrEUIkkQ'; MAG['N'] = .93
 J |= {'sarki1': ('utca', [('N', 'nn_0', '[warm] '), ('y', 'nn_0b'), ('N', 'nn_1', '[warm] '), ('N', 'nn_2'), ('y', 'nn_3'), ('N', 'nn_4', '[warm, sympathetic] '), ('N', 'nn_5'), ('y', 'nn_6')]),
@@ -97,7 +100,7 @@ J |= {'este_baba': ('haz', [('T', 'va_t1', OT), ('B', 'va_a1h', OT), ('T', 'va_1
 TORZ = {'kb1_t': 1.22, 'kb1_b': .8, 'kb2_t': .84, 'kb2_b': 1.2, 'kb3_t': 1.12, 'kb3_b': .86, 'kb5_t': 1.25, 'kb5_b': .8, 'kb6_t': .82, 'kb6_b': 1.22, 'mi_1': 1.12, 'mi_4': 1.2, 'mi_5': 1.25, 'mi_8': 1.2}
 TEREM = {'utca': ([], 11000), 'telefon': ([], 3300), 'terasz': ([(5, .12), (8, .08)], 10500), 'lent': ([(12, .2), (23, .12)], 2600), 'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
 os.makedirs(F, exist_ok=True)
-munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) not in (('baba_en', 'hu'), ('lakasb0', 'hu'), ('lakasb1', 'hu')) and not (n.startswith(('lekt_', 'apu_v4', 'motoros3')) and ny == 'en')]
+munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) not in (('baba_en', 'hu'), ('utca3', 'en'), ('lakasb0', 'hu'), ('lakasb1', 'hu')) and not (n.startswith(('lekt_', 'apu_v4', 'motoros3')) and ny == 'en')]
 def kiejt(x): return re.sub('|'.join(KIEJT), lambda m: KIEJT[m[0]], x)
 def felvesz(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'
