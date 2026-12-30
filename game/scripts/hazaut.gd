@@ -44,6 +44,12 @@ func _ready() -> void:
 			n.add_child(s)
 	Rajz.uj(_retegek.domb, 1, _domb_fenyek)
 	Rajz.uj(_retegek.fak, 1, _fak_fenyek)
+	var to := Sprite2D.new()
+	to.texture = load("res://art/hazaut/torony.png")
+	to.centered = false
+	to.position = Vector2(TORONY - 90.0, -60.0)
+	to.z_index = -1      # a mező és a fák mögött
+	_retegek.fak.add_child(to)
 	Rajz.uj(_retegek.kozel, 1, _kozel_fenyek)
 	Rajz.uj(self, -9, _madarak)
 	Rajz.uj(self, -6, _arny)
@@ -181,8 +187,12 @@ func _process(dt: float) -> void:
 	for ci in _ej.get_parent().get_children():
 		if ci is Sprite2D and ci.z_index < -28:      # csak az ég
 			ci.position.x = -20.0 - u * 0.012
+			ci.position.y = -_fel - 2.0      # kis ráhagyás, hogy fölül ne maradjon rés
 	var kozel := _torony_kozel()
 	_radio.zavar = kozel
+	_fel = 32.0 * smoothstep(0.0, 1.0, kozel)      # a kép fölnéz a toronyra, aztán vissza; az ég a helyén marad
+	position.y = _fel
+	_radio.position.y = -_fel
 	_moraj.volume_db = lerpf(-60.0, -15.0, sqrt(kozel))
 	var h := _menet / 235.0
 	_kerek.volume_db = lerpf(-46.0, -18.0, clampf(h, 0.0, 1.0))
@@ -227,14 +237,15 @@ func _domb_fenyek(r: Rajz) -> void:
 const TANYA := [2480, 3010]
 const TORONY := 760.0      # a víztorony közepe a „fak” rétegen (tools/hazaut.py: WT)
 var _moraj: AudioStreamPlayer
+var _fel := 0.0
 func _torony_kozel() -> float:      # 0..1, ahogy elmennek mellette
 	return smoothstep(330.0, 60.0, absf(TORONY - u * SEB.fak - 230.0))
 
 func _fak_fenyek(r: Rajz) -> void:
 	var e := pow(maxf(0.0, sin(r.t * 1.5)), 2.0) * smoothstep(0.1, 0.5, _nap)      # lassú piros lámpa az árbocon
 	if e > 0.02:
-		r.p(TORONY - 1, 2, 3, 3, _vil(Color("ff4a3c").lerp(Color("5a2830"), 1.0 - e), "fak"))
-		Ragyogas.fenyfolt(r, Vector2(TORONY, 5), 80, 56, Color(1.0, 0.2, 0.16, 0.42 * e))
+		r.p(TORONY - 1, -57, 3, 3, _vil(Color("ff4a3c").lerp(Color("5a2830"), 1.0 - e), "fak"))
+		Ragyogas.fenyfolt(r, Vector2(TORONY, -54), 110, 100, Color(1.0, 0.2, 0.16, 0.42 * e))
 	for x in TANYA:
 		for q in [[42, 130], [70, 156]]:
 			r.p(x + q[0], q[1], 12, 11, _vil(Color("e8a850"), "fak"))
