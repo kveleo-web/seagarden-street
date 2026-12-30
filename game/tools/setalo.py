@@ -53,17 +53,29 @@ def ecset(T, pts, R, c): [T(x, y, 1, 1, c) for x, y in {(math.floor(a + i), math
 T = Lap(760, 270); q = T.t; X = 200; KOV, KOF, KOS, KOM = 'd8c8a2', 'eadcb8', 'b09c80', '8c7a6c'
 for i in range(760): h = 176 + 5 * math.sin(i / 60) + 2 * math.sin(i / 17); q(i, h, 1, 40, '6c8068')
 def ab(x, y, w, h, c='4a4a58', iv=True): [q(x + (0 if j > w // 2 or not iv else round(w / 2 - math.sqrt(max(0, (w / 2) ** 2 - (w / 2 - j) ** 2)))), y + j, w - 2 * (0 if j > w // 2 or not iv else round(w / 2 - math.sqrt(max(0, (w / 2) ** 2 - (w / 2 - j) ** 2)))), 1, c) for j in range(h)]
-q(X, 104, 226, 100, KOV); q(X, 104, 226, 1, KOF)
-for x, w in ((X, 52), (X + 174, 52)):      # tornyok alja
-    q(x, 100, w, 104, KOV); q(x, 100, 9, 104, KOS); q(x + w - 5, 100, 5, 104, KOF); ab(x + 18, 128, 16, 28); q(x + 14, 158, 24, 3, KOS); q(x + 14, 124, 24, 2, KOF); q(x + 18, 172, 16, 14, '4a4a58')
-    q(x - 3, 96, w + 6, 5, KOF); q(x - 3, 101, w + 6, 2, KOM); q(x + 3, 50, w - 6, 46, KOV); q(x + 3, 50, 8, 46, KOS); ab(x + 19, 58, 14, 34, '3c3a48'); [(q(x + v, 54, 4, 42, KOF), q(x + v, 54, 1, 42, KOS)) for v in (11, 36, 42)]
-    q(x, 46, w, 5, KOF); q(x, 51, w, 2, KOM)
-    for j in range(46):      # sisak: hagyma, nyak, kis hagyma, tű
-        u = j / 46; m = 23 - 3 * u * 5 if u < .28 else 17 + 3 * math.sin((u - .28) * 12) if u < .52 else 17 - (u - .52) * 62 if u < .7 else 6 if u < .78 else 7 - (u - .78) * 26; m = max(1, m); y = 45 - j
-        q(x + 26 - m, y, 2 * m, 1, '3c5a54'); q(x + 26 - m, y, m * .6, 1, '2a423f'); q(x + 26 + m * .45, y, m * .3, 1, '5e7f72'); j in (13, 24, 33) and q(x + 25 - m, y, 2 * m + 2, 1, '7a9484')
-    q(x + 25, -8, 2, 10, '2a2c30'); q(x + 22, -5, 8, 1, '2a2c30'); [q(x + 26 - w2, 30 + j, 2 * w2, 1, 'f0e8cc') for j, w2 in enumerate((3, 5, 6, 6, 6, 6, 6, 5, 3))]; q(x + 26, 32, 1, 3, '2a2c30'); q(x + 26, 34, 3, 1, '2a2c30')      # óra
-q(X + 52, 100, 122, 4, KOF); q(X + 52, 104, 122, 2, KOM); [q(X + 60 + j * 2.1, 100 - j, 106 - j * 4.2, 1, KOV if j > 1 else KOF) for j in range(25)]; [q(X + 72 + j * 2.1, 97 - j, 82 - j * 4.2, 1, KOS) for j in range(17)]; q(X + 111, 68, 4, 10, KOF); q(X + 109, 71, 8, 2, KOF)      # oromzat, szobor
-[(q(X + v, 106, 7, 98, KOF), q(X + v, 106, 2, 98, KOS), q(X + v - 1, 106, 9, 4, KOF)) for v in (58, 86, 133, 161)]; ab(X + 105, 116, 17, 34, '5a6070'); q(X + 101, 152, 25, 3, KOF); q(X + 100, 160, 27, 44, KOF); ab(X + 104, 164, 19, 40, '3e5470'); q(X + 113, 170, 1, 34, '2a3c54'); [ab(X + v, 128, 12, 26, '5a6070') for v in (70, 145)]
+X = 212; TW, KOZ = 46, 100; SZ = 2 * TW + KOZ      # karcsú homlokzat, a tornyok szorosan mellette (Virág fotói, 2026-12-30)
+SIS, SIA, SIF = '3a4246', '262b32', '66746e'
+q(X, 104, SZ, 100, KOV)
+def oszl(x, y, w, h): q(x, y, w, h, KOF); q(x, y, 2, h, KOS); q(x - 1, y, w + 2, 3, KOF); q(x - 1, y + 3, w + 2, 1, KOS); q(x - 1, y + h - 3, w + 2, 3, KOF)
+def ablakk(x, y, w, h, c='5a6070'): q(x - 3, y - 3, w + 6, h + 5, KOF); q(x - 3, y - 3, 1, h + 5, KOS); ab(x, y, w, h, c); q(x + w // 2, y + 2, 1, h - 2, '7c8494'); q(x - 4, y + h + 1, w + 8, 2, KOF); q(x - 4, y + h + 3, w + 8, 1, KOS); q(x - 4, y - 5, w + 8, 2, KOF)
+for x in (X, X + TW + KOZ):
+    q(x, 104, 7, 100, KOS); q(x + TW - 4, 104, 4, 100, KOF); oszl(x + 4, 116, 6, 76); oszl(x + TW - 10, 116, 6, 76); ablakk(x + 17, 132, 12, 24); q(x + 16, 176, 14, 10, '4a4a58'); q(x + 14, 173, 18, 2, KOF)
+    q(x + 2, 88, TW - 4, 14, KOV); q(x + 2, 88, 7, 14, KOS); q(x + 19, 91, 8, 7, '4a4a58'); q(x - 1, 84, TW + 2, 4, KOF); q(x - 1, 88, TW + 2, 1, KOM)
+    q(x + 4, 50, TW - 8, 34, KOV); q(x + 4, 50, 7, 34, KOS); ab(x + 16, 54, 14, 30, '2e303c'); [(q(x + v, 52, 4, 32, KOF), q(x + v, 52, 1, 32, KOS), q(x + v - 1, 52, 6, 2, KOF)) for v in (6, 11, 31, 36)]
+    q(x + 1, 46, TW - 2, 4, KOF); q(x + 1, 50, TW - 2, 1, KOM)
+    prof = [20, 19, 18, 18, 17, 17, 17, 17, 17, 17, 17, 16, 16, 15, 17, 17, 9, 9, 11, 13, 14, 14, 14, 13, 12, 10, 8, 6, 5, 5, 6, 6, 5, 4, 3, 2, 2, 1, 1]      # alul dob az órával, fölötte kis hagyma, gomb
+    for h, m in enumerate(prof): y = 45 - h; q(x + 23 - m, y, 2 * m, 1, SIS); q(x + 23 - m, y, round(m * .6), 1, SIA); q(x + 23 + round(m * .5), y, max(1, round(m * .25)), 1, SIF); h in (14, 15) and q(x + 23 - m, y, 2 * m, 1, SIF)
+    q(x + 22, -6, 2, 14, '20242a'); q(x + 20, -3, 6, 1, '20242a'); [q(x + 23 - w2, 33 + h, 2 * w2, 1, 'f0e8cc') for h, w2 in enumerate((3, 5, 5, 6, 6, 6, 5, 5, 3))]; q(x + 23, 34, 1, 4, '2a2c30'); q(x + 23, 37, 3, 1, '2a2c30')
+M = X + TW + KOZ // 2
+q(X - 2, 104, SZ + 4, 4, KOF); q(X - 2, 108, SZ + 4, 2, KOM); q(X, 112, SZ, 1, KOS)
+q(M - 48, 88, 96, 16, KOV); q(M - 48, 87, 96, 2, KOF)      # attika, voluták, oromzat
+for h in range(16): v = round(14 * (1 - h / 16) ** 2); q(M - 30 - v, 86 - h, 60 + 2 * v, 1, KOV); q(M - 30 - v, 86 - h, 4, 1, KOS); q(M + 28 + v, 86 - h, 2, 1, KOF)
+q(M - 33, 68, 66, 3, KOF); q(M - 33, 71, 66, 1, KOM); [q(M - 20 + h, 76 + round(3 * math.sin(h / 40 * 3.14 * 2) ** 2), 2, 2, KOS) for h in range(40)]; T.ell(M, 77, 3, 3, KOF)
+for h in range(17): q(M - 44 + h * 2.55, 103 - h, 88 - h * 5.1, 1, KOF if h < 2 else KOV); q(M - 44 + h * 2.55, 103 - h, 5, 1, KOF); q(M + 39 - h * 2.55, 103 - h, 5, 1, KOF)
+T.ell(M, 97, 4, 3, KOS)
+q(M - 4, 52, 8, 16, KOS); T.poly([(M - 6, 68), (M - 4, 55), (M + 4, 55), (M + 6, 68)], KOS); T.ell(M, 50, 2.6, 3, KOS); T.poly([(M - 4, 56), (M - 10, 53), (M - 10, 55), (M - 3, 60)], KOS); T.poly([(M + 4, 56), (M + 9, 58), (M + 8, 60), (M + 2, 60)], KOS); q(M + 2, 57, 2, 11, KOF)
+for v in (-1, 1): T.ell(M + v * 23, 61, 2, 2, KOS); T.poly([(M + v * 26, 68), (M + v * 25, 63), (M + v * 20, 63), (M + v * 18, 68)], KOS); T.poly([(M + v * 21, 64), (M + v * 17, 60), (M + v * 16, 61), (M + v * 20, 66)], KOS)
+[oszl(M + v, 116, 7, 76) for v in (-46, -30, 23, 39)]; ablakk(M - 7, 122, 14, 26); q(M - 21, 156, 42, 4, KOF); q(M - 21, 160, 42, 1, KOM); [(oszl(M + v, 161, 5, 36), T.ell(M + v + 2, 152, 2, 3, KOS)) for v in (-19, 14)]; ab(M - 10, 163, 20, 41, '4a3a3a'); q(M, 166, 1, 38, '2e2428')
 for i in range(0, X - 10, 23): lombT = None
 g = dict(L=T, t=T.t, r=r, math=math, random=random); exec(LOMB, g); [g['lomb'](x, 176 + (x * 7 % 9), 24, 15, ('3a5444', '4a6848', '64804e', '7c9254'), 120) for x in (12, 50, 92, 134, 176, 452, 492, 536, 580, 630, 680, 730)]
 L2 = Lap(760, 270); L2.im.paste(T.im, (0, 9)); L2.im.save('art/setalo/templom.png', optimize=True)
@@ -110,12 +122,16 @@ ecs = lambda s, x, y, K, R, c, lit: [(ecset(t, p, R, c), ecset(f, p, R - .7, lit
 t(576, 141, 82, 12, '3c6450'); f(576, 141, 82, 12, '3c6450'); tomb(f, 'KÖNYV', 588, 144, 8, 8, 2, 2, 3, 'f8e4b0'); tomb(t, 'KÖNYV', 588, 144, 8, 8, 2, 2, 3, 'f0dcb0')
 t(680, 139, 80, 14, '3a2c30'); f(680, 139, 80, 14, '3a2c30'); [tomb(T, 'CIPŐ', 694, 144, 9, 8, 2, 1, 4, c, 3) for T, c in ((f, 'f8b860'), (t, 'e8a850'))]
 # kút: lépcsős talapzat, medence, oszlopon szobor
-for j, (w, h, c) in enumerate(((150, 6, 'b4a894'), (128, 6, 'c4b8a2'), (104, 18, 'b0a490'))): y = (198, 192, 174)[j]; t(250 - w / 2, y, w, h, c); t(250 - w / 2, y, w, 2, 'e0d6c0'); t(250 - w / 2, y, w * .2, h, '948876'); [t(250 - w / 2 + z, y + 3, 1, h - 3, '948876') for z in range(17, w, 21)]
-_t, _p, _e = t, A.poly, A.ell; t = lambda x, y, w, h, c: _t(x, y - 10, w, h, c); A.poly = lambda q, c: _p([(a, b - 10) for a, b in q], c); A.ell = lambda x, y, *z: _e(x, y - 10, *z)
-t(202, 183, 96, 3, '7ca4b4'); t(238, 140, 24, 46, 'c4b8a2'); t(238, 140, 7, 46, '948876'); t(234, 138, 32, 4, 'e0d6c0'); t(236, 168, 28, 3, 'e0d6c0'); t(244, 156, 12, 6, '8a7e70'); [t(x, 164, 3, 3, '8a7e70') for x in (240, 257)]
-BR, BS, BF = '5c6e64', '3e4e4a', '86988a'      # bronz nőalak korsóval, kontraposztban
-A.poly([(243, 138), (245, 118), (243, 108), (247, 104), (254, 104), (257, 110), (255, 120), (259, 138)], BR); A.poly([(243, 138), (245, 118), (243, 108), (247, 104), (249, 120), (248, 138)], BS); A.ell(251, 98, 4, 5, BR); t(249, 101, 4, 5, BR); A.poly([(254, 105), (261, 98), (258, 92), (255, 93), (257, 98), (252, 104)], BR); t(252, 86, 9, 7, BR); t(253, 86, 2, 7, BS); t(258, 87, 2, 5, BF); A.poly([(244, 106), (239, 114), (243, 121), (245, 119), (242, 114), (247, 109)], BS); t(254, 108, 1, 28, BF); t(247, 93, 4, 5, BS)
-t, A.poly, A.ell = _t, _p, _e
+for j, (w, h, c) in enumerate(((132, 5, 'b4a894'), (108, 5, 'c4b8a2'), (90, 12, 'b0a490'))): y = (199, 194, 182)[j]; t(250 - w / 2, y, w, h, c); t(250 - w / 2, y, w, 2, 'e0d6c0'); t(250 - w / 2, y, w * .2, h, '948876')
+t(209, 181, 82, 3, '7ca4b4')
+KT, KA, KE = '9cb0a4', '6c8480', 'c4d0c0'      # világos, patinás tál magas talpon
+t(244, 160, 12, 22, KT); t(244, 160, 4, 22, KA); t(241, 178, 18, 4, KT); t(241, 178, 5, 4, KA)
+for j, m in enumerate((27, 28, 27, 24, 20, 15, 10)): t(250 - m, 153 + j, 2 * m, 1, KT); t(250 - m, 153 + j, m * .5, 1, KA)
+t(222, 153, 56, 1, KE); t(225, 154, 50, 1, '7ca4b4')
+BR, BS, BF = '5c6e74', '3a4854', '9aaeb0'      # korsós lány: egyik karja a feje fölött, a korsó a csípőjénél
+A.poly([(243, 153), (246, 134), (244, 122), (246, 116), (254, 116), (257, 122), (256, 134), (259, 153)], BR); A.poly([(243, 153), (246, 134), (244, 122), (246, 116), (249, 117), (249, 136), (248, 153)], BS)
+A.poly([(247, 117), (242, 111), (245, 104), (249, 102), (250, 105), (247, 107), (246, 111), (250, 116)], BS); A.ell(251, 110, 4, 5, BR); t(248, 105, 7, 3, BS); t(247, 107, 3, 8, BS); t(253, 109, 2, 4, BF)
+A.poly([(254, 117), (259, 124), (258, 131), (255, 131), (256, 125), (252, 119)], BR); A.ell(258, 133, 5, 4, BS); t(261, 129, 3, 3, BS); t(256, 130, 5, 1, BF); t(255, 137, 1, 15, BF); t(251, 138, 1, 14, BS); t(253, 119, 1, 10, BF); t(245, 151, 13, 3, BS)
 def kandelaber(x):
     t(x, 84, 4, 114, '3e5a50'); t(x, 84, 1, 114, '6a8a7a'); t(x - 3, 192, 10, 12, '3e5a50'); f(x - 22, 98, 48, 108, (0, 0, 0, 0)) if 0 else None; t(x - 2, 150, 8, 3, '3e5a50')
     for s in (-1, 1): [t(x + 1 + s * z, 88 - round(4 * math.sin(z / 14 * 3)), 2, 2, '3e5a50') for z in range(15)]; a = x + 2 + s * 15; t(a - 4, 88, 8, 2, '3e5a50'); t(a - 3, 90, 6, 7, 'f0e8d0'); f(a - 3, 90, 6, 7, 'fff0c0'); f(a - 1, 90, 2, 7, 'ffffff')

@@ -193,12 +193,12 @@ func _hatul(r: Rajz) -> void:
 		Ragyogas.fenyfolt(r, Vector2(AX + i * OBOL + 32.0, 212), 110, 34, Color(1.0, 0.84, 0.5, 0.26 * (1.0 - smoothstep(0.0, 0.45, _obol[i]))))
 	# szökőkút: vékony sugarak, amíg este van; mára elzárták
 	if b < 330.0:
-		for k in 2:
-			for j in 12:
-				var u := fmod(j / 12.0 + r.t * 1.6, 1.0)
-				r.p(roundf(250.0 + (1 if k else -1) * (10.0 + u * 17.0)), roundf(155.0 + u * u * 18.0), 1, 2, Color(0.75, 0.86, 0.95, 0.75))
-		for j in 5:
-			r.p(roundf(212.0 + j * 17.0 + 4.0 * sin(r.t * 1.3 + j)), 174, 7, 1, Color(0.72, 0.85, 0.95, 0.7))
+		for k in 4:      # a tálból vékonyan csorog a medencébe
+			var x0: float = [223.0, 236.0, 264.0, 277.0][k]
+			for j in 6:
+				var u := fmod(j / 6.0 + r.t * 1.7 + k * 0.3, 1.0)
+				r.p(x0, roundf(156.0 + u * u * 23.0), 1, 3, Color(0.75, 0.86, 0.95, 0.75))
+			r.p(x0 - 1 - int(r.t * 5.0 + k) % 2, 181, 4, 1, Color(0.8, 0.9, 0.97, 0.7))
 
 # kis cégérek a konzolokon: óra és kalap, alig lengenek
 func _cegerek(r: Rajz) -> void:
