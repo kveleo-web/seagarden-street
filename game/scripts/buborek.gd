@@ -57,7 +57,7 @@ func mond(szoveg: String, anchor: Vector2, opt := {}) -> void:
 	if _auto > 0.8 and not _neman:      # olvasni kell, nem várni; a hosszú mondat többet kap
 		_auto = maxf(0.8, minf(_auto, 0.55 + szoveg.length() * 0.018))
 	_uj = not _tabla
-	_sorok = Panelbetu.tord(szoveg, 196) if _uj else Betuk.tord(szoveg, MAXW)
+	_sorok = Panelbetu.tord(szoveg, opt.get("szeles", 196)) if _uj else Betuk.tord(szoveg, MAXW)
 	_osszes = 0
 	_sima = "".join(_sorok)
 	_w = 0

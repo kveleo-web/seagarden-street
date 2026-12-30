@@ -14,4 +14,4 @@ func _norbi() -> void:
 	for k in ["as_app1", "as_app2", "as_app3"]:
 		if not is_inside_tree() or not bemenet.is_valid():      # már kilépett
 			return
-		await mond(null, k, {"hol": Vector2(410, 52), "auto": 1.5})
+		await mond(null, k, {"hol": Vector2(158, 277), "szeles": 280, "auto": 1.5})

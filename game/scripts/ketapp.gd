@@ -1,13 +1,14 @@
 class_name Ketapp
 extends Node2D
 # Hétfő délelőtt Bluem gépén: nyitva van Norbi appja, és ha a játékos akarja, Bluem csinál mellé egyet a céges segéddel (Virág, 2026-12-29).
-# Semmi nem kötelező: Norbié használható, a sajátot el sem kell kezdeni, bármikor el lehet jönni. Bluem számlálója egy üzenetből kész;
-# ami utána jön, az már a kép: melyik ablakban mikor gyullad ki a villany. Minden ablaknak hangja van, az este lejátszható.
+# Semmi nem kötelező: Norbié használható, a sajátot el sem kell kezdeni, bármikor el lehet jönni. A segéd az első üzenetre ugyanazt a sablont adja,
+# mint amit Norbi mutogat (keret, fülek, gomb, 4.2), csak a név helye üres benne. Szóba nem kerül (Virág, 2026-12-30). Ami utána jön, az már Bluemé: melyik ablakban mikor gyullad ki a villany. Minden ablaknak hangja van, az este lejátszható.
 # Közben megy a délelőtt: az óra a tálcán és Norbi utoljára frissített száma mutatja.
 
 const KEP := Rect2(16, 14, 448, 206)
-const OVE := Rect2(30, 30, 194, 164)
-const SAJAT := Rect2(146, 22, 308, 180)
+const OVE := Rect2(24, 15, 194, 164)
+const SEGED := Rect2(16, 181, 448, 27)      # a céges segéd sávja
+const KESZ := 5
 const NAP0 := 480.0        # a kép ideje 8:00-tól 22:00-ig tart
 const NAPH := 840.0
 const EG := [[0.0, "a9c3cf"], [0.3, "9fc3d6"], [0.5, "c9b795"], [0.62, "c97a5a"], [0.72, "6a4668"], [0.84, "2b2a52"], [1.0, "181a38"]]
@@ -31,10 +32,14 @@ var _ful := 0
 var _friss := 527.0
 var _porog := 0.0
 # Bluemé
-var _lep := 0              # 0: még semmi, 1: számol, 2: van mögötte este, 3: nem egyszerre, 4: a többi az övé
+var _lep := 0              # 0: még semmi, 1: Norbi sablonja, 2: ugyanaz, mögötte este, 3: a kártya nélkül, 4: nem egyszerre, 5: a többi az övé
+var _szel := 0.0           # az ablak: 0 akkora, mint Norbié, 1 széles
+var _bful := 0
+var _bporog := 0.0
+var _varido := 1.0
 var _ir := 0.0             # mennyi van begépelve
 var _var := 0.0            # a segéd dolgozik
-var _m := 126.0            # a kép magassága
+var _m := 152.0            # a kép magassága
 var _ido := 0.0            # a kép ideje, 0–1
 var _kovet := true         # a valódi időt mutatja
 var _megy := false
@@ -89,14 +94,20 @@ func _vege() -> void:
 
 # --- mi hol van ---
 func _kr() -> Rect2:      # a rajzolt kép
-	return Rect2(SAJAT.position + Vector2(2, 14), Vector2(304, _m))
+	return Rect2(_saj().position + Vector2(2, 14), Vector2(304, _m))
+
+func _saj() -> Rect2:
+	return Rect2(roundf(lerpf(250.0, 146.0, _szel)), 15, roundf(lerpf(194.0, 308.0, _szel)), 164.0 if _lep < 2 else _m + 16.0)
+
+func _kartya() -> Rect2:      # ahol a sablon áll Bluem ablakában
+	return Rect2(_saj().position + Vector2(57 if _lep >= 2 else 0, 0), OVE.size)
 
 func _dr(d: Dictionary) -> Rect2:
 	var k := _kr()
 	return Rect2(d.r.position + Vector2(k.position.x, k.end.y), d.r.size)
 
 func _abl(w: int) -> Rect2:
-	return SAJAT if w == 1 else OVE
+	return _saj() if w == 1 else OVE
 
 func _ablakban(w: int) -> Array:
 	var a := _abl(w)
@@ -106,9 +117,14 @@ func _ablakban(w: int) -> Array:
 			c.append(["ful%d" % i, Rect2(a.position.x + 4 + i * 62, a.position.y + 15, 62, 13)])
 		c.append(["friss", Rect2(a.position.x + 57, a.position.y + 119, 80, 18)])
 		return c
-	if _lep < 4:
-		c.append(["kuld", Rect2(a.end.x - 26, a.end.y - 19, 20, 15)])
-	if _lep >= 2:
+	if _var > 0.0:
+		return c
+	if _lep in [1, 2]:
+		var q := _kartya()
+		for i in 3:
+			c.append(["bful%d" % i, Rect2(q.position.x + 4 + i * 62, q.position.y + 15, 62, 13)])
+		c.append(["bfriss", Rect2(q.position.x + 57, q.position.y + 119, 80, 18)])
+	if _lep >= 3:
 		c.append(["megy", Rect2(a.end.x - 30, a.position.y, 14, 12)])
 		for i in _dolgok.size():
 			c.append(["d%d" % i, _dr(_dolgok[i]).grow(1)])
@@ -118,9 +134,17 @@ func _celok() -> Array:
 	var c: Array = [["ki", Rect2(18, 208, 16, 12)], ["t0", Rect2(38, 208, 18, 12)], ["t1", Rect2(60, 208, 18, 12)]]
 	if _nyit[_elol]:
 		c = _ablakban(_elol) + c
+		if _segedes():
+			c.push_front(["kuld", KULD])
 	return c
 
+const KULD := Rect2(440, 193, 21, 13)
+func _segedes() -> bool:
+	return _elol == 1 and _nyit[1] and _lep < KESZ
+
 func _mi_van(p: Vector2) -> String:
+	if _segedes() and SEGED.has_point(p):
+		return "kuld" if KULD.has_point(p) else ""
 	for w in [_elol, 1 - _elol]:
 		if _nyit[w] and _abl(w).has_point(p):
 			if w != _elol:
@@ -128,7 +152,7 @@ func _mi_van(p: Vector2) -> String:
 			for c in _ablakban(w):
 				if c[1].has_point(p):
 					return c[0]
-			return "kep" if w == 1 and _lep >= 2 and _kr().has_point(p) else ""
+			return "kep" if w == 1 and _lep >= 3 and _var <= 0.0 and _kr().has_point(p) else ""
 	for c in _celok():
 		if c[0] in ["ki", "t0", "t1"] and c[1].has_point(p):
 			return c[0]
@@ -156,7 +180,7 @@ func _bem(e: InputEvent) -> void:
 	if e.is_action_pressed("megse"):
 		_vege()
 		return
-	var kepes: bool = _elol == 1 and _nyit[1] and _lep >= 2
+	var kepes: bool = _elol == 1 and _nyit[1] and _lep >= 3
 	if e.is_action_pressed("ok"):
 		if not _bill:
 			_bill = true
@@ -205,6 +229,9 @@ func _tesz(id: String) -> void:
 			_porog = 1.0
 		"kuld":
 			_kuld()
+		"bfriss":
+			Beall.hang("kattan", -14.0, 1.2)
+			_bporog = 1.0
 		"megy":
 			Beall.hang("kattan", -18.0, 1.3)
 			_megy = not _megy
@@ -212,7 +239,11 @@ func _tesz(id: String) -> void:
 			if _megy and _ido > 0.97:
 				_ido = 0.0
 		_:
-			if id.begins_with("ful"):
+			if id.begins_with("bful"):
+				_bful = int(id.right(1))
+				_bporog = 1.0
+				Beall.hang("kattan", -18.0, 1.4)
+			elif id.begins_with("ful"):
 				_ful = int(id.right(1))
 				_porog = 1.0
 				Beall.hang("kattan", -18.0, 1.4)
@@ -225,7 +256,7 @@ func _elohoz(w: int) -> void:
 	_huz = false
 	Beall.hang("kattan", -16.0, 1.1)
 	if _bill:
-		_fokra("friss" if w == 0 else "kuld" if _lep < 4 else "megy")
+		_fokra("friss" if w == 0 else "kuld" if _lep < KESZ else "megy")
 
 func _kuld() -> void:
 	if _var > 0.0:
@@ -235,7 +266,10 @@ func _kuld() -> void:
 		_ir = sz.length()
 		return
 	Beall.hang("kattan", -16.0, 1.3)
-	_var = 1.1 if _lep < 3 else 0.01
+	_varido = 2.2 if _lep == 0 else 1.5
+	_var = _varido if _lep < KESZ - 1 else 0.01
+	if _lep == 1:
+		create_tween().tween_property(self, "_szel", 1.0, 1.0).set_trans(Tween.TRANS_SINE)
 
 func _lepett() -> void:
 	_lep += 1
@@ -244,14 +278,16 @@ func _lepett() -> void:
 	if _lep == 2:
 		for d in _dolgok:
 			d.mikor = _mikor(990.0)
-	elif _lep == 3:
+		_kovet = false
+		_ido = _mikor(1130.0)
+	elif _lep == 4:
 		for d in _dolgok:
 			d.mikor = randf_range(_mikor(930.0), 0.97)
-	if _lep in [2, 3]:      # rögtön meg is nézi
+	if _lep in [3, 4]:      # rögtön meg is nézi
 		_kovet = false
 		_ido = _mikor(900.0)
 		_megy = true
-	if _lep == 4:
+	if _lep == KESZ:
 		create_tween().tween_method(func(v: float): _m = roundf(v), _m, 164.0, 0.35)
 		if _bill:
 			_fokra("megy")
@@ -286,11 +322,12 @@ func _idore(uj: float) -> void:
 func _process(dt: float) -> void:
 	_t += dt
 	_porog = maxf(0.0, _porog - dt * 2.2)
+	_bporog = maxf(0.0, _bporog - dt * 2.2)
 	if _nyit[1] and _elol == 1:
 		_ora = minf(_ora + dt * 1.2, 775.0)
 	else:
 		_ora = minf(_ora + dt * 0.1, 775.0)
-	if _nyit[1] and _lep < 4:
+	if _nyit[1] and _lep < KESZ:
 		if _var > 0.0:
 			_var -= dt
 			if _var <= 0.0:
@@ -303,7 +340,7 @@ func _process(dt: float) -> void:
 	if _megy and _nyit[1]:
 		_idore(minf(1.0, _ido + dt / 13.0))
 		_megy = _ido < 1.0
-	elif _bill and not _zar and _elol == 1 and _nyit[1] and _lep >= 2:
+	elif _bill and not _zar and _elol == 1 and _nyit[1] and _lep >= 3:
 		var ir := Input.get_axis("balra", "jobbra")
 		if absf(ir) > 0.3:
 			_kovet = false
@@ -338,6 +375,8 @@ func _draw() -> void:
 				_norbi()
 			else:
 				_bluem()
+	if _segedes():
+		_seged()
 	_talca()
 
 func _gomb(id: String, r: Rect2, c: Color, vilagos: Color) -> void:
@@ -351,7 +390,10 @@ func _talca() -> void:
 	_p(42, 210, 10, 8, Color("a8492e"))
 	_p(42, 210, 10, 2, Color("d0704c"))
 	_gomb("t1", Rect2(60, 208, 18, 12), Color("1c2438"), Color("33405f"))
-	if _lep < 2:      # üres lap
+	if _lep in [1, 2]:      # ugyanaz az ikon, mint Norbié
+		_p(64, 210, 10, 8, Color("a8492e"))
+		_p(64, 210, 10, 2, Color("d0704c"))
+	elif _lep < 1:      # üres lap
 		_p(65, 210, 8, 8, Color("e8e2d4"))
 		_p(68, 212, 2, 4, Color("4a5a78"))
 		_p(67, 213, 4, 2, Color("4a5a78"))
@@ -380,29 +422,32 @@ func _keret(a: Rect2, c: Color, cim: String, w: int) -> void:
 
 # Norbié rendesen működik, és a saját délutánjára készült: három dologig számol, az ebéd után a másnapi ebédig, és jelöli az ebédidőt.
 func _norbi() -> void:
-	var a := OVE
-	_keret(a, Color("a8492e"), Beall.t("as_abl"), 0)
+	_keret(OVE, Color("a8492e"), Beall.t("as_abl"), 0)
+	_sablon(OVE, _ful, 1020.0 - floorf(_friss), _porog, Beall.t("as_abl4"), "")
+
+# A sablon. Kétszer van a képernyőn, és egyetlen szó a különbség.
+func _sablon(a: Rect2, ful: int, ot: float, porog: float, alul: String, e: String) -> void:
 	var x := a.position.x
 	var y := a.position.y
+	_p(x, y + 12, a.size.x, a.size.y - 12, Color("e8e2d4"))
 	for i in 3:
 		var r := Rect2(x + 4 + i * 62, y + 15, 61, 13)
-		_p(r.position.x, r.position.y, r.size.x, r.size.y, Color("f6f1e6") if i == _ful else Color("dcd2c0") if _rajta == "ful%d" % i else Color("cfc4b2"))
-		if i == _ful:
+		_p(r.position.x, r.position.y, r.size.x, r.size.y, Color("f6f1e6") if i == ful else Color("dcd2c0") if _rajta == "%sful%d" % [e, i] else Color("cfc4b2"))
+		if i == ful:
 			_p(r.position.x, r.position.y, r.size.x, 2, Color("d07a3a"))
-		_ir_k(Beall.t("as_abt%d" % i), r.get_center().x, r.position.y + 3, Color("2c2a3a") if i == _ful else Color("7a7080"))
-	var ot := 1020.0 - floorf(_friss)
+		_ir_k(Beall.t("as_abt%d" % i), r.get_center().x, r.position.y + 3, Color("2c2a3a") if i == ful else Color("7a7080"))
 	var sz := ot
 	var f := "as_abl2"
-	if _ful == 1:
+	if ful == 1:
 		sz = ot - 300.0
 		f = "as_abl5"
 		if sz <= 0.0:
 			sz += 1440.0
 			f = "as_abl6"
-	elif _ful == 2:
+	elif ful == 2:
 		sz = ot + 30.0
 		f = "as_abl7"
-	_ir_k(str(int(sz) + int(_porog * _porog * 40.0)), x + 97, y + 36, Color("2c2a3a"), 4)
+	_ir_k(str(int(sz) + int(porog * porog * 40.0)), x + 97, y + 36, Color("2c2a3a"), 4)
 	_ir_k(Beall.t(f), x + 97, y + 76, Color("6a6476"))
 	var u := (540.0 - ot) / 540.0
 	_p(x + 22, y + 94, 150, 9, Color("c4bcae"))
@@ -410,17 +455,24 @@ func _norbi() -> void:
 	_p(x + 22, y + 101, roundf(150 * u), 2, Color("a85a2c"))
 	_p(x + 89, y + 94, 17, 9, Color(0.29, 0.48, 0.47, 0.45))      # az ebédidő
 	var g := Rect2(x + 57, y + 119, 80, 18)
-	_gomb("friss", g, Color("4a7a78"), Color("5e9490"))
+	_gomb(e + "friss", g, Color("4a7a78"), Color("5e9490"))
 	_p(g.position.x, g.end.y - 2, 80, 2, Color("335856"))
 	_ir_k(Beall.t("as_abl3"), x + 97, y + 123, Color("ffeed0"))
 	_p(x, a.end.y - 12, a.size.x, 12, Color("d6cdbb"))
-	Iras.rajzol(self, Beall.t("as_abl4"), Vector2(x + 6, a.end.y - 10), Color("7a7080"))
+	Iras.rajzol(self, alul, Vector2(x + 6, a.end.y - 10), Color("7a7080"))
 
 func _bluem() -> void:
-	var a := SAJAT
-	_keret(a, Color("4a5a78"), Beall.t("as_nevtelen"), 1)
+	var a := _saj()
+	var sablonos: bool = _lep in [1, 2]
+	_keret(a, Color("a8492e") if sablonos else Color("4a5a78"), Beall.t("as_abl" if sablonos else "as_nevtelen"), 1)
+	if _var > 0.0 and _lep < KESZ - 1:
+		_kod(Rect2(a.position + Vector2(0, 12), a.size - Vector2(0, 12)))
+		return
 	if _lep >= 2:
 		_haz_kep()
+	if sablonos:
+		_sablon(_kartya(), _bful, 1020.0 - floorf(_ora), _bporog, Beall.t("as_seglab"), "b")
+	if _lep >= 3:
 		var mx := a.end.x - 26
 		if _rajta == "megy":
 			_p(mx - 4, a.position.y, 14, 12, Color("6a7ca0"))
@@ -430,29 +482,49 @@ func _bluem() -> void:
 		else:
 			for i in 4:
 				_p(mx + i, a.position.y + 2 + i, 2, 8 - i * 2, Color("ffeed0"))
-	elif _lep == 1:
-		_ir_k(str(1020 - int(_ora)), a.get_center().x, a.position.y + 62, Color("2c2a3a"), 4)
-	if _lep >= 4:
-		return
-	# a céges segéd: fölül, amit válaszolt, alul, amit Bluem ír
-	var y := a.end.y - 38
-	if _kr().end.y < y + 38:
-		_p(a.position.x, y, a.size.x, 38, Color("dcd6ca"))
-		_p(a.position.x, y, a.size.x, 1, Color("b4ac9e"))
-		if _var > 0.0:
-			for i in 3:
-				_p(a.position.x + 9 + i * 5, y + 8, 2, 2, Color("7a7080") if int(_t * 5.0) % 3 == i else Color("b4ac9e"))
-		elif _lep > 0:
-			Iras.rajzol(self, Beall.t("as_segv%d" % _lep), Vector2(a.position.x + 8, y + 5), Color("4a7a78"))
-		_p(a.position.x + 6, y + 18, a.size.x - 36, 16, Color("f8f4ea"))
-		var sz := Beall.t("as_seg%d" % _lep).left(maxi(0, int(_ir))) if _var <= 0.0 else ""
-		Iras.rajzol(self, sz, Vector2(a.position.x + 10, y + 21), Color("2c2a3a"))
-		if fposmod(_t, 1.0) < 0.55:
-			_p(a.position.x + 11 + Iras.szeles(sz), y + 21, 1, 9, Color("2c2a3a"))
-		var g := Rect2(a.end.x - 26, y + 19, 20, 15)
-		_gomb("kuld", g, Color("4a5a78"), Color("6a7ca0"))
-		for i in 4:
-			_p(g.position.x + 8 + i, g.position.y + 4 + i, 1, 7 - i * 2, Color("ffeed0"))
+
+# amíg a segéd dolgozik, az ablakban fut a kód; Bluem egy sorát sem írja és nem is olvassa
+func _kod(a: Rect2) -> void:
+	_p(a.position.x, a.position.y, a.size.x, a.size.y, Color("1e2030"))
+	var ossz := int((_varido - _var) * 34.0) + 4
+	var fer := int(a.size.y / 7.0) - 1
+	var elso := maxi(0, ossz - fer)
+	for n in range(elso, ossz):
+		var y := a.position.y + 5 + (n - elso) * 7
+		_p(a.position.x + 5, y, 6, 3, Color("3c4058"))
+		var h := (n * 73 + n / 5 * 31 + _lep * 17) % 97
+		if h % 9 == 0:
+			continue
+		var x: float = a.position.x + 17 + [0, 8, 16, 16, 24, 16, 8][n % 7]
+		for q in 2 + h % 4:
+			var w := 6 + (h * (q + 3) * 7) % 23
+			if x + w > a.end.x - 8:
+				break
+			_p(x, y, w, 3, [Color("c88a5a"), Color("7fa8a4"), Color("a8a4b8"), Color("b06a78"), Color("8c9c6a")][(h + q * 2) % 5])
+			x += w + 4
+
+func _csillag(x: float, y: float, c: Color) -> void:
+	for q in [[3, 0, 1, 7], [0, 3, 7, 1], [2, 2, 3, 3], [7, 0, 1, 1]]:
+		_p(x + q[0], y + q[1], q[2], q[3], c)
+
+# a céges segéd: fölül, amit válaszolt, alul, amit Bluem kér
+func _seged() -> void:
+	var a := SEGED
+	_p(a.position.x, a.position.y, a.size.x, a.size.y, Color("dcd6ca"))
+	_p(a.position.x, a.position.y, a.size.x, 1, Color("f4eee0"))
+	_csillag(a.position.x + 6, a.position.y + 3, Color("4a7a78") if _var <= 0.0 or int(_t * 5.0) % 2 else Color("8ab0a8"))
+	var v := Beall.t("as_segv%d" % _lep)
+	if _var > 0.0:
+		v = Beall.t("as_segir") % int(1140.0 * (1.0 - _var / _varido) * (1.0 if _lep == 0 else 0.6))
+	Iras.rajzol(self, v, a.position + Vector2(18, 3), Color("3a6462"))
+	_p(a.position.x + 4, a.position.y + 12, 416, 13, Color("f8f4ea"))
+	var sz := Beall.t("as_seg%d" % _lep).left(maxi(0, int(_ir))) if _var <= 0.0 else ""
+	Iras.rajzol(self, sz, a.position + Vector2(9, 14), Color("2c2a3a"))
+	if _var <= 0.0 and fposmod(_t, 1.0) < 0.55:
+		_p(a.position.x + 10 + Iras.szeles(sz), a.position.y + 14, 1, 9, Color("2c2a3a"))
+	_gomb("kuld", KULD, Color("4a5a78"), Color("6a7ca0"))
+	for i in 4:
+		_p(KULD.position.x + 9 + i, KULD.position.y + 3 + i, 1, 7 - i * 2, Color("ffeed0"))
 
 func _eg(t: float) -> Color:
 	for i in range(1, EG.size()):
@@ -512,7 +584,7 @@ func _haz_kep() -> void:
 			_p(x + q[0], o.y - 97 + q[1], q[2], q[3], Color("16121e"))
 	# a szám: amíg van miért számolni
 	var perc := int(1020.0 - (_ora if _kovet else NAP0 + _ido * NAPH))
-	if perc > 0:
+	if perc > 0 and _lep != 2:
 		Iras.rajzol(self, str(perc), k.position + Vector2(8, 7), Color("2c2a3a") if _ido < 0.58 else Color("ffeed0"), 2)
 
 func _haz(o: Vector2, h: Array, este: float) -> void:

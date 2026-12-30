@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30: a két app elsőre ugyanaz
+- **Szándék (Virág):** a két számláló nem ugyanazt csinálta; látszódjon, hogy Bluem AI-jal, vibe codinggal készíti a magáét, és a segéd elsőre pontosan Norbi sablonját dobja.
+- **Megvalósítva (`ketapp.gd`, `_sablon`, `_seged`, `_kod`):** az első kérésre ugyanaz az app jelenik meg Norbié mellett: keret, fülek, gomb, „4.2”. Egy szó különbözik: „Készítette: [név]”. Ugyanaz a kód rajzolja mindkettőt, ezért nem is térhet el. Senki nem mondja ki. Utána Bluem öt kérésben jut el a saját esti utcájáig; közben a házak először a kártya mögé kerülnek. A segéd külön sávban válaszol, és amíg dolgozik, fut a kód.
+- Norbi buboréka a monitor alá került, hogy ne takarja az egyezést.
+- **Futó játékban ellenőrizve:** magyarul és angolul képenként, billentyűvel végig, és hozzá sem nyúlva.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30: csiszolás és két ajándék a lakásban
 - **Szándék (Virág):** „az eddigieket folyamatosan imprúvold, lepj meg jól”. Új jelenet nem készült, csak a meglévők javultak.
 - **Meglepetés, a játékból senki nem beszél róla:**

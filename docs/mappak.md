@@ -75,7 +75,7 @@
 - `game/scripts/gep.gd`: az otthoni gép és a lemezek. `varazslo.gd`: a varázslós lemez (termek betűkkel), `rajzprog.gd`: a rajzprogram. Hangok: `game/tools/gep_hangok.py`. Képek: `otthoni_gep.png`, `lemezek.png`. Próba: `#gep`.
 - `game/scripts/kor_lakas.gd`, `kor_lift.gd`, `kert.gd`, `ruha.gd`: a felnőtt hétfők köre (`docs/fejezetek/10-hetfok-kore.md`); a lakás és a lift az eredeti jelenetet bővíti.
 - `game/scripts/csaladi.gd`: Terrence anyukájának családi fotói, a kép az átlagos arccal indul, és Bluem figyelme nagyítja föl a hibáit; ha Terrence nézi, marad, ami. Képek: `tools/csaladi.py`; a kereső ablaka: `tools/kereso.py`.
-- `game/scripts/ketapp.gd`: a kétappos délelőtt Bluem gépén: Norbi számlálója és a „névtelen”, az esti utca, ahol minden ablakban külön állítható, mikor gyullad ki a villany.
+- `game/scripts/ketapp.gd`: a kétappos délelőtt Bluem gépén: Norbi számlálója és Bluemé, amit a segéd elsőre ugyanabból a sablonból ad (`_sablon`); a végén a „névtelen”, az esti utca, ahol minden ablakban külön állítható, mikor gyullad ki a villany.
 - `game/scripts/panel.gd`, `noveny.gd`: Terrence szüleinek szűk terasza a lakótelepen, három látogatás (mindig kétszeres nagyításban), és a kapott növény két hete Bluem polcán. Kép: `tools/panel.py` → `art/panel/`.
 - `game/scripts/robogo.gd`: a robogós fiú utcája, két séta (`resz` 1 és 2); a kettő közti telefon a `haz.gd`-ben. `jelek.gd`: a később visszatérő rossz érzés. Kép és hang: `tools/robogo.py` → `art/robogo/`, `hang/robogo*.wav`.
   A hosszú út, a kutya és a nappali ég: `tools/setaut.py` → `art/robogo/ut.png`, `argosz.png`, `eg.png`.
