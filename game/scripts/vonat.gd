@@ -57,7 +57,7 @@ func _ready() -> void:
 func _hol_tart() -> Dictionary:
 	match _fazis:
 		"peron": return {"u": 0.0, "le": false, "ido": "tf_ut", "jel": 4}
-		"allomas": return {"u": lerpf(0.93, 1.0, clampf(bluem.position.x / 480.0, 0.0, 1.0)), "le": false, "ido": "tf_kocsi", "jel": 2}
+		"allomas": return {"u": lerpf(0.93, 1.0, clampf(bluem.position.x / 960.0, 0.0, 1.0)), "le": false, "ido": "tf_kocsi", "jel": 2}
 	var u := minf(_ut, 62.0) / 62.0 * 0.571
 	if _ut > 71.0 and not _le:
 		u = lerpf(0.571, 0.93, clampf((_ut - 71.0) / 16.0, 0.0, 1.0))
@@ -602,18 +602,31 @@ func _sotet_rajz(r: Rajz) -> void:
 		r.p(0, 69, 960, 201, Color(0.03, 0.04, 0.1, 0.72))
 
 # --- a kisállomás ---
+# Virág képei alapján (2026-12-30: „Mehet az állomás”): leszáll, a vonat továbbmegy az épület mögött, ő pedig végigsétál a peronon a térig, ahol apu várja.
+const AEG := preload("res://art/vonat/allomas_eg.png")
+const AMESSZE := preload("res://art/vonat/allomas_messze.png")
+const AKOZEL := [preload("res://art/vonat/allomas.png"), preload("res://art/vonat/allomas_keso.png")]
+const APU_X := 946.0
+var _el := {"vonat": 28.0, "daru": 0.0, "ajto": 0.0, "motor": 0.0, "sun": -1.0, "ablak": 0.0}
 func _allomas() -> void:
 	if _ulo:
 		_ulo = null
-	_uj_hely("allomas", 480)
-	_hely_kepe(4)
+	_uj_hely("allomas", 1200)
+	Rajz.uj(_f, -12, _allomas_hatter)
+	var kep := Sprite2D.new()
+	kep.texture = AKOZEL[1 if _kesett else 0]
+	kep.centered = false
+	kep.z_index = -10
+	_f.add_child(kep)
 	Rajz.uj(_f, -9, _allomas_rajz)
 	Rajz.uj(_f, 1, _apu_kocsija)
 	if _kesett:
-		_kocsi_.x = 322.0
-	fenyforras([[Vector2(104, 110), 150.0, Color(1.0, 0.8, 0.5, 0.8)], [Vector2(387, 104), 110.0, Color(1.0, 0.92, 0.72, 0.8)]])
+		_kocsi_.x = APU_X
+	else:
+		_kocsi_.x = 1240.0
+	fenyforras([[Vector2(1065, 100), 120.0, Color(1.0, 0.86, 0.62, 0.7)]] if _kesett else [[Vector2(453, 100), 130.0, Color(1.0, 0.86, 0.62, 0.7)], [Vector2(692, 178), 120.0, Color(1.0, 0.8, 0.5, 0.7)], [Vector2(1065, 100), 120.0, Color(1.0, 0.86, 0.62, 0.7)]])
 	bluem.visible = true
-	bluem.position = Vector2(104, 208)
+	bluem.position = Vector2(236, 208)
 	bluem.modulate.a = 1.0
 	kamera.reset_smoothing()
 	Beall.hatterhang("", 0)
@@ -623,26 +636,37 @@ func _allomas() -> void:
 	tw.tween_property(bluem, "position:y", 230.0, 0.8)
 	await tw.finished
 	allj(bluem)
-	await var_(0.8)
+	Beall.hang("dobban", -12.0, 0.8)
+	Beall.hatterhang("motor", -17.0)
+	tw = create_tween()
+	tw.tween_property(self, "_el:vonat", 620.0, 5.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func(): Beall.hatterhang("", 0))
+	await var_(1.6)
 	Beall.hang("ding", -12.0, 1.4)
 	await mond(null, "vo_s2" if _kesett else "vo_s1", {"hol": Vector2(240, 56), "auto": 2.0})
-	diszlet(186, 232, func(): _csengo = 0.6; Beall.hang("csippan", -16.0, 2.0), Rect2(190, 174, 42, 30), Vector2(212, 180))      # a bicikli másé
-	diszlet(84, 124, func(): Beall.hang("dobban", -12.0, 0.9), Rect2(84, 118, 40, 86), Vector2(104, 140))
-	iranyit(bluem, 20, 292, 50)
+	diszlet(214, 300, func(): _el.daru = 1.6; Beall.hang("dobban", -20.0, 0.5), Rect2(238, 92, 72, 90), Vector2(290, 120))      # a vízdaru megmozdul
+	diszlet(96, 212, func(): _el.motor = 2.2; Beall.hang("kattan", -14.0, 0.7), Rect2(98, 132, 156, 50), Vector2(160, 150))      # a motorkocsiban fölkapcsolódik a lámpa
+	diszlet(360, 440, func(): _el.ablak = 0.0 if _el.ablak > 0.0 else 1.0; Beall.hang("kattan", -18.0, 1.1), Rect2(346, 62, 104, 118), Vector2(420, 100))      # az őrház
+	diszlet(794, 850, func(): _csengo = 0.6; Beall.hang("csippan", -16.0, 2.0), Rect2(800, 180, 50, 30), Vector2(828, 182))      # a bicikli másé
+	diszlet(866, 912, func(): _el.sun = 0.0; Beall.hang("nesz_papir", -20.0, 1.3), Rect2(872, 200, 60, 40), Vector2(896, 212), true)      # valami motoz az avarban
+	iranyit(bluem, 20, 916, 50)
 	sugo("sug_szobam")
-	await var_(1.5 if _kesett else 5.0)
+	while bluem.position.x < 640.0:
+		await get_tree().process_frame
 	if not _kesett:
 		Beall.hatterhang("motor", -20.0)
 		_kocsi_.feny = 1.0
 		tw = create_tween()
-		tw.tween_property(self, "_kocsi_:x", 322.0, 3.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.tween_property(self, "_kocsi_:x", APU_X, 3.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		await tw.finished
 		Beall.hatterhang("", 0)
+	while bluem.position.x < 800.0:      # apu akkor száll ki, amikor meglátja
+		await get_tree().process_frame
 	_kocsi_.ki = 0
 	Beall.hang("dobban", -12.0, 1.1)
-	var apu := figura("apu_dzseki", 390, 248, true)
+	var apu := figura("apu_dzseki", APU_X + 68.0, 248, true)
 	apu.z_index = 3
-	await setal(apu, 316, 44)
+	await setal(apu, APU_X - 6.0, 44)
 	tw = create_tween()
 	tw.tween_property(apu, "position:y", 232.0, 0.3)
 	while _foglalt:
@@ -655,13 +679,13 @@ func _allomas() -> void:
 	else:
 		await mond(apu, "vo_a1", {"auto": 1.2})
 	helyek.clear()
-	hely(280, 480, func(): _kesz.emit(), false, false, Vector2(394, 186))
-	helyek[-1].klikk = Rect2(322, 188, 144, 58)
-	iranyit(bluem, 20, 296, 50)
+	hely(APU_X - 42.0, 1200, func(): _kesz.emit(), false, false, Vector2(APU_X + 72.0, 186))
+	helyek[-1].klikk = Rect2(APU_X, 188, 144, 58)
+	iranyit(bluem, 20, APU_X - 26.0, 50)
 	await _kesz
 	elenged()
-	_beul(apu, 388.0, 248.0, 3)
-	await _beul(bluem, 380.0, 226.0, 0)      # az anyósülés a túloldalon van
+	_beul(apu, APU_X + 66.0, 248.0, 3)
+	await _beul(bluem, APU_X + 58.0, 226.0, 0)      # az anyósülés a túloldalon van
 	await var_(0.3)
 	_kocsi_.ki = 2
 	Beall.hang("dobban", -12.0, 1.0)
@@ -670,9 +694,16 @@ func _allomas() -> void:
 	_kocsi_.indul = _t
 	Beall.hatterhang("motor", -19.0)
 	tw = create_tween()
-	tw.tween_property(self, "_kocsi_:x", -170.0, 4.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(self, "_kocsi_:x", APU_X - 492.0, 4.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await tw.finished
 	vege.emit(true)
+
+# ha a játékos nem nyúl hozzá, elindul apu felé (Beall.MAGATOL)
+func magatol() -> bool:
+	if _fazis == "allomas" and jatekos != null and not _foglalt and _cel < 0.0 and jatekos.position.x < 820.0:
+		_cel = 860.0
+		return true
+	return super.magatol()
 
 func _beul(f: AnimatedSprite2D, x: float, talp: float, z: int) -> void:
 	f.z_index = z
@@ -695,8 +726,8 @@ func _apu_kocsija(r: Rajz) -> void:
 	if _kocsi_.feny > 0.0:
 		for i in 90:
 			for j in range(-4 - i / 5, 5 + i / 4):
-				if (i + j) % 2 == 0 and y + 30 + j < 246.0:
-					r.p(x + 5 - i, y + 30 + j, 1, 1, Color(1.0, 0.93, 0.7, 0.34 * (1.0 - i / 90.0)))
+				if y + 30 + j < 246.0:
+					r.p(x + 5 - i, y + 30 + j, 1, 1, Color(1.0, 0.93, 0.7, 0.17 * (1.0 - i / 90.0)))
 	r.draw_texture_rect_region(KOCSI, Rect2(x, y, 144, 56), Rect2(_kocsi_.ki * 144, 0, 144, 56))
 	if _kocsi_.feny <= 0.0:      # kialudt lámpa
 		for q in [[16, 27, 2], [13, 28, 6], [9, 29, 10], [7, 30, 13], [8, 31, 9], [9, 32, 4]]:
@@ -711,18 +742,62 @@ func _apu_kocsija(r: Rajz) -> void:
 			var h: Array = hely_[i]
 			var e := maxf(0.0, u - 0.8 - i * 0.12)
 			var ly := minf(y + h[1] + e * e * 34.0, 238.0 + i % 4)
-			var lx: float = x + h[0] if e <= 0.0 else 322.0 + h[0] + e * 3.0
+			var lx: float = x + h[0] if e <= 0.0 else APU_X + h[0] + e * 3.0
 			r.p(lx, ly, 3, 1, [Color("a85a1e"), Color("c8962c"), Color("7a5a44")][h[2]])
 			r.p(lx + 1, ly - 1, 1, 1, [Color("a85a1e"), Color("c8962c"), Color("7a5a44")][h[2]])
 
+# az ég a képernyővel marad, a panelek és a templom lassabban jön, mint a peron
+func _allomas_hatter(r: Rajz) -> void:
+	var k := kamera.get_screen_center_position().x - 240.0
+	r.draw_texture(AEG, Vector2(k, 0))
+	r.draw_texture(AMESSZE, Vector2(k * 0.62, 0))
+
 func _allomas_rajz(r: Rajz) -> void:
-	if _kesett:      # későn: már csak a peronlámpa ég
-		r.p(87, 121, 34, 83, Color(0.08, 0.09, 0.16, 0.86))
-		for x in [260, 288, 316]:
-			r.p(x, 148, 6, 14, Color("0a0c15"))
+	var dt := get_process_delta_time()
+	for n in ["daru", "motor"]:
+		_el[n] = maxf(0.0, _el[n] - dt)
+	if _el.motor > 0.0 and _el.vonat > 500.0 and not (_el.motor > 1.8 and _el.motor < 2.0):
+		for x in [126, 151, 176, 201]:
+			r.p(x, 145, 11, 12, Color("d8a860"))
+			r.p(x + 12, 145, 10, 12, Color("d8a860"))
+			r.p(x, 153, 22, 4, Color("8a5a40"))
+	if _kesett != (_el.ablak > 0.0):      # az őrházban lámpát oltanak, vagy gyújtanak
+		var c := [Color("f0c070"), Color("e0a858")] if _kesett else [Color("1a2138"), Color("1a2138")]
+		for x in [410, 421]:
+			r.p(x, 92, 9, 11, c[0])
+			r.p(x, 104, 9, 3, c[1])
+	if _el.daru > 0.0:      # csepeg
+		var u: float = 1.6 - _el.daru
+		r.p(245, 149 + minf(u * u * 60.0, 32.0), 1, 2, Color("8ea4c0"))
 	if _csengo > 0.0 and fposmod(_csengo, 0.1) < 0.05:
-		r.p(221, 175, 3, 2, Color("f6b85a"))
-	for i in 3:      # szentjánosbogarak
-		var x := 250.0 + i * 60.0 + sin(_t * 0.7 + i * 2.0) * 18.0
-		if sin(_t * 1.8 + i * 1.7) > 0.2:
-			r.p(x, 190 + sin(_t * 1.1 + i) * 6.0, 1, 1, Color("f0eeb8"))
+		r.p(832, 185, 3, 2, Color("f6b85a"))
+	# a vonat az épület és a peronlámpa mögött megy el
+	if _el.vonat < 516.0:
+		for i in 3:
+			var vx: float = roundf(_el.vonat) + i * 480.0
+			var sz := minf(480.0, 516.0 - vx)
+			if sz > 0.0:
+				r.draw_texture_rect_region(KEP, Rect2(vx, 84, sz, 118), Rect2(480, 82, sz, 118))
+		r.p(_el.vonat, 92, 3, 100, Color("171320"))
+		r.p(_el.vonat + 4, 176, 5, 4, Color("e0483c"))
+		r.draw_texture_rect_region(AKOZEL[1 if _kesett else 0], Rect2(450, 95, 34, 5), Rect2(450, 95, 34, 5))
+		r.draw_texture_rect_region(AKOZEL[1 if _kesett else 0], Rect2(479, 100, 5, 108), Rect2(479, 100, 5, 108))
+		r.draw_texture_rect_region(AKOZEL[1 if _kesett else 0], Rect2(500, 50, 16, 20), Rect2(500, 50, 16, 20))
+	for i in 7:      # a hársfa levelei
+		var u := fposmod(_t * 0.11 + i * 0.37, 1.0)
+		var y := 96.0 + u * 122.0
+		if u < 0.96:
+			r.p(roundf(890.0 + i * 13.0 + sin(_t * 1.1 + i * 2.0) * 7.0 - u * 14.0), y, 3 if sin(_t * 3.0 + i) > 0.0 else 2, 1, [Color("8a6a34"), Color("a8803a"), Color("6c4a30")][i % 3])
+	if _el.sun >= 0.0:      # sündisznó
+		_el.sun += dt
+		var sx: float = roundf(896.0 - maxf(0.0, _el.sun - 1.0) * 16.0)
+		if sx > 700.0:
+			var l := int(_el.sun * 7.0) % 2
+			for q in [[2, 0, 6, 1], [1, 1, 9, 1], [1, 2, 10, 3], [0, 4, 11, 1]]:
+				r.p(sx + q[0], 209 + q[1], q[2], q[3], Color("3a2e34"))
+			for q in [[3, 1], [6, 1], [5, 3], [8, 2], [9, 3]]:
+				r.p(sx + q[0], 209 + q[1], 1, 1, Color("7c6656"))
+			r.p(sx - 1, 212, 3, 2, Color("8c7060"))
+			r.p(sx - 2, 213, 1, 1, Color("16121c"))
+			r.p(sx + 2 + l, 214, 2, 1, Color("5c463c"))
+			r.p(sx + 8 - l, 214, 2, 1, Color("5c463c"))

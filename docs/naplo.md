@@ -2,6 +2,19 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – A kisállomás
+
+- **Szándék (Virág, „Mehet az állomás”):** a 26 éves Bluem vonatos hazaérkezése a képei alapján készüljön el újra. Név nem kerül be.
+- **Megvalósítva:** új, hosszabb hely (1200 képpont, `tools/allomas.py` → `art/vonat/allomas*.png`, `vonat.gd` `_allomas`). Balról sorompó égnek állva, ütközőbak a fűben, magányos motorkocsi, rozsdás vízdaru, fehér őrház piros erkéllyel és SEAGARDEN táblával. Középen az épület: téglás sarkok, mélyvörös eresz, lépcsős téglatömb kerek ablakkal, kék VASÚTÁLLOMÁS tábla, óra, világos váróterem, sötét, üres büfé ép tábla alatt. Jobbra hársfa, hullámos betonkerítés, apu kocsija. A távolban panelek, hagymatornyos templom és a ferdén levágott fehér torony. Bluem leszáll, a vonat az épület mögött továbbmegy, ő végigsétál apuig.
+- **Megpiszkálható, magyarázat nélkül:** vízdaru, motorkocsi, őrház, bicikli, az avar.
+- **Ha későn ér haza:** csak a tér lámpája ég, az őrház és a váró sötét, a levelekkel borított kocsi ott áll.
+- **Nem változott:** a párbeszéd, apu kocsija, a két befejezés.
+- **Kikerült:** a fenyők (ott nincsenek) és a szentjánosbogarak (késő ősz van).
+- **Eltérés:** a valódi állomáson a vágányok az épület túloldalán vannak, itt egy sétában látszik mindkét oldal. A „Büfé, Étterem” táblából BÜFÉ lett. A sündisznó Claude-é.
+- **Javítva közben:** ha a játékos nem nyúlt hozzá, Bluem a peronon ragadt volna; most magától elindul, és a jelenet végigér.
+- **Futó játékban ellenőrizve:** képek mindkét változatról, a régi mellé téve; betöltés 133/0, rácsmérés tiszta, véletlen nyomkodás hiba nélkül, böngészőben is elindul. A hangot nem hallgattuk meg.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – A családi ház és a patak
 
 - **Szándék (Virág, „ha tudod :)”):** a játékbeli ház hasonlítson a valódira, és folyjon mellette a patak. Név, cím, házszám nem kerül be.

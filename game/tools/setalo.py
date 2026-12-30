@@ -24,7 +24,7 @@ def pb(T, s, x, y, c):      # a dialóguspanel betűje; ékezet a nagybetű föl
 def tomb(T, s, x, y, w, h, sv, b, koz, c, dol=0):      # vastag nagybetű; dol: hány soronként dől egyet
     for ch in s:
         if ch == ' ': x += w // 2; continue
-        ww = sv if ch in 'IÍ' else w; q = betu({'Í': 'I', 'Ö': 'O', 'Ü': 'U', 'Ő': 'O', 'Ű': 'U'}.get(ch, ch), ww, h, sv, b)
+        ww = sv if ch in 'IÍ' else w; q = betu({'Í': 'I', 'Ú': 'U', 'Ö': 'O', 'Ü': 'U', 'Ő': 'O', 'Ű': 'U'}.get(ch, ch), ww, h, sv, b)
         if ch == 'C': q = {(i, j) for i, j in q if not (i >= ww - sv and h - b - 2 <= j < h - b)}      # nyitott C, különben G-nek látszik
         for i, j in q: T(x + i + ((h - 1 - j) // dol if dol else 0), y + j, 1, 1, c)
         if ch in 'ÁÉÍÓÚ': [T(x + ww // 2 + 1 - j + (h // dol if dol else 0), y - 4 + j, sv, 1, c) for j in range(3)]

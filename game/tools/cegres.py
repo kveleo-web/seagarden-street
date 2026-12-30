@@ -33,6 +33,7 @@ def betu(c, w, h, s, b):
         else:
             [t(w - s - (1 if y < al + 1 else 0), y, s, 1) for y in range(al, h)]; ki((w - 1, m), (w - 1, m + 1), (w - 1, al))
             if s > 2: ki((w - 2, m + 1))
+    if c == 'M': bal(); jo(); [(t(s - 1 + y, y, s, 1), t(w - 2 * s + 1 - y, y, s, 1)) for y in range(max(1, (w - 2 * s) // 2 + 2))]
     if c == 'N': bal(); jo(); [t(s - 1 + round((w - 2 * s + 1) * y / (h - 1)), y, max(1, s - 1), 1) for y in range(1, h - 1)]
     if c == 'O': bal(); jo(); fel(); le(); ki(BF, JF, BL, JL)
     if c == 'P': bal(); fel(); t(w - s, 0, s, m + b); t(0, m + 1, w, b); ki(JF, (w - 1, m + b))
