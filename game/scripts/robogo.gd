@@ -24,8 +24,6 @@ var anyu: AnimatedSprite2D
 var beagyazva := false       # a házból nyílik (haz.gd)
 var resz := 1
 var _aura := 0.0
-var _utak: Array = []
-var _alom := 0.0
 var _auracel := 0.0
 var _ures := 0.0             # a színek kimennek a képből
 var _fiu: Node2D
@@ -41,14 +39,9 @@ func _ready() -> void:
 	super._ready()
 	for q in [["res://art/robogo/eg.png", -13], ["res://art/hazaut/domb.png", -12], ["res://art/hazaut/fak.png", -11]]:
 		_tavol.append(hatter(load(q[0]), 1, q[1]))
-	for k in 2:      # az út két fele; amíg Bluem figyelve érzi magát, az árnyékok széle hullámzik (shaders/vetulet.gdshader)
+	for k in 2:      # az út két fele
 		var s := hatter(load("res://art/robogo/ut_%d.png" % k))
 		s.position.x = k * s.texture.get_width()
-		var m := ShaderMaterial.new()
-		m.shader = preload("res://shaders/vetulet.gdshader")
-		m.set_shader_parameter("fold", load("res://art/robogo/ut_fold_%d.png" % k))
-		s.material = m
-		_utak.append(m)
 	anyu = figura("anyu_nyar", 300, 196)
 	anyu.z_index = -4
 	var ke := hatter(load("res://art/robogo/kerites.png"), 1, -2)      # a ház kerítése: anyu mögötte jön
@@ -79,7 +72,8 @@ func _ready() -> void:
 	_mese.elottuk = [[bluem, Vector2(0, -34), 34.0], [_kutyahol, Vector2(0, -20), 36.0], [_fiu, Vector2(0, -28), 42.0], [ulo, Vector2(0, -32), 34.0]]
 	Cselekves.allat(self, "mosogepes", 1453.0, 209.0, true, -1)      # a bolt előtt, a kirakott mosógépen szotyizik
 	fenyforras([[Vector2(560, 110), 420.0, Color(1.0, 0.84, 0.6, 0.55)], [Vector2(1600, 110), 460.0, Color(1.0, 0.84, 0.6, 0.5)], [Vector2(2600, 120), 460.0, Color(1.0, 0.84, 0.6, 0.5)], [Vector2(3700, 120), 460.0, Color(1.0, 0.84, 0.6, 0.55)]])
-	_feny_be().nap = Vector3(-0.42, 0.28, 0.4)      # ugyanaz a nap, mint a házakon (tools/vetulet.py)
+	_feny_be().nap = Vector3(-0.42, 0.28, 0.0001)      # a lámpák itt nem vetnek árnyékot; a napét a napos.gd rajzolja
+	_naparnyekok()
 	legkor({"feny": Vector2(420, 120), "sugar": Vector2(520, 260), "sotet": 0.12, "por": 0.35}, VILAG)
 	kamerat(1.0, 135.0, bluem, int(VILAG))
 	_motor = Beall.hurok(self, "robogo")
@@ -94,6 +88,28 @@ func _ready() -> void:
 	_fedo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lap.add_child(_fedo)
 	_fut()
+
+# mindenkinek a saját körvonala fekszik el a talpa előtt, ugyanabból a napból, mint a házaké
+var _kkocka := 8
+func _naparnyekok() -> void:
+	var fold := [load("res://art/robogo/ut_fold_0.png"), load("res://art/robogo/ut_fold_1.png")]
+	Napos.uj(self, func(): return Napos.figurae(bluem), fold)
+	Napos.uj(self, func(): return [ARGOSZ, Rect2(_kkocka * 52, 0, 52, 36), _kutyahol.position, -25.0, -1.0, _kbal], fold)
+	for j in [_fiu, _haver]:
+		Napos.uj(self, func():
+			var g: Sprite2D = j.get_child(1)
+			return [g.texture, g.region_rect, j.position, -31.0, -1.0, j.scale.x < 0.0] if j.visible else [], fold)
+		Napos.uj(self, func():
+			var s: Sprite2D = j.get_child(0)
+			var w := s.texture.get_width() / 3.0
+			var h := float(s.texture.get_height())
+			return [s.texture, Rect2(s.frame * w, 0, w, h), j.position, -9.0 - w / 2.0, 36.0 - h / 2.0, j.scale.x < 0.0] if j.visible else [], fold)
+	for c in bluem.get_children():
+		if c is Arnyek:
+			c.visible = false
+	Rajz.uj(self, 0, func(r: Rajz):      # a talp alatt árnyékban is egy vékony sáv
+		r.p(roundf(bluem.position.x) - 6, bluem.position.y, 12, 1, Color(0.12, 0.1, 0.18, 0.4))
+		r.p(roundf(_kx) - 13, _kutyahol.position.y, 25, 1, Color(0.12, 0.1, 0.18, 0.4)))
 
 func _jarmu(nev: String, k: int) -> Node2D:
 	var n := Node2D.new()
@@ -167,7 +183,7 @@ func _kutya_rajz(r: Rajz) -> void:
 		k = 12
 	var y := bluem.position.y + 2.0 + _ky
 	_kutyahol.position = Vector2(_kx, y)
-	r.p(_kx - 17, y - 1, 32, 2, Color(0.2, 0.18, 0.26, 0.4))
+	_kkocka = k
 	r.draw_set_transform(Vector2(_kx, y), 0.0, Vector2(-1 if _kbal else 1, 1))
 	r.draw_texture_rect_region(ARGOSZ, Rect2(-25, -35, 52, 36), Rect2(k * 52, 0, 52, 36))
 	r.draw_set_transform(Vector2.ZERO)
@@ -529,9 +545,6 @@ func _process(dt: float) -> void:
 	var kx := kamx() if get_viewport().get_camera_2d() else 0.0
 	for i in _tavol.size():
 		_tavol[i].position.x = kx * [1.0, 0.85, 0.6][i] - (60.0 + kx * 0.02 if i == 0 else 0.0)      # a 60 tartalék: gyors kameramozgásnál se fogyjon el az ég
-	_alom = move_toward(_alom, smoothstep(0.35, 0.9, _aura), dt * 0.4)
-	for m in _utak:
-		m.set_shader_parameter("alom", _alom)
 	_aura = move_toward(_aura, _auracel, dt * (0.3 if _auracel > _aura else 0.16))
 	if _fiu == null:
 		return

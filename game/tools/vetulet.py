@@ -1,4 +1,4 @@
-"""Szabályos vetett árnyék (Virág, 2026-12-30: „az árnyékok legyenek matematikailag szabályosak az egész játékban, ne esetlegesek”; hullámozni csak ott hullámozhat, ahol a jelenet álomszerűvé válik).
+"""Szabályos vetett árnyék (Virág, 2026-12-30: „az árnyékok legyenek matematikailag szabályosak az egész játékban, ne esetlegesek”).
 A nap jobbról, elölről süt, mindig ugyanonnan: amíg a fény egyet esik, FERDE-nyit megy balra. Ugyanez a dőlés van a házfalak árnyékhatárán.
 A földön a tárgy valódi körvonala fekszik el: a h magas pont árnyéka FERDE * h-val balra, LAPOS * h-val lejjebb van. A földet előbb végig fényben kell megfesteni."""
 import numpy as np
@@ -16,6 +16,13 @@ def maszk(szil, h, y0=198):
     for _ in range(2):      # magányos képpont ne maradjon
         p = np.pad(ki, 1, mode='edge').astype(int); n = sum(p[1 + i:h + 1 + i, 1 + j:w + 1 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)); m = n >= 5; m[:y0] = False; ki = m
     return ki
+def tiszta(m, kicsi=70):
+    """nyugodt szélek, szétszórt pöttyök nélkül: kisimítja a cakkot, és eltünteti a kis magányos foltokat (árnyékot és fényt is)"""
+    from scipy.ndimage import label, uniform_filter
+    for _ in range(3): m = uniform_filter(m.astype(float), (3, 7), mode='nearest') > .5
+    for igaz in (True, False):
+        l, n = label(m == igaz); db = np.bincount(l.ravel()); m = np.where((db[l] < kicsi) & (l > 0), not igaz, m)
+    return m
 def rud(m, x, w, y, mag):
     """vékony oszlop árnyéka a saját talpától: x a bal széle, w a szélessége, y a talpa, mag a magassága"""
     for j in range(int(mag * LAPOS)):

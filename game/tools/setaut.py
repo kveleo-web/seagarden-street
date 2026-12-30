@@ -236,6 +236,7 @@ LA = (1262, 1756 + N, 2036 + N, 2492 + N)
 for x in LA: vetulet.rud(AM, x, 4, 208, 116)
 for x in OSZ: vetulet.rud(AM, x, 5, 210, 148)
 vetulet.rud(AM, 1318 + 128, 23, 208, 183); vetulet.rud(AM, 1318 + 153, 22, 208, 181); vetulet.rud(AM, 1480, 7, 210, 189)      # mosógép, dobozok, tűzcsap
+AM[198:] = vetulet.tiszta(AM[198:])
 FENYES = L.im.copy(); SOTET = vetulet.vet(L.im, np.ones_like(AM)); L.im = vetulet.vet(L.im, AM); L.p = L.im.load(); EDDIG = np.array(L.im)
 exec(sz_lampa)
 for x in LA: lampa(x)
@@ -248,7 +249,7 @@ t(X + 153, 191, 22, 17, 'b88a58'); t(X + 153, 191, 5, 17, '8c6440'); t(X + 162, 
 t(1480, 192, 7, 18, 'b83c34'); t(1481, 189, 5, 3, 'd85c4c'); t(1478, 197, 11, 4, 'd85c4c'); t(1480, 192, 2, 18, '842c2c'); t(1478, 210, 11, 1, '5e5460')      # tűzcsap
 katyu(1660, 243)
 u = np.array(L.im); m = (u == EDDIG).all(2, keepdims=True); K2 = u.shape[1] // 2      # két fél: van böngésző, amelyik 4096 képpontnál szélesebb képet nem bír
-fold = np.concatenate([np.where(m, np.array(q), u)[198:] for q in (FENYES, SOTET)])      # a föld napfényben és árnyékban: ebből rakja össze a shaders/vetulet.gdshader a hullámzó szélűt
+fold = np.concatenate([np.where(m, np.array(q), u)[198:] for q in (FENYES, SOTET)])      # a föld napfényben és árnyékban: ebből veszi a shaders/napos.gdshader a figurák árnyékát
 for k in (0, 1): Image.fromarray(u[:, k * K2:(k + 1) * K2].copy()).save(f'art/robogo/ut_{k}.png', optimize=True); Image.fromarray(fold[:, k * K2:(k + 1) * K2].copy()).save(f'art/robogo/ut_fold_{k}.png', optimize=True)
 
 # --- Argosz: skótjuhász, 52x36, jobbra néz. 0-7 üget, 8-9 áll, 10-11 szimatol, 12 ül, 13-18 vágtázik ---
