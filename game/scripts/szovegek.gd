@@ -850,7 +850,7 @@ const T := {
 	"va_t3": ["Ugyanazt. Azt mondták, ez az.", "The same one. They said that's it."],
 	"va_t4": ["Anyu kérdezi, kiraktuk-e a képeket.", "Mom's asking if we put the photos up."],
 	"va_b4": ["Ki. A lépcső alá.", "We did. Under the stairs."],
-	"db_t1": ["Mi jött?", "What'd you get?"],
+	"db_t1": ["Na, mi jött meg?", "What'd you get?"],
 	"db_b1": ["Már nem emlékszem.", "I don't remember."],
 	"tn_1": ["Ki írt?", "Who was that?"],
 	"tn_2": ["A nyomda.", "The print shop."],
