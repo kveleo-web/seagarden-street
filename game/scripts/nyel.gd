@@ -75,16 +75,15 @@ func _process(dt: float) -> void:
 
 func _draw() -> void:
 	var p := _pont()
-	var teljes := Iras.szeles(_sz)
-	var x := roundf(clampf(p.x - teljes / 2.0 - 5, 4, 470 - teljes))
-	var y := roundf(maxf(4.0, p.y - 36.0))
+	var teljes := Panelbetu.szeles(_sz)
+	var x := roundf(clampf(p.x - teljes / 2.0 - 12, 4, 452 - teljes))
+	var y := roundf(maxf(4.0, p.y - 58.0))
 	var n := int(ceil(clampf(_p, 0.0, 1.0) * _sz.length()))
-	draw_rect(Rect2(x, y, teljes + 10, 15), Color(0.11, 0.085, 0.12, 0.72 * _a))
-	draw_rect(Rect2(roundf(p.x) - 1, y + 15, 3, 2), Color(0.11, 0.085, 0.12, 0.72 * _a))
-	Iras.rajzol(self, _sz, Vector2(x + 5, y + 4), Color(1.0, 0.91, 0.77, 0.2 * _a))
+	Buborek.lap(self, Rect2(x, y, teljes + 24, 27), clampf(p.x - x, 12.0, teljes + 12.0), 0.86 * _a, 2.0)
+	Panelbetu.rajzol(self, _sz, Vector2(x + 12, y + 9), Color(1.0, 0.95, 0.85, 0.24 * _a))
 	if n > 0:
-		Iras.rajzol(self, _sz.left(n), Vector2(x + 5, y + 4), Color(1.0, 0.91, 0.77, _a))
+		Panelbetu.rajzol(self, _sz, Vector2(x + 12, y + 9), Color(1.0, 0.95, 0.85, _a), n)
 	if _veg == 0 and (Beall.nyelt < 1 or _tart or _p > 0.5):      # a gomb a mondat alatt; amíg tartja, benyomva
 		var s := Beall.sugo("sug_nyel")
 		var w := Iras.sugo_szeles(s)
-		Iras.sugosor(self, s, clampf(p.x + w / 2.0, w + 8.0, 472.0), y + 24 + (1 if _tart else 0), _a * (0.7 if _tart else 1.0))
+		Iras.sugosor(self, s, clampf(p.x + w / 2.0, w + 8.0, 472.0), y + 42 + (1 if _tart else 0), _a * (0.7 if _tart else 1.0))

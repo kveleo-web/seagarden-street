@@ -6,8 +6,10 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 
 - **Szándék (Virág):** „ez egy kisváros”, nem falu; „park van mellettünk”, és a park később fontos helyszín lehet; videotéka neonos-csemegés vagy a „congratulations” betűjével, Bleibe nélkül, dőlten; nagyobb súly a tipográfiára az egész játékban; szebb dialóguspanel.
 - **Megvalósítva:** a gólya, a tyúkok, a parasztház, a kőkereszt és a bálák kikerültek. Helyettük emeletes ház videotékával, garázssor, galambok, park (fasor, korlát, kapu, hinta, betonpad, focikapu, telefonfülke, megálló), a távolban panelek, ezek az autóút végén is. A park a `PARK` vonaltól jobbra van (`setaut.py`, `robogo.gd`), hogy önálló hely lehessen belőle. A cégér betűje: `cegres.py`, `ceger()`. A robogós fiú buboréka vele megy.
-- **Félkész, szándékosan kikapcsolva:** új dialóguspanel és betű (`panelbetu.gd`, `Buborek.stilus`: 1 tinta, 2 papír). A játékban a régi van, amíg Virág nem választ.
-- **Futó játékban ellenőrizve:** képsorok az egész sétáról és az autóút végéről, a panel két jelenetben (nappali utca, FLIDA).
+- **Dialóguspanel (Virág a sötétet választotta, a színe enyhén igazodjon a környezethez):** `Buborek.lap()` és `panelbetu.gd`. A lap és a perem árnyalata a beszélő körüli képből jön (`Buborek.mer`), helyenként legfeljebb 12 mp-enként mérve. Ugyanez a panel van a választógombokon (`ketto.gd`), a lenyelős mondaton (`nyel.gd`) és Terrence telefonüzenetén (`kantin.gd`).
+- **Referencia (Virág, „SEAGARDEN original”):** kilenc fotó a valódi kisvárosról; ami belőlük a játékra érvényes, a `kepi-irany.md` végén van. Rajz még nem készült belőlük.
+- **FLIDA-tábla (Virág):** az illatpolc izzós tábláján AMPHLEURA helyett FLIDA áll; az AMPHLEURA későbbi utazásokhoz van eltéve.
+- **Futó játékban ellenőrizve:** képsorok az egész sétáról és az autóút végéről, a panel az utcán, a FLIDA-ban és az ebédlőben.
 - **Kívülálló:** nem tudjuk.
 
 ## 2026-12-30 – Autóút haza, hosszú kutyasétáltatás, élő fák

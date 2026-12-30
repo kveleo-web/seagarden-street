@@ -501,17 +501,17 @@ func _uzenet() -> void:
 	Beall.hang("ero_brrt", -20.0, 1.3)
 	var lap := Node2D.new()
 	ui.add_child(lap)
+	Buborek.mer(lap, TEL + Vector2(60, -40))
 	lap.draw.connect(func():
 		var a := smoothstep(0.1, 0.35, _irt) * (1.0 - smoothstep(6.0, 6.4, _irt)) * (0.0 if _lefordit else 1.0)
 		var sz := Beall.t("kn_terr")
-		var w := Iras.szeles(sz) + 16
-		var h := Vector2(roundf(minf(TEL.x - 14.0, 474.0 - w)), 130)
-		lap.draw_rect(Rect2(h + Vector2(1, 0), Vector2(w - 2, 30)), Color(0.07, 0.08, 0.13, 0.94 * a))
-		lap.draw_rect(Rect2(h + Vector2(0, 1), Vector2(w, 28)), Color(0.07, 0.08, 0.13, 0.94 * a))
-		for i in 4:      # a hegye a telefonra mutat
-			lap.draw_rect(Rect2(TEL.x + 2 + i, h.y + 30 + i, 7 - i * 2, 1), Color(0.07, 0.08, 0.13, 0.94 * a))
-		Iras.rajzol(lap, "Terrence", h + Vector2(8, 5), Color(0.55, 0.8, 0.84, a))
-		Iras.rajzol(lap, sz, h + Vector2(8, 17), Color(0.93, 0.91, 0.86, a)))
+		var w := Panelbetu.szeles(sz) + 24
+		var h := Vector2(roundf(minf(TEL.x - 14.0, 474.0 - w)), 117)
+		if a <= 0.0:
+			return
+		Buborek.lap(lap, Rect2(h, Vector2(w, 43)), TEL.x + 5 - h.x, a, 1.4)      # a hegye a telefonra mutat
+		Panelbetu.rajzol(lap, "Terrence", h + Vector2(12, 9), Color(0.55, 0.8, 0.84, a))
+		Panelbetu.rajzol(lap, sz, h + Vector2(12, 24), Color(1.0, 0.95, 0.85, a)))
 	while _irt < 6.6:
 		_irt += get_process_delta_time()
 		lap.queue_redraw()

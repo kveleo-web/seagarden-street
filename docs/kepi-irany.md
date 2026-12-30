@@ -204,3 +204,13 @@ Virág a mostani figurák két idegen átdolgozását küldte el. **Átvenni sem
 - **Fa, bokor:** nem egyforma gombócok. Az ágak végén különböző nagyságú levélcsomók ülnek, hátul sötétebbek, a napos oldalon világosabbak; a körvonal szabálytalan, itt-ott átlátszik az ég, és látszanak az ágak. A bokor a földnél több szárból indul. Minta: a diófa az utcán.
 - **Utazás:** az út maga az átmenet. A jármű a helyén marad, a táj több rétegben, különböző sebességgel megy mögötte, közben lassan változik a napszak, és az új hely beúszik a kép széléről. Minta: `hazaut.gd`.
 - **Útjelző:** nyíl alakú tábla, a valódi irányba mutat.
+
+## A kisváros képe (Virág fotói, 2026-12-30)
+
+A város valódi nevét sehol nem írjuk le; a játékban Seagarden. A képek nem kerülnek a repóba.
+
+- **Főutca:** enyhén kanyarodó, szűk utca, zárt sorban egy-két emeletes régi házakkal. Vajsárga, okker, mályvapiros, halványzöld homlokzat, fehér ablakkeret, a sarkokon kis torony vagy zárt erkély, téglavörös tetők. A földszinten boltok, ponyvák, kandeláber muskátlis kosárral.
+- **Háttér:** az utca végén a templom két egyforma tornya, zöldesszürke, hagymás, órás sisakkal. Ez a város sziluettje, messziről is erről lehet megismerni.
+- **Tér és kastély:** széles, üres, kövezett tér; fehér, U alakú kastély vörös manzárdtetővel, előtte nagy gesztenyefák.
+- **Áruház (a tipográfia mintája):** a hatvanas-hetvenes évekből való, bordás alumíniumdoboz egy üvegezett földszint fölött, emeleti ablaksávval. A felirat fele hatalmas kezdőbetűs folyóírás, a másik fele széles, csíkos nyomtatott nagybetű, és este fehéren és rózsaszínen világít. Lent sárgán kivilágított, festett kirakat. A játékban a folyóírásos rész „Seagarden”, a nyomtatott „ÁRUHÁZ”.
+- **Két kor:** a gyerekkorban működik, este ragyog; a jelenben kopott, a betűk sötétek, a földszinten vegyes üzletek.
