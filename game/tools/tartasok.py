@@ -308,6 +308,13 @@ def zsiraf(orr=0, kez=0, fordul=0, sz=0):
 ad('zsiraf', None, [zsiraf(1), zsiraf(2), zsiraf(1, 0, 0, 1), zsiraf(1, 6), zsiraf(0, 3)],
    [[0, 2.0], [2, .14], [0, 1.4], [1, 2.6], [0, .8], [3, .5], [4, 1.2], [0, 1.6], [2, .14], [0, .3], [2, .14], [1, 2.0]])
 
+# a háztartási bolt előtt, a kirakott mosógép tetején: szotyizik, lógatja a lábát, a héját köpi (Virág képe, 2026-12-30)
+MG = Alak('gondnok', -20)
+def zacsko(k, p): k.r(p[0] - 1, p[1] - 1, 5, 6, 'd8c8a0'); k.r(p[0] - 1, p[1] - 1, 1, 6, 'a4906c'); k.r(p[0], p[1] - 2, 3, 1, 'ece0c0')
+P = dict(csipo=(0, -29), ul=True, konyok=(1, 1), terd=(-1, -1), kezh=(9, -32), targyh=zacsko)
+ad('mosogepes', MG, [E(MG, **P, labe=(11, -14), labh=(13, -15), keze=(8, -33), fejd=(0, 1)), E(MG, **P, labe=(12, -15), labh=(12, -14), keze=(6, -46), fejd=(1, 0)), E(MG, **P, labe=(13, -16), labh=(11, -14), keze=(8, -33), fejd=(1, 0)), E(MG, **P, labe=(11, -14), labh=(14, -16), keze=(5, -36), fejd=(0, 0), fejf=True)],
+   [[0, .9], [1, .5], [0, .5], [2, .5], [0, .5], [2, .4], [1, .5], [0, 1.2], [1, .5], [2, .4], [0, 1.0], [3, 2.2]])
+
 _n = [0]
 def i2(i, al):
     _n[0] += 1; return (_n[0] - 1) * 105

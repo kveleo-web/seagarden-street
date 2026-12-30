@@ -2,6 +2,16 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – A kutyaséta a hosszú, egyenes utcában
+
+- **Szándék (Virág, „Mehet a kutyaséta”):** „robogós köcsög vhol itt lakott, néha itt mentem el tehát a kutyával”, „a betonépületek, társasházak egyikében”. A játék ezt nem mondja ki.
+- **Megvalósítva:** a barackszínű ház után egy új, 1500 képpontos szakasz (`tools/setaut.py`, `N`; `robogo.gd`, `UTCA`): háztartási bolt, előtte a járdán mosógép, rajta egy ember szotyizik és lógatja a lábát (`tartasok.py`, `mosogepes`); tűzcsap, KÉSÉLEZÉS molinó, óriási kék fenyő; három háromemeletes társasház üveg lépcsőházzal, terméskő kerítéssel, kőoszlopos kiskapuval; egyforma sorházak; bölcsi sövénnyel, fedett homokozókkal, óriásplatánnal. Utána jön a videotéka és a park, ahogy eddig. A kátyú és a robogós jelenet a társasházak elé került.
+- **Ablakok:** hat ablakon le- és fölhúzható a redőny. A második sétán, amikor Bluem egy ház elé ér, megmozdul egy függöny. Bárkié lehet.
+- **Nem változott:** a mondatok, a jelek, a robogós jelenet menete, a park, a hazaút.
+- **Eltérés:** a valóságban a sorházak a társasházakkal szemben állnak, itt utánuk jönnek. Az ember a mosógépen Virág képén is ott ül, a szotyi Claude-é.
+- **Futó játékban ellenőrizve:** képek mindkét sétáról, betöltés 133/0, rácsmérés tiszta, véletlen nyomkodás hiba nélkül, érintetlenül mindkét séta végigér (75 és 47 mp), böngészőben elindul. A hangot nem hallgattuk meg.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – A kisállomás
 
 - **Szándék (Virág, „Mehet az állomás”):** a 26 éves Bluem vonatos hazaérkezése a képei alapján készüljön el újra. Név nem kerül be.

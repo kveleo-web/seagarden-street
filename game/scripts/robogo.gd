@@ -3,18 +3,21 @@ extends Jelenet
 # A robogós fiú (Virág, 2026-12-28): Bluem tizenöt, Argoszt sétáltatja. A fiú egyszer odaszól neki, aztán egy nap brahiból fölhívja a vezetékest
 # (haz.gd, _robogos), és anyu nagy feneket kerít neki, mert örül, hogy a pattanásos lányra ránézett valaki.
 # resz 1: az első séta. resz 2: a második, már anyu meséjével: minden jelnek látszik. A jelek tévesek: a kátyú miatt lassít, a haverjának dudál.
+# A robogós jelenet egy hosszú, egyenes utcában van, társasházak előtt (Virág, 2026-12-30: „vhol itt lakott, néha itt mentem el tehát a kutyával”).
+# Ezt a játék nem mondja ki: egyforma ablakok vannak, bármelyik lehet az övé.
 # Hosszú út (Virág, 2026-12-30: „legyen nagyobb a besétálható táv”): a kaputól a parkig, egy kisvárosban (tools/setaut.py); mögötte a táj rétegekben mozdul.
 # Senki nem mondja ki. Ami itt marad belőle: jelek.gd. Kitalált: a mondatok, a kátyú, a haver. Virágé: a séta, a beszólás, a telefon, anyu öröme.
 
 const TALP := 209.0
 const KAPU := 346.0
 const UT := 252.0
-const KATYU := 1330.0
-const VILAG := 2620.0
-const FU := 2396.0
-const PARK := 1764.0      # innen park (Virág, 2026-12-30); később önálló helyszín lehet
+const KATYU := 1660.0
+const UTCA := 1500.0      # ennyivel hosszabb az út a hosszú utca miatt (tools/setaut.py, N)
+const VILAG := 2620.0 + UTCA
+const FU := 2396.0 + UTCA
+const PARK := 1764.0 + UTCA      # innen park (Virág, 2026-12-30); később önálló helyszín lehet
 const VIDEO := preload("res://art/robogo/video.png")
-var _hx := 1504.0           # hol vár a haver: mindig a képen kívül
+var _hx := 1880.0           # hol vár a haver: mindig a képen kívül
 const SZIN := ["f08a9c", "f4b87a", "f0e08a", "9cd8a4", "8ac4e8", "b8a0e8"]
 var bluem: AnimatedSprite2D
 var anyu: AnimatedSprite2D
@@ -56,7 +59,9 @@ func _ready() -> void:
 	Rajz.uj(self, 3, _levelek)
 	Rajz.uj(self, -4, _felirat)
 	Rajz.uj(self, 0, _galambok)
-	fenyforras([[Vector2(560, 110), 420.0, Color(1.0, 0.84, 0.6, 0.55)], [Vector2(1240, 110), 420.0, Color(1.0, 0.84, 0.6, 0.5)], [Vector2(1950, 120), 460.0, Color(1.0, 0.84, 0.6, 0.5)], [Vector2(2450, 120), 380.0, Color(1.0, 0.84, 0.6, 0.55)]])
+	Rajz.uj(self, -5, _utca_rajz)
+	Cselekves.allat(self, "mosogepes", 1453.0, 204.0, true, -1)      # a bolt előtt, a kirakott mosógépen szotyizik
+	fenyforras([[Vector2(560, 110), 420.0, Color(1.0, 0.84, 0.6, 0.55)], [Vector2(1600, 110), 460.0, Color(1.0, 0.84, 0.6, 0.5)], [Vector2(2600, 120), 460.0, Color(1.0, 0.84, 0.6, 0.5)], [Vector2(3700, 120), 460.0, Color(1.0, 0.84, 0.6, 0.55)]])
 	legkor({"feny": Vector2(420, 120), "sugar": Vector2(520, 260), "sotet": 0.12, "por": 0.35}, VILAG)
 	kamerat(1.0, 135.0, bluem, int(VILAG))
 	_motor = Beall.hurok(self, "robogo")
@@ -154,7 +159,7 @@ func _elereszti() -> void:
 	Beall.hang("kattan", -20.0, 1.6)
 	allj(bluem)
 	_elengedve = true
-	_szabad = [2560.0, 2230.0, 2540.0, 2180.0, 2500.0, bluem.position.x + 30.0]
+	_szabad = [FU + 164.0, FU - 166.0, FU + 144.0, FU - 216.0, FU + 104.0, bluem.position.x + 30.0]
 	Beall.hang("kutya_orul", -11.0)
 	var t := 0.0
 	while not _szabad.is_empty():
@@ -179,17 +184,17 @@ func _szagol() -> void:
 
 func _felirat(r: Rajz) -> void:
 	var m := VIDEO.get_size() / Vector2(1, 3)      # bádogtest, világító lap, fényudvar; egyenletesen ég (tools/cegres.py)
-	var p := Vector2(1379 - roundf(m.x / 2), 133 - roundf(m.y / 2))
+	var p := Vector2(1379 + UTCA - roundf(m.x / 2), 133 - roundf(m.y / 2))
 	for q in [[0, 1.0], [2, 0.55], [1, 0.95]]:
 		r.draw_texture_rect_region(VIDEO, Rect2(p, m), Rect2(Vector2(0, m.y * q[0]), m), Color(1, 1, 1, q[1]))
-	Iras.rajzol(r, "TELEFON", Vector2(1982 - Iras.szeles("TELEFON") / 2, 139), Color("4a3420"))
+	Iras.rajzol(r, "TELEFON", Vector2(1982 + UTCA - Iras.szeles("TELEFON") / 2, 139), Color("4a3420"))
 
 # galambok a járdán; ha Argosz vagy a robogó odaér, fölrebbennek, és arrébb leszállnak
 var _galamb := []
 func _galambok(r: Rajz) -> void:
 	if _galamb.is_empty():
 		for i in 6:
-			_galamb.append({"x": 1600.0 + i * 17.0 + i % 2 * 6, "y": 205.0 + (i * 5) % 9, "h": 0.0, "u": -1.0, "x0": 0.0, "x1": 0.0, "bal": i % 2 == 0, "f": i * 0.7, "c": [Color("8c94a8"), Color("a4a8b4"), Color("747c94")][i % 3]})
+			_galamb.append({"x": 1600.0 + UTCA + i * 17.0 + i % 2 * 6, "y": 205.0 + (i * 5) % 9, "h": 0.0, "u": -1.0, "x0": 0.0, "x1": 0.0, "bal": i % 2 == 0, "f": i * 0.7, "c": [Color("8c94a8"), Color("a4a8b4"), Color("747c94")][i % 3]})
 	for q in _galamb:
 		q.f += r.dt
 		var tav: float = q.x - _kx
@@ -198,7 +203,7 @@ func _galambok(r: Rajz) -> void:
 		if q.u < 0.0 and absf(tav) < 40.0 and (_kv > 0.0 or _v_fiu > 0.0):
 			q.u = 0.0
 			q.x0 = q.x
-			q.x1 = clampf(q.x + randf_range(130.0, 210.0) * (1.0 if tav > 0.0 else -1.0), 1280.0, 2330.0)
+			q.x1 = clampf(q.x + randf_range(130.0, 210.0) * (1.0 if tav > 0.0 else -1.0), 1280.0 + UTCA, 2330.0 + UTCA)
 			if absf(q.x1 - q.x) < 60.0:
 				q.x1 = q.x - signf(tav) * 170.0
 			Beall.hang("nesz_papir", -24.0, randf_range(1.5, 1.9))
@@ -237,6 +242,44 @@ func _galambok(r: Rajz) -> void:
 			r.p(elore.call(2, 2), y - 8, 2, 2, c.darkened(0.15))
 			r.p(elore.call(4, 1), y - 7, 1, 1, Color("d8b490"))
 
+# a hosszú utca ablakai: megnyomva leengedik vagy fölhúzzák a redőnyt; a második sétán minden háznál megmozdul egy függöny, mielőtt odaér
+const HAZAK := [1604.0, 1822.0, 2040.0]
+var _redony := {}
+func _ablakhely(i: int) -> Vector2:      # i: ház * 6 + emelet * 2 + oldal
+	return Vector2(HAZAK[i / 6] + (12.0 if i % 2 == 0 else 124.0), 50.0 + (i % 6) / 2 * 42.0)
+
+func _utca_rajz(r: Rajz) -> void:
+	for i in _redony:
+		var q: Dictionary = _redony[i]
+		q.v = move_toward(q.v, q.cel, r.dt * 0.9)
+		var p := _ablakhely(i)
+		var m := int(q.v * 24.0)
+		r.p(p.x, p.y, 40, 24, Color("3c4a5c"))
+		r.p(p.x, p.y, 40, 9, Color("6c8898"))
+		for a in [13, 27]:
+			r.p(p.x + a, p.y, 1, 24, Color("dcd4c4"))
+		for j in m:
+			r.p(p.x, p.y + j, 40, 1, Color("d0c4b0") if j % 3 else Color("a4988a"))
+	if resz == 2:
+		for k in 3:
+			var tav := absf(bluem.position.x - HAZAK[k] - 90.0)
+			if tav < 150.0:
+				var p := _ablakhely(k * 6 + [2, 3, 0][k])
+				var rez := roundf(sin(r.t * 1.7 + k * 2.0) * 2.0)
+				r.p(p.x + 15, p.y + 3, 6 + rez, 20, Color("d8d0c0"))
+				r.p(p.x + 20 + rez, p.y + 3, 1, 20, Color("a89c90"))
+
+func _ablakok() -> void:
+	for k in 3:
+		for o in 2:
+			var i: int = k * 6 + [4, 0, 2][k] + o
+			var p := _ablakhely(i)
+			diszlet(p.x - 6.0, p.x + 46.0, func():
+				if not _redony.has(i):
+					_redony[i] = {"v": float(o) if o else 0.4, "cel": float(o)}
+				_redony[i].cel = 0.0 if _redony[i].cel > 0.5 else 1.0
+				Beall.hang("dobban", -26.0, 1.6), Rect2(p, Vector2(40, 24)))
+
 func _kutyat() -> void:
 	if not _hivta:
 		_hivta = true
@@ -249,6 +292,7 @@ func _kutyat() -> void:
 func _fut() -> void:
 	diszlet(-100, VILAG + 100, _kutyat, Rect2())
 	helyek[-1]["kutya"] = true
+	_ablakok()
 	await var_(0.4)
 	if beagyazva:
 		await _sotetul(false, 1.0)
@@ -317,13 +361,13 @@ func _elhuznak() -> void:      # vissza egyikük sem néz
 
 # --- az első séta: egyszer szól oda neki ---
 func _elso() -> void:
-	iranyit(bluem, 16, 1880, 52)
-	for x in [372.0, 798.0, 1264.0, 1758.0]:      # kapuoszlop, a krumplisláda a bolt előtt, lámpaoszlopok
+	iranyit(bluem, 16, 1960, 52)
+	for x in [372.0, 798.0, 1264.0, 1484.0, 1808.0, 2238.0, 2488.0, 1758.0 + UTCA]:      # kapuoszlop, a krumplisláda a bolt előtt, lámpaoszlopok
 		rejtett(x - 24, x + 24, _szagol, Rect2(x - 8, 140, 18, 62), true)
 	sugo("sug_seta")
 	_hivta = true
 	mond(bluem, "rb_b1", {"auto": 0.9})
-	await _varj(func(): return bluem.position.x > 1400.0, 14.0)
+	await _varj(func(): return bluem.position.x > 1560.0, 14.0)
 	_xmax = bluem.position.x + 170.0
 	_hx = bluem.position.x + 520.0
 	_szolt = false
@@ -344,7 +388,7 @@ func _elso() -> void:
 	await var_(0.8)
 	helyek = helyek.filter(func(h): return h.has("rejtett") or h.has("kutya"))
 	var kesz := {"b": false}      # innen a parkig szabad az út, a füvön leveheti a pórázt
-	iranyit(bluem, 16, 2560, 52)
+	iranyit(bluem, 16, FU + 164.0, 52)
 	sugo("sug_seta")
 	targy(FU - 60, FU + 40, func():
 		await _elereszti()
@@ -363,16 +407,16 @@ func _masodik() -> void:
 	_aura = 0.45
 	_auracel = 0.6
 	setal(anyu, 316, 24)
-	iranyit(bluem, 16, 1420, 52)
+	iranyit(bluem, 16, 1750, 52)
 	sugo("sug_seta")
 	for q in [[700.0, Vector2(700, 230)], [1060.0, Vector2(1060, 240)]]:
 		hely(q[0] - 15, q[0] + 15, _jelet, false, true, q[1])
 		helyek[-1].fo = true
 	await get_tree().create_timer(3.0, false).timeout
 	_dudal(-31.0, 0.96)      # valahol messze: „majd dudálok”
-	await _varj(func(): return _jelek >= 2 or bluem.position.x > 1200.0, 16.0)
-	_xmax = maxf(1330.0, bluem.position.x + 60.0)
-	_hx = 1504.0 if bluem.position.x > 900.0 else bluem.position.x + 430.0
+	await _varj(func(): return _jelek >= 2 or bluem.position.x > 1530.0, 16.0)
+	_xmax = maxf(1660.0, bluem.position.x + 60.0)
+	_hx = 1880.0 if bluem.position.x > 900.0 else bluem.position.x + 430.0
 	await var_(0.8)
 	_auracel = 1.0
 	_dudal(-22.0)
@@ -499,9 +543,9 @@ func _aura_rajz(r: Rajz) -> void:
 func _levelek(r: Rajz) -> void:
 	for i in 7:      # pihe és egy-egy levél a fákról a patak mellett
 		var u := fposmod(r.t * (0.05 + i * 0.006) + i * 0.37, 1.0)
-		r.p([150, 96, 238, 1812, 1200, 30, 1884][i] - u * 70.0 + sin(r.t * 1.4 + i) * 8.0, [130, 96, 70, 80, 150, 140, 100][i] + u * 125.0, 2, 1, Color(["f0ead8", "dce4c0", "94ac5c"][i % 3], sin(minf(1.0, u * 1.1) * PI)))
+		r.p([150, 96, 238, 1812 + UTCA, 1540, 30, 1884 + UTCA][i] - u * 70.0 + sin(r.t * 1.4 + i) * 8.0, [130, 96, 70, 80, 150, 140, 100][i] + u * 125.0, 2, 1, Color(["f0ead8", "dce4c0", "94ac5c"][i % 3], sin(minf(1.0, u * 1.1) * PI)))
 	for i in 5:      # lepkék a parkban
-		var p := Vector2(1960 + i * 118 + sin(r.t * 0.5 + i * 2.0) * 34.0, 182 + sin(r.t * 1.3 + i) * 9.0).round()
+		var p := Vector2(1960 + UTCA + i * 118 + sin(r.t * 0.5 + i * 2.0) * 34.0, 182 + sin(r.t * 1.3 + i) * 9.0).round()
 		var f := int(r.t * 9.0 + i) % 2
 		r.p(p.x - 1 - f, p.y, 1 + f, 2, [Color("f4ecd0"), Color("e8a040"), Color("9cc0e8")][i % 3])
 		r.p(p.x + 1, p.y, 1 + f, 2, [Color("f4ecd0"), Color("e8a040"), Color("9cc0e8")][i % 3])
