@@ -452,9 +452,9 @@ func _masodik() -> void:
 	while _v_fiu > 0.0 and _fiu.position.x < bluem.position.x + 4.0:
 		await get_tree().process_frame
 	bluem.flip_h = false      # utánafordul
-	while _v_fiu > 0.0 and _fiu.position.x < _hx - 190.0:
+	while _v_fiu > 0.0 and _fiu.position.x < bluem.position.x + 40.0:
 		await get_tree().process_frame
-	_mese.csukodj()      # mire a kátyúhoz ér, megint csak egy utca van
+	_mese.csukodj()      # elment mellette: mire távolodik, megint csak egy utca van, akármerre járt Bluem
 	while _v_fiu > 0.0:
 		await get_tree().process_frame
 	kovet = _fiu
@@ -528,12 +528,16 @@ func _process(dt: float) -> void:
 	var szol := _fiu.visible and _fiu.position.x > -50.0 and _fiu.position.x < VILAG + 60.0
 	_motor.volume_db = move_toward(_motor.volume_db, lerpf(-15.0, -40.0, clampf(tav / 520.0, 0.0, 1.0)) if szol else -60.0, dt * 60.0)
 	_motor.pitch_scale = 0.6 + 0.55 * clampf(_v_fiu / 105.0, 0.0, 1.3)
-	var t := Time.get_ticks_msec() / 1000.0
-	for q in [[_fiu, _v_fiu], [_haver, 0.0]]:
-		var rez := 1.0 if fposmod(t * (7.0 + q[1] * 0.05), 1.0) < 0.5 and q[1] < 60.0 else 0.0
-		var zokken := 2.0 if q[1] > 0.0 and absf(q[0].position.x - KATYU + 60.0) < 12.0 and q[0] == _fiu else 0.0
-		q[0].get_child(0).position.y = -36.0 + rez
-		q[0].get_child(1).position.y = -45.0 + zokken
+	for n: Node2D in [_fiu, _haver]:
+		var ment: float = n.position.x - n.get_meta("px", n.position.x)
+		var v := absf(ment) / maxf(dt, 0.001)
+		n.set_meta("px", n.position.x)
+		var fazis: float = fposmod(n.get_meta("fazis", 0.0) + dt * (7.0 + minf(v, 160.0) * 0.05), 1.0)      # folyamatosan lép, sebességváltáskor sem ugrik
+		n.set_meta("fazis", fazis)
+		var rez := 1.0 if fazis < 0.5 and v < 60.0 else 0.0
+		var zokken := 2.0 if ment > 0.0 and (absf(n.position.x + 19.0 - KATYU) < 9.0 or absf(n.position.x - 21.0 - KATYU) < 9.0) else 0.0      # előbb az első, aztán a hátsó kerék
+		n.get_child(0).position.y = -36.0 + rez
+		n.get_child(1).position.y = -45.0 + zokken
 	if szol and randf() < dt * 9.0:
 		_fust.append({"p": _fiu.position + Vector2(-28, -6), "t": 0.0})
 	modulate = Color.WHITE.lerp(Color(0.7, 0.74, 0.84), _ures * 0.75)

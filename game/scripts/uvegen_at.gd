@@ -57,13 +57,18 @@ func _futas() -> void:
 	await _var(0.8)
 	vege.emit()
 
+# egy szelet szemből, kétfelé dőlve és élével: sötét héj, világos hús, középen a magok csillaga
+const SZELET := [["..hhhh..", ".hvvvvh.", "hvvmvvvh", "hvmkkmvh", "hvvkkvvh", "hvmvvmvh", ".hvvvvh.", "..hhhh.."],
+	[".....hh.", "..hhvvvh", ".hvvmvvh", "hvmkkvhh", "hvvmvhs.", "hhvhhs..", ".hhs...."], [".hh.....", "hvvvhh..", "hvvmvvh.", "hhvkkmvh", ".shvmvvh", "..shhvhh", "....shh."],
+	["hvvvvvvh", "ssssssss"]]
+const SZINE := {"h": Color("3f7d3c"), "s": Color("2c5a34"), "v": Color("b9d58a"), "k": Color("dce8b4"), "m": Color("8fae5e")}
 # az uborkaszeletek: apró, lapos korongok, mind a tányérról indul, más-más ütemben forog
 func _szeletek() -> void:
 	var r := RandomNumberGenerator.new()
 	r.seed = 1988
 	var db: Array = []
-	for i in 13:
-		db.append({"x": r.randf_range(-6, 6), "t": i * 0.16 + r.randf() * 0.1, "v": r.randf_range(9, 17), "s": r.randf_range(-9, 9), "f": r.randf() * TAU, "p": r.randf_range(0.7, 1.5)})
+	for i in 7:
+		db.append({"x": r.randf_range(-6, 6), "t": i * 0.3 + r.randf() * 0.1, "v": r.randf_range(9, 17), "s": r.randf_range(-9, 9), "f": r.randf() * TAU, "p": r.randf_range(0.7, 1.5)})
 	var n := Node2D.new()
 	var t0 := _ido
 	n.draw.connect(func():
@@ -74,19 +79,10 @@ func _szeletek() -> void:
 			var e := minf(t / 1.5, 1.0)
 			var p := Vector2(237.0 + d.x + d.s * t * 0.6 + sin(t * 0.9 + d.f) * 3.0, 181.0 - d.v * t * (0.4 + 0.6 * e)).round()
 			var m := absf(cos(t * d.p + d.f))      # lapjával vagy élével látszik
-			var h := 2 if m < 0.33 else (4 if m < 0.7 else 6)
-			var k := Color("3f7d3c")
-			var b := Color("b9d58a")
-			if h == 2:
-				n.draw_rect(Rect2(p - Vector2(3, 1), Vector2(6, 1)), b)
-				n.draw_rect(Rect2(p - Vector2(3, 0), Vector2(6, 1)), k)
-				continue
-			var f := h / 2
-			n.draw_rect(Rect2(p + Vector2(-2, -f), Vector2(4, h)), k)
-			n.draw_rect(Rect2(p + Vector2(-3, -f + 1), Vector2(6, h - 2)), k)
-			n.draw_rect(Rect2(p + Vector2(-2, -f + 1), Vector2(4, h - 2)), b)
-			if h == 6:
-				n.draw_rect(Rect2(p + Vector2(-1, -1), Vector2(1, 1)), Color("e6edc0"))
-				n.draw_rect(Rect2(p + Vector2(0, 1), Vector2(1, 1)), Color("e6edc0")))
+			var a: Array = SZELET[0 if m > 0.8 else (3 if m < 0.25 else (1 if sin(t * d.p + d.f) > 0.0 else 2))]
+			for y in a.size():
+				for x in a[y].length():
+					if a[y][x] != ".":
+						n.draw_rect(Rect2(p + Vector2(x - 4, y - a.size() / 2), Vector2.ONE), SZINE[a[y][x]]))
 	kantin.add_child(n)
 	_szel_n = n

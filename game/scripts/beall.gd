@@ -158,13 +158,15 @@ var _allo_n := 0
 func allokep() -> bool:
 	return is_instance_valid(_allo)
 
-func kimerevit() -> void:
-	if allokep() or DisplayServer.get_name() == "headless":
+# ujra: a régi állókép helyére új készül. Csak akkor, ha valami épp eltakarja a régit (hajido.gd), különben önmagát fényképezné le.
+func kimerevit(ujra := false) -> void:
+	if (allokep() and not ujra) or DisplayServer.get_name() == "headless":
 		return
 	await RenderingServer.frame_post_draw
 	var im := get_tree().root.get_texture().get_image()
-	if im == null or im.is_empty() or allokep():
+	if im == null or im.is_empty() or (allokep() and not ujra):
 		return
+	_elenged()
 	_allo = CanvasLayer.new()
 	_allo.layer = 25
 	var k := TextureRect.new()

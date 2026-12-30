@@ -2,6 +2,15 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – Külső kritika négy felvételről: visszavillanó könyv, kátyú, uborka, lapozás
+
+- **Szándék:** a GPT-kritika hibáit javítani, a jól működő részekhez nem nyúlni (kantin → autó átmenet, két alkalmazás, a tapéta gazdagsága, a könyv firkái).
+- **Visszavillanó könyv:** a haj alatt a korábbi hely állóképe maradt fönn. Most a hajból készül az új állókép (`kimerevit(true)`). Mérve képkockánként, előre, visszafelé és átugorva: régen 9 kocka villant vissza, most egy sem.
+- **Robogós fiú:** a tapéta akkor kezd csukódni, amikor a fiú 40 képponttal elhagyta Bluemet; ez minden útvonalon megtörténik. A zökkenés az első, majd a hátsó keréknél van. A motor rezgése folyamatosan lép.
+- **Lapozás:** a forduló lapon rajta van a saját nyomata.
+- **Uborka:** hét szelet tizenhárom helyett, kerek, magházzal, háromféle dőléssel.
+- **Kívülálló:** a kritika néma részletekből és a kódból készült, nem a teljes demóból. Hogy rájönnek-e a könyv nagyítására, nem tudjuk.
+
 ## 2026-12-30 – Berlini, vonatos és hazatérős szövegek; kerek fejtetők
 
 - **Szándék (Virág):** új szövegek a berlini jeleneteknek, a vonatos néniknek és anyu üzeneteinek; a családi fotókon senki ne legyen csúcsfejű.

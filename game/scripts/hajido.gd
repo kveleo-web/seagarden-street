@@ -61,7 +61,7 @@ func _fut(tol: int, ig: int) -> void:
 	await _megy("u", 0.0, 1.0, 0.75 + 0.022 * absf(ig - tol))
 	await _megy("be", 1.0, 1.0, 0.15)
 	_tovabb = false
-	await Beall.kimerevit()      # innen vágás a következő helyre
+	await Beall.kimerevit(true)      # innen vágás a következő helyre; az előző hely állóképe se villanjon vissza a haj után
 
 func _megy(mi: String, a: float, b: float, ido: float) -> void:
 	var t := 0.0

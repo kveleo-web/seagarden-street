@@ -356,6 +356,8 @@ func _lap(r: Rajz) -> void:
 		var x := i * ir
 		var emel := sin(u * PI) * 30.0 * sin(float(i) / maxf(1.0, w) * PI * 0.6)
 		var h := _lapon(x, -216)
-		r.p(g + x, h.y - emel, 1, 430, Color("d2c096").lerp(Color("efe2be"), clampf(float(i) / 376.0 + 0.25, 0.0, 1.0)))
+		var hon := roundf(float(i) / w * 375.0) * ir      # a lap saját nyomata, összenyomva: előbb a régi jobb oldal, a túlfelén az új bal
+		var feny := clampf(float(i) / 376.0 + 0.25, 0.0, 1.0)
+		r.draw_texture_rect_region(_kep[bal_ if ir > 0.0 else jobb_], Rect2(g + x, h.y - emel, 1, 430), Rect2(g + hon, _lapon(hon, -216).y, 1, 430), Color(0.88, 0.86, 0.83).lerp(Color.WHITE, feny))
 	if w > 0:
 		r.p(g + w * ir, _lapon(w * ir, -216).y - sin(u * PI) * 28.5, 1, 430, Color("bca677"))
