@@ -2,6 +2,14 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – A tér régi aszfaltja
+
+- **Szándék:** Virág: kiskorában a tér repedezett, toldozott aszfalt volt, a térkő később jött.
+- **Megvalósítva (`tools/setalo.py`):** a templomtól az átjáró végéig aszfalt van: foltok, repedések, két gödör, egy betemetett árok. A kő az átjáró túlsó küszöbénél kezdődik. A kislány a pillérnél lesz kamasz, és már így lép ki a kőre; vágás nem kell. A küszöb melletti sárga szilánk is eltűnt.
+- **Fölírva későbbre:** `docs/fejezetek/13-otletek-prod.md` (anyu szemszöge, utóhang, a szülők).
+- **Ellenőrizve a futó játékban:** négy ponton megnézve, esti fényben.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – Sétálóutca és kutyaséta: ki hol megy, ki merre néz
 
 - **Szándék:** a GPT mozgásnaplójának két megfigyelése (Virág: „Mehet az utca és a kutya”). Új rajz és hang nincs.

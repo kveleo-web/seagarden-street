@@ -90,8 +90,44 @@ L2 = Lap(760, 270); L2.im.paste(T.im, (0, 9)); L2.im.save('art/setalo/templom.pn
 for j in range(F, 270):
     s = (j - F) / 72; so = [0, 5, 11, 19, 29, 41, 56, 74]; n = max(v for v in range(8) if so[v] <= j - F); ho = so[n] == j - F
     for i in range(W):
-        lep = 26 + n * 7; fug = (i + n * 17 + round((i - W / 2) * 0)) % lep == 0; c = 'a89478' if ho or fug else ('d8c4a0' if (i // lep + n * 3) % 5 else 'cdb693') if i < 1010 else ('c8b8a4' if (i // lep + n * 3) % 4 else 'bcaa98'); t(i, j, 1, 1, c)
+        lep = 26 + n * 7; fug = (i + n * 17 + round((i - W / 2) * 0)) % lep == 0; c = 'a89478' if ho or fug else ('d8c4a0' if (i // lep + n * 3) % 5 else 'cdb693') if i < 1008 - (j - F) // 6 else ('c8b8a4' if (i // lep + n * 3) % 4 else 'bcaa98'); t(i, j, 1, 1, c)
 for x in range(1040, W, 9): [t(x + (j * 4 % 9), 224 + j, 7, 1, '9c6a5a' if (x // 9 + j) % 3 else '8a5a4e') for j in range(5)]      # téglaszínű sáv végig
+# A tér kislánykorában még repedezett, toldozott-foldozott aszfalt volt, a kő később jött (Virág, 2026-12-30): az átjáró küszöbéig ez van.
+ra = random.Random(19); HATAR = lambda j: 1006 - (j - F) // 6
+def at(x, y, w, c): x = round(x); w = min(round(w), HATAR(y) - x); w > 0 and F <= y < 270 and t(x, y, w, 1, c)      # a küszöbön nem lóg át
+for j in range(F, 270): at(0, j, 1010, 'a69c94')
+def kopott(x, y, w, h, c):      # nagy, lapos, szabálytalan szélű folt
+    b = v = 0
+    for j in range(h):
+        u = abs(j - h / 2) / (h / 2 + .1); b += ra.choice((-2, 0, 0, 2)); v += ra.choice((-3, 0, 0, 3)); at(x + u * u * w * .3 + b, y + j, w * (1 - u * u * .6) + v, c)
+for x, y, w, h in ((30, 236, 190, 11), (300, 212, 150, 6), (410, 249, 230, 13), (700, 228, 170, 9), (840, 252, 150, 11), (150, 214, 90, 5)): kopott(x, y, w, h, 'b2a89e')
+def toldas(bal, jobb, y, c, sz, fel=0):      # fölvágott és újraöntött darab: soronként megadott két széle van, kátrány csak a fölső és a bal szélén
+    n = len(bal)
+    for j in range(n):
+        x, v = bal[j] - j // 3, jobb[j] - j // 3; at(x, y + j, v - x, c); at(x, y + j, 1 + (j % 5 == 2), sz)
+        if j == 0: at(x, y, v - x, sz)
+        elif jobb[j] > jobb[j - 1] + 1: at(jobb[j - 1] - j // 3, y + j, jobb[j] - jobb[j - 1], sz)
+    for b, v in ((.12, .3), (.55, .2)): at(bal[-1] - n // 3 + (jobb[-1] - bal[-1]) * b, y + n, (jobb[-1] - bal[-1]) * v, 'b8aea4')      # a széle itt-ott kipereg
+def szel(*q): return [v for v, n in q for _ in range(n)]      # (hol a széle, hány soron át)
+SO, KO_, VI = ('847c7a', '6a6464'), ('8e8682', '746c6a'), ('988f89', '7e7672')
+toldas(szel((92, 4), (90, 5), (93, 3)), szel((131, 3), (160, 7), (157, 2)), 221, *KO_)
+toldas(szel((352, 9), (349, 6)), szel((402, 5), (399, 4), (421, 6)), 240, *SO)
+toldas(szel((566, 3), (569, 3)), szel((607, 2), (611, 4)), 208, *VI)
+toldas(szel((622, 6), (604, 8)), szel((671, 9), (668, 5)), 229, *KO_)
+toldas(szel((655, 8), (652, 6)), szel((700, 4), (703, 6), (698, 4)), 239, *SO)
+toldas(szel((902, 5), (905, 9)), szel((949, 4), (968, 7), (964, 3)), 240, *VI)
+for j in range(F + 1, 270):      # hosszában fölbontott, majd betemetett árok: keresztben megy át a téren
+    x = 812 - (j - F) * 1.15; w = 15 + (j - F) / 5 + (1, 1, 0, 0, 0, 2, 2, 1, 0, 0, 1)[j % 11]; at(x, j, w, KO_[0]); at(x, j, 1, KO_[1]); at(x + w - 1, j, 1, VI[1] if j % 7 < 4 else VI[0])
+def reped(x, y, n, ir, le=.45, ag=1):      # vándorló repedés; ha elágazik, az ág széttart
+    for k in range(n):
+        lep_ = ra.randrange(3, 10); at(x if ir > 0 else x - lep_, y, lep_, '746c6a'); k % 4 == 1 and at(x if ir > 0 else x - lep_, y + 1, lep_ - 2, 'bab0a4')
+        x += ir * lep_; y += (1 if le > 0 else -1) if ra.random() < abs(le) else 0
+        if not F + 3 < y < 268: return
+        if ag and k == n // 3: reped(x, y + (1 if le < 0 else -1), n // 2, ir, -le * 1.6, 0)
+for q in ((8, 206, 15, 1, .5), (212, 236, 13, 1, -.5), (338, 212, 12, -1, .5), (462, 213, 15, 1, .6), (560, 247, 11, -1, .3), (880, 222, 12, 1, -.4), (985, 226, 9, -1, .6), (250, 258, 14, -1, -.3)): reped(*q)
+for x, y, w in ((500, 232, 13), (868, 254, 17)):      # kipergett gödrök
+    for j, (b, v) in enumerate(((3, w - 5), (1, w - 1), (0, w), (2, w - 3))): at(x + b, y + j, v, '746c6a' if j < 2 else '8a827e')
+    at(x + 4, y + 4, w - 6, 'bcb2a6')
 t(0, F, W, 1, '8a7868')
 [t(1006 - (j - F) // 6, j, 8, 1, 'b0a090' if (j - F) % 14 else '8a7868') for j in range(F, 270)]; [t(1005 - (j - F) // 6, j, 1, 1, '8a7868') or t(1014 - (j - F) // 6, j, 1, 1, '8a7868') for j in range(F, 270)]      # kőküszöb: innen más a burkolat
 # --- házak ---

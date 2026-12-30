@@ -103,6 +103,7 @@
 - `game/tools/flida_feny.py`: a világos FLIDA (`flida_fenyes`, `flida_pult`, `flida_vitrin_fenyes`). `game/tools/kantin_ruha.py`: a spórolósok kimosott pulcsija; egyszer futott, ne futtasd újra.
 - `game/tools/bolt_hang.py`: a BOMIDO listája, a zenedoboz (`stille.ogg`), a krém csillanása és a tinderes beszélgetés. `game/tools/dal.py`: kitalált dal ElevenLabsszel, kreditbe kerül.
 - `docs/fejezetek/08-otletek-nemetorszag.md`: későbbi terv, német rokonlátogatás és berlini kiküldetés.
+- `docs/fejezetek/13-otletek-prod.md`: a játék utánra: anyu szemszöge, utóhang, a szülők. Addig nem épül belőle semmi.
 - `game/scripts/lepcsohaz.gd`: a pesti ház udvara, a lakás előtt (`jatek.gd`, `_este`). Kép: `art/lepcsohaz/` (Pixelwright). A `lepcso_fal_*` hang ugyanaz az ajtón át, a lakásból.
 - `game/tools/krampusz.py`: Krampusz négy képe. `game/tools/baba_hang.py`: a babák zenedoboza (`hang/babak.wav`), saját dallam.
 - `game/scripts/krampirajz.gd`: anyu kérésére Krampusz lerajzolása (hazateres.gd utolsó látogatása). `game/tools/haz_rajzok.py`: a keretezett rajzok a falon. Próba: `#hazateres`.
