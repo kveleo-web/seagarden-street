@@ -100,3 +100,8 @@ Virág, 2026-12-29: a gyerekes, unalmas feladatmegoldás és a meglepetés nélk
 - A környezet számít, és Bluemnek joga van hozzá, hogy bántsa. Ez nem irigység és nem finnyásság: van szeme hozzá és van elképzelése, mi lehetne.
 - **Így ne:** olyan jelenet, amelyik azt tanítja, hogy hozzáállás kérdése az egész, vagy hogy a romosban kell meglátni a szépet. Gyerekként lehet gyönyörű az utca, mert akkor az volt neki; ez nem ítélet a mostaniról.
 - Ha valaki a játékban azt mondja neki, hogy nézze a jó oldalát, az ugyanolyan mosolyogva maró mondat, mint a többi.
+
+**Akik ezt elképzelték (Virág, 2026-12-30):** „lennének szép építészeti megoldások, amik azt sugallják, hogy sokan egykoron ide virágzó kultúrát és boldogan korzózó embereket képzeltek el”.
+
+- A város maga is készült valamivé válni. Ugyanaz a kérdés, mint Bluemnél, csak kőből; a játék ezt nem mondja ki.
+- **Ötlet, nincs megépítve:** táncpróba előtt a terasz üres. Próba után, egyetlen séta erejéig, ott korzóznak az emberek, ahogy az építész elképzelte: ég a lámpa, nyílik a rózsa, valaki a díszkapun jön ki. Nem múlt és nem álom, hanem a terv. Mire Bluem a lépcső aljára ér, megint üres.
