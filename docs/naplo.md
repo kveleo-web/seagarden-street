@@ -2,6 +2,14 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30 – Családi fotók: új fejek a poszterfiú rácsán
+
+- **Szándék (Virág):** „ezek még mindig durva fejek a poszterfiúhoz képest”.
+- **Megvalósítva:** a sablonfej helyett négy külön, sorról sorra megadott fej (`ember`, `arcuj`), a poszterfiú méreteivel: az arc az arccsonttól az állig szűkül, a szem öt képpont fehérje nélkül, az orr ék alakú árnyék, az árnyék egy darabban fut a nyakba. A fejek egymás felé fordulnak, a gallér a nyak elé fekszik. A festmény dombja nem lóg a keretre. Az üveg tükörképe ugyanebből az alakból van.
+- **Tanulság:** kis fejet nem nagyítunk tört számmal, mert a vonásai szétesnek.
+- **Futó játékban ellenőrizve:** az első és a harmadik fotó, mindkét végállapotban.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30 – Külső kritika négy felvételről: visszavillanó könyv, kátyú, uborka, lapozás
 
 - **Szándék:** a GPT-kritika hibáit javítani, a jól működő részekhez nem nyúlni (kantin → autó átmenet, két alkalmazás, a tapéta gazdagsága, a könyv firkái).
