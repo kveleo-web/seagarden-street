@@ -564,6 +564,8 @@ func _haz_kep() -> void:
 		var x := fposmod(f[0] + _ido * 160.0 * f[2], 360.0) - 50.0
 		for q in [[8, 0, 22, 3], [0, 3, 44, 4], [14, -2, 10, 2], [5, 7, 26, 2], [38, 5, 12, 3]]:
 			_vag(k, x + q[0], f[1] + q[1], q[2], q[3], fv)
+	if _lep >= 3:
+		_egen(k, eg)
 	# távoli háztetők
 	var tav := eg.lerp(Color("4a4660"), 0.42)
 	for q in [[40, 40, 74], [96, 30, 92], [160, 60, 64], [190, 20, 88], [246, 40, 80], [150, 5, 100]]:
@@ -582,10 +584,18 @@ func _haz_kep() -> void:
 		var l := int(x) % 2
 		for q in [[0, -3, 5, 2], [5, -5, 2, 3], [5, -6, 1, 1], [-2, -5, 1, 3], [-1, -3, 1, 1], [l, -1, 1, 1], [4 - l, -1, 1, 1]]:
 			_p(x + q[0], o.y - 97 + q[1], q[2], q[3], Color("16121e"))
-	# a szám: amíg van miért számolni
-	var perc := int(1020.0 - (_ora if _kovet else NAP0 + _ido * NAPH))
-	if perc > 0 and _lep != 2:
-		Iras.rajzol(self, str(perc), k.position + Vector2(8, 7), Color("2c2a3a") if _ido < 0.58 else Color("ffeed0"), 2)
+
+# Hány perc van ötig: nagy számjegyek az égen, a háztetők mögött. Mindig a valódi időt mutatja, akárhová húzza az ember az estét,
+# és ahogy telik a délelőtt, lassan ereszkedik a tetők felé.
+var _szamok: Texture2D = load("res://art/fejezet1/ketapp_szamok.png")
+func _egen(k: Rect2, eg: Color) -> void:
+	var s := str(maxi(0, 1020 - int(_ora)))
+	var c := eg.lerp(Color("fff2dc"), 0.62) if eg.get_luminance() < 0.42 else eg.lerp(Color("fffaf0"), 0.8)
+	var x := k.position.x + 208.0 - roundf(s.length() * 12.5)
+	var y := k.position.y + 11.0 + roundf(clampf((_ora - 527.0) / 248.0, 0.0, 1.0) * 14.0)
+	for i in s.length():
+		draw_texture_rect_region(_szamok, Rect2(x + i * 25, y, 26, 40), Rect2(int(s[i]) * 26, 0, 26, 40), c)
+	Iras.rajzol(self, Beall.t("as_otig"), Vector2(x + s.length() * 25 + 5, y + 30), c)
 
 func _haz(o: Vector2, h: Array, este: float) -> void:
 	var ej := Color("241e34")

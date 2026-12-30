@@ -139,3 +139,4 @@
 - A könyvben az `x` végű kulcsok (`kv_…x`) a bekezdések második olvasatai (`konyv.gd`, `_latta`).
 - `scripts/hangproba.gd`, `scripts/autosjatek.gd`, `tools/autos.py`, `tools/lakas_zene.py`: a lakás hangpróbája, Terrence autós játéka és a lakás két száma (2026-12-30).
 - `tools/ovi_diszek.py`: az ovi plafonjáról lógó papírdíszek (`art/fejezet1/ovi_diszek.png`).
+- `tools/ketapp_szamok.py`: a nagy számjegyek Bluem számlálójához (`art/fejezet1/ketapp_szamok.png`).

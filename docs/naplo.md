@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30: a percek az égen
+- **Szándék (Virág):** Bluem appjában is látszódjon, hány perc van hátra, de legyen „sophisticated”. Eddig a szám eltűnt, amint az esti kép látszott.
+- **Megvalósítva (`ketapp.gd`, `_egen`; `tools/ketapp_szamok.py`):** nagy, talpas számjegyek az égen, a háztetők mögött, az ég színéből világosítva. Mindig a valódi időt mutatja, akárhová húzzuk az estét, és ahogy telik a délelőtt, lassan ereszkedik a tetők felé.
+- **Futó játékban ellenőrizve:** hat napszakban, magyarul és angolul.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30: a két app elsőre ugyanaz
 - **Szándék (Virág):** a két számláló nem ugyanazt csinálta; látszódjon, hogy Bluem AI-jal, vibe codinggal készíti a magáét, és a segéd elsőre pontosan Norbi sablonját dobja.
 - **Megvalósítva (`ketapp.gd`, `_sablon`, `_seged`, `_kod`):** az első kérésre ugyanaz az app jelenik meg Norbié mellett: keret, fülek, gomb, „4.2”. Egy szó különbözik: „Készítette: [név]”. Ugyanaz a kód rajzolja mindkettőt, ezért nem is térhet el. Senki nem mondja ki. Utána Bluem öt kérésben jut el a saját esti utcájáig; közben a házak először a kártya mögé kerülnek. A segéd külön sávban válaszol, és amíg dolgozik, fut a kód.

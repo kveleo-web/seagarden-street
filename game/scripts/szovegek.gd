@@ -900,6 +900,7 @@ const T := {
 	"as_abt0": ["Ötig", "Five"],
 	"as_abt1": ["Ebédig", "Lunch"],
 	"as_abt2": ["Ovizárásig", "Pickup"],
+	"as_otig": ["perc ötig", "min to five"],
 	"as_nevtelen": ["névtelen", "untitled"],
 	"as_seg0": ["számláló ötig. magától számoljon.", "countdown to five. it should count by itself."],
 	"as_segv0": ["Szia! Miben segíthetek ma?", "Hi! What can I help you with today?"],
