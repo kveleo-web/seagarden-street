@@ -46,6 +46,7 @@ Mindegyik máshogy reagál az AI-ra. Cselekvésben látszik, nem kiírva.
 ## Család
 
 - **Papa** (Karcsi, Käthénél Karl) és nagyi: anyu szülei.
+- **Anyu mint tolmács:** amikor a kastélypark szállója még üzemelt, testvérvárosi küldöttségek jöttek oda, és anyu német–magyar tolmács volt az önkormányzatnál (Virág, 2026-12-30, megélt). Innen is tudni, hogy jól tud németül. A kastélypark szállójának képe: `docs/kepi-irany.md`. A testvérváros neve kitalált; hogy Bluem ott volt-e vele, nem tudjuk.
 - **Papa (Karcsi) és a foci:** a háború után költözött a kisvárosba, ott egy helyi csapatnál edzősködött, talán játszott is (Virág, 2026-12-30). Lásd `docs/fejezetek/09-kathe-greta.md`.
 - **A festő nagypapa:** apu apukája. Az ő el nem ért sikerét aggatták rá Bluem rajztudására (Virág, 2026-12-28).
 - Virág: a család elég rasszista volt, aztán szépen lassan leszoktak róla.
