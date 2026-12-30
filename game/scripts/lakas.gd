@@ -234,6 +234,8 @@ func _gang() -> void:
 	_megerkezett = true
 	bluem.flip_h = true
 	_teri.frame = 1
+	await mond(bluem, "mi_1", {"auto": 0.4})      # így köszönnek
+	await mond(_teri, "mi_2", {"auto": 0.5})
 	await mond(_teri, "lk_t0", {"auto": 1.0})
 	_teri.frame = 0
 	_szintre(0)
@@ -275,6 +277,15 @@ func _gang_rajz(r: Rajz) -> void:
 	r.p(190, 136, 3, 44, Color("8c8084"))
 	if jatekos != null and not _foglalt:      # az ajtó a dolga: a nyíl az első pillanattól ott van
 		Jelzo.nyil(r, Vector2(311, 140), r.t)
+
+# Fentről, a korlátról lenyávog (Virág, 2026-12-30: „macskahangon is szoktunk kommunikálni”). Terrence válaszol; harmadszorra már emberül.
+var _nyavok := 0
+func _nyavog() -> void:
+	_nyavok += 1
+	await mond(bluem, "mi_6" if _nyavok % 3 else "mi_8", {"auto": 0.4})
+	if _teri.visible or _jar:
+		await var_(0.3 if _nyavok % 3 else 1.1)
+		await mond(_jar if _jar else _teri, "mi_7" if _nyavok % 3 else "mi_9", {"auto": 0.9})
 
 # --- a halandzsanémet (Virág, 2026-12-30: „hülyéskedve beszéljenek”) ---
 # Amihez Bluem hozzányúl, arra Terrence rákezd, és Bluem pléhpofával befejezi. Mindegyik egyszer; a saját rímeik, nem egy létező mém.
@@ -366,6 +377,9 @@ func _helyek() -> void:
 			targy(450, 466, _zuhanyoz, Rect2(446, 142, 24, 90), Vector2(456, 150))
 		1:
 			hely(82, 92, _maszik.bind(0), false, false, Vector2(88, 84))
+			if demo:
+				targy(44, 78, _nyavog, Rect2(44, 84, 34, 44), Vector2(62, 84))
+				helyek[-1]["mit"] = "nyavog"
 			diszlet(16, 40, _fuzer_, Rect2(10, 38, 78, 14), Vector2(28, 54))
 		2:
 			hely(290, 298, _maszik.bind(0), false, false, Vector2(292, 84))
@@ -1185,7 +1199,7 @@ func _tea() -> void:
 	allj(bluem)
 	if _teri.visible:
 		_teri.frame = 1
-		await mond(_teri, "lk_t3", {"auto": 0.8})
+		await mond(_teri, "mi_3", {"auto": 0.8})      # dorombol
 		_teri.frame = 0
 
 var _teanal := 0      # 0: nincs; 1: Bluem kezében; 2: a kanapé karfáján és a pulton a sajátja
@@ -1370,6 +1384,9 @@ func _sotetben() -> void:
 	await mond(null, "ej_1b" if Beall.ugyes else "ej_1", o)
 	await var_(0.5)
 	await mond(null, "ej_2", b)
+	await var_(0.5)
+	await mond(null, "mi_4", b)
+	await mond(null, "mi_5", o)
 	var n := create_tween()      # rázkódik a takaró
 	n.tween_property(self, "_nevet", 1.0, 0.3)
 	n.tween_interval(1.9)

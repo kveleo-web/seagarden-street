@@ -11,6 +11,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 - **Ovi, utcák:** kacsa vezet; a néni előbb kedves, aztán kibeszél (angolul is hallani); a sétálóutca kirakatai megmozdulnak, billentyűvel is.
 - **Gang (`tools/gang.py`):** a lakásba a folyosóról érkezünk. Névtábla fekete-fehér arcképekkel, „Player One: B / Player Two: T” (Virág ötlete; kicsi, rá lehet nagyítani), csengő, bekopogható ablak, Terrence visszainteget.
 - **Lakás:** vacsora az első dolog, utána az ágy; szekrény, hűtő, tea, zuhany, csomag halandzsanémet rímeket hoz. Bluem és Terrence hangja: `tools/csalad_hang.py` (lakas_*).
+- **Otthoni hülyéskedés:** a rímek németje szándékosan rossz („…hat Harmonika gespielen”), elváltoztatott hangon; nyávogással köszönnek, a teáért Terrence dorombol, a kisszoba emeletéről Bluem lenyávoghat, és a sötétben is ez az utolsó szavuk.
 - **A könyv:** hét új bekezdés (kacsa, D. kisasszony és S. úr, értekezlet, Günther, bontás…), és tizenkettő, amely második megnyitásra mást ír (`…x` kulcsok). Günther a következő jelenetben tényleg előkerül.
 - **Hol nem tudtam volna, mi a dolgom:** az oviban, az ovi előtt, a konyhában és a telefonfülkéknél sosem jelent meg a hívogató nyíl, mert csak ikonos helyre rajzolódott. Most hét másodperc után mindenhol látszik.
 - **Ellenőrizve:** 137 jelenet hibátlanul betölt, ikonok, képpontrács, magára hagyott játék hatféle szakaszon és a gangon (38 mp), próbajátékosok a lakásban és az utcán. A hangok géppel visszaírva; füllel nem hallgattam meg.

@@ -82,7 +82,14 @@ J |= {'lakas_ny': ('haz', [('T', 'lk_ny', '[calling out from inside] ')]), 'laka
 J |= {f'lakas_m{i}': ('haz', [('T', f'lm{i}_t1', OT)] + [('B', f'lm{i}_{x}h', OT) for x in ('a1', 'a2', 'b1', 'b2')] + [('T', f'lm{i}_t2', OT), ('B', f'lm{i}_v1'), ('B' if i == 1 else 'T', f'lm{i}_k1'), ('T' if i == 1 else 'B', f'lm{i}_k2')]) for i in range(3)}
 BS = [x for n in J if n.startswith('lakas_') for x in J[n][1] if x[0] == 'B']      # angolul Bluem külön, egy mélyebb hangon (az első túl magas volt); a párbeszédekből a sorai ezért kimaradnak
 J |= {f'lakasb{i}': ('haz', BS[i::2]) for i in (0, 1)}
-J |= {'ujra_be': ('haz', [('T', 'lk_ny', OT)]), 'ujra_gu': ('haz', [('T', 'kb2_t', '[playful] ')])}      # amit elsőre nem lehetett érteni
+J |= {'ujra_be': ('haz', [('T', 'lk_ny', OT)])}      # amit elsőre nem lehetett érteni
+# Otthon direkt rosszul beszélnek németül, elváltoztatott hangon, és nyávognak egymásnak (Virág, 2026-12-30). TORZ: a vágáskor ennyivel csúszik a hang, a formánssal együtt
+KOM = {'T': ['[silly high squeaky voice] ', '[goofy pompous deep voice] ', '[silly nasal voice] ', '[whispering dramatically] ', '[silly high squeaky voice] ', '[goofy pompous deep voice] '],
+ 'B': ['[silly deep growly voice] ', '[silly squeaky voice, trying not to laugh] ', '[fake crying, silly] ', '[goofy deep voice] ', '[silly growly voice] ', '[silly squeaky voice, trying not to laugh] ']}
+J |= {'torz_rim': ('haz', [(w, f'kb{i}_{w.lower()}', KOM[w][i - 1]) for i in range(1, 7) for w in 'TB']),
+ 'torz_mi': ('haz', [('B', 'mi_1', '[imitating a cat, questioning meow] '), ('T', 'mi_2', '[imitating a grumpy cat, short meow] '), ('T', 'mi_3', '[purring like a cat] '), ('B', 'mi_4', '[tiny quiet cat meow] '), ('T', 'mi_5', '[tiny quiet cat meow] '),
+  ('B', 'mi_6', '[imitating a cat, long demanding meow] '), ('T', 'mi_7', '[imitating an offended cat, long yowl] '), ('B', 'mi_8', '[tiny hopeful cat meow] '), ('T', 'mi_9', '[deadpan] ')])}
+TORZ = {'kb1_t': 1.22, 'kb1_b': .8, 'kb2_t': .84, 'kb2_b': 1.2, 'kb3_t': 1.12, 'kb3_b': .86, 'kb5_t': 1.25, 'kb5_b': .8, 'kb6_t': .82, 'kb6_b': 1.22, 'mi_1': 1.12, 'mi_4': 1.2, 'mi_5': 1.25, 'mi_8': 1.2}
 TEREM = {'utca': ([], 11000), 'telefon': ([], 3300), 'terasz': ([(5, .12), (8, .08)], 10500), 'lent': ([(12, .2), (23, .12)], 2600), 'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
 os.makedirs(F, exist_ok=True)
 munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) not in (('baba_en', 'hu'), ('lakasb0', 'hu'), ('lakasb1', 'hu')) and not (n.startswith(('lekt_', 'apu_v4', 'motoros3')) and ny == 'en')]
@@ -135,7 +142,7 @@ def vag(q):
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; ref.setdefault(s[0], []).append(x[int(min(q[1] for q in sz if q[0] == i) * R):int(max(q[2] for q in sz if q[0] == i) * R)])
     ref = {k: np.sqrt(np.mean(np.concatenate(v)[abs(np.concatenate(v)) > .02] ** 2)) for k, v in ref.items()}
     for i, s in enumerate(sor):
-        if (s[0] == 'a' and not n.startswith('apu_')) or (s[0] == 'B' and ny == 'en' and n.startswith('lakas_')): continue
+        if (s[0] == 'a' and not n.startswith('apu_')) or (s[0] == 'B' and ny == 'en' and n.startswith('lakas_')) or (n == 'lakas_rim' and i < 12): continue
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; a, b = min(q[1] for q in sz if q[0] == i), max(q[2] for q in sz if q[0] == i)
         el = max([q[2] for q in sz if q[0] < i], default=0); ko = min([q[1] for q in sz if q[0] > i], default=len(x) / R)
         x = x[int(max((el + a) / 2, a - .12) * R):int(min((ko + b) / 2, b + .3) * R)].copy()
@@ -148,6 +155,7 @@ def vag(q):
         if terem == 'telefon': y = sosfilt(butter(4, [320, 3300], 'band', fs=R, output='sos'), y) * 1.25      # a kagylóból szól
         z = np.flatnonzero(np.sqrt(np.convolve(y ** 2, np.ones(640) / 640, 'same')) > .009); y = y[max(0, z[0] - 900):z[-1] + 3000]
         y[:300] *= np.linspace(0, 1, 300); y[-1800:] *= np.linspace(1, 0, 1800); y *= min(1, .85 / abs(y).max())
+        if n.startswith('torz_') and s[1] in TORZ: y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 's16le', '-ar', str(R), '-ac', '1', '-i', '-', '-af', f'rubberband=pitch={TORZ[s[1]]}', '-f', 's16le', '-'], input=(y * 32767).astype('<i2').tobytes(), capture_output=True, check=True).stdout, '<i2') / 32768
         nev = s[1]; e0.append(round(len(y) / R, 1))
         with wave.open(f'hang/sz_{nev}{"_en" if ny == "en" else ""}.wav', 'w') as w: w.setparams((1, 2, R, len(y), 'NONE', '')); w.writeframes((y * 32767).astype('<i2').tobytes())
     return n, ny, e0
