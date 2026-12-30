@@ -2,6 +2,12 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-30: nagyi hangja
+- **Szándék (Virág):** talált nagyihoz egy hangot; eddig „Fake Nagyi”, Virág saját helyettesítő hangja szólt.
+- **Megvalósítva:** nagyi mind a tizenöt magyar mondata az új hangon szól, a házban és a halasbódé asztalánál is (`csalad_hang.py`, `magn_*`). Az angol nagyi maradt.
+- **Futó játékban ellenőrizve:** a hangok betöltődnek, a gépi leirat érti őket; füllel nem ítélhető meg.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30: Bluem új magyar hangja
 - **Szándék (Virág):** „az új hang legyen Bluem”.
 - **Megvalósítva:** minden magyar mondata, a rímek és a nyávogás is az új hangon szól, emelés nélkül, kb. 193 Hz (az angol 195). A csoportok: `magb*`, `torz_magb` (`csalad_hang.py`).

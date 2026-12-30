@@ -103,13 +103,17 @@ os.makedirs(F, exist_ok=True)
 # Terrence angolul (Virág, 2026-12-30: az első „túl mély, túl színészes”): új hang, játékmód nélkül, minden angol sora külön; a nyávogása marad
 HANG['en']['T'] = 'QCOsaFukRxK1IUh7WVlM'; CICA = ('mi_2', 'mi_3', 'mi_5', 'mi_7')
 TS = [('T', x[1], '[calling out] ' if x[1] == 'lk_ny' else '[quietly] ' if x[1] in ('tn_4', 'ej_1', 'ej_1b') else '') for n in J if n.startswith(('lakas_', 'este_', 'torz_mi')) for x in J[n][1] if x[0] == 'T' and x[1] not in CICA and not re.match(r'kb\d', x[1])]
+# nagyi magyarul (Virág választása, 2026-12-30; előtte „Fake Nagyi”, Virág saját hangja): minden magyar sora külön, a halasbódé asztala is
+HANG['hu']['n'] = 'SAOUP5N5SWWofScPAMW1'
+NM = list({x[1]: x for n in J if n != 'baba_en' for x in J[n][1] if x[0] == 'n'}.values())
+J |= {'magn_haz': ('haz', NM), 'magn_asztal': ('utca', [('n', k) for k in ('i_n1', 'i_n2', 'i_n3', 'i_s2', 'i_h4')])}
 # Bluem magyarul (Virág, 2026-12-30: „az új hang legyen Bluem”): minden magyar sora külön, a vacsora a próbafelvételből; emelés nélkül kb. 193 Hz, mint az angol
 HANG['hu']['B'] = '86V9x9hrQds83qf7zaGn'; MAG['B'] = 1
 BE = [x for n in ('este_baba', 'este_hivas', 'este_kek', 'este_doboz') for x in J[n][1] if x[0] == 'B']
 BM = [x for n in J if n.startswith('lakas_') for x in J[n][1] if x[0] == 'B' and not re.match(r'kb\d', x[1])]
 J |= {f'magb{i}': ('haz', BM[i::4]) for i in range(4)} | {'magb_este': ('haz', BE), 'magb_u': ('haz', [('B', k, '[calm, clearly spoken] ') for k in ('va_b2', 'tn_3', 'kt_d2', 'cs_b1')]), 'torz_magb': ('haz', [x for x in J['torz_rim'][1] + J['torz_mi'][1] if x[0] == 'B'])}
 J |= {f'angt{i}': ('haz', TS[i::4]) for i in range(4)} | {'torz_angt': ('haz', [x for x in J['torz_rim'][1] if x[0] == 'T'])}
-munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) not in (('baba_en', 'hu'), ('utca3', 'en'), ('torz_angt', 'hu'), *((f'angt{i}', 'hu') for i in range(4)), ('lakasb0', 'hu'), ('lakasb1', 'hu')) and not ('magb' in n and ny == 'en') and not (n.startswith(('lekt_', 'apu_v4', 'motoros3')) and ny == 'en')]
+munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) not in (('baba_en', 'hu'), ('utca3', 'en'), ('torz_angt', 'hu'), *((f'angt{i}', 'hu') for i in range(4)), ('lakasb0', 'hu'), ('lakasb1', 'hu')) and not (('magb' in n or 'magn' in n) and ny == 'en') and not (n.startswith(('lekt_', 'apu_v4', 'motoros3')) and ny == 'en')]
 def kiejt(x): return re.sub('|'.join(KIEJT), lambda m: KIEJT[m[0]], x)
 def felvesz(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'
@@ -159,13 +163,14 @@ def vag(q):
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; ref.setdefault(s[0], []).append(x[int(min(q[1] for q in sz if q[0] == i) * R):int(max(q[2] for q in sz if q[0] == i) * R)])
     ref = {k: np.sqrt(np.mean(np.concatenate(v)[abs(np.concatenate(v)) > .02] ** 2)) for k, v in ref.items()}
     for i, s in enumerate(sor):
-        if (s[0] == 'a' and not n.startswith('apu_')) or (s[0] == 'B' and ny == 'en' and n.startswith('lakas_')) or (n == 'lakas_rim' and i < 12) or (s[0] == 'B' and ny == 'hu' and 'magb' not in n) or (n.startswith('magb') and n != 'magb_u' and s[1] in ('va_b2', 'tn_3', 'kt_d2', 'cs_b1')) or (s[0] == 'T' and ny == 'en' and 'angt' not in n and s[1] not in CICA): continue
+        if (s[0] == 'a' and not n.startswith('apu_')) or (s[0] == 'B' and ny == 'en' and n.startswith('lakas_')) or (n == 'lakas_rim' and i < 12) or (s[0] == 'n' and ny == 'hu' and 'magn' not in n) or (s[0] == 'B' and ny == 'hu' and 'magb' not in n) or (n.startswith('magb') and n != 'magb_u' and s[1] in ('va_b2', 'tn_3', 'kt_d2', 'cs_b1')) or (s[0] == 'T' and ny == 'en' and 'angt' not in n and s[1] not in CICA): continue
         x = hang[MAG[s[0]] if ny == 'hu' else 1]; a, b = min(q[1] for q in sz if q[0] == i), max(q[2] for q in sz if q[0] == i)
         el = max([q[2] for q in sz if q[0] < i], default=0); ko = min([q[1] for q in sz if q[0] > i], default=len(x) / R)
         x = x[int(max((el + a) / 2, a - .12) * R):int(min((ko + b) / 2, b + .3) * R)].copy()
         x = sosfilt(butter(2, [80, 13500], 'band', fs=R, output='sos'), x); g = 1
         if zajos(ki): g = np.clip(ref[s[0]] / np.sqrt(np.mean(x[abs(x) > .01] ** 2)), 1, 5) ** .7      # az elmotyogott sorai is hallatszanak
         if 'angt' in n: g = {'tn_4': 3.0, 'ej_1b': 1.7}.get(s[1], 1)      # a két legsuttogottabb sora
+        if n.startswith('magn'): g = np.clip(ref['n'] / np.sqrt(np.mean(x[abs(x) > .01] ** 2)), .7, 6) ** .8      # a kiabálása mellett a csendes sorai is hallatszanak
         x = np.tanh(x * g / ref[s[0]] * .17)
         ir, hz = TEREM[terem]; y = np.concatenate([x, np.zeros(1200)])
         for ms, v in ir: d = int(ms * R / 1000); y[d:d + len(x)] += sosfilt(butter(1, 3800, fs=R, output='sos'), x) * v
