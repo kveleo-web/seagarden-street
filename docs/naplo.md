@@ -10,6 +10,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 - **Javítva:**
   - A saját pixelbetűben a kettőspont pontosvesszőnek látszott („8;47”), a pont a sor fölött lebegett, az angol aposztróf és nyitó idézőjel helyén kérdőjel állt. Az egész játékban jó (`betuk.gd`, `panelbetu.gd`).
   - A kamera, ha mást kezd követni, lassan indul és lassan ér oda. A robogós fiúnál eddig egy kockában 2700 képpont/mp sebességre rándult. Megálláskor a kép ott marad, nem csúszik vissza (`jelenet.gd`; minden kamerás jelenetre érvényes).
+  - Ovi: a plafon üres, sötét sávjában őszi papírdíszek lógnak madzagon (levél, makk, gomba, sárkány, gesztenyefigura), és mozognak a huzatban (`tools/ovi_diszek.py`).
   - Főmenü: a virágok és a WIEN tábla nem olvadnak a feliratokba (`menu.gd`).
 - **Futó játékban ellenőrizve:** a fölvétel minden mozzanata képenként; a kamera sebessége mérve, előtte és utána; tizenkét jelenet próbajátékossal, elakadás nélkül; a lakás, a gang és a sétálóutca magától is végigmegy.
 - **Kívülálló:** nem tudjuk.

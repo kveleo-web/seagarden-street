@@ -20,6 +20,9 @@ const VEG := {"w_nyitva": "v_nyitva", "w_egyforma": "v_egyforma", "w_sok_betu": 
 const MAGYARAZAT := ["w_nyitva", "w_egyforma", "w_sok_betu"]
 const JO := ["v_nyitva", "v_egyforma", "v_sokbetu", "v_kiprobalo"]
 
+# hol lóg, milyen hosszú madzagon, melyik dísz (tools/ovi_diszek.py), hátrébb van-e
+const DISZEK := [[72.0, 30.0, 5, true], [178.0, 22.0, 1, true], [292.0, 41.0, 0, true], [438.0, 24.0, 2, true],
+	[34.0, 15.0, 0, false], [112.0, 49.0, 4, false], [151.0, 9.0, 3, false], [222.0, 18.0, 2, false], [262.0, 7.0, 5, false], [321.0, 12.0, 1, false], [374.0, 46.0, 3, false], [409.0, 6.0, 0, false], [463.0, 31.0, 5, false]]
 func _ready() -> void:
 	super._ready()
 	hatter(load("res://art/fejezet1/ovi_panel.png"))
@@ -30,6 +33,14 @@ func _ready() -> void:
 	Leng.fenyek(self, load("res://art/fejezet1/ovi_panel.png"), Rect2i(52, 70, 224, 85))
 	Ablak.uj(self, [Rect2(52, 121, 66, 42), Rect2(126, 121, 76, 42), Rect2(210, 121, 64, 42)], [{"mi": "sarkany", "ido": 13.0, "y": 140.0}, {"mi": "macska", "ido": 12.0, "y": 163.0}], -9, 9.0)
 	hatter(load("res://art/fejezet1/ovi_eloter.png"), 1, 8)
+	var dt := load("res://art/fejezet1/ovi_diszek.png")      # a plafonról lógó őszi papírdíszek; a huzat mozgatja őket
+	Rajz.uj(self, 7, func(r: Rajz):
+		for q in DISZEK:
+			var ki: float = sin(r.t * (0.5 + q[0] * 0.0007) + q[0]) * (1.0 + 0.6 * sin(r.t * 0.17 + q[0] * 0.01)) * q[1] / 34.0
+			var fak := Color(0.5, 0.5, 0.66) if q[3] else Color(0.86, 0.84, 0.94)
+			for y in range(0, int(q[1]), 1):
+				r.p(q[0] + ki * y / q[1], y, 1, 1, Color("5c5870") * fak)
+			r.draw_texture_rect_region(dt, Rect2(roundf(q[0] + ki) - 8, q[1], 17, 26), Rect2(q[2] * 17, 0, 17, 26), fak))
 	add_child(Hatas.uj("zapor", [Rect2(52, 121, 64, 43), Rect2(126, 121, 74, 43), Rect2(210, 121, 64, 43)], 26, [Color(0.85, 0.9, 0.97, 0.22)]))
 	_cso = Villodzas.uj([Rect2(220, 90, 61, 8)], Rect2(0, 64, 480, 206))
 	add_child(_cso)
