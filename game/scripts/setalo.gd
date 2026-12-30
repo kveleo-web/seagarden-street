@@ -20,6 +20,7 @@ const FENY := preload("res://art/setalo/feny.png")
 const KOPAS := preload("res://art/setalo/kopas.png")
 const ELOL := preload("res://art/setalo/elol.png")
 const TEMPLOM := preload("res://art/setalo/templom.png")
+const TFENY := preload("res://art/setalo/templom_feny.png")
 const BETU := preload("res://art/setalo/betuk.png")
 var bluem: AnimatedSprite2D
 var anyu: AnimatedSprite2D
@@ -31,6 +32,7 @@ var _betu: Array = []      # a cégér betűi: mennyire égnek
 var _sor: Array = []       # milyen sorrendben alszanak ki
 var _galamb: Array = []
 var _retegek: Array = []
+var _tfeny: Sprite2D      # a templom esti fénye
 signal _odaert
 
 func _ready() -> void:
@@ -44,6 +46,7 @@ func _ready() -> void:
 	for q in [[TEMPLOM, -11], [UTCA, -10], [ELOL, 4]]:
 		var s := hatter(q[0], 1, q[1])
 		_retegek.append(s)
+	_tfeny = hatter(TFENY, 1, -11)
 	Rajz.uj(self, -9, _hatul)
 	Rajz.uj(self, -8, _madarak)
 	Rajz.uj(self, 5, _elol)
@@ -111,6 +114,8 @@ func _szinez() -> void:
 	for s in _retegek:
 		s.modulate = EST.lerp(NAPPAL, _nap)
 	_retegek[0].position.x = roundf(kamera.get_screen_center_position().x - 240.0) * 0.45 if kamera and kamera.is_inside_tree() else 0.0
+	_tfeny.position.x = _retegek[0].position.x
+	_tfeny.modulate.a = 1.0 - _nap
 
 # a pillér takarásában: visszafelé már nem lesz megint kicsi
 func _no() -> void:

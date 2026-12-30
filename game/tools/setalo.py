@@ -76,6 +76,13 @@ T.ell(M, 97, 4, 3, KOS)
 q(M - 4, 52, 8, 16, KOS); T.poly([(M - 6, 68), (M - 4, 55), (M + 4, 55), (M + 6, 68)], KOS); T.ell(M, 50, 2.6, 3, KOS); T.poly([(M - 4, 56), (M - 10, 53), (M - 10, 55), (M - 3, 60)], KOS); T.poly([(M + 4, 56), (M + 9, 58), (M + 8, 60), (M + 2, 60)], KOS); q(M + 2, 57, 2, 11, KOF)
 for v in (-1, 1): T.ell(M + v * 23, 61, 2, 2, KOS); T.poly([(M + v * 26, 68), (M + v * 25, 63), (M + v * 20, 63), (M + v * 18, 68)], KOS); T.poly([(M + v * 21, 64), (M + v * 17, 60), (M + v * 16, 61), (M + v * 20, 66)], KOS)
 [oszl(M + v, 116, 7, 76) for v in (-46, -30, 23, 39)]; ablakk(M - 7, 122, 14, 26); q(M - 21, 156, 42, 4, KOF); q(M - 21, 160, 42, 1, KOM); [(oszl(M + v, 161, 5, 36), T.ell(M + v + 2, 152, 2, 3, KOS)) for v in (-19, 14)]; ab(M - 10, 163, 20, 41, '4a3a3a'); q(M, 166, 1, 38, '2e2428')
+# esti díszkivilágítás alulról: a templom saját képpontjai meleg színben, fölfelé lépcsőnként fogy (Virág fotója, 2026-12-30)
+TF = Lap(760, 270)
+for (i, j), c in {(i, j): T.p[i, j] for i in range(X - 4, X + SZ + 4) for j in range(28, 204)}.items():
+    if c[3] < 200 or c[:3] in {H(z)[:3] for z in (SIS, SIA, SIF, '6c8068', '20242a')}: continue
+    oldal = 1 if i < X + TW or i >= X + TW + KOZ else .82; u = (j - 28) / 176; szint = [.16, .3, .44, .58, .7, .8][min(5, int(u * 6 + .35 * math.sin(i / 19)))] * oldal; v = (c[0] * .5 + c[1] * .4 + c[2] * .1) / 215
+    if 0 <= j + 9 < 270: TF.p[i, j + 9] = (min(255, int(255 * v)), min(255, int(186 * v)), int(92 * v), int(255 * szint))
+TF.im.save('art/setalo/templom_feny.png', optimize=True)
 for i in range(0, X - 10, 23): lombT = None
 g = dict(L=T, t=T.t, r=r, math=math, random=random); exec(LOMB, g); [g['lomb'](x, 176 + (x * 7 % 9), 24, 15, ('3a5444', '4a6848', '64804e', '7c9254'), 120) for x in (12, 50, 92, 134, 176, 452, 492, 536, 580, 630, 680, 730)]
 L2 = Lap(760, 270); L2.im.paste(T.im, (0, 9)); L2.im.save('art/setalo/templom.png', optimize=True)

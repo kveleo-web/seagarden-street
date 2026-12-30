@@ -8,6 +8,7 @@ Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, n
 - **Megvalósítva:** új jelenet (`setalo.gd`, `tools/setalo.py`), a kamaszszoba és a 41 évesen tett látogatás között. Tér két egyforma toronnyal és kúttal, boltíves átjáró, bolti utca (minden cégérnek saját betűje van), Seagarden ÁRUHÁZ. Anyu elöl megy, az átjáró pillére mögül nem jön elő. Bluem a pillér és az oszlopok takarásában öt lépésben felnő. Vele megy az idő: este helyett borult nappal; az áruházban öblönként kialszik a fény, és a mostani üzletsor lesz ott, a cégér betűnként alszik ki. Saját harangszó.
 - **Eltérés az ajánlattól:** nem az átjáró után van egyből a mai áruház. Így az esti, kivilágított állapotot is látni, és a kettő nem külön kép.
 - **Ugyanaznap javítva, új fotók alapján:** a templom karcsúbb lett, sötét sisakkal, a tetején szoborral; a kút korsós lánya tálon áll, a korsó a csípőjénél.
+- **A templom esti díszvilágítása** fotó alapján: a saját képpontjai kapnak meleg színt, fölfelé fogyva; a régi mellé téve néztük meg. Nappalra elfogy.
 - **Futó játékban ellenőrizve:** képek az egész útról, betöltés 132/0, véletlen nyomkodás elakadás nélkül, magától is végigér. A hangot nem hallgattuk meg.
 - **Kívülálló:** nem tudjuk.
 
