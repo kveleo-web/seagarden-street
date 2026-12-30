@@ -1,37 +1,38 @@
 """A kamaszszoba és a bécsi álom apró tárgyai a szoba finom rácsán (Virág, 2026-12-29: a takaró is ugyanúgy lépcsőzzön, mint a többi rajz).
--> art/haz/paplan.png (92×50, két kocka: sötétben, zseblámpával), art/haz/aprok.png (36×24-es kockák). Futtatás a game/ mappából."""
+-> art/haz/paplan.png (122×70, két kocka: sötétben, zseblámpával), art/haz/aprok.png (36×24-es kockák). Futtatás a game/ mappából."""
 import math
 from PIL import Image
 h = lambda s: tuple(int(s[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
-W, H = 92, 50; lap = Image.new('RGBA', (W * 2, H)); BAY = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
-# a domborulat: a feje bal oldalt, a térde középen, a lába jobbra elfogy
-PT = [(0, 40), (5, 31), (11, 20), (18, 11), (26, 5), (34, 3), (42, 5), (49, 10), (55, 12), (62, 10), (68, 12), (75, 19), (82, 27), (88, 35), (91, 42)]
-def teto(x):
+# A takaró, amikor Bluem alatta van (Virág, 2026-12-30: „csak kerüljön valami, azaz én, a takaró alá”): ugyanaz a rajz a szoba lapjáról, csak kidomborodik.
+# A kockák mérete, a szegély és a párna változatlan; a kockák a púppal együtt följebb csúsznak.
+W, H, X0, Y0 = 122, 70, 46, 162; lap = Image.new('RGBA', (W * 2, H)); BAY = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+sz = Image.open('art/dupla/szobam.png').convert('RGBA').crop((480 + X0, Y0, 480 + X0 + W, Y0 + H)).load()
+PT = [(0, 0), (8, 3), (18, 17), (29, 25), (38, 26), (47, 22), (57, 13), (66, 11), (75, 13), (84, 10), (95, 4), (106, 0), (121, 0)]      # feje, háta, dereka, térde, lába
+def pup(x):
     for (a, b), (c, d) in zip(PT, PT[1:]):
         if a <= x <= c: u = (x - a) / (c - a); u = (1 - math.cos(u * math.pi)) / 2 * .5 + u * .5; return b + (d - b) * u
-SOT, KOZ, VIL, EL = map(h, ('5d193d', '8a2140', 'ae2b3d', 'd04a58')); L = list(map(h, ('8a2140', 'b83440', 'd8603c', 'f09a4c', 'fcd07c')))
-for k in (0, 1):
-    p = lap.load()
-    for x in range(W):
-        t = teto(x); dt = teto(min(91, x + 2)) - teto(max(0, x - 2))
-        for y in range(H):
-            if y < t or (y > 46 + 1.5 * math.sin(x * .21)): continue
-            m = y - t; f = .62 - dt * .11 - m * .017      # balról-fentről kap fényt
-            for rx, ry, hx, hy in ((30, 14, 25, 44), (46, 16, 50, 40), (66, 18, 70, 42), (14, 26, 12, 42)):      # ráncok
-                if ry <= y <= hy:
-                    e = rx + (hx - rx) * (y - ry) / (hy - ry) + math.sin(y * .3) * 1.2; f -= .2 if 0 <= x - e < 1.6 else 0; f += .13 if -2 <= x - e < 0 else 0
-            c = EL if m < 1.2 and dt < 1.5 else VIL if f > .56 else KOZ if f > .26 else SOT
-            # a kockás minta a domborulatot követi
-            gx = (x + int(m * .16)) % 16; gy = (m - 9) % 17; sor = int((m - 9) // 17)
-            if m > 9 and 3 <= gx < 13 and 0 <= gy < 11 and x + 13 - gx < 86 and y < 42 and x > 9:
-                vil = ((x + int(m * .16)) // 16 + sor) % 2 == 0; c = h('d8c0a8' if f > .4 else '9a86a0') if vil else h('5a1430' if f > .3 else '3e0f2c')
-                if vil and 6 <= gx < 10 and 4 <= gy < 7: c = h('a8386e')
-            if k:      # bent ég a zseblámpa: a szövet átereszti, legyezőben fogy
-                d = math.hypot((x - 38) / 34, (y - 26) / 22); g = 1 - d
-                if g > 0:
-                    q = min(4, max(0, g * 5.4)); q = int(q) + (1 if (q % 1) * 16 > BAY[y % 4][x % 4] + .5 else 0); q = min(4, q)
-                    c = L[q] if c not in (h('5a1430'), h('3e0f2c')) else L[max(0, q - 2)]
-            p[x + k * W, y] = c
+sot = lambda c, m: tuple(round(v * m) for v in c[:3]) + (255,)
+for x in range(W):
+    p = lap.load(); hh = pup(x); dt = pup(min(W - 1, x + 3)) - pup(max(0, x - 3)); fent = next((y for y in range(24, H) if sz[x, y][3] and sum(sz[x, y][:3]) and y >= 32 - 1), None)
+    if x < 2 or x > 119 or hh < .6: continue
+    top = 32 if 8 <= x <= 113 else 34; r = lambda v: int(round(v))      # a takaró felső széle a lapon (y = 194), a kockáké 202, a varrásé 217, a szegélyé 224
+    P = [(top - r(hh), top), (40 - r(hh * .6), 40), (53 - r(hh * .6), 53), (55 - r(hh * .32), 55), (62, 62), (68, 68)]
+    for y in range(P[0][0], 68):
+        for (a, sa), (b, sb) in zip(P, P[1:]):
+            if a <= y < b: q = sa + (y - a) * (sb - sa) / (b - a); break
+        q = int(q); c = sz[x, q]
+        if not c[3] or (x < 9 and hh < 3): continue
+        if y - P[0][0] < 2: c = sz[x if 8 <= x <= 112 else 60, 33]      # a világos él a púp tetején is végigfut
+        elif q < 40 and 8 <= x <= 112: c = sz[x, 38]
+        m = 1
+        le = y - P[0][0]      # a fénytől elforduló oldal sötétebb; az árnyék széle a púppal együtt dől
+        if dt < -1.5 and 2 <= le < min(20, 14 + (x - 47) * .3) and x > 44 + le * .35: m = .8
+        for rx, ry, hx, hy in ((62, 22, 57, 44), (80, 24, 76, 40), (24, 16, 15, 44)):      # ahol a test alatt megtörik az anyag
+            if ry <= y <= hy and abs(x - (rx + (hx - rx) * (y - ry) / (hy - ry))) < 1: m *= .8
+        c = sot(c, m); p[x, y] = c
+        d = 1 - math.hypot((x - 36) / 40, (y - 32) / 30); g = d * 3.4      # bent ég a zseblámpa: a szövet átereszti
+        n = 0 if g <= 0 else min(3, int(g) + (1 if (g % 1) * 16 > BAY[y % 4][x % 4] + .5 else 0)); F_ = (255, 196, 104)
+        p[x + W, y] = tuple(round(a + (b - a) * (0, .22, .42, .6)[n]) for a, b in zip(c[:3], F_)) + (255,)
 lap.save('art/haz/paplan.png')
 SZ = {'r': 'c23446', 'R': 'dc5868', 'd': '9c2438', 'D': '6e1a30', 'b': '4a2e1e', 'g': '5a8a4c', 'w': 'fffbe8', 'v': 'd8cdb8', 'm': 'a8386e', 'k': '26406a', 'o': 'e0a05a', 'O': 'f6c884', 'y': 'fffbef', 'B': 'a86a34',
       'a': '8fb0cc', 'A': 'c4dcea', 's': '6a7086', 'S': '4e5468', 'l': 'ffdc8a', 'n': '6e4426', 'N': '4a2c1a', 'z': '3e7a5a', 'Z': '5a9a74', 'e': 'd09a34', 'E': 'ecc060', 'x': '1e1a28', 'j': '8a6a24', 'p': '8a88b0', 'P': 'b0aed0', 'q': '6a688c', 'c': 'f4ecd8', 'f': 'fff0b8', 'i': 'b87a2a'}

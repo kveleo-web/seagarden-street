@@ -569,7 +569,7 @@ func mond_szoveg(f: Node2D, szoveg: String, opt := {}) -> void:
 func _oldalrol(nev: String, x: float, db: float) -> void:
 	var p := AudioStreamPlayer2D.new()
 	p.stream = Beall.hangja(nev)
-	p.volume_db = db
+	p.volume_db = db + AnyuSorok.db(nev)
 	p.max_distance = 4000.0
 	p.attenuation = 0.5
 	p.panning_strength = 1.4
@@ -581,7 +581,7 @@ func _oldalrol(nev: String, x: float, db: float) -> void:
 func _terben(nev: String, f: Node2D, messze: float, db: float) -> void:
 	var p := AudioStreamPlayer2D.new()
 	p.stream = Beall.hangja(nev)
-	p.volume_db = db
+	p.volume_db = db + AnyuSorok.db(nev)
 	p.max_distance = messze
 	p.attenuation = 1.3
 	f.add_child(p)

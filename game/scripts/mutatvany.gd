@@ -346,32 +346,6 @@ static func ovi(j: Jelenet) -> void:
 	j.diszlet(400, 430, func(): await _nyul(j, func():
 		cs.i = 0.0
 		Beall.hang("harsanas", -20.0, 2.4)), Rect2(404, 132, 24, 22), Vector2(416, 137))
-	# a gurulós kacsa leugrik a polcról, és végigsétál a padlón
-	var k := {"i": 99.0}
-	var kr := kep.get_image().get_region(Rect2i(388, 153, 17, 17))
-	kr.convert(Image.FORMAT_RGBA8)
-	for y in 17:
-		for x in 17:
-			if kr.get_pixel(x, y).v < 0.35:
-				kr.set_pixel(x, y, Color(0, 0, 0, 0))
-	var kt := ImageTexture.create_from_image(kr)
-	Rajz.uj(j, 2, func(n: Rajz):
-		n.d.i += n.dt
-		if n.d.i > 9.0:
-			return
-		n.p(387, 152, 17, 17, Color("161328"))
-		var u: float = n.d.i
-		var hol := Vector2(388, 153)
-		if u < 0.5:
-			hol += Vector2(-u * 16.0, -sin(u * 6.0) * 6.0 + u * u * 240.0)
-		else:
-			hol = Vector2(380.0 - (u - 0.5) * 19.0, 213.0 - absf(sin(u * 8.0)) * 2.0)
-		n.draw_texture(kt, hol.round()), k)
-	j.diszlet(384, 399, func(): await _nyul(j, func():
-		k.i = 0.0
-		for i in 3:
-			Beall.hang("csippan", -20.0, 0.45 + i * 0.03)
-			await j.var_(0.22)), Rect2(386, 151, 20, 20), Vector2(396, 154))
 	# a papírmadarak körberepülnek a terem fölött
 	var m := {"i": 99.0}
 	Rajz.uj(j, 1, func(n: Rajz):
@@ -390,6 +364,136 @@ static func ovi(j: Jelenet) -> void:
 	j.targy(304, 321, func(): await _nyul(j, func():
 		m.i = 0.0
 		Beall.hang("lepes", -14.0, 1.8)), Rect2(312, 110, 52, 24), Vector2(332, 118))
+
+# A kör után az egész terem az övé (Virág, 2026-12-30: „lehessen további dolgokat csinálni az oviban”). e: ahogy a kör véget ért; szót erről senki nem ejt, csak a gyerekek mozdulata más.
+static func ovi_bent(j: Jelenet, e: String) -> void:
+	const P := "res://art/fejezet1/ovi_panel.png"
+	var jo := e == "jo"
+	# gyűrűpiramis: szétesik; ha jól ment, a kislány segít összerakni
+	var g := {"u": 0.0, "d": null}
+	var kep: Texture2D = load(P)
+	var folt: Texture2D = load("res://art/fejezet1/ovi_folt.png")
+	Rajz.uj(j, 3, func(n: Rajz):      # a padló a helyükön (tools/ovi_folt.py)
+		if g.d and g.d.aktiv:
+			n.draw_texture_rect_region(folt, Rect2(60, 222, 52, 34), Rect2(0, 0, 52, 34))
+		if g.u > 0.0:
+			n.draw_texture_rect_region(folt, Rect2(122, 222, 30, 34), Rect2(62, 0, 30, 34)))
+	const GY := [[131, 227, 11, 5], [131, 232, 11, 4], [129, 236, 14, 4], [127, 240, 18, 4], [125, 244, 22, 4]]
+	Rajz.uj(j, 3, func(n: Rajz):
+		if n.d.u <= 0.0:
+			return
+		n.p(135, 230, 2, 18, Color("8f6a42"))
+		for q in 5:
+			var r_: Array = GY[q]
+			var u: float = smoothstep(0.0, 1.0, clampf(n.d.u * 1.6 - q * 0.12, 0.0, 1.0))
+			var ir: float = [-26.0, 22.0, -17.0, 13.0, 0.0][q]
+			n.draw_texture_rect_region(kep, Rect2(roundf(r_[0] + ir * u), roundf(r_[1] + (246.0 - r_[1]) * u - sin(u * PI) * 9.0), r_[2], r_[3]), Rect2(r_[0], r_[1], r_[2], r_[3])), g)
+	j.diszlet(122, 150, func(): await _nyul(j, func():
+		var le: bool = g.u < 0.5
+		Beall.hang("kattan", -8.0, 1.1)
+		var tw := j.create_tween()
+		tw.tween_method(func(v): g.u = v, 0.0 if le else 1.0, 1.0 if le else 0.0, 0.7)
+		await tw.finished
+		Beall.hang("kattan", -12.0, 1.4)
+		if le and jo:
+			j.a.play("nyul")
+			await j.var_(0.8)
+			tw = j.create_tween()
+			tw.tween_method(func(v): g.u = v, 1.0, 0.0, 0.9)
+			await tw.finished
+			j.allj(j.a)), Rect2(124, 226, 24, 24), Vector2(136, 228))
+	var d := Targy.uj(j, P, Rect2(64, 229, 45, 24), [], PackedVector2Array([Vector2(66, 234), Vector2(73, 234), Vector2(73, 235), Vector2(86, 235), Vector2(86, 236), Vector2(94, 236), Vector2(94, 231), Vector2(107, 231), Vector2(107, 245), Vector2(108, 245), Vector2(108, 248), Vector2(105, 248), Vector2(104, 251), Vector2(103, 253), Vector2(99, 253), Vector2(97, 251), Vector2(96, 248), Vector2(90, 248), Vector2(88, 252), Vector2(87, 253), Vector2(84, 253), Vector2(82, 251), Vector2(81, 248), Vector2(79, 248), Vector2(77, 252), Vector2(76, 253), Vector2(73, 253), Vector2(71, 251), Vector2(70, 248), Vector2(66, 248), Vector2(66, 245), Vector2(70, 245), Vector2(70, 240), Vector2(68, 237), Vector2(66, 235)]), 3)
+	g.d = d
+	# dömper: elgurul, és nekimegy a gyűrűknek. Az autós fiú odajön: ha jól ment a kör, visszatolja neki; ha nem, elhúzza magának.
+	j.diszlet(72, 104, func(): await _nyul(j, func():
+		if d.elt.x != 0.0:
+			return
+		d.aktiv = true
+		Beall.hang("dorom", -16.0, 1.6)
+		var tw := d.create_tween()
+		tw.tween_property(d, "elt:x", 15.0, 0.5).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		await tw.finished
+		if g.u < 0.5:
+			Beall.hang("kattan", -6.0, 0.9)
+			var t2 := j.create_tween()
+			t2.tween_method(func(v): g.u = v, 0.0, 1.0, 0.6)
+		await j.setal(j.b, 128.0, 34)
+		j.b.flip_h = true
+		j.b.play("nyul")
+		await j.var_(0.4)
+		tw = d.create_tween()
+		tw.tween_property(d, "elt:x", 0.0 if jo else -46.0, 1.1).set_trans(Tween.TRANS_SINE)
+		Beall.hang("dorom", -16.0, 1.5 if jo else 1.2)
+		if not jo:
+			await j.setal(j.b, 84.0, 34)
+			j.b.flip_h = true
+		j.allj(j.b)), Rect2(64, 228, 45, 26), Vector2(86, 230))
+	# piros telefon a polcon: megcsörren, valaki mond bele valamit, aztán búg
+	var tl := {"i": 99.0}
+	Rajz.uj(j, 1, func(n: Rajz):
+		n.d.i += n.dt
+		if n.d.i < 1.5 and fposmod(n.d.i, 0.75) < 0.5:
+			var x := 1 if fposmod(n.t, 0.12) < 0.06 else -1
+			n.draw_texture_rect_region(kep, Rect2(409 + x, 157, 17, 5), Rect2(409, 157, 17, 5)), tl)
+	j.diszlet(404, 432, func(): await _nyul(j, func():
+		if tl.i < 5.0:
+			return
+		tl.i = 0.0
+		for i in 2:
+			Beall.hang("robogo_cseng", -20.0, 1.5)
+			await j.var_(0.75)
+		Beall.hang("suttog", -18.0, 1.3)), Rect2(408, 155, 18, 15), Vector2(416, 156))
+	# kabátok a fogason: végigfut rajtuk, ahogy elhúzza a kezét
+	var kb := {"i": 99.0}
+	Rajz.uj(j, -7, func(n: Rajz):
+		n.d.i += n.dt
+		if n.d.i > 3.0:
+			return
+		n.p(313, 157, 64, 3, Color("7c7a68"))
+		n.p(313, 160, 64, 2, Color("2e4442"))
+		n.p(313, 162, 64, 23, Color("4a6660"))
+		for i in 6:
+			var x: int = 313 + i * 11
+			var l := maxf(0.0, n.d.i - i * 0.1)
+			var ki := roundf(sin(l * 9.0) * 2.5 * exp(-l * 1.6))
+			for s in 4:
+				var h: int = [22, 25, 28, 22, 25, 28][i]
+				var y0 := 157 + h * s / 4
+				var y1 := 157 + h * (s + 1) / 4
+				n.draw_texture_rect_region(kep, Rect2(x + roundf(ki * s / 3.0), y0, 8, y1 - y0), Rect2(x, y0, 8, y1 - y0)), kb)
+	j.diszlet(314, 334, func(): await _nyul(j, func():
+		kb.i = 0.0
+		Beall.hang("nesz_dzseki1", -10.0, 1.1)), Rect2(311, 156, 68, 30), Vector2(326, 158))
+	# a páralepte ablak: Bluem rajzol rá. Egy tégely, egy csíkos sapka, aztán egy ház; lassan lefolynak.
+	var ab := {"i": 99.0, "k": -1}
+	const RAJZOK := [["..####..", ".#....#.", "########", "#......#", "#..##..#", "#..##..#", "#......#", "########"], ["...##...", "..####..", ".#....#.", ".######.", "#......#", "########", "..#..#..", "...##..."], ["...##...", "..#..#..", ".#....#.", "########", "#..#...#", "#..###.#", "#....#.#", "#....#.#"]]
+	Rajz.uj(j, -8, func(n: Rajz):
+		n.d.i += n.dt
+		if n.d.k < 0 or n.d.i > 14.0:
+			return
+		var a: float = 0.75 * (1.0 - smoothstep(9.0, 14.0, n.d.i))
+		var m: Array = RAJZOK[n.d.k]
+		for y in 8:
+			for x in 8:
+				if m[y][x] == "#" and (y * 8 + x) / 64.0 < n.d.i / 1.4:
+					var f := maxf(0.0, n.d.i - 5.0 - (x * 5 % 7) * 0.4) * (2.0 if y == 7 else 0.0)
+					n.p(162 + x * 2, 142 + y * 2, 2, 2 + roundf(minf(f, 7.0)), Color(0.86, 0.94, 1.0, a)), ab)
+	j.diszlet(156, 184, func(): await _nyul(j, func():
+		ab.k = (ab.k + 1) % 3
+		ab.i = 0.0
+		for i in 5:
+			Beall.hang("nesz_dobol", -26.0, 1.8 + i * 0.05)
+			await j.var_(0.26)), Rect2(156, 138, 30, 24), Vector2(170, 144))
+	# kaktusz a párkányon: megszúrja, és a kaktusz is összerezzen
+	var ka := Targy.uj(j, P, Rect2(62, 144, 12, 20), [[Rect2(78, 144, 12, 20), Vector2(62, 144)]], PackedVector2Array([Vector2(63, 151), Vector2(65, 151), Vector2(65, 146), Vector2(67, 146), Vector2(67, 149), Vector2(69, 149), Vector2(69, 144), Vector2(71, 144), Vector2(71, 152), Vector2(73, 152), Vector2(73, 164), Vector2(63, 164)]), -8)
+	ka.alul_all = true
+	j.diszlet(58, 71, func(): await _nyul(j, func():
+		ka.lok(5.0, 9.0)
+		Beall.hang("csippan", -18.0, 1.5)
+		var x: float = j.bluem.position.x
+		var tw := j.create_tween()
+		tw.tween_property(j.bluem, "position:x", x + 4.0, 0.08)
+		tw.tween_property(j.bluem, "position:x", x, 0.2)), Rect2(60, 142, 16, 28), Vector2(67, 146))
 
 # --- otthon, a konyha ---
 static func otthon(j: Jelenet, lk: ShaderMaterial) -> void:

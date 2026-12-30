@@ -79,6 +79,7 @@ var _kilephet := false
 var _kepernyo := 1.0
 var _kartya := 0           # 1: meghívó, 2: „minden időpontban ráér”
 var _baba_kez := false
+var _ketto := false
 signal _talalt
 signal _kilepett
 signal _elfogadta
@@ -677,6 +678,8 @@ func _lep(d: Vector2) -> void:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if _fazis == "targyalo":
+		if _ketto:
+			return
 		if e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
 			if _int <= 0.0:      # itt nem neki nyílik
 				_int = 1.3
@@ -802,21 +805,77 @@ func _targyal() -> void:
 	_figurak.erase(v)
 	v.queue_free()
 	await get_tree().create_timer(1.8, false).timeout
+	await _kettesben()
 	_sotet = true
 	Beall.hang("kattan", -10.0, 0.6)
 	await get_tree().create_timer(2.4, false).timeout
 	_baba_kez = true
 	_sotet = false
 	Beall.hang("kattan", -10.0, 0.9)
-	await get_tree().create_timer(2.2, false).timeout
+	await get_tree().create_timer(1.6, false).timeout
+	await _baba_mond("bb_8")
+	_osszeg = "bb_om" if _kosz > 0 and _eln > 0 else "bb_ok" if _kosz > 0 else "bb_oe"      # a falon ott az összefoglaló: megint nem derül ki, mit gondolnak
+	Beall.hang("ding", -14.0, 1.5)
+	await get_tree().create_timer(3.4, false).timeout
 	vege.emit(true)
+
+# Amit a baba mond, az dicséretnek és lebaszásnak is hallatszik; Bluem mindig ugyanabból a kettőből választ, és soha nem tudja meg, melyik volt a jó.
+# Az elnézést kérő széke minden alkalommal lejjebb szusszan. Ezt senki nem teszi szóvá.
+var _kosz := 0
+var _eln := 0
+var _sul := 0.0
+var _osszeg := ""
+func _baba_mond(k: String) -> void:
+	await mond(null, k, {"hol": Vector2(352, 188), "auto": 1.6})
+
+func _kettesben() -> void:
+	var sorok := ["bb_2", "bb_3", "bb_4", "bb_5", "bb_6"]
+	sorok.shuffle()
+	for k in ["bb_1", sorok[0], sorok[1], "bb_7"]:
+		await _baba_mond(k)
+		_pislog = 0.16
+		await get_tree().create_timer(0.7, false).timeout
+		_ketto = true
+		var mit: int = await Ketto.valaszt(self, ["bb_ko", "bb_el"])
+		_ketto = false
+		if mit == 0:
+			_kosz += 1
+			_ul.frame = 1
+			await get_tree().create_timer(0.5, false).timeout
+			_ul.frame = 0
+		else:
+			_eln += 1
+			_ul.frame = 2
+			Beall.hang("ero_shh", -20.0, 1.3)
+			create_tween().tween_property(self, "_sul", _eln * 2.0, 0.5).set_trans(Tween.TRANS_SINE)
+			await get_tree().create_timer(0.8, false).timeout
+			_ul.frame = 0
+		await get_tree().create_timer(1.0, false).timeout
+	await get_tree().create_timer(0.8, false).timeout
 
 # --- rajz ---
 func _hatul(r: Rajz) -> void:
 	if _fazis == "folyoso":
 		_folyoso_elol(r)
 	if _fazis == "targyalo":
-		r.draw_texture_rect_region(APRO, Rect2(134, 236 - 48, 40, 48), Rect2(0, 0, 40, 48))
+		var le := roundf(_sul)
+		r.draw_texture_rect_region(APRO, Rect2(134, 236 - 14, 40, 14), Rect2(0, 34, 40, 14))
+		r.draw_texture_rect_region(APRO, Rect2(134, 236 - 48 + le, 40, 36), Rect2(0, 0, 40, 36))
+		if is_instance_valid(_ul):
+			_ul.position.y = 236.0 + le
+		if _osszeg != "":      # a fali képernyőn
+			r.p(199, 55, 94, 53, Color("e9e4d4"))
+			r.p(199, 55, 94, 3, Color("d8567e"))
+			Iras.rajzol(r, Beall.t("bb_cim"), Vector2(205, 63), Color("7c8094"))
+			var y := 76.0
+			var sor := ""
+			for sz in Beall.t(_osszeg).split(" "):
+				if Iras.szeles(sor + sz) > 82:
+					Iras.rajzol(r, sor.strip_edges(), Vector2(205, y), Color("26222e"))
+					y += 11.0
+					sor = ""
+				sor += sz + " "
+			Iras.rajzol(r, sor.strip_edges(), Vector2(205, y), Color("26222e"))
 	if _fazis != "folyoso":
 		return
 	if _b_feny > 0.0:      # a B fülkében is ég a lámpa

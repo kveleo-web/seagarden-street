@@ -57,15 +57,27 @@ J |= {'dallas': ('haz', [('y', 'haz_s3', '[gossiping, matter-of-fact] ')]), 'foc
  'apu_foci': ('haz', [('a', 'haz_ff2', '[quietly, resigned] '), ('a', 'haz_hivf1', KI), ('a', 'haz_hivf2', KI)]),
  'teve_f': ('haz', [('k', 'tv_f1', '[excited sports commentator, shouting over engines] '), ('k', 'tv_f2', '[sports commentator] ')]),
  'teve_g': ('haz', [('k', 'tv_g1', '[sports commentator, tension rising] '), ('k', 'tv_g2', '[sports commentator, screaming, ecstatic] ')])}      # 2026-12-30
+# 2026-12-30: a motoros nő (q) és a cickós nő (c) mélyebb, rekedtebb, fiúsabb hangon, színészkedés nélkül; a baba a 121-ben (b) mindig egyforma, kedves; Y: anyu idősen
+for ny_, d_ in (('hu', dict(q='3w3wekuD5gl2p2VY6XPZ', c='6nzWVLaMJ6ggJVvvtJdE', b='LHd1o0sXDSOHnsdcjLbM', Y=HANG['hu']['y'])), ('en', dict(q='U8IgIt6wJwcg8P18O4tl', c='VWH2c3eNaWZMOIq4VMUS', b='xGUHhh2nTjMT9ipYdJSa', Y=HANG['en']['y'], o=HANG['en']['g']))): HANG[ny_] |= d_
+MAG |= dict(q=.92, c=.85, b=1, Y=.86); RE = '[hoarse, low voice, casual] '
+J |= {'motoros2': ('utca', [('q', f'mt_{i}', '[hoarse, low voice, calling back over an engine] ') for i in range(1, 5)]),
+ 'utca2': ('utca', [('c' if i % 2 else 'o', f'uj_{i}', RE if i % 2 else '') for i in range(1, 11)]),
+ 'baba121': ('haz', [('b', f'bb_{i}', '[calm, pleasant, even tone] ') for i in range(1, 9)]),
+ 'motoros3': ('utca', [('q', 'mt_1', '[hoarse, low voice, calling back over an engine] ')]),      # magyarul a „hell nah” kiejtése miatt újra
+ 'terr_anyu': ('haz', [('Y', f'ht_tz{i}', '[friendly, matter-of-fact] ') for i in (1, 4, 5, 7)])}
+# a sarki néni szemtől szembe kedves (Virág, 2026-12-30); a pletykája: tools/pletyka_hang.py, ugyanezzel a hanggal
+HANG['hu']['N'] = '6nzWVLaMJ6ggJVvvtJdE'; HANG['en']['N'] = 'InPfT8SCsBWmxrEUIkkQ'; MAG['N'] = .93
+J |= {'sarki1': ('utca', [('N', 'nn_0', '[warm] '), ('y', 'nn_0b'), ('N', 'nn_1', '[warm] '), ('N', 'nn_2'), ('y', 'nn_3'), ('N', 'nn_4', '[warm, sympathetic] '), ('N', 'nn_5'), ('y', 'nn_6')]),
+ 'sarki2': ('utca', [('N', 'nn_7', '[warm] '), ('y', 'nn_8'), ('N', 'nn_9', '[warm] '), ('N', 'nn_10'), ('y', 'nn_11'), ('N', 'nn_12', '[warm] ')])}
 TEREM = {'utca': ([], 11000), 'telefon': ([], 3300), 'terasz': ([(5, .12), (8, .08)], 10500), 'lent': ([(12, .2), (23, .12)], 2600), 'konyha': ([(7, .13), (11, .1), (17, .07)], 11500), 'haz': ([(9, .1), (15, .07)], 9500)}
 os.makedirs(F, exist_ok=True)
-munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) != ('baba_en', 'hu') and not (n.startswith(('lekt_', 'apu_v4')) and ny == 'en')]
+munka = [(n, ny) for n in J for ny in ('hu', 'en') if (len(sys.argv) < 3 or n.startswith(sys.argv[2])) and (n, ny) != ('baba_en', 'hu') and not (n.startswith(('lekt_', 'apu_v4', 'motoros3')) and ny == 'en')]
 def kiejt(x): return re.sub('|'.join(KIEJT), lambda m: KIEJT[m[0]], x)
 def felvesz(q):
     n, ny = q; ki = f'{F}{n}_{ny}.mp3'
     if os.path.exists(ki): return n, ny, 'megvan'
-    inp = [{'text': (s[2] if len(s) > 2 else '') + (kiejt(T[s[1]][1]) if ny == 'en' else T[s[1]][0]), 'voice_id': HANG[ny][s[0]]} for s in J[n][1]]
-    r = urllib.request.Request('https://api.elevenlabs.io/v1/text-to-dialogue/with-timestamps?output_format=mp3_44100_128', json.dumps({'model_id': 'eleven_v3', 'language_code': ny, 'settings': {'stability': .5}, 'inputs': inp}).encode(), {'xi-api-key': 'kornyezet', 'content-type': 'application/json'})
+    inp = [{'text': (s[2] if len(s) > 2 else '') + (kiejt(T[s[1]][1]) if ny == 'en' else T[s[1]][0].replace('Hell nah', 'Hel ná')), 'voice_id': HANG[ny][s[0]]} for s in J[n][1]]
+    r = urllib.request.Request('https://api.elevenlabs.io/v1/text-to-dialogue/with-timestamps?output_format=mp3_44100_128', json.dumps({'model_id': 'eleven_v3', 'language_code': ny, 'settings': {'stability': 1.0 if n in ('motoros2', 'motoros3', 'utca2', 'baba121') else .5}, 'inputs': inp}).encode(), {'xi-api-key': 'kornyezet', 'content-type': 'application/json'})
     try: v = urllib.request.urlopen(r, timeout=110)
     except urllib.error.HTTPError as e: return n, ny, e.code, e.read()[:300]
     kr = v.headers.get('character-cost'); d = json.load(v); open(ki, 'wb').write(base64.b64decode(d['audio_base64']))

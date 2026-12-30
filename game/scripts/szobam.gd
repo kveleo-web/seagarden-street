@@ -53,6 +53,7 @@ func _ready() -> void:
 			for i in 12:
 				r.f(44.5 - i * 0.5, 38.5 + (0.5 if i % 6 > 3 else 0.0), 0.5, 4.0 - i / 4 * 0.5, Color("c85690") if i % 5 < 3 else Color("fff0b8"))
 			r.f(44, 48, 3.5, 4, Color(0.74, 0.86, 0.9, 0.55)); r.f(44, 48, 0.5, 4, Color("e8f4f6")); r.f(47, 48, 0.5, 4, Color("8aa4b0")); r.f(44, 51.5, 3.5, 0.5, Color("8aa4b0")))
+	Rajz.uj(self, -4, _paplan_rajz)
 	_nappal()
 	_alom = hatter(_tex, 1, -9)
 	_alom.region_enabled = true
@@ -227,18 +228,30 @@ func _menet() -> void:
 		Beall.hang("kattan", -14.0, 0.8)
 		create_tween().tween_property(self, "_lampa", 1.0, 1.4)
 		await get_tree().create_timer(0.8, false).timeout
-	targy(28, 70, func(): _elbujt.emit(), Rect2(8, 74, 76, 44), Vector2(46, 94))
+	# Mindig ugyanúgy (Virág, 2026-12-30: „következetlenül jön el, nem egyértelmű, hogy mit kell csinálni”): fény a folyosón, anyu megáll az ajtóban,
+	# jó éjt kíván, elmegy. Innentől egyetlen dolog van, az ágy: a fénycsík oda esik, a jel fölötte áll, és bárhol nyomja meg, Bluem odamegy.
+	if ejjel:
+		await _sotet(false, 1.2)
+	elenged()
+	allj(_bl)
+	var a := _ajtoban("anyu", 236, 107, true)
+	a.modulate = Color(0.32, 0.26, 0.36)
+	await setal(a, 211, 30)
+	_bl.flip_h = false
+	await _szol("anyu", "szob_ej", 1.6)
+	await setal(a, 184, 30)
+	a.queue_free()
+	targy(-20, 260, func(): _elbujt.emit(), Rect2(8, 74, 76, 44), Vector2(46, 84))
 	helyek[-1].fo = true
 	helyek[-1]["mit"] = "paplan"
 	get_tree().create_timer(16.0, false).timeout.connect(func(): if not _paplan: _elbujt.emit())
-	if ejjel:
-		await _sotet(false, 1.2)
-		iranyit(_bl, 20, 222, 40)
-	_szol("anyu", "szob_ej", 1.6)
+	iranyit(_bl, 20, 222, 40)
 	sugo("sug_szobam")
 	await _elbujt
 	elenged()
+	helyek.clear()
 	sugo("")
+	await setal(_bl, 62, 44)
 	_bl.visible = false
 	_paplan = true
 	Beall.hang("lepes", -18.0, 0.7)
@@ -266,9 +279,15 @@ func _paplan_alatt() -> void:
 	a.modulate = Color(0.12, 0.1, 0.2)
 	_vendeg = a
 	await setal(a, 211, 30)
-	if _lampa > 1.5:
+	if _lampa > 1.5:      # kopogtat, amíg ki nem alszik
 		var t := 0.0
-		while _lampa > 1.5 and t < 3.2:
+		var k := 0
+		while _lampa > 1.5 and t < 6.0:
+			if t >= 0.6 + k * 1.8:
+				k += 1
+				for q in 2:
+					Beall.hang("koppan", -15.0, 1.25)
+					await get_tree().create_timer(0.16, false).timeout
 			await get_tree().process_frame
 			t += get_process_delta_time()
 		await get_tree().create_timer(0.7, false).timeout
@@ -547,9 +566,13 @@ func _elol_rajz(r: Rajz) -> void:
 		var tx := 59.0 + sin(_t * 9.0) * 2.0
 		for q in 5:
 			r.f(tx + q * 0.5, 100.0 - q, 0.5, 1, Color("26406a"))
-	if _paplan:
-		var le := 0.5 if sin(_t * 1.5) > 0.4 else 0.0      # lélegzik alatta
-		r.draw_texture_rect_region(PAPLAN, Rect2(28, 83 + le, 46, 25 - le), Rect2(92 if _lampa > 1.5 else 0, 0, 92, 50 - le * 2.0))
+
+func _paplan_rajz(r: Rajz) -> void:      # az ágy lapjával egy rétegben, hogy ugyanúgy sötétedjen
+	if _paplan and not _becsben:
+		var le := 0.5 if sin(_t * 1.5) > 0.4 else 0.0      # lélegzik alatta: a púp teteje süllyed, a szegély áll
+		var i := 122 if _lampa > 1.5 else 0
+		r.draw_texture_rect_region(PAPLAN, Rect2(23, 97, 61, 19), Rect2(i, 32, 122, 38))
+		r.draw_texture_rect_region(PAPLAN, Rect2(23, 81 + le, 61, 16 - le), Rect2(i, 0, 122, 32.0 - le * 2.0))
 
 func _feny_rajz(r: Rajz) -> void:
 	if _becsben or _lampa <= 0.0:
@@ -648,10 +671,13 @@ func _becs() -> void:
 	helyek[-1]["mit"] = "csillag"
 	fuleles(_bl)
 	tergi("eso", Vector2(50, 92), -14.0, 170.0, 2.3, g)      # sistereg a puncs
-	for q in [[50, _puncs], [316, _hogomb], [376, _kisvonat], [434, _harang]]:
+	for q in [[50, _puncs], [206, _magazin], [316, _hogomb], [376, _kisvonat], [434, _harang]]:
 		targy(q[0] - 18, q[0] + 20, q[1], Rect2(q[0] - 24, 70, 50, 42), Vector2(q[0], 80), true)
 		helyek[-1]["mit"] = "stand"
-	get_tree().create_timer(32.0, false).timeout.connect(func(): _reggel.emit())
+	get_tree().create_timer(44.0, false).timeout.connect(func():
+		while _olvas and is_inside_tree():
+			await get_tree().process_frame
+		_reggel.emit())
 	_fara()
 	await _reggel
 	_fut_ = maxf(_fut_, 0.01)
@@ -716,6 +742,41 @@ func _kisvonat() -> void:      # elindul a bádogvonat, és amerre füttyent, ki
 	await var_(2.4)
 	_feny_fel(Vector2(390, 94))
 
+# Egy osztrák női magazin a padon (Virág, 2026-12-30). A parfümreklám nője egy toronyház oldalában áll; utána ugyanaz a kék fátyol lobog a templomtorony csúcsán.
+var _fatyol := 0.0
+var _olvas := false
+func _magazin() -> void:
+	_bl.play("nyul")
+	await var_(0.4)
+	Beall.hang("nesz_papir", -10.0, 1.1)
+	_olvas = true
+	await Snitt.fut(self, "magazin", 9.0)
+	_olvas = false
+	Beall.hang("nesz_papir", -14.0, 0.9)
+	allj(_bl)
+	_fatyol = 0.01
+	await var_(0.8)
+	_feny_fel(Vector2(176, 10))
+
+func _pad(r: Rajz) -> void:
+	for q in [[194, 104, 26, 1.5, "7a5236"], [194, 106, 26, 1.5, "5c3a28"], [194, 111, 26, 2, "8a6040"], [194, 113, 26, 0.5, "4a2e20"], [196, 113, 1.5, 5, "2e2440"], [216.5, 113, 1.5, 5, "2e2440"], [196, 104, 1, 8, "2e2440"], [217, 104, 1, 8, "2e2440"],
+			[194, 103, 26, 1, "e8e4f8"], [194, 110.5, 8, 0.5, "e8e4f8"], [213, 110.5, 7, 0.5, "e8e4f8"]]:
+		r.f(q[0], q[1], q[2], q[3], Color(q[4]))
+	r.f(195, 118, 25, 0.5, Color("8c88b8"))
+	if not _olvas:
+		r.f(203, 109, 8, 2, Color("f2ead8")); r.f(203, 111, 8, 0.5, Color("b4a894")); r.f(207, 109, 3.5, 2, Color("2458b0")); r.f(207, 109, 0.5, 2, Color("9c8e80")); r.f(204, 109.5, 2, 1, Color("9c3a48"))
+	if _fatyol > 0.0:      # a torony csúcsáról lobog
+		_fatyol = minf(1.0, _fatyol + r.dt * 0.35)
+		var h := int(44.0 * smoothstep(0.0, 1.0, _fatyol))
+		for i in h * 2:
+			var u := i / 88.0
+			var y := roundf((5.0 - sin(u * 3.0) * 1.0 + u * 9.0 + sin(u * 7.0 - r.t * 3.0) * 3.0 * u) * 2.0) / 2.0
+			var m := 1.0 + 2.5 * sin(u * PI)
+			r.f(177.0 + i * 0.5, y, 0.5, m, Color("3c5cdc"))
+			r.f(177.0 + i * 0.5, y, 0.5, 0.5 if m < 2.5 else 1.0, Color("7c9cf4"))
+			if i % 17 == 9:
+				r.f(177.0 + i * 0.5, y + 1.0, 0.5, 0.5, Color("f4f0ff"))
+
 func _harang() -> void:      # a kis csengőre a torony felel, a galambok fölszállnak róla
 	_bl.play("nyul")
 	Beall.hang("ding", -10.0, 2.2)
@@ -748,6 +809,7 @@ func _bodek(r: Rajz) -> void:
 		r.f(q[0] - 2.5 + b, 81.5 + y, 5.5, 2.5, Color(q[2]))
 		r.f(q[0] - 2 + b, 81 + y, 4, 0.5, Color(q[2]).lightened(0.12))
 		r.f(q[0] - 2.5 + b, 84 + y, 0.5, 2, Color(q[2]))
+	_pad(r)
 	# puncsosüst gőze
 	for i in 5:
 		var u := fposmod(r.t * 0.35 + i * 0.2, 1.0)
@@ -813,6 +875,9 @@ func _fara() -> void:
 	var magatol := false
 	while _becsben and _csillag < 2:
 		await get_tree().process_frame
+		if _olvas:
+			_tetlen = 0.0
+			continue
 		if not magatol and _elakadt(16.0):
 			magatol = true
 			if _csillag == 0:

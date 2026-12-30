@@ -99,8 +99,59 @@ signal _bent
 func _mondja(m: Array) -> void:
 	await mond_szoveg(bluem, Mondat.szoveg(m))
 
+# A gurulós kacsa mutatja az utat (Virág, 2026-12-30: „az ovisnál valami vezesse Bluemet”): lepottyan a polcról, a szőnyegig gurul, és ott várja; a kör után az ajtóig.
+# Mindig megvárja: ha Bluem elmarad, visszanéz rá, és sípol egyet. Lökdösni nem kell, és kikerülni is lehet.
+var _kx := 388.0
+var _kcel := 388.0
+var _ky := 153.0
+var _kv := 0.0
+var _kbal := true
+var _kvar := 0.0
+var _kbic := 0.0
+func _kacsa() -> void:
+	var kr := (load("res://art/fejezet1/ovi_panel.png") as Texture2D).get_image().get_region(Rect2i(388, 153, 17, 17))
+	kr.convert(Image.FORMAT_RGBA8)
+	for y in 17:
+		for x in 17:
+			if kr.get_pixel(x, y).v < 0.35:
+				kr.set_pixel(x, y, Color(0, 0, 0, 0))
+	var kt := ImageTexture.create_from_image(kr)
+	Rajz.uj(self, 2, func(r: Rajz):
+		if _ky > 153.0:
+			r.p(387, 152, 17, 17, Color("161328"))      # üres helye a polcon
+		if _kcel != 388.0 and _ky < 207.0:      # leugrik
+			_kv += 420.0 * r.dt
+			_ky = minf(207.0, _ky + _kv * r.dt)
+			_kx -= 26.0 * r.dt
+			if _ky >= 207.0:
+				Beall.hang("csippan", -14.0, 0.5)
+				_kbic = 0.4
+		elif _ky >= 207.0 and is_instance_valid(bluem):
+			var elore := signf(_kcel - _kx)
+			var tav := absf(bluem.position.x - (_kx + 8.0))
+			if absf(_kcel - _kx) > 1.0 and tav < 62.0:      # megy, amíg Bluem a közelében van
+				_kx = move_toward(_kx, _kcel, 46.0 * r.dt)
+				_kbal = elore < 0.0
+				_kvar = 0.0
+			elif tav > 40.0:      # különben várja, és néha szól neki
+				_kvar += r.dt
+				if _kvar > 3.2:
+					_kvar = 0.0
+					_kbal = bluem.position.x < _kx
+					_kbic = 0.5
+					Beall.hang("csippan", -15.0, 0.45)
+		_kbic = maxf(0.0, _kbic - r.dt)
+		if _ky >= 207.0:
+			r.p(_kx + 2, 223, 13, 1, Color(0.05, 0.03, 0.08, 0.45))
+		var y := _ky - (2.0 if _kbic > 0.0 and fposmod(_kbic, 0.25) > 0.12 else 0.0)
+		r.draw_set_transform(Vector2(roundf(_kx) + (17.0 if not _kbal else 0.0), roundf(y)), 0.0, Vector2(-1 if not _kbal else 1, 1))      # a rajzon balra néz
+		r.draw_texture(kt, Vector2.ZERO)
+		r.draw_set_transform(Vector2.ZERO))
+
 func _fut() -> void:
+	_kacsa()
 	await var_(0.6)
+	_kcel = 316.0
 	Mutatvany.ovi(self)      # amíg be nem ül a körbe, a polcnál és a játékoknál nézelődhet
 	# tízórai a padon: banános vagy epres tej, egy jut
 	var tej := {"van": true}
@@ -113,6 +164,7 @@ func _fut() -> void:
 		await Etel.nyit(self, "tej")
 		iranyit(bluem, 300, 452, 40), Rect2(350, 178, 28, 20), Vector2(364, 178), true)
 	hely(296, 303, func(): _bent.emit(), true, true, Vector2(303, 172))
+	helyek[-1].fo = true
 	iranyit(bluem, 300, 452, 40)
 	sugo("sug_jar")
 	await _bent
@@ -200,7 +252,9 @@ func _szet(e: String) -> void:
 	hely(450, 460, func(): _bent.emit(), true, true, Vector2(456, 150))
 	helyek[-1].fo = true
 	_ajto()
-	iranyit(bluem, 280, 460, 42)
+	_kcel = 428.0
+	Mutatvany.ovi_bent(self, e)
+	iranyit(bluem, 30, 460, 42)
 	sugo("sug_jar")
 	await _bent
 	sugo("")

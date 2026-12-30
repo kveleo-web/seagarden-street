@@ -151,7 +151,8 @@ var uszas := 0.0      # a címképről induláskor és a végén a hang is elús
 
 # --- vágás (Virág, 2026-12-29: az átúszás „gázos”, „mint egy slideshow”) ---
 # Két hely között nincs áttűnés és elsötétülés: a régi kép egy pillanatig áll, alatta már a következő hely szól, aztán egyetlen kockában ott vagyunk.
-const TART := 0.38
+const TART := 0.12
+const PEREG := 0.7      # ennyi idő alatt pereg le az előző hely képe (shaders/atvalt.gdshader)
 var atlep := false      # a játékos maga vitte át Bluemet (nyitott ajtó): várakozás nélkül, azonnal
 var _allo: CanvasLayer
 var _allo_n := 0
@@ -174,6 +175,8 @@ func kimerevit(ujra := false) -> void:
 	k.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	k.size = Vector2(480, 270)
 	k.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	k.material = ShaderMaterial.new()
+	k.material.shader = preload("res://shaders/atvalt.gdshader")
 	_allo.add_child(k)
 	add_child(_allo)
 	_allo_n += 1
@@ -194,8 +197,16 @@ func elvag(tart := TART) -> void:
 			await get_tree().process_frame
 		else:
 			await get_tree().create_timer(tart, false).timeout
+		if allokep():      # lepereg, közben alatta már él az új hely
+			var lap := _allo
+			var tw := lap.create_tween()
+			tw.tween_property(lap.get_child(0).material, "shader_parameter/u", 1.0, PEREG)
+			tw.tween_callback(func():
+				if is_instance_valid(lap):
+					if lap == _allo:
+						_allo = null
+					lap.queue_free())
 	atlep = false
-	_elenged()
 
 # egy jeleneten belüli váltás: a fekete lap helyett is vágás
 func takar(lap: ColorRect, be: bool) -> void:
@@ -582,7 +593,7 @@ func hurok(hova: Node, nev: String, honnan := 0.0) -> AudioStreamPlayer:
 func szol(hova: Node, nev: String, db := -6.0) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
 	p.stream = hangja(nev)
-	p.volume_db = db
+	p.volume_db = db + AnyuSorok.db(nev)
 	hova.add_child(p)
 	p.finished.connect(p.queue_free)
 	p.play()

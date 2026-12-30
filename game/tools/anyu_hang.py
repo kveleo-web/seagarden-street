@@ -1,4 +1,4 @@
-"""A család kimondott mondatai (Virág választásai, 2026-12-27: anyu Vera, papa Miklós, apu Tamás (2026-12-29), nagyi „Fake Nagyi”) -> tools/forras/anyu/*.mp3, hang/sz_*.wav.
+"""A család kimondott mondatai (Virág választásai, 2026-12-27: anyu Vera, papa Miklós, apu Pál (2026-12-30), nagyi „Fake Nagyi”) -> tools/forras/anyu/*.mp3, hang/sz_*.wav.
 python3 tools/anyu_hang.py felvesz [név eleje, pl. asztal]   (kreditbe kerül; ami már megvan, azt nem veszi föl újra)
 python3 tools/anyu_hang.py vag       (mondatokra vágja; a hang magassága és hangereje itt áll)"""
 import re, sys, os, json, subprocess, wave, numpy as np
@@ -18,11 +18,14 @@ CS = {      # egy felvétel egy hangulat; a szám a hangmagasság (idősebb anyu
 CS |= {'libibest': (.84, 'ht_a2')}      # Budapest neve Huntáziában (Virág, 2026-12-30); az 'oreg' után áll. Az angolt „Libby-best” alakban kell kérni, különben elmosódik
 CS |= {'vettuk': (.84, 'ht_k4')}      # újra fölvéve (Virág, 2026-12-29); az 'oreg' után áll, hogy vágáskor ez maradjon meg
 CS |= {'asztal_anyu': (.9, 'i_v9 i_v6 i_h2 i_h3'), 'asztal_apu': (1, 'i_v1 i_v3 i_v4 i_v8 i_v5 i_v7'), 'asztal_papa': (1, 'i_p1 i_p2 i_s1 i_s3 i_h5'), 'asztal_nagyi': (1, 'i_n1 i_n2 i_n3 i_s2 i_h4')}
+# anyu németje egy leheletnyivel magyarosabb (Virág, 2026-12-30), és nyugodtabban mondja; a 'nemet' után áll
+CS |= {'dnemet_a': (.9, 'n_g1 n_g2 n_g3 a_anyu1 a_anyu2'), 'dnemet_b': (.9, 'f_a4 f_a5')}
 KIE = {'asztal_apu': 'hKhfFLXtMF0fNNwqR5iD', 'asztal_papa': 'zqSgQYLgidMI4Wt9Eiri', 'asztal_nagyi': 'GR7sEEuYK7zwbszBt9zK'}      # nagyi: „Fake Nagyi”, Virág saját hangja (2026-12-27)
 ELO = {'i_v1': '[quietly, hesitant] ', 'i_v3': '[mumbling] ', 'i_v8': '[quietly] ', 'i_v5': '[tired, apologetic] ', 'i_v7': '[quietly, unsure] '}
 # Hol áll, miközben mondja: [a szoba első visszaverődései (ms, erő), tompítás Hz]. Lecsengő visszhang nincs, a terek tele vannak holmival.
 CSEMPE, SZOBA, AUTO, BOLT = [((7, .34), (11, .3), (17, .24), (23, .18), (31, .12)), 8500], [((9, .26), (15, .2), (26, .12)), 5200], [((3, .42), (5, .36), (8, .28)), 3600], [((13, .24), (21, .2), (34, .16), (43, .1)), 6500]
-HOL = {'flida': BOLT, 'nyar': SZOBA, 'otthon': CSEMPE, 'haz': CSEMPE, 'szoba': SZOBA, 'oreg': CSEMPE, 'vettuk': CSEMPE, 'libibest': CSEMPE, 'konyha': CSEMPE, 'dallas': SZOBA, 'sotet': CSEMPE, 'nemet': AUTO}
+HOL = {'flida': BOLT, 'nyar': SZOBA, 'otthon': CSEMPE, 'haz': CSEMPE, 'szoba': SZOBA, 'oreg': CSEMPE, 'vettuk': CSEMPE, 'libibest': CSEMPE, 'konyha': CSEMPE, 'dallas': SZOBA, 'sotet': CSEMPE, 'nemet': AUTO, 'dnemet_a': AUTO, 'dnemet_b': BOLT}
+MAGYAROS = '[slight Hungarian accent] '
 def terben(a, hol):
     ki = a.copy()
     for ms, v in hol[0]: d = int(ms * R / 1000); ki[d:] += sosfilt(butter(1, 2600 + 14000 / ms, fs=R, output='sos'), a)[:-d] * v
@@ -30,7 +33,7 @@ def terben(a, hol):
 def lista():
     for nev, (m, k) in CS.items():
         if len(sys.argv) > 2 and not nev.startswith(sys.argv[2]): continue
-        for ny in (['de'] if nev == 'nemet' else ['hu'] if nev in KIE or nev == 'asztal_anyu' else ['hu', 'en']): yield nev, m, k.split(), ny
+        for ny in (['de'] if 'nemet' in nev else ['hu'] if nev in KIE or nev == 'asztal_anyu' else ['hu', 'en']): yield nev, m, k.split(), ny
 os.makedirs(F, exist_ok=True)
 if sys.argv[1] == 'felvesz':
     from concurrent.futures import ThreadPoolExecutor
@@ -38,7 +41,7 @@ if sys.argv[1] == 'felvesz':
         nev, _, k, ny = a; ki = f'{F}{nev}_{ny}.mp3'
         if os.path.exists(ki): return ki, 'megvan'
         if not KIE.get(nev, 'x'): return nev, 'nincs hozzá hang'
-        r = subprocess.run([sys.executable, 'tools/beszed.py', KIE.get(nev, HANG[ny]), ki, '\n'.join(ELO.get(x, '') + T[x][ny == 'en'] for x in k), 'eleven_v3', ny, '0.5' if nev in KIE else '0.0'], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, 'tools/beszed.py', KIE.get(nev, HANG[ny]), ki, '\n'.join((MAGYAROS if nev.startswith('dnemet') else ELO.get(x, '')) + T[x][ny == 'en'] for x in k), 'eleven_v3', ny, '0.5' if nev in KIE or nev.startswith('dnemet') else '0.0'], capture_output=True, text=True)
         return ki, (r.stdout + r.stderr).strip().split('\n')[-1]
     with ThreadPoolExecutor(3) as p:
         for x in p.map(f, lista()): print(*x, flush=True)

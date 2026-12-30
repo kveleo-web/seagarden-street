@@ -284,8 +284,14 @@ func _leulok() -> void:
 			await var_(1.2)
 		await _szolal("anyu", "ht_t1", 1.6)
 		await mond(_terr, "ht_t2", {"auto": 1.3})
+		await _szolal("anyu", "ht_tz1", 1.6)      # Terrence nem felel rá, csak elneveti magát
+		await var_(0.9)
 		await _szolal("anyu", "ht_b2", 1.6)
 		await _szolal("apu_", "ht_b3", 1.6)
+		await var_(1.2)
+		await _szolal("apu_", "ht_tz2", 1.4)
+		await mond(_terr, "ht_tz3", {"auto": 1.3})
+		await _szolal("anyu", "ht_tz4", 1.6)
 		_volt["kesz"] = true
 	elif _ev == 2:
 		await _szolal("anyu", "ht_c0", 1.6)
@@ -372,6 +378,10 @@ func _estere() -> void:
 	tw.tween_property(_eg2, "modulate:a", 1.0, 11.0).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(self, "_szint", _szint * 0.8, 11.0).set_trans(Tween.TRANS_SINE)
 	await get_tree().create_timer(3.0, false).timeout
+	await _szolal("anyu", "ht_tz5", 1.6)
+	await mond(_terr, "ht_tz6", {"auto": 1.3})
+	await _szolal("anyu", "ht_tz7", 1.6)      # Bluemnek mondja, mintha Terrence ott se lenne
+	await var_(1.0)
 	await _szolal("anyu", "ht_b4", 1.2)
 	# kitérni lehet, nemet mondani nem
 	var mit: Array = [["ht_f1", ["ht_f1a", "ht_f1b"]], ["ht_f2", ["ht_f2a", "ht_f2b"]], ["ht_f3", ["ht_f3a"]]]

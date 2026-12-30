@@ -53,7 +53,7 @@ func _ready() -> void:
 	Rajz.uj(self, 0, _paros)
 	neni = figura("neni", VARRAT + 262.0, 210, false)
 	anyu = figura("anyu", VARRAT + 398.0, 212, true)
-	bluem = figura("bluem", VARRAT + 423.0, 212, true)
+	bluem = figura("bluem", VARRAT + 452.0, 212, true)      # ott lép ki, ahol bent az ajtó volt: a váltás alatt nem ugrik
 	bluem.z_index = 2
 	Rajz.uj(self, 5, _elol)
 	Parafuggony.uj(self, VARRAT + 4.0, 460.0, [Color("3a3f60"), Color("6e6486"), Color("44445c")])
@@ -188,9 +188,9 @@ func _no() -> void:
 func _indul() -> void:
 	await var_(0.5)
 	setal(anyu, VARRAT + 300.0, 40)
-	if kerdez:
-		await setal(bluem, VARRAT + 326.0, 40)
-		await _neninel()
+	await setal(bluem, VARRAT + 326.0, 44)
+	await _neninel()
+	_pletykal()
 	anyu.flip_h = true
 	_anyu_el()
 	_halad = true
@@ -238,6 +238,11 @@ func _neninel() -> void:
 	bluem.flip_h = true
 	anyu.flip_h = true
 	var kimondta := false
+	if not kerdez:
+		await mond(neni, "nn_0", {"auto": 1.6})
+		await mond(anyu, "nn_0b", {"auto": 1.4})
+		await var_(0.3)
+		return
 	if Beall.koszont:
 		await mond(neni, "nn_1", {"auto": 1.6})
 		kimondta = not await Nyel.fut(self, bluem, "nn_b1")
@@ -261,9 +266,55 @@ func _neninel() -> void:
 	_szoba = "mondta" if kimondta else "nem" if Beall.koszont else "neni"
 	await var_(0.4)
 
+# Szemtől szembe kedves volt. Alig fordulnak el, már egy ismerősének mondja (Virág, 2026-12-30). Nem Bluemnek szól: felirat nincs, csak hallani, a párában is, míg fel nem nő.
+# Aki megáll, végighallgathatja. Anyu nem fordul vissza.
+var _pl: AudioStreamPlayer
+var _pl_ki := false
+const PL_BARAT := [[4.9, 6.4], [12.4, 14.6], [19.0, 20.6], [31.0, 33.2], [35.7, 37.6]]      # mikor beszél a másik (mp, hang/pletyka_hu.ogg)
+func _pletykal() -> void:
+	var b := figura("vevo_b", VARRAT + 505.0, 211, true)
+	var v := VARRAT + 288.0
+	setal(b, v, 58)
+	await var_(1.0)
+	neni.flip_h = false
+	var van := ResourceLoader.exists("res://hang/pletyka_%s.ogg" % Beall.nyelv)
+	if not van:      # angolul még nincs fölvéve: addig buborékban
+		while is_instance_valid(b) and b.position.x > v + 12.0:
+			await get_tree().process_frame
+		for i in 11:
+			if not is_instance_valid(b) or bluem.position.x < VARRAT - 20.0:
+				break
+			await mond(neni if i % 2 == 0 else b, "pl_%d" % (i + 1), {"auto": 1.2, "vele": bluem})
+		_pl_ki = true
+		return
+	_pl = AudioStreamPlayer.new()
+	_pl.stream = load("res://hang/pletyka_%s.ogg" % Beall.nyelv)
+	_pl.volume_db = -4.0
+	add_child(_pl)
+	_pl.play()
+	var k := -1
+	while is_instance_valid(_pl) and _pl.playing:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+		var t := _pl.get_playback_position()
+		var tav := maxf(0.0, VARRAT + 262.0 - bluem.position.x)
+		_pl.volume_db = -4.0 - tav * 0.03 - 60.0 * smoothstep(LANGOS + 190.0, LANGOS + 130.0, bluem.position.x)
+		var barat: bool = PL_BARAT.any(func(q): return t > q[0] and t < q[1])
+		if is_instance_valid(b) and b.position.x < v + 2.0:
+			var uj := int(t / 0.9) % 3
+			if uj != k:      # a néni magyaráz, a másik bólint
+				k = uj
+				if not barat:
+					neni.play("nyul") if uj == 1 else allj(neni)
+				else:
+					allj(neni)
+				b.position.y = 211.0 + (0.0 if barat or uj else 1.0)
+	_pl_ki = true
+
 # Csak akkor kezdik, amikor Bluem már látja őket. Nem neki beszélnek; amíg a közelben van, folytatják.
 func _beszelgetnek() -> void:
-	while bluem.position.x > LANGOS + 235.0:
+	while bluem.position.x > LANGOS + 235.0 or (not _pl_ki and bluem.position.x > LANGOS + 135.0):      # előbb a néni hangja marad el
 		await get_tree().process_frame
 	for i in 10:
 		if not is_inside_tree() or bluem.position.x < 40.0:

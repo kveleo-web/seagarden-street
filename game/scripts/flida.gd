@@ -377,11 +377,21 @@ func _process(delta: float) -> void:
 		_eso.volume_db = lerpf(_eso.volume_db, lerpf(-24.0, -52.0, bent), minf(1.0, delta * 3.0))
 	if bluem == null:
 		return
+	_figy = move_toward(_figy, 1.0 if _figyel else 0.0, delta * 1.6)
+	if _figy > 0.0:
+		_radio.volume_db -= 14.0 * _figy * minf(1.0, delta * 6.0)
+		_bolt.volume_db -= 12.0 * _figy * minf(1.0, delta * 6.0)
+		if is_instance_valid(_nok):
+			_nok.volume_db -= 16.0 * _figy * minf(1.0, delta * 6.0)
 	# kint hideg, bent meleg a fény: az ajtóban vált át
 	for f in _alakok:
 		f.modulate = KINT.lerp(BENT, smoothstep(AJTO - 26.0, AJTO + 14.0, f.position.x))
 		if f.position.x < AJTO:
 			f.modulate = f.modulate.lerp(Color(1.0, 0.56, 0.8), _neon.hat(f.position.x) * 0.6)
+	if _figy > 0.0:
+		for f in _alakok:
+			if f != anyu and f != bluem and f != orseg:
+				f.modulate = f.modulate.lerp(Color(0.42, 0.36, 0.52), _figy * 0.75)
 	_megnez()
 	_kovet_or(delta)
 
@@ -425,21 +435,41 @@ func _polc(x: float, cimke: String, mondat: String, szo: String) -> void:
 func _mondja(k: String) -> void:      # menet közben, magában
 	await mond(bluem, k, {"auto": 1.4, "vele": bluem})
 
+var _figyel := false
+var _figy := 0.0
 func _indul() -> void:
 	await var_(0.6)
 	iranyit(bluem, 16, 706, 44)
 	await setal(anyu, 600, 48)
 	anyu.flip_h = false
+	# Anyu csak akkor kér, amikor Bluem már látja (Virág, 2026-12-30: mennyire tiszta, hogy anyu akar valamit). Addig szólongatja.
+	var var_ := 0.0
+	while _el and (bluem.position.x < 430.0 or _foglalt):
+		await get_tree().process_frame
+		var_ += get_process_delta_time()
+		if var_ > 11.0 and not _foglalt:
+			var_ = 0.0
+			mond(anyu, "f_hivas", {"auto": 1.8})
 	if not _el:
 		return
+	elenged()
+	allj(bluem)
+	bluem.flip_h = false
+	_figyel = true      # a bolt elcsendesedik, a többiek félhomályba kerülnek; anyu, Bluem és az őr nem
+	anyu.flip_h = true
 	await mond(anyu, "f_a1", {"auto": 1.8})
-	if _el:
-		await mond(anyu, "f_a1b", {"auto": 2.4})
-	while _el and _foglalt:      # épp megnéz valamit
-		await get_tree().process_frame
+	anyu.flip_h = false
+	anyu.play("nyul")      # sorra megfogdossa a tégelyeket
+	Beall.hang("tegely_ra", -16.0, 1.0)
+	await mond(anyu, "f_a1b", {"auto": 2.4})
+	allj(anyu)
+	anyu.flip_h = true
+	iranyit(bluem, 16, 706, 44)
 	if _el and jatekos:      # két gondolata van; mindkettő jó (Virág, 2026-12-29: legyen egyértelmű, hogy az őrt is meg lehet kérdezni)
 		elenged()
 		var mit: int = await Ketto.valaszt(self, ["v_keres", "v_megkerdez"])
+		_figyel = false
+		anyu.flip_h = false
 		if mit == 1:
 			_orhoz()
 			return
