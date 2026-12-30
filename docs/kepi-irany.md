@@ -280,4 +280,10 @@ A város valódi nevét sehol nem írjuk le; a játékban Seagarden. A képek ne
   - *Átvehető jelenetkép:* domb tetején faragott király, a palástján filctollas firka. Faragott, szárnyas kapu; alatta tiszta kavicsos út, mellette a fűben kitaposott ösvény, mindenki azon jár. Üres beton virágtartó. Lásd a politikáról szóló szabályt a CLAUDE.md-ben. Az oszlopok 2003 körüliek (Bluem 19), a tábla 2010-es (Bluem 26): leghamarabb a 26 éves vonatos hazaútnál lehet kész az egész, gyerekkorban nincs ott.
 - **A húsüzem (Virág, 2026-12-30; név nélkül):** az alacsony kertes házak utcája végén egyszer csak ott az üzem: halványzöld, magas épület fehér táblákkal befoltozott ablakokkal, vastag csövek a tető magasságában, vörös téglakémény, létrák, hosszú hullámlemez fal, amelyen nem látni át. Ember nincs a képen.
   - *Ötlet:* a morajlásnak („mintha erőmű lenne a település határában”) lehet ilyen háttere: a csövek a házak fölött, a hang a fal mögül. Hogy mi az, nem mondja meg semmi. Döntés nincs róla.
-  - Virág szerint ő sosem járt ott (2026-12-30). Ezért ez nem emlékhelyszín: Bluem sem megy oda, legfeljebb messziről látszik a kéménye.
+  - Virág először azt írta, sosem járt ott, aztán pontosított: „sétáltam erre is” (2026-12-30). Tehát ismerős környék, ahol elmegy az ember; konkrét emlék nincs hozzá, az üzemben nem járt. Átmenő utca lehet, önálló jelenet nem.
+- **Az üzem környéke (Virág, 2026-12-30; nevek nélkül):**
+  - *Hosszú romház a buszmegállónál:* földszintes, sárga, rózsaszín ablakkeretekkel, sávokban lejött vakolat, alatta tégla; az első ablak friss forgácslappal lezárva, a többi rács mögött, a sor a távolba fut. A járdán világosabb, foltozott csík.
+  - *Üzembejárat:* ablaktalan, fehér hullámlemez fal, rajta nagy, kétrészes, ovális embléma folyóírással; bordó lábazat, előtte levágott ágú platán.
+  - *Fasor:* egyemeletes, hosszú sárga ház rózsaszín lábazattal, előtte sűrű, kopasz fasor, egy járókelő piros szatyorral.
+  - *Volt tejbolt:* fehér fal, sárga keretezés, bordó lábazat és kétszárnyú ajtó, két ablak belülről lefehérítve, rajtuk ottmaradt kék tehenes matricák. Cégér nincs, csak ezekből derül ki, mi volt.
+  - *Befalazott épület:* kétemeletes, bézs, minden nagy ablaka befalazva, egy-két helyen kilátszik a tégla; előtte csonkolt fa és ferde villanyoszlopok.
