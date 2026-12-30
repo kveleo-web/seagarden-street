@@ -18,7 +18,7 @@ CS = {      # egy felvétel egy hangulat; a szám a hangmagasság (idősebb anyu
 CS |= {'libibest': (.84, 'ht_a2')}      # Budapest neve Huntáziában (Virág, 2026-12-30); az 'oreg' után áll. Az angolt „Libby-best” alakban kell kérni, különben elmosódik
 CS |= {'vettuk': (.84, 'ht_k4')}      # újra fölvéve (Virág, 2026-12-29); az 'oreg' után áll, hogy vágáskor ez maradjon meg
 CS |= {'asztal_anyu': (.9, 'i_v9 i_v6 i_h2 i_h3'), 'asztal_apu': (1, 'i_v1 i_v3 i_v4 i_v8 i_v5 i_v7'), 'asztal_papa': (1, 'i_p1 i_p2 i_s1 i_s3 i_h5'), 'asztal_nagyi': (1, 'i_n1 i_n2 i_n3 i_s2 i_h4')}
-KIE = {'asztal_apu': '6vbpfSP90eFGo979ywgW', 'asztal_papa': 'zqSgQYLgidMI4Wt9Eiri', 'asztal_nagyi': 'GR7sEEuYK7zwbszBt9zK'}      # nagyi: „Fake Nagyi”, Virág saját hangja (2026-12-27)
+KIE = {'asztal_apu': 'hKhfFLXtMF0fNNwqR5iD', 'asztal_papa': 'zqSgQYLgidMI4Wt9Eiri', 'asztal_nagyi': 'GR7sEEuYK7zwbszBt9zK'}      # nagyi: „Fake Nagyi”, Virág saját hangja (2026-12-27)
 ELO = {'i_v1': '[quietly, hesitant] ', 'i_v3': '[mumbling] ', 'i_v8': '[quietly] ', 'i_v5': '[tired, apologetic] ', 'i_v7': '[quietly, unsure] '}
 # Hol áll, miközben mondja: [a szoba első visszaverődései (ms, erő), tompítás Hz]. Lecsengő visszhang nincs, a terek tele vannak holmival.
 CSEMPE, SZOBA, AUTO, BOLT = [((7, .34), (11, .3), (17, .24), (23, .18), (31, .12)), 8500], [((9, .26), (15, .2), (26, .12)), 5200], [((3, .42), (5, .36), (8, .28)), 3600], [((13, .24), (21, .2), (34, .16), (43, .1)), 6500]

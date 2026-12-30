@@ -9,8 +9,8 @@ uniform float be = 1.0;
 uniform float ido = 0.0;
 float h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 vec3 mind(float x, float y) {
-	if (n > 1.5) return texture(lap2, vec2((clamp(x, 0.0, 43.5) + 0.25 + floor(kep + 0.5) * 44.0) / 1760.0, (y + 0.25) / 33.0)).rgb;
-	 return texture(lap, vec2((clamp(x, 0.0, 43.0) + 0.5 + floor(kep + 0.5) * 44.0) / 1760.0, (y + 0.5) / 33.0)).rgb; }
+	if (n > 1.5) return texture(lap2, vec2((clamp(x, 0.0, 43.5) + 0.25 + floor(kep + 0.5) * 44.0) / 2112.0, (y + 0.25) / 33.0)).rgb;
+	 return texture(lap, vec2((clamp(x, 0.0, 43.0) + 0.5 + floor(kep + 0.5) * 44.0) / 2112.0, (y + 0.5) / 33.0)).rgb; }
 void fragment() {
 	vec2 p = floor(UV * vec2(44.0, 33.0) * n) / n;
 	float t = floor(ido * 16.0);

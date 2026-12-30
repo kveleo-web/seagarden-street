@@ -11,8 +11,11 @@ const FENT := [[0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, 1], [6, 7, 8, 9, 7, 6, 8, 9, 10
 const LENT := [12, 13, 14, 15, 16, 17, 18, 19]
 const EGYUTT := [32, 33, 34, 35, 36, 37, 38, 39]
 const VERSENY := [26, 27, 28, 29, 30, 31]
+const FOCI := [40, 41, 42, 43, 44, 45]
+const GOL := [46, 47]
 const VIDRA := [20, 21, 22, 23, 24, 25]
 
+var foci := -1               # próbához: 1 mindig meccs, 0 mindig verseny; magától véletlen
 var nappal := false          # próbához: a hétvégétől
 var ejjel := false          # próbához: a szobája estéje
 var osszeall := false        # próbához: Bluem már a rúdnál áll
@@ -212,6 +215,9 @@ func _process(dt: float) -> void:
 	_nagyitas(dt)
 	_dupla()
 	_nevet = maxf(0.0, _nevet - dt)
+	_gol = maxf(0.0, _gol - dt)
+	if _meccsh:
+		_meccsh.volume_db = maxf(_hangs[1].volume_db + 3.0, -30.0 if _resz == 2 else -70.0)      # a gól lentre is lehallatszik
 	for k in _csalad:
 		var s: Sprite2D = _csalad[k]
 		var i: int = _csalad.keys().find(k)
@@ -516,10 +522,10 @@ func _teve(dt: float) -> void:
 		_tvzaj[i] = move_toward(_tvzaj[i], 1.0 - _tiszta(i), dt * 3.0)
 		var sor: Array = LENT if i == 0 else FENT[int(_t / 9.0) % 2]
 		if _resz == 2:
-			sor = VIDRA if i == 0 else VERSENY
+			sor = VIDRA if i == 0 else VERSENY if foci != 1 else GOL if _gol > 0.0 else FOCI
 		elif _kozep() > 0.3:
 			sor = EGYUTT
-		var temp := 0.16 if sor == VERSENY else 0.34 if sor == EGYUTT or sor == LENT else 0.5
+		var temp := 0.16 if sor == VERSENY else 0.22 if sor == GOL else 0.3 if sor == FOCI else 0.34 if sor == EGYUTT or sor == LENT else 0.5
 		var m: ShaderMaterial = _tv[i]
 		m.set_shader_parameter("kep", float(sor[int(_t / temp) % sor.size()]))
 		m.set_shader_parameter("zaj", _tvzaj[i])
@@ -533,6 +539,71 @@ func _teve(dt: float) -> void:
 			alap = -70.0
 		_hangs[i].volume_db = lerpf(_hangs[i].volume_db, alap + linear_to_db(maxf(0.001, (1.0 - _tvzaj[i]) * _tvbe[i])), minf(1.0, dt * 6.0))
 		_hos[i].volume_db = lerpf(_hos[i].volume_db, alap - 6.0 + linear_to_db(maxf(0.001, _tvzaj[i] * _tvbe[i])), minf(1.0, dt * 6.0))
+
+# A meccs (Virág, 2026-12-30): néhány végigjátszásban apuéknál foci megy a verseny helyett; papa följön, és elöl ül. Időnként olé, csörgés, taps.
+# Egyszer gól van; utána papa hazasétál a saját foteljébe. A hangok: tools/teve_hang.py.
+var _gol := 0.0
+var _papa_fent := false
+var _papa_hol := [280.0, 256.0]
+var _meccsh: AudioStreamPlayer
+const HOKEDLI := 220.0
+func _papa_ul(x: float, talp: float) -> void:
+	var p: Sprite2D = _csalad["papa"]
+	p.position.x = x
+	p.set_meta("y", talp)
+
+func _meccs() -> void:
+	_papa_fent = true
+	_papa_ul(HOKEDLI + 6.0, PADLO[1])
+	_meccsh = AudioStreamPlayer.new()
+	_meccsh.volume_db = -60.0
+	add_child(_meccsh)
+	var kor := 0
+	while is_inside_tree() and _resz == 2:
+		await var_(randf_range(4.0, 8.0))
+		if not is_inside_tree() or _resz != 2:
+			return
+		if kor == 1:      # előbb egy olé, aztán a gól
+			var ny: String = "tv_gol_" + ("en" if Beall.nyelv == "en" else "hu")
+			_meccsh.stream = Beall.hangja(ny)
+			_meccsh.play()
+			await var_(maxf(0.0, _meccsh.stream.get_length() - 10.0) + 0.9)      # előbb a beadás
+			_gol = 5.0
+			_nevet = 5.0
+			await var_(9.0)
+			_papa_haza()
+		else:
+			_meccsh.stream = Beall.hangja("tv_ole")
+			_meccsh.play()
+			await var_(9.0)
+		kor += 1
+
+func _papa_haza() -> void:
+	while _ul and _emelet() == 1:      # amíg együtt nézik, marad
+		await get_tree().process_frame
+	if _resz != 2:
+		return
+	var p: Sprite2D = _csalad["papa"]
+	p.visible = false
+	var f := figura("papa_nyar", HOKEDLI, PADLO[1], true)
+	f.z_index = 1
+	f.play("walk")
+	var s := _itt(1, HOKEDLI)
+	var cel := _itt(0, _papa_hol[0] - 8.0)
+	while s > cel and _resz == 2 and is_inside_tree():
+		s = maxf(cel, s - 27.0 * get_process_delta_time())
+		var h: Vector2 = _hol(s)[0]
+		f.flip_h = h.x < f.position.x if absf(h.x - f.position.x) > 0.01 else f.flip_h
+		f.position = h
+		await get_tree().process_frame
+	_figurak.erase(f)
+	f.queue_free()
+	_papa_vissza()
+
+func _papa_vissza() -> void:
+	_papa_ul(_papa_hol[0], _papa_hol[1])
+	_csalad["papa"].visible = true
+	_papa_fent = false
 
 # --- a rúd ---
 func _rud() -> void:
@@ -700,7 +771,9 @@ func _beszelget(szint: int) -> void:
 	await var_(2.2)
 	var sor: Array
 	if _resz == 2:
-		sor = [["apu_", "haz_f1"], ["anyu", "haz_f2"], ["apu_", "haz_f3"]] if szint == 1 else [["papa", "haz_v1"], ["nagy", "haz_v2"], ["papa", "haz_v3"]]
+		while szint == 0 and _papa_fent and _ul and _ult == n:      # nagyi egyedül nézi a vidrát, amíg papa haza nem ér
+			await get_tree().process_frame
+		sor = [["apu_", "haz_f1"], ["anyu", "haz_ff1"], ["apu_", "haz_ff2"], ["papa" if _papa_fent else "apu_", "haz_ff3"]] if szint == 1 and foci == 1 else [["apu_", "haz_f1"], ["anyu", "haz_f2"], ["apu_", "haz_f3"]] if szint == 1 else [["papa", "haz_v1"], ["nagy", "haz_v2"], ["papa", "haz_v3"]]
 	elif _tiszta(szint) < 0.6:
 		sor = [["apu_", "haz_h1"], ["anyu", "haz_h2"]] if szint == 1 else [["papa", "haz_h3"], ["nagy", "haz_h4"]]
 	elif szint == 1:
@@ -839,6 +912,15 @@ func _hatul_rajz(r: Rajz) -> void:
 		r.p(360, 242, 8, 5, Color("f6b85a"))
 		r.p(361 + int(_t * 9.0) % 4, 243, 3, 3, Color("fff0b8"))
 	if _resz < 3:
+		if _resz == 2 and foci == 1:      # papa hokedlije a tévé előtt
+			var hx := HOKEDLI + 4.0
+			r.p(hx - 10, 171, 20, 1, Color("d8b080"))
+			r.p(hx - 10, 172, 20, 2, Color("a87848"))
+			r.p(hx - 9, 174, 18, 2, Color("7c5434"))
+			for x in [-9, 6]:
+				r.p(hx + x, 176, 3, 13, Color("8c6040"))
+				r.p(hx + x, 176, 1, 13, Color("b08050"))
+			r.p(hx - 6, 183, 12, 1, Color("6a4630"))
 		for y in [189, 256]:      # samlik
 			r.p(SAMLI - 6, y - 11, 14, 2, Color("9a6a42"))
 			r.p(SAMLI - 6, y - 9, 14, 1, Color("5a3a26"))
@@ -1194,7 +1276,7 @@ func _szavas(be: bool) -> void:
 		_szok.z_index = 8
 		ui.add_child(_szok)
 		for q in [["anyu", 1, 268.0, Rect2(276, 152, 20, 36)], ["apu_", 1, 336.0, Rect2(302, 152, 20, 36)], ["papa", 0, 262.0, Rect2(268, 219, 22, 36)], ["nagy", 0, 340.0, Rect2(308, 219, 22, 36)]]:
-			_dolog(q[1], q[2], q[3], _szolit.bind(q[0]), func(): return _szok != null and not _szok.zseb.is_empty())
+			_dolog(q[1], q[2], q[3], _szolit.bind(q[0]), func(): return _szok != null and not _szok.zseb.is_empty() and not (_papa_fent and q[0] == "papa"))
 			_dolgok[-1]["mit"] = "szol"
 		return
 	for z in _szok.zseb:      # ami a zsebében maradt, azt lenyelte; este a párnája alá teszi (szobam.gd)
@@ -1278,7 +1360,7 @@ func _berendez() -> void:
 
 func _pentek() -> void:
 	_szol(_hangs[1], "sorozat")
-	_szol(_hangs[0], "valcer")
+	_szol(_hangs[0], "regi_film")      # Virág száma régi filmzeneként (tools/regi_film_zene.py)
 	_uj_bluem("bluem", 1, 234)
 	_bl.flip_h = true
 	_berendez()
@@ -1323,14 +1405,18 @@ func _hetvege() -> void:
 	_szint = Vector3(1, 1, 0.55)
 	_szog = 0.0
 	_eg.region_rect.position.x = 480.0
-	_szol(_hangs[1], "motor", 1.9)
+	if foci < 0:
+		foci = 1 if randf() < 0.4 else 0
+	_szol(_hangs[1], "tv_foci" if foci == 1 else "tv_verseny_en" if Beall.nyelv == "en" else "tv_verseny_hu")
 	_szol(_hangs[0], "vidra")
-	_macska.hol = Vector2(226, 189)
+	_macska.hol = Vector2(368 if foci == 1 else 226, 189)
+	if foci == 1:
+		_meccs()
 	_uj_bluem("bluem", 1, 330)
 	_bl.flip_h = true
 	_berendez()
 	_dolgok = _dolgok.filter(func(d): return d.fn != _rud and d.fn != _simogat)
-	_dolog(1, 226, Rect2(212, 168, 26, 22), _simogat)
+	_dolog(1, _macska.hol.x, Rect2(_macska.hol.x - 14, 168, 26, 22), _simogat)
 	_szavas(true)
 	await _sotet(false, 1.2)
 	_szabad = true
@@ -1339,7 +1425,7 @@ func _hetvege() -> void:
 	await var_(1.4)
 	await _szolal("nagy", "haz_hiv1", 1.5)
 	if not _ul:
-		await _szolal("apu_", "haz_hiv2", 1.5)
+		await _szolal("apu_", "haz_hivf1" if foci == 1 else "haz_hiv2", 1.5)
 	var ott := 0.0
 	var szolt := false
 	while true:
@@ -1354,7 +1440,7 @@ func _hetvege() -> void:
 			if _emelet() == 1:
 				_szolal("nagy", "haz_hiv3", 1.5)
 			else:
-				_szolal("apu_", "haz_hiv4", 1.5)
+				_szolal("apu_", "haz_hivf2" if foci == 1 else "haz_hiv4", 1.5)
 		if _megy_e() and ott < 70.0:
 			continue
 		if ott > 45.0 or _felelt >= 2 or (_szok.zseb.is_empty() and ((_ult >= 2 and ott > 8.0) or ott > 20.0)):      # két felelet elég; a harmadik már ugyanaz
@@ -1468,6 +1554,10 @@ func _agynal() -> void:
 		allj(_bl)
 
 func _kesobb() -> void:
+	if _papa_fent:
+		_papa_vissza()
+	if _meccsh:
+		_meccsh.stop()
 	_szabad = false
 	_haz.region_rect.position.x = 480.0
 	_eg.region_rect.position.x = 0.0
@@ -1476,7 +1566,7 @@ func _kesobb() -> void:
 	_tvzaj = [0.0, 0.0]
 	_dio = []
 	_szol(_hangs[1], "sorozat", 0.92)
-	_szol(_hangs[0], "valcer")
+	_szol(_hangs[0], "regi_film")      # Virág száma régi filmzeneként (tools/regi_film_zene.py)
 	_macska.hol = Vector2(304, 106)
 	_kutya = {"x": 34.0, "cel": 34.0, "bal": false}
 	if not robogos and not indul and innen < 3:      # előbb a saját szobája az emeleten

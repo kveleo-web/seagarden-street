@@ -115,6 +115,7 @@ func _oldalt() -> void:
 	_kez.z_index = 2
 	ui.add_child(_kez)
 	_radio = Radio.new()
+	_radio.adok = [1]
 	_radio.skala = Rect2(212, 204, 56, 8)
 	_radio.hol = Vector2(240, 192)
 	_tarto.add_child(_radio)

@@ -8,6 +8,8 @@ const KEZD := [1.4, 4.7, 7.4, 11.6, 15.37, 18.8, 23.14, 27.19]      # mikor kezd
 const VEGE := 29.9
 
 var be := false
+var adok := [0, 1, 2, 3, 4]      # mit fog itt be (Adok.AUTO); az osztrák határon csak a nyelvleckét (Virág, 2026-12-30)
+var _a := 0                      # ami épp szól
 var ado := -1
 var skala := Rect2()        # a világító skála
 var hol := Vector2.ZERO     # a szöveg alsó közepe
@@ -28,24 +30,36 @@ func _ready() -> void:
 func kapcsol() -> void:
 	Beall.hang("kattan", -10.0, 1.3)
 	ado += 1
-	be = ado < Adok.AUTO.size()
+	be = ado < adok.size()
 	_s = ""
 	_t = 0.0
 	if be:
-		_hang.stream = Beall.koros(Adok.AUTO[ado][0])
-		_hang.volume_db = -40.0
-		_hang.play()
-		create_tween().tween_property(_hang, "volume_db", ero - (0.0 if ado == 0 else 5.0), 0.8)
-		var tw := create_tween()      # a két adó között sistereg
-		tw.tween_property(_zaj, "volume_db", -22.0, 0.08)
-		tw.tween_property(_zaj, "volume_db", -60.0, 0.7).set_ease(Tween.EASE_IN)
+		szoljon(adok[ado])
 	else:
 		ado = -1
 		_hang.stop()
 	queue_redraw()
 
+func _hangero() -> float:
+	return ero - (0.0 if _a in [0, 1, 5] else 5.0)
+
+func szoljon(mi: int, honnan := 0.0) -> void:      # ezt az adót, innen
+	_a = mi
+	be = true
+	ado = maxi(0, adok.find(mi))
+	_s = ""
+	_t = honnan
+	_hang.stream = Beall.koros(Adok.AUTO[mi][0] if mi != 1 else "ado_lecke_en" if Beall.nyelv == "en" else "ado_lecke_hu")
+	_hang.volume_db = -40.0
+	_hang.play(honnan)
+	create_tween().tween_property(_hang, "volume_db", _hangero(), 0.8)
+	var tw := create_tween()      # a két adó között sistereg
+	tw.tween_property(_zaj, "volume_db", -22.0, 0.08)
+	tw.tween_property(_zaj, "volume_db", -60.0, 0.7).set_ease(Tween.EASE_IN)
+	queue_redraw()
+
 func ki() -> void:      # más kapcsolja ki
-	ado = Adok.AUTO.size()
+	ado = adok.size()
 	kapcsol()
 
 func _process(dt: float) -> void:
@@ -53,18 +67,25 @@ func _process(dt: float) -> void:
 		return
 	_t += dt      # saját óra: a böngészőben a hang helye nem kérdezhető le megbízhatóan
 	if _t > 0.9:      # a bekapcsolás átmenete után
-		_hang.volume_db = ero - (0.0 if ado == 0 else 5.0) - 16.0 * zavar
+		_hang.volume_db = _hangero() - 16.0 * zavar
 		_zaj.volume_db = lerpf(-60.0, -19.0, sqrt(zavar)) if zavar > 0.0 else -60.0
-	_mutato = lerpf(_mutato, float(ado) / (Adok.AUTO.size() - 1), minf(1.0, dt * 7.0))
+	_mutato = lerpf(_mutato, float(_a) / (Adok.AUTO.size() - 1), minf(1.0, dt * 7.0))
 	_s = ""
-	if ado == 0:
+	if _a == 0:
 		var t := fmod(_t, _hang.stream.get_length())
 		if t < VEGE:
 			for k in KEZD.size():
 				if t >= KEZD[k]:
 					_s = SOROK[k]
+	elif _a == 1:
+		var t := fmod(_t, _hang.stream.get_length())
+		var l: Array = Adok.LECKE["en" if Beall.nyelv == "en" else "hu"]
+		if t < l[6]:
+			for k in 6:
+				if t >= l[k]:
+					_s = Adok.AUTO[1][1][k]
 	else:
-		var a: Array = Adok.AUTO[ado]
+		var a: Array = Adok.AUTO[_a]
 		var i := Adok.sor(a[1], _t, a[2])
 		_s = a[1][i] if i >= 0 else ""
 	queue_redraw()

@@ -66,6 +66,8 @@ func _ready() -> void:
 	_radio.hol = Vector2(240, 30)
 	_radio.z_index = 6
 	add_child(_radio)
+	_radio.adok = [1]
+	_radio.szoljon(1)
 	Beall.hatterhang("motor", -17.0)
 	_moraj = Beall.hurok(self, "morajlas")
 	_moraj.volume_db = -60.0
@@ -73,6 +75,17 @@ func _ready() -> void:
 	_kerek.volume_db = -22.0
 	bemenet = Callable()
 	_fut()
+
+# A határ után bejön a hazai adó: bemondja magát, és jön a dal (Virág, 2026-12-30). Ha Bluem kikapcsolta a rádiót, csend marad; ha visszakapcsolja, már ez szól.
+var _hazai := false
+func _hazai_ado() -> void:
+	_radio.adok = [0]
+	if _radio.be:
+		_radio.szoljon(0, 1.1)
+		await var_(3.3)
+	_radio.adok = [5]
+	if _radio.be:
+		_radio.szoljon(5)
 
 func _eg(nev: String, z: int) -> Sprite2D:
 	var s := Sprite2D.new()
@@ -90,9 +103,7 @@ func _fut() -> void:
 	_all = true
 	Beall.hatterhang("", 0.0)
 	_kerek.stop()
-	if _radio.be:
-		_radio.ki()
-	Beall.hang("kattan", -16.0, 0.7)
+	Beall.hang("kattan", -16.0, 0.7)      # a motor áll, a rádió még megy: apu hallgatja végig
 	create_tween().tween_property(self, "_lampa", 0.0, 0.12)
 	Beall.hatterhang("tucsok", -26.0)
 	await var_(0.8)
@@ -136,6 +147,8 @@ func _bemegy(nev: String, x: float, mikor: float) -> void:
 	await create_tween().tween_property(f, "position:y", 212.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT).finished
 	await var_(mikor)
 	if nev == "apu_dzseki":
+		if _radio.be:
+			_radio.ki()
 		Beall.hang("dobban", -15.0, 1.2)
 	await setal(f, 347.0 - VEG, 40.0)
 	if _kapu == 0.0:
@@ -188,6 +201,9 @@ func _process(dt: float) -> void:
 		if ci is Sprite2D and ci.z_index < -28:      # csak az ég
 			ci.position.x = -20.0 - u * 0.012
 			ci.position.y = -_fel - 2.0      # kis ráhagyás, hogy fölül ne maradjon rés
+	if not _hazai and u < HA - 380.0 and (not _radio.be or _radio._t > 13.6 or u < 3000.0):      # a párnát még megvárja
+		_hazai = true
+		_hazai_ado()
 	var kozel := _torony_kozel()
 	_radio.zavar = kozel
 	_fel = 32.0 * smoothstep(0.0, 1.0, kozel)      # a kép fölnéz a toronyra, aztán vissza; az ég a helyén marad
