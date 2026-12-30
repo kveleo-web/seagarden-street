@@ -258,3 +258,10 @@ A város valódi nevét sehol nem írjuk le; a játékban Seagarden. A képek ne
 - **Este a téren (Virág, 2026-12-30):** a templomot alulról narancssárga reflektor világítja, a tornyok sisakja a fekete égbe vész, a lámpák kis narancs pontok, az összecsukott napernyők fehér oszlopok. A sétálóutca esti templomán ez már így van.
 - **A városi tévé (Virág, 2026-12-30; név nélkül):** egyetlen üvegajtó egy rózsaszín ház oldalán, kék, kockaszerű embléma, félig leeresztett reluxa, fölötte piros csőrács. Az egész tévé egy ajtó.
 - **Éjszaka a belvárosban (Virág, 2026-12-30):** sötétszürke házsor, és egyetlen hely van nyitva, egy cukrászda: három magas, meleg sárga ajtónyílás. A kastély szemből, messziről: U alakú, tompa sárgán megvilágítva, két magányos lámpa között, előtte üres, vörösesbarna tér és egy sor kőkocka. Tanulság: a fekete kép nagy részén nincs semmi, a fény kevés és messze van.
+- **Buszállomás és bolti utca délelőtt (Virág, 2026-12-30; nevek nélkül):**
+  - *Hajnali indulás:* alacsony, szürke váróépület, törött betonperem, faragott fakorlát, fehér busz bekapcsolt lámpával, mögötte alacsony nap.
+  - *Állomás:* nagy barna fű, fehér-kék buszok, lámpaoszlopok, magányos padok, kitaposott ösvény keresztben a parkon.
+  - *Kijelző:* két kék tábla egymás mellett, zöld pontmátrix. Ugyanabban a teremben az egyik 23, a másik 24 fokot mutat; a hosszú állomásnevek vége levágva; az érkező járatok közt egy, amelyik ugyanerről az állomásról jön. Szárazon, magyarázat nélkül átvehető, kitalált nevekkel.
+  - *Pénztárak:* két fehér műanyag ablak, 2-es és 3-as, zöld táblácskával, mindkettő besötétítve, körülöttük tele A4-es lapokkal.
+  - *Bolti utca:* sárga házsor, lakattal lezárt söröző, zöld ponyva, faládás növények, kovácsoltvas lámpák, messze az áruház fehér doboza az utca végén.
+  - *Járókelő:* rövid, szőke haj, fehér steppelt dzseki, bordó alj, fekete harisnya, magas sarkú, nagy fekete táska, siet. A sétálóutca mai felére való típus; senkit nem rajzolunk le fotó után, és a játék nem nevet rajta.
