@@ -91,7 +91,7 @@ const SZAVAK := {
 	"kez": ["kézbe vesz", "elveszi", "csinálja", "simogat", "megsimogatja", "fölveszi, leteszi", "nyitja, csukja", "megpróbálja", "bedugja", "kattint", "megfog egy babát", "elveszi a csillagot", "felveszi", "megérinti"],
 	"villa": ["megeszi", "egy falat", "megkóstolja", "leül vacsorázni"],
 	"vissza": ["vissza", "visszateszi a gombok közé", "hátra", "elég", "hagyja", "abbahagyja", "másképp kezdi", "leteszi", "leszáll", "elengedi"],
-	"tovabb": ["tovább", "megy tovább", "siet", "gyorsít", "vágta"],
+	"tovabb": ["tovább", "megy tovább", "gáz, fék", "siet", "gyorsít", "vágta"],
 	"ajto": ["bemegy", "kilép", "benyit", "felszáll", "kinyitja az ajtót", "becsukja az ajtót", "kimegy a többiekhez"],
 	"ceruza": ["rajzol", "kifesti", "a naplójába ír", "írja", "leírja"],
 	"tanc": ["táncol", "utánozza", "mutatja a mozdulatot"],

@@ -22,6 +22,7 @@ const HOLMI := [
 const HELY := [[326.0, 116.0, 2], [252.0, 240.0, 0], [462.0, 228.0, 0], [44.0, 128.0, 1], [106.0, 240.0, 0], [252.0, 222.0, 0], [336.0, 240.0, 0], [122.0, 240.0, 0]]
 const KESIK := [9.0, 4.5, 1.8, 0.0]      # hányadik doboz ma este, annyi ideig van máshol; a negyediknél már csak a tárgy marad
 
+var otthoni := true      # este van: a telefon órája ebből tudja
 var demo := false            # a demó utolsó estéje: a végén, sötétben, felvillan Terrence telefonja
 var este := false            # próbához: a doboz már lekerült az ágyról
 var bluem: AnimatedSprite2D
@@ -1583,7 +1584,7 @@ func _ejjelrajz() -> void:
 	bemenet = func(e: InputEvent):
 		if e.is_action_pressed("megse") or e.is_action_pressed("vissza") or (e is InputEventMouseButton and e.pressed and Rect2(342, 178, 30, 24).has_point(e.position)):
 			ki.b = true
-	while not ki.b and Beall.tetlen < 180.0:      # rajzolás közben gondolkodni is szabad
+	while not ki.b and not Beall.elakadt(180.0):      # rajzolás közben gondolkodni is szabad
 		if Input.is_action_pressed("ok") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			Beall.tetlen = 0.0      # hosszan húzott vonal közben se lépjen tovább
 		await get_tree().process_frame

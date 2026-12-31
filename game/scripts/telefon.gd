@@ -280,7 +280,7 @@ func _alatta(m: Vector2) -> int:
 
 func _hely(i: int) -> Rect2:
 	match _lap:
-		"fo": return Rect2(KEPERNYO.position.x + 8, KEPERNYO.position.y + 44 + i * 40, 104, 34)
+		"fo": return Rect2(KEPERNYO.position.x + 8, KEPERNYO.position.y + (40 + i * 37 if ev >= 41 else 44 + i * 40), 104, 34)
 		"bolt": return _cella(i)
 	return Rect2(24, _valasz_y() + i * 26, 288, 23)
 
@@ -353,7 +353,7 @@ func _r_fo(_h: Dictionary) -> void:
 		p(k.position.x, k.position.y + y, k.size.x, 1, Color("2f5677").lerp(Color("d6929e"), floorf(minf(u * 1.7, 1.0) * 8.0) / 8.0) if u < 0.6 else Color("286e82"))
 	for i in 9:
 		p(k.position.x + fposmod(i * 37.0 + _t * 4.0, 104.0), k.position.y + 116 + i * 7, 14, 1, Color("6cbcb8"))
-	ir(Beall.t("tf_ido%d" % ev), k.get_center().x, k.position.y + 22, VIL, true)
+	ir(Beall.t("tf_ido41e" if ev >= 41 and j.get("otthoni") == true else "tf_ido%d" % ev), k.get_center().x, k.position.y + 22, VIL, true)
 	for i in 3:
 		var r := _hely(i)
 		var el := i == _val
@@ -372,6 +372,11 @@ func _r_fo(_h: Dictionary) -> void:
 			2:
 				p(q.x + 7, q.y + 4, 6, 6, VIL); p(q.x + 8, q.y + 10, 4, 3, VIL); p(q.x + 9, q.y + 13, 2, 3, VIL); p(q.x + 9, q.y + 6, 2, 2, c)
 		ir(Beall.t(["tf_anyu", "tf_bolt", "tf_terkep"][i]), r.position.x + 36, r.position.y + 13, VIL if el else Color("b2b2bc"))
+	if ev >= 41:      # Norbi számlálója ide is eljutott, és ez is frissült (Virág, 2026-12-31)
+		p(k.position.x + 4, k.end.y - 27, k.size.x - 8, 26, Color(0.08, 0.1, 0.16, 0.6))
+		p(k.position.x + 4, k.end.y - 27, 2, 26, Color("d07a3a"))
+		ir(Beall.t("op_v3"), k.position.x + 10, k.end.y - 25, Color("f6b85a"))
+		ir(Beall.t("op_2"), k.position.x + 10, k.end.y - 13, Color("b2b2bc"))
 
 func _r_bolt(_h: Dictionary) -> void:
 	var k := KEPERNYO

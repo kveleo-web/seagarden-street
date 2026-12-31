@@ -2,6 +2,24 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-31: a játék megvár, a döntéseknek súlya van
+- **Szándék (Virág):** ne haladjon tovább a sztori kattintás nélkül; minden döntésnek legyen jó vagy rossz hatása, nehéz, de megtalálható; az oviban körül lehessen nézni; kontroller és tapintás; ne legyen animált képeskönyv, de új dolgot se találjunk ki.
+- **Megvalósítva:**
+  - Semmi nem dől el magától (`Beall.magatol_be` csak a próbarobotoké). A `Mondat`-ban külön sor a hallgatás („…”). A lenyelés (`nyel.gd`): a mondat a nyelve hegyén megáll; röviden nyomva kimondja, tartva vagy RT-vel lenyeli.
+  - Új összefüggések meglévő dolgokból: az őr arca a párás ablakban → a FLIDA kérdése; tízórai tej → második esély; homoksütik → a hazaút; lenyelt mondatok → az esti mesélés; megmaradt gondolatok → a füzér; paplan alatti két ellenőrzés → a bécsi fa fényei; kátyú → a téves jelek; saját számláló → a lakás zenéje.
+  - Az ovi a kör előtt és után végig bejárható. A két esti fénynél az ágy is választható.
+  - Rezgés (`Beall.rezeg`), kapcsolója a beállításokban; ravasz a lenyeléshez és az autózáshoz.
+  - A megoldókulcs: `docs/megoldokulcs.md`, `tools/megoldokulcs.py`.
+- **Futó játékban ellenőrizve:** tizennyolc demójelenet 200 mp-ig érintetlenül megvár (az autóút és a hazaút utazás, az folyik; a kantint és az estét külön néztük); a robot minden döntéses jelenet végére eljut; három hatás (füzér be és ki, homoksütik, lenyelés számlálója) külön próbán. Valódi Xbox-kontrollerrel nem próbáltuk.
+- **Kívülálló:** nem tudjuk.
+
+## 2026-12-31: CYBERCHEM RALLY és a frissítős humor
+- **Szándék (Virág):** Terrence játéka „kitalált kemikáliákkal tankolós álomszerű gta” legyen; ő átgondolt, tervezős ember, a játéka legyen az egésznek a kontrasztja. A kétappos délelőtt frissítős, buta humora több helyen legyen jelen, de az ő játékában ne.
+- **Megvalósítva (`autosjatek.gd`, `tools/autos.py`):** három párhuzamos út, köztük átjárható szántó; gáz, fék; négy szer, mindegyiknek oka van; a hatás a kocsitól a látóhatárig fut végig. A hibaviccek (lebegő fa, rózsaszín doboz) kikerültek, a készületlen rész kitűzött vázlat.
+- **A frissítés:** a kantin mennyezeti kijelzőjén Norbi számlálója, a hívás várójában („A szervező éppen frissít.”), a hívás visszacserélődő gombjainál, este Bluem telefonján. A telefon este most már este hetet mutat, nem reggel 8.47-et.
+- **Futó játékban ellenőrizve:** valódi megállás és tankolás a kútnál, tizenegy kép a négy szerről; a kantin és a telefon képe.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-30: a percek az égen
 - **Szándék (Virág):** Bluem appjában is látszódjon, hány perc van hátra, de legyen „sophisticated”. Eddig a szám eltűnt, amint az esti kép látszott.
 - **Megvalósítva (`ketapp.gd`, `_egen`; `tools/ketapp_szamok.py`):** nagy, talpas számjegyek az égen, a háztetők mögött, az ég színéből világosítva. Mindig a valódi időt mutatja, akárhová húzzuk az estét, és ahogy telik a délelőtt, lassan ereszkedik a tetők felé.

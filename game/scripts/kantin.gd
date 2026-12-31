@@ -286,7 +286,25 @@ func _kijelzo() -> void:
 	c.clip_contents = true
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(c)
-	Rajz.uj(c, 0, func(r: Rajz): Reklam.szeles(r, r.t + 8.8))      # a nyitó snitt után elölről
+	Rajz.uj(c, 0, _kijelzon)      # a nyitó snitt után elölről
+
+# Két reklámkör közé Norbi számlálója is befér (Virág, 2026-12-31: „a frissítős buta humor még több helyen”): a mennyezeten, frissítés gombbal, amit senki nem ér el.
+func _kijelzon(r: Rajz) -> void:
+	var t := fmod(r.t + 8.8, 15.0 * 2.0)
+	if t < 15.0 or t > 21.0:
+		Reklam.szeles(r, r.t + 8.8)
+		return
+	t -= 15.0
+	r.p(0, 0, 452, 50, Color("e8e2d4"))
+	r.p(0, 0, 452, 2, Color("d07a3a"))
+	Iras.rajzol(r, "0", Vector2(120, 11), Color("2c2a3a"), 3)
+	Iras.rajzol(r, Beall.t("op_1"), Vector2(150, 21), Color("6a6476"))
+	var g := Rect2(322, 14, 90, 22)
+	var nyomva := t > 3.0 and t < 3.25      # magától megnyomódik
+	r.p(g.position.x, g.position.y + (1.0 if nyomva else 0.0), 90, 22, Color("335856") if nyomva else Color("4a7a78"))
+	r.p(g.position.x, g.end.y - 2, 90, 2, Color("335856"))
+	var fr := Beall.t("as_abl3")
+	Iras.rajzol(r, fr, Vector2(roundf(367 - Iras.szeles(fr) / 2.0), 20), Color("ffeed0"))
 
 var _szl := -1
 var _szlt := 0.0

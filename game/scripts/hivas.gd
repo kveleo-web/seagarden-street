@@ -593,8 +593,7 @@ func _figyel() -> void:      # a kijelölés vagy az egér a némításra ért
 	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
 	tw.tween_method(func(x: float): _gx[0] = x, a, b, 0.2)
 	tw.tween_method(func(x: float): _gx[2] = x, b, a, 0.2)
-	if _csel == 1:
-		_uzen("hv_uj")
+	_uzen(["hv_uj", "hv_uj2", "hv_uj3"][_csel - 1])
 	await tw.finished
 	_csere = false
 
@@ -986,7 +985,7 @@ func _dia_rajz(r: Rajz) -> void:
 	match _dia:
 		"var":      # céges várószoba, zenével
 			_tavasz(r, _dt, false)
-			var s := Beall.t("hv_var")
+			var s := Beall.t("hv_var2" if fmod(Time.get_ticks_msec() * 0.001, 6.0) > 3.2 else "hv_var")
 			Snitt.logo(r, d.get_center().x - 5, d.position.y + 44, TENTA, Color("ffe0a0"))
 			Iras.rajzol(r, s, Vector2(roundf(d.get_center().x - Iras.szeles(s) / 2.0), d.position.y + 66), TENTA)
 			for i in 3:
