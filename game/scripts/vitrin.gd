@@ -3,7 +3,7 @@ extends Node2D
 # A krémes vitrin közelről, Bluem szemmagasságából. Hat tégely; egyik sincs teszternek jelölve.
 # Kettő majdnem egyforma. Kézbe lehet venni őket (német címke, Bluem egy mondata), és egyet odaadni anyának.
 # Amit Bluem kézbe vesz, arról lesz egy szava (Szocetli). Közben az üvegben látszik az őr: meg-megáll, és egyre közelebb jön.
-# Visszaadja a kiválasztott tégely sorszámát, -1-et, ha Bluem otthagyja a vitrint, -2-t, ha odaért az őr, -3-at, ha Bluem az üvegben őt nézi: megfordul, és megkérdezi (Virág, 2026-12-29).
+# Visszaadja a kiválasztott tégely sorszámát, -1-et, ha Bluem otthagyja a vitrint, -2-t, ha senki nem játszik (próbarobot), -3-at, ha Bluem az üvegben őt nézi: megfordul, és megkérdezi (Virág, 2026-12-29).
 
 signal _vege(i)
 
@@ -20,6 +20,7 @@ var j: Jelenet
 var _bg: Texture2D
 var _tegely: Texture2D
 var sel := 0
+var _elozo := 0
 var _kezben := -1          # melyik van kézben (-1: egyik sem)
 var _opcio := 0            # kézben: 0 = odaadom, 1 = visszateszem
 var _szol := false
@@ -29,6 +30,7 @@ var _rect: Array = []
 var allas: Dictionary      # {"ido": mp}: az őr útja megmarad, ha Bluem ellép a vitrintől
 var cetli: Szocetli
 var _or: SpriteFrames
+const ORNAGY := preload("res://art/dupla/or.png")      # nagyban rajzolva: ugyanakkora képpont, mint a tégelyeké
 var _lep := 0.0
 var _kesz := false
 
@@ -79,23 +81,38 @@ func _process(dt: float) -> void:
 	# amíg valaki beszél, az idő áll: az olvasás nem kerül időbe
 	if _szol or _kesz or _a < 0.9:
 		return
-	allas.ido += dt * Beall.turelem()
+	if _ott():      # odaért, és ott áll: a döntés Bluemé marad (Virág, 2026-12-31: semmi nem dől el magától)
+		if Beall.magatol_be and Beall.tetlen > 12.0:
+			_kesz = true
+			_vege.emit(-2)
+		return
+	allas.ido = minf(allas.ido + dt * Beall.turelem(), UT * (LEPES + ALL))
+	if _ott():
+		Beall.hang("lepes", -3.0, 0.7)
+		Beall.rezeg(0.5, 0.25, 0.2)
 	if _jon():
 		_lep += dt
 		if _lep > 0.42:
 			_lep = 0.0
 			Beall.hang("lepes", lerpf(-22.0, -6.0, _kozel()), 0.8)
-	if allas.ido >= UT * (LEPES + ALL):
-		_kesz = true
-		_vege.emit(-2)
+
+func _ott() -> bool:
+	return allas.ido >= UT * (LEPES + ALL)
 
 func _jon() -> bool:
-	return fmod(allas.ido, LEPES + ALL) >= ALL
+	return not _ott() and fmod(allas.ido, LEPES + ALL) >= ALL
 
 # 0: az ajtónál, 1: mögötted
 func _kozel() -> float:
+	return messze(allas.ido)
+
+static func messze(ido: float) -> float:
 	var k := LEPES + ALL
-	return clampf((floorf(allas.ido / k) + maxf(0.0, fmod(allas.ido, k) - ALL) / LEPES) / UT, 0.0, 1.0)
+	return 1.0 if ido >= UT * k else clampf((floorf(ido / k) + maxf(0.0, fmod(ido, k) - ALL) / LEPES) / UT, 0.0, 1.0)
+
+# A harmadik lehetőséget csak az kapja kiírva, akinek eszébe jutott (látta az őr arcát a kocsiablakon át), vagy aki épp az őrt nézi az üvegben (2. kör, 2026-12-31).
+func _kiirva() -> bool:
+	return Beall.orarc or sel == 6
 
 func _kerd_rect() -> Rect2:
 	return Rect2(14, 246, Iras.szeles(Beall.t("v_megkerdez")) + 14, 17)
@@ -108,8 +125,8 @@ func _tukorkep() -> void:
 	var kz := _kozel()
 	var nev := "walk" if _jon() and not _szol else "idle"
 	var n := _or.get_frame_count(nev)
-	var t := _or.get_frame_texture(nev, int(allas.ido * (24.0 if nev == "walk" else 0.8)) % n)
-	draw_texture_rect_region(t, Rect2(roundf(lerpf(-70.0, 190.0, kz)), 92, 128, 104), Rect2(0, 3, 64, 52), Color(0.5, 0.34, 0.42, lerpf(0.3, 0.75, kz)) if sel != 6 or _kezben >= 0 else Color(0.95, 0.78, 0.72, 0.95))
+	var t: AtlasTexture = _or.get_frame_texture(nev, int(allas.ido * (24.0 if nev == "walk" else 0.8)) % n)
+	draw_texture_rect_region(ORNAGY, Rect2(roundf(lerpf(-70.0, 190.0, kz)), 92, 128, 104), Rect2(t.region.position * 2.0 + Vector2(0, 6), Vector2(128, 104)), (Color(0.62, 0.46, 0.5, 0.92) if _ott() else Color(0.5, 0.34, 0.42, lerpf(0.3, 0.75, kz))) if sel != 6 or _kezben >= 0 else Color(0.95, 0.78, 0.72, 0.95))
 
 func _unhandled_input(e: InputEvent) -> void:
 	if _szol or _kesz or _a < 0.9:
@@ -127,17 +144,20 @@ func _unhandled_input(e: InputEvent) -> void:
 		elif e.is_action_pressed("megse") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT):
 			_vege.emit(-1)
 		elif e is InputEventMouseMotion:
+			if sel == 6:
+				sel = _elozo
 			for i in 6:
 				if _tegely_rect(i).grow(4).has_point(e.position):
 					sel = i
-			if _or_rect().has_point(e.position) or _kerd_rect().has_point(e.position):
+					_elozo = i
+			if _or_rect().has_point(e.position) or (_kiirva() and _kerd_rect().has_point(e.position)):
 				sel = 6
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in 6:
 				if _tegely_rect(i).grow(4).has_point(e.position):
 					sel = i
 					_kezbe(i)
-			if _kezben < 0 and (_or_rect().has_point(e.position) or _kerd_rect().has_point(e.position)):
+			if _kezben < 0 and (_or_rect().has_point(e.position) or (_kiirva() and _kerd_rect().has_point(e.position))):
 				_vege.emit(-3)
 		else:
 			return
@@ -197,7 +217,7 @@ func _draw() -> void:
 			continue
 		var src := Rect2(i * 56, 0, 56, 56)
 		draw_texture_rect_region(_tegely, Rect2(KOZEP[i] - 28, 141 - _emel[i], 56, 56), src)
-	if _kezben < 0:      # a harmadik lehetőség mindig ott van
+	if _kezben < 0 and _kiirva():
 		var s := Beall.t("v_megkerdez")
 		var r := _kerd_rect()
 		draw_rect(r.grow(1), TINTA)

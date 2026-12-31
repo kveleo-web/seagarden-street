@@ -53,6 +53,24 @@ Egy mondat, tárgy vagy kép csak akkor marad, ha konkrét: ebből az életből,
 
 (a legújabb felül; mezők: mit láttam, mit változtattam, mit hagytam békén, ellenőrzés, nyitva)
 
+### 2. kör – FLIDA → hazaút (2026-12-31, este)
+
+**Mit láttam idegen szemmel**
+- A cél az első perctől világos: anyu a kipróbálósat keresi, és segítséget kér. Az őr jelenléte érezhető, mert jön, ha hátat fordítasz neki.
+- A vitrin közelképén viszont állandóan kint volt egy „Megkérdezem a bácsit” gomb. A nehéz, jó megoldást így a képernyő mondta be, és semmit nem ért, hogy valaki a kocsiban letörölte-e a párát.
+- Aki a vitrinnél gondolkodott, azt az őr huszonöt (lassabb beállításnál ötven) másodperc alatt utolérte, és a játék helyette döntött. Ez ellentmond Virág szabályának: semmi nem dől el magától.
+
+**Mit változtattam**
+1. Az őr odaér, megáll Bluem mögött az üvegben, és vár. A nyomás megmarad, a döntés Bluemé. Aki kivárja, az láthatja, hogy csak egy ember áll ott; ez most maga a nyom.
+2. A gomb csak annak van kiírva, aki látta az őr arcát a kocsiablakon át, vagy aki épp ránéz az üvegben.
+3. Az őr tükörképe felnagyított kis rajz volt, kétszer akkora képponttal, mint a tégelyek. Megkapta a nagyban rajzolt párját (`art/dupla/or.png`). Ameddig az üvegben eljutott, a boltban is ott áll.
+
+**Amit békén hagytam:** a hazaút egészen. Az alkonyból este, a fenyvesből jegenye, a német leckéből hazai adó lesz, és a végén sorban fölgyulladnak az ablakok. Ez a demó egyik legjobb része, magyarázat nélkül is érthető.
+
+**Ellenőrizve:** mindkét út végigjátszva (megkérdezi: 38 mp, Bluem ügyes; a vitrinnél dönt: 34 mp); várakozás után sem lép tovább; visszalépés; véletlen nyomkodás a végéig; betöltés 139/0, ikonok, rács.
+
+**Nyitva:** a rossz úton a „Das ist kein Tester. Das ist Ware.” fordítás nélkül marad. Szándékos, az oviban derül ki, mi volt; hogy egy németül nem tudó türelme kitart-e addig, azt csak ember mondja meg.
+
 ### 1. kör – kantin → üvegen át → kocsi hátulja (2026-12-31, délelőtt)
 
 **Mit láttam idegen szemmel**

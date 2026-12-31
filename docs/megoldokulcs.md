@@ -48,7 +48,7 @@ Oda kell menni az őrhöz, és megszólítani. Az őr a hátad mögött jár, é
 - **Billentyű:** Nyilak, majd mellette Space.
 - **Egér:** Kattintás az őrre.
 - **Kontroller:** Bal kar, majd A.
-- **A nyom:** A kocsiablak. Aki ott látta az arcát, annak itt megjelenik a két gondolat, a kérdezéssel együtt. Az őr maga is megmutatja a kipróbálósat, ha udvariasan kérdezik.
+- **A nyom:** A kocsiablak. Aki ott látta az arcát, annak itt megjelenik a két gondolat, a kérdezéssel együtt. Aki nem látta, az a vitrin üvegében figyelje: az őr tükörképe egyre közelebb jön, aztán megáll mögötte, és vár. Rá is lehet lépni. Az őr maga is megmutatja a kipróbálósat, ha udvariasan kérdezik.
 - **Jó hatás:** Bluem ügyes: az oviban ezt mondja el, otthon rövidebb és könnyebb a beszélgetés, este pedig elhangzik egy mondat, ami másképp nem.
 - **Rossz hatás:** Ha nem kérdezi meg, és ő sem találja meg a kipróbálósat, anyu bont fel egyet a vitrinnél, és jön az őr.
 

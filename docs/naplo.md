@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-31 – 2. kör: az őr a vitrinnél
+
+- **Szándék:** az őr fenyegessen, de ne döntsön a játékos helyett, és a jó megoldást ne a képernyő mondja be. Részletesen: `iteraciok.md`.
+- **Megvalósítva:** `vitrin.gd` (`_ott`, `_kiirva`, `messze`), `flida.gd` (`_vitrin`), új nagy rajz: `art/dupla/or.png` (`tools/figura_dupla.py`). A megoldókulcs frissült.
+- **Futó játékban ellenőrizve:** mindkét út, várakozás, visszalépés, tétlen és véletlen robot, betöltés, ikonok, rács.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-31 – 1. kör: a kantin
 
 - **Szándék:** egy idegen is lássa, min múlik a visszatartott mondat, és a gombok ikonja ne vezesse félre. Részletesen: `iteraciok.md`.

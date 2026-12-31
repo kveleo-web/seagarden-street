@@ -17,7 +17,7 @@ D = [
  "Nagyi keze addig marad kint, amíg nem döntesz.", "Elveszi: megeszi az úton.", "Elfordul: a szendvics hazáig utazik, és otthon, a konyhaasztalon hever."),
 ("FLIDA", "Megkérdezni az őrt", "Oda kell menni az őrhöz, és megszólítani. Az őr a hátad mögött jár, és csak akkor közeledik, ha nem nézel rá. Ha felé fordulsz, megáll: ilyenkor lehet odalépni.",
  "Nyilak, majd mellette Space.", "Kattintás az őrre.", "Bal kar, majd A.",
- "A kocsiablak. Aki ott látta az arcát, annak itt megjelenik a két gondolat, a kérdezéssel együtt. Az őr maga is megmutatja a kipróbálósat, ha udvariasan kérdezik.",
+ "A kocsiablak. Aki ott látta az arcát, annak itt megjelenik a két gondolat, a kérdezéssel együtt. Aki nem látta, az a vitrin üvegében figyelje: az őr tükörképe egyre közelebb jön, aztán megáll mögötte, és vár. Rá is lehet lépni. Az őr maga is megmutatja a kipróbálósat, ha udvariasan kérdezik.",
  "Bluem ügyes: az oviban ezt mondja el, otthon rövidebb és könnyebb a beszélgetés, este pedig elhangzik egy mondat, ami másképp nem.",
  "Ha nem kérdezi meg, és ő sem találja meg a kipróbálósat, anyu bont fel egyet a vitrinnél, és jön az őr."),
 ("FLIDA", "A polcok szavai", "Amit a polcoknál megnéz, abból lesz szava az oviban. A legfontosabb három: az egyik nyitva volt, egyformák voltak, túl sok betű volt rajta.",

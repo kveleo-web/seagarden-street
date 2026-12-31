@@ -493,6 +493,7 @@ func _vitrin() -> void:
 	await setal(bluem, 580, 40)
 	bluem.flip_h = false
 	var i: int = await Vitrin.nyit(self, cetli, _allas)
+	orseg.position.x = maxf(orseg.position.x, lerpf(258.0, 536.0, Vitrin.messze(_allas.ido)))      # ameddig az üvegben eljutott, ott van a boltban is
 	if i == -1:
 		iranyit(bluem, 16, 706, 44)
 		return
