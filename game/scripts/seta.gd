@@ -43,6 +43,13 @@ func _ready() -> void:
 	zaszlok.position.x = VARRAT
 	zaszlok.z_index = -9
 	add_child(zaszlok)
+	for i in Beall.homok:      # amit reggel csinált, az ott van a homokozó szélén; az eső még nem mosta el
+		var st := Sprite2D.new()
+		st.texture = load("res://art/fejezet1/homoksuti.png")
+		st.centered = false
+		st.position = Vector2(VARRAT + 98 + i * 7, 197)
+		st.z_index = -8
+		add_child(st)
 	add_child(Hatas.uj("zapor", [Rect2(0, 0, VARRAT + 480.0, 210)], 230, [Color(0.72, 0.78, 0.9, 0.2), Color(0.82, 0.86, 0.95, 0.13)]))
 	Rajz.uj(self, -5, _fenyek)
 	for q in [["or", LANGOS - 22.0, false], ["elado", LANGOS + 21.0, true]]:

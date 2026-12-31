@@ -81,6 +81,8 @@ func _ready() -> void:
 		_dob[0].x = 380.0
 		_dob[0].y = 128.0
 		_kint.append(_dob[0].i)
+	if demo and Beall.gondolat < 2:      # a füzér akkor ég, ha gyerekként legalább két gondolatát senki nem zavarta meg (szobam.gd)
+		_fuzer = false
 	_latott = Beall.vett.size()
 	Telefon.setalva(self, 41, func(): return {"u": 0.0, "le": false, "ido": "tf_itthon", "jel": 4})
 	_futas()
@@ -824,7 +826,14 @@ func _kimondja(m: Array, mp: float) -> void:
 # Vacsora közben elmondják, mi volt ma (Virág, 2026-12-30: „lehet tartalmasabb”). Terrence kérdez, és a végén szóba kerülnek a képek a lépcső alatt.
 func _mesel() -> void:
 	await mond(_teri, "va_t1", {"auto": 1.0})
-	var m: Array = await Mondat.fut(self, _bl_ul, [["va_a", ["va_a1", "va_a2"]]], 9.0)
+	# Amit egész nap lenyelt, az este is ott van a torkában (Virág, 2026-12-31): ha sok volt, egyik mondat sem jön ki, csak a „…”.
+	var vegek: Array = ["va_a1", "va_a2"]
+	if Beall.nyelt >= 2:
+		vegek.pop_back()
+	var m: Array = await Mondat.fut(self, _bl_ul, [["va_a", vegek]] if Beall.nyelt < 4 else [], 9.0)
+	if m.size() < 2:
+		await mond_szoveg(_bl_ul, "…", {"auto": 1.0})
+		await var_(1.4)
 	if m.size() == 2:
 		await _kimondja(m, 1.0)
 		var n := "1" if m[1] == "va_a1" else "2"
@@ -1504,7 +1513,7 @@ func _ketfeny() -> void:
 	# ha a két fény egyikéhez ér, újraindul a várakozás; a sötétben keresgélés nem tolja ki
 	var var_ido := 0.0
 	var volt := -1
-	while not _feny_kesz and var_ido < 18.0:
+	while not _feny_kesz and (var_ido < 18.0 or not Beall.magatol_be):
 		await get_tree().process_frame
 		var_ido += get_process_delta_time()
 		if _feny_sel != volt:
@@ -1512,7 +1521,7 @@ func _ketfeny() -> void:
 			if volt >= 0:
 				var_ido = 0.0
 	bemenet = Callable()
-	if not _feny_kesz:      # kivárja: a kijelző magától alszik el, senki nem mozdul
+	if not _feny_kesz or _feny_sel < 0:      # egyikhez sem nyúl: a kijelző magától alszik el
 		create_tween().tween_property(self, "_telki", 1.0, 0.25)
 		await get_tree().create_timer(2.6, false).timeout
 		return
@@ -1543,6 +1552,9 @@ func _fenyre(e: InputEvent) -> void:
 		_feny_sel = 0 if Rect2(4, 160, 66, 60).has_point(e.position) else 1 if TEL_HELY.has_point(e.position) else -1
 	var katt: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
 	if _feny_sel >= 0 and (katt or e.is_action_pressed("ok")):
+		_feny_kesz = true
+	elif e.is_action_pressed("megse") or e.is_action_pressed("vissza") or (katt and Rect2(320, 98, 40, 30).has_point(e.position)):      # a paplanra: egyik sem, alszik tovább
+		_feny_sel = -1
 		_feny_kesz = true
 
 # Ugyanaz a kép, amit gyerekkorában kezdett (gep.gd); addig rajzol, amíg akar, és ez kerül a képeslapra.

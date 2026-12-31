@@ -443,7 +443,7 @@ func _elakadt(mp := 28.0) -> bool:
 		_tetlen = 0.0
 	else:
 		_tetlen += get_process_delta_time()
-	if _tetlen > mp:
+	if _tetlen > mp and Beall.magatol_be:
 		_tetlen = 0.0
 		return true
 	return false
@@ -679,6 +679,7 @@ func _antenna(dt: float) -> void:
 			Beall.hang("kattan", -20.0, randf_range(0.42, 0.55))
 		if fogja > 0.9 and _megfogta != cel:      # belekattan
 			_megfogta = cel
+			Beall.rezeg(0.25, 0.5 if cel != 0.0 else 0.25, 0.07)      # a középső állás gyengébben fog: azt tartani kell
 			Beall.hang("kattan", -13.0, 0.8 if cel != 0.0 else 1.1)
 		elif fogja < 0.2:
 			_megfogta = INF

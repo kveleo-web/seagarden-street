@@ -7,6 +7,7 @@ const HANG := -13.0
 var forras: Array = []
 var ero := 0.0
 var _t := 0.0
+var _rez := 0.0
 var _kov := 1.5
 var _csusz := 0.0
 var _lap: ColorRect
@@ -88,6 +89,10 @@ func _process(dt: float) -> void:
 	_fesz.volume_db = linear_to_db(maxf(0.0001, pow(minf(ero, 2.4) / 1.6, 1.4) * (0.35 + 0.65 * _hullam) * minf(ny, 1.8))) - 13.0      # későn jön, és akkor nagyon
 	_fesz.pitch_scale = 0.94 + 0.05 * minf(ero, 2.4)
 	_t += dt
+	_rez -= dt
+	if _rez <= 0.0 and ero > 0.35 and ny > 0.0:      # a morajlást a tenyere előbb érzi, mint a füle
+		_rez = 0.4
+		Beall.rezeg(0.0, minf(0.22, ero * _hullam * 0.12), 0.38)
 	_kov -= dt
 	_csusz -= dt
 	if _kov < 0.0:

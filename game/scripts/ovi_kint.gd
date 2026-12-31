@@ -148,6 +148,7 @@ func _maszik() -> void:
 		if int(floorf(ut * 2.0)) != elozo:
 			elozo = int(floorf(ut * 2.0))
 			Beall.hang("lepes", -24.0, 1.7)
+			Beall.rezeg(0.0, 0.16, 0.05)
 		_leg.set_shader_parameter("kod_ero", lerpf(0.75, 0.25, smoothstep(LENT, FENT, y)))
 		if y <= FENT and cel <= FENT:
 			fent += dt

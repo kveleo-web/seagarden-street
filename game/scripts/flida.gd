@@ -465,19 +465,22 @@ func _indul() -> void:
 	allj(anyu)
 	anyu.flip_h = true
 	iranyit(bluem, 16, 706, 44)
-	if _el and jatekos:      # két gondolata van; mindkettő jó (Virág, 2026-12-29: legyen egyértelmű, hogy az őrt is meg lehet kérdezni)
+	if _el and not Beall.orarc:      # nem látta az arcát: az őr eszébe sem jut. Megkérdezni így is lehet, csak semmi nem szól róla (Virág, 2026-12-31: nehéz, de megtalálható)
+		_figyel = false
+		anyu.flip_h = false
+	var kerdezne := false
+	if _el and jatekos and Beall.orarc:      # a kocsiablakon át látta, hogy ember; most két gondolata van
 		elenged()
 		var mit: int = await Ketto.valaszt(self, ["v_keres", "v_megkerdez"])
 		_figyel = false
 		anyu.flip_h = false
 		if mit == 1:
-			_orhoz()
-			return
+			kerdezne = true      # de odamenni neki kell: az őr mögötte jár, és megáll, ha Bluem felé fordul
 		iranyit(bluem, 16, 706, 44)
 	if _el:      # innentől meg lehet kérdezni az őrt; vele együtt mozog (_kovet_or). A teszterek asztalát senki nem említi.
 		hely(250, 270, func(): _orhoz(), false, false, Vector2(258, 140))
 		_orhely = helyek[-1]
-		_orhely.fo = false
+		_orhely.fo = kerdezne
 		rejtett(684, 712, func(): _magatol_talal(), Rect2(688, 166, 30, 46))
 	await var_(16.0)
 	if _el and not _kiser and jatekos and bluem.position.x < 480:

@@ -6,6 +6,7 @@ func _f():
 	var a := OS.get_cmdline_user_args()
 	var hossz := float(a[1]) if a.size() > 1 else 600.0
 	Engine.time_scale = 4.0
+	root.get_node("Beall").magatol_be = not OS.has_environment("VARJ")      # a játékban ez ki van kapcsolva; itt azt nézzük, végigvihető-e
 	var n = load("res://scripts/%s.gd" % a[0]).new()
 	for k in a.slice(2): n.set(k.split("=")[0], str_to_var(k.split("=")[1]))
 	var v := {"k": false}

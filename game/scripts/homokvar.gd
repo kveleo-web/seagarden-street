@@ -340,7 +340,7 @@ func _szor(p: Vector2, db: int, szel: float, viz := false) -> void:
 
 func _process(dt: float) -> void:
 	_t += dt
-	if _valaszt and Beall.tetlen > Beall.MAGATOL:      # föladta: vár nélkül megy tovább
+	if _valaszt and Beall.elakadt():      # föladta: vár nélkül megy tovább
 		_valaszt = false
 		_feladta = true
 		_valasztott.emit(-1)

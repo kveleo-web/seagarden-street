@@ -38,6 +38,7 @@ var _este_van := false
 var _fedo: ColorRect
 var _ej: ColorRect
 var _eleg := false
+var _gondolt := false
 signal _elbujt
 
 func _ready() -> void:
@@ -202,7 +203,7 @@ func _menet() -> void:
 		await _sotet(false, 1.0)
 		iranyit(_bl, 20, 222, 44)
 		sugo("sug_szobam")
-		get_tree().create_timer(26.0, false).timeout.connect(func(): _eleg = true)      # akkor is este lesz, ha csak az ajtót csukogatja (Virág, 2026-12-27: „ne ejtsen foglyul”)
+		Beall.kesobb(26.0, func(): _eleg = true)      # akkor is este lesz, ha csak az ajtót csukogatja (Virág, 2026-12-27: „ne ejtsen foglyul”)
 		while not _eleg or _latogat or _gond >= 0:
 			helyek[0].fo = _ajtocel < 0.5      # nyitott ajtónál az ajtó a dolga, csukottnál a gondolatai
 			for i in 3:
@@ -244,7 +245,7 @@ func _menet() -> void:
 	targy(-20, 260, func(): _elbujt.emit(), Rect2(8, 74, 76, 44), Vector2(46, 84))
 	helyek[-1].fo = true
 	helyek[-1]["mit"] = "paplan"
-	get_tree().create_timer(16.0, false).timeout.connect(func(): if not _paplan: _elbujt.emit())
+	Beall.kesobb(16.0, func(): if not _paplan: _elbujt.emit())
 	iranyit(_bl, 20, 222, 40)
 	sugo("sug_szobam")
 	await _elbujt
@@ -271,32 +272,51 @@ func _paplan_alatt() -> void:
 		if not e.is_echo() and (e.is_action_pressed("ok") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)):
 			_lampa = 1.0 if _lampa > 1.5 else 2.0
 			Beall.hang("kattan", -20.0, 1.7)
-	await _kis_alom(1, 1.6)
-	for i in 3:
-		Beall.hang("lepes", -22.0 + i * 3.0, 0.75)
+	_kis_alom(1, 60.0)
+	# Kétszer jön: először hosszan hallani, másodszor alig (Virág, 2026-12-31: nehezebb). Az álom csak égő lámpánál megy tovább; amíg nem alszik el, bármikor lecsukhatja.
+	Beall.zseb = true
+	for kor in 2:
+		var t := 0.0
+		while t < [2.6, 4.2][kor]:      # csak az égő lámpa ideje számít; aki lekapcsolta, és úgy hagyja, az elaludt
+			await get_tree().process_frame
+			t += get_process_delta_time() * (1.0 if _lampa > 1.5 else 0.5)
+		await _ellenoriz(kor)
+	bemenet = Callable()
+	sugo("")
+	_lampa = 1.0
+	await var_(0.6)
+
+func _ellenoriz(kor: int) -> void:
+	for i in [4, 2][kor]:
+		Beall.hang("lepes", -22.0 + i * (3.0 if kor == 0 else 6.0), 0.75)
+		Beall.rezeg(0.0, 0.12 + 0.1 * i, 0.1)      # a padló a kézben: a léptek itt előbb érnek oda
 		await get_tree().create_timer(0.42, false).timeout
 	var a := _ajtoban("anyu", 236, 107, true)      # csak a nyitott ajtóban látszik
 	a.modulate = Color(0.12, 0.1, 0.2)
 	_vendeg = a
-	await setal(a, 211, 30)
+	await setal(a, 211, 30 if kor == 0 else 44)
 	if _lampa > 1.5:      # kopogtat, amíg ki nem alszik
-		var t := 0.0
+		Beall.zseb = false
 		var k := 0
-		while _lampa > 1.5 and t < 6.0:
+		var t := 0.0
+		while _lampa > 1.5 and (t < 6.0 or not Beall.magatol_be):
 			if t >= 0.6 + k * 1.8:
 				k += 1
 				for q in 2:
 					Beall.hang("koppan", -15.0, 1.25)
+					Beall.rezeg(0.3, 0.0, 0.08)
 					await get_tree().create_timer(0.16, false).timeout
 			await get_tree().process_frame
 			t += get_process_delta_time()
 		await get_tree().create_timer(0.7, false).timeout
-	bemenet = Callable()
-	sugo("")
+	else:
+		await get_tree().create_timer(1.1, false).timeout      # áll, és hallgatózik
+		if _lampa > 1.5:      # túl hamar kapcsolta vissza
+			Beall.zseb = false
+			await get_tree().create_timer(0.8, false).timeout
 	await setal(a, 184, 30)
 	_vendeg = null
 	a.queue_free()
-	_lampa = 1.0
 	await var_(0.3)
 
 func _kis_alom(i: int, t: float) -> void:
@@ -325,6 +345,9 @@ func _benyit() -> void:
 	var k: Array = KIK[_hanyadik % KIK.size()]
 	var rajtakap := _gond >= 0
 	_hanyadik += 1
+	if rajtakap:      # mohó volt: amit épp végiggondolt, az is odalett
+		_kesz_[_gond] = false
+		_tov[_gond] = 0.0
 	_abba()
 	_ajtocel = 0.0
 	_ajto = 0.6
@@ -342,7 +365,8 @@ func _benyit() -> void:
 	_vendeg.queue_free()
 	_vendeg = null
 	_latogat = false
-	if _kesz_.max() or _hanyadik >= 3:      # egy végiggondolt gondolat elég, és nélküle is este lesz
+	Beall.gondolat = _kesz_.count(true)
+	if _gondolt and (not false in _kesz_ or _hanyadik >= 3):      # egy végiggondolt gondolat elég, és nélküle is este lesz
 		_eleg = true
 
 # aki benyit, csak az ajtónyílásban látszik: a tok és a fal eltakarja
@@ -374,6 +398,7 @@ func _ir(i: int) -> void:
 	if _latogat:
 		return
 	_gond = i
+	_gondolt = true
 	_tart_ = 0.0
 	_alom.region_rect.position.x = LAP[i] * 240
 	_alom.material.set_shader_parameter("innen", HONNAN[i])
@@ -467,6 +492,7 @@ func _process(dt: float) -> void:
 			if _lepes <= 0.0:
 				_lepes = 0.42
 				if hatra > 0.7:
+					Beall.rezeg(0.0, 0.1 + (2.6 - hatra) * 0.18, 0.1)
 					Beall.hang("lepes", -20.0 + (2.6 - hatra) * 4.0, 0.75)
 		if hatra <= 0.0:
 			_benyit()
@@ -643,6 +669,8 @@ func _becs() -> void:
 			var m := 1.0 + i % 3 * 0.5
 			r.f(fposmod(i * 47.3 + sin(r.t * 0.7 + i) * 8.0 + _kavar * sin(_ho * 0.5 + i * 0.9) * 26.0, 480.0), fposmod(i * 31.7 + _ho * 9.0 * m, 138.0) - 3.0, 1 if i % 4 == 0 else 0.5, 1 if i % 4 == 0 else 0.5, Color(1, 1, 1, 0.5 + 0.15 * (i % 3))))
 	_becsben = true
+	if Beall.zseb:      # anyu nem zavarta meg az elalvásban: a fán már ég pár fény
+		_fenyek = 2
 	levego.kezi = 0.5
 	helyek.clear()
 	_bl.visible = true
@@ -868,7 +896,7 @@ func _bodek(r: Rajz) -> void:
 var _tetlen := 0.0
 func _elakadt(mp: float) -> bool:
 	_tetlen = 0.0 if jatekos == null or _foglalt or _tanc_megy or _tukor_ or _hang_ else _tetlen + get_process_delta_time()
-	return _tetlen > mp
+	return _tetlen > mp and Beall.magatol_be
 
 func _fara() -> void:
 	_tetlen = 0.0

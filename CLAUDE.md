@@ -131,7 +131,7 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
 - **Átnézés (Virág, 2026-12-29):**
   - Mellékszereplő sosem csak áll: van egy-két félreérthetetlen mozdulata, és a tartásából látszik, mit csinál (`cselekves.gd`, `tools/tartasok.py`). A BOMIDO őre a pultnak dőlve az eladónak mutogatja a telefonját.
   - Budapesten és magyar helyeken állatok is vannak a tömegben: csöves krokodil, kéregető galamb, sznob zsiráf. Senki nem nézi meg őket.
-  - Ha a játékos nem nyúl hozzá, a játék legfeljebb 35 mp után magától továbblép (`Beall.MAGATOL`). Kivétel a tábori színház.
+  - (Felülírva 2026-12-31-én, lásd „Döntések súlya”: a játék nem lép tovább magától.)
   - A homokvárat egyedül, próbálgatva építi föl; hogyan kell, azt semmi nem súgja. Ha kész, anyu nem mondja, hogy majd apu megcsinálja, és a siker később is érződik.
   - A családi fotókon Bluem átlagos, sima arcú, nagyjából Terrence-korú; sosem néz ki idősebbnek Terrence anyukájánál. Mi, a készítők józanul és jóindulattal nézünk Bluemre; a rémület a játéké.
   - Terrence anyukája árnyalt és szarkasztikus, a maga egyszerű módján: egy egyszerű ember konzervatív szarkazmusa, csattanó nélkül. A veje laktózérzékenysége neki annyi, hogy „nem szereti”; Bluem negyven fölötti tervei idegenek neki (`docs/szereplok.md`).
@@ -155,6 +155,14 @@ A skill mércéje a Plum Street Elevenből jön (visszafogott megjelenés, nincs
   - **A babás megbeszélés neve 121.** Az osztrák határon csak német lecke szól, Seagardenhez érve magyar nyolcvanas évekbeli zene.
   - **A sarki néni** előbb jóindulatú, aztán rosszindulatú. A szülők a késői hazaérkezéskor finoman vegzálják Terrence-et.
   - **Felhasználóbarát:** minden jelenetben kiderül, hol vagyunk és merre tovább; aki elakad, hét másodperc után nyilat kap.
+- **Döntések súlya (Virág, 2026-12-31), a demóra és minden későbbi fejezetre:**
+  - A játék megvár. Választós párbeszéd, lenyelés, bármilyen döntés sosem dől el magától; legföljebb a jelzés erősödik. Csak az utazás és a hangulat folyik játékos nélkül. A hallgatás is választás: külön sor („…”) a `Mondat`-ban. A magától lépés csak a próbarobotoké (`Beall.magatol_be`).
+  - Minden döntésnek van jó vagy rossz hatása, és az a demón belül látszik, legkésőbb az esti lakásban. Kiírás, pontszám, „ennek következménye lesz” sosem.
+  - A jó megoldás nehéz, de megtalálható: a nyoma ott van a jelenetben (hang, ismétlődő mozdulat, tárgy), de nyíl nem mutat rá. Nem az „okos felnőtt válasz” a jó.
+  - Nem új kitalációval lesz izgalmasabb, hanem nehézséggel: a meglévő mozdulatokon lehessen rontani, és legyen ára. Ne legyen animált képeskönyv.
+  - Minden új döntés bekerül a megoldókulcsba (`docs/megoldokulcs.md`, és ugyanaz artifactként): mit kell csinálni, hogyan, mi a jó és a rossz hatása, hol látszik.
+- **Kontroller (Virág, 2026-12-31):** végig játszható Xbox-kontrollerrel, és legyen indokolt. Rezgés (`Beall.rezeg`) csak ott, ahol Bluem is a testében érezné: a mondat a torkában, léptek a padlón, antenna, párás üveg, robogó és a kátyú, morajlás, elalvó lámpa. A rezgés nyom is lehet, de az információ hangból vagy képből mindig megvan nélküle is.
+- **Terrence-nek még nincs kocsija (Virág, 2026-12-31).** Csak a félkész játékában (CYBERCHEM RALLY) van egy.
 - A Plum Street Eleven külön, élő projekt (`kveleo-web/PaprikaCombat-Repo`). Ehhez a repóhoz nem nyúlsz, csak olvashatod.
 
 - A `docs/` lapjai (fejezetlapok, jegyzetek) munkajegyzetek Claude-nak, nem játékszöveg. A játékban a legtöbb dolog látványban és cselekvésben jelenik meg. A jegyzet abban segít, hogy a vizuál pontos legyen (például milyen cégér kerüljön egy boltra, mi legyen a keretben).

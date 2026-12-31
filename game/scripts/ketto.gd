@@ -1,6 +1,6 @@
 class_name Ketto
 extends Node2D
-# Két gondolat egymás mellett, a játékos választ (balra/jobbra + ok, vagy kattintás). Ha nem nyúl hozzá, egy idő után az első lesz.
+# Két gondolat egymás mellett, a játékos választ (balra/jobbra + ok, vagy kattintás). Megvárja (Virág, 2026-12-31).
 
 signal _vege(i)
 const TINTA := Color("2a2430")
@@ -25,7 +25,7 @@ static func valaszt(j: Jelenet, kulcsok: Array) -> int:
 func _process(dt: float) -> void:
 	_t += dt
 	queue_redraw()
-	if _t > Beall.MAGATOL:
+	if _t > Beall.MAGATOL and Beall.magatol_be:
 		_t = -INF
 		_vege.emit(0)
 

@@ -40,6 +40,17 @@ func _torol(p: Vector2, r: float) -> void:
 				_kep.fill_rect(Rect2i(cx * 2, cy * 2, 2, 2), Color(0, 0, 0, 0))
 	_valtozott = true
 
+func tiszta(r: Rect2) -> float:      # a terület mekkora részét törölte le
+	var n := 0
+	var ossz := 0
+	for y in range(int(r.position.y), int(r.end.y), 2):
+		for x in range(int(r.position.x), int(r.end.x), 2):
+			ossz += 1
+			if _kep.get_pixel(x, y).a < 0.1:
+				n += 1
+	return n / maxf(1.0, ossz)
+
+var _rez := 0.0
 func _huz(a: Vector2, b: Vector2) -> void:
 	var n := maxi(1, int(a.distance_to(b)))
 	for i in n + 1:
@@ -56,6 +67,10 @@ func _process(dt: float) -> void:
 			var uj := (_ujj + ir * 95.0 * dt).clamp(Vector2(48, 36), Vector2(432, 186))
 			_huz(_ujj, uj)
 			_ujj = uj
+			_rez -= dt
+			if _rez <= 0.0:      # az ujja akadozik a vizes üvegen
+				_rez = 0.09
+				Beall.rezeg(0.1 + randf() * 0.08, 0.0, 0.07)
 			_elozo_eger = Vector2(-1, -1)
 		elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			var m := get_viewport().get_mouse_position().clamp(Vector2(40, 30), Vector2(440, 190))

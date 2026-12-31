@@ -87,6 +87,9 @@ func magatol() -> bool:
 func _vege() -> void:
 	if _zar:
 		return
+	Beall.utcaapp = _lep >= KESZ
+	if Beall.utcaapp:      # az utcája hangja este visszajön a lakás zenéjében (lakas.gd, _belekever)
+		HangProba.probalta.append(["ding", "", -14.0])
 	_zar = true
 	var tw := create_tween()
 	tw.tween_property(self, "modulate:a", 0.0, 0.4)

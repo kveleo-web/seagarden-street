@@ -354,7 +354,7 @@ func _fut() -> void:
 
 func _varj(kesz: Callable, legfoljebb: float) -> void:
 	var t := 0.0
-	while not kesz.call() and t < legfoljebb:      # csak az számít, ha áll: aki sétál, azt nem sürgetjük
+	while not kesz.call() and (t < legfoljebb or not Beall.magatol_be):      # csak az számít, ha áll: aki sétál, azt nem sürgetjük
 		if jatekos and absf(_v) > 4.0:
 			t = 0.0
 		elif not _foglalt:
@@ -494,6 +494,7 @@ func _masodik() -> void:
 	_auracel = 0.0
 	Beall.robogo = true
 	var szo := Node2D.new()
+	_szorny_ = szo
 	add_child(szo)
 	szo.set_meta("szorny", 0.0)
 	szorny(szo)
@@ -502,10 +503,10 @@ func _masodik() -> void:
 	await _elhuznak()
 	kovet = bluem
 	_foglalt = false
-	create_tween().tween_method(func(v: float): szo.set_meta("szorny", v), 1.0, 0.25, 5.0)
+	create_tween().tween_method(func(v: float): if not Beall.katyu: szo.set_meta("szorny", v), 1.0, 0.25, 5.0)
 	helyek = helyek.filter(func(h): return h.has("rejtett"))
 	var haza := {"b": false}
-	targy(KATYU - 38, KATYU + 42, _katyunal, Rect2(KATYU - 30, 228, 62, 32), Vector2(KATYU, 236), true)
+	rejtett(KATYU - 38, KATYU + 42, _katyunal, Rect2(KATYU - 30, 228, 62, 32), true)      # semmi nem jelzi: a kerék kétszer is itt zökkent (Virág, 2026-12-31: nehéz, de megtalálható)
 	targy(KAPU - 24, KAPU + 24, func(): haza.b = true, Rect2(326, 156, 42, 44), Vector2(KAPU, 164))
 	helyek[-1].fo = true
 	await _varj(func(): return haza.b, 20.0)
@@ -520,6 +521,8 @@ func _masodik() -> void:
 	await var_(1.0)
 
 var _jelek := 0
+var _rez := 0.0
+var _szorny_: Node2D
 func _jelet() -> void:
 	bluem.play("nyul")
 	_szimat = 1.6
@@ -535,7 +538,11 @@ func _katyunal() -> void:
 	_szimat = 2.0
 	await var_(0.8)
 	Beall.hang("csepp", -18.0, 0.8)
-	await var_(0.9)
+	Beall.katyu = true
+	if _szorny_:      # itt mindenkinek lassítania kell: visszajön a színe az utcának
+		create_tween().tween_property(self, "_ures", 0.0, 3.5)
+		create_tween().tween_method(func(v: float): _szorny_.set_meta("szorny", v), float(_szorny_.get_meta("szorny")), 0.0, 2.0)
+	await var_(1.4)
 
 func kamx() -> float:
 	return get_viewport().get_camera_2d().get_screen_center_position().x - 240.0
@@ -563,6 +570,11 @@ func _process(dt: float) -> void:
 		var zokken := 2.0 if ment > 0.0 and (absf(n.position.x + 19.0 - KATYU) < 9.0 or absf(n.position.x - 21.0 - KATYU) < 9.0) else 0.0      # előbb az első, aztán a hátsó kerék
 		n.get_child(0).position.y = -36.0 + rez
 		n.get_child(1).position.y = -45.0 + zokken
+	_rez -= dt
+	var rant: bool = _fiu.get_child(1).position.y > -44.0
+	if szol and tav < 300.0 and _rez <= (0.1 if rant else 0.0):      # a robogó a talpában is érződik; a kátyún rándul egyet, minden alkalommal ugyanott
+		_rez = 0.12
+		Beall.rezeg(0.12 * (1.0 - tav / 300.0), 0.75 if rant else 0.0, 0.14)
 	if szol and randf() < dt * 9.0:
 		_fust.append({"p": _fiu.position + Vector2(-28, -6), "t": 0.0})
 	modulate = Color.WHITE.lerp(Color(0.7, 0.74, 0.84), _ures * 0.75)

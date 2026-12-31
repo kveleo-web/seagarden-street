@@ -16,6 +16,8 @@ var _hol: Array = []
 
 # egyszer, valamikor magától, ha már Bluemé az irányítás
 static func elore(jel: Jelenet) -> void:
+	if Beall.katyu:      # látta, miért lassított: a semmiből nem jön rá, csak ha tényleg történik valami félreérthető
+		return
 	var n := _uj(jel)
 	n._var = randf_range(28.0, 60.0)
 

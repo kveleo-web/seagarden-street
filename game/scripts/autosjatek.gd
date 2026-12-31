@@ -203,6 +203,7 @@ func _process(dt: float) -> void:
 	_kavics -= dt * _seb
 	if absf(_x) > 1.0 and _kavics < 0.0:
 		_kavics = 7.0
+		Beall.rezeg(0.05, 0.22, 0.09)      # lement az aszfaltról
 		Beall.hang("lepes", -18.0, randf_range(0.5, 0.8))
 	for i in 2:
 		_zene[i].volume_db = move_toward(_zene[i].volume_db, (-7.0 if i == _szam else -60.0) if not _zar else -60.0, dt * (60.0 if i == _szam else 45.0))

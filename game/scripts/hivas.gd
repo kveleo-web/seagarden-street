@@ -379,7 +379,7 @@ func _menet() -> void:
 	_kilephet = true
 	_val = _ki_gomb().get_center()
 	sugo("sug_kilep")
-	get_tree().create_timer(9.0, false).timeout.connect(func(): if _kilephet: _kilepett.emit())
+	Beall.kesobb(9.0, func(): if _kilephet: _kilepett.emit())
 	await _kilepett
 	_kilephet = false
 	sugo("")
@@ -391,7 +391,7 @@ func _menet() -> void:
 	Beall.hang("ding", -12.0, 1.7)
 	_kartya = 1
 	_val = _igen().get_center()
-	get_tree().create_timer(9.0, false).timeout.connect(func(): if _kartya > 0: _elfogadta.emit())
+	Beall.kesobb(9.0, func(): if _kartya > 0: _elfogadta.emit())
 	await _elfogadta
 	_kartya = 0
 	Beall.hang("csippan", -14.0, 1.2)
@@ -417,7 +417,7 @@ func _kereses() -> void:
 	while not _megvan:
 		await get_tree().process_frame
 		ido += get_process_delta_time()
-		if ido > 16.0 and not _jel:      # aki nem találja, annak is megy tovább a hívás
+		if ido > 16.0 and not _jel and Beall.magatol_be:      # aki nem találja, annak is megy tovább a hívás
 			_ez(OV)
 		if _jel:
 			_keres = false
@@ -761,7 +761,10 @@ func _process(dt: float) -> void:
 			_ul.texture = _ulo
 			_ul.frame = 0
 	if _fazis == "hivas" and _elo() and not _sotet and not _mondat and not _tapsol and _magaban <= 0.0 and _hany < 4:
+		var elott := _var_lampa - _all
 		_all += dt
+		if elott < 3.5 and int(elott * 2.0) != int((elott - dt) * 2.0):      # mielőtt elalszik a lámpa
+			Beall.rezeg(0.16, 0.0, 0.08)
 		if _all > _var_lampa:
 			_sotet = true
 			_felenk = 2 if _var_lampa < 19.0 else 1

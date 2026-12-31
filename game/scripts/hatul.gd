@@ -34,6 +34,7 @@ var _kez: Kar
 var _radio: Radio
 var _arny: Array = []      # a határőr: a pára mögött és rajta átderengve
 const ORFENT := 12.0       # a lap teteje az oldalablakban
+const ARC := Rect2(212, 62, 44, 36)      # itt áll meg az őr arca az ablak mögött
 const ORKOZEP := 260.0     # a (tükrözött) lapon itt van a test közepe
 var _feny: Sprite2D
 
@@ -436,8 +437,8 @@ func _ablakhoz() -> void:
 			utana = 0.0 if _para.rajzolt > vonal else utana + minf(get_process_delta_time(), 0.1)
 			vonal = _para.rajzolt
 		if volt_or:      # Bluem szeme magától nehezedik el, ha nem rajzol; amíg rajzol, nyitva marad. A gomb rögtön lecsukja.
-			_csukva = move_toward(_csukva, 0.62 * smoothstep(2.0, 11.0, utana), minf(get_process_delta_time(), 0.1) * (0.9 if utana == 0.0 else 0.25))
-			if kesz or utana > 12.5:
+			_csukva = move_toward(_csukva, 0.62 * smoothstep(2.0, 11.0, utana if _para.rajzolt > 0.0 else 0.0), minf(get_process_delta_time(), 0.1) * (0.9 if utana == 0.0 else 0.25))
+			if kesz or (utana > 12.5 and (_para.rajzolt > 0.0 or Beall.magatol_be)):
 				break
 		if not volt_or and kesz:
 			ido = 100.0
@@ -521,6 +522,7 @@ func _megallnak() -> void:
 	await var_(1.8)
 	_feny_megy(Vector2(338, 128), 1.4)
 	await var_(1.9)
+	Beall.orarc = _para.tiszta(ARC) > 0.3      # letörölte a párát az arca előtt: egy ember állt ott
 	Beall.hang("kattan", -14.0, 0.7)
 	_feny.visible = false
 	# leoltja, és hátralép a sötétbe; végig szemben marad

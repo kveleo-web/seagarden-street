@@ -69,7 +69,7 @@ func _process(dt: float) -> void:
 	if _be < 1.0:
 		return
 	var huz := Input.is_action_pressed("ok")
-	if Beall.tetlen > Beall.MAGATOL - 15.0:      # senki nem nyúl hozzá: Bluem magától rajzolni kezd, ide-oda satírozva
+	if Beall.elakadt(20.0):      # senki nem nyúl hozzá: Bluem magától rajzolni kezd, ide-oda satírozva
 		_maga += dt
 		huz = true
 		_k = Vector2((0.5 - 0.5 * cos(_maga * 5.0)) * (W - 1), clampf(_maga * 3.2 + 1.5 * sin(_maga * 1.7), 0.0, H - 1))

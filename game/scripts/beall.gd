@@ -57,6 +57,11 @@ var koszont := false   # ovi_kint.gd: köszönt a sarki néninek; a liftben viss
 var homok := 0         # hány homoksütit csinált az ovi előtt; a kertben ott vannak (kert.gd)
 var zsolti := false    # Zsolti megköszönte (lakas.gd); a kör végén mellé áll
 var kor := {}          # a hétfők köre (jatek.gd): {hol, van, visel, doboz, letett}
+var orarc := false     # hatul.gd: letörölte a párát, és meglátta az őr arcát; a FLIDA-ban eszébe jut, hogy őt is meg lehet kérdezni (flida.gd)
+var gondolat := 0      # szobam.gd: hány titkos gondolatot ért végig, mielőtt benyitottak; este kettőtől ég a füzér a galérián (lakas.gd)
+var zseb := false      # szobam.gd: anyu egyszer sem látta meg a zseblámpát
+var katyu := false     # robogo.gd: megnézte a kátyút, ami miatt a fiú lassít; a jelenben ritkábban jön rá a rossz érzés (jelek.gd)
+var utcaapp := false   # ketapp.gd: végigvitte a saját kérését, nem a sablonnál hagyta abba
 var allat := true       # megsimogatta-e a kutyát a FLIDA előtt; ha nem, otthon sosem lesznek állatok (Virág, 2026-12-27)
 var vett: Array = []      # amit Bluem a telefonján megrendelt (telefon.gd)
 var pad := false        # az utolsó bemenet kontrollerről jött-e (a súgók ehhez igazodnak)
@@ -104,10 +109,33 @@ func _ready() -> void:
 var tetlen := 0.0      # mióta nem nyomott semmit
 # Ha senki nem nyúl hozzá, a játék továbbviszi (Virág, 2026-12-29: „max. 35 mp idle után vidd tovább”). Az első után sűrűbben lép.
 const MAGATOL := 35.0
+# Azóta megfordult (Virág, 2026-12-31: „ne menjenek tovább a választós párbeszédek akciók nélkül”): a játék megvár. Senki nem dönt a játékos helyett, legföljebb a jelzés erősödik.
+# A magától lépés csak a próbarobotoknak maradt (tools/tetlen_robot.gd): azzal látszik, hogy minden jelenet végigvihető.
+var magatol_be := false
+func elakadt(mp := MAGATOL) -> bool:
+	return magatol_be and tetlen > mp
+func kesobb(mp: float, fn: Callable) -> void:      # ennyi idő után magától, de csak a robotnak
+	if magatol_be:
+		get_tree().create_timer(mp, false).timeout.connect(fn)
+# Rezgés a kontrollerben: csak ott, ahol a kézben előbb érezni valamit, mint ahogy látszana (közeledő léptek, a nyelven lévő mondat, az antenna, ahogy befog).
+func rezeg(gyenge: float, eros: float, mp: float) -> void:
+	if not pad or not rezges:
+		return
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("try{for(const g of navigator.getGamepads())if(g&&g.vibrationActuator)g.vibrationActuator.playEffect('dual-rumble',{duration:%d,weakMagnitude:%.2f,strongMagnitude:%.2f}).catch(()=>{})}catch(e){}" % [int(mp * 1000.0), gyenge, eros], true)
+	else:
+		for d in Input.get_connected_joypads():
+			Input.start_joy_vibration(d, gyenge, eros, mp)
+var rezges := true
+func ravasz() -> float:      # amelyik ravaszt jobban húzza, 0–1
+	var v := 0.0
+	for d in Input.get_connected_joypads():
+		v = maxf(v, maxf(Input.get_joy_axis(d, JOY_AXIS_TRIGGER_LEFT), Input.get_joy_axis(d, JOY_AXIS_TRIGGER_RIGHT)))
+	return v if v > 0.08 else 0.0
 var melo_este := 0      # hányadik munkáról szóló este jön Terrence-szel
 var var_all := false      # felépült-e a homokvár apu nélkül
 func _magatol() -> void:
-	if tetlen < MAGATOL or get_tree().paused or not is_instance_valid(_lev_j) or not _lev_j.is_inside_tree() or not _lev_j.is_visible_in_tree():
+	if not elakadt() or get_tree().paused or not is_instance_valid(_lev_j) or not _lev_j.is_inside_tree() or not _lev_j.is_visible_in_tree():
 		return
 	tetlen = MAGATOL - 7.0
 	if _lev_j.magatol():
@@ -306,6 +334,7 @@ func _betolt() -> void:
 	hangero = c.get_value("b", "hangero", hangero)
 	tempo = c.get_value("b", "tempo", tempo)
 	valasz = c.get_value("b", "valasz", valasz)
+	rezges = c.get_value("b", "rezges", rezges)
 	teljes = c.get_value("b", "teljes", teljes)
 	hangulat = clampi(c.get_value("b", "hangulat", hangulat), 0, 3)
 	patko = c.get_value("b", "patko", patko)
@@ -316,7 +345,7 @@ func _betolt() -> void:
 # Hol tart a játék, és mit döntött eddig: minden jelenet elején elmenti, a címképről folytatható.
 const ALLAS := "user://allas.cfg"
 var DONTES := {	"var_all": false,
-"melo_este": 0, "rajz": PackedByteArray(), "rajza": 0, "krampi": false, "kiallt": false, "kathe": false, "levele": 0, "noveny": false, "greti": false, "robogo": false, "elrakta": 0, "felallt": false, "patko": false, "nyelt": 0, "otthon": "", "itelet": false, "jart": {}, "kati": 0, "illat": 0, "allat": true, "vett": [], "szavak": {}, "koszont": false, "ugyes": false, "homok": 0, "zsolti": false, "kor": {}}
+"melo_este": 0, "rajz": PackedByteArray(), "rajza": 0, "krampi": false, "kiallt": false, "kathe": false, "levele": 0, "noveny": false, "greti": false, "robogo": false, "elrakta": 0, "felallt": false, "patko": false, "nyelt": 0, "otthon": "", "itelet": false, "jart": {}, "kati": 0, "illat": 0, "allat": true, "vett": [], "szavak": {}, "koszont": false, "ugyes": false, "homok": 0, "zsolti": false, "kor": {}, "orarc": false, "gondolat": 0, "zseb": false, "katyu": false, "utcaapp": false}
 func uj_jatek() -> void:
 	for k in DONTES:
 		var v = DONTES[k]
@@ -410,6 +439,7 @@ func ment() -> void:
 	c.set_value("b", "hangero", hangero)
 	c.set_value("b", "tempo", tempo)
 	c.set_value("b", "valasz", valasz)
+	c.set_value("b", "rezges", rezges)
 	c.set_value("b", "teljes", teljes)
 	c.set_value("b", "hangulat", hangulat)
 	c.set_value("b", "patko", patko)

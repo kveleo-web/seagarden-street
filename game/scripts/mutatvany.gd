@@ -366,9 +366,8 @@ static func ovi(j: Jelenet) -> void:
 		Beall.hang("lepes", -14.0, 1.8)), Rect2(312, 110, 52, 24), Vector2(332, 118))
 
 # A kör után az egész terem az övé (Virág, 2026-12-30: „lehessen további dolgokat csinálni az oviban”). e: ahogy a kör véget ért; szót erről senki nem ejt, csak a gyerekek mozdulata más.
-static func ovi_bent(j: Jelenet, e: String) -> void:
+static func ovi_bent(j: Ovi) -> void:
 	const P := "res://art/fejezet1/ovi_panel.png"
-	var jo := e == "jo"
 	# gyűrűpiramis: szétesik; ha jól ment, a kislány segít összerakni
 	var g := {"u": 0.0, "d": null}
 	var kep: Texture2D = load(P)
@@ -395,7 +394,7 @@ static func ovi_bent(j: Jelenet, e: String) -> void:
 		tw.tween_method(func(v): g.u = v, 0.0 if le else 1.0, 1.0 if le else 0.0, 0.7)
 		await tw.finished
 		Beall.hang("kattan", -12.0, 1.4)
-		if le and jo:
+		if le and j.eredmeny == "jo":
 			j.a.play("nyul")
 			await j.var_(0.8)
 			tw = j.create_tween()
@@ -417,6 +416,9 @@ static func ovi_bent(j: Jelenet, e: String) -> void:
 			Beall.hang("kattan", -6.0, 0.9)
 			var t2 := j.create_tween()
 			t2.tween_method(func(v): g.u = v, 0.0, 1.0, 0.6)
+		if j.eredmeny == "":      # a kör előtt még ül: a dömper magától áll meg
+			return
+		var jo := j.eredmeny == "jo"
 		await j.setal(j.b, 128.0, 34)
 		j.b.flip_h = true
 		j.b.play("nyul")

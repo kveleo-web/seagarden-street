@@ -864,7 +864,7 @@ func _process(dt: float) -> void:
 			if volt and _kivel == i + 1:
 				_opcbe = 0.0
 	var nyom := _vonal == "tarcsaz" and _ejjel and (Input.is_action_pressed("ok") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)) and _tarcsa > 0.25
-	_parna = move_toward(_parna, 1.0 if nyom or (_ejjel and Beall.tetlen > Beall.MAGATOL - 8.0) else 0.0, dt * 6.0)
+	_parna = move_toward(_parna, 1.0 if nyom or (_ejjel and Beall.elakadt(27.0)) else 0.0, dt * 6.0)
 	if _vonal == "tarcsaz" and not _telefon:
 		_modem.volume_db = lerpf(-11.0, -29.0, _parna)
 		_modem.pitch_scale = 1.0

@@ -27,7 +27,7 @@ static func szeles(s: String, meret := 1) -> int:
 
 # Súgósor: a gombok kupakként, a tennivaló mellettük (Virág, 2026-12-27: érthetőbb játékmenet). Jobbra zárva.
 const NYILAK := {"Balra": 0, "jobbra": 1, "Jobbra": 1, "Fel": 2, "Föl": 2, "le": 3, "Left": 0, "right": 1, "Right": 1, "Up": 2, "down": 3, "Below": 3, "Lent": 3}
-const KUPAK := ["Space", "Backspace", "A", "B", "Z", "LB", "Kar", "Stick", "Görgő", "Itt", "tart", "mozgat", "Kattints", "Kattintás", "Mellé", "A meghajtó"]
+const KUPAK := ["Space", "RT", "Backspace", "A", "B", "Z", "LB", "Kar", "Stick", "Görgő", "Itt", "tart", "mozgat", "Kattints", "Kattintás", "Mellé", "A meghajtó"]
 const KEPKUPAK := {"Kattints": "eger", "Kattintás": "eger", "Mellé": "melle", "A meghajtó": "lemez", "Görgő": "gorgo", "Kar": "kar"}
 static func _kup(k) -> int:      # egy kupak szélessége
 	return 9 if k is int else 0 if k == "Itt" else 9 if k in ["tart", "mozgat"] else 17 if KEPKUPAK.has(k) else szeles(k) + 6

@@ -12,6 +12,7 @@ var b: AnimatedSprite2D
 var c: AnimatedSprite2D
 
 var _cso: Villodzas
+var eredmeny := ""      # hogyan ért véget a kör; addig üres
 
 # amit Bluem a FLIDA-ban észrevett; ezekből tudja elmagyarázni, mi történt
 var szavak: Array = []
@@ -163,6 +164,7 @@ func _fut() -> void:
 	_kacsa()
 	await var_(0.6)
 	_kcel = 316.0
+	Mutatvany.ovi_bent(self)      # az egész terem bejárható a kör előtt és után is (Virág, 2026-12-31)
 	Mutatvany.ovi(self)      # amíg be nem ül a körbe, a polcnál és a játékoknál nézelődhet
 	# tízórai a padon: banános vagy epres tej, egy jut
 	var tej := {"van": true}
@@ -173,10 +175,12 @@ func _fut() -> void:
 		elenged()
 		tej.van = false
 		await Etel.nyit(self, "tej")
-		iranyit(bluem, 300, 452, 40), Rect2(350, 178, 28, 20), Vector2(364, 178), true)
-	hely(296, 303, func(): _bent.emit(), true, true, Vector2(303, 172))
+		if not MAGYARAZAT.any(func(k): return k in szavak):      # két egyforma üveg, az egyik nyitva: eszébe jut a boltból az, amit ott nem vett észre
+			szavak = szavak + ["w_nyitva", "w_egyforma"]
+		iranyit(bluem, 30, 452, 40), Rect2(350, 178, 28, 20), Vector2(364, 178), true)
+	hely(288, 318, func(): _bent.emit(), false, true, Vector2(303, 172))      # leülni ő ül le: el is mehet mellettük
 	helyek[-1].fo = true
-	iranyit(bluem, 300, 452, 40)
+	iranyit(bluem, 30, 452, 40)
 	sugo("sug_jar")
 	await _bent
 	elenged()
@@ -255,6 +259,7 @@ func _fut() -> void:
 
 # szétszélednek: Bluem addig marad és piszkál bármit, ameddig akar; az ajtónál ér véget
 func _szet(e: String) -> void:
+	eredmeny = e
 	await var_(0.6)
 	setal(a, 150, 30)
 	setal(b, 176, 28)
@@ -264,7 +269,6 @@ func _szet(e: String) -> void:
 	helyek[-1].fo = true
 	_ajto()
 	_kcel = 428.0
-	Mutatvany.ovi_bent(self, e)
 	iranyit(bluem, 30, 460, 42)
 	sugo("sug_jar")
 	await _bent

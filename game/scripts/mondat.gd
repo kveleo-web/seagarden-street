@@ -25,12 +25,13 @@ var _ido := 0.0
 var _hossz := 10.0
 var _esemenyek: Array = []
 var _kesz := false
+var _lejart := false
 var _be := 0.0
 var _ki: Array = []
 
 # elejek: [[kezdés, [befejezések], [a többiek befejezései]], …]
 # esemenyek: [[mp, figura, buborék-kulcs, a többiek hányadik befejezése lép be (-1: egyik sem)], …]
-# Visszaadja a két kulcsot; ha lejárt az idő, csak azt, ami megvan.
+# Megvárja a játékost (Virág, 2026-12-31). Visszaadja a két kulcsot; ha a hallgatást választotta, üres.
 static func fut(jel: Jelenet, bl: Node2D, elejek: Array, hossz: float, esemenyek: Array = []) -> Array:
 	var m := Mondat.new()
 	m.j = jel
@@ -42,6 +43,7 @@ static func fut(jel: Jelenet, bl: Node2D, elejek: Array, hossz: float, esemenyek
 		for k in e[1]:
 			vegek.append({"k": k, "a": 1.0, "uj": "", "mase": false})
 		m._elejek.append({"k": e[0], "vegek": vegek, "mase": e[2] if e.size() > 2 else []})
+	m._elejek.append({"k": "mn_csend", "vegek": [], "mase": []})      # hallgatni is lehet, de azt is ki kell választani
 	jel.ui.add_child(m)
 	jel.bemenet = m._bem
 	await m._vege
@@ -85,7 +87,11 @@ func _process(dt: float) -> void:
 			j.mond(e[1], e[2], {"auto": 1.5})
 		if e[3] >= 0:
 			_kiszorit(e[3])
-	if _ido >= _hossz:
+	if _ido >= _hossz and not _lejart:      # aki sokáig habozik, annak minden szabad befejezése a többieké lesz; a választás akkor is az övé
+		_lejart = true
+		for n in 3:
+			_kiszorit(n)
+	if _ido >= _hossz and Beall.magatol_be:
 		if _eleje >= 0:
 			_ki = [_elejek[_eleje].k]
 		_lezar()
@@ -112,6 +118,9 @@ func _lezar() -> void:
 	_vege.emit()
 
 func _valaszt(i: int) -> void:
+	if _eleje < 0 and _elejek[i].vegek.is_empty():
+		_lezar()
+		return
 	if _eleje < 0:
 		_eleje = i
 		sel = 0
@@ -176,7 +185,7 @@ func _draw() -> void:
 		y += SOR
 		x0 = bal + 18.0
 	for i in l.size():
-		var t := Beall.t(l[i].k) + (" …" if _eleje < 0 else "")
+		var t := Beall.t(l[i].k) + (" …" if _eleje < 0 and not l[i].vegek.is_empty() else "")
 		t = t.replace(", …", " …")
 		var a: float = _be * (float(l[i].a) if _eleje >= 0 else 1.0)
 		var r := Rect2(x0 + (3.0 if i == sel else 0.0), y, Iras.szeles(t) + 8, 13)
@@ -191,7 +200,7 @@ func _draw() -> void:
 	var biztos := Beall.t(_elejek[_eleje].k) if _eleje >= 0 else ""
 	var lehet := Beall.t(l[sel].k)
 	if _eleje < 0:
-		lehet = lehet.trim_suffix(",") + "…"
+		lehet = lehet.trim_suffix(",").trim_suffix("…") + "…"
 	else:
 		biztos += " "
 	var w1 := Iras.szeles(biztos) + (2 if biztos != "" else 0)
