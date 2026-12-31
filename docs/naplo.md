@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-31 – A szerzői mondat
+
+- **Szándék:** legyen egyértelmű, hogy ez Virág története, név és magyarázat nélkül. Virág jóváhagyta: „Mehet a szerzői mondat”.
+- **Megvalósítva:** a záró képeslap utáni nyilatkozat ezzel kezdődik: „Az én emlékeimből készült. Pár dolgot átírtam, hogy másnak is legyen hely benne.” Angolul is. Virág korábbi nyilatkozata (AI, kikívánkozik, látszani akarok) szó szerint maradt utána. Új képernyő nincs; ugyanez fut a demó és a teljes játék végén (`koszono.gd`, `ko_ai`).
+- **Ellenőrizve:** lásd a kör próbáit: magyar és angol nyilatkozat a futó játékban, betöltés.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-31: a játék megvár, a döntéseknek súlya van
 - **Szándék (Virág):** ne haladjon tovább a sztori kattintás nélkül; minden döntésnek legyen jó vagy rossz hatása, nehéz, de megtalálható; az oviban körül lehessen nézni; kontroller és tapintás; ne legyen animált képeskönyv, de új dolgot se találjunk ki.
 - **Megvalósítva:**

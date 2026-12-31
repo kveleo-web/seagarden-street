@@ -46,9 +46,10 @@ Egy mondat, tárgy vagy kép csak akkor marad, ha konkrét: ebből az életből,
 
 ## Virágra vár
 
-- A szerzői mondat szövege és helye (cím után vagy a végén).
 - Külső ember, lehetőleg férfi, játssza végig a demót: ezt egy robot nem pótolja.
 
 ## A körök
 
 (a legújabb felül; mezők: mit láttam, mit változtattam, mit hagytam békén, ellenőrzés, nyitva)
+
+**Kész (2026-12-31):** a szerzői mondat a záró nyilatkozat elején, Virág jóváhagyásával.
