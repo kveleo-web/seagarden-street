@@ -140,4 +140,5 @@
 - `scripts/hangproba.gd`, `scripts/autosjatek.gd`, `tools/autos.py`, `tools/lakas_zene.py`: a lakás hangpróbája, Terrence autós játéka és a lakás két száma (2026-12-30).
 - `tools/ovi_diszek.py`: az ovi plafonjáról lógó papírdíszek (`art/fejezet1/ovi_diszek.png`).
 - `tools/ketapp_szamok.py`: a nagy számjegyek Bluem számlálójához (`art/fejezet1/ketapp_szamok.png`).
+- `docs/iteraciok.md`: a vasárnap reggelig tartó körök terve, mércéje és naplója; `game/tools/probak/`: a hozzá való próbaeszközök (2026-12-31).
 - `docs/megoldokulcs.md`, `game/tools/megoldokulcs.py`: a demó döntései: mit, hogyan, a nyom, a jó és a rossz hatás (2026-12-31). A lap artifactként is megvan.
