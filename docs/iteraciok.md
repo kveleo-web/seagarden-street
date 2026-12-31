@@ -47,9 +47,30 @@ Egy mondat, tárgy vagy kép csak akkor marad, ha konkrét: ebből az életből,
 ## Virágra vár
 
 - Külső ember, lehetőleg férfi, játssza végig a demót: ezt egy robot nem pótolja.
+- 1. kör: nagyi mondata lehetne „Bluem, nem vagy éhes?”. Két rövid mondat újra fölvéve (magyar, angol).
 
 ## A körök
 
 (a legújabb felül; mezők: mit láttam, mit változtattam, mit hagytam békén, ellenőrzés, nyitva)
+
+### 1. kör – kantin → üvegen át → kocsi hátulja (2026-12-31, délelőtt)
+
+**Mit láttam idegen szemmel**
+- Az első perc érthető: Terrence főz, valaki a nevén szólítja Bluemet, és el akarja vinni a széket. Hogy a mondat visszatartása *miről* szól, az viszont eltűnt a képből: mire a játékos dönt, a kérdés buborékja már nincs ott, és a férfi csak áll.
+- Ha a játékos megnyomta a jobbra nyilat, a Space onnantól a fülest kapcsolgatta, a sarokban mégis végig a villa ikonja állt. A próbarobot így egy perc alatt sem ette meg a salátát.
+- A december 31-én betett „0 perc van még ebédig” tábla volt a terem legvilágosabb foltja, pont akkor, amikor Terrence ír.
+
+**Mit változtattam**
+1. Amíg Bluem a mondattal küszködik, a férfi a támlánál fogva már kihúzta egy kicsit a széket. Ha Bluem megszólal, visszatolja; ha lenyeli, viszi. A tét tárgyban látszik, szöveg nem kell hozzá.
+2. A súgóikon mindig azt mutatja, amit a gomb épp csinál (villa, füles vagy szem).
+3. A visszaszámláló tábla csak azután jön, hogy a férfi elment, és sötét alapon.
+
+**Amit elvetettem:** a férfi először kinyúlt a székért, de a karja a levegőbe mutatott Bluem felé. Az álló tartás jobb.
+
+**Amit békén hagytam:** az uborkából a szélvédőbe vezető átmenet, papa közelképe és a négy mondata, nagyi egyre közelebb jövő tányérja, a párán áttűnő szarvas alak. Ezek működnek, a kocsiban semmit nem írtam át.
+
+**Ellenőrizve:** mindkét ág képen (kimondja, lenyeli); egy nyíl után is végig lehet enni (29 mp); betöltés 139/0, ikonok, képpontrács; véletlen nyomkodás a kocsiban a végéig ment. Kontrollert és valódi embert nem próbáltam.
+
+**Nyitva:** hogy a nő és a kislány ugyanaz, az a kocsiban még mindig nem derül ki. A „Nem vagy éhes?” előtt egy „Bluem,” megoldaná, de ahhoz nagyi mondatát újra kell venni.
 
 **Kész (2026-12-31):** a szerzői mondat a záró nyilatkozat elején, Virág jóváhagyásával.

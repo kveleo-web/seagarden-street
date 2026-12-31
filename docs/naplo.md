@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2026-12-31 – 1. kör: a kantin
+
+- **Szándék:** egy idegen is lássa, min múlik a visszatartott mondat, és a gombok ikonja ne vezesse félre. Részletesen: `iteraciok.md`.
+- **Megvalósítva:** a férfi a döntés alatt a támlánál fogja a széket (`_elviszi`); a súgó a kiválasztott dolgot követi (`_gombja`); a visszaszámláló tábla sötét, és csak a férfi távozása után jön (`_kijelzon`).
+- **Futó játékban ellenőrizve:** kimondja és lenyeli ág képen, végigehető nyíl után is, betöltés, ikonok, rács.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-31 – A szerzői mondat
 
 - **Szándék:** legyen egyértelmű, hogy ez Virág története, név és magyarázat nélkül. Virág jóváhagyta: „Mehet a szerzői mondat”.

@@ -3,7 +3,7 @@ python3 tools/megoldokulcs.py <kimeneti mappa> [kep.png]"""
 import sys, html, base64, io
 # jelenet, döntés, mit kell csinálni, billentyű, egér, kontroller, a nyom, jó hatás, rossz hatás
 D = [
-("A kantin", "Elviszik a mellőle a széket?", "Feljön egy mondat: „De, ide még jönnek.” Ki lehet mondani, vagy le lehet nyelni. A mondat megvár.",
+("A kantin", "Elviszik mellőle a széket?", "A férfi keze már az üres széken van. Feljön egy mondat: „De, ide még jönnek.” Ki lehet mondani, vagy le lehet nyelni. A mondat megvár.",
  "Space röviden: kimondja. Space nyomva: lenyeli.", "Kattintás: kimondja. Nyomva tartva: lenyeli.", "A röviden: kimondja. RT lassan behúzva: lenyeli, annyira, amennyire húzod.",
  "Lenyelni könnyebb és simább, a kéz magától azt csinálná. A mondat egy pillanatra megáll a nyelve hegyén, és a kontroller ott remeg.",
  "Kimondja: a szék ott marad, a szomszéd asztal elhallgat. A hívásban minden kérdése megmarad, és meg is kérdezik a véleményét, igaz, a választ nem várják meg.",
@@ -66,7 +66,7 @@ D = [
 ("Este a lakásban", "Két fény a sötétben", "Két dolog világít: Terrence telefonja és Bluem gépe. Ez az utolsó döntés, és ez is megvár.", "Balra, jobbra, Space. Backspace: alszik tovább.", "Kattintás az egyikre. Az ágyra kattintva alszik.", "Bal kar, A. B: alszik tovább.",
  "Nem kell egyik sem. Az is választás, hogy a kijelző magától alszik el.", "A gép: azt folytatja, amit elkezdett. Az ágy: elengedi.", "A telefon: megnézi, és nem lesz okosabb tőle."),
 ]
-D = [tuple(x.replace("Elviszik a mellőle a széket?", "Elviszik mellőle a széket?") for x in d) for d in D]
+D = [tuple(x.replace("Elviszik mellőle a széket?", "Elviszik mellőle a széket?") for x in d) for d in D]
 R = [("A mondat a torkában", "Ahogy az RT-t húzza, erősebben. Kimondva elmúlik."), ("Léptek a padlón", "A kamaszszobában előbb érezni őket, mint hallani."), ("Az antenna", "A két végén kattan, középen alig fog."), ("Az ujja a párás üvegen", "Akadozik."),
      ("A robogó", "Közeledik a talpban, a kátyúnál rándul."), ("A morajlás", "A tenyér előbb veszi észre, mint a fül."), ("A rakéta mászóka", "Fokonként egy koppanás."), ("A hívás lámpája", "Halkan jelez, mielőtt elalszik."), ("CYBERCHEM RALLY", "RT gáz, LT fék, annyira, amennyire húzod. Tankoláskor a kút lüktet, az út szélén kavics.")]
 KUT = [("Lilán 95", "Fölemeli, ami az út mentén áll. Alatta át lehet látni a másik útra."), ("Hexaméz", "Lassít, de kétszer annyi ideig tart, és elsimítja a kátyút."), ("Pehelysav", "A kocsi a föld fölött megy. Ezzel lehet a szántón átvágni."), ("Nulladin", "A kész táj helyén a tervrajzot mutatja.")]

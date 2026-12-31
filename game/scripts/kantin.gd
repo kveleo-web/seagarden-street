@@ -289,16 +289,18 @@ func _kijelzo() -> void:
 	Rajz.uj(c, 0, _kijelzon)      # a nyitó snitt után elölről
 
 # Két reklámkör közé Norbi számlálója is befér (Virág, 2026-12-31: „a frissítős buta humor még több helyen”): a mennyezeten, frissítés gombbal, amit senki nem ér el.
+var _norbi := -1.0
 func _kijelzon(r: Rajz) -> void:
-	var t := fmod(r.t + 8.8, 15.0 * 2.0)
-	if t < 15.0 or t > 21.0:
+	if _jart and _norbi < 0.0 and fmod(r.t + 8.8, 15.0) < 0.2:      # két reklámkör határán, amikor Terrence üzenete és a szék már lement
+		_norbi = r.t
+	var t := fmod(r.t - _norbi, 36.0) if _norbi >= 0.0 else 99.0
+	if t > 6.0:
 		Reklam.szeles(r, r.t + 8.8)
 		return
-	t -= 15.0
-	r.p(0, 0, 452, 50, Color("e8e2d4"))
-	r.p(0, 0, 452, 2, Color("d07a3a"))
-	Iras.rajzol(r, "0", Vector2(120, 11), Color("2c2a3a"), 3)
-	Iras.rajzol(r, Beall.t("op_1"), Vector2(150, 21), Color("6a6476"))
+	r.p(0, 0, 452, 50, Color("1e2234"))      # sötét alapon: ne ez legyen a terem legvilágosabb foltja
+	r.p(0, 0, 452, 2, Color("8a5434"))
+	Iras.rajzol(r, "0", Vector2(120, 11), Color("d8cfbc"), 3)
+	Iras.rajzol(r, Beall.t("op_1"), Vector2(150, 21), Color("8e8aa0"))
 	var g := Rect2(322, 14, 90, 22)
 	var nyomva := t > 3.0 and t < 3.25      # magától megnyomódik
 	r.p(g.position.x, g.position.y + (1.0 if nyomva else 0.0), 90, 22, Color("335856") if nyomva else Color("4a7a78"))
@@ -556,15 +558,21 @@ func _elviszi() -> void:
 	while _rag:
 		await get_tree().process_frame
 	_nyel = true
+	# amíg Bluem a mondattal küszködik, a férfi a támlánál fogva már kihúzta egy kicsit a széket: látszik, mi múlik rajta (1. kör, 2026-12-31)
+	var szx := _szek.position.x
+	get_tree().create_timer(0.35, false).timeout.connect(func():
+		if _nyel:
+			_szek.position.x = szx + 3.0
+			Beall.hang("dobban", -17.0, 1.9))
 	var lenyelte: bool = await Nyel.fut(self, _bluem, "kn_szek_b", 5.0, Vector2(238, 142))
 	_nyel = false
 	if lenyelte:
-		_ember.play("nyul")
-		await var_(0.35)
 		Beall.hang("dobban", -10.0, 1.5)
 		_szek.reparent(_retegek)
 		_huzza = true
 	else:
+		_szek.position.x = szx      # visszatolja
+		Beall.hang("dobban", -19.0, 1.7)
 		await mond(_ember, "kn_szek_c", {"auto": 0.7})
 	_viszi()
 	_jart = true
@@ -587,6 +595,13 @@ var _kez := false      # kint van-e a súgókéz
 var _kov := 0          # hányadik falat jön
 func _ehet() -> bool:
 	return _figyel and not _rag and not _foglal and not _nyel and (_kov < 3 or _jart)
+
+# amit a Space vagy az A most tenne: ha a nyilakkal kiválasztott valamit, akkor nem a falat jön (1. kör, 2026-12-31)
+func _gombja() -> String:
+	var i := _piszka._sel
+	if i < 0 or _piszka.dolgok[i].has("bill"):
+		return "sug_falat"
+	return "sug_utca" if i == 0 else "sug_megnez"
 
 var _figyel := false
 var _zaj: AudioStreamPlayer
@@ -638,12 +653,11 @@ func _run() -> void:
 			var ehet := _ehet()
 			if ehet and (_kert or i == 2):
 				break
-			if ehet != _kez:
+			var kell := _gombja() if ehet else ""
+			if ehet != _kez or (ehet and kell != _sugo_kulcs):
 				_kez = ehet
-				if ehet:
-					sugo("sug_falat")
-				elif not _nyel:
-					sugo("")
+				if ehet or not _nyel:
+					sugo(kell)
 			if not ehet:
 				_kert = false
 			await get_tree().process_frame

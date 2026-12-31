@@ -6,7 +6,7 @@ Forrás: `game/tools/megoldokulcs.py`; ebből készül az artifact is. Új dönt
 
 ### Elviszik mellőle a széket?
 
-Feljön egy mondat: „De, ide még jönnek.” Ki lehet mondani, vagy le lehet nyelni. A mondat megvár.
+A férfi keze már az üres széken van. Feljön egy mondat: „De, ide még jönnek.” Ki lehet mondani, vagy le lehet nyelni. A mondat megvár.
 
 - **Billentyű:** Space röviden: kimondja. Space nyomva: lenyeli.
 - **Egér:** Kattintás: kimondja. Nyomva tartva: lenyeli.
