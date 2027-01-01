@@ -172,7 +172,7 @@ Baba dicsér vagy szid, nem derül ki. Köszönöm, vagy elnézést.
 - **Kontroller:** Bal kar, A.
 - **A nyom:** Szándékosan nincs jó válasz. Ez az egyetlen hely, ahol a nyom az, hogy nincs nyom.
 - **Jó hatás:** –
-- **Rossz hatás:** A szék mindkettőtől lejjebb süllyed. Az összefoglalóban az áll, amit többször mondott.
+- **Rossz hatás:** A baba arca mindkettőre ugyanaz. A szék minden elnézésnél lejjebb süllyed, és lent is marad. Az összefoglalóban az áll, amit többször mondott.
 
 ## A délelőtt
 

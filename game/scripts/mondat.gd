@@ -213,7 +213,7 @@ func _bem(e: InputEvent) -> void:
 func _draw() -> void:
 	_rect.clear()
 	var l := _lista()
-	var y := 8.0
+	var y: float = j.valasz_y
 	var bal: float = j.valasz_x      # ahol a jelenetben szabad a fal
 	var x0 := bal
 	if _eleje >= 0:

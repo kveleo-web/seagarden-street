@@ -53,6 +53,29 @@ Egy mondat, tárgy vagy kép csak akkor marad, ha konkrét: ebből az életből,
 
 (a legújabb felül; mezők: mit láttam, mit változtattam, mit hagytam békén, ellenőrzés, nyitva)
 
+### 5. kör – hívás → 121 → délelőtt (2027-01-01, este)
+
+**A kérdés:** tempó. A poénok maradnak, csak az üres várakozás rövidül.
+
+**Mit láttam idegen szemmel**
+- A hívás első pillantásra érthető és vicces. Aki ült már ilyenen, annak nem kell hozzá semmi előismeret.
+- A holt idő nem a poénokban van, hanem az átkötésekben: dia után, ábra után, és főleg a 121 kérdései között.
+- Három integetés után a hívás minden újabb integetésnél másfél másodpercre megállt, és nem történt semmi.
+- Bluem mondatai az ablak fejlécén ültek, a projekt nevén; az értesítés („Bluem jelentkezik.”) a dia címére esett.
+
+**Mit változtattam**
+1. Rövidebb átkötések: a 121 43 helyett 35 másodperc, a hívás és a 121 együtt 157 helyett 144 (ugyanaz a próbaút). A harmadik integetés után nincs több üres megállás, és a lámpa is égve marad.
+2. A választék az elsötétült dia közepén jelenik meg (`valasz_y`), az értesítés a dia jobb szélén.
+3. Ha az egér elvitte a kijelölést, a Space a kilépésnél és a meghívónál visszahozza. Eddig ilyenkor nem csinált semmit.
+
+**Amit elvetettem:** hogy a 121-ben négy kérdés helyett három legyen. A negyediknél lesz igazán kínos.
+
+**Amit békén hagytam:** minden mondatot; a baba néma bemutatkozását, a magányos tapsot és a „Van még kérdés?” utáni csendet (ott a csend a poén); a kétappos délelőttöt, mert gyors, és a játékos lép ki belőle.
+
+**Ellenőrizve:** végigjátszva integetéssel és anélkül, lenyelt mondattal és anélkül; várakozásra nem dől el semmi; próbarobot; véletlen nyomkodás hatféle maggal (egy a saját dobozát kereste az idő végéig); a délelőtt is; betöltés 139/0, ikonok, rács.
+
+**Nyitva:** a délelőttön észreveszi-e egy idegen, hogy a tálcán ott a segéd, és Bluemnek is lehet saját számlálója? A megoldókulcs eddig azt írta, hogy a szék mindkét választól süllyed; a játékban csak az elnézéstől. A kulcsot igazítottam a játékhoz.
+
 ### 4. kör – otthon 1988 → a gép (2027-01-01, délelőtt)
 
 **A kérdés:** szeretni lehet-e ezt a családot, és ott van-e benne papa és apu?

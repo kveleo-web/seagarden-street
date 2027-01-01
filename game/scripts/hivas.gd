@@ -253,7 +253,8 @@ func _hivas() -> void:
 	_ul.material = elfeny_anyag
 	fenyforras([[Vector2(67, 82), 190.0, Color(1.0, 0.8, 0.6, 0.6)], [Vector2(96, 204), 50.0, Color(0.7, 0.85, 1.0, 0.8)]])
 	add_child(_ul)
-	valasz_x = 150.0
+	valasz_x = 172.0
+	valasz_y = 56.0      # az elsötétült dia közepén, nem az ablak fejlécén
 	for i in 9:
 		_van[i] = true
 	for n in ["tav1", "tav2", "lapos"]:
@@ -310,7 +311,7 @@ func _menet() -> void:
 	_zenere(-13.0)
 	Beall.hang("taps", -24.0, 1.1)
 	await _r("hv_2")
-	await var_(1.2)
+	await var_(0.6)
 	_zenere(-24.0)
 	await _r("hv_2b")
 	_porszi = true
@@ -330,7 +331,7 @@ func _menet() -> void:
 		await _r("hv_egy")
 		if not await Nyel.fut(self, _ul, "hv_egy_b", 6.0, Vector2(272, 187), 1):
 			await _r("hv_ra")
-		await var_(1.6)
+		await var_(0.6)
 	else:      # ha semmit nem nyelt le, akkor megkérdezik, és a választ nem várják meg
 		await _r("hv_egy2", 0, 0.4)
 		await _r("hv_egy3")
@@ -345,13 +346,13 @@ func _menet() -> void:
 	await var_(0.6)
 	await _r("hv_8")
 	await _atrendez(1)
-	await var_(1.6)
+	await var_(0.7)
 	await _r("hv_10")
 	_baba = true
 	_uzen("hv_tb")
 	await _atrendez(2)
 	_orom(14)
-	await var_(1.6)
+	await var_(0.7)
 	await _r("hv_11")
 	_beszel = VENDEG
 	await get_tree().create_timer(2.2, false).timeout
@@ -387,7 +388,7 @@ func _menet() -> void:
 	_van.clear()
 	var tw := create_tween()
 	tw.tween_property(self, "_kepernyo", 0.0, 0.4)
-	await get_tree().create_timer(1.6, false).timeout
+	await get_tree().create_timer(0.9, false).timeout
 	Beall.hang("ding", -12.0, 1.7)
 	_kartya = 1
 	_val = _igen().get_center()
@@ -395,7 +396,7 @@ func _menet() -> void:
 	await _elfogadta
 	_kartya = 0
 	Beall.hang("csippan", -14.0, 1.2)
-	await get_tree().create_timer(0.8, false).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	await _valtas(_targyal)
 
 # „Senkinek nem kell aggódnia”: a fekete kockák egyenként bekapcsolódnak
@@ -427,7 +428,7 @@ func _kereses() -> void:
 	_keres = false
 	sugo("sug_integet" if _sotet else "")
 	Beall.hang("koppan", -14.0, 1.2)
-	await var_(1.0)
+	await var_(0.5)
 
 func _atrendez(v: int, rogton := false) -> void:
 	_valt = v
@@ -444,7 +445,7 @@ func _atrendez(v: int, rogton := false) -> void:
 	tw.tween_method(func(k: float):
 		for i in uj.size():
 			var u := clampf(k * 1.8 - (i * 5 % 14) / 14.0 * 0.8, 0.0, 1.0)
-			_hely_[i] = regi[i].lerp(uj[i], u * u * (3.0 - 2.0 * u)), 0.0, 1.0, 2.6)
+			_hely_[i] = regi[i].lerp(uj[i], u * u * (3.0 - 2.0 * u)), 0.0, 1.0, 2.0)
 	await tw.finished
 
 # ha közben jelentkezőnek látszott, most szólítják
@@ -458,12 +459,12 @@ func _szun() -> void:
 	if not _jel:
 		return
 	_jel = false
+	if _hany >= 3:      # három után már senki nem figyel föl rá, a hívás megy tovább
+		return
 	_magaban = 1.4      # mindenki elhallgat, és Bluemet nézi
 	_kez = 5.0
 	await get_tree().create_timer(1.3, false).timeout
 	_hany += 1
-	if _hany > 3:
-		return
 	await _r("hv_j%d" % _hany)
 	if _hany == 3:
 		return
@@ -720,6 +721,9 @@ func _unhandled_input(e: InputEvent) -> void:
 					_figyel()
 				return
 	elif e.is_action_pressed("ok"):
+		if _val.x < 0.0 and (_kilephet or _kartya > 0):      # az egér elvitte a kijelölést: visszaáll arra, ami most kell
+			_val = _ki_gomb().get_center() if _kilephet else _igen().get_center()
+			return
 		for c in _celok():
 			if c[0].has_point(_val):
 				c[1].call()
@@ -759,7 +763,7 @@ func _process(dt: float) -> void:
 		elif volt > 0.0:
 			_ul.texture = _ulo
 			_ul.frame = 0
-	if _fazis == "hivas" and _elo() and not _sotet and not _mondat and not _tapsol and _magaban <= 0.0 and _hany < 4:
+	if _fazis == "hivas" and _elo() and not _sotet and not _mondat and not _tapsol and _magaban <= 0.0 and _hany < 3:
 		var elott := _var_lampa - _all
 		_all += dt
 		if elott < 3.5 and int(elott * 2.0) != int((elott - dt) * 2.0):      # mielőtt elalszik a lámpa
@@ -791,9 +795,9 @@ func _targyal() -> void:
 	Beall.hatterhang("eso", -24.0)
 	if _mo:
 		_mo.stop()
-	await get_tree().create_timer(1.6, false).timeout
+	await get_tree().create_timer(0.9, false).timeout
 	_pislog = 0.18
-	await get_tree().create_timer(1.2, false).timeout
+	await get_tree().create_timer(0.7, false).timeout
 	Beall.hang("dobban", -18.0, 1.4)
 	var v := figura("vezeto", 460, 200, true)
 	v.modulate.a = 0.0
@@ -806,15 +810,15 @@ func _targyal() -> void:
 	await setal(v, 460, 34)
 	_figurak.erase(v)
 	v.queue_free()
-	await get_tree().create_timer(1.8, false).timeout
+	await get_tree().create_timer(0.9, false).timeout
 	await _kettesben()
 	_sotet = true
 	Beall.hang("kattan", -10.0, 0.6)
-	await get_tree().create_timer(2.4, false).timeout
+	await get_tree().create_timer(1.7, false).timeout
 	_baba_kez = true
 	_sotet = false
 	Beall.hang("kattan", -10.0, 0.9)
-	await get_tree().create_timer(1.6, false).timeout
+	await get_tree().create_timer(0.9, false).timeout
 	await _baba_mond("bb_8")
 	_osszeg = "bb_om" if _kosz > 0 and _eln > 0 else "bb_ok" if _kosz > 0 else "bb_oe"      # a falon ott az összefoglaló: megint nem derül ki, mit gondolnak
 	Beall.hang("ding", -14.0, 1.5)
@@ -836,7 +840,7 @@ func _kettesben() -> void:
 	for k in ["bb_1", sorok[0], sorok[1], "bb_7"]:
 		await _baba_mond(k)
 		_pislog = 0.16
-		await get_tree().create_timer(0.7, false).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		_ketto = true
 		var mit: int = await Ketto.valaszt(self, ["bb_ko", "bb_el"])
 		_ketto = false
@@ -852,8 +856,8 @@ func _kettesben() -> void:
 			create_tween().tween_property(self, "_sul", _eln * 2.0, 0.5).set_trans(Tween.TRANS_SINE)
 			await get_tree().create_timer(0.8, false).timeout
 			_ul.frame = 0
-		await get_tree().create_timer(1.0, false).timeout
-	await get_tree().create_timer(0.8, false).timeout
+		await get_tree().create_timer(0.5, false).timeout
+	await get_tree().create_timer(0.6, false).timeout
 
 # --- rajz ---
 func _hatul(r: Rajz) -> void:
@@ -953,10 +957,12 @@ func _hivas_rajz(r: Rajz) -> void:
 		_keret(r, Rect2(CSEMPE[BLUEM][0], CSEMPE[BLUEM][1], 60, 36), Color("f6b85a"))
 	_gomb_rajz(r)
 	if _tost_t > 0.0:
-		var sz := Iras.szeles(_tost)
-		r.p(272 - sz / 2.0 - 6, 43, sz + 12, 14, Color("e08a2a"))
-		r.p(272 - sz / 2.0 - 5, 44, sz + 10, 12, Color("ece6da"))
-		Iras.rajzol(r, _tost, Vector2(roundf(272 - sz / 2.0), 44), Color("22283e"))
+		var sz := Iras.szeles(_tost)      # a dia jobb szélén, hogy ne a címére essen
+		var tx := DIA.end.x - sz - 14.0
+		var ty := 43.0 if _dia == "abra" else 54.0
+		r.p(tx, ty, sz + 12, 14, Color("e08a2a"))
+		r.p(tx + 1, ty + 1, sz + 10, 12, Color("ece6da"))
+		Iras.rajzol(r, _tost, Vector2(tx + 6, ty + 1), Color("22283e"))
 	if _val.x >= 0.0 and not _mondat:
 		for c in _celok():
 			if c[0].has_point(_val):

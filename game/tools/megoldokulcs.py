@@ -44,7 +44,7 @@ D = [
 ("A hívás", "Jelentkezés", "A keze akkor is fent van, ha csak a lámpának integetett. Eldöntheti, mit mond.", "Space: integet. Fel, le, Space: mondat.", "Kattintás.", "A: integet. Mielőtt elalszik a lámpa, a kontroller halkan jelez.",
  "Ahány mondatot lenyelt addig, annyival kevesebb kérdése marad.", "Aki semmit nem nyelt le, annak mind a három kérdése megvan.", "Aki lenyelt valamit, arról itt azt mondják, vele ezt már átbeszélték. Erre is felelhet, és ezt is lenyelheti."),
 ("A hívás", "A 121", "Baba dicsér vagy szid, nem derül ki. Köszönöm, vagy elnézést.", "Balra, jobbra, Space.", "Kattintás.", "Bal kar, A.",
- "Szándékosan nincs jó válasz. Ez az egyetlen hely, ahol a nyom az, hogy nincs nyom.", "–", "A szék mindkettőtől lejjebb süllyed. Az összefoglalóban az áll, amit többször mondott."),
+ "Szándékosan nincs jó válasz. Ez az egyetlen hely, ahol a nyom az, hogy nincs nyom.", "–", "A baba arca mindkettőre ugyanaz. A szék minden elnézésnél lejjebb süllyed, és lent is marad. Az összefoglalóban az áll, amit többször mondott."),
 ("A délelőtt", "A saját számlálója", "A segéd ugyanazt a sablont adja, mint Norbinak. Ha Bluem kiveszi belőle, ami nem kell, és ő maga rendezi az utcát, a kép az övé lesz. Öt dologhoz kell hozzányúlnia.",
  "Nyilak, Space.", "Kattintás, húzás.", "Bal kar, A.", "„Hagyd, majd én.” Onnantól az ablakok, a lámpák és a fák is megfoghatók.",
  "Este a lakás zenéjében visszajön az utcája hangja.", "A sablon marad, a zene is."),

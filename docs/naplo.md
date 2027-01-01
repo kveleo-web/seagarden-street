@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2027-01-01 – 5. kör: a hívás tempója
+
+- **Szándék:** kevesebb üres várakozás, változatlan poénok. Részletesen: `iteraciok.md`.
+- **Megvalósítva:** `hivas.gd` (átkötések, integetés, kijelölés, értesítés helye), `mondat.gd` és `jelenet.gd` (`valasz_y`). Mérő: `tools/probak/hivas_ido.gd`. A megoldókulcs a székről pontosítva.
+- **Futó játékban ellenőrizve:** négy út, várakozás, robotok, betöltés, ikonok, rács.
+- **Kívülálló:** nem tudjuk.
+
 ## 2027-01-01 – 4. kör: apu hazaér
 
 - **Szándék:** látsszon a konyhában, hogy ez egy család, és hogy mi lett a mondatból. Részletesen: `iteraciok.md`.
