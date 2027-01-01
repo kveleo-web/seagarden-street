@@ -134,8 +134,8 @@ Előbb Pusztafahrtról kérdezik, aztán a boltról. Mindkettőre felelhet, vagy
 - **Egér:** Kattintás.
 - **Kontroller:** Bal kar, A.
 - **A nyom:** Anyu arra felel jól, amit Bluem látott, nem arra, amit szégyell.
-- **Jó hatás:** Rövid este, és anyu érti. Aki Pusztafahrtra igent mond, évek múlva is közelebb ül hozzájuk.
-- **Rossz hatás:** Ha Pusztafahrtra nemet mond vagy hallgat, évek múlva messzebb húzza a sámlit.
+- **Jó hatás:** Rövid este, és anyu érti: otthagyja a mosogatót, és odaáll apu mellé a lámpa alá. Aki Pusztafahrtra igent mond, évek múlva is közelebb ül hozzájuk.
+- **Rossz hatás:** Anyu visszafordul a csaphoz, apu megvárja az ajtóban, hogy befejezze. Ha Pusztafahrtra nemet mond vagy hallgat, évek múlva messzebb húzza a sámlit.
 
 ## A gép
 

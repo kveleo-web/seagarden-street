@@ -88,6 +88,7 @@ for (const [n, m] of [['bluem_30', 'bluem_30'], ['bluem_37', 'bluem_37'], ['blue
 ALAK.anyu_oreg_ul = { ...ALAK.anyu_ul, h: SZURKE, k: R('am', 0, 1, 2, 3), gorny: 4.5, mag: .95, has: 1.6, v: 12.4, d: 12 };
 ALAK.apu_oreg = { ...ALAK.apu_nyar, h: SZURKE, k: R('ut', 0, 0, 1, 2), rov: 0, gorny: 4.6, mag: .99, has: 3, d: 13.6 };
 ALAK.apu_dzseki = { ...ALAK.apu_nyar, k: R('ut', 0, 0, 1, 2), rov: 0, gorny: 1.6, has: 1.5 };
+ALAK.apu_nagy = { ...ALAK.apu_dzseki, nagy: 1, mag: 1 };      // 1988, a konyhában (otthon.gd)
 ALAK.apu_oreg_ul = { ...ALAK.apu_oreg, ul: 1 };
 // a nyitott iroda (scripts/asztal.gd)
 ALAK.bluem_int_ul = { ...ALAK.bluem_felnott_ul, int: 1 };      // ülve integet a lámpának

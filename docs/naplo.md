@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2027-01-01 – 4. kör: apu hazaér
+
+- **Szándék:** látsszon a konyhában, hogy ez egy család, és hogy mi lett a mondatból. Részletesen: `iteraciok.md`.
+- **Megvalósítva:** `otthon.gd` (`_apu_haza`, `_kimehet`), `mondat.gd` (kiférő választék), új figuralap: `apu_nagy` (`tools/figurak.js`). A megoldókulcs frissült.
+- **Futó játékban ellenőrizve:** három út, várakozás, robotok, a gép végig, betöltés, ikonok, rács.
+- **Kívülálló:** nem tudjuk.
+
 ## 2027-01-01 – 3. kör: a mondatrakás az oviban
 
 - **Szándék:** lásd, ki veszi el Bluem szavait, és utána lásd, mi lett belőle. Részletesen: `iteraciok.md`.

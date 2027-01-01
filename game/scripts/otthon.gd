@@ -66,7 +66,7 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	if bluem == null:
 		return
-	for f in [anyu, bluem]:
+	for f in [anyu, bluem, apu] if apu else [anyu, bluem]:
 		f.modulate = Color(0.76, 0.78, 0.88).lerp(Color(1.0, 0.94, 0.84), 1.0 - smoothstep(30.0, 190.0, absf(f.position.x - 282.0)))
 	_arnyek_kovet()
 	if jatekos == null or _foglalt:
@@ -297,8 +297,11 @@ func _jarhat(be: bool) -> void:
 	_foglalt = not be
 
 # Amíg anyu a maga változatát mondja, Bluem már mehet: a mondatok a hátának szólnak, és az ajtón a játékos viszi ki (Virág, 2026-12-29).
-func _kimehet(sorok: Array) -> void:
+# Közben apu is hazaér (4. kör, 2027-01-01): bejön, a tálhoz megy, és kilop belőle egy tojást. Ha anyu éppen magyaráz, az ajtóban megáll, és megvárja.
+# Jó vége után anyu is otthagyja a mosogatót, és odaáll mellé a lámpa alá; rossz után visszafordul a csaphoz. Bluem az ajtóból még látja őket.
+func _kimehet(sorok: Array, jo := true) -> void:
 	var ki := {"b": false}
+	_apu_haza(jo)
 	helyek.clear()
 	bluem.remove_meta("buborek_x")
 	hely(424, 440, func(): ki.b = true, true, true, Vector2(436, 150))
@@ -312,11 +315,38 @@ func _kimehet(sorok: Array) -> void:
 	if "h_r2" in sorok:
 		await var_(0.8)
 		await mond(bluem, "h_r3", {"auto": 1.0})
-	_mosogat()
+	_kimondta = true
+	if jo:
+		create_tween().tween_method(func(v): arnyek.material.set_shader_parameter("ero", v), 0.8, 0.0, 1.0)      # eljön a faltól, az árnyéka is
+		await setal(anyu, 218, 40)
+	else:
+		_mosogat()
 	while not ki.b:
 		await get_tree().process_frame
 	elenged()
+	bluem.flip_h = true      # az ajtóból visszanéz, amíg apu az asztalhoz ér
+	while not _apu_ott:
+		await get_tree().process_frame
+	await var_(0.5)
 	await setal(bluem, 456, 44)
+
+var apu: AnimatedSprite2D
+var _kimondta := false
+var _apu_ott := false
+func _apu_haza(jo: bool) -> void:
+	Beall.hang("kattan", -9.0, 0.7)
+	apu = figura("apu_nagy", 500, 222, true)
+	apu.z_index = -1      # Bluem előtte megy el
+	await setal(apu, 448, 40)
+	while not jo and not _kimondta:
+		await get_tree().process_frame
+	await setal(apu, 322, 44)
+	apu.play("nyul")
+	await var_(0.5)
+	Beall.hang("harsanas", -20.0, 0.62)
+	_apu_ott = true
+	await var_(0.9)
+	allj(apu)
 
 func _beszelget() -> void:
 	elenged()
@@ -376,5 +406,5 @@ func _beszelget() -> void:
 		await var_(0.6)
 		await _kimehet(["h_jo3"])
 	else:
-		await _kimehet(["h_r1", "h_r2"])
+		await _kimehet(["h_r1", "h_r2"], false)
 	vege.emit("jo" if siker else "rossz")

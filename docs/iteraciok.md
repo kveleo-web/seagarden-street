@@ -53,6 +53,29 @@ Egy mondat, tárgy vagy kép csak akkor marad, ha konkrét: ebből az életből,
 
 (a legújabb felül; mezők: mit láttam, mit változtattam, mit hagytam békén, ellenőrzés, nyitva)
 
+### 4. kör – otthon 1988 → a gép (2027-01-01, délelőtt)
+
+**A kérdés:** szeretni lehet-e ezt a családot, és ott van-e benne papa és apu?
+
+**Mit láttam idegen szemmel**
+- A konyha gyönyörű és lakott, de csak anyu van benne, és ő végig háttal vagy kérdőre von. Hogy szereti Bluemet, az a mondataiból kiderül, a képből nem.
+- Apu egyetlen félmondatban létezett („Hagyjál apádnak is”). Pedig ez a félmondat épp azt mondja, hogy mindjárt hazaér.
+- A kör vége ugyanaz volt jó és rossz mondat után: Bluem kimegy, anyu áll.
+- A leghosszabb mondat kilógott a képből („…melyik a kipróbáló”). Ez a jó válasz, és a vége nem volt olvasható.
+
+**Mit változtattam**
+1. Apu hazaér. Amíg anyu befejezi, az ajtóban vár, ha baj van; aztán a tálhoz megy, és kilop egy tojást. Szó nincs.
+2. Jó mondat után anyu otthagyja a mosogatót, és odaáll mellé a lámpa alá; az árnyéka eltűnik a falról, mert ő maga sincs ott. Rossz után visszafordul a csaphoz. Bluem az ajtóból visszanéz rájuk, ez az utolsó kép.
+3. A választék minden jelenetben beljebb csúszik, ha a mondat nem férne ki.
+
+**Amit elvetettem:** hogy apu megsimogassa Bluemet (rögtön megoldana mindent), és hogy megszólaljon (nincs rá felvétel, és nem is kell).
+
+**Amit békén hagytam:** anyu mondatait, a szakácskönyvet, a salátát, a gépet. A gépnél anyu hangja és a tükörkép elég. Papa ebben a részben nincs jelen; az autóban és a háznál van az ő helye, nem erőltettem ide.
+
+**Ellenőrizve:** jó, rossz és „ügyes” út végigjátszva; várakozásra nem dől el magától; próbarobot, kétféle véletlen nyomkodás; a gép végigjátszva a rajztól a kikapcsolásig; betöltés 139/0, ikonok, rács, apu új lapja hiba nélkül.
+
+**Nyitva:** a gépből a bal szélső kapcsolóval lehet kijönni; a súgóban ott az ikonja, de a véletlenül nyomkodó robot nem talált rá. Embernél kell megnézni.
+
 ### 3. kör – ovi_kint → ovi → séta (2027-01-01, hajnal)
 
 **A kérdés:** a mondatrakás dráma vagy feladatlap? **A válasz:** eddig inkább feladatlap volt.

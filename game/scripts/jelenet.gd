@@ -68,6 +68,7 @@ const ALAK := {
 	"elado": ["res://art/fejezet1/elado.tres", FELNOTT],
 	"or_arny": ["res://art/fejezet1/or_arny.tres", 160, 130, 48.0 * 1.36],
 	"apu_arny": ["res://art/fejezet1/apu_arny.tres", 160, 130, 48.0 * 1.36],
+	"apu_nagy": ["res://art/fejezet1/apu_nagy.tres", NAGY, 86, 48.0],
 	"anyu_nagy": ["res://art/fejezet1/anyu_nagy.tres", NAGY, 84, 48.0],
 	"anyu_nyar_nagy": ["res://art/fejezet1/anyu_nyar_nagy.tres", NAGY, 84, 48.0],
 	"ingrid": ["res://art/fejezet1/ingrid_nagy.tres", NAGY, 73, 48.0],

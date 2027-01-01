@@ -222,6 +222,8 @@ func _draw() -> void:
 		Szocetli.rajzol(self, Rect2(x0, y, Iras.szeles(t) + 8, 13), t, 0.75)
 		y += SOR
 		x0 = bal + 18.0
+	for v in l:      # a leghosszabb mondat is kiférjen jobbra
+		x0 = minf(x0, 468.0 - Iras.szeles(Beall.t(v.k)) - 8.0)
 	for i in l.size():
 		var t := Beall.t(l[i].k) + (" …" if _eleje < 0 and not l[i].vegek.is_empty() else "")
 		t = t.replace(", …", " …")
