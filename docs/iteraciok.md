@@ -53,6 +53,28 @@ Egy mondat, tárgy vagy kép csak akkor marad, ha konkrét: ebből az életből,
 
 (a legújabb felül; mezők: mit láttam, mit változtattam, mit hagytam békén, ellenőrzés, nyitva)
 
+### 3. kör – ovi_kint → ovi → séta (2027-01-01, hajnal)
+
+**A kérdés:** a mondatrakás dráma vagy feladatlap? **A válasz:** eddig inkább feladatlap volt.
+
+**Mit láttam idegen szemmel**
+- A választék a kép bal felső sarkában állt, Bluem jobbra lent. Aki olvasott, nem látta a gyerekeket; aki őket nézte, nem látta, mit mondhat.
+- A jelenet lényege, hogy a többiek kiszorítják Bluem szavait. Ez csak a második lépésben látszott. Aki az első félmondaton gondolkodott, annál észrevétlenül fogytak el a saját befejezései, és a végén érthetetlenül rossz mondatokat kapott.
+- A kör után ugyanaz a kép jött akkor is, ha megértették, és akkor is, ha tolvajnak tartották.
+
+**Mit változtattam**
+1. A választék Bluem fölé került, a sötét födémre: egy tekintettel látszik, mit mondana, és ki mit mond rá.
+2. Amikor egy gyerek beszél, a szava papíron indul el tőle, és Bluem cetlijére száll. A kezdések papírja is szürkül, ahogy fogy mögöttük a sajátja. Ha Bluem megszólal, a többiek buborékja eltűnik, nem takarja el.
+3. A kör után az egyik gyerek az ajtónál várja, ha megértették. Ha nem, összebújnak a terem végében, és odébb húzódnak, ha utánuk megy.
+
+**Amit elvetettem:** számláló vagy csík a fogyó időhöz (játékgépes, és a játék itt sem sürget); a jó mondat kiemelése.
+
+**Amit békén hagytam:** az ovi elejét a nénivel és a mászókával, a kacsát, és az egész sétát a párában felnövő Bluemmel. Mindkettő szavak nélkül is érthető.
+
+**Ellenőrizve:** jó, rossz és tétovázó út végigjátszva, előtte-utána képpel; várakozásra nem dől el magától; próbarobot és kétféle véletlen nyomkodás a végéig; betöltés 139/0, ikonok, rács. Az új mondatpapír minden jelenetben él, ahol a többiek beleszólnak, de futó képen csak az oviban néztem meg.
+
+**Nyitva:** hogy a szürkülő papírt egy idegen magától érti-e, azt csak ember mondja meg.
+
 ### 2. kör – FLIDA → hazaút (2026-12-31, este)
 
 **Mit láttam idegen szemmel**

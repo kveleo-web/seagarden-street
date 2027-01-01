@@ -162,6 +162,7 @@ func _kacsa() -> void:
 
 func _fut() -> void:
 	_kacsa()
+	valasz_x = 300.0      # Bluem fölött, a sötét födémen: egy tekintettel látszik, mit mondana, és ki mit mond rá
 	await var_(0.6)
 	_kcel = 316.0
 	Mutatvany.ovi_bent(self)      # az egész terem bejárható a kör előtt és után is (Virág, 2026-12-31)
@@ -257,13 +258,46 @@ func _fut() -> void:
 		await mond(ovono, "o_rossz")
 	await _szet("jo" if siker else "rossz")
 
+func _megvarja() -> void:
+	await setal(c, 402, 30)
+	while eredmeny != "" and is_inside_tree() and is_instance_valid(c):
+		c.flip_h = bluem.position.x < c.position.x
+		await get_tree().process_frame
+
+# Akit az imént tolvajoztak, attól odébb húzódnak: ahogy Bluem közeledik, arrébb mennek egy lépéssel, a fal felé.
+func _kerulik() -> void:
+	await var_(0.3)
+	while is_inside_tree():
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+		for g in [a, b, c]:
+			if g.animation == "walk" or _foglalt:
+				continue
+			var tav: float = bluem.position.x - g.position.x
+			if absf(tav) < 34.0:
+				var hova: float = g.position.x - signf(tav) * 46.0
+				setal(g, hova if hova > 24.0 else g.position.x + 74.0, 40)
+			else:
+				g.flip_h = tav < 0.0 if g == c else tav > 0.0      # ketten hátat fordítanak, a harmadik lopva odanéz
+
 # szétszélednek: Bluem addig marad és piszkál bármit, ameddig akar; az ajtónál ér véget
 func _szet(e: String) -> void:
 	eredmeny = e
 	await var_(0.6)
-	setal(a, 150, 30)
-	setal(b, 176, 28)
-	setal(c, 214, 34)
+	if e == "jo":      # az egyik gyerek az ajtó felé indul, ott megvárja, és utánanéz; a másik kettő játszik tovább
+		setal(a, 150, 30)
+		setal(b, 176, 28)
+		_megvarja()
+	elif e == "rossz":      # összebújnak a terem túlsó végében, és odébb mennek, ha utánuk megy
+		setal(a, 132, 34)
+		setal(b, 152, 36)
+		setal(c, 172, 44)
+		_kerulik()
+	else:
+		setal(a, 150, 30)
+		setal(b, 176, 28)
+		setal(c, 214, 34)
 	setal(ovono, 84, 22)
 	hely(450, 460, func(): _bent.emit(), true, true, Vector2(456, 150))
 	helyek[-1].fo = true

@@ -28,6 +28,7 @@ var _kesz := false
 var _lejart := false
 var _be := 0.0
 var _ki: Array = []
+var _roptek: Array = []     # a többiek szava úton: a szájuktól a cetliig (3. kör, 2027-01-01). [{n, k, hol, u, sor}]
 
 # elejek: [[kezdés, [befejezések], [a többiek befejezései]], …]
 # esemenyek: [[mp, figura, buborék-kulcs, a többiek hányadik befejezése lép be (-1: egyik sem)], …]
@@ -48,6 +49,9 @@ static func fut(jel: Jelenet, bl: Node2D, elejek: Array, hossz: float, esemenyek
 	jel.bemenet = m._bem
 	await m._vege
 	jel.bemenet = Callable()
+	for c in jel.ui.get_children():      # aki közben beszélt, elhallgat: ne takarja Bluem mondatát
+		if c is Buborek:
+			c.visible = false
 	var eredmeny: Array = m._ki
 	m.queue_free()
 	return eredmeny
@@ -86,7 +90,12 @@ func _process(dt: float) -> void:
 		if e[1] != null:
 			j.mond(e[1], e[2], {"auto": 1.5})
 		if e[3] >= 0:
-			_kiszorit(e[3])
+			_ropit(e[1], e[3])
+	for r in _roptek:
+		r.u += dt / 0.8
+		if r.u >= 1.0:
+			_kiszorit(r.n)
+	_roptek = _roptek.filter(func(r): return r.u < 1.0)
 	if _ido >= _hossz and not _lejart:      # aki sokáig habozik, annak minden szabad befejezése a többieké lesz; a választás akkor is az övé
 		_lejart = true
 		for n in 3:
@@ -109,6 +118,35 @@ func _kiszorit(n: int) -> void:
 				continue
 			v.uj = e.mase[n]
 			break
+
+# Látszik, kitől jön: a szó papírja elindul attól, aki mondta, és arra a sorra száll, amit Bluem épp mondana.
+func _ropit(f: Node2D, n: int) -> void:
+	var i := _eleje if _eleje >= 0 else mini(sel, _elejek.size() - 2)
+	var m: Array = _elejek[i].mase
+	if f == null or n >= m.size():
+		_kiszorit(n)
+		return
+	Beall.hang("nesz_papir", -14.0, 1.25)
+	_roptek.append({"n": n, "k": m[n], "hol": j.fej(f), "u": 0.0, "sor": i})
+
+func _ropt_rajz() -> void:
+	for r in _roptek:
+		if _rect.is_empty():
+			return
+		var t := Beall.t(r.k)
+		var w := Iras.szeles(t) + 8
+		var c: Rect2 = _rect[mini(r.sor, _rect.size() - 1)] if _eleje < 0 else _rect[-1]
+		var cel := c.position + Vector2(c.size.x + 4.0 if _eleje < 0 else 0.0, 0.0)
+		var u := smoothstep(0.0, 1.0, r.u)
+		var p: Vector2 = (r.hol - Vector2(w / 2.0, 0.0)).lerp(cel, u) - Vector2(0.0, sin(u * PI) * 14.0)
+		p.x = clampf(p.x, 4.0, 476.0 - w)
+		Szocetli.rajzol(self, Rect2(p.round(), Vector2(w, 13)), t, minf(1.0, r.u * 6.0), MASE)
+
+# mennyi maradt a sajátjából egy kezdés mögött: ahogy elfogy, a kezdés papírja is szürkül
+func _papirja(e: Dictionary, alap: Color) -> Color:
+	if e.vegek.is_empty():
+		return alap
+	return alap.lerp(MASE, float(e.vegek.filter(func(v): return v.mase).size()) / e.vegek.size())
 
 func _lezar() -> void:
 	if _kesz:
@@ -190,12 +228,13 @@ func _draw() -> void:
 		var a: float = _be * (float(l[i].a) if _eleje >= 0 else 1.0)
 		var r := Rect2(x0 + (3.0 if i == sel else 0.0), y, Iras.szeles(t) + 8, 13)
 		_rect.append(r)
-		Szocetli.rajzol(self, r, t, a, MASE if _eleje >= 0 and l[i].mase else (Color("fffaf0") if i == sel else PAPIR))
+		Szocetli.rajzol(self, r, t, a, MASE if _eleje >= 0 and l[i].mase else (Color("fffaf0") if i == sel else PAPIR) if _eleje >= 0 else _papirja(l[i], Color("fffaf0") if i == sel else PAPIR))
 		if i == sel:
 			draw_rect(Rect2(r.position - Vector2(5, 0), Vector2(3, 13)), Color(Color("e08a2a"), _be))
 		y += SOR
 	var su := Beall.sugo("sug_mondat2" if _eleje >= 0 else "sug_mondat")
 	Iras.sugosor(self, su, minf(bal + Iras.sugo_szeles(su) + 2.0, 472.0), y + 5, 0.9 * _be)
+	_ropt_rajz()
 	# a mondat Bluem alatt: ami megvan, sötét; ahogy folytatódna, halvány
 	var biztos := Beall.t(_elejek[_eleje].k) if _eleje >= 0 else ""
 	var lehet := Beall.t(l[sel].k)

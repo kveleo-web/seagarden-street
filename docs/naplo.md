@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2027-01-01 – 3. kör: a mondatrakás az oviban
+
+- **Szándék:** lásd, ki veszi el Bluem szavait, és utána lásd, mi lett belőle. Részletesen: `iteraciok.md`.
+- **Megvalósítva:** `mondat.gd` (`_ropit`, `_papirja`), `ovi.gd` (`valasz_x`, `_megvarja`, `_kerulik`), `mutatvany.gd` (a dömper megvárja a fiút). A megoldókulcs frissült.
+- **Futó játékban ellenőrizve:** jó, rossz és tétovázó út, várakozás, robotok, betöltés, ikonok, rács.
+- **Kívülálló:** nem tudjuk.
+
 ## 2026-12-31 – 2. kör: az őr a vitrinnél
 
 - **Szándék:** az őr fenyegessen, de ne döntsön a játékos helyett, és a jó megoldást ne a képernyő mondja be. Részletesen: `iteraciok.md`.

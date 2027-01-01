@@ -419,6 +419,8 @@ static func ovi_bent(j: Ovi) -> void:
 		if j.eredmeny == "":      # a kör előtt még ül: a dömper magától áll meg
 			return
 		var jo := j.eredmeny == "jo"
+		while j.b.animation == "walk":      # előbb odaér, ahová tartott (Ovi._kerulik)
+			await j.get_tree().process_frame
 		await j.setal(j.b, 128.0, 34)
 		j.b.flip_h = true
 		j.b.play("nyul")

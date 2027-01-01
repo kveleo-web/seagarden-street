@@ -107,9 +107,9 @@ Félmondatokból rakja össze. Ha sokáig vár, a saját szavai egyszer elcsúsz
 - **Billentyű:** Fel, le, Space. Backspace: másképp kezdi.
 - **Egér:** Kattintás a félmondatra, mellé: másképp kezdi.
 - **Kontroller:** Bal kar, A, B: másképp kezdi.
-- **A nyom:** Azok a végek segítenek, amiket ő látott: nyitva volt, egyforma volt, ki lehetett próbálni. Az őrrel és a tolvajjal kezdődő mondatok ellene fordulnak.
-- **Jó hatás:** A kör megérti. Utána a gyerekek segítenek neki, és játszanak vele.
-- **Rossz hatás:** Mások fejezik be helyette a mondatot. A kör után kerülik.
+- **A nyom:** Ahogy a többiek beszélnek, a szavuk a cetlijeire száll, és a papír szürkül: minél szürkébb, annál kevesebb maradt a sajátjából. Azok a végek segítenek, amiket ő látott: nyitva volt, egyforma volt, ki lehetett próbálni. Az őrrel és a tolvajjal kezdődő mondatok ellene fordulnak.
+- **Jó hatás:** A kör megérti. Utána az egyik gyerek az ajtónál várja, a többiek segítenek neki, és játszanak vele.
+- **Rossz hatás:** Mások fejezik be helyette a mondatot. A kör után összebújnak, és odébb mennek, ha közelít.
 
 ## Hazafelé
 
