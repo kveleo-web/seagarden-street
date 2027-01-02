@@ -237,16 +237,16 @@ Kimondhatja, hogy „Nem nekem.” És megnézheti, hol zökken a robogó.
 - **Jó hatás:** Belerúg egy kavicsot, és ugyanaz a víz csap föl. Megérti, miért lassított: visszajönnek a színek, és onnantól kevesebb a téves jel.
 - **Rossz hatás:** Azt hiszi, neki szólt. A jelek később is jönnek, akkor is, ha semmi nincs mögöttük.
 
-## Éjszakai hazaérkezés
+## A hazalátogatás
 
 ### Käthe levele
 
-A levelet megtarthatja, visszateheti, vagy megmutathatja anyunak.
+Apu gombot kér. Lent, nagyi foteljén áll egy kék doboz, abban van egy levél is. A levelet megtarthatja, visszateheti, vagy megmutathatja anyunak.
 
 - **Billentyű:** Balra, jobbra, Space.
 - **Egér:** Kattintás.
 - **Kontroller:** Bal kar, A.
-- **A nyom:** A döntés megvár, és mindháromnak folytatása van.
+- **A nyom:** Nem kötelező lemenni érte. A döntés megvár, és mindháromnak folytatása van.
 - **Jó hatás:** Megmutatja: van kivel beszélni róla, és a préselt orgona bekeretezve lóg a mai lakásban.
 - **Rossz hatás:** Megtartja: a mai lakásban a párnája alatt van. Visszateszi: nagyi doboza a polcon áll.
 

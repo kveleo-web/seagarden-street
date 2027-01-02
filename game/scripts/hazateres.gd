@@ -311,6 +311,9 @@ func _leulok() -> void:
 		await var_(1.6)
 		await _szolal("apu_", "ht_c3" if Beall.allat else "ht_c3b", 2.2)
 		await var_(1.4)
+		if not Beall.kathe:      # a levél a gombok közt van; lemenni érte nem kötelező
+			await _szolal("apu_", "ht_gomb", 1.8)
+			await var_(0.6)
 		_volt["kesz"] = true
 	await var_(0.8)
 	if _ev == 0 and not _volt.get("ej", false):      # egyszer aludtak ott

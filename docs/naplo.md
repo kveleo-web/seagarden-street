@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2027-01-02 – 8. kör: az este, amin látszik a nap
+
+- **Szándék:** a nap döntései az esti lakás képén is látsszanak. Részletesen: `iteraciok.md`.
+- **Megvalósítva:** `lakas.gd` (`_fuzer_fenye`, `KEPHELY`, a kereső gyors becsukása), `hazateres.gd` (apu gombot kér). Próbák: `tools/probak/haz41_utak.gd`, `este_ket_nap.gd`. A megoldókulcs frissült.
+- **Futó játékban ellenőrizve:** két este egymás mellett, a levél négy útja, várakozás, robotok, betöltés, ikonok, rács.
+- **Kívülálló:** nem tudjuk.
+
 ## 2027-01-02 – 7. kör: a kátyú, amit a mese sem takar be
 
 - **Szándék:** látsszon a képből, mit ért félre Bluem. Részletesen: `iteraciok.md`.

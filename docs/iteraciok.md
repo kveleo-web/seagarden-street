@@ -53,6 +53,31 @@ Egy mondat, tárgy vagy kép csak akkor marad, ha konkrét: ebből az életből,
 
 (a legújabb felül; mezők: mit láttam, mit változtattam, mit hagytam békén, ellenőrzés, nyitva)
 
+### 8. kör – hazalátogatás → az esti lakás (2027-01-02, este)
+
+**A kérdés:** visszaköszönnek-e a döntések az estében?
+
+**Mit láttam idegen szemmel** (ugyanaz az este egy jó és egy rossz nap után, egymás mellé téve)
+- A két este szinte egyforma volt. A kamaszszoba füzére égett, de olyan halványan, hogy a különbséget csak nagyítva vettem észre.
+- Bluem megtartott gyerekkori rajza eltakarta a mennyezeti lámpát: a szobában fény volt, lámpa nem. Aki jól döntött, rosszabb képet kapott.
+- Käthe leveléről a demóban semmi nem szólt. Aki nem ment le magától a sötét földszintre, annak ez a döntés nem is létezett.
+- Ami működik: aki egész nap nyelt, annak vacsoránál csak a „…” marad, és Terrence nem faggatja, hanem mesél a kékről. Ez a legerősebb visszaköszönés.
+
+**Mit változtattam**
+1. A füzér rendesen ég, és amikor Bluem hazaér, sorban gyúl ki, mint gyerekkorában. Rossz nap után sötéten lóg ugyanott.
+2. A rajz az ágyuk fölött lóg, a lámpa látszik.
+3. Apu gombot kér nagyi dobozából. A mondata már megvolt egy későbbi fejezetben. Lemenni érte nem kötelező; a gombok közt van a levél.
+
+**Hiba, amit a véletlen nyomkodás talált:** ha a játékos gyorsan becsukta az esti keresőt, Terrence nem ért oda érte, és a jelenet megszakadt. Javítva.
+
+**Amit elvetettem:** egy mondat Terrence-től a füzérről vagy a rajzról.
+
+**Amit békén hagytam:** a vacsorát, a filmes párbeszédet, a sötétben leeső fülhallgatót és a két fényt a végén.
+
+**Ellenőrizve:** az este mindkét nap után; a levél mind a négy útja (megmutatja, megtartja, visszateszi, le se megy); várakozásra nem dől el semmi; próbarobot; véletlen nyomkodás (a lakásban háromból kettő nem ért a végére 15 perc alatt: bolyongott, nem akadt el); betöltés 139/0, ikonok, rács.
+
+**Nyitva:** apu gombos mondatának nincs hangja, csak felirata, ahogy a környező két mondatának sem. Az utca hangja a lakás zenéjében: kihallja-e valaki?
+
 ### 7. kör – robogós fiú → sétálóutca (2027-01-02, délelőtt)
 
 **A kérdés:** látszik-e a képből a félreértés?

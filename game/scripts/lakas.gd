@@ -366,7 +366,7 @@ func _helyek() -> void:
 			if Beall.patko:
 				targy(228, 246, _patko_szol, Rect2(227, 98, 20, 22), Vector2(237, 100))
 			if Beall.rajza == 2:
-				targy(228, 246, _rajzat, Rect2(229, 64, 60, 36), Vector2(259, 78))
+				targy(258, 274, _rajzat, Rect2(KEPHELY, KM), KEPHELY + KM / 2.0)
 			targy(104, 129, _fotok, Rect2(108, 144, 34, 22), Vector2(125, 142))
 			helyek[-1].fo = demo and _tanyer and not _fotozott      # Terrence épp az előbb kérdezte (va_t4)
 			targy(66, 82, _szekreny, Rect2(64, 152, 18, 88), Vector2(73, 160))
@@ -613,7 +613,7 @@ func _gep() -> void:
 			_kereses = 0.0
 			_leallit()
 			await _keres()
-	while _jar:
+	while _jar or (_gepn >= 3 and _kisero == null):      # ha gyorsan becsukja a keresőt, Terrence akkor is odaér érte
 		await get_tree().process_frame
 	if _bl_ul:
 		_bl_ul.queue_free()
@@ -1678,6 +1678,8 @@ func _patko_szol() -> void:
 
 # A rajz, amit gyerekként nem adott oda. Ha megáll előtte, megszólal a régi lemez dallama, és egy darabig jó ott lenni.
 var _rajzt := 99.0
+const KM := Vector2(60, 36)
+const KEPHELY := Vector2(296, 39)      # a saját rajza az ágyuk fölött, az olvasólámpa fényében; a lámpa elé nem lóghat (8. kör)
 func _rajzat() -> void:
 	bluem.flip_h = false
 	_rajzt = 0.0
@@ -1705,13 +1707,13 @@ func _emlekek(r: Rajz) -> void:
 		_rajzt += r.dt
 		var e := minf(1.0, _rajzt / 1.5) * clampf((14.0 - _rajzt) / 6.0, 0.0, 1.0)
 		if e > 0.0:
-			Ragyogas.fenyfolt(r, Vector2(259, 82), 130, 96, Color(1.0, 0.84, 0.56, 0.42 * e))
+			Ragyogas.fenyfolt(r, KEPHELY + KM / 2.0, 130, 96, Color(1.0, 0.84, 0.56, 0.42 * e))
 			Ragyogas.fenyfolt(r, bluem.position + Vector2(0, -34), 90, 110, Color(1.0, 0.84, 0.56, 0.4 * e))
-		RajzProg.falra(r, Vector2(229, 64))
+		RajzProg.falra(r, KEPHELY)
 		if e > 0.0:
 			for i in 5:
 				var u := fposmod(_rajzt * 0.5 + i * 0.37, 1.0)
-				Ragyogas.csillan(r, Vector2(236 + (i * 23) % 52, 98 - u * 40.0), u, Color(1.0, 0.96, 0.8, 0.9 * e))
+				Ragyogas.csillan(r, KEPHELY + Vector2(7 + (i * 23) % 52, 34 - u * 40.0), u, Color(1.0, 0.96, 0.8, 0.9 * e))
 	if Beall.patko:
 		_patko_t += r.dt
 		var b := roundf(sin(_patko_t * 14.0) * 2.0 * maxf(0.0, 1.0 - _patko_t))
@@ -1834,7 +1836,23 @@ func _elol(r: Rajz) -> void:
 		var e := u * u * (3.0 - 2.0 * u)
 		_db(r, _repul.i, (_repul.a as Vector2).lerp(_repul.b, e) - Vector2(0, sin(minf(u * 1.0, 1.0) * PI) * 34.0))
 
+# A gyerekszoba égősora: ha ott legalább két gondolata végigment, itt is ég, és amikor Bluem hazaér, sorban gyúl ki (szobam.gd, _fuzer_rajz).
+var _fuzt := 0.0
+func _fuzer_fenye(r: Rajz) -> void:
+	if not demo or _gangon:
+		return
+	_fuzt = clampf(_fuzt + (r.dt * 0.45 if _fuzer else -r.dt * 3.0), 0.0, 1.0)
+	if _fuzt <= 0.0:
+		return
+	for i in 9:
+		var e := clampf(_fuzt * 9.0 - i, 0.0, 1.0)
+		var p := Vector2(12 + i * 9, 42 + roundf(sin(i / 8.0 * 3.14) * 5))
+		r.p(p.x, p.y, 2, 2, Color(1.0, 0.89, 0.63, e))
+		if i > 0:      # a fal szélén nem szivárog át a téglára
+			Ragyogas.fenyfolt(r, p + Vector2(1, 2), 24 if i == 1 else 34, 30, Color(1.0, 0.75, 0.4, 0.3 * e))
+
 func _fent(r: Rajz) -> void:
+	_fuzer_fenye(r)
 	if _csenget == 0.0 and int(_t * 2.0) % 2 == 0:      # aki csönget, annak a feje a felülvilágító mögött
 		r.p(306, 154, 9, 6, Color("2a2230"))
 	if _sotet > 0.0:
