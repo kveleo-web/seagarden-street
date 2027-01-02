@@ -70,7 +70,7 @@ Egy mondat, tárgy vagy kép csak akkor marad, ha konkrét: ebből az életből,
 
 **Amit elvetettem:** nyíl vagy fény a kátyúra, és hogy Bluem mondjon valamit, amikor rájön.
 
-**Amit békén hagytam:** a sétálóutcát egészben (háromszor is megnéztem, a cégér betűnkénti kialvása és az oszlopok mögötti felnövés a demó legszebb része); a párbeszédeket, a parkot, a mesetapétát.
+**Amit békén hagytam:** a sétálóutcát egészben (egyszer végignéztem, a cégér betűnkénti kialvása és az oszlopok mögötti felnövés a demó legszebb része); a párbeszédeket, a parkot, a mesetapétát.
 
 **Ellenőrizve:** első és második séta, megállva és megállás nélkül; várakozásra nem dől el semmi; próbarobot, véletlen nyomkodás; a sétálóutca végig; betöltés 139/0, ikonok, rács.
 
