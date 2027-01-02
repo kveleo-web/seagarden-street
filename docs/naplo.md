@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2027-01-02 – 7. kör: a kátyú, amit a mese sem takar be
+
+- **Szándék:** látsszon a képből, mit ért félre Bluem. Részletesen: `iteraciok.md`.
+- **Megvalósítva:** `robogo.gd` (`_loccsan`, `_godor_rajz`, `_katyunal`, a találkozás helye). Próba: `tools/probak/robogo_utak.gd`. A megoldókulcs frissült.
+- **Futó játékban ellenőrizve:** mindkét séta, mindkét vég, várakozás, robotok, betöltés, ikonok, rács.
+- **Kívülálló:** nem tudjuk.
+
 ## 2027-01-02 – 6. kör: lábak az ajtó előtt, égősor a falon
 
 - **Szándék:** a kamaszszobában lássa a játékos, mikor jönnek, és mi maradt meg a gondolataiból. Részletesen: `iteraciok.md`.

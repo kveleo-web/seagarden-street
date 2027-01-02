@@ -53,6 +53,29 @@ Egy mondat, tárgy vagy kép csak akkor marad, ha konkrét: ebből az életből,
 
 (a legújabb felül; mezők: mit láttam, mit változtattam, mit hagytam békén, ellenőrzés, nyitva)
 
+### 7. kör – robogós fiú → sétálóutca (2027-01-02, délelőtt)
+
+**A kérdés:** látszik-e a képből a félreértés?
+
+**Mit láttam idegen szemmel**
+- Az első séta tiszta: odaszól, továbbmegy, „Á, csak a Bluem.” Ehhez nem kell semmit tudni.
+- A második sétán a fiú a kátyú miatt lassít, de épp akkor borítja el a mesetapéta az utcát. Az ok eltűnt a képből, így a játékos nem félreértett valamit, hanem nem kapott róla hírt.
+- Aki mindkét „jelet” megnézte, annál a fiú ötszáz képponttal a kátyú előtt húzott el Bluem mellett, lassítás nélkül. A legalaposabb játékosnál nem volt mit félreérteni.
+- A kátyúnál megállva csak annyi történt, hogy visszajöttek a színek. Hogy miért, az nem látszott.
+
+**Mit változtattam**
+1. A kátyúban víz áll, és minden keréknél fölcsap. A mesetapéta mindent betakar, csak a kátyút nem: ott van a törpék között.
+2. A fiú mindig a kátyúnál éri utol Bluemet.
+3. Ha Bluem hazafelé megáll ott, belerúg egy kavicsot, és ugyanaz a víz csap föl. Utána jönnek vissza a színek.
+
+**Amit elvetettem:** nyíl vagy fény a kátyúra, és hogy Bluem mondjon valamit, amikor rájön.
+
+**Amit békén hagytam:** a sétálóutcát egészben (háromszor is megnéztem, a cégér betűnkénti kialvása és az oszlopok mögötti felnövés a demó legszebb része); a párbeszédeket, a parkot, a mesetapétát.
+
+**Ellenőrizve:** első és második séta, megállva és megállás nélkül; várakozásra nem dől el semmi; próbarobot, véletlen nyomkodás; a sétálóutca végig; betöltés 139/0, ikonok, rács.
+
+**Nyitva:** a keréknyomot és a letört indexbúrát megérti-e valaki jelnek, vagy csak szemétnek nézi?
+
 ### 6. kör – ház → kamaszszoba (2027-01-02, hajnal)
 
 **A kérdés:** tudja-e a játékos, mi a dolga? Olvasható-e az antenna és a léptek?

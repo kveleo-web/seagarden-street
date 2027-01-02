@@ -63,6 +63,8 @@ func _ready() -> void:
 	Rajz.uj(self, -4, _felirat)
 	Rajz.uj(self, 0, _galambok)
 	Rajz.uj(self, -5, _utca_rajz)
+	Rajz.uj(self, 3, _godor_rajz)
+	Rajz.uj(self, 5, _loccs_rajz)
 	_mese = MeseTapeta.uj(self, -1)      # a második sétán, amikor a fiú közeledik: a képzelete fölszakítja az utcát
 	_kutyahol = Node2D.new()
 	add_child(_kutyahol)
@@ -462,7 +464,7 @@ func _masodik() -> void:
 		helyek[-1].fo = true
 	await get_tree().create_timer(3.0, false).timeout
 	_dudal(-31.0, 0.96)      # valahol messze: „majd dudálok”
-	await _varj(func(): return _jelek >= 2 or bluem.position.x > 1530.0, 16.0)
+	await _varj(func(): return bluem.position.x > 1530.0, 16.0)      # mindig a kátyúnál éri: különben nem lassítana mellette, és nem volna mit félreérteni
 	_xmax = maxf(1660.0, bluem.position.x + 60.0)
 	_hx = 1880.0 if bluem.position.x > 900.0 else bluem.position.x + 430.0
 	await var_(0.8)
@@ -537,7 +539,12 @@ func _katyunal() -> void:
 	allj(bluem)
 	_szimat = 2.0
 	await var_(0.8)
-	Beall.hang("csepp", -18.0, 0.8)
+	_kavics = 0.0      # belerúg egy kavicsot: ugyanaz a víz fröccsen, mint a kerék alól
+	bluem.flip_h = bluem.position.x > KATYU
+	Beall.hang("lepes", -18.0, 1.5)
+	await get_tree().create_timer(0.5, false).timeout
+	_kavics = -1.0
+	_loccsan(0.8)
 	Beall.katyu = true
 	if _szorny_:      # itt mindenkinek lassítania kell: visszajön a színe az utcának
 		create_tween().tween_property(self, "_ures", 0.0, 3.5)
@@ -568,6 +575,8 @@ func _process(dt: float) -> void:
 		n.set_meta("fazis", fazis)
 		var rez := 1.0 if fazis < 0.5 and v < 60.0 else 0.0
 		var zokken := 2.0 if ment > 0.0 and (absf(n.position.x + 19.0 - KATYU) < 9.0 or absf(n.position.x - 21.0 - KATYU) < 9.0) else 0.0      # előbb az első, aztán a hátsó kerék
+		if zokken > 0.0 and n.get_child(1).position.y < -44.0:
+			_loccsan(1.0)
 		n.get_child(0).position.y = -36.0 + rez
 		n.get_child(1).position.y = -45.0 + zokken
 	_rez -= dt
@@ -578,6 +587,46 @@ func _process(dt: float) -> void:
 	if szol and randf() < dt * 9.0:
 		_fust.append({"p": _fiu.position + Vector2(-28, -6), "t": 0.0})
 	modulate = Color.WHITE.lerp(Color(0.7, 0.74, 0.84), _ures * 0.75)
+
+# A kátyúban víz áll: mindenki alól fölcsap, aki beleszalad. A mesetapéta fölött is látszik, mert ez tényleg ott van.
+var _loccsok: Array = []
+func _loccsan(ero: float) -> void:
+	_loccsok.append({"t": 0.0, "e": ero, "m": randi() % 7})
+	Beall.hang("csepp", -12.0, 0.7)
+	Beall.hang("csepp", -15.0, 0.5)
+
+func _godor_rajz(r: Rajz) -> void:      # a mesetapéta sem tudja betakarni: ugyanaz a kép, soronként kivágva az útból
+	if not _mese.visible:
+		return
+	for i in 19:
+		var w := roundf(25.0 * sqrt(1.0 - pow((i - 9.0) / 9.6, 2.0)))
+		var h := Rect2(KATYU - w, 234 + i, w * 2.0, 1)
+		r.draw_texture_rect_region(UT0, h, h)
+const UT0 := preload("res://art/robogo/ut_0.png")
+var _kavics := -1.0
+func _loccs_rajz(r: Rajz) -> void:
+	if _kavics >= 0.0:
+		_kavics = minf(1.0, _kavics + r.dt / 0.5)
+		var k := bluem.position.lerp(Vector2(KATYU, 245), _kavics) - Vector2(0, sin(_kavics * PI) * 16.0)
+		r.p(roundf(k.x), roundf(k.y), 3, 2, Color("e8dcc8"))
+		r.p(roundf(k.x), roundf(k.y) + 2, 3, 1, Color("8a7c74"))
+	for q in _loccsok:
+		q.t += r.dt
+		var u: float = q.t / 0.75
+		for i in 15:      # cseppek, ívben kétfelé
+			var ir := -1.0 if i % 2 else 1.0
+			var vx: float = ir * (14.0 + (i * 11 + q.m * 5) % 34)
+			var vy: float = 76.0 + (i * 17 + q.m * 3) % 62
+			var x: float = KATYU + ir * 9.0 + vx * q.t * q.e
+			var y: float = 246.0 - vy * q.t * q.e + 130.0 * q.t * q.t
+			if y < 247.0:
+				r.p(roundf(x), roundf(y), 2, 4 if i % 2 else 3, Color("f4fcff") if i % 3 == 0 else Color("6cb4d8"))
+		if u < 1.0:      # a tócsa gyűrűje, lapos, a gödrön belül marad
+			var w := roundf(6.0 + 14.0 * u)
+			var c := Color(0.86, 0.95, 0.98, 1.0 - u)
+			r.p(KATYU - w * 0.6, 242 - roundf(u * 2.0), w * 1.2, 1, c)
+			r.p(KATYU - w * 0.6, 245 + roundf(u * 2.0), w * 1.2, 1, c)
+	_loccsok = _loccsok.filter(func(q): return q.t < 1.1)
 
 func _kapu_rajz(r: Rajz) -> void:
 	r.draw_texture(KAPUKEP, Vector2(326, 159))

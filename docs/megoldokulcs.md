@@ -233,8 +233,8 @@ Kimondhatja, hogy „Nem nekem.” És megnézheti, hol zökken a robogó.
 - **Billentyű:** Space röviden, vagy nyomva. A kátyúnál Space.
 - **Egér:** Kattintás a kátyúra.
 - **Kontroller:** A, vagy RT. A robogó a talpban közeledik, és minden körben ugyanott rándul egyet.
-- **A nyom:** A kerék mindig ugyanazon a ponton zökken, és a fiú ott lassít. Semmi nem mutat rá.
-- **Jó hatás:** Megérti, miért lassított: visszajönnek a színek, és onnantól kevesebb a téves jel.
+- **A nyom:** A kerék mindig ugyanazon a ponton zökken, fölcsap a víz, és a fiú ott lassít. A mesetapéta mindent betakar, csak a kátyút nem. Semmi nem mutat rá.
+- **Jó hatás:** Belerúg egy kavicsot, és ugyanaz a víz csap föl. Megérti, miért lassított: visszajönnek a színek, és onnantól kevesebb a téves jel.
 - **Rossz hatás:** Azt hiszi, neki szólt. A jelek később is jönnek, akkor is, ha semmi nincs mögöttük.
 
 ## Éjszakai hazaérkezés
