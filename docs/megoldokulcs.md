@@ -204,14 +204,14 @@ Odafent és odalent más adót néznek. Van egy középső állás, ahol mindké
 
 ### Gondolatok zárt ajtónál
 
-Három dologról tud ábrándozni, de csak csukott ajtónál telik meg a gondolat. Ha hallod a lépteket, hagyd abba, mielőtt benyitnak.
+Három dologról tud ábrándozni, de csak csukott ajtónál telik meg a gondolat. Ha hallod a lépteket, vagy két láb árnyéka jelenik meg az ajtó előtt a padlón, hagyd abba, mielőtt benyitnak.
 
 - **Billentyű:** Space: ábrándozik, abbahagyja. Az ajtónál Space.
 - **Egér:** Kattintás.
 - **Kontroller:** A. A lépteket a padlón át előbb érezni, mint hallani.
 - **A nyom:** Minden benyitásnak ideje van. Aki mohó, annak az a gondolata is elvész, amelyiknél rajtakapták. Félbehagyni ér: gyorsabban telik meg legközelebb.
-- **Jó hatás:** Ha legalább kettő megmarad, a mai lakásban este ég a füzér.
-- **Rossz hatás:** Rajtakapják, a gondolat odalesz, és a mai lakásban nem ég a füzér. Magától is este lesz, a harmadik benyitás után.
+- **Jó hatás:** Amelyik végigment, annak kigyúl fölötte az égősor egyik íve. Ha legalább kettő megmarad, a mai lakásban este ég a füzér.
+- **Rossz hatás:** Rajtakapják, a gondolat odalesz, az íve kialszik, és a mai lakásban nem ég a füzér. Magától is este lesz, a harmadik benyitás után.
 
 ### Zseblámpa a paplan alatt
 

@@ -72,6 +72,7 @@ func _ready() -> void:
 	_arny.z_index = -7
 	add_child(_arny)
 	Rajz.uj(self, -6, _ajto_rajz)
+	Rajz.uj(self, -3, _res_rajz)
 	Rajz.uj(self, 3, _elol_rajz)
 	_ej = ColorRect.new()
 	_ej.color = Color(0.05, 0.05, 0.14, 0.0)
@@ -464,6 +465,9 @@ func _process(dt: float) -> void:
 	if is_instance_valid(_nyilas):
 		Dupla.rendez(_nyilas.get_child(0), true)
 	_t += dt
+	_jz.visible = not (_gond >= 0 or _latogat)      # gondolkodás közben az ajtórést kell látni, nem a címkéket
+	for i in 3:
+		_ful[i] = move_toward(_ful[i], 1.0 if _kesz_[i] else 0.0, dt * (0.7 if _kesz_[i] else 5.0))
 	_ajto = move_toward(_ajto, _ajtocel, dt * 3.2)
 	if not _este_van and not most and not _eleg:
 		_alkony = minf(0.42, _alkony + dt * 0.42 / 30.0)      # a délután már a játék közben is fogy
@@ -503,7 +507,8 @@ func _process(dt: float) -> void:
 			if _tov[i] >= 1.0:
 				_tart_ += dt
 				if _tart_ > 1.6 and not _kesz_[i]:
-					_kesz_[i] = true
+					_kesz_[i] = true      # kigyúl fölötte a füzér; ha rajtakapják, kialszik (este a galérián ugyanez a füzér lóg)
+					Beall.hang("kattan", -22.0, 1.8)
 	var b: float = _alom.material.get_shader_parameter("be") if _alom.material.get_shader_parameter("be") != null else 0.0
 	if _gond >= 0:
 		b = move_toward(b, _tov[_gond], dt * 1.4)
@@ -564,10 +569,63 @@ func _ajto_rajz(r: Rajz) -> void:
 		r.p(196, 106, 30, 2, Color("f6d890"))
 		var hatra: float = JON[mini(_hanyadik, JON.size() - 1)] - _csukva
 		if hatra < 2.2:
-			var lx: float = lerpf(207.0, 192.0, clampf((hatra - 0.6) / 1.6, 0.0, 1.0))
+			var lx := _labak(hatra)
 			for q in [0, 7]:
-				if lx + q >= 196:
-					r.p(lx + q, 106, 5, 2, Color("3a2420"))
+				if lx + q < 226.0:
+					r.f(lx + q, 106, minf(5.0, 226.0 - lx - q), 2, Color("3a2420"))
+
+# a folyosó jobb vége felől jönnek, és az ajtó közepén állnak meg
+func _labak(hatra: float) -> float:
+	return lerpf(205.0, 227.0, clampf((hatra - 0.6) / 1.6, 0.0, 1.0))
+
+# A folyosó fénye az ajtórésen át a padlóra fekszik, és benne a két láb árnyéka: ezt a szoba túlsó végéből is látni.
+func _res_rajz(r: Rajz) -> void:
+	_fuzer_rajz(r)
+	if _ajto < 0.95 or _becsben or _resz_tini or _paplan:
+		return
+	var hatra: float = JON[mini(_hanyadik, JON.size() - 1)] - _csukva
+	var lx := _labak(hatra) if hatra < 2.2 and not _este_van else 300.0
+	for i in 22:      # fél képpontos sorok: lefelé szélesedik és halványodik
+		var y := 108.0 + i * 0.5
+		var d := i * 0.5
+		var c := Color(1.0, 0.82, 0.5, [0.42, 0.26, 0.13][mini(i / 7, 2)])
+		var bal := 196.0 - d
+		var jobb_ := 226.0 + d
+		for q in [0.0, 7.0]:      # a résfény a lábaknál megszakad
+			var k: float = 211.0 + (lx + q - 211.0) * (1.0 + d / 15.0)
+			var v: float = k + 5.0 * (1.0 + d / 15.0)
+			k = snappedf(clampf(k, bal, jobb_), 0.5)
+			v = snappedf(clampf(v, bal, jobb_), 0.5)
+			if k > bal:
+				r.f(bal, y, k - bal, 0.5, c)
+			bal = v
+		if jobb_ > bal:
+			r.f(bal, y, jobb_ - bal, 0.5, c)
+
+# Égősor a falon, három ívben: az ágy, az ablak és az asztal fölött. Amelyik gondolat végigment, annak az íve ég.
+const IV := [[46.0, 80.0, 9.0, 4.0], [80.0, 139.0, 9.0, 5.0], [139.0, 190.0, 9.0, 5.0]]
+const IVE := [0, 2, 1]      # napló, magnó, ablak
+var _ful := [0.0, 0.0, 0.0]
+func _fuzer_rajz(r: Rajz) -> void:
+	if _becsben or _resz_tini or most:
+		return
+	for g in 3:
+		var iv: Array = IV[IVE[g]]
+		var w: float = iv[1] - iv[0]
+		for i in int(w * 2.0):
+			var u := i / (w * 2.0)
+			r.f(iv[0] + i * 0.5, snappedf(iv[2] + sin(u * PI) * iv[3], 0.5), 0.5, 0.5, Color("3a2c44"))
+		r.f(iv[0], iv[2] - 0.5, 0.5, 1, Color("c8b8a8"))
+		r.f(iv[1], iv[2] - 0.5, 0.5, 1, Color("c8b8a8"))
+		var n := int(w / 8.0)
+		for i in n:
+			var u := (i + 0.5) / n
+			var p := Vector2(snappedf(iv[0] + u * w, 0.5), snappedf(iv[2] + sin(u * PI) * iv[3] + 0.5, 0.5))
+			var e := clampf(_ful[g] * 2.0 - float(i) / n, 0.0, 1.0)      # sorban gyúlnak ki
+			r.f(p.x, p.y, 1, 1, Color("6a5a68").lerp(Color("ffe2a0"), e))
+			if e > 0.0:
+				r.f(p.x - 0.5, p.y, 2, 1, Color(1.0, 0.75, 0.4, 0.35 * e))
+				r.f(p.x, p.y - 0.5, 1, 2, Color(1.0, 0.75, 0.4, 0.35 * e))
 
 const PAPLAN := preload("res://art/haz/paplan.png")      # tools/szobam_apro.py: ugyanazon a finom rácson, mint a szoba
 const APROK := preload("res://art/haz/aprok.png")

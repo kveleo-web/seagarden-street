@@ -53,6 +53,29 @@ Egy mondat, tárgy vagy kép csak akkor marad, ha konkrét: ebből az életből,
 
 (a legújabb felül; mezők: mit láttam, mit változtattam, mit hagytam békén, ellenőrzés, nyitva)
 
+### 6. kör – ház → kamaszszoba (2027-01-02, hajnal)
+
+**A kérdés:** tudja-e a játékos, mi a dolga? Olvasható-e az antenna és a léptek?
+
+**Mit láttam idegen szemmel**
+- A ház a demó egyik legjobb része. Két tévé, két havas kép, egy rúd: ezt szó nélkül érti bárki, akinek volt antennája, és az is, akinek nem. A középső állás igazi jutalom.
+- Bluem viszont a samli mellett indult, ezért az első jel, amit a játékos kapott, a leülés volt, miközben épp azt kérték tőle, hogy menjen föl.
+- A szobában gondolkodás közben a „Space, ceruza” címke Bluem arcán ült, a nyilak az ablakra és a magnóra mutattak. A veszély közben az ajtó alatt volt, két képpontnyi sötét foltban, és a lábak rossz irányból jöttek.
+- Hogy egy gondolat végigment-e, azt semmi nem mutatta. Az esti füzér így ok nélkül égett vagy nem égett.
+
+**Mit változtattam**
+1. Bluem odébb indul a samlitól: az első jel a lépcső felé visz.
+2. A folyosó fénye kifekszik a padlóra, és a közeledő két láb árnyékot vet benne. A szoba túlsó végéből is látszik. Gondolkodás és benyitás közben nincs címke a képen.
+3. Égősor a falon, három ívben: az ágy, az ablak és a magnó fölött. Amelyik gondolat végigment, annak az íve kigyúl; ha rajtakapják, kialszik. Este a galérián ugyanilyen füzér ég, vagy nem.
+
+**Amit elvetettem:** hogy a füzér ívei számolják, mennyi van még (jelvény lenne), és hogy a középső antennaállásra jel mutasson. Azt meg kell találni.
+
+**Amit békén hagytam:** az antennát, a két tévét, a kiabálást, a paplan alatti zseblámpát, a bécsi álmot, a tükröt.
+
+**Ellenőrizve:** az antenna mind a négy állása; félbehagyott és rajtakapott gondolat; az este a paplantól a tükörig; várakozásra nem dől el semmi; próbarobot, véletlen nyomkodás három maggal; betöltés 139/0, ikonok, rács.
+
+**Nyitva:** a közös film mondatai épp azt a tévét takarják, amit mindenki néz. Rövid ideig, de embernél meg kell nézni, zavaró-e.
+
 ### 5. kör – hívás → 121 → délelőtt (2027-01-01, este)
 
 **A kérdés:** tempó. A poénok maradnak, csak az üres várakozás rövidül.

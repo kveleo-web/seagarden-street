@@ -2,6 +2,13 @@
 
 Minden változásról egy bejegyzés, a legújabb felül. Mezők: mit, miért, nyom, ellenőrzés.
 
+## 2027-01-02 – 6. kör: lábak az ajtó előtt, égősor a falon
+
+- **Szándék:** a kamaszszobában lássa a játékos, mikor jönnek, és mi maradt meg a gondolataiból. Részletesen: `iteraciok.md`.
+- **Megvalósítva:** `szobam.gd` (`_res_rajz`, `_labak`, `_fuzer_rajz`, a címkék elrejtése), `haz.gd` (Bluem kezdőhelye). Próba: `tools/probak/haz_szoba.gd`. A megoldókulcs frissült.
+- **Futó játékban ellenőrizve:** antenna, gondolatok, este, várakozás, robotok, betöltés, ikonok, rács.
+- **Kívülálló:** nem tudjuk.
+
 ## 2027-01-01 – 5. kör: a hívás tempója
 
 - **Szándék:** kevesebb üres várakozás, változatlan poénok. Részletesen: `iteraciok.md`.

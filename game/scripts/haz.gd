@@ -1362,7 +1362,7 @@ func _berendez() -> void:
 func _pentek() -> void:
 	_szol(_hangs[1], "sorozat")
 	_szol(_hangs[0], "regi_film")      # Virág száma régi filmzeneként (tools/regi_film_zene.py)
-	_uj_bluem("bluem", 1, 234)
+	_uj_bluem("bluem", 1, 228)      # a samlitól odébb: az első jel ne a leülés legyen, hanem az út fölfelé
 	_bl.flip_h = true
 	_berendez()
 	if osszeall:
